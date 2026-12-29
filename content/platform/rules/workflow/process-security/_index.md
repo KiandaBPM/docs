@@ -6,77 +6,65 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Process security** rule dynamically changes the **security settings of a process instance**. 
+Use **Process security** to change access to a single process instance. For example, when a request moves to approval, you may need to add the approvers to the list of security users for that record.
 
-Security settings for a process can be set statically by going to **Settings** for the process in Kianda Designer.  If you check the checkbox for **Enable process security**, you can then select users, groups, and/or partners and set their access level, see [Process settings](/platform/application-designer/process/settings/) for more details.
+- Set the starting access for the process in **Designer** > **Settings** > **Security**. Select **Enable process security** to choose the security users and mode. See [Process settings](/platform/designer/#security).
+- Use the **Process security** rule to change the security users or mode for a particular record.
+- Use [Assign form](/platform/rules/workflow/assign-form/) to choose who owns a form. Assigning a form alone does not establish who else can view the record.
 
-![Process security settings](/images/process-security-settings.jpg)
+![Process settings with Enable process security selected and the fields for security users and mode visible](/images/process-security-settings.jpg)
 
-This setting is static and applies to every instance of the process.  However the Process security rule is **dynamic** and changes the security settings for a particular instance. For example if there is a Finance process with a Payroll request form containing personal data like employee salary, this request form  should only be visible to an assigned person. An **Assign form** rule could be used to give form ownership to an assigned person, allowing them to edit the form in a process instance, and if the rule is combined with the **Process security** rule then only the assigned person can view the request form for the process instance. 
-
-If there are multiple process instances listed in a dashboard, then **process security** will allow only those who have the designated access, to view those process instances. 
-
-
-
-## When to use 
+## When to use
 
 You can add this rule:
+
 - [x] to a field
-- [x] to a form 
+- [x] to a form
 - [x] to a process (the rule will run on load)
-
-
 
 ## How to get started
 
-To dynamically set security for process instances:
+In this example, the **Purchase approval** form already has [owners](/platform/designer/forms/owners/). The process already has security enabled. The aim is to add those owners to the security users for the record and keep the existing security mode.
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button,  **Pen** button ![Pen button](/images/penicon.png).
+1. Go to **Administration** > **Designer** and open a process you can edit. Select the **Submit** button on **Purchase request**. Look for the pen icon ![Pen button](/images/penicon.png) on the button.
 
-2. Click on **Add a rule** > **Workflow** > **Process security**. 
+2. Choose **Add a rule** > **Workflow** > **Process security**. In **Title**, enter `Add purchase approval owners to security users`. To limit when the rule runs, click **Edit conditions** ![Edit conditions button](/images/editconditions.png) and set the [conditions](/platform/rules/general/conditions/).
 
-3. In the **Edit rule - Process security** dialog box, give the rule a title in the **Title** field.
+3. Under **Add to process security users**, choose **Form owner(s)**. Under **Select form field**, choose **Purchase approval**. This uses the form owners as the source of the security users.
 
-   ![Edit rule - Process security dialog box](/images/process-security-rule.jpg)
+4. Under **Existing user(s)**, select **Append** to keep the current security users and add the selected owners. **Override** replaces the list of security users. Check who would lose access before using it.
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
+5. Leave **Override security settings?** set to **No** to keep the current security settings. This option is separate from the choice of **Append** or **Override** in step 4.
 
-5. Under **Action**, create one or more actions for the rule by filling out the following:
+   ![Process security uses the owners of Purchase approval, appends them to the security users and leaves Override security settings set to No](/images/process-security-append-owners.jpg)
 
-   - **Add to process security users** - choose from the radio buttons:
-     
-     - **Any user** - choose from **Users**, **Groups** and/or **Partners** in the drop-down list. All users and groups must be predefined in the system, see [Users and Groups](/platform/administration/users/) for more details. Partners must also be predefined within the [Invite partners](/platform/administration/b2b-portals/) section under Administration.
-     - **Current user** - make the current user of the form, whoever is submitting or saving information, as the person that is added to the form process security.
-     - **Defined in a user field** - choose a user picker field from the process, where the selected users, groups or partners will be added to the form process security.
-     - **Form owner(s)** - selecting this option means that the form owner(s) defined during form creation/editing will be added to the form process security, see [Form owners](/platform/application-designer/forms/form-owners/) for more details on what form ownership is and how to create form owners.
-   - Depending on the option chosen for **Add to process security users**, different fields will display: 
-     - For example if **Any user** is chosen, then a **Select user(s)** field appears as shown in the image above. Choose from **Users**, **Groups** and/or **Partners**.
+6. Click **OK**. Expand **Rules** on the button to check the rule, then save the design. Test with fictional records in a test workspace using the checks under **User tip**.
 
-     - If **Defined in a user field** or **Form owner(s)** is chosen then a **Select form field** appears prompting you to select a user picker field for the former, and a form with form owners for the latter.  
+### Other ways to select security users
 
-   - **Existing user(s)** - choose from:
-     -  **Override** - this means that this rule will override form ownership, making those referenced in the **Edit rule dialog** box the form owners.
-     -  **Append** - this means that for a current list of form owners, for example those defined during form creation, that list will be appended with any users referenced in the **Edit rule dialog** box. 
+- **Any user** – Under **Select user(s)**, choose [users or groups](/platform/users-groups/) or [partners](/platform/portals/).
+- **Current user** – Use the person running the action.
+- **Defined in a user field** – Under **Select form field**, choose a [User picker](/platform/controls/input/user-picker/), for example **Line Manager**.
 
-   - **Override security settings** - choose from **Yes** or **No**.
+### Change the security mode for a record
 
-     - If you choose **Yes** then a checkbox appears allowing you to **Enable security**. 
+To override the mode, set **Override security settings?** to **Yes**, tick **Enable security** and choose a **Process security mode**. The first mode still allows everyone else to view the record. Check the selected mode before you click **OK**.
 
-       ![Process security enabled security example](/images/process-security-rule-enabled.jpg)
+![Enable security is ticked and the first of three modes is selected, allowing everyone else to view the record](/images/process-security-modes.jpg)
 
-     - If you check the checkbox, then you can choose the **Process security mode** which lists the following options:
+| Process security mode | Who can view or update the record |
+| --- | --- |
+| **Security users can create, assign to can update, everyone else can view** | Assignees can update the record. Everyone else can view it. |
+| **Security users can create, assign to can view and update** | Assignees can view and update the record. |
+| **Security users only can create, view and update** | This mode restricts creation, viewing and updates to security users. |
 
-       -  **Security users can create, assign to, can update, everyone else can view** - this is the lowest level of security, allowing the assigned user(s) the ability to view, edit and assign process instances, while others can view the process instances.
-       -  **Security users can create, assign to, can view and update** - this allows the assigned user(s) the ability to view, edit and assign process instances.
-       -  **Security users only can create, view and update** - this is the highest level of security where only the named users, that is those defined as **Line Manager** in a user picker field, will be able to view and edit process instances. No other users will have access to the process instances.
+See [Process level security](/security/process-level-security/) for the difference between record access and dashboard visibility.
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+**Warning!**
 
-8. When you click on the field or form that has the rule attached, the rule will appear in the right-hand pane under **Rules**. 
+> Selecting **Yes** for **Override security settings?** and leaving **Enable security** unticked disables process security for the record. To keep the current settings, select **No**.
 
-The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.
-
-
+![Override security settings is set to Yes and Enable security is unticked](/images/process-security-override-unchecked.jpg)
 
 ### Editing, deleting or duplicating rules
 
@@ -90,21 +78,9 @@ When you have clicked on an existing rule, and the rule is visible in the right-
 
 4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
 
-
-
-
-
 ### User tip ![Target icon](/images/05.png)
 
-This rule can be used multiple times in sequence.  You can use the first rule to override the existing users and the following rule(s) to append users.
-
-You can override the process security settings by setting Override security settings to **Yes**. Tick **Enable security** to see the options for setting the security level.  These options are identical to those in the static **Process settings** as mentioned in the [Introduction](#introduction).
-
-**Warning!**
->
-> Setting Override security settings to **Yes** with Enable security **<u>not ticked</u>** will disable all security settings.
-
-![Process security rule dialog box 2](/images/override-security-settings.jpg)
+Test the rule with separate accounts for an approver, someone who should keep access and someone outside the intended group. Compare access before and after the rule runs. Check the dashboard and the direct record link, then check whether each user can edit the current form. An administrator’s view alone cannot confirm another user’s access.
 
 ### What's next  ![Idea icon](/images/18.png)
 
