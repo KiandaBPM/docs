@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="292" viewBox="0 0 720 292" role="img" aria-labelledby="title description">
+<title id="title">When does this validation rule show an error?</title>
+<desc id="description">Compare cost of at least €1,000 and a blank supplier. And matches only the third row. Or matches all except the second row.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="290" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<rect x="17" y="17" width="686" height="50" rx="12" fill="#122E50" stroke="none" stroke-width="1"/>
+<text x="100" y="49" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" >Cost</text>
+<text x="281" y="49" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" >Supplier</text>
+<text x="467" y="49" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" >And</text>
+<text x="620" y="49" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" >Or</text>
+<rect x="17" y="74" width="686" height="45" rx="7" fill="#EDF4FD" stroke="none" stroke-width="1"/>
+<text x="100" y="103" font-size="20" fill="#153554" font-weight="700" text-anchor="middle" >€999.98</text>
+<text x="281" y="103" font-size="19" fill="#153554" font-weight="500" text-anchor="middle" >Blank</text>
+<rect x="399" y="79" width="136" height="35" rx="9" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="420" cy="96" r="12" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M415 96h10" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="481" y="102" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >No error</text>
+<rect x="552" y="79" width="136" height="35" rx="9" fill="#FFF0E8" stroke="none" stroke-width="1"/>
+<g transform="translate(573 96) scale(1)">
+<circle cx="0" cy="0" r="12" fill="#B94421" stroke="none" stroke-width="1"/>
+<path d="M0 -6V1" stroke="#FFFFFF" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="6" r="1.65" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+</g>
+<text x="634" y="102" font-size="18" fill="#B94421" font-weight="700" text-anchor="middle" >Error</text>
+<rect x="17" y="123" width="686" height="45" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="100" y="152" font-size="20" fill="#153554" font-weight="700" text-anchor="middle" >€999.98</text>
+<text x="281" y="152" font-size="19" fill="#153554" font-weight="500" text-anchor="middle" >Selected</text>
+<rect x="399" y="128" width="136" height="35" rx="9" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="420" cy="145" r="12" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M415 145h10" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="481" y="151" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >No error</text>
+<rect x="552" y="128" width="136" height="35" rx="9" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="573" cy="145" r="12" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M568 145h10" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="634" y="151" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >No error</text>
+<rect x="17" y="172" width="686" height="45" rx="7" fill="#EDF4FD" stroke="none" stroke-width="1"/>
+<text x="100" y="201" font-size="20" fill="#153554" font-weight="700" text-anchor="middle" >€1,000</text>
+<text x="281" y="201" font-size="19" fill="#153554" font-weight="500" text-anchor="middle" >Blank</text>
+<rect x="399" y="177" width="136" height="35" rx="9" fill="#FFF0E8" stroke="none" stroke-width="1"/>
+<g transform="translate(420 194) scale(1)">
+<circle cx="0" cy="0" r="12" fill="#B94421" stroke="none" stroke-width="1"/>
+<path d="M0 -6V1" stroke="#FFFFFF" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="6" r="1.65" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+</g>
+<text x="481" y="200" font-size="18" fill="#B94421" font-weight="700" text-anchor="middle" >Error</text>
+<rect x="552" y="177" width="136" height="35" rx="9" fill="#FFF0E8" stroke="none" stroke-width="1"/>
+<g transform="translate(573 194) scale(1)">
+<circle cx="0" cy="0" r="12" fill="#B94421" stroke="none" stroke-width="1"/>
+<path d="M0 -6V1" stroke="#FFFFFF" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="6" r="1.65" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+</g>
+<text x="634" y="200" font-size="18" fill="#B94421" font-weight="700" text-anchor="middle" >Error</text>
+<rect x="17" y="221" width="686" height="45" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="100" y="250" font-size="20" fill="#153554" font-weight="700" text-anchor="middle" >€1,000</text>
+<text x="281" y="250" font-size="19" fill="#153554" font-weight="500" text-anchor="middle" >Selected</text>
+<rect x="399" y="226" width="136" height="35" rx="9" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="420" cy="243" r="12" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M415 243h10" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="481" y="249" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >No error</text>
+<rect x="552" y="226" width="136" height="35" rx="9" fill="#FFF0E8" stroke="none" stroke-width="1"/>
+<g transform="translate(573 243) scale(1)">
+<circle cx="0" cy="0" r="12" fill="#B94421" stroke="none" stroke-width="1"/>
+<path d="M0 -6V1" stroke="#FFFFFF" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="6" r="1.65" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+</g>
+<text x="634" y="249" font-size="18" fill="#B94421" font-weight="700" text-anchor="middle" >Error</text>
+</g>
+</svg>

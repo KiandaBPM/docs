@@ -6,53 +6,88 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-When working with rules in forms, a key principle to consider is **rule order**. Rule order is important if there are **multiple rules** attached to an item like a button or form field to determine the sequence of rule execution. As a form designer, you can change the order of execution to suit your specific process design.
+A buyer looks up a supplier, then mistypes the next code. The previous supplier's name is still on the form. To prevent that, put two rules on the code field. **Reset the result first**, then **look up the new code**. Only a match should replace the reset value.
 
-Remember you can assign rules at:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/rules-example.gif">
+  <img src="/images/rules-example-still.png" alt="The same form shows Alder Office Demo for SUP-001, No supplier matched for SUP-MISSING, then Birch AV Demo for SUP-002." style="max-width:100%;height:auto">
+</picture>
 
-- **Process level** - onload rules that execute when a new process instance is initiated.
+*Captured preview states. Watch Lookup result as the code changes from a match to a missing code and back to a match.* [Replay the GIF](/images/rules-example.gif) · [View the still](/images/rules-example-still.png)
 
-  ![Process level rule example](/images/process-level-rule-example.jpg)
+### What runs first
 
-- **Form level** - onload rules that execute when a form is submitted.
+Start with the event. A process rule runs on load, a form rule on submission, a field rule when the field changes and a button rule when the button is clicked. Reordering the rules on one field only changes the order on that field.
 
-  ![Form level rules](/images/form-level-rule.jpg)
+On a **Submit** button with **Perform validation** enabled, Kianda uses three queues.
 
-- **Button/field level** - rules attached to buttons or fields within forms, or at the end of a form, for example a Submit button. An example of rule order is given at this level in the section below [Rule order example](#rule-order-example).
+![Validation runs first. Failure ends execution. If validation passes, ordinary rules run before saving and closing.](/images/rule-execution-queues.svg)
 
-Rules are typically synchronously executed in Kianda, so for example when using a [Start a process](/platform/rules/workflow/start-a-process/) rule, when the rule is executed first any mappings from a secondary/target process are mapped into a primary process, and from there if there are any rules to trigger on the secondary/target process those are executed, but a rule will only execute when the previous rule has completed. This is different to asynchronous execution where the system will execute rules without waiting for the previous rule execution to finish. Within time defined rules, like [Start a process](/platform/rules/workflow/start-a-process/) and [Schedule a rule](/platform/rules/workflow/schedule-a-rule/) there is an option to choose between synchronous/in-series or asynchronous/in-parallel where the latter may be useful for rules without dependency.
+1. **Validation.** If the conditions on a [Validate input](/platform/rules/form-actions/validate-input/) rule apply, execution stops. No ordinary rules run and the form is neither saved nor closed.
+2. **Rules.** When validation passes, order ordinary actions so each result exists before the next action needs it.
+3. **Saving and closing.** The configured save and close actions run last.
 
-![Execute in series option on rules](/images/execute-in-series.jpg)
+Moving an email higher in the list cannot make it run before validation. **Execute in series** on [Start a process](/platform/rules/workflow/start-a-process/) or [Schedule a rule](/platform/rules/workflow/schedule-a-rule/) controls server-side execution. It does not rearrange the rules on your button.
 
 ## Rule order example
 
-For example, you may want a process to send automated emails to a safety manager, where the email includes submitted form data. In this case a **Send email rule** could be attached to a form **Submit** button so an email is sent once the button is clicked. This will result in an automated email to a designated person. To generate a report of the completed form, you can use the **Generate word** **document** **rule** triggered again when the **Submit** button is clicked. In this example the **Generate word document rule** has to be executed <u>before</u> the **Send email rule**, so that the Word document can be generated and then attached to the email. 
+Open a test process in **Administration** > **Designer** with **Administrator** or **Design business process** access. Use a test account that can read a **Supplier Directory** process with **Supplier code** and **Supplier name** fields. Use unique codes and leave one code out of the directory.
 
-The rule order consideration is therefore particularly important when rules are **dependent** on each other - where the output of one rule is the input of another rule.
+| Supplier code | Supplier name |
+| --- | --- |
+| `SUP-001` | Alder Office Demo |
+| `SUP-002` | Birch AV Demo |
 
+On your test form, add two [Text box](/platform/controls/input/textbox/) fields called **Test supplier code** and **Lookup result**. Leave **Lookup result** visible and turn off **Enabled** so a tester cannot type over the result. Attach both rules to **Test supplier code** and leave **Edit conditions** empty on each so they run on the same change.
 
+### 1. Reset the old result
+
+1. Select **Test supplier code** and choose **Add a rule** > **Data** > [Set form field](/platform/rules/data/set-form-field/).
+2. Enter **Reset before supplier lookup** in **Title**.
+3. Under **Field value mapping**, set **Form field to set** to **Lookup result**. In **Value or expression**, type `No supplier matched` as text. Select **OK**.
+
+![Set form field maps the text No supplier matched to Lookup result.](/images/rules-reset-result.jpg)
+
+### 2. Replace the result when a supplier matches
+
+1. Select **Test supplier code** again. Choose **Add a rule** > **Data** > [Find items](/platform/rules/data/find-items/) and enter **Test supplier code match** in **Title**.
+2. Choose **Select data source** and locate **Supplier Directory** under **Kianda** > **Processes**.
+3. Open **Data source filter**. Set **Supplier code** **Equals** **Test supplier code**. Pick the form field on the right so the filter uses the code the buyer entered. Typing the field name would compare every record with that text.
+4. Set **Map results to table** to **No** and **Max rows** to **1** for this single-result example.
+5. Under **Results mapping**, select **Lookup result** on the left and **Supplier name** on the right. Select **OK**.
+
+![Find items filters Supplier code by the Test supplier code field and maps Supplier name into Lookup result.](/images/rules-supplier-filter.jpg)
+
+*The data source filter selects rows. A condition on the rule would decide whether the lookup runs at all.*
 
 ## Changing the rule order of multiple rules
 
-In the example below we will look at changing the rule order of a Send email rule attached to a Submit button. The **Submit**, **Save** and **Close** buttons by default already have **Submit**, **Save** and **Close** process rules attached, in order to allow form shutdown.
+1. Select **Test supplier code** and open **Rules** in the right-hand pane.
+2. Find **Reset before supplier lookup** and **Test supplier code match**. If the lookup is first, drag the reset rule by its title and drop it above the lookup. Wait for the list to settle.
+3. Check that both rules are enabled, save the design and reopen the field to confirm the order.
 
-To change rule order, when the rule is created:
+![The Rules pane shows two enabled rules, with the reset above the supplier lookup.](/images/rules-supplier-order.jpg)
 
-1. Click on the item that has multiple rules attached, for example a **Submit** button. Remember by default Submit buttons in forms will have 'form shutdown' rules, namely **Submit**, **Save** and **Close**.
-2. Click on **Rules** in the right-hand pane, drag the **Send email** rule to the top of the list by clicking on the rule and drag it to the top of the list, before **Submit**, **Save** and **Close** rules. 
+*If the pane shortens a title, select it to check the full name and mapping.*
 
-![img](https://academy.kianda.com/wp-content/uploads/2022/03/ruleorder_frame.png)
+### Test all three changes on one form
 
-The video below shows an example of a **Send email rule** being created and saved. The rule is attached to the **Submit** button. Once the rule is created, by default the new rule goes to the bottom of the list of rules. To move the rule, simply click on it and drag it to where you wish to place it. In this example we want the email sent <u>before</u> any of the shutdown processes like Submit or Save, but after a **Generate Inspection** rule, so the output from that rule can be used in the Send email rule. 
+[Preview the process](/platform/designer/#preview-a-process). Change **Test supplier code**, press **Tab** and wait for each result before entering the next code. Keep the form open throughout. Starting a fresh form would hide the stale-value problem.
 
-<video width="100%" style="width:100%" controls>
-    <source src="/videos/short-rule-order.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+| Enter in order | Expected Lookup result | What this checks |
+| --- | --- | --- |
+| `SUP-001` | Alder Office Demo | A match replaces the reset text. |
+| `SUP-MISSING` | No supplier matched | A lookup with no matching row leaves the reset text in place. |
+| `SUP-002` | Birch AV Demo | The next match replaces the reset text again. |
 
+- **The previous name remains.** Check that the reset runs on every change and writes to the same field as the lookup. A search returning no rows can leave a previous value untouched. An error mapping alone does not handle this case.
+- **Even a known code shows the reset text.** Check that the reset runs first, the code exists, the filter uses the field and the test account can read the directory. The reset text alone cannot tell you whether the search succeeded. On a business form, use a message such as `Supplier could not be verified`.
+- **The order is unclear.** Select **Run** and open the [rule debugger](/troubleshooting/rule-debugger/) with **Enable / Disable Rule debugging**. Use **Resume** to finish any load rules, then change the code. Use **Execute rule** to inspect the reset followed by the lookup. Select **Stop debug** when finished.
 
+### Apply the same principle to email attachments
+
+If a purchase review needs an attachment, put [Generate Word document](/platform/rules/files/generate-word-document/) before [Send email](/platform/rules/communications/send-email/) on the same button. Save the generated file to **Review document**. On the email body toolbar, choose **Attach a file to email** > **Review document** > **Insert attachment**. Check **Attachments** for the generated document. Selecting the template would attach the unfilled source. Check the generated file contains the current request details before testing delivery to an approved test mailbox.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about rule implementation, go to the main [Rules](/platform/rules/) page and then click on the links to the different rule categories.
+[Add conditions](/platform/rules/general/conditions/) to control when a rule applies, [schedule a reminder](/platform/rules/workflow/schedule-a-rule/) or explore other [Rules](/platform/rules/).

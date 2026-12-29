@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259" viewBox="0 0 720 259" role="img" aria-labelledby="title description">
+<title id="title">Which target should you schedule?</title>
+<desc id="description">Selecting the Review actions button targets both rules. To schedule just the email, expand the button and choose Send review reminder.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="257" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="35" y="38" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">TARGET FIELD</text>
+<text x="366" y="38" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">RULES ON THIS FIELD</text>
+<rect x="24" y="92" width="232" height="92" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.5"/>
+<text x="42" y="130" font-size="23" fill="#122E50" font-weight="700" text-anchor="start" >Review actions</text>
+<text x="42" y="158" font-size="18" fill="#425F7C" font-weight="500" text-anchor="start" >Targets both rules</text>
+<path d="M257 138H285Q298 138 298 125V107Q298 94 311 94H344" stroke="#425F7C" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(344 94) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#425F7C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M298 138V175Q298 188 311 188H344" stroke="#00786E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(344 188) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="298" cy="138" r="4.7" fill="#FFFFFF" stroke="#244CB5" stroke-width="2.5"/>
+<rect x="357" y="55" width="339" height="79" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<g transform="translate(387 92) scale(0.72)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#EAF1FF" stroke="#425F7C" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#425F7C" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#425F7C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#425F7C" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="418" y="89" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >Build purchase review</text>
+<text x="418" y="112" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Prepare the document</text>
+<rect x="357" y="149" width="339" height="79" rx="13" fill="#FFFFFF" stroke="#85cdb8" stroke-width="1.4"/>
+<g transform="translate(388 185) scale(1)">
+<rect x="-15" y="-11" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#00786E" stroke-width="2"/>
+<path d="M-14 -9L0 2L14 -9" stroke="#00786E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="418" y="183" font-size="20" fill="#00786E" font-weight="700" text-anchor="start" >Send review reminder</text>
+<text x="418" y="206" font-size="17" fill="#00786E" font-weight="600" text-anchor="start" >Select just this rule</text>
+</g>
+</svg>

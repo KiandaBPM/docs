@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="268" viewBox="0 0 720 268" role="img" aria-labelledby="title description">
+<title id="title">How validation affects a button click</title>
+<desc id="description">With validation enabled, failed validation stops execution. On success, ordinary rules run before saving and closing.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="266" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<rect x="18" y="22" width="186" height="109" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="71" y="33" width="80" height="24" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="111" y="51" font-size="16" fill="#244CB5" font-weight="700" text-anchor="middle" >01</text>
+<text x="111" y="85" font-size="21" fill="#122E50" font-weight="700" text-anchor="middle" >Validation</text>
+<text x="111" y="111" font-size="17" fill="#425F7C" font-weight="500" text-anchor="middle" >Check input</text>
+<rect x="269" y="22" width="186" height="109" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="322" y="33" width="80" height="24" rx="7" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="362" y="51" font-size="16" fill="#00786E" font-weight="700" text-anchor="middle" >02</text>
+<text x="362" y="85" font-size="21" fill="#122E50" font-weight="700" text-anchor="middle" >Rules</text>
+<text x="362" y="111" font-size="17" fill="#425F7C" font-weight="500" text-anchor="middle" >Run actions</text>
+<rect x="510" y="22" width="186" height="109" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="563" y="33" width="80" height="24" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="603" y="51" font-size="16" fill="#244CB5" font-weight="700" text-anchor="middle" >03</text>
+<text x="603" y="85" font-size="21" fill="#122E50" font-weight="700" text-anchor="middle" >Save and close</text>
+<text x="603" y="111" font-size="17" fill="#425F7C" font-weight="500" text-anchor="middle" >Finish the action</text>
+<path d="M205 86H259" stroke="#00786E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(259 86) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="232" y="71" font-size="15" fill="#00786E" font-weight="700" text-anchor="middle" >Pass</text>
+<path d="M456 86H500" stroke="#244CB5" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(500 86) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M111 132V194Q111 207 124 207H206" stroke="#B94421" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(206 207) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#B94421" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="125" y="170" font-size="17" fill="#B94421" font-weight="700" text-anchor="start" >Fail</text>
+<rect x="217" y="162" width="479" height="84" rx="12" fill="#FFF0E8" stroke="#f6c6b7" stroke-width="1"/>
+<g transform="translate(246 204) scale(1)">
+<circle cx="0" cy="0" r="12" fill="#B94421" stroke="none" stroke-width="1"/>
+<path d="M0 -6V1" stroke="#FFFFFF" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="6" r="1.65" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+</g>
+<text x="271" y="197" font-size="21" fill="#B94421" font-weight="700" text-anchor="start" >Stop and correct the input</text>
+<text x="271" y="224" font-size="18" fill="#153554" font-weight="500" text-anchor="start" >Normal rules, saving and closing are skipped.</text>
+</g>
+</svg>
