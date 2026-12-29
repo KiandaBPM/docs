@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Form action rules</title><link>https://docs.kianda.com/platform/rules/form-actions/</link><description>Recent content in Form action rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/form-actions/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Validate input</title><link>https://docs.kianda.com/platform/rules/form-actions/validate-input/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/validate-input/</guid><description>
-&lt;p>The &lt;strong>Validate input&lt;/strong> provides the ability to perform flexible data validation and prevents incorrect data submission. For example, this could be performed on a &lt;strong>Date of Incident&lt;/strong> field, where the validation checks that the date entered is a past date.&lt;/p>
+&lt;p>Use &lt;strong>Validate input&lt;/strong> to stop an action when a value fails a check. Set the &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a> to describe the &lt;strong>invalid&lt;/strong> input. For example, if an incident date must be in the past, show an error when the date is today or later.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can add this rule:&lt;/p>
 &lt;ul>
@@ -7,40 +7,71 @@
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
 &lt;/ul>
+&lt;h3 id="how-validation-affects-rule-execution">How validation affects rule execution&lt;/h3>
+&lt;p>When the user clicks a button with validation enabled, Kianda processes three queues in order.&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Validation queue&lt;/strong> – Kianda checks the validation rules.&lt;/li>
+&lt;li>&lt;strong>Rules queue&lt;/strong> – Kianda runs the normal rules, such as assigning a form or sending an email.&lt;/li>
+&lt;li>&lt;strong>Saving and closing queue&lt;/strong> – Kianda runs the save and close actions.&lt;/li>
+&lt;/ol>
+&lt;p>When the conditions of a &lt;strong>Validate input&lt;/strong> rule are met, Kianda displays the configured message and stops execution. No normal rules run. The form stays open and the action saves no changes.&lt;/p>
+&lt;p>For example, the &lt;strong>Submit&lt;/strong> button below has three rules. If validation fails, &lt;strong>Submit process&lt;/strong>, &lt;strong>Save process&lt;/strong> and &lt;strong>Close&lt;/strong> are all skipped.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/submit-button-rules.jpg" alt="Submit button with Submit process, Save process and Close rules">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To showcase the &lt;strong>Validate input&lt;/strong> rule in action, we will make a validation check on a &lt;strong>Date of Incident&lt;/strong> field to see if the entered date is a past date.&lt;/p>
-&lt;p>To implement the rule:&lt;/p>
+&lt;p>In this example, the user must enter an incident date before today.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
+&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and open a process you can edit. Select the &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date field&lt;/a> called &lt;strong>Date of Incident&lt;/strong>, select &lt;strong>Required&lt;/strong> and save the design.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Validate input&lt;/strong>.&lt;/p>
+&lt;p>Select the &lt;strong>Submit&lt;/strong> button on the form. Look for the pen icon &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button"> and check that &lt;strong>Perform validation&lt;/strong> is enabled under &lt;strong>Field properties&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Field display mode&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
+&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Validate input&lt;/strong>. In the &lt;strong>Title&lt;/strong> field, enter &lt;code>Validate incident date&lt;/code>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit Conditions button"> to add a validation condition. To learn more about conditions go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
+&lt;p>Click &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. Select &lt;strong>Date of Incident&lt;/strong> and choose &lt;strong>Is After Today&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-condition-after-today.jpg" alt="First condition with Is After Today selected for Date of Incident">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Select the field you want the condition check to be performed on. In this example it is the &lt;strong>Date of Incident&lt;/strong> field.&lt;/p>
+&lt;p>Click &lt;strong>Add condition&lt;/strong>. Select &lt;strong>Date of Incident&lt;/strong> again and choose &lt;strong>Is Today&lt;/strong>. Join the two conditions with &lt;strong>Or&lt;/strong> and click &lt;strong>OK&lt;/strong>. The first condition alone would allow today&amp;rsquo;s date.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Select type of validation to be performed. In this example it is the &lt;strong>Is After Today&lt;/strong> validation.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-condition-after-today.jpg" alt="Validate input selection">&lt;/p>
+&lt;p>Under &lt;strong>Error message to display when rule conditions above apply&lt;/strong>, enter &lt;code>Date must be a past date.&lt;/code> Leave &lt;strong>Trigger rules if validation condition apply&lt;/strong> empty for this example.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Validate input&lt;/strong> dialog box, In the &lt;strong>Error message to display when rule conditions above apply&lt;/strong> text box, type in the error message you want to be displayed if validation condition apply.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select a form or field to &lt;strong>Trigger rules if validation condition apply&lt;/strong> so that rules attached to that particular form or field are initiated if the condition(s) set in step 6 apply.&lt;/p>
-&lt;p>For example if the &lt;strong>Submit&lt;/strong> button is selected in this field, all its rules will be executed which means the &lt;strong>Submit process&lt;/strong>, &lt;strong>Save process&lt;/strong> and &lt;strong>Close&lt;/strong> rules will be executed after a condition is met.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/submit-button-rules.jpg" alt="Submit button rules">&lt;/p>
+&lt;p>Click &lt;strong>OK&lt;/strong> and save the design.&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;p>From the example mentioned above, we created a simple &lt;strong>Incident Form&lt;/strong> in which a user needs to select a date of an incident. The image below displays the &lt;strong>Validate input&lt;/strong> rule in action, where the date selected &lt;strong>Is After Today&lt;/strong> therefore the condition is valid and an error message is displayed.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-validate-input-error-message.jpg" alt="Incident form date error message">&lt;/p>
+&lt;h3 id="test-the-validation">Test the validation&lt;/h3>
+&lt;p>Use &lt;strong>Run&lt;/strong> in Designer to preview the process with test data. A successful submission in preview can create a real record. Complete the other required fields so you can check the date in isolation.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Date of Incident&lt;/th>
+&lt;th>Expected result when you click Submit&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Empty&lt;/td>
+&lt;td>The required field check blocks submission.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Today&lt;/td>
+&lt;td>The past-date message appears and execution stops.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Tomorrow&lt;/td>
+&lt;td>The past-date message appears and execution stops.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Yesterday&lt;/td>
+&lt;td>The date passes this check. Other validation rules can still block submission.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-validate-input-error-message.jpg" alt="A future incident date displays the message Date must be a past date">&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -48,7 +79,7 @@
 &lt;p>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button">beside the rule name.&lt;/p>
+&lt;p>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/p>
 &lt;/li>
 &lt;li>
 &lt;p>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/p>
@@ -59,10 +90,10 @@
 &lt;/ol>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
 &lt;ul>
-&lt;li>When validating a field, form or a process, think of conditions. When a condition is met, an action must follow. For example an error message is displayed (&lt;strong>Action&lt;/strong>) when the wrong date is entered (&lt;strong>Condition&lt;/strong>).&lt;/li>
+&lt;li>If the message appears for the wrong dates, use the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Rule debugger&lt;/a> to check the selected field and the two conditions. Check that they are joined with &lt;strong>Or&lt;/strong>. A date cannot be both today and after today.&lt;/li>
 &lt;/ul>
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find our more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
+&lt;p>To find out more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Field Display mode</title><link>https://docs.kianda.com/platform/rules/form-actions/field-display-mode/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/field-display-mode/</guid><description>
 &lt;p>The &lt;strong>Field display mode&lt;/strong> rule temporarily changes the display mode of a field or form creating a temporary form or field display mode. This rule forces the display mode to override the automatically calculated display mode of fields and forms.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
@@ -135,10 +166,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find our more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Submit form</title><link>https://docs.kianda.com/platform/rules/form-actions/submit-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/submit-form/</guid><description>
-&lt;p>The &lt;strong>Submit form&lt;/strong> rule marks the current form as complete and makes it read-only. By default upon submit of a form, the next form in the process is activated.&lt;/p>
-&lt;p>This rule is automatically attached to &lt;strong>Submit&lt;/strong> button which is added to all forms by default.&lt;/p>
+&lt;p>The &lt;strong>Submit form&lt;/strong> rule completes the current form and makes it read-only. By default, the next form in the process becomes active. The default &lt;strong>Submit&lt;/strong> button already includes this rule.&lt;/p>
 &lt;h3 id="when-to-use">When to use&lt;/h3>
-&lt;p>This action is used to submit a form that you are working on, that is the &amp;lsquo;current&amp;rsquo; form.&lt;/p>
+&lt;p>Use &lt;strong>Submit form&lt;/strong> when the user has finished the current stage. To let the user save progress and return to the same stage, use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a>.&lt;/p>
 &lt;p>You can add this rule:&lt;/p>
 &lt;ul>
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
@@ -146,28 +176,44 @@
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To implement the rule:&lt;/p>
+&lt;p>This example uses two forms, &lt;strong>Incident&lt;/strong> followed by &lt;strong>Review&lt;/strong>.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
+&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and open a process you can edit. Select the &lt;strong>Submit&lt;/strong> button on &lt;strong>Incident&lt;/strong> and look for the pen icon &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Field display mode&lt;/strong>.&lt;/p>
+&lt;p>In the right-hand pane, expand &lt;strong>Rules&lt;/strong>. Open the existing &lt;strong>Submit form&lt;/strong> rule. Its &lt;strong>Title&lt;/strong> may be &lt;strong>Submit process&lt;/strong>. If the button has no submission rule, choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Submit form&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Field display mode&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
+&lt;p>Check that the dialog heading ends in &lt;strong>Submit form&lt;/strong>. Enter a descriptive &lt;strong>Title&lt;/strong>. To limit when the rule runs, click &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> and configure the &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
+&lt;p>Under &lt;strong>Set process status&lt;/strong>, choose one of the following options.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Auto (Current form title)&lt;/strong> – When the user submits &lt;strong>Incident&lt;/strong>, &lt;strong>Review&lt;/strong> becomes active and the status changes to &lt;strong>Review&lt;/strong>. When both forms are complete, the status changes to &lt;strong>completed&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Manual&lt;/strong> – Enter the status you want to display in &lt;strong>Status text after submit&lt;/strong>, for example &lt;code>open&lt;/code>.&lt;/li>
+&lt;/ul>
 &lt;/li>
 &lt;li>
-&lt;p>Under Action, &lt;strong>Set process status&lt;/strong> choose from &lt;strong>Auto (Current form title)&lt;/strong> or &lt;strong>Manual&lt;/strong>. If you choose &lt;strong>Manual&lt;/strong> then type in the desired text to appear to users in the &lt;strong>Status text after submit&lt;/strong> field.&lt;/p>
+&lt;p>Click &lt;strong>OK&lt;/strong> and save the design. Submit a test incident and check the &lt;strong>Status&lt;/strong> column for that instance in your dashboard.&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;p>Each process contains an internal status value, this is automatically set to the name of the active form. For example there are two forms in a Incident process, a &lt;strong>Incident form&lt;/strong>, a &lt;strong>Review form&lt;/strong> and the &lt;strong>Auto (Current form title)&lt;/strong> is selected in the &lt;strong>Set process status&lt;/strong> option. When the &lt;strong>Incident form&lt;/strong> is completed and submitted, the internal status will be set to the next active form, in this case the &lt;strong>Review form&lt;/strong>. When all forms are completed and submitted, the internal status is set to &lt;strong>completed&lt;/strong>. The image below shows how the internal status of the process can be reflected in a dashboard to keep track of the current stage of a process.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-submit-form-status.jpg" alt="Submit form read only">&lt;/p>
-&lt;p>We can also set our own value for the internal status by changing the &lt;strong>Set process status&lt;/strong> option to &lt;strong>Manual&lt;/strong>. This will open a textbox field in which you can enter in a custom status after a form is submitted. For example, after submitting the first form, we will set the status to open:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/submit-rule.jpg" alt="Submit form read only">&lt;/p>
+&lt;p>The list below shows the automatic status for an instance awaiting review and two completed instances.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-submit-form-status.jpg" alt="Process list showing Review and completed in the Status column">&lt;/p>
+&lt;p>The following example sets the status to &lt;code>open&lt;/code> manually.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/submit-rule.jpg" alt="Submit form rule with Manual selected and status text set to open">&lt;/p>
+&lt;h3 id="automatic-status-with-multiple-active-forms">Automatic status with multiple active forms&lt;/h3>
+&lt;p>When several forms become active together, &lt;strong>Auto (Current form title)&lt;/strong> uses the title of the &lt;strong>first form in the group&lt;/strong>.&lt;/p>
+&lt;p>For example, a subcontractor onboarding process activates these forms together in the following order.&lt;/p>
+&lt;ol>
+&lt;li>Company Details&lt;/li>
+&lt;li>QEHS&lt;/li>
+&lt;li>Finance&lt;/li>
+&lt;li>Risk&lt;/li>
+&lt;/ol>
+&lt;p>The automatic process status is &lt;strong>Company Details&lt;/strong>. To display a different status, choose &lt;strong>Manual&lt;/strong>.&lt;/p>
+&lt;h3 id="submitting-multiple-forms">Submitting multiple forms&lt;/h3>
+&lt;p>The form&amp;rsquo;s &lt;strong>Submit mode&lt;/strong> controls which forms the user submits. The default is &lt;strong>Only this form&lt;/strong>. To submit all editable forms together, choose &lt;strong>All forms in edit mode&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/designer/forms/display-mode/">Form display modes&lt;/a>.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -186,10 +232,10 @@
 &lt;/ol>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
 &lt;ul>
-&lt;li>You can display the internal status of a process in a list widget on your dashboard. This can help you keep track of the current state the process instance is. For example when the process is complete or which form in the process is currently active.&lt;/li>
+&lt;li>If the next form is active but the dashboard still shows a custom status, check whether &lt;strong>Set process status&lt;/strong> is set to &lt;strong>Manual&lt;/strong>.&lt;/li>
 &lt;/ul>
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find our more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
+&lt;p>To find out more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Save form</title><link>https://docs.kianda.com/platform/rules/form-actions/save-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/save-form/</guid><description>
 &lt;p>The &lt;strong>Save form&lt;/strong> rule saves changes made in a form. This is particularly useful if a user needs to complete a long form, or is offsite, so that initial changes to the form are saved and then all changes can be submitted later on. The rule commits a record in the server.&lt;/p>
 &lt;p>This rule is automatically attached to &lt;strong>Submit&lt;/strong> and &lt;strong>Save&lt;/strong> buttons which are added to forms by default.&lt;/p>
@@ -338,9 +384,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find our more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Delete form</title><link>https://docs.kianda.com/platform/rules/form-actions/delete-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/delete-form/</guid><description>
-&lt;p>The &lt;strong>Delete form&lt;/strong> rule marks a process instance to be deleted. This rule can be used for example for General Data Protection Regulation (GDPR) reasons whereby a process instance with personal data is deleted.&lt;/p>
+&lt;p>The &lt;strong>Delete form&lt;/strong> rule marks the entire &lt;strong>process instance&lt;/strong> for deletion. The &lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a> rule commits the deletion.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule with the &lt;strong>Save form&lt;/strong> rule to commit the deletion request in the server.&lt;/p>
+&lt;p>Use this rule when you want to delete a complete record. If you need to keep part of the record, such as an employee&amp;rsquo;s feedback, do not use &lt;strong>Delete form&lt;/strong> to remove individual fields.&lt;/p>
 &lt;p>You can add this rule:&lt;/p>
 &lt;ul>
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
@@ -348,45 +394,58 @@
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>As mentioned in the example above, we will use this rule to delete personal data for GDPR reasons.&lt;/p>
-&lt;p>To implement the rule:&lt;/p>
 &lt;ol>
-&lt;li>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/li>
-&lt;li>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Delete form&lt;/strong>.&lt;/li>
-&lt;li>In the &lt;strong>Edit rule - Delete form&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>.&lt;/li>
-&lt;li>There is no action on the Delete form rule that can be specified. The internal action of this rule is to delete the process instance if a condition becomes true, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/li>
-&lt;li>To apply a condition to the &lt;strong>Delete form&lt;/strong> rule, in the &lt;strong>Edit rule - Delete form&lt;/strong> dialog box click on &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">.&lt;/li>
+&lt;li>
+&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and open a process you can edit. Select the &lt;strong>Submit&lt;/strong> button on the form and look for the pen icon &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Delete form&lt;/strong> and enter a &lt;strong>Title&lt;/strong> for the rule.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Click &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to specify when the rule should mark the instance for deletion. The rule has no additional action settings. See &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Conditions&lt;/a>.&lt;/p>
+&lt;/li>
 &lt;/ol>
 &lt;h3 id="gdpr-example-use-case">GDPR example use case&lt;/h3>
-&lt;p>In this example we have two forms:&lt;/p>
+&lt;p>This example uses a process with two forms.&lt;/p>
 &lt;ul>
 &lt;li>
-&lt;p>&lt;strong>Personal Information&lt;/strong> form in which some personal data of an employee are being stored.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-form-personal-info.jpg" alt="Personal information form">&lt;/p>
+&lt;p>&lt;strong>Personal Information&lt;/strong> collects the employee&amp;rsquo;s name, email address and phone number.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-form-personal-info.jpg" alt="Personal Information form with contact details">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>&lt;strong>Company feedback&lt;/strong> form in which the employee can give feedback of the company and decide whether to keep personal information in the company system or delete them.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-form-company-feedback.jpg" alt="Company feedback form">&lt;/p>
+&lt;p>&lt;strong>Company feedback&lt;/strong> collects feedback and asks the employee to select &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong> for &lt;strong>Delete personal data for GDPR reasons&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-form-company-feedback.jpg" alt="Company feedback form with a Yes or No choice">&lt;/p>
 &lt;/li>
 &lt;/ul>
-&lt;p>In this example we will add the &lt;strong>Delete form&lt;/strong> rule to the &lt;strong>Submit&lt;/strong> button of the &lt;strong>Company feedback&lt;/strong> form.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Important:&lt;/strong> Both forms belong to the same process instance. Deleting the instance removes the feedback as well as the contact details.&lt;/p>
+&lt;/blockquote>
 &lt;ol>
 &lt;li>
-&lt;p>Follow steps 1 through 5 above to add the rule to a desired field. In this example it is the &lt;strong>Submit&lt;/strong> button in the &lt;strong>Company feedback&lt;/strong> form.&lt;/p>
+&lt;p>Follow the steps above for the &lt;strong>Submit&lt;/strong> button on &lt;strong>Company feedback&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit conditions&lt;/strong> dialog box select a field for the condition check. In this example it is the &lt;strong>Delete personal data for GDPR reasons&lt;/strong> field.&lt;/p>
+&lt;p>In &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>Delete personal data for GDPR reasons&lt;/strong>, choose &lt;strong>Equals&lt;/strong> and enter &lt;code>Yes&lt;/code>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-condition-delete-form.jpg" alt="Condition using Equals and Yes for the deletion choice">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Select desired operator for the condition . In this example it is the &lt;strong>Equals&lt;/strong> operator.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Choose a value for the conditional check. In this example type in &lt;strong>Yes&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-condition-delete-form.jpg" alt="Delete data condition">&lt;/p>
+&lt;p>Click &lt;strong>OK&lt;/strong> to save the condition and &lt;strong>OK&lt;/strong> to save the rule.&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;p>The image below presents deleted process instances. As shown in the &lt;strong>Delete personal data for GDPR reasons&lt;/strong> column, there is no &lt;strong>Yes&lt;/strong> values as all those processes were deleted from the system.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/examples-delete-form-list-widget.jpg" alt="Deleted processes - list widget">&lt;/p>
+&lt;h3 id="check-the-rule-order">Check the rule order&lt;/h3>
+&lt;p>Select the &lt;strong>Submit&lt;/strong> button and expand &lt;strong>Rules&lt;/strong> in the right-hand pane. &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Arrange the rules&lt;/a> in this order, reusing the existing submit, save and close rules.&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Submit form&lt;/strong> – Completes the current form.&lt;/li>
+&lt;li>&lt;strong>Delete form&lt;/strong> – Marks the instance for deletion if the answer is &lt;strong>Yes&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Save form&lt;/strong> – Commits the deletion if the instance was marked. If the answer is &lt;strong>No&lt;/strong>, the instance is saved without a deletion request.&lt;/li>
+&lt;li>&lt;strong>Close form&lt;/strong> – Closes the form.&lt;/li>
+&lt;/ol>
+&lt;p>Save the design. &lt;strong>Delete form&lt;/strong> alone does not commit the deletion.&lt;/p>
+&lt;h3 id="test-the-deletion">Test the deletion&lt;/h3>
+&lt;p>Use two disposable test instances with fictional data. Record their instance IDs before submitting &lt;strong>Company feedback&lt;/strong>. Select &lt;strong>No&lt;/strong> on one and &lt;strong>Yes&lt;/strong> on the other.&lt;/p>
+&lt;p>Verify that the &lt;strong>No&lt;/strong> instance remains in the list. Ask an administrator to check the &lt;strong>Yes&lt;/strong> instance by ID, including in the &lt;a href="https://docs.kianda.com/platform/administration/">Recycle bin&lt;/a>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/examples-delete-form-list-widget.jpg" alt="Five remaining instances with No selected">&lt;/p>
+&lt;p>The screenshot shows five visible records with &lt;strong>No&lt;/strong> selected. Absence from a list does not establish permanent deletion.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -405,8 +464,8 @@
 &lt;/ol>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
 &lt;ul>
-&lt;li>When adding the &lt;strong>Delete form&lt;/strong> rule to a process, make sure to change the rule order of execution of the &lt;strong>Delete form&lt;/strong> to be after &lt;strong>Submit form&lt;/strong>. Remember that you can&amp;rsquo;t submit a deleted form.&lt;/li>
+&lt;li>For developers, the two steps correspond to calling &lt;code>model.deleteRecord()&lt;/code> in Ember.js to mark a record for deletion, then &lt;code>model.save()&lt;/code> to commit it.&lt;/li>
 &lt;/ul>
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find our more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
+&lt;p>To find out more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>

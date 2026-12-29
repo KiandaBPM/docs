@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Validate input | Kianda low-code platform for business process automation</title><meta name=description content="The Validate input provides the ability to perform flexible data validation and prevents incorrect data submission. For example, this could be …">
+<title>Validate input | Kianda low-code platform for business process automation</title><meta name=description content="Use Validate input to stop an action when a value fails a check. Set the conditions to describe the invalid input. For example, if an incident date …">
 <meta property="og:title" content="Validate input">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.34d512f1035a30a93249ded43e481a01.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.89677547cc6342894dc8f5cd52c164aa.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.34d512f1035a30a93249ded43e481a01.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.89677547cc6342894dc8f5cd52c164aa.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -713,9 +713,11 @@
 </div><hr>
 <div class=td-toc><nav id=TableOfContents>
 <ul>
-<li><a href=#when-to-use>When to use</a></li><li><a href=#how-to-get-started>How to get started</a>
+<li><a href=#when-to-use>When to use</a>
 <ul>
-<li><a href=#editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</a></li><li><a href=#user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></a></li><li><a href=#whats-next-idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#how-validation-affects-rule-execution>How validation affects rule execution</a></li></ul></li><li><a href=#how-to-get-started>How to get started</a>
+<ul>
+<li><a href=#test-the-validation>Test the validation</a></li><li><a href=#editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</a></li><li><a href=#user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></a></li><li><a href=#whats-next-idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -728,23 +730,31 @@
 <a href=https://docs.kianda.com/platform/rules/form-actions/validate-input/>Validate input</a>
 </li></ol></nav><div class=td-content>
 <h1>Validate input</h1><header class=article-meta>
-</header><p>The <strong>Validate input</strong> provides the ability to perform flexible data validation and prevents incorrect data submission. For example, this could be performed on a <strong>Date of Incident</strong> field, where the validation checks that the date entered is a past date.</p><h2 id=when-to-use>When to use</h2><p>You can add this rule:</p><ul>
-<li><input checked disabled type=checkbox> to a field</li><li><input checked disabled type=checkbox> to a form</li><li><input checked disabled type=checkbox> to a process (the rule will run on load)</li></ul><h2 id=how-to-get-started>How to get started</h2><p>To showcase the <strong>Validate input</strong> rule in action, we will make a validation check on a <strong>Date of Incident</strong> field to see if the entered date is a past date.</p><p>To implement the rule:</p><ol>
+</header><p>Use <strong>Validate input</strong> to stop an action when a value fails a check. Set the <a href=/platform/rules/general/conditions/>conditions</a> to describe the <strong>invalid</strong> input. For example, if an incident date must be in the past, show an error when the date is today or later.</p><h2 id=when-to-use>When to use</h2><p>You can add this rule:</p><ul>
+<li><input checked disabled type=checkbox> to a field</li><li><input checked disabled type=checkbox> to a form</li><li><input checked disabled type=checkbox> to a process (the rule will run on load)</li></ul><h3 id=how-validation-affects-rule-execution>How validation affects rule execution</h3><p>When the user clicks a button with validation enabled, Kianda processes three queues in order.</p><ol>
+<li><strong>Validation queue</strong> – Kianda checks the validation rules.</li><li><strong>Rules queue</strong> – Kianda runs the normal rules, such as assigning a form or sending an email.</li><li><strong>Saving and closing queue</strong> – Kianda runs the save and close actions.</li></ol><p>When the conditions of a <strong>Validate input</strong> rule are met, Kianda displays the configured message and stops execution. No normal rules run. The form stays open and the action saves no changes.</p><p>For example, the <strong>Submit</strong> button below has three rules. If validation fails, <strong>Submit process</strong>, <strong>Save process</strong> and <strong>Close</strong> are all skipped.</p><p><img src=/images/submit-button-rules.jpg alt="Submit button with Submit process, Save process and Close rules"></p><h2 id=how-to-get-started>How to get started</h2><p>In this example, the user must enter an incident date before today.</p><ol>
 <li>
-<p>Click on an existing process by going to <strong>Administration</strong> > <strong>Designer</strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in <strong>edit mode</strong> so you can see the Edit/pen button, <strong>Pen</strong> button <img src=/images/penicon.png alt="Pen button">.</p></li><li>
-<p>Click on <strong>Add a rule</strong> > <strong>Form actions</strong> > <strong>Validate input</strong>.</p></li><li>
-<p>In the <strong>Edit rule - Field display mode</strong> dialog box, give the rule a title in the <strong>Title</strong> field.</p></li><li>
-<p>Click on <strong>Edit conditions</strong> <img src=/images/editconditions.png alt="Edit Conditions button"> to add a validation condition. To learn more about conditions go to <a href=/platform/rules/general/add-conditions/>Conditions</a>.</p></li><li>
-<p>Select the field you want the condition check to be performed on. In this example it is the <strong>Date of Incident</strong> field.</p></li><li>
-<p>Select type of validation to be performed. In this example it is the <strong>Is After Today</strong> validation.</p><p><img src=/images/examples-condition-after-today.jpg alt="Validate input selection"></p></li><li>
-<p>In the <strong>Edit rule - Validate input</strong> dialog box, In the <strong>Error message to display when rule conditions above apply</strong> text box, type in the error message you want to be displayed if validation condition apply.</p></li><li>
-<p>Select a form or field to <strong>Trigger rules if validation condition apply</strong> so that rules attached to that particular form or field are initiated if the condition(s) set in step 6 apply.</p><p>For example if the <strong>Submit</strong> button is selected in this field, all its rules will be executed which means the <strong>Submit process</strong>, <strong>Save process</strong> and <strong>Close</strong> rules will be executed after a condition is met.</p><p><img src=/images/submit-button-rules.jpg alt="Submit button rules"></p></li></ol><p>From the example mentioned above, we created a simple <strong>Incident Form</strong> in which a user needs to select a date of an incident. The image below displays the <strong>Validate input</strong> rule in action, where the date selected <strong>Is After Today</strong> therefore the condition is valid and an error message is displayed.</p><p><img src=/images/examples-validate-input-error-message.jpg alt="Incident form date error message"></p><h3 id=editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</h3><p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under <strong>Rules</strong>, there are a number of options available to you.</p><ol>
+<p>Go to <strong>Administration</strong> > <strong>Designer</strong> and open a process you can edit. Select the <a href=/platform/controls/input/date/>Date field</a> called <strong>Date of Incident</strong>, select <strong>Required</strong> and save the design.</p></li><li>
+<p>Select the <strong>Submit</strong> button on the form. Look for the pen icon <img src=/images/penicon.png alt="Pen button"> and check that <strong>Perform validation</strong> is enabled under <strong>Field properties</strong>.</p></li><li>
+<p>Choose <strong>Add a rule</strong> > <strong>Form actions</strong> > <strong>Validate input</strong>. In the <strong>Title</strong> field, enter <code>Validate incident date</code>.</p></li><li>
+<p>Click <strong>Edit conditions</strong> <img src=/images/editconditions.png alt="Edit conditions button">. Select <strong>Date of Incident</strong> and choose <strong>Is After Today</strong>.</p><p><img src=/images/examples-condition-after-today.jpg alt="First condition with Is After Today selected for Date of Incident"></p></li><li>
+<p>Click <strong>Add condition</strong>. Select <strong>Date of Incident</strong> again and choose <strong>Is Today</strong>. Join the two conditions with <strong>Or</strong> and click <strong>OK</strong>. The first condition alone would allow today&rsquo;s date.</p></li><li>
+<p>Under <strong>Error message to display when rule conditions above apply</strong>, enter <code>Date must be a past date.</code> Leave <strong>Trigger rules if validation condition apply</strong> empty for this example.</p></li><li>
+<p>Click <strong>OK</strong> and save the design.</p></li></ol><h3 id=test-the-validation>Test the validation</h3><p>Use <strong>Run</strong> in Designer to preview the process with test data. A successful submission in preview can create a real record. Complete the other required fields so you can check the date in isolation.</p><table>
+<thead>
+<tr>
+<th>Date of Incident</th><th>Expected result when you click Submit</th></tr></thead><tbody>
+<tr>
+<td>Empty</td><td>The required field check blocks submission.</td></tr><tr>
+<td>Today</td><td>The past-date message appears and execution stops.</td></tr><tr>
+<td>Tomorrow</td><td>The past-date message appears and execution stops.</td></tr><tr>
+<td>Yesterday</td><td>The date passes this check. Other validation rules can still block submission.</td></tr></tbody></table><p><img src=/images/examples-validate-input-error-message.jpg alt="A future incident date displays the message Date must be a past date"></p><h3 id=editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</h3><p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under <strong>Rules</strong>, there are a number of options available to you.</p><ol>
 <li>
 <p>To <strong>disable</strong> a rule click the slider across beside the rule name.</p></li><li>
-<p>To <strong>copy</strong> a rule, click on the <strong>Duplicate</strong> button <img src=/images/duplicate-button.jpg alt="Duplicate button">beside the rule name.</p></li><li>
+<p>To <strong>copy</strong> a rule, click on the <strong>Duplicate</strong> button <img src=/images/duplicate-button.jpg alt="Duplicate button"> beside the rule name.</p></li><li>
 <p>To <strong>delete</strong> a rule, click on the <strong>Bin/Trash</strong> button <img src=/images/bin.png alt="Bin/Trash button">.</p></li><li>
 <p>To <strong>view</strong> a rule, click on the <strong>rule name</strong> to open the <strong>Edit rule</strong> dialog box.</p></li></ol><h3 id=user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></h3><ul>
-<li>When validating a field, form or a process, think of conditions. When a condition is met, an action must follow. For example an error message is displayed (<strong>Action</strong>) when the wrong date is entered (<strong>Condition</strong>).</li></ul><h3 id=whats-next-idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>To find our more about other form action rules go to <a href=/platform/rules/form-actions/>Form Action rules</a>.</p><p>To find out more about other rules go to <a href=/platform/rules/>Rules</a>.</p><div class=section-index>
+<li>If the message appears for the wrong dates, use the <a href=/troubleshooting/rule-debugger/>Rule debugger</a> to check the selected field and the two conditions. Check that they are joined with <strong>Or</strong>. A date cannot be both today and after today.</li></ul><h3 id=whats-next-idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>To find out more about other form action rules go to <a href=/platform/rules/form-actions/>Form Action rules</a>.</p><p>To find out more about other rules go to <a href=/platform/rules/>Rules</a>.</p><div class=section-index>
 </div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 </li><li>
