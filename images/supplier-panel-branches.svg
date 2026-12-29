@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" aria-labelledby="title description">
+<title id="title">Visibility of Supplier details</title>
+<desc id="description">If Supplier is not blank, show Supplier details. Otherwise hide the same panel.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="234" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<path d="M231 118H255 Q268 118 268 105V78 Q268 65 281 65H405" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(405 65) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M268 118 V158 Q268 171 281 171H405" stroke="#425F7C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(405 171) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#425F7C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="268" cy="118" r="5" fill="#FFFFFF" stroke="#425F7C" stroke-width="2.2"/>
+<rect x="22" y="51" width="210" height="134" rx="14" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.6"/>
+<g transform="translate(59 95) scale(1)">
+<rect x="-19" y="-18" width="38" height="36" rx="5" fill="#FFFFFF" stroke="#244CB5" stroke-width="2.2"/>
+<circle cx="-10" cy="-9" r="2" fill="#244CB5" stroke="none" stroke-width="1"/>
+<path d="M-3 -9H10" stroke="#244CB5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-10" cy="0" r="2" fill="#244CB5" stroke="none" stroke-width="1"/>
+<path d="M-3 0H10" stroke="#244CB5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-10" cy="9" r="2" fill="#244CB5" stroke="none" stroke-width="1"/>
+<path d="M-3 9H10" stroke="#244CB5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="17" cy="14" r="9" fill="#00786E" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M12 14l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="100" font-size="24" fill="#122E50" font-weight="700" text-anchor="start" >Supplier</text>
+<rect x="41" y="132" width="172" height="35" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="127" y="156" font-size="20" fill="#244CB5" font-weight="700" text-anchor="middle" >Not blank</text>
+<text x="335" y="51" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >Yes</text>
+<text x="335" y="157" font-size="18" fill="#425F7C" font-weight="700" text-anchor="middle" >Otherwise</text>
+<rect x="419" y="22" width="279" height="86" rx="13" fill="#FFFFFF" stroke="#9ACFC3" stroke-width="1.5"/>
+<circle cx="458" cy="65" r="25" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<g transform="translate(458 65) scale(1)">
+<path d="M-16 0 Q0 -22 16 0 Q0 22 -16 0Z" stroke="#00786E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="0" r="4.7" fill="#00786E" stroke="none" stroke-width="1"/>
+</g>
+<text x="499" y="62" font-size="23" fill="#00786E" font-weight="700" text-anchor="start" >Show</text>
+<text x="499" y="87" font-size="18" fill="#153554" font-weight="500" text-anchor="start" >Supplier details</text>
+<rect x="419" y="128" width="279" height="86" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.5"/>
+<circle cx="458" cy="171" r="25" fill="#EBF0F6" stroke="none" stroke-width="1"/>
+<g transform="translate(458 171) scale(1)">
+<path d="M-16 0 Q0 -22 16 0 Q0 22 -16 0Z" stroke="#425F7C" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="0" r="4.7" fill="#425F7C" stroke="none" stroke-width="1"/>
+<path d="M-13 -13L13 13" stroke="#EBF0F6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-13 -13L13 13" stroke="#425F7C" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="499" y="168" font-size="23" fill="#153554" font-weight="700" text-anchor="start" >Hide</text>
+<text x="499" y="193" font-size="18" fill="#153554" font-weight="500" text-anchor="start" >Supplier details</text>
+</g>
+</svg>
