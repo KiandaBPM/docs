@@ -6,110 +6,84 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-Use the **Hide or Disable** rule to hide, disable, show or enable a field or a component in a Kianda form. This rule is very useful if you want different parts of a form, a complete form or multiple forms, to appear or hide based on how the form user completes the form.  
+Keep a purchase request short by showing **Supplier details** only after someone selects a **Supplier**. Clear the selection and the details disappear again. The **Supplier** list stays visible throughout.
 
-There are seven possible actions within this rule that can be applied to fields or forms:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/supplier-panel.gif">
+  <img src="/images/supplier-panel-still.jpg" alt="Selecting Birch AV Demo reveals Supplier details below the list. Clearing Supplier hides the panel again." style="max-width:100%;height:auto">
+</picture>
 
-- **Hide** from the user (not visible)
-- **Show** to the user (visible)
-- **Disable** for the user (not enabled)
-- **Enable** for the user (enabled)
-- **Toggle visible:** toggle between visible and not visible
-- **Toggle enable**: toggle between enabled and not enabled
-- **Hide and clear**: hide from the user (not visible) and clear the contents
-
-
+*Purchase request preview. A separate lookup supplies the code and payment terms.* [Replay the GIF](/images/supplier-panel.gif) · [View the still](/images/supplier-panel-still.jpg)
 
 ## When to use
 
-You can add this rule:
-- [x] to a field
+Use **Hide or disable** to change what someone can see or edit. You can apply an action to a field, a panel or a form.
 
-- [x] to a form 
+| What you want to do | Action |
+| --- | --- |
+| Change visibility | **Show** or **Hide** |
+| Keep a value visible but prevent editing, or allow editing again | **Disable** or **Enable** |
+| Reverse the current state each time the rule runs | **Toggle visible** or **Toggle enable** |
+| Hide the target and discard its contents | **Hide and clear** |
 
-- [x] to a process (the rule will run on load)
-
-  
+Use **Show** and **Hide** for the supplier list. A toggle would reverse the panel's visibility when someone switches from one supplier to another. Reserve **Hide and clear** for values you intend to discard.
 
 ## How to get started
 
-The following steps illustrate a scenario to **hide** and **show** fields. The same steps can be applied to enable, disable, toggle enable and so on. To dynamically hide a field:
+Go to **Administration** > **Designer** as an **Administrator** or a user with **Design business process** access. Open a test design you can edit.
 
-1. If you have the role **Administrator** or **Design business process**, go to **Administration** > **Designer**, open an existing process or create a new process and decide which form or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Set up the form
 
-2. Click on **Add a rule** > **Workflow** > **Hide or Disable**. 
+1. On a **Purchase request** form, add a [List](/platform/controls/input/list/) called **Supplier**. Leave it blank initially and give it two test choices.
+2. Below the list, add a [Panel](/platform/controls/layout/panel/) called **Supplier details**. Turn on **Show title** and turn off **Visible** so the panel starts hidden.
+3. Put **Supplier code** and **Payment terms** [text boxes](/platform/controls/input/textbox/) inside the panel. Keep **Supplier** outside it so users can make the first selection.
 
-3. In the **Edit rule - Hide or Disable** dialog box, give the rule a title in the **Title** field.
+You can test visibility with empty text boxes. If a lookup will fill them, turn off **Enabled** on each text box to keep the results read-only.
 
-   ![Edit rule - Hide or Disable dialog box](/images/hide-or-disable.jpg)
+### Show and hide the same panel
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
+![When Supplier is not blank, show Supplier details. Otherwise hide Supplier details.](/images/supplier-panel-branches.svg)
 
-5. Under **Action** create one or more actions for the rule by clicking on the **empty field** to add a form or form field, and then choose an option from the action drop-down list, choosing from **Hide**, **Show**, **Disable**, **Enable**, **Toggle visible**, **Toggle enable**, or **Hide and clear**, see [Introduction](#introduction) for an explanation of each action.
+1. Select the **Supplier** list. This is the field that changes and triggers the rule.
+2. Select **Add a rule** > **Workflow** > **Hide or disable**. Enter **Show supplier details when selected** as the **Title**.
+3. Select **Edit conditions** and **Add a conditions group**. Choose **Purchase request** > **Supplier**, select **Not blank** and confirm with **OK**.
+4. Under **Action**, select **Purchase request** > **Supplier details** and choose **Show**. Select the panel name itself. The adjacent **Add** link in the field picker creates a field.
+5. Select **Add otherwise action**. If the section is empty, select **Add**. Choose the same **Supplier details** panel and select **Hide**.
+6. Select **OK** and save the design. Reopen the rule on **Supplier** to check both actions.
 
-   ![Hide or disable example - Hide or show](/images/hide-example.jpg)
+![Hide or disable attached to Supplier with Show and Hide targeting the same Supplier details panel](/images/hide-or-disable-supplier.jpg)
 
-   For example in the image above, a **Feedback** field will be hidden, using **Hide**, based on a condition, when a field **Management decision** equals a value **'Yes'**.
+*Check the two target names first. Only the action changes between the rows.*
 
-6. To add more actions, click on **Add**. At any time remove an action by clicking on the **Bin/Trash** icon ![Bin/Trash button](/images/bin.png) beside the name of the action.
+To change several targets, select **Add** in the relevant section. The bin icon removes one action. **Remove otherwise action** removes the alternative branch. Use **Close** to leave the dialog without applying your edits.
 
-7. Just like an 'if..else' statement, you can add alternative/elsewise actions, based on different conditions by clicking on **Add otherwise action**.
+### Test the selection and reset
 
-   ![Hide or show example](/images/hide-or-show-example.jpg)
+[Preview the process](/platform/designer/#preview-a-process) with test data. You can check all four states without submitting the request.
 
-   In the example above, **Signature** and **Training materials** field will show and a **Feedback** field will hide, while a **Management decision** field has a value of **Yes**, otherwise the shown fields will hide, while the **Feedback** field shows **No**. The result is a dynamic form that will reveal particular fields based on user input for the Management decision field. 
+| Try this | Expected result |
+| --- | --- |
+| Open a new request with no supplier | The list is visible and the panel is hidden. |
+| Select a supplier | The panel appears. |
+| Select a different supplier | The panel stays visible. |
+| Clear the selection | The panel disappears and the list stays visible. |
 
-8. To remove the otherwise action(s), click on the **Remove otherwise action** fields.
+### Troubleshooting
 
-9. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
-10. If the rule is attached to a field within a form, a rule notification will appear within the form design, for example a rule is applied to the field **Management decision** as shown in the image below.
-
-    ![Rule on a form field](/images/rule-in-form-example.jpg)
-
-11. When you click on the field or form that has the rule attached, the rule will appear in the right-hand pane under **Rules**. 
-
-    ![Hide or disable rule example](/images/hide-or-show-rule.jpg)
-
-    The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.
-
-
+- **The list is missing.** Check that it sits outside the hidden panel. If the panel never opens, check that the rule is attached to **Supplier**.
+- **The panel stays open after clearing the list.** Check the **Not blank** [condition](/platform/rules/general/conditions/) and the **Hide** action in the otherwise section.
+- **The previous supplier's details reappear.** Visibility and data are separate. If you use a lookup, first clear the old fields on every supplier change with [Set form field](/platform/rules/data/set-form-field/). Then show or hide the panel and run [Find items](/platform/rules/data/find-items/) only for a non-blank selection.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule, click the slider across beside the rule name. 
-
-   ![Disable a rule](/images/disable-rule.jpg)
-
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name. 
-
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
-
-
+Select **Supplier** and find the rule under **Rules** on the right. Select its title to edit it, use the slider to disable it, or select **Duplicate** or the bin icon to copy or delete it. See [Working with rules](/platform/rules/general/#working-with-rules).
 
 ### User tip ![Target icon](/images/05.png)
 
-Note, it is not necessary to add a condition to the rule.  In this case the rule will be triggered automatically:  
-- if the rule is applied to a *field*, then the rule will be triggered when the user enters a value in that field.  
-- if the rule is applied to a *button*, then the rule will be triggered when the user clicks the button.
-- if the rule is applied to a *form*, then the rule will be triggered when the form is submitted.
-- if the rule is applied to a *process*, then the rule will be triggered on load, that is when the process is initiated.
+Choose the trigger to match when the form must change. A field rule responds to a value change, a button rule to a click, a form rule to submission and a process rule to loading. If saved requests can reopen with a supplier already selected, test that path too. Use a process rule to set the initial visibility if needed.
 
-If a rule causes a mandatory field to be hidden or disabled, this will not stop the form from being submitted.
-
-
+A hidden or disabled field's **Required** setting alone does not block submission. Check any separate [Validate input](/platform/rules/form-actions/validate-input/) conditions that refer to it.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about other workflow rules go to [Workflow](/platform/rules/workflow/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
-
-
+[Make Supplier required for requests of €1,000 or more](/platform/rules/workflow/make-required/) or explore other [Workflow rules](/platform/rules/workflow/).

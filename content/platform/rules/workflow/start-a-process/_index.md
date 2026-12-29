@@ -6,200 +6,136 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Start a process** rule allows you to dynamically **start a new instance** of a different process, or a new instance of the same process, or **updates an existing process instance** from a chosen process. 
+A buyer selects a supplier on a purchase request. How do you bring that supplier's payment terms into the request without creating a second supplier?
 
-For example if we have an 'Onboarding' process, our **primary process** that involves many different tasks like generating documentation, and sending out emails to managers, HR and new trainers, we could have a **secondary process** called 'Send email process' which sends out these automated emails for a new user once the 'Onboarding process'  starts. You can **transfer field data** from the Onboarding process to the new process instance for 'Send email process'. You can also **update the secondary process instance**, once you have the **ID** for the process instance, see step 5 below in [How to get started].
+Use **Start a process** with **Lookup existing process?** set to **Yes**. Identify the supplier record by its **Process ID** and use **On success mapping** to bring the terms back. To register a new supplier instead, [start a new instance](#create-a-new-supplier-and-keep-its-id).
 
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/supplier-lookup.gif">
+  <img src="/images/supplier-lookup-still.png" alt="The request uses the supplier's Process ID to find the record. On success mapping returns 14 days to the request." style="max-width:100%;height:auto">
+</picture>
 
+*Illustrated lookup. In this example the supplier's payment terms are 14 days.* [Replay the GIF](/images/supplier-lookup.gif) · [View the still](/images/supplier-lookup-still.png)
 
-## When to use 
+## When to use
 
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+The **process design** is the template, such as **Supplier Directory**. An **instance** is one record created from that template. The target can be another design or the same design as the current process.
 
+| Goal | Lookup existing process? | What you need |
+| --- | --- | --- |
+| Read an existing supplier's terms | **Yes** | The supplier's Process ID and a return mapping |
+| Update an existing supplier | **Yes** | The supplier's Process ID, the changes to send and a way to save them in the target |
+| Register a new supplier | **No** | The new supplier's details and a field to receive the new ID if you need it later |
 
+Choose the trigger carefully. A field rule can run when a selection changes, a button rule on a click, a form rule on submission and a process rule on load. For creation, use a deliberate action such as a **Register supplier** button. Consider what a second click or a reopened request would do.
 
 ## Before getting started
 
-In advance of using the this rule, in your process you need to have created at least one or more forms as well as creating:
+Use **Administration** > **Designer** with **Administrator** or **Design business process** access. Work in a test design you can edit. Confirm that the intended users can access the target records and have permission for the operation.
 
-- **Two processes**, one process that acts as your primary process, that then triggers a secondary process also called your **target process**.
+For the lookup example, prepare two processes.
 
-- A **text box** field which can be hidden, to hold your **target process ID** if you wish **to update an existing process**. To learn more about text box field go to [Text box control](/platform/controls/input/textbox/).
+- **Supplier Directory** has a **Supplier record** form with **Supplier name** and **Payment terms** inside **Supplier details**. Prepare two test records with different terms.
+- **Purchase Request Approval** has a **Purchase request** form with a **Supplier** [List](/platform/controls/input/list/) and a **Payment terms** [text box](/platform/controls/input/textbox/) inside **Supplier details**. Leave the list outside the panel. Keep the receiving field visible while testing.
 
-- **Predefined partners** must be set up in the [Invite partners](/platform/b2b-portals/partner-profile/) section of Kianda if you wish to execute rules related to partner processes. **Process security must be enabled** in the target process to allow your process to interact with it. Go to [Process security](/security/process-level-security/#process-security-settings) to see where this checkbox is.
+If you already use [Find items](/platform/rules/data/find-items/) to fill **Payment terms**, test this example separately. Two rules writing to the same field can mask a mapping error.
 
-   
+### Show a name and store an ID
+
+Configure the **Supplier** list in the purchase request.
+
+| Setting | Selection |
+| --- | --- |
+| List source | **Data source** > **Datasource** > **Kianda** > **Processes** > **Supplier Directory** |
+| Display field | **Supplier record** > **Supplier details** > **Supplier name** |
+| Value field | **Common fields** > **Process ID** |
+
+The buyer sees a name. The rule receives the selected record's ID. In the [instance common fields reference](/platform/designer/#instance-common-fields), this ID is listed as **ID**. **Process Name** identifies the design and **Unique ID** is a separate field.
 
 ## How to get started
 
-To dynamically start a new process:
+### Read the selected supplier's payment terms
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item for example the **Submit** button so that it is in **edit mode** so you can see the Edit/pen button,  **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Supplier** on the purchase request, then **Add a rule** > **Workflow** > **Start a process**.
+2. Enter **Read payment terms from the supplier record** as the **Title**.
+3. Select **Edit conditions** and set **Purchase request** > **Supplier** to **Not blank**. Select **OK**.
+4. If **Process source** appears, choose **Own process**. Under **Select a process design**, choose **Supplier Directory**.
+5. Set **Lookup existing process?** to **Yes**. In the field picker that appears, select **Purchase request** > **Supplier**. Although the prompt says *target process name*, this field must contain the selected instance's **Process ID**.
+6. Leave **Input mapping** and **Table mapping** empty. Expand **On success mapping** and select **Add mapping**.
+7. On the **left**, select **Payment terms** in the purchase request. On the **right**, select **Payment terms** in the supplier record. Check the process names above the two columns.
+8. Set **Trigger rules in target instance?** to **No**. Select **OK** and save the design. To leave without applying the rule, select **Close**.
 
-2. Click on **Add a rule** > **Workflow** > **Start a process**. 
+![Start a process attached to Supplier with Supplier Directory selected, lookup set to Yes and Payment terms mapped from the directory on the right to the request on the left](/images/start-process-supplier-lookup.jpg)
 
-3. In the **Edit rule - Start process** dialog box, give the rule a title in the **Title** field.
+*Configuration example. The green arrow points left, towards the field that receives the result.*
 
-   ![Start a process rule](/images/start-a-process.jpg)
+### Check the lookup
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
+[Preview the request](/platform/designer/#preview-a-process) with test records. Select a supplier with terms of **14 days**, then one with **30 days**. Check **Payment terms** after each selection and confirm that the directory still contains the original records.
 
-5. Under **Action** create one or more actions for the rule starting with choosing the **Process source** for the secondary/target process. Choose from **Own process** or **Partner process**. 
+Clear the selection too. The **Not blank** condition skips the lookup when the list is empty. To prevent old terms from remaining, add [Set form field](/platform/rules/data/set-form-field/) **before** the lookup on **Supplier**. Clear **Payment terms** on every supplier change, including a change to blank. Repeat the test.
 
-   - If you choose **Own process** then choose from a list of processes already created in the system under **Select a process design** using the drop-down list, or start to type in the name of a process and the list will autofill as shown below.
+### Create a new supplier and keep its ID
 
-     ![Select process design](/images/select-process-design.jpg)
+For this separate example, add **Proposed supplier** and **New supplier ID** text boxes and a **Register supplier** button to the request.
 
-   - If you choose **Partner process** then choose from a list of predefined partners under **Select a process design**. Click on the drop-down list to add **Partners**. To read more about how to define partners in Kianda go to [Invite partners](/platform/b2b-portals/partner-profile/) section of Kianda. Note, the partner organisation **must have enabled process security** to allow your process to interact with the target process, go to [Process security](/security/process-level-security/#process-security-settings) to see where this checkbox is.
+![Input mapping sends Proposed supplier to Supplier name. On success mapping returns the new supplier's Process ID to New supplier ID.](/images/process-mapping-directions.svg)
 
-     ![Partner process](/images/partner-process-start-process.jpg)
-     
-     - When the design is chosen, other options will appear in the **Edit rule** dialog box, the **Lookup existing process** option appears, where you can choose **Yes** or **No**. 
-     
-       ![Lookup existing process option Yes](/images/lookup-existing-process-yes.jpg)
-     
-       - If you choose **No** then that means you are creating a **new process instance** from that process design.
-       - If you choose **Yes** then that means you are **updating an existing process instance** and you must provide a field containing the target process name. You will also need to **provide** for the existing process instance. This can be done using the [**On success mapping**](#on-success-mapping) section, see below.
+1. Select **Register supplier** and add a **Start a process** rule. Choose **Supplier Directory** and set **Lookup existing process?** to **No**.
+2. Under [Input mapping](#input-mapping), send **Proposed supplier** to **Supplier name**. Include any other values the target needs.
+3. Under [On success mapping](#on-success-mapping), select **New supplier ID** on the left and **Common fields** > **Process ID** on the right.
+4. Check [which target rules save the supplier](#trigger-rules-in-the-target) before running the example. Confirm the rule with **OK** and save the design.
+5. In an isolated test, register one supplier. Check that the returned ID matches the new directory record. Save and reopen the request to check that it retains the ID.
 
-6. An [Input mapping](#input-mapping) section allows you to map values for fields from the primary process to the secondary/target process fields, read more below.
-
-7. A [Table mapping](#table-mapping) section allows you to map values from a table(s) in the primary process to the secondary/target process table(s), see below.
-
-8. Use [On success mapping](#on-success-mapping) to retrieve values from the secondary process, showing success in process execution. Click on the link to read more.
-
-   ![Edit rule dialog box options](/images/lookup-existing-process.jpg)
-
-   
-
-9. The remaining options in the **Edit rule** dialog box are explained below.
-
-10. Click **OK** when you are finished editing the dialog box, or **Close** at any time to exit the dialog box.
-
-
+For a later update, use a separate rule with **Lookup existing process?** set to **Yes** and select **New supplier ID** as the lookup field. Map only the values you want to change. Reopen the target and confirm that the same record changed.
 
 ### Input mapping
 
-For Input mapping you can map field values from one process to another. For example in an 'Onboarding HR process', if a user fills out their name in a **Name** field, then that name/value will be mapped to a field in a form in the secondary/target process 'Send email process' called **New request Name** as shown in the example below. Your forms must already have precreated fields to capture the values from process or user input.
-
-![Input mapping example](/images/input-mapping-example.jpg)
-
-To use **Input mapping,** click on the blue bar for **Input mapping**:
-
-1. The process names will automatically appear in the left and right columns once a process design is selected from the drop-down list, see step 5 in [How to get started](#how-to-get-started) above. Within each field, choose a **form** and **then a field** that you would like to map the values from one process to another. Alternatively, you can **type in text** to pass from the primary process to a field in the secondary process.
-
-2. Click on the **Bin/Trash** button ![Bin button](/images/binicon.png) to delete a mapping.
-
-3. Click on the **Add mapping** button ![Add mapping button](/images/add-mapping-button.jpg) to add further mappings from the secondary/target process to the primary process. Ensure that form fields are already precreated to hold these values.
-
-   
+Send individual values **from the current process to the target**. Select **Add mapping**, choose a form field or enter text on the left, then choose the target field on the right. Repeat for each value. The bin icon removes one mapping.
 
 ### Table mapping
 
-If you use a **table** in your process you can map fields from a table in one process to another in a similar way to the fields in [Input mapping](#input-mapping), but this section includes additional parameters to give you a range of options. 
+Use this section when both processes have a table. For example, copy line items from a request to an order.
 
-To use table mapping, you must already have tables created in your primary and secondary processes. Then click on the blue bar for **Table mapping**:
+1. Select **Add table mapping**. Choose the source table on the left and the target table on the right.
+2. Select the **ellipsis** to open **Table mappings**. Choose **Copy rows** to copy data or **Update rows** to change rows in the target.
+3. Use **Copy row conditions** or **Update row conditions** to [limit the rows affected](/platform/rules/general/conditions/). Test with one row that meets the conditions and one that does not.
+4. Under **Column mapping**, pair each **Field or text** with a column under **To table**. For example, map **Qty** to **Quantity**. If you use the lightning bolt to fill in names, check every pair before confirming.
 
-1. The process names will automatically appear in the left and right columns once a process design is selected from the drop-down list, see step 5 in [How to get started](#how-to-get-started) above. 
-
-   ![Table mapping example within Start a Process rule](/images/table-mapping-example.jpg)
-
-2. Click on **Add table mapping** to and add input and output tables for each process. Click on a form and then a table of choice.
-
-   ![Table mapping adding tables](/images/table-mapping-adding-tables.jpg)
-
-3. Click on the **ellipsis** button ![Ellipsis button](/images/ellipsis-button.jpg) to open the **Table mappings** dialog box.
-
-   ![Table mappings dialog box](/images/table-mappings-dialog-box.jpg)
-
-   Options within this dialog box are:
-
-   - **Operation** - choose from:
-
-     - **Copy rows** which allows you to copy row data from one process to another. You can also add conditions to the copying process by clicking on **Copy row conditions** to allow you to have conditions on which rows are copied over to the target process. We can add fields or text to the conditions. Click on [Conditions](/platform/rules/general/add-conditions/) to read more about conditions in Kianda.
-
-       If you click on the **Action** button ![Action button](/images/action-button.jpg) then column titles from the primary and secondary processes are automatically listed under **Column mapping** as shown below, where **Need** and **Reason** are column headings in the table in the primary process and **Customer need** and **Reason given** are column headings in the table in the secondary/target process. In the example below, a condition has been set so that if **Need** equals the text 'Broadband connection' then the values input into the columns listed will be copied over.
-
-       ![Table mappings example](/images/table-mappings-example.jpg)
-
-     - **Update rows** - if you choose **Update rows** then contents of the target process table will be updated. Similar to copy rows, an **Update row conditions** button appears allowing you to set conditions for what content is updated. As with **Copy row conditions** you can set [conditions](/platform/rules/general/add-conditions/) to control how values are mapped from one process to another.
-     
-       An **Action** button ![Action button](/images/action-button.jpg) is available beside **Column mapping** to allow you to autofill field names from processes under **Field or text** and **To table** fields.
-
-4. Click on the **Bin/Trash** button ![Bin button](/images/binicon.png) to delete a mapping.
-
-5. Click on the **Add table mapping** button to add more tables. 
-
-
+Use **Add table mapping** for another table or the bin icon to remove a mapping.
 
 ### On success mapping
 
-If you wish to **update an existing process instance** you can use mapping within the **On success mapping** section to retrieve the **Process ID** of that process instance, and then trigger rules in the target process instance. A **text box** field within the form can be created to hold the Process ID value, see [Before getting started](#before-getting-started). The ID for the existing process instance, is one of the [Common fields](/platform/application-designer/process/common-fields/) that can be pulled from the system. 
+Bring values **from the target back to the current process**. Select **Add mapping**. Choose the receiving field on the left and the target field or text on the right. Use the bin icon to remove a pair. See [Success/Error Mapping](/platform/rules/general/mappings/).
 
-To use On success mapping:
+### Trigger rules in the target
 
-1. Click on the green bar of **On success mapping** to reveal primary and secondary/target process form fields. For example in the image below, the primary process is called **Onboarding HR** and the secondary process is called **Send email process**. Both of these appear automatically below when the green bar is clicked on. 
+Set **Trigger rules in target instance?** to **Yes** when the target needs to run rules. In **Select a field or rule to trigger on target process**, choose a field to run all its attached rules, or expand it and select just the rule you need.
 
-   - From here you can choose to add in form fields, for example a text box field called **Sales Onboarding Process ID** that will hold a common field **Process ID** from the target process. 
+To save mapped values, inspect the target's **Save** button. If it runs **Save process**, select that rule or select the button to run all its actions. Review the other attached actions first. Reopen the target record after testing to verify the saved values.
 
-   ![On success mapping options](/images/success-mapping-start-rule.jpg)
+- **Enable real-time rule execution?** Select **Yes** to request immediate execution of the target rules.
+- With real-time execution set to **No**, select **Yes** for **Execute in series?** to request sequential server-side execution. Use this when a later action depends on an earlier one.
 
-   - Click on the **Bin/Trash** button ![Bin button](/images/binicon.png) to delete a mapping.
-   - Click on the **Add mapping** button ![Add mapping button](/images/add-mapping-button.jpg) to add further mappings from the secondary/target process to the primary process. Ensure that form fields are already precreated to hold these values.
+![Enable real-time rule execution set to No and Execute in series set to Yes](/images/start-process-serial.jpg)
 
-2. Further options exist under this section, starting with **Trigger rules in target instance** allowing you to kick off business rules enabling actions in the target process. Options are:
+### Troubleshooting
 
-   - **No** where triggering rules is disabled, and no further options appear.
-
-   - **Yes** where triggering rules is enabled, and further options appear:
-
-     - **Select a field or rule to trigger on target process** - clicking on this field allows you to choose a **form** from the target process and from there you can drill down to a **field** to trigger **all the rules** attached to that field, or drill down to a particular **rule** so that only that rule will be triggered as shown in the example below. 
-
-       ![Trigger rule target process](/images/trigger-rule-target-process.jpg)
-
-       If you want to **save values passed** under [Input mapping](#input-mapping) then trigger the **Save** button (that contains the **Save process** and **Close** rules) found by default in all Kianda forms. 
-
-     - **Enable real-time rule execution**? - options are **Yes** or **No**. If you choose **Yes**, rules in the secondary/target process instance will trigger without any delay in the server. If you choose **No** then a second option becomes available to allow you to choose to **Execute in series?** 
-     
-       ![Rule execution options](/images/rule-execution-options.jpg)
-     
-       - **Execute in series**? - options are **Yes** or **No**. If you choose **No** then the server side execution of rules will happen in series or in sequence, instead of in parallel. In series or in sequence refers to synchronous execution, where a rule will only execute when the previous rule has completed. In parallel refers to asynchronous execution whereby rules execute without waiting for the previous rule to finish. This type of execution is useful when rules are not dependent on each other, for example the output of one rule is not used as input for another.
-
-3. When you are finished editing the dialog box click on **OK** or click on **Close** at any time to exit the dialog box.
-
-For more details on using **On success mapping** with other rules click on [On success mapping](/platform/rules/general/success-error-mapping/).
-
-
+| Symptom | Check |
+| --- | --- |
+| A second supplier appeared | Check **Lookup existing process?** and the trigger. Pause further creation tests until you know which action ran. |
+| The lookup finds no record | Check the stored **Value field** against the target's **Process ID** and verify access using the intended user role. |
+| The request stays blank or shows the previous terms | Check the reset runs first and the return mapping points left. Use the [rule debugger](/troubleshooting/rule-debugger/) to check the trigger and condition. |
+| The target looks unchanged after reopening | Check the input mapping, the target's save rule and the user's permission to update that record. |
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule, click the slider across beside the rule name. 
-
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name. 
-
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
-
-
+Select the field or button that triggers the rule and find the rule under **Rules** on the right. Select its title to edit it, use the slider to disable it, or select **Duplicate** or the bin icon to copy or delete it. See [Working with rules](/platform/rules/general/#working-with-rules).
 
 ### User tip ![Target icon](/images/05.png)
 
-1. Remember the target process can be a **Partner process** and in this case, the partner organisation **must have enabled process security** (in the Process settings for the target process) to allow your process to interact with the target process.
-2. Use the **Lookup existing process** flag to find a particular instance of the target process at runtime.  If you select **Yes**, then you can select a field in the current process which contains the id of the target instance.
-3. Use **Trigger rules in target instance** to select a field or rule to trigger in the target process.  Set **Execute in series** to **Yes** to ensure server side execution is performed in series instead of in parallel.  
-4. Another feature of this rule is that you can **read data from another process** instance.  In this case it is advisable to give the title of the rule a title such as 'Read data from Process X'.  Click on the green bar of **On success mapping** and use this area to copy data from the target process to the current process.
-
-
-
-
+For a partner process, confirm that the [partner profile](/platform/portals/partner-profile/) and [shared process](/platform/portals/shared-process/) are configured. The partner organisation must enable [process security](/security/process-level-security/#process-security-settings) on the target. Where **Process source** is available, choose **Partner process**, select the partner and verify the target design before mapping fields.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about other workflow rules go to [Workflow](/platform/rules/workflow/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+[Show the supplier panel only when a supplier is selected](/platform/rules/workflow/hide-or-disable/) or explore other [Workflow rules](/platform/rules/workflow/).
