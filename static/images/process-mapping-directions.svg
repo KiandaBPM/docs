@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="298" viewBox="0 0 720 298" role="img" aria-labelledby="title description">
+<title id="title">Two directions of data transfer</title>
+<desc id="description">Input mapping sends Proposed supplier to Supplier name. On success mapping returns Process ID to New supplier ID on the purchase request.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="296" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<rect x="22" y="21" width="234" height="256" rx="14" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="23" y="22" width="232" height="92" rx="13" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<rect x="23" y="85" width="232" height="29" rx="0" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="38" y="50" font-size="12.5" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">CURRENT PROCESS</text>
+<text x="38" y="89" font-size="21" fill="#122E50" font-weight="700" text-anchor="start" >Purchase request</text>
+<text x="139" y="168" font-size="19" fill="#153554" font-weight="600" text-anchor="middle" >Proposed supplier</text>
+<path d="M39 197h200" stroke="#DCE6F2" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="139" y="241" font-size="19" fill="#153554" font-weight="600" text-anchor="middle" >New supplier ID</text>
+<rect x="464" y="21" width="234" height="256" rx="14" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="465" y="22" width="232" height="92" rx="13" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<rect x="465" y="85" width="232" height="29" rx="0" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="480" y="50" font-size="12.5" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">TARGET PROCESS</text>
+<text x="480" y="89" font-size="21" fill="#122E50" font-weight="700" text-anchor="start" >Supplier Directory</text>
+<text x="581" y="168" font-size="19" fill="#153554" font-weight="600" text-anchor="middle" >Supplier name</text>
+<path d="M481 197h200" stroke="#DCE6F2" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="581" y="241" font-size="19" fill="#153554" font-weight="600" text-anchor="middle" >Process ID</text>
+<text x="360" y="149" font-size="17" fill="#244CB5" font-weight="700" text-anchor="middle" >Input mapping</text>
+<path d="M256 165H461" stroke="#244CB5" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="256" cy="165" r="5" fill="#244CB5" stroke="none" stroke-width="1"/>
+<g transform="translate(461 165) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="360" y="222" font-size="17" fill="#00786E" font-weight="700" text-anchor="middle" >On success mapping</text>
+<path d="M259 238H464" stroke="#00786E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="464" cy="238" r="5" fill="#00786E" stroke="none" stroke-width="1"/>
+<g transform="translate(259 238) scale(1)">
+<path d="M8 -7 L0 0 L8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(329 68) scale(0.9)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#EAF1FF" stroke="#244CB5" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#244CB5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#244CB5" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(393 69) scale(0.9)">
+<path d="M-21 -10 V-13 Q-21 -16 -18 -16 H-6 L-1 -11 H16 Q19 -11 19 -8 V13 Q19 16 16 16H-18 Q-21 16 -21 13Z" stroke="#00786E" stroke-width="2" fill="#E2F7F1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-16" y="-7" width="31" height="20" rx="2" fill="#FFFFFF" stroke="#00786E" stroke-width="1.5"/>
+<path d="M-21 12V-1 Q-21 -3 -18 -3H19 Q22 -3 22 0 L20 13 Q20 16 17 16H-18 Q-21 16 -21 12Z" stroke="#00786E" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-5 5H5" stroke="#00786E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</svg>
