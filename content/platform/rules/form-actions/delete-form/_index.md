@@ -4,11 +4,11 @@ weight: 6
 typora-root-url: ..\..\..\..\..\static
 ---
 
-The **Delete form** rule marks a process instance to be deleted. This rule can be used for example for General Data Protection Regulation (GDPR) reasons whereby a process instance with personal data is deleted.  
+The **Delete form** rule marks the entire **process instance** for deletion. The [Save form](/platform/rules/form-actions/save-form/) rule commits the deletion.
 
 ## When to use
 
-Use this rule with the **Save form** rule to commit the deletion request in the server.
+Use this rule when you want to delete a complete record. If you need to keep part of the record, such as an employee's feedback, do not use **Delete form** to remove individual fields.
 
 You can add this rule:
 
@@ -16,47 +16,55 @@ You can add this rule:
 - [x] to a form 
 - [x] to a process (the rule will run on load)
 
-
-
 ## How to get started
 
-As mentioned in the example above, we will use this rule to delete personal data for GDPR reasons. 
+1. Go to **Administration** > **Designer** and open a process you can edit. Select the **Submit** button on the form and look for the pen icon ![Pen button](/images/penicon.png).
 
-To implement the rule:
+2. Choose **Add a rule** > **Form actions** > **Delete form** and enter a **Title** for the rule.
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
-2. Click on **Add a rule** > **Form actions** > **Delete form**. 
-3. In the **Edit rule - Delete form** dialog box, give the rule a **Title**. 
-4. There is no action on the Delete form rule that can be specified. The internal action of this rule is to delete the process instance if a condition becomes true, see [Conditions](/platform/rules/general/add-conditions/) for more information.
-5. To apply a condition to the **Delete form** rule, in the **Edit rule - Delete form** dialog box click on **Edit conditions** ![Edit conditions button](/images/editconditions.png).
+3. Click **Edit conditions** ![Edit conditions button](/images/editconditions.png) to specify when the rule should mark the instance for deletion. The rule has no additional action settings. See [Conditions](/platform/rules/general/conditions/).
 
 ### GDPR example use case
 
-In this example we have two forms:
+This example uses a process with two forms.
 
-- **Personal Information** form in which some personal data of an employee are being stored.
+- **Personal Information** collects the employee's name, email address and phone number.
 
-  ![Personal information form](/images/examples-form-personal-info.jpg)
+  ![Personal Information form with contact details](/images/examples-form-personal-info.jpg)
 
-- **Company feedback** form in which the employee can give feedback of the company and decide whether to keep personal information in the company system or delete them.
+- **Company feedback** collects feedback and asks the employee to select **Yes** or **No** for **Delete personal data for GDPR reasons**.
 
-  ![Company feedback form](/images/examples-form-company-feedback.jpg)
+  ![Company feedback form with a Yes or No choice](/images/examples-form-company-feedback.jpg)
 
-In this example we will add the **Delete form** rule to the **Submit** button of the **Company feedback** form. 
+> **Important:** Both forms belong to the same process instance. Deleting the instance removes the feedback as well as the contact details.
 
-1. Follow steps 1 through 5 above to add the rule to a desired field. In this example it is the **Submit** button in the **Company feedback** form.
+1. Follow the steps above for the **Submit** button on **Company feedback**.
+2. In **Edit conditions**, select **Delete personal data for GDPR reasons**, choose **Equals** and enter `Yes`.
 
-2. In the **Edit conditions** dialog box select a field for the condition check. In this example it is the **Delete personal data for GDPR reasons** field.
+   ![Condition using Equals and Yes for the deletion choice](/images/examples-condition-delete-form.jpg)
 
-3. Select desired operator for the condition . In this example it is the **Equals** operator.
+3. Click **OK** to save the condition and **OK** to save the rule.
 
-4. Choose a value for the conditional check. In this example type in **Yes**. 
+### Check the rule order
 
-   ![Delete data condition](/images/examples-condition-delete-form.jpg)
+Select the **Submit** button and expand **Rules** in the right-hand pane. [Arrange the rules](/platform/rules/general/multiple-rules/) in this order, reusing the existing submit, save and close rules.
 
-The image below presents deleted process instances. As shown in the **Delete personal data for GDPR reasons** column, there is no **Yes** values as all those processes were deleted from the system.
+1. **Submit form** – Completes the current form.
+2. **Delete form** – Marks the instance for deletion if the answer is **Yes**.
+3. **Save form** – Commits the deletion if the instance was marked. If the answer is **No**, the instance is saved without a deletion request.
+4. **Close form** – Closes the form.
 
-![Deleted processes - list widget](/images/examples-delete-form-list-widget.jpg)
+Save the design. **Delete form** alone does not commit the deletion.
+
+### Test the deletion
+
+Use two disposable test instances with fictional data. Record their instance IDs before submitting **Company feedback**. Select **No** on one and **Yes** on the other.
+
+Verify that the **No** instance remains in the list. Ask an administrator to check the **Yes** instance by ID, including in the [Recycle bin](/platform/administration/).
+
+![Five remaining instances with No selected](/images/examples-delete-form-list-widget.jpg)
+
+The screenshot shows five visible records with **No** selected. Absence from a list does not establish permanent deletion.
 
 ### Editing, deleting or duplicating rules
 
@@ -70,17 +78,12 @@ When you have clicked on an existing rule, and the rule is visible in the right-
 
 4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
 
-   
-
 ### User tip ![Target icon](/images/05.png)
 
-- When adding the **Delete form** rule to a process, make sure to change the rule order of execution of the **Delete form** to be after **Submit form**. Remember that you can't submit a deleted form.
-
-
-
+- For developers, the two steps correspond to calling `model.deleteRecord()` in Ember.js to mark a record for deletion, then `model.save()` to commit it.
 
 ### What's next ![Idea icon](/images/18.png) 
 
-To find our more about other form action rules go to [Form Action rules](/platform/rules/form-actions/).
+To find out more about other form action rules go to [Form Action rules](/platform/rules/form-actions/).
 
 To find out more about other rules go to [Rules](/platform/rules/).

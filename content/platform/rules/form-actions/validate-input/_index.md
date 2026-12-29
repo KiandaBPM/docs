@@ -4,9 +4,7 @@ weight: 1
 typora-root-url: ..\..\..\..\..\static
 ---
 
-
-
-The **Validate input** provides the ability to perform flexible data validation and prevents incorrect data submission. For example, this could be performed on a **Date of Incident** field, where the validation checks that the date entered is a past date. 
+Use **Validate input** to stop an action when a value fails a check. Set the [conditions](/platform/rules/general/conditions/) to describe the **invalid** input. For example, if an incident date must be in the past, show an error when the date is today or later.
 
 ## When to use
 
@@ -16,39 +14,52 @@ You can add this rule:
 - [x] to a form 
 - [x] to a process (the rule will run on load)
 
+### How validation affects rule execution
 
+When the user clicks a button with validation enabled, Kianda processes three queues in order.
+
+1. **Validation queue** – Kianda checks the validation rules.
+2. **Rules queue** – Kianda runs the normal rules, such as assigning a form or sending an email.
+3. **Saving and closing queue** – Kianda runs the save and close actions.
+
+When the conditions of a **Validate input** rule are met, Kianda displays the configured message and stops execution. No normal rules run. The form stays open and the action saves no changes.
+
+For example, the **Submit** button below has three rules. If validation fails, **Submit process**, **Save process** and **Close** are all skipped.
+
+![Submit button with Submit process, Save process and Close rules](/images/submit-button-rules.jpg)
 
 ## How to get started
 
-To showcase the **Validate input** rule in action, we will make a validation check on a **Date of Incident** field to see if the entered date is a past date.
+In this example, the user must enter an incident date before today.
 
-To implement the rule:
+1. Go to **Administration** > **Designer** and open a process you can edit. Select the [Date field](/platform/controls/input/date/) called **Date of Incident**, select **Required** and save the design.
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+2. Select the **Submit** button on the form. Look for the pen icon ![Pen button](/images/penicon.png) and check that **Perform validation** is enabled under **Field properties**.
 
-2. Click on **Add a rule** > **Form actions** > **Validate input**.
+3. Choose **Add a rule** > **Form actions** > **Validate input**. In the **Title** field, enter `Validate incident date`.
 
-3. In the **Edit rule - Field display mode** dialog box, give the rule a title in the **Title** field.
+4. Click **Edit conditions** ![Edit conditions button](/images/editconditions.png). Select **Date of Incident** and choose **Is After Today**.
 
-4. Click on **Edit conditions** ![Edit Conditions button](/images/editconditions.png) to add a validation condition. To learn more about conditions go to [Conditions](/platform/rules/general/add-conditions/).
+   ![First condition with Is After Today selected for Date of Incident](/images/examples-condition-after-today.jpg)
 
-5. Select the field you want the condition check to be performed on. In this example it is the **Date of Incident** field.
+5. Click **Add condition**. Select **Date of Incident** again and choose **Is Today**. Join the two conditions with **Or** and click **OK**. The first condition alone would allow today's date.
 
-6. Select type of validation to be performed. In this example it is the **Is After Today** validation.
+6. Under **Error message to display when rule conditions above apply**, enter `Date must be a past date.` Leave **Trigger rules if validation condition apply** empty for this example.
 
-   ![Validate input selection](/images/examples-condition-after-today.jpg)
+7. Click **OK** and save the design.
 
-7. In the **Edit rule - Validate input** dialog box, In the **Error message to display when rule conditions above apply** text box, type in the error message you want to be displayed if validation condition apply.
+### Test the validation
 
-8. Select a form or field to **Trigger rules if validation condition apply** so that rules attached to that particular form or field are initiated if the condition(s) set in step 6 apply.
+Use **Run** in Designer to preview the process with test data. A successful submission in preview can create a real record. Complete the other required fields so you can check the date in isolation.
 
-   For example if the **Submit** button is selected in this field, all its rules will be executed which means the **Submit process**, **Save process** and **Close** rules will be executed after a condition is met.
+| Date of Incident | Expected result when you click Submit |
+| --- | --- |
+| Empty | The required field check blocks submission. |
+| Today | The past-date message appears and execution stops. |
+| Tomorrow | The past-date message appears and execution stops. |
+| Yesterday | The date passes this check. Other validation rules can still block submission. |
 
-   ![Submit button rules](/images/submit-button-rules.jpg)
-
-From the example mentioned above, we created a simple **Incident Form** in which a user needs to select a date of an incident. The image below displays the **Validate input** rule in action, where the date selected **Is After Today** therefore the condition is valid and an error message is displayed. 
-
-![Incident form date error message](/images/examples-validate-input-error-message.jpg)
+![A future incident date displays the message Date must be a past date](/images/examples-validate-input-error-message.jpg)
 
 ### Editing, deleting or duplicating rules
 
@@ -56,22 +67,18 @@ When you have clicked on an existing rule, and the rule is visible in the right-
 
 1. To **disable** a rule click the slider across beside the rule name. 
 
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg)beside the rule name. 
+2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
 
 3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
 
 4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
 
-   
-
 ### User tip ![Target icon](/images/05.png)
 
-- When validating a field, form or a process, think of conditions. When a condition is met, an action must follow. For example an error message is displayed (**Action**) when the wrong date is entered (**Condition**).
-
-  
+- If the message appears for the wrong dates, use the [Rule debugger](/troubleshooting/rule-debugger/) to check the selected field and the two conditions. Check that they are joined with **Or**. A date cannot be both today and after today.
 
 ### What's next ![Idea icon](/images/18.png) 
 
-To find our more about other form action rules go to [Form Action rules](/platform/rules/form-actions/).
+To find out more about other form action rules go to [Form Action rules](/platform/rules/form-actions/).
 
 To find out more about other rules go to [Rules](/platform/rules/).

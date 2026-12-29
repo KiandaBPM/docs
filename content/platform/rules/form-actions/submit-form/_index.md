@@ -4,13 +4,11 @@ weight: 3
 typora-root-url: ..\..\..\..\..\static
 ---
 
-The **Submit form** rule marks the current form as complete and makes it read-only. By default upon submit of a form, the next form in the process is activated. 	
-
- This rule is automatically attached to **Submit** button which is added to all forms by default. 
+The **Submit form** rule completes the current form and makes it read-only. By default, the next form in the process becomes active. The default **Submit** button already includes this rule.
 
 ### When to use
 
-This action is used to submit a form that you are working on, that is the 'current' form. 	
+Use **Submit form** when the user has finished the current stage. To let the user save progress and return to the same stage, use [Save form](/platform/rules/form-actions/save-form/).
 
 You can add this rule:
 
@@ -18,26 +16,47 @@ You can add this rule:
 - [x] to a form
 - [x] to a process (the rule will run on load)
 
-
-
 ## How to get started
 
-To implement the rule:
+This example uses two forms, **Incident** followed by **Review**.
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Go to **Administration** > **Designer** and open a process you can edit. Select the **Submit** button on **Incident** and look for the pen icon ![Pen button](/images/penicon.png).
 
-2. Click on **Add a rule** > **Form actions** > **Field display mode**.
-3. In the **Edit rule - Field display mode** dialog box, give the rule a title in the **Title** field.
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
-5. Under Action, **Set process status** choose from **Auto (Current form title)** or **Manual**. If you choose **Manual** then type in the desired text to appear to users in the **Status text after submit** field.
+2. In the right-hand pane, expand **Rules**. Open the existing **Submit form** rule. Its **Title** may be **Submit process**. If the button has no submission rule, choose **Add a rule** > **Form actions** > **Submit form**.
 
-Each process contains an internal status value, this is automatically set to the name of the active form. For example there are two forms in a Incident process, a **Incident form**, a **Review form** and the **Auto (Current form title)** is selected in the **Set process status** option. When the **Incident form** is completed and submitted, the internal status will be set to the next active form, in this case the **Review form**. When all forms are completed and submitted, the internal status is set to **completed**. The image below shows how the internal status of the process can be reflected in a dashboard to keep track of the current stage of a process. 
+3. Check that the dialog heading ends in **Submit form**. Enter a descriptive **Title**. To limit when the rule runs, click **Edit conditions** ![Edit conditions button](/images/editconditions.png) and configure the [conditions](/platform/rules/general/conditions/).
 
-![Submit form read only](/images/examples-submit-form-status.jpg)
+4. Under **Set process status**, choose one of the following options.
 
-We can also set our own value for the internal status by changing the **Set process status** option to **Manual**. This will open a textbox field in which you can enter in a custom status after a form is submitted. For example, after submitting the first form, we will set the status to open: 
+   - **Auto (Current form title)** – When the user submits **Incident**, **Review** becomes active and the status changes to **Review**. When both forms are complete, the status changes to **completed**.
+   - **Manual** – Enter the status you want to display in **Status text after submit**, for example `open`.
 
-![Submit form read only](/images/submit-rule.jpg)
+5. Click **OK** and save the design. Submit a test incident and check the **Status** column for that instance in your dashboard.
+
+The list below shows the automatic status for an instance awaiting review and two completed instances.
+
+![Process list showing Review and completed in the Status column](/images/examples-submit-form-status.jpg)
+
+The following example sets the status to `open` manually.
+
+![Submit form rule with Manual selected and status text set to open](/images/submit-rule.jpg)
+
+### Automatic status with multiple active forms
+
+When several forms become active together, **Auto (Current form title)** uses the title of the **first form in the group**.
+
+For example, a subcontractor onboarding process activates these forms together in the following order.
+
+1. Company Details
+2. QEHS
+3. Finance
+4. Risk
+
+The automatic process status is **Company Details**. To display a different status, choose **Manual**.
+
+### Submitting multiple forms
+
+The form's **Submit mode** controls which forms the user submits. The default is **Only this form**. To submit all editable forms together, choose **All forms in edit mode**. See [Form display modes](/platform/designer/forms/display-mode/).
 
 ### Editing, deleting or duplicating rules
 
@@ -51,14 +70,12 @@ When you have clicked on an existing rule, and the rule is visible in the right-
 
 4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
 
-   
-
 ### User tip ![Target icon](/images/05.png)
 
-- You can display the internal status of a process in a list widget on your dashboard. This can help you keep track of the current state the process instance is. For example when the process is complete or which form in the process is currently active.
+- If the next form is active but the dashboard still shows a custom status, check whether **Set process status** is set to **Manual**.
 
 ### What's next ![Idea icon](/images/18.png) 
 
-To find our more about other form action rules go to [Form Action rules](/platform/rules/form-actions/).
+To find out more about other form action rules go to [Form Action rules](/platform/rules/form-actions/).
 
 To find out more about other rules go to [Rules](/platform/rules/).
