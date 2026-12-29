@@ -6,74 +6,60 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Assign form** rule is used to assign a form to a user or to a group of users, making them the **form owners**.  This means that when a process instance is created, a form owner can **edit** the form in the process instance, for example a manager who needs to add comments on an appraisal form that has been submitted by an employee. 
+Use **Assign form** to choose who owns a form in a process instance. For example, a purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.
 
-You can use this rule to override the existing form owners, or to add users or groups to the list of existing form owners. When assigning forms you can choose from:
+The [form owners](/platform/designer/forms/owners/) can edit the current, unfinished form by default. To control who can open the record, check [Process security](/platform/rules/workflow/process-security/) separately.
 
-- **Any user** - choose from any user, groups or partners defined in the system
+## When to use
 
-- **Current user** - make the current form user, the form owner
-
-- **Defined in a user field** - use a selected user/group/partner chosen in a user picker field
-
-- **Form owner(s)** - existing form owners as defined in the form configuration
-
-  
-
-## When to use 
 You can add this rule:
+
 - [x] to a field
 - [x] to a form
 - [x] to a process (the rule will run on load)
 
-
-
 ## How to get started
 
-To dynamically assign a form to a user:
+This example uses **Purchase request** followed by **Purchase approval**. The first form has a numeric **Estimated cost (EUR)** field. Check that the **Procurement approver** and **Finance approver** [groups](/platform/users-groups/#groups) exist and have the intended members.
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button,  **Pen** button ![Pen button](/images/penicon.png).
+1. Go to **Administration** > **Designer** and open a process you can edit. On **Purchase request**, select the **Submit** button on the canvas. Look for the pen icon ![Pen button](/images/penicon.png) on the button. If the right-hand pane shows **Form submit rules**, select the button itself.
 
-2. Click on **Add a rule** > **Workflow** > **Assign form**. 
+2. Choose **Add a rule** > **Workflow** > **Assign form**. Enter `Procurement below EUR 1000` in **Title**.
 
-3. In the **Edit rule - Assign form** dialog box, give the rule a title in the **Title** field.
+3. Click **Edit conditions** ![Edit conditions button](/images/editconditions.png). For the [condition](/platform/rules/general/conditions/), choose **Estimated cost (EUR)**, select **Less than** and enter `1000`.
 
-   ![Edit rule - Assign form dialog box](/images/assign-rule.jpg)
+4. Under **Select form**, choose **Purchase approval**. This is the form the group will own. To include another form, click **Add** ![Add form](/images/add-plus-action.jpg). Use the **×** beside a selected form to remove it.
 
-   
+5. Under **Assign to**, choose **Any user**. Beside **Select user(s)**, change **Users** to **Groups** and select **Procurement approver**.
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
+6. Under **Existing user(s)**, select **Override** to replace the previous owners. **Append** would keep them and add another owner.
 
-5. Under **Action**, create one or more actions for the rule by filling out the following:
+   ![Assign form on Submit with Purchase approval assigned to the Procurement approver group below €1,000 and Override selected](/images/assign-form-purchase-approval.jpg)
 
-   - **Select form** - click on the field and select a form from the process. Click on the **Plus/Add** button ![Add/Plus button](/images/add-plus-action.jpg) to add more forms to assign. If you change your mind and want to delete a form, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
+7. Click **OK**. Add a second **Assign form** rule to the same button. Name it `Finance from EUR 1000`, use **Greater or equal** `1000` and select **Finance approver** as the only group. Keep **Purchase approval** and **Override**. If you duplicate the first rule, remove **Procurement approver** from the copy. Click **OK**.
 
-   - **Assign to** - choose from the radio buttons:
-     - **Any user** - choose from **Users**, **Groups** and/or **Partners** in the drop-down list. All users and groups must be predefined in the system, see [Users and Groups](/platform/administration/users/) for more details. Partners must also be predefined within the [Invite partners](/platform/administration/b2b-portals/) section under Administration.
-     - **Current user** - make the current user of the form, whoever is submitting or saving information, as the person that the form(s) is/are assigned to.
-     - **Defined in a user field** - choose a user picker field from the process, where the selected users, groups or partners will have the forms assigned to them. 
-     - **Form owner(s)** - selecting this option means that the form owner(s) defined during form creation/editing will have the form(s) assigned to them, see [Form owners](/platform/application-designer/forms/form-owners/) for more details on what form ownership is and how to create form owners.
-     
-   - Depending on the option chosen for **Assign to**, different fields will display. For example if **Any user** is chosen, then a **Select user(s)** field appears as shown in the image above. If **Defined in a user field** or **Form owner(s)** is chosen then a **Select form field** appears prompting you to select a user picker field for the former, and a form with form owners for the latter. For example, in the image below a user from a field called **Requester** will become the form owner of a form called **User Feedback**.
+8. Expand **Rules** on the button. Place both assignments before **Submit process**, **Save process** and **Close**. See [Multiple rules](/platform/rules/general/multiple-rules/). Save the design and reopen each rule to check the selected group.
 
-     ![Select form field](/images/assign-form-select-field.jpg) 
+### Check the assignment
 
-   - **Existing user(s)** - choose from:
+Use a test workspace and fictional data. [Preview the saved design](/platform/designer/#preview-a-process) and submit a separate request for each amount. Preview can create records. Check **Assign to** in the process list. An administrator can also check [Process history](/troubleshooting/version-history-and-auditing/) to see which rule ran.
 
-     -  **Override** - this means that this rule will override form ownership, making those referenced in the **Edit rule dialog** box, the **form owners**.
-     - **Append** - this means that for a current list of form owners, for example those defined during form creation, that list will be appended with any users referenced in the **Edit rule dialog** box. 
+| Estimated cost | Expected owner of Purchase approval |
+| --- | --- |
+| €999.99 | Procurement approver |
+| €1,000.00 | Finance approver |
+| €1,000.01 | Finance approver |
 
-9. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+If exactly €1,000 has no matching rule, check that the Finance condition includes equality. If a [returned request](/platform/rules/workflow/go-to-form/) keeps both groups after its value changes, check **Override** and the groups selected in each rule.
 
-10. If the rule is attached to field within a form, a notification will appear within the form design, for example the field **Management decision** as shown in the image below.
+### Other ways to choose the owner
 
-    ![Rule on a form field](/images/rule-in-form-example.jpg)
+- **Any user** also lets you select individual [users](/platform/users-groups/#users) or [partners](/platform/portals/).
+- **Current user** assigns the form to the user running the action.
+- **Defined in a user field** uses the selection in a [User picker](/platform/controls/input/user-picker/). Under **Select form field**, choose the picker. In the example below, the person selected in **Requester** will own **User Feedback**.
+- **Form owner(s)** uses the owners of the form you choose under **Select form field**.
 
-11. When you click on the field or form that has the rule attached, the rule will appear in the right-hand pane under **Rules**. 
-
-    The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.
-
-
+![User Feedback assigned to the person selected in the Requester field using Defined in a user field](/images/assign-form-select-field.jpg)
 
 ### Editing, deleting or duplicating rules
 
@@ -87,39 +73,12 @@ When you have clicked on an existing rule, and the rule is visible in the right-
 
 4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
 
-
-
 ### User tip ![Target icon](/images/05.png)
 
-This rule can be used multiple times in sequence. A typical use case is that the first rule overrides the existing users and the following rule(s) appends users. 
-
-To view the default owners for the form, click on the form itself within the process in Designer and in the **Edit form** dialog box,  see named owners in the **Default owner(s)** field. See [Form owners](/platform/application-designer/forms/form-owners/) for more details.
-
-Note: a form displays in edit mode if:
-
-1) The user is the owner of the form, and
-2) The selected form is the current form, and
-3) The form is not submitted or in a completed state, that is being worked on. The **Go to form** rule can reset the submitted state of a form, see [Go to form](/platform/rules/workflow/go-to-form/) for details. 
-
-
+To check the starting owners, select the form in **Designer**, open **Edit form** and look at **Default owner(s)**. If several rules run in sequence, a later **Override** replaces the earlier selection. Use **Append** for additional owners.
 
 ### What's next  ![Idea icon](/images/18.png)
 
 To find out more about other workflow rules go to [Workflow](/platform/rules/workflow/).
 
 To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

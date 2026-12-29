@@ -4,64 +4,47 @@ weight: 3
 typora-root-url: ..\..\..\..\..\static
 ---
 
-The **Go to form** rule is used to control how a user moves between forms. As mentioned in [Form basics](/platform/application-designer/forms/), by default the first form in a process is the **current form**. Once submitted, control passes to the next form and the user is not allowed to go back to the previous form.  The **Go to form** rule allows you to redirect the user to any form.  The user can then navigate back and forth between those forms.
+Use **Go to form** to take the user to another [form](/platform/designer/forms/) in the same process. You can also make that form the current stage. For example, an approver can return a purchase request for changes without starting a new request.
 
 ## When to use
 
-This rule can only be added to a **button**.
+Add **Go to form** to a **button**. Decide what should happen when the user clicks it.
 
-**Warning!** 
-
->
-> The **Close form** and **Go to form** rules **cannot** be applied to the same button as both rules control which form comes next.  
->
-> The **Save form** rule must be used **and** must **appear before the Go to form** rule in the list of rules.
-
-
+- To show another form and keep the current stage, choose **No** for **Set as current form**. Use a navigation button without a **Close form** rule so the user can see the destination.
+- To return a task for revision, choose **Yes**. In the example below, the button changes the current form, saves the record and closes it. The requester opens the same record to continue.
 
 ## How to get started
 
-To dynamically redirect a user to a form:
+This example uses two sequential forms, **Purchase request** and **Purchase approval**. On **Purchase approval**, the **Decision** field includes **Approved** and **Changes requested**. The requester should own **Purchase request** and have access to the record.
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button,  **Pen** button ![Pen button](/images/penicon.png).
+1. Go to **Administration** > **Designer** and open a process you can edit. Select the **Submit** button on **Purchase approval**. Look for the pen icon ![Pen button](/images/penicon.png) on the button.
 
-2. Click on **Add a rule** > **Workflow** > **Go to form**. 
+2. Choose **Add a rule** > **Workflow** > **Go to form**. In **Title**, enter `Return for revision`.
 
-3. In the **Edit rule - Go to form** dialog box, give the rule a title in the **Title** field.
+3. Click **Edit conditions** ![Edit conditions button](/images/editconditions.png). For the [condition](/platform/rules/general/conditions/), select **Decision**, **Equals** and **Changes requested**. Without this condition, the rule would also return approved requests.
 
-   ![Go to form rule](/images/Gotoform.png)
+4. Under **Select form**, choose **Purchase request**. Set **Display mode** to **Auto** and **Set as current form** to **Yes**.
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
+   ![Go to form returns the request when Decision equals Changes requested, with Auto and Set as current form set to Yes](/images/go-to-form-return-for-revision.jpg)
 
-5. Under **Action**, create one or more actions for the rule by filling out the following:
+5. Click **OK**. With the **Submit** button selected, expand **Rules** in the right-hand pane. In the [rule list](/platform/rules/general/multiple-rules/), move **Return for revision** between **Submit process** and **Save process**. Reuse the existing submit, save and close rules.
 
-   - **Select form** - click on the field and select a form from the process. 
+   ![Submit process followed by Return for revision, Save process and Close](/images/go-to-form-revision-order.jpg)
 
-   - **Display mode** - choose from:
+   | Rule title in this example | What it does |
+   | --- | --- |
+   | **Submit process** | [Submit form](/platform/rules/form-actions/submit-form/) completes the approval form. |
+   | **Return for revision** | **Go to form** makes **Purchase request** current when the decision is **Changes requested**. |
+   | **Save process** | [Save form](/platform/rules/form-actions/save-form/) saves the result, including the change of current form. |
+   | **Close** | [Close form](/platform/rules/form-actions/close-form/) exits the record. |
 
-     - **Auto** - the display mode will be either edit or read as determined by the system.  If the destination form is the next form in the process workflow, and if the user is an owner of the form, and the form is not completed, then the form will be displayed in edit mode.  Otherwise the form will appear in read mode.
+6. Save the design. In a test workspace, [preview the saved design](/platform/designer/#preview-a-process) and submit a fictional purchase request. At the approval stage, choose **Changes requested** and click **Submit**. Reopen the same record as the requester and check that **Purchase request** is current and editable. Test a second request with **Approved** and check that it does not return to the requester.
 
-     - **Edit mode** - the user will be able to edit the destination form.
+### If the request does not return as expected
 
-     - **Read mode** - the user will be able to read, but not edit, the destination form.
-
-   - **Set as current form** - choose from the radio buttons **Yes** or **No**. If you choose **Yes** this will change the process flow, forcing the selected form to become the current, active form. 
-
-     ![Go to form example](/images/go-to-form-example.jpg)
-
-     For example in the image above of an IT Support process, there are a number of forms, one of which is **User Review**. In Kianda Designer, the **Go to form** rule is assigned to a **Resolved** button in the **1st Level Support** form, meaning that the **User Review** form becomes the next active form, not the **2nd Level Support** form although it is the next form in the process workflow.
-
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
-7. Remember this rule can only be attached to a button. When you click on the button, the rule will appear in the right-hand pane under **Rules**.
-
-   ![Rule on a form field](/images/resolved-go-to-form-eg.jpg)
-
-See example above, for a **Go to form** rule, called 'Go to User Review' for a resolved button. Note there are 11 rules attached to that button so the order of execution is important, go to [Multiple rules](/platform/rules/general/multiple-rules/) to learn more about how to change rule order.
-
-The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.
-
-   
+- **The form stays open with a validation message.** Correct the input and try again. A matching [Validate input](/platform/rules/form-actions/validate-input/) rule stops the action before the workflow rules run.
+- **The wrong form is current after reopening.** Check the decision value, the selected form and **Set as current form**. Ask an administrator to check [Process history](/troubleshooting/version-history-and-auditing/) for the saved change.
+- **The requester can only read the form.** Check [form ownership](/platform/rules/workflow/assign-form/) and [display mode](/platform/designer/forms/display-mode/). **Auto** uses the form state and ownership. **Read mode** displays the form for viewing. **Edit mode** requests an editable form. Check [record access](/platform/rules/workflow/process-security/) separately.
 
 ### Editing, deleting or duplicating rules
 
@@ -75,15 +58,8 @@ The next section will cover how to use the buttons visible in the right-hand pan
 
    4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
 
-   
-
 ### What's next  ![Idea icon](/images/18.png)
 
 To find out more about other workflow rules go to [Workflow](/platform/rules/workflow/).
 
 To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
-
-

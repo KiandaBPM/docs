@@ -40,7 +40,7 @@ By default all forms come with a Close button, and therefore a **Close form** ru
    
      ![Return to dashboard option](/images/rule-close-return-dashboard.jpg)
    
-     In the dashboard **Query string parameters** are used to populate the **Filter** **widget** when a given dashboard is loaded. To learn more about query parameters go to [Query parameters](/platform/pages/link/#heading). To learn more about Filter widget and how to use query strings there, go to [Filter widget - query strings](/platform/pages/filter/#heading).
+     To pass a value to a dashboard filter, see **QueryString parameters** in the [Link widget](/platform/pages/link/) guide and **Enable query string** in the [Filter widget](/platform/pages/filter/) guide.
    
    - **Return to URL** - This option will redirect the user to any URL specified in the **Please choose a field or type the URL** text box.
    
@@ -58,7 +58,7 @@ By default all forms come with a Close button, and therefore a **Close form** ru
    
      ![Edit process - ID field](/images/rule-close-instance-id.jpg)
 
-   **Query string parameters** are used to populate form or fields when a given form is loaded. To learn more about query strings, visit [Query Strings](/platform/pages/querystrings/) and for a more specific example visit [Close rule Query Strings](/platform/pages/querystrings/#close-rule-query-strings).
+   To see how a query string can supply a value when the destination form opens, see the **QueryString parameters** example in the [Link widget](/platform/pages/link/) guide.
 
    
 
@@ -78,7 +78,7 @@ When you have clicked on an existing rule, and the rule is visible in the right-
 
 ### User tip ![Target icon](/images/05.png)
 
-Note,  You cannot use Close form and Go to form in the same button.
+If the user needs to stay on the destination form, leave the record open. To return a task for revision and then exit, use [Go to form](/platform/rules/workflow/go-to-form/) with **Set as current form** set to **Yes**, save the change and close the record. The requester can then reopen the same record.
 
 Note, it is not necessary to add a condition to the rule.  In this case the rule will be triggered automatically:  
 
