@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Go to form | Kianda low-code platform for business process automation</title><meta name=description content="The Go to form rule is used to control how a user moves between forms. As mentioned in Form basics, by default the first form in a process is the …">
+<title>Go to form | Kianda low-code platform for business process automation</title><meta name=description content="Use Go to form to take the user to another form in the same process. You can also make that form the current stage. For example, an approver can …">
 <meta property="og:title" content="Go to form">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.89677547cc6342894dc8f5cd52c164aa.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.6cdaf9ad1363348f6d1c3ee3dfbd65fe.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.89677547cc6342894dc8f5cd52c164aa.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.6cdaf9ad1363348f6d1c3ee3dfbd65fe.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -715,7 +715,7 @@
 <ul>
 <li><a href=#when-to-use>When to use</a></li><li><a href=#how-to-get-started>How to get started</a>
 <ul>
-<li><a href=#editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#if-the-request-does-not-return-as-expected>If the request does not return as expected</a></li><li><a href=#editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -728,24 +728,24 @@
 <a href=https://docs.kianda.com/platform/rules/workflow/go-to-form/>Go to form</a>
 </li></ol></nav><div class=td-content>
 <h1>Go to form</h1><header class=article-meta>
-</header><p>The <strong>Go to form</strong> rule is used to control how a user moves between forms. As mentioned in <a href=/platform/application-designer/forms/>Form basics</a>, by default the first form in a process is the <strong>current form</strong>. Once submitted, control passes to the next form and the user is not allowed to go back to the previous form. The <strong>Go to form</strong> rule allows you to redirect the user to any form. The user can then navigate back and forth between those forms.</p><h2 id=when-to-use>When to use</h2><p>This rule can only be added to a <strong>button</strong>.</p><p><strong>Warning!</strong></p><blockquote>
-<p>The <strong>Close form</strong> and <strong>Go to form</strong> rules <strong>cannot</strong> be applied to the same button as both rules control which form comes next.</p><p>The <strong>Save form</strong> rule must be used <strong>and</strong> must <strong>appear before the Go to form</strong> rule in the list of rules.</p></blockquote><h2 id=how-to-get-started>How to get started</h2><p>To dynamically redirect a user to a form:</p><ol>
+</header><p>Use <strong>Go to form</strong> to take the user to another <a href=/platform/designer/forms/>form</a> in the same process. You can also make that form the current stage. For example, an approver can return a purchase request for changes without starting a new request.</p><h2 id=when-to-use>When to use</h2><p>Add <strong>Go to form</strong> to a <strong>button</strong>. Decide what should happen when the user clicks it.</p><ul>
+<li>To show another form and keep the current stage, choose <strong>No</strong> for <strong>Set as current form</strong>. Use a navigation button without a <strong>Close form</strong> rule so the user can see the destination.</li><li>To return a task for revision, choose <strong>Yes</strong>. In the example below, the button changes the current form, saves the record and closes it. The requester opens the same record to continue.</li></ul><h2 id=how-to-get-started>How to get started</h2><p>This example uses two sequential forms, <strong>Purchase request</strong> and <strong>Purchase approval</strong>. On <strong>Purchase approval</strong>, the <strong>Decision</strong> field includes <strong>Approved</strong> and <strong>Changes requested</strong>. The requester should own <strong>Purchase request</strong> and have access to the record.</p><ol>
 <li>
-<p>Click on an existing process by going to <strong>Administration</strong> > <strong>Designer</strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in <strong>edit mode</strong> so you can see the Edit/pen button, <strong>Pen</strong> button <img src=/images/penicon.png alt="Pen button">.</p></li><li>
-<p>Click on <strong>Add a rule</strong> > <strong>Workflow</strong> > <strong>Go to form</strong>.</p></li><li>
-<p>In the <strong>Edit rule - Go to form</strong> dialog box, give the rule a title in the <strong>Title</strong> field.</p><p><img src=/images/Gotoform.png alt="Go to form rule"></p></li><li>
-<p>If you want to add conditions for the rule, click on the <strong>Edit conditions</strong> button <img src=/images/editconditions.png alt="Edit conditions button"> to create conditions for the rule, see <a href=/platform/rules/general/add-conditions/>Conditions</a> for more details.</p></li><li>
-<p>Under <strong>Action</strong>, create one or more actions for the rule by filling out the following:</p><ul>
-<li>
-<p><strong>Select form</strong> - click on the field and select a form from the process.</p></li><li>
-<p><strong>Display mode</strong> - choose from:</p><ul>
-<li>
-<p><strong>Auto</strong> - the display mode will be either edit or read as determined by the system. If the destination form is the next form in the process workflow, and if the user is an owner of the form, and the form is not completed, then the form will be displayed in edit mode. Otherwise the form will appear in read mode.</p></li><li>
-<p><strong>Edit mode</strong> - the user will be able to edit the destination form.</p></li><li>
-<p><strong>Read mode</strong> - the user will be able to read, but not edit, the destination form.</p></li></ul></li><li>
-<p><strong>Set as current form</strong> - choose from the radio buttons <strong>Yes</strong> or <strong>No</strong>. If you choose <strong>Yes</strong> this will change the process flow, forcing the selected form to become the current, active form.</p><p><img src=/images/go-to-form-example.jpg alt="Go to form example"></p><p>For example in the image above of an IT Support process, there are a number of forms, one of which is <strong>User Review</strong>. In Kianda Designer, the <strong>Go to form</strong> rule is assigned to a <strong>Resolved</strong> button in the <strong>1st Level Support</strong> form, meaning that the <strong>User Review</strong> form becomes the next active form, not the <strong>2nd Level Support</strong> form although it is the next form in the process workflow.</p></li></ul></li><li>
-<p>When you are finished editing the dialog box, click on <strong>OK</strong> or click on <strong>Close</strong> at any time to exit the dialog box.</p></li><li>
-<p>Remember this rule can only be attached to a button. When you click on the button, the rule will appear in the right-hand pane under <strong>Rules</strong>.</p><p><img src=/images/resolved-go-to-form-eg.jpg alt="Rule on a form field"></p></li></ol><p>See example above, for a <strong>Go to form</strong> rule, called &lsquo;Go to User Review&rsquo; for a resolved button. Note there are 11 rules attached to that button so the order of execution is important, go to <a href=/platform/rules/general/multiple-rules/>Multiple rules</a> to learn more about how to change rule order.</p><p>The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.</p><h3 id=editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</h3><p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under <strong>Rules</strong>, there are a number of options available to you.</p><ol>
+<p>Go to <strong>Administration</strong> > <strong>Designer</strong> and open a process you can edit. Select the <strong>Submit</strong> button on <strong>Purchase approval</strong>. Look for the pen icon <img src=/images/penicon.png alt="Pen button"> on the button.</p></li><li>
+<p>Choose <strong>Add a rule</strong> > <strong>Workflow</strong> > <strong>Go to form</strong>. In <strong>Title</strong>, enter <code>Return for revision</code>.</p></li><li>
+<p>Click <strong>Edit conditions</strong> <img src=/images/editconditions.png alt="Edit conditions button">. For the <a href=/platform/rules/general/conditions/>condition</a>, select <strong>Decision</strong>, <strong>Equals</strong> and <strong>Changes requested</strong>. Without this condition, the rule would also return approved requests.</p></li><li>
+<p>Under <strong>Select form</strong>, choose <strong>Purchase request</strong>. Set <strong>Display mode</strong> to <strong>Auto</strong> and <strong>Set as current form</strong> to <strong>Yes</strong>.</p><p><img src=/images/go-to-form-return-for-revision.jpg alt="Go to form returns the request when Decision equals Changes requested, with Auto and Set as current form set to Yes"></p></li><li>
+<p>Click <strong>OK</strong>. With the <strong>Submit</strong> button selected, expand <strong>Rules</strong> in the right-hand pane. In the <a href=/platform/rules/general/multiple-rules/>rule list</a>, move <strong>Return for revision</strong> between <strong>Submit process</strong> and <strong>Save process</strong>. Reuse the existing submit, save and close rules.</p><p><img src=/images/go-to-form-revision-order.jpg alt="Submit process followed by Return for revision, Save process and Close"></p><table>
+<thead>
+<tr>
+<th>Rule title in this example</th><th>What it does</th></tr></thead><tbody>
+<tr>
+<td><strong>Submit process</strong></td><td><a href=/platform/rules/form-actions/submit-form/>Submit form</a> completes the approval form.</td></tr><tr>
+<td><strong>Return for revision</strong></td><td><strong>Go to form</strong> makes <strong>Purchase request</strong> current when the decision is <strong>Changes requested</strong>.</td></tr><tr>
+<td><strong>Save process</strong></td><td><a href=/platform/rules/form-actions/save-form/>Save form</a> saves the result, including the change of current form.</td></tr><tr>
+<td><strong>Close</strong></td><td><a href=/platform/rules/form-actions/close-form/>Close form</a> exits the record.</td></tr></tbody></table></li><li>
+<p>Save the design. In a test workspace, <a href=/platform/designer/#preview-a-process>preview the saved design</a> and submit a fictional purchase request. At the approval stage, choose <strong>Changes requested</strong> and click <strong>Submit</strong>. Reopen the same record as the requester and check that <strong>Purchase request</strong> is current and editable. Test a second request with <strong>Approved</strong> and check that it does not return to the requester.</p></li></ol><h3 id=if-the-request-does-not-return-as-expected>If the request does not return as expected</h3><ul>
+<li><strong>The form stays open with a validation message.</strong> Correct the input and try again. A matching <a href=/platform/rules/form-actions/validate-input/>Validate input</a> rule stops the action before the workflow rules run.</li><li><strong>The wrong form is current after reopening.</strong> Check the decision value, the selected form and <strong>Set as current form</strong>. Ask an administrator to check <a href=/troubleshooting/version-history-and-auditing/>Process history</a> for the saved change.</li><li><strong>The requester can only read the form.</strong> Check <a href=/platform/rules/workflow/assign-form/>form ownership</a> and <a href=/platform/designer/forms/display-mode/>display mode</a>. <strong>Auto</strong> uses the form state and ownership. <strong>Read mode</strong> displays the form for viewing. <strong>Edit mode</strong> requests an editable form. Check <a href=/platform/rules/workflow/process-security/>record access</a> separately.</li></ul><h3 id=editing-deleting-or-duplicating-rules>Editing, deleting or duplicating rules</h3><p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under <strong>Rules</strong>, there are a number of options available to you.</p><ol>
 <li>
 <p>To <strong>disable</strong> a rule, click the slider across beside the rule name.</p></li><li>
 <p>To <strong>copy</strong> a rule, click on the <strong>Duplicate</strong> button <img src=/images/duplicate-button.jpg alt="Duplicate button"> beside the rule name.</p></li><li>

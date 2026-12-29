@@ -168,67 +168,69 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Go to form</title><link>https://docs.kianda.com/platform/rules/workflow/go-to-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/go-to-form/</guid><description>
-&lt;p>The &lt;strong>Go to form&lt;/strong> rule is used to control how a user moves between forms. As mentioned in &lt;a href="https://docs.kianda.com/platform/application-designer/forms/">Form basics&lt;/a>, by default the first form in a process is the &lt;strong>current form&lt;/strong>. Once submitted, control passes to the next form and the user is not allowed to go back to the previous form. The &lt;strong>Go to form&lt;/strong> rule allows you to redirect the user to any form. The user can then navigate back and forth between those forms.&lt;/p>
+&lt;p>Use &lt;strong>Go to form&lt;/strong> to take the user to another &lt;a href="https://docs.kianda.com/platform/designer/forms/">form&lt;/a> in the same process. You can also make that form the current stage. For example, an approver can return a purchase request for changes without starting a new request.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule can only be added to a &lt;strong>button&lt;/strong>.&lt;/p>
-&lt;p>&lt;strong>Warning!&lt;/strong>&lt;/p>
-&lt;blockquote>
-&lt;p>The &lt;strong>Close form&lt;/strong> and &lt;strong>Go to form&lt;/strong> rules &lt;strong>cannot&lt;/strong> be applied to the same button as both rules control which form comes next.&lt;/p>
-&lt;p>The &lt;strong>Save form&lt;/strong> rule must be used &lt;strong>and&lt;/strong> must &lt;strong>appear before the Go to form&lt;/strong> rule in the list of rules.&lt;/p>
-&lt;/blockquote>
+&lt;p>Add &lt;strong>Go to form&lt;/strong> to a &lt;strong>button&lt;/strong>. Decide what should happen when the user clicks it.&lt;/p>
+&lt;ul>
+&lt;li>To show another form and keep the current stage, choose &lt;strong>No&lt;/strong> for &lt;strong>Set as current form&lt;/strong>. Use a navigation button without a &lt;strong>Close form&lt;/strong> rule so the user can see the destination.&lt;/li>
+&lt;li>To return a task for revision, choose &lt;strong>Yes&lt;/strong>. In the example below, the button changes the current form, saves the record and closes it. The requester opens the same record to continue.&lt;/li>
+&lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To dynamically redirect a user to a form:&lt;/p>
+&lt;p>This example uses two sequential forms, &lt;strong>Purchase request&lt;/strong> and &lt;strong>Purchase approval&lt;/strong>. On &lt;strong>Purchase approval&lt;/strong>, the &lt;strong>Decision&lt;/strong> field includes &lt;strong>Approved&lt;/strong> and &lt;strong>Changes requested&lt;/strong>. The requester should own &lt;strong>Purchase request&lt;/strong> and have access to the record.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
+&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and open a process you can edit. Select the &lt;strong>Submit&lt;/strong> button on &lt;strong>Purchase approval&lt;/strong>. Look for the pen icon &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button"> on the button.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Go to form&lt;/strong>.&lt;/p>
+&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Go to form&lt;/strong>. In &lt;strong>Title&lt;/strong>, enter &lt;code>Return for revision&lt;/code>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Go to form&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/Gotoform.png" alt="Go to form rule">&lt;/p>
+&lt;p>Click &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. For the &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">condition&lt;/a>, select &lt;strong>Decision&lt;/strong>, &lt;strong>Equals&lt;/strong> and &lt;strong>Changes requested&lt;/strong>. Without this condition, the rule would also return approved requests.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
+&lt;p>Under &lt;strong>Select form&lt;/strong>, choose &lt;strong>Purchase request&lt;/strong>. Set &lt;strong>Display mode&lt;/strong> to &lt;strong>Auto&lt;/strong> and &lt;strong>Set as current form&lt;/strong> to &lt;strong>Yes&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/go-to-form-return-for-revision.jpg" alt="Go to form returns the request when Decision equals Changes requested, with Auto and Set as current form set to Yes">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong>, create one or more actions for the rule by filling out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select form&lt;/strong> - click on the field and select a form from the process.&lt;/p>
+&lt;p>Click &lt;strong>OK&lt;/strong>. With the &lt;strong>Submit&lt;/strong> button selected, expand &lt;strong>Rules&lt;/strong> in the right-hand pane. In the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">rule list&lt;/a>, move &lt;strong>Return for revision&lt;/strong> between &lt;strong>Submit process&lt;/strong> and &lt;strong>Save process&lt;/strong>. Reuse the existing submit, save and close rules.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/go-to-form-revision-order.jpg" alt="Submit process followed by Return for revision, Save process and Close">&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule title in this example&lt;/th>
+&lt;th>What it does&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Submit process&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/submit-form/">Submit form&lt;/a> completes the approval form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Return for revision&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Go to form&lt;/strong> makes &lt;strong>Purchase request&lt;/strong> current when the decision is &lt;strong>Changes requested&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Save process&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a> saves the result, including the change of current form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Close&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/close-form/">Close form&lt;/a> exits the record.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;/li>
 &lt;li>
-&lt;p>&lt;strong>Display mode&lt;/strong> - choose from:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Auto&lt;/strong> - the display mode will be either edit or read as determined by the system. If the destination form is the next form in the process workflow, and if the user is an owner of the form, and the form is not completed, then the form will be displayed in edit mode. Otherwise the form will appear in read mode.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Edit mode&lt;/strong> - the user will be able to edit the destination form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Read mode&lt;/strong> - the user will be able to read, but not edit, the destination form.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Set as current form&lt;/strong> - choose from the radio buttons &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong> this will change the process flow, forcing the selected form to become the current, active form.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/go-to-form-example.jpg" alt="Go to form example">&lt;/p>
-&lt;p>For example in the image above of an IT Support process, there are a number of forms, one of which is &lt;strong>User Review&lt;/strong>. In Kianda Designer, the &lt;strong>Go to form&lt;/strong> rule is assigned to a &lt;strong>Resolved&lt;/strong> button in the &lt;strong>1st Level Support&lt;/strong> form, meaning that the &lt;strong>User Review&lt;/strong> form becomes the next active form, not the &lt;strong>2nd Level Support&lt;/strong> form although it is the next form in the process workflow.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Remember this rule can only be attached to a button. When you click on the button, the rule will appear in the right-hand pane under &lt;strong>Rules&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/resolved-go-to-form-eg.jpg" alt="Rule on a form field">&lt;/p>
+&lt;p>Save the design. In a test workspace, &lt;a href="https://docs.kianda.com/platform/designer/#preview-a-process">preview the saved design&lt;/a> and submit a fictional purchase request. At the approval stage, choose &lt;strong>Changes requested&lt;/strong> and click &lt;strong>Submit&lt;/strong>. Reopen the same record as the requester and check that &lt;strong>Purchase request&lt;/strong> is current and editable. Test a second request with &lt;strong>Approved&lt;/strong> and check that it does not return to the requester.&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;p>See example above, for a &lt;strong>Go to form&lt;/strong> rule, called &amp;lsquo;Go to User Review&amp;rsquo; for a resolved button. Note there are 11 rules attached to that button so the order of execution is important, go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to learn more about how to change rule order.&lt;/p>
-&lt;p>The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.&lt;/p>
+&lt;h3 id="if-the-request-does-not-return-as-expected">If the request does not return as expected&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>The form stays open with a validation message.&lt;/strong> Correct the input and try again. A matching &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> rule stops the action before the workflow rules run.&lt;/li>
+&lt;li>&lt;strong>The wrong form is current after reopening.&lt;/strong> Check the decision value, the selected form and &lt;strong>Set as current form&lt;/strong>. Ask an administrator to check &lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing/">Process history&lt;/a> for the saved change.&lt;/li>
+&lt;li>&lt;strong>The requester can only read the form.&lt;/strong> Check &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">form ownership&lt;/a> and &lt;a href="https://docs.kianda.com/platform/designer/forms/display-mode/">display mode&lt;/a>. &lt;strong>Auto&lt;/strong> uses the form state and ownership. &lt;strong>Read mode&lt;/strong> displays the form for viewing. &lt;strong>Edit mode&lt;/strong> requests an editable form. Check &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">record access&lt;/a> separately.&lt;/li>
+&lt;/ul>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -249,22 +251,8 @@
 &lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Assign form</title><link>https://docs.kianda.com/platform/rules/workflow/assign-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/assign-form/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Assign form&lt;/strong> rule is used to assign a form to a user or to a group of users, making them the &lt;strong>form owners&lt;/strong>. This means that when a process instance is created, a form owner can &lt;strong>edit&lt;/strong> the form in the process instance, for example a manager who needs to add comments on an appraisal form that has been submitted by an employee.&lt;/p>
-&lt;p>You can use this rule to override the existing form owners, or to add users or groups to the list of existing form owners. When assigning forms you can choose from:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Any user&lt;/strong> - choose from any user, groups or partners defined in the system&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Current user&lt;/strong> - make the current form user, the form owner&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Defined in a user field&lt;/strong> - use a selected user/group/partner chosen in a user picker field&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Form owner(s)&lt;/strong> - existing form owners as defined in the form configuration&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Assign form&lt;/strong> to choose who owns a form in a process instance. For example, a purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.&lt;/p>
+&lt;p>The &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">form owners&lt;/a> can edit the current, unfinished form by default. To control who can open the record, check &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">Process security&lt;/a> separately.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can add this rule:&lt;/p>
 &lt;ul>
@@ -273,61 +261,67 @@
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To dynamically assign a form to a user:&lt;/p>
+&lt;p>This example uses &lt;strong>Purchase request&lt;/strong> followed by &lt;strong>Purchase approval&lt;/strong>. The first form has a numeric &lt;strong>Estimated cost (EUR)&lt;/strong> field. Check that the &lt;strong>Procurement approver&lt;/strong> and &lt;strong>Finance approver&lt;/strong> &lt;a href="https://docs.kianda.com/platform/users-groups/#groups">groups&lt;/a> exist and have the intended members.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
+&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and open a process you can edit. On &lt;strong>Purchase request&lt;/strong>, select the &lt;strong>Submit&lt;/strong> button on the canvas. Look for the pen icon &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button"> on the button. If the right-hand pane shows &lt;strong>Form submit rules&lt;/strong>, select the button itself.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Assign form&lt;/strong>.&lt;/p>
+&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Assign form&lt;/strong>. Enter &lt;code>Procurement below EUR 1000&lt;/code> in &lt;strong>Title&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Assign form&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/assign-rule.jpg" alt="Edit rule - Assign form dialog box">&lt;/p>
+&lt;p>Click &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. For the &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">condition&lt;/a>, choose &lt;strong>Estimated cost (EUR)&lt;/strong>, select &lt;strong>Less than&lt;/strong> and enter &lt;code>1000&lt;/code>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
+&lt;p>Under &lt;strong>Select form&lt;/strong>, choose &lt;strong>Purchase approval&lt;/strong>. This is the form the group will own. To include another form, click &lt;strong>Add&lt;/strong> &lt;img src="https://docs.kianda.com/images/add-plus-action.jpg" alt="Add form">. Use the &lt;strong>×&lt;/strong> beside a selected form to remove it.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong>, create one or more actions for the rule by filling out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select form&lt;/strong> - click on the field and select a form from the process. Click on the &lt;strong>Plus/Add&lt;/strong> button &lt;img src="https://docs.kianda.com/images/add-plus-action.jpg" alt="Add/Plus button"> to add more forms to assign. If you change your mind and want to delete a form, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/p>
+&lt;p>Under &lt;strong>Assign to&lt;/strong>, choose &lt;strong>Any user&lt;/strong>. Beside &lt;strong>Select user(s)&lt;/strong>, change &lt;strong>Users&lt;/strong> to &lt;strong>Groups&lt;/strong> and select &lt;strong>Procurement approver&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>&lt;strong>Assign to&lt;/strong> - choose from the radio buttons:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Any user&lt;/strong> - choose from &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> and/or &lt;strong>Partners&lt;/strong> in the drop-down list. All users and groups must be predefined in the system, see &lt;a href="https://docs.kianda.com/platform/administration/users/">Users and Groups&lt;/a> for more details. Partners must also be predefined within the &lt;a href="https://docs.kianda.com/platform/administration/b2b-portals/">Invite partners&lt;/a> section under Administration.&lt;/li>
-&lt;li>&lt;strong>Current user&lt;/strong> - make the current user of the form, whoever is submitting or saving information, as the person that the form(s) is/are assigned to.&lt;/li>
-&lt;li>&lt;strong>Defined in a user field&lt;/strong> - choose a user picker field from the process, where the selected users, groups or partners will have the forms assigned to them.&lt;/li>
-&lt;li>&lt;strong>Form owner(s)&lt;/strong> - selecting this option means that the form owner(s) defined during form creation/editing will have the form(s) assigned to them, see &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-owners/">Form owners&lt;/a> for more details on what form ownership is and how to create form owners.&lt;/li>
-&lt;/ul>
+&lt;p>Under &lt;strong>Existing user(s)&lt;/strong>, select &lt;strong>Override&lt;/strong> to replace the previous owners. &lt;strong>Append&lt;/strong> would keep them and add another owner.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/assign-form-purchase-approval.jpg" alt="Assign form on Submit with Purchase approval assigned to the Procurement approver group below €1,000 and Override selected">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Depending on the option chosen for &lt;strong>Assign to&lt;/strong>, different fields will display. For example if &lt;strong>Any user&lt;/strong> is chosen, then a &lt;strong>Select user(s)&lt;/strong> field appears as shown in the image above. If &lt;strong>Defined in a user field&lt;/strong> or &lt;strong>Form owner(s)&lt;/strong> is chosen then a &lt;strong>Select form field&lt;/strong> appears prompting you to select a user picker field for the former, and a form with form owners for the latter. For example, in the image below a user from a field called &lt;strong>Requester&lt;/strong> will become the form owner of a form called &lt;strong>User Feedback&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/assign-form-select-field.jpg" alt="Select form field">&lt;/p>
+&lt;p>Click &lt;strong>OK&lt;/strong>. Add a second &lt;strong>Assign form&lt;/strong> rule to the same button. Name it &lt;code>Finance from EUR 1000&lt;/code>, use &lt;strong>Greater or equal&lt;/strong> &lt;code>1000&lt;/code> and select &lt;strong>Finance approver&lt;/strong> as the only group. Keep &lt;strong>Purchase approval&lt;/strong> and &lt;strong>Override&lt;/strong>. If you duplicate the first rule, remove &lt;strong>Procurement approver&lt;/strong> from the copy. Click &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>&lt;strong>Existing user(s)&lt;/strong> - choose from:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Override&lt;/strong> - this means that this rule will override form ownership, making those referenced in the &lt;strong>Edit rule dialog&lt;/strong> box, the &lt;strong>form owners&lt;/strong>.&lt;/li>
-&lt;li>&lt;strong>Append&lt;/strong> - this means that for a current list of form owners, for example those defined during form creation, that list will be appended with any users referenced in the &lt;strong>Edit rule dialog&lt;/strong> box.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If the rule is attached to field within a form, a notification will appear within the form design, for example the field &lt;strong>Management decision&lt;/strong> as shown in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-in-form-example.jpg" alt="Rule on a form field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you click on the field or form that has the rule attached, the rule will appear in the right-hand pane under &lt;strong>Rules&lt;/strong>.&lt;/p>
-&lt;p>The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.&lt;/p>
+&lt;p>Expand &lt;strong>Rules&lt;/strong> on the button. Place both assignments before &lt;strong>Submit process&lt;/strong>, &lt;strong>Save process&lt;/strong> and &lt;strong>Close&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a>. Save the design and reopen each rule to check the selected group.&lt;/p>
 &lt;/li>
 &lt;/ol>
+&lt;h3 id="check-the-assignment">Check the assignment&lt;/h3>
+&lt;p>Use a test workspace and fictional data. &lt;a href="https://docs.kianda.com/platform/designer/#preview-a-process">Preview the saved design&lt;/a> and submit a separate request for each amount. Preview can create records. Check &lt;strong>Assign to&lt;/strong> in the process list. An administrator can also check &lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing/">Process history&lt;/a> to see which rule ran.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Estimated cost&lt;/th>
+&lt;th>Expected owner of Purchase approval&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>€999.99&lt;/td>
+&lt;td>Procurement approver&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>€1,000.00&lt;/td>
+&lt;td>Finance approver&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>€1,000.01&lt;/td>
+&lt;td>Finance approver&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If exactly €1,000 has no matching rule, check that the Finance condition includes equality. If a &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">returned request&lt;/a> keeps both groups after its value changes, check &lt;strong>Override&lt;/strong> and the groups selected in each rule.&lt;/p>
+&lt;h3 id="other-ways-to-choose-the-owner">Other ways to choose the owner&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Any user&lt;/strong> also lets you select individual &lt;a href="https://docs.kianda.com/platform/users-groups/#users">users&lt;/a> or &lt;a href="https://docs.kianda.com/platform/portals/">partners&lt;/a>.&lt;/li>
+&lt;li>&lt;strong>Current user&lt;/strong> assigns the form to the user running the action.&lt;/li>
+&lt;li>&lt;strong>Defined in a user field&lt;/strong> uses the selection in a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a>. Under &lt;strong>Select form field&lt;/strong>, choose the picker. In the example below, the person selected in &lt;strong>Requester&lt;/strong> will own &lt;strong>User Feedback&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Form owner(s)&lt;/strong> uses the owners of the form you choose under &lt;strong>Select form field&lt;/strong>.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;img src="https://docs.kianda.com/images/assign-form-select-field.jpg" alt="User Feedback assigned to the person selected in the Requester field using Defined in a user field">&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -345,23 +339,18 @@
 &lt;/li>
 &lt;/ol>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>This rule can be used multiple times in sequence. A typical use case is that the first rule overrides the existing users and the following rule(s) appends users.&lt;/p>
-&lt;p>To view the default owners for the form, click on the form itself within the process in Designer and in the &lt;strong>Edit form&lt;/strong> dialog box, see named owners in the &lt;strong>Default owner(s)&lt;/strong> field. See &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-owners/">Form owners&lt;/a> for more details.&lt;/p>
-&lt;p>Note: a form displays in edit mode if:&lt;/p>
-&lt;ol>
-&lt;li>The user is the owner of the form, and&lt;/li>
-&lt;li>The selected form is the current form, and&lt;/li>
-&lt;li>The form is not submitted or in a completed state, that is being worked on. The &lt;strong>Go to form&lt;/strong> rule can reset the submitted state of a form, see &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a> for details.&lt;/li>
-&lt;/ol>
+&lt;p>To check the starting owners, select the form in &lt;strong>Designer&lt;/strong>, open &lt;strong>Edit form&lt;/strong> and look at &lt;strong>Default owner(s)&lt;/strong>. If several rules run in sequence, a later &lt;strong>Override&lt;/strong> replaces the earlier selection. Use &lt;strong>Append&lt;/strong> for additional owners.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Process security</title><link>https://docs.kianda.com/platform/rules/workflow/process-security/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/process-security/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Process security&lt;/strong> rule dynamically changes the &lt;strong>security settings of a process instance&lt;/strong>.&lt;/p>
-&lt;p>Security settings for a process can be set statically by going to &lt;strong>Settings&lt;/strong> for the process in Kianda Designer. If you check the checkbox for &lt;strong>Enable process security&lt;/strong>, you can then select users, groups, and/or partners and set their access level, see &lt;a href="https://docs.kianda.com/platform/application-designer/process/settings/">Process settings&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-settings.jpg" alt="Process security settings">&lt;/p>
-&lt;p>This setting is static and applies to every instance of the process. However the Process security rule is &lt;strong>dynamic&lt;/strong> and changes the security settings for a particular instance. For example if there is a Finance process with a Payroll request form containing personal data like employee salary, this request form should only be visible to an assigned person. An &lt;strong>Assign form&lt;/strong> rule could be used to give form ownership to an assigned person, allowing them to edit the form in a process instance, and if the rule is combined with the &lt;strong>Process security&lt;/strong> rule then only the assigned person can view the request form for the process instance.&lt;/p>
-&lt;p>If there are multiple process instances listed in a dashboard, then &lt;strong>process security&lt;/strong> will allow only those who have the designated access, to view those process instances.&lt;/p>
+&lt;p>Use &lt;strong>Process security&lt;/strong> to change access to a single process instance. For example, when a request moves to approval, you may need to add the approvers to the list of security users for that record.&lt;/p>
+&lt;ul>
+&lt;li>Set the starting access for the process in &lt;strong>Designer&lt;/strong> &amp;gt; &lt;strong>Settings&lt;/strong> &amp;gt; &lt;strong>Security&lt;/strong>. Select &lt;strong>Enable process security&lt;/strong> to choose the security users and mode. See &lt;a href="https://docs.kianda.com/platform/designer/#security">Process settings&lt;/a>.&lt;/li>
+&lt;li>Use the &lt;strong>Process security&lt;/strong> rule to change the security users or mode for a particular record.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to choose who owns a form. Assigning a form alone does not establish who else can view the record.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-settings.jpg" alt="Process settings with Enable process security selected and the fields for security users and mode visible">&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can add this rule:&lt;/p>
 &lt;ul>
@@ -370,78 +359,65 @@
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To dynamically set security for process instances:&lt;/p>
+&lt;p>In this example, the &lt;strong>Purchase approval&lt;/strong> form already has &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">owners&lt;/a>. The process already has security enabled. The aim is to add those owners to the security users for the record and keep the existing security mode.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
+&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and open a process you can edit. Select the &lt;strong>Submit&lt;/strong> button on &lt;strong>Purchase request&lt;/strong>. Look for the pen icon &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button"> on the button.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Process security&lt;/strong>.&lt;/p>
+&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Process security&lt;/strong>. In &lt;strong>Title&lt;/strong>, enter &lt;code>Add purchase approval owners to security users&lt;/code>. To limit when the rule runs, click &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> and set the &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Process security&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-rule.jpg" alt="Edit rule - Process security dialog box">&lt;/p>
+&lt;p>Under &lt;strong>Add to process security users&lt;/strong>, choose &lt;strong>Form owner(s)&lt;/strong>. Under &lt;strong>Select form field&lt;/strong>, choose &lt;strong>Purchase approval&lt;/strong>. This uses the form owners as the source of the security users.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
+&lt;p>Under &lt;strong>Existing user(s)&lt;/strong>, select &lt;strong>Append&lt;/strong> to keep the current security users and add the selected owners. &lt;strong>Override&lt;/strong> replaces the list of security users. Check who would lose access before using it.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong>, create one or more actions for the rule by filling out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Add to process security users&lt;/strong> - choose from the radio buttons:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Any user&lt;/strong> - choose from &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> and/or &lt;strong>Partners&lt;/strong> in the drop-down list. All users and groups must be predefined in the system, see &lt;a href="https://docs.kianda.com/platform/administration/users/">Users and Groups&lt;/a> for more details. Partners must also be predefined within the &lt;a href="https://docs.kianda.com/platform/administration/b2b-portals/">Invite partners&lt;/a> section under Administration.&lt;/li>
-&lt;li>&lt;strong>Current user&lt;/strong> - make the current user of the form, whoever is submitting or saving information, as the person that is added to the form process security.&lt;/li>
-&lt;li>&lt;strong>Defined in a user field&lt;/strong> - choose a user picker field from the process, where the selected users, groups or partners will be added to the form process security.&lt;/li>
-&lt;li>&lt;strong>Form owner(s)&lt;/strong> - selecting this option means that the form owner(s) defined during form creation/editing will be added to the form process security, see &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-owners/">Form owners&lt;/a> for more details on what form ownership is and how to create form owners.&lt;/li>
-&lt;/ul>
+&lt;p>Leave &lt;strong>Override security settings?&lt;/strong> set to &lt;strong>No&lt;/strong> to keep the current security settings. This option is separate from the choice of &lt;strong>Append&lt;/strong> or &lt;strong>Override&lt;/strong> in step 4.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-append-owners.jpg" alt="Process security uses the owners of Purchase approval, appends them to the security users and leaves Override security settings set to No">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Depending on the option chosen for &lt;strong>Add to process security users&lt;/strong>, different fields will display:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>For example if &lt;strong>Any user&lt;/strong> is chosen, then a &lt;strong>Select user(s)&lt;/strong> field appears as shown in the image above. Choose from &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> and/or &lt;strong>Partners&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If &lt;strong>Defined in a user field&lt;/strong> or &lt;strong>Form owner(s)&lt;/strong> is chosen then a &lt;strong>Select form field&lt;/strong> appears prompting you to select a user picker field for the former, and a form with form owners for the latter.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Existing user(s)&lt;/strong> - choose from:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Override&lt;/strong> - this means that this rule will override form ownership, making those referenced in the &lt;strong>Edit rule dialog&lt;/strong> box the form owners.&lt;/li>
-&lt;li>&lt;strong>Append&lt;/strong> - this means that for a current list of form owners, for example those defined during form creation, that list will be appended with any users referenced in the &lt;strong>Edit rule dialog&lt;/strong> box.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Override security settings&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>If you choose &lt;strong>Yes&lt;/strong> then a checkbox appears allowing you to &lt;strong>Enable security&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-rule-enabled.jpg" alt="Process security enabled security example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you check the checkbox, then you can choose the &lt;strong>Process security mode&lt;/strong> which lists the following options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Security users can create, assign to, can update, everyone else can view&lt;/strong> - this is the lowest level of security, allowing the assigned user(s) the ability to view, edit and assign process instances, while others can view the process instances.&lt;/li>
-&lt;li>&lt;strong>Security users can create, assign to, can view and update&lt;/strong> - this allows the assigned user(s) the ability to view, edit and assign process instances.&lt;/li>
-&lt;li>&lt;strong>Security users only can create, view and update&lt;/strong> - this is the highest level of security where only the named users, that is those defined as &lt;strong>Line Manager&lt;/strong> in a user picker field, will be able to view and edit process instances. No other users will have access to the process instances.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you click on the field or form that has the rule attached, the rule will appear in the right-hand pane under &lt;strong>Rules&lt;/strong>.&lt;/p>
+&lt;p>Click &lt;strong>OK&lt;/strong>. Expand &lt;strong>Rules&lt;/strong> on the button to check the rule, then save the design. Test with fictional records in a test workspace using the checks under &lt;strong>User tip&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;p>The next section will cover how to use the buttons visible in the right-hand pane to manipulate the rule.&lt;/p>
+&lt;h3 id="other-ways-to-select-security-users">Other ways to select security users&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Any user&lt;/strong> – Under &lt;strong>Select user(s)&lt;/strong>, choose &lt;a href="https://docs.kianda.com/platform/users-groups/">users or groups&lt;/a> or &lt;a href="https://docs.kianda.com/platform/portals/">partners&lt;/a>.&lt;/li>
+&lt;li>&lt;strong>Current user&lt;/strong> – Use the person running the action.&lt;/li>
+&lt;li>&lt;strong>Defined in a user field&lt;/strong> – Under &lt;strong>Select form field&lt;/strong>, choose a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a>, for example &lt;strong>Line Manager&lt;/strong>.&lt;/li>
+&lt;/ul>
+&lt;h3 id="change-the-security-mode-for-a-record">Change the security mode for a record&lt;/h3>
+&lt;p>To override the mode, set &lt;strong>Override security settings?&lt;/strong> to &lt;strong>Yes&lt;/strong>, tick &lt;strong>Enable security&lt;/strong> and choose a &lt;strong>Process security mode&lt;/strong>. The first mode still allows everyone else to view the record. Check the selected mode before you click &lt;strong>OK&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-modes.jpg" alt="Enable security is ticked and the first of three modes is selected, allowing everyone else to view the record">&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Process security mode&lt;/th>
+&lt;th>Who can view or update the record&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Security users can create, assign to can update, everyone else can view&lt;/strong>&lt;/td>
+&lt;td>Assignees can update the record. Everyone else can view it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Security users can create, assign to can view and update&lt;/strong>&lt;/td>
+&lt;td>Assignees can view and update the record.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Security users only can create, view and update&lt;/strong>&lt;/td>
+&lt;td>This mode restricts creation, viewing and updates to security users.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>See &lt;a href="https://docs.kianda.com/security/process-level-security/">Process level security&lt;/a> for the difference between record access and dashboard visibility.&lt;/p>
+&lt;p>&lt;strong>Warning!&lt;/strong>&lt;/p>
+&lt;blockquote>
+&lt;p>Selecting &lt;strong>Yes&lt;/strong> for &lt;strong>Override security settings?&lt;/strong> and leaving &lt;strong>Enable security&lt;/strong> unticked disables process security for the record. To keep the current settings, select &lt;strong>No&lt;/strong>.&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://docs.kianda.com/images/process-security-override-unchecked.jpg" alt="Override security settings is set to Yes and Enable security is unticked">&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -459,13 +435,7 @@
 &lt;/li>
 &lt;/ol>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>This rule can be used multiple times in sequence. You can use the first rule to override the existing users and the following rule(s) to append users.&lt;/p>
-&lt;p>You can override the process security settings by setting Override security settings to &lt;strong>Yes&lt;/strong>. Tick &lt;strong>Enable security&lt;/strong> to see the options for setting the security level. These options are identical to those in the static &lt;strong>Process settings&lt;/strong> as mentioned in the &lt;a href="#introduction">Introduction&lt;/a>.&lt;/p>
-&lt;p>&lt;strong>Warning!&lt;/strong>&lt;/p>
-&lt;blockquote>
-&lt;p>Setting Override security settings to &lt;strong>Yes&lt;/strong> with Enable security &lt;strong>&lt;u>not ticked&lt;/u>&lt;/strong> will disable all security settings.&lt;/p>
-&lt;/blockquote>
-&lt;p>&lt;img src="https://docs.kianda.com/images/override-security-settings.jpg" alt="Process security rule dialog box 2">&lt;/p>
+&lt;p>Test the rule with separate accounts for an approver, someone who should keep access and someone outside the intended group. Compare access before and after the rule runs. Check the dashboard and the direct record link, then check whether each user can edit the current form. An administrator’s view alone cannot confirm another user’s access.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Start a process</title><link>https://docs.kianda.com/platform/rules/workflow/start-a-process/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/start-a-process/</guid><description>

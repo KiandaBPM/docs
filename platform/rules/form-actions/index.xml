@@ -331,7 +331,7 @@
 &lt;li>
 &lt;p>&lt;strong>Return to a dashboard&lt;/strong> - This option will redirect the user to a dashboard of choice. To navigate to a specific dashboard, in the &lt;strong>Please choose a dashboard&lt;/strong> option select the desired dashboard.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/rule-close-return-dashboard.jpg" alt="Return to dashboard option">&lt;/p>
-&lt;p>In the dashboard &lt;strong>Query string parameters&lt;/strong> are used to populate the &lt;strong>Filter&lt;/strong> &lt;strong>widget&lt;/strong> when a given dashboard is loaded. To learn more about query parameters go to &lt;a href="https://docs.kianda.com/platform/pages/link/#heading">Query parameters&lt;/a>. To learn more about Filter widget and how to use query strings there, go to &lt;a href="https://docs.kianda.com/platform/pages/filter/#heading">Filter widget - query strings&lt;/a>.&lt;/p>
+&lt;p>To pass a value to a dashboard filter, see &lt;strong>QueryString parameters&lt;/strong> in the &lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a> guide and &lt;strong>Enable query string&lt;/strong> in the &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a> guide.&lt;/p>
 &lt;/li>
 &lt;li>
 &lt;p>&lt;strong>Return to URL&lt;/strong> - This option will redirect the user to any URL specified in the &lt;strong>Please choose a field or type the URL&lt;/strong> text box.&lt;/p>
@@ -354,7 +354,7 @@
 &lt;p>&lt;img src="https://docs.kianda.com/images/rule-close-instance-id.jpg" alt="Edit process - ID field">&lt;/p>
 &lt;/li>
 &lt;/ul>
-&lt;p>&lt;strong>Query string parameters&lt;/strong> are used to populate form or fields when a given form is loaded. To learn more about query strings, visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/">Query Strings&lt;/a> and for a more specific example visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/#close-rule-query-strings">Close rule Query Strings&lt;/a>.&lt;/p>
+&lt;p>To see how a query string can supply a value when the destination form opens, see the &lt;strong>QueryString parameters&lt;/strong> example in the &lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a> guide.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
 &lt;ol>
@@ -373,7 +373,7 @@
 &lt;/li>
 &lt;/ol>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Note, You cannot use Close form and Go to form in the same button.&lt;/p>
+&lt;p>If the user needs to stay on the destination form, leave the record open. To return a task for revision and then exit, use &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a> with &lt;strong>Set as current form&lt;/strong> set to &lt;strong>Yes&lt;/strong>, save the change and close the record. The requester can then reopen the same record.&lt;/p>
 &lt;p>Note, it is not necessary to add a condition to the rule. In this case the rule will be triggered automatically:&lt;/p>
 &lt;ul>
 &lt;li>if the rule is applied to a &lt;em>field&lt;/em>, then the rule will be triggered when the user enters a value in that field.&lt;/li>
