@@ -6,64 +6,73 @@ weight: 12
 
 ## Introduction
 
-The **Hide / Show column** rule allows you change the visibility of a selected column within a table in a process. You can either disable or enable the property, you can also toggle between both of the visible states. 
+A buyer checking quantities on a small screen wants to put prices out of the way. Use **Hide / Show column** to hide **Unit price** and **Line total** together. A second button can bring both back so the buyer can check the amounts.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/lines-column-example.gif">
+  <img src="/images/lines-column-example-still.png" alt="All three purchase lines first show quantities, unit prices and totals. The compact view keeps Description and Qty. Showing the two price columns restores the full view." style="max-width:100%;height:auto">
+</picture>
+
+*Illustrated example. The compact view shows just Description and Qty. Show prices restores both amount columns.* [Replay the GIF](/images/lines-column-example.gif) · [View the still](/images/lines-column-example-still.png)
 
 ## When to use
 
-You can use this rule to hide or show specific columns in your table. This rule is often used when hiding private data from users that do not need access to it. For example you can choose to show total earning column of a table to your managers but not other employees. You can also apply this rule to a button and give it the toggle function which will allow you to toggle the visible property of a column.
+Choose a fixed action when a button promises a specific view. Use **Toggle visible** when one button should switch a column back and forth.
 
-You can add this rule:
+| Action | If the column starts visible | If the column starts hidden |
+| --- | --- | --- |
+| **Hide** | Becomes hidden | Stays hidden |
+| **Show** | Stays visible | Becomes visible |
+| **Toggle visible** | Becomes hidden | Becomes visible |
 
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+Use this rule to change the layout. For confidential data, configure [access permissions](/security/process-level-security/) separately and test with the intended user roles. Hiding a column alone is insufficient to restrict access.
 
 ## Before you get started
 
-For this rule to work you need to have one or more tables in your process. This will allow you to select a table in which you want to hide or show a column in. To learn how to add a table to your process go to [Table control](/platform/controls/input/table/).
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. Start with **Description**, **Qty**, **Unit price** and **Line total** visible in the [Purchase lines table](/platform/controls/input/table/#build-the-purchase-columns).
+
+Select the form outside the table. Use **Controls > Actions > [Button](/platform/controls/actions/button/)** to add two buttons, **Check quantities** and **Show prices**. Keep the buttons outside the columns that will disappear.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Hide two columns together
 
-2. Click on **Add a rule** > **Table** > **Hide/Show column**.
+1. Select **Check quantities** and choose **Add a rule > Tables > Hide / Show column**. Give the rule the **Title** `Hide purchase amounts`.
+2. Under **Select a table to hide / show columns from**, choose **Purchase request > Purchase lines**. Click **Add**.
+3. In the left box, choose **row1 > Unit price**. In the dropdown beside it, choose **Hide**.
+4. Click **Add** again. Choose **Line total** and **Hide** on the second line. Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for the exercise. Click **OK**.
 
-3. In the **Edit rule - Hide/Show column** dialog box, give the rule a title in the **Title** field.
+![Purchase lines is selected. Unit price and Line total each have a separate Hide setting.](/images/lines-column-hide.jpg)
 
-   ![Edit rule - Aggregate table](/images/hide-show-table.jpg)
+*Each entry targets an entire column. Select both amounts so the compact view shows just the item and quantity.*
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+### Bring the columns back
 
-5. Under the **Action** section fill out the following:
+1. Select **Show prices**. Add another **Hide / Show column** rule and name it `Show purchase amounts`.
+2. Select the same table and add the same two columns. Choose **Show** for **both** entries. Click **OK** and save the test design.
+3. Enter the [three purchase lines](/platform/rules/tables/#try-the-same-purchase-in-each-guide). Click **Check quantities** twice. Only **Description** and **Qty** should be visible among the four example columns after either click.
+4. Click **Show prices** twice. Both amount columns should stay visible. Check that Cables still shows a quantity of **2** at **€7.25** each and a line total of **€14.50** if you configured the [line calculation](/platform/controls/input/table/#calculate-the-edited-row).
 
-   - **Select a table to hide / show columns from** - select the table you wish target. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. When the table is selected, an **+ Add** button appears. Click on it to add a field where you can select the column you wish to hide or show.
+### Switch one column with a single button
 
-     ![Select field and visible property](/images/hide-show-select-fields.jpg)
+For a single switch, add a separate button called **Toggle unit price**. Add **Hide / Show column**, select **Purchase lines**, click **Add** and choose **Unit price > Toggle visible**. Click **OK** and save.
 
-   - **[1] Column to hide / show** - select the column you want to target you want the **hide / show** rule to apply to.
+![Unit price is the only selected column and its dropdown is set to Toggle visible.](/images/lines-column-toggle.jpg)
 
-   - **[2] Visible** - select to which visible property you want the column to be set to.
+*Start with prices visible. The first click hides Unit price and the second brings it back. Line total stays visible throughout.*
 
-     - **Hide** - will set the visible property to disabled.
-     - **Show**- will set the visible property to enabled.
-     - **Toggle visible** - will set the visible property as the opposite of what it is. For example if the current state of the visible property is enabled, when this rule is triggered, it will set the visible property to disabled.
+If you use **Toggle visible** on two columns that start in opposite states, one becomes visible as the other disappears. Use **Hide** for both or **Show** for both when they must end in the same state.
 
-   - **Add** - you can choose to change visibile property of multiple columns in your table by clicking on **+ Add** button. You can also remove fields by clicking on the **Bin/Trash** icon ![Bin/Trash button](/images/bin.png).
+### Check the result
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
+- **One price column remains.** Check that the rule contains two entries and that both dropdowns use the same action.
+- **The view changes back immediately.** Check for a second rule on the button and any later visibility rules on the form.
+- **The buyer cannot complete a required value.** Show the column again. Check field requirements and the point at which the buyer enters the amount. Test the form with an incomplete line before making the compact view the starting view.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Use the rule name to edit, the switch to disable or the copy icon to duplicate. When copying a hide rule to the restore button, change every entry to **Show**. The bin beside a column removes it from the rule. The bin beside the rule removes the rule from the design.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+Compare [Sort table](/platform/rules/tables/sort-table/) for changing the row order or return to [Table rules](/platform/rules/tables/).

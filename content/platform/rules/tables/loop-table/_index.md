@@ -6,82 +6,83 @@ weight: 1
 
 ## Introduction
 
-The **Loop table** rule allows you to loop through table rows within a table of choice from within your process. When selected the rule allows you to trigger fields or rules to perform a particular action within the specified table. For example if a button is added to the table with an associated action, you can then trigger that action while looping through the table. 
+A buyer wants to check every line of a purchase with one click. Use **Loop table** to run the existing **Calculate line from quantity** rule on each row. Each calculation reads that row’s quantity and unit price and writes its own line total.
 
-For example in the table below, there is a **Calculate total** button in a Calculate total column. This button has a rule that will set a value in the field in the **Total** column. Using the **Loop table** rule every row is looped through and this **Calculate total** button rule is triggered, completing the fields for each row in the **Total** column.
+![One Recalculate lines button runs the selected calculation once for each row. Lamps gives 59.85, Cables gives 14.50 and Stands gives 30.00.](/images/lines-loop-sequence.svg)
 
-![Edit rule - purchase table](/images/loop-table-purchase-table.jpg)
+*Illustrated example. The button starts one loop. Three purchase lines give three separate calculations.*
 
-If the **Loop table** rule isn't used, the user has to manually click on the **Calculate Total** button for each row, to populate the field in the **Total** column. 
+## When to use
 
+| Task | Rule to choose |
+| --- | --- |
+| Repeat an action already defined on a column or row button | **Loop table** |
+| Set a quantity on every line that passes a test | [Update table values](/platform/rules/tables/update-table-values/) |
+| Combine the line totals into a single purchase total | [Aggregate table](/platform/rules/tables/aggregate-table/) |
 
+Use a separate button for an on-demand calculation across the whole table. If **Update table values** changes **Qty**, Kianda already runs the rules attached to **Qty** on the changed rows. An extra loop would repeat work and could repeat other actions attached to the trigger.
 
-## When to use 
-
-This rule is often used when the same action must be performed for multiple rows within a table.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
-
-
+> **Warning.** A loop over three rows can still run indefinitely if a rule it triggers starts the same loop again. Kianda does not currently prevent infinite loops. Before testing, [trace the rules that run next](/platform/rules/general/multiple-rules/#prevent-infinite-loops). Keep **Recalculate lines** as the only action that starts this loop.
 
 ## Before you get started
 
-To demonstrate this rule, we will loop through a simple **Purchase table** described in the introduction above, in which we will calculate the total price spent on each item bought. To learn more on how to add a table into your form go to In the table we will have the following columns:
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. Use the [Purchase lines table](/platform/controls/input/table/#build-the-purchase-columns) with **Description**, **Qty**, **Unit price** and **Line total**.
 
-- **Item** - text box field representing the name of the item bought. To learn how to add a text box field go to [Text box control](/platform/controls/input/textbox/).
+Select a **Qty** cell and open **Rules**. Look for **Calculate line from quantity**. If it already exists, check its target and expression below. If you need to create it, follow [Calculate the edited row](/platform/controls/input/table/#calculate-the-edited-row).
 
-- **Price** - number field representing the price of the item. To learn how to add a number field go to [Number control](/platform/controls/input/number/).
+- The rule type is **Data > [Set form field](/platform/rules/data/set-form-field/)**.
+- **Form field to set** is **Purchase lines > row1 > Line total**.
+- Under **Value or expression**, use the [Expression builder](/platform/rules/general/expression-builder/) to insert the quantity and unit price fields from the same row. This example uses the field names `qty` and `unitPrice`.
 
-- **Quantity** - number field representing the quantity of the item.
+`Math.round((Number([qty]) || 0) * (Number([unitPrice]) || 0) * 100) / 100`
 
-- **Total** - number field representing the total quantity spent on the item.
-
-- **Calculate total** - a button with a **Set form field** rule attached. To learn more on how to add and how to use the **Set form field** go to [Set form field rule](/platform/rules/data/set-form-field/).
-
-  ![Edit rule - purchase table](/images/loop-table-purchase-table.jpg)
-
-The goal in this example is to loop though the table and trigger the **Calculate total** button so that for each item purchased, the total can be calculated depending on its quantity.
+Check one line first. A quantity of **2** at **7.25** should give **14.50**. Resolve any error in the individual calculation before repeating it across the table.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select the purchase form **outside** the table. Choose **Controls > Actions > [Button](/platform/controls/actions/button/)**. Set **Title** to `Recalculate lines` and click **OK**.
+2. Select **Recalculate lines**, then **Add a rule > Tables > Loop table**. Check that the dialog names the button. Give the rule the title `Recalculate all purchase lines`.
+3. Under **Select a table**, choose **Purchase request > Purchase lines**.
+4. In **Select a column field or rule to trigger**, type `Calculate` to narrow the list. Expand **row1 > Qty > Rules** and choose **Calculate line from quantity**.
 
-2. Click on **Add a rule** > **Table** > **Loop table**.
+![The Loop picker shows Calculate line from quantity below row1, Qty and Rules.](/images/lines-loop-picker.jpg)
 
-3. In the **Edit rule - Loop table** dialog box, give the rule a title in the **Title** field.
+*Select the named rule under **Qty**. The table’s own rules appear in a different branch.*
 
-4. In the **Select a table** option, select the table you want to loop through.
+5. Set **Enable start action** and **Enable end action** to **No**. Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for this exercise. Click **OK** and save the test design.
 
-5. In the **Select a column field or rule to trigger** option, select a field or rule you want to trigger when looping through the table. In this example, we will select the **Calculate total** button from the table column.
+![Purchase lines is selected. The trigger ends in Qty, Rules, Calculate line from quantity. Start and end actions are both set to No.](/images/lines-loop-target.jpg)
 
-   ![Edit rule - loop table](/images/loop-table-edit-rule.jpg)
+*Check the whole selection. A similarly named rule under Unit price may also appear in search results.*
 
-6. **Enable start action** gives you two options:
+### Choose when each action runs
 
-   - **Yes** - allows you to select a field that will execute before the loop starts.
-   - **No** - means no changes are made, the loop will execute straight away.
+| Timing | Setting | Example |
+| --- | --- | --- |
+| Once before processing the rows | **Enable start action > Yes** and select a field to trigger | Run a separate action that clears a previous summary. |
+| Once per row | **Select a column field or rule to trigger** | Calculate the current line total. |
+| Once after processing the rows | **Enable end action > Yes** and select a field to trigger | Run an action that refreshes the summary. |
 
-7. **Enable end action** gives you two options: 
+To reuse an existing **Calculate total** button in a table column, select that button under **row1** as the trigger instead. Check every rule attached to the button first. Keep actions meant to happen once outside the repeated step.
 
-   - **Yes** - allows you to select a field that will execute after the loop finishes.
-   - **No** - means no changes are made, the loop will end without any action.
+### Check the result on three lines
+
+Enter the [three purchase lines](/platform/rules/tables/#try-the-same-purchase-in-each-guide) and click **Recalculate lines** once. Check each amount before checking any summary.
+
+| Description | Qty | Unit price (€) | Line total (€) |
+| --- | ---: | ---: | ---: |
+| Lamps | 3 | 19.95 | 59.85 |
+| Cables | 2 | 7.25 | 14.50 |
+| Stands | 1 | 30.00 | 30.00 |
+
+If you already [sum the line totals](/platform/rules/tables/aggregate-table/), the purchase should show **€104.35**. Run the button again. The amounts and the number of rows should stay the same.
+
+If totals are already correct before you click, use the [rule debugger](/troubleshooting/rule-debugger/) in the isolated test process to check which action runs. If every line takes the same value, inspect both row tokens and the result path. If each line is correct but the purchase total is stale, check the [aggregate rule on Line total](/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes).
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select **Recalculate lines** and open **Rules**. Use the rule name to edit, the switch to disable, the copy icon to duplicate or the bin to delete the loop. Check the selected trigger after copying. To change the arithmetic, edit the rule on **Qty**.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+Try [Lookup value from table](/platform/rules/tables/lookup-value-from-table/) to read a single matching line or compare [Table rules](/platform/rules/tables/).
