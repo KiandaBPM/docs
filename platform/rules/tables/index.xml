@@ -78,112 +78,130 @@
 &lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Add table row</title><link>https://docs.kianda.com/platform/rules/tables/add-table-row/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/add-table-row/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Add table row&lt;/strong> rule allows you to add rows within a specified table. You can set values for each field within the newly created row by mapping values into them. &lt;strong>For assigning values to each field&lt;/strong> in a row, you can use &lt;strong>manually typed text&lt;/strong> or use &lt;strong>other fields from your process&lt;/strong>. By default you need to give a value to a field in the newly created row, but can also add rows with &lt;strong>no values&lt;/strong>. You can do that by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button"> in the &lt;strong>New row mapping&lt;/strong> as shown in the image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-row-delete-mapping.jpg" alt="Add table row - delete mapping">&lt;/p>
-&lt;p>This will delete the mapping fields and allow you to add the rule without assigning values to a field in the new row. The new row mapping should look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-row-empty-mapping.jpg" alt="Empty new row mapping">&lt;/p>
+&lt;p>Give a buyer an &lt;strong>Add cables&lt;/strong> button that creates one purchase line with &lt;strong>Cables&lt;/strong>, &lt;strong>2&lt;/strong> and &lt;strong>7.25&lt;/strong> already filled in. Use &lt;strong>Add table row&lt;/strong> once and map all three values to the same new row.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule if you want more dynamic and more automated tables. By removing the original &lt;strong>add row&lt;/strong> button from the table and adding a new button with the &lt;strong>Add table row&lt;/strong> rule attached, you can map specific row fields to automatically appear with values when adding the rows. Take a look below how to add and use the &lt;strong>Add table row&lt;/strong> rule.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use the table&amp;rsquo;s built-in &lt;strong>Add row&lt;/strong> button when the buyer will enter the values. Use a rule when you want to supply a starting value, read another field or add a line only when a condition is met. To create a row for each matching line in another table, use &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a>.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable external actions and notifications. Set up &lt;a href="https://docs.kianda.com/platform/controls/input/table/#build-the-purchase-columns">Purchase lines&lt;/a> with &lt;strong>Description&lt;/strong> as text, &lt;strong>Qty&lt;/strong> as a number and &lt;strong>Unit price&lt;/strong> as a number with two decimal places.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Add table row&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Add table row&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-row-edit-rule.jpg" alt="Edit rule - Add table row">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Select a table&lt;/strong> option, select the table you want to add a new row to. &lt;strong>New mapping options&lt;/strong> are presented when you select a table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>New row mapping&lt;/strong> you have the option to assign values to newly created rows and the fields within it.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-row-mapping.jpg" alt="Add table row - mapping">&lt;/p>
+&lt;li>Select the purchase form outside the table. Choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set its &lt;strong>Title&lt;/strong> to &lt;code>Add cables&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Add cables&lt;/strong>, then choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Add table row&lt;/strong>. Give the rule the &lt;strong>Title&lt;/strong> &lt;code>Add a pair of cables&lt;/code>. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this test.&lt;/li>
+&lt;li>Under &lt;strong>Select a table&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>. Expand &lt;strong>New row mapping&lt;/strong> if needed.&lt;/li>
+&lt;li>Choose &lt;strong>Description&lt;/strong> under &lt;strong>Table row field&lt;/strong> on the left. Type &lt;code>Cables&lt;/code> under &lt;strong>Form field or text&lt;/strong> on the right. Click &lt;strong>Add mapping&lt;/strong> twice to add &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Table row field&lt;/th>
+&lt;th>Form field or text&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Description&lt;/td>
+&lt;td>&lt;code>Cables&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Qty&lt;/td>
+&lt;td>&lt;code>2&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Unit price&lt;/td>
+&lt;td>&lt;code>7.25&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-add-cables.jpg" alt="New row mapping for Purchase lines with Cables, 2 and 7.25 entered beside Description, Qty and Unit price.">&lt;/p>
+&lt;p>&lt;em>Each mapping supplies one value in the same row. The red bin at the right removes a mapping.&lt;/em>&lt;/p>
+&lt;ol start="5">
+&lt;li>Check the three pairs, click &lt;strong>OK&lt;/strong> and save the design. In a test form, enter &lt;strong>Lamps&lt;/strong>, &lt;strong>3&lt;/strong> and &lt;strong>19.95&lt;/strong> on the first line. If you already have a blank first row, use it for Lamps.&lt;/li>
+&lt;li>Click &lt;strong>Add cables&lt;/strong> once. Check that Lamps is unchanged and that you have exactly two rows.&lt;/li>
+&lt;/ol>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rows-add-example.gif">
+&lt;img src="https://docs.kianda.com/images/rows-add-example-still.png" alt="The starting Lamps row remains. One click creates a Cables row with quantity 2 and unit price 7.25." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Three mappings create one new line.&lt;/em> &lt;a href="https://docs.kianda.com/images/rows-add-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/rows-add-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="use-a-value-entered-on-the-form">Use a value entered on the form&lt;/h3>
+&lt;p>If the buyer chooses the quantity, add a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> field called &lt;strong>Cable quantity&lt;/strong> outside the table. Reopen the rule. In the &lt;strong>Qty&lt;/strong> mapping, remove the &lt;code>2&lt;/code> and select &lt;strong>Cable quantity&lt;/strong> from the field picker. Check that it appears as a selected field. Typing its name as plain text gives a fixed value.&lt;/p>
+&lt;p>Enter &lt;code>4&lt;/code> in &lt;strong>Cable quantity&lt;/strong> and click &lt;strong>Add cables&lt;/strong> once. The new row should contain &lt;strong>4&lt;/strong> in &lt;strong>Qty&lt;/strong>. If it still contains &lt;strong>2&lt;/strong>, check the mapping and that you edited the rule attached to this button.&lt;/p>
+&lt;h3 id="add-a-row-without-supplying-values">Add a row without supplying values&lt;/h3>
+&lt;p>In &lt;strong>New row mapping&lt;/strong>, use the red bin beside &lt;strong>each&lt;/strong> mapping, including the initial pair. Stop when only the headings and &lt;strong>Add mapping&lt;/strong> remain. Click &lt;strong>OK&lt;/strong> and save. This lets the user fill the new line. Check any column defaults and required fields separately.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-add-unmapped.jpg" alt="New row mapping showing the column headings and Add mapping with no mapping pairs remaining.">&lt;/p>
+&lt;p>&lt;em>Remove the mapping pair itself. Clearing the two boxes leaves an unfinished pair.&lt;/em>&lt;/p>
+&lt;h3 id="check-unexpected-results">Check unexpected results&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Table row field&lt;/strong> - allows you to select a field from the row which you want to map a value to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Form field or text&lt;/strong> - you can select a field within your form or type in text manually to represent the value you want your row field to contain.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add mapping&lt;/strong> - you can choose to assign values to multiple row in your row by clicking on &lt;strong>Add mapping&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">. &lt;strong>To add a row without any values&lt;/strong>, delete all mapping fields as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-row-empty-mapping.jpg" alt="Empty new row mapping">&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>An extra blank line appears.&lt;/strong> Check &lt;strong>Add first row onload&lt;/strong> and the number of rows before clicking. An initial blank line and a new line are separate rows.&lt;/li>
+&lt;li>&lt;strong>Two Cables lines appear after one click.&lt;/strong> Check &lt;strong>Rules&lt;/strong> for duplicate actions. Adding another mapping only adds another column value.&lt;/li>
+&lt;li>&lt;strong>The amounts do not change.&lt;/strong> The mappings supply the purchase inputs. With calculations in place, the new line should contribute &lt;strong>€14.50&lt;/strong> and bring the total to &lt;strong>€74.35&lt;/strong>. Check the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">line calculation&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">request total&lt;/a> separately.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Add cables&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Click the name to edit the rule, use its switch to disable it or use the copy icon to duplicate it. Review the destination and values before enabling a copy. The bin beside the rule deletes the entire rule. The bins in &lt;strong>New row mapping&lt;/strong> remove individual assignments.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Remove table row</title><link>https://docs.kianda.com/platform/rules/tables/remove-table-row/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/remove-table-row/</guid><description>
+&lt;p>Let the buyer &lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">remove a particular line&lt;/a> or choose another &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Remove table row</title><link>https://docs.kianda.com/platform/rules/tables/remove-table-row/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/remove-table-row/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Remove table row&lt;/strong> rule allows you to remove rows within a specified table. The rule targets &lt;strong>only the last row&lt;/strong> in a table and will do nothing when there are no rows present in a table. You can apply conditions to this rule which will allow you to perform checks and only remove rows when a certain condition is met.&lt;/p>
+&lt;p>&lt;strong>Remove table row&lt;/strong> removes one row from the selected table. &lt;strong>Where the rule starts determines which row goes.&lt;/strong> If the button is inside a row, clicking it removes that row. If the rule starts outside a row, it removes the &lt;strong>first row&lt;/strong>. An empty table stays empty.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-remove-position.svg" alt="From Lamps, Cables and Stands, a button inside Cables leaves Lamps and Stands. A button outside the rows leaves Cables and Stands.">&lt;/p>
+&lt;p>&lt;em>Illustrated example. Both buttons target Purchase lines. Each test starts with the same three rows.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule paired up with the &lt;strong>Add table row&lt;/strong> rule. The add table rule will allow you to add a row with data in its columns and remove table row rule could be applied to a button, used to remove a row if wrong data has been entered. This gives the user the ability to add a row and remove rows. Give the remove table row rule a condition to make sure not to delete valuable data, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more detail. To learn more about &lt;strong>Add table row&lt;/strong> rule go to &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a>.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
 &lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
+&lt;li>To let a buyer remove a particular line, put a &lt;strong>Remove this line&lt;/strong> button &lt;strong>inside the table&lt;/strong>. For simple manual removal, the table&amp;rsquo;s built-in row bin may already do what you need.&lt;/li>
+&lt;li>To take the first item off a list, put a &lt;strong>Remove first line&lt;/strong> button &lt;strong>outside the table&lt;/strong>. Make its effect clear in the label.&lt;/li>
+&lt;li>To delete lines by value, such as every row with &lt;strong>Qty Less than 3&lt;/strong>, use &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a> with row criteria.&lt;/li>
 &lt;/ul>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you want to target when removing rows. To learn how to add a table to your process go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">Purchase lines example&lt;/a> with three different descriptions. With just one row, both button positions give the same result.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Remove table row&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Remove table row&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/remove-row-edit-rule.jpg" alt="Edit rule - Remove table row">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details. It is a good idea to add condition to this rule to prevent deleting valuable information from the table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Select a table&lt;/strong> option, select the table you want to remove a row from.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select the &lt;strong>Purchase lines&lt;/strong> &lt;a href="https://docs.kianda.com/platform/controls/input/table/">table&lt;/a>. Choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Remove this line&lt;/code> and click &lt;strong>OK&lt;/strong>. Check that the button is a column in the table.&lt;/li>
+&lt;li>Select the button itself. Choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Remove table row&lt;/strong>. Check that the dialog names the button.&lt;/li>
+&lt;li>Set &lt;strong>Title&lt;/strong> to &lt;code>Remove this purchase line&lt;/code>. Under &lt;strong>Select a table&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-remove-target.jpg" alt="Select a table points to the Purchase lines table on the Purchase request form.">&lt;/p>
+&lt;p>&lt;em>This setting chooses the table. The position of the button determines the row.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>To restrict when the button can remove a line, use &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong>. For example, if the form has a &lt;strong>Status&lt;/strong> field, allow the rule to run only when &lt;strong>Status Equals Draft&lt;/strong>. Leave conditions empty for the first test.&lt;/li>
+&lt;li>Click &lt;strong>OK&lt;/strong> and save the test design. To compare the second behaviour, select the form outside the table and add a separate button called &lt;strong>Remove first line&lt;/strong>. Repeat steps 2 to 4 on that button, name its rule &lt;code>Remove first purchase line&lt;/code> and select the same table. Confirm with &lt;strong>OK&lt;/strong> and save.&lt;/li>
+&lt;/ol>
+&lt;h3 id="test-both-positions">Test both positions&lt;/h3>
+&lt;p>Use disposable rows and reset the table before each test. You can inspect the result without submitting the form.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Starting rows, in order&lt;/th>
+&lt;th>Action&lt;/th>
+&lt;th>Rows left, in order&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps, Cables, Stands&lt;/td>
+&lt;td>Click &lt;strong>Remove this line&lt;/strong> beside Cables&lt;/td>
+&lt;td>Lamps, Stands&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lamps, Cables, Stands&lt;/td>
+&lt;td>Click &lt;strong>Remove first line&lt;/strong> outside the table&lt;/td>
+&lt;td>Cables, Stands&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lamps, Cables, Stands&lt;/td>
+&lt;td>Click either button with a rule condition that is false&lt;/td>
+&lt;td>Lamps, Cables, Stands&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Empty table&lt;/td>
+&lt;td>Click &lt;strong>Remove first line&lt;/strong>&lt;/td>
+&lt;td>Empty table&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If you also set up the &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">request total&lt;/a>, start at &lt;strong>€104.35&lt;/strong>. After removing Cables, check for &lt;strong>€89.85&lt;/strong>. Reset the three rows and remove the first line instead. The expected total is &lt;strong>€44.50&lt;/strong>. If the rows change but the amount stays the same, check &lt;strong>Auto update result?&lt;/strong> on the table’s &lt;strong>Sum&lt;/strong> rule.&lt;/p>
+&lt;p>If the first line disappears when you intended to remove Cables, check that the rule belongs to the button &lt;strong>in the Cables row&lt;/strong>. A button just below the table is outside every row. &lt;strong>Edit conditions&lt;/strong> can stop the rule from running, but it does not select a different row.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Click the rule name to edit it or use its switch to disable it. The copy icon opens &lt;strong>Duplicate Rule&lt;/strong>. Check the new button&amp;rsquo;s location and table before enabling a copy. Two active removal rules can remove more than one line. The bin beside the rule deletes the rule from the design.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Import CSV or Excel into Table</title><link>https://docs.kianda.com/platform/rules/tables/import-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/import-csv/</guid><description>
+&lt;p>Compare &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a> for filtered deletion, &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a> for new lines or &lt;a href="https://docs.kianda.com/platform/rules/tables/">all Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Import CSV or Excel into Table</title><link>https://docs.kianda.com/platform/rules/tables/import-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/import-csv/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>The &lt;strong>Import CSV&lt;/strong> rule allows you import a Comma-Separated Values (CSV) file and populate a specified table within your process. Using this rule automates and speeds up the process of populating a table when a lot of data is present. CSV files may look different depending on what program you will open it with, here is an example of a CSV file opened with &lt;strong>Excel&lt;/strong>:&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/csv-file-excel.jpg" alt="CSV file - excel">&lt;/p>
@@ -365,136 +383,188 @@
 &lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Copy table rows</title><link>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Copy table rows&lt;/strong> rule allows you copy any field from within a specified table into another table within your process. You can select the same tables which will act similar to &lt;strong>Add table row&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a> for more detail.&lt;/p>
+&lt;p>A buyer wants a second team to review lines with fewer than three units. Use &lt;strong>Copy table rows&lt;/strong> to send &lt;strong>Description&lt;/strong> and &lt;strong>Qty&lt;/strong> to &lt;strong>Review lines&lt;/strong>. Keep all three original rows and their unit prices in &lt;strong>Purchase lines&lt;/strong>.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rows-copy-example.gif">
+&lt;img src="https://docs.kianda.com/images/rows-copy-example-still.png" alt="Purchase lines keeps Lamps, Cables and Stands. Review lines receives Cables with quantity 2 and Stands with quantity 1, without unit prices." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Two rows match. Only the two mapped columns go to the review table.&lt;/em> &lt;a href="https://docs.kianda.com/images/rows-copy-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/rows-copy-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you want to copy specific fields from one table to another. You do not need to copy all columns from a row. For example, from a table row that has &lt;strong>Country&lt;/strong>, &lt;strong>City&lt;/strong>, &lt;strong>Currency&lt;/strong> columns, you can just copy the &lt;strong>City&lt;/strong> column.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Copy table rows&lt;/strong> to create a line for each matching source row. Use &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a> when one click should create a single new line from fixed values or other form fields.&lt;/p>
+&lt;p>You can choose the same table as both source and destination. Use that option only if you intend to create extra rows in the source. For a separate review list, choose two different tables.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table to copy from and to. It is possible to have only one table in your process but that will limit you to copy a row from the specific table to the same table.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. On the purchase form, prepare two &lt;a href="https://docs.kianda.com/platform/controls/input/table/">tables&lt;/a>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Table&lt;/th>
+&lt;th>Columns&lt;/th>
+&lt;th>Starting rows&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Purchase lines&lt;/strong>&lt;/td>
+&lt;td>Description (text), Qty (number), Unit price (number)&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">Lamps 3, Cables 2, Stands 1&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Review lines&lt;/strong>&lt;/td>
+&lt;td>Description (text), Qty (number)&lt;/td>
+&lt;td>None. Set &lt;strong>Add first row onload&lt;/strong> to &lt;strong>No&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Copy table rows&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Copy table rows&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-row-edit-rule.jpg" alt="Edit rule - Copy table rows">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Table to copy rows from&lt;/strong> - select the table you wish to copy fields from. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show.&lt;/li>
-&lt;li>&lt;strong>Table to copy rows to&lt;/strong> - select the table you wish to copy fields to. This field must be pre-created before adding this rule. You can select the same table as in the &lt;strong>Table to copy from&lt;/strong> section. This will act similar to add table row rule, see &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a> for more detail.&lt;/li>
-&lt;/ul>
-&lt;p>When both the &lt;strong>Table to copy rows from&lt;/strong> and &lt;strong>Table to copy rows to&lt;/strong> are assigned, more options are presented.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Copy row conditions&lt;/strong> - allows you to add conditions to the fields you want to copy into the new table. These conditions work like filters. For example if a table looks like this:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-row-country-example.jpg" alt="Copy row table example">&lt;/p>
-&lt;p>We can set a condition using the &lt;strong>Copy row condition&lt;/strong> to copy only specific rows. For example we only want to copy the rows which contain the word &amp;ldquo;land&amp;rdquo; in the country field. To achieve this, the &lt;strong>Copy row condition&lt;/strong> would look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-rows-copy-conditions.jpg" alt="Copy row mapping">&lt;/p>
-&lt;p>&lt;strong>Box 1&lt;/strong> represents the field from the table which you are copying from.&lt;/p>
-&lt;p>&lt;strong>Box 2&lt;/strong> represents the conditional check.&lt;/p>
-&lt;p>&lt;em>This is an example of the output using the conditions shown above. Note we are only copying the country and currency into the new table:&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-row-output-table.jpg" alt="Example output table">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Column mapping&lt;/strong> - allows you to assign values from fields within your process into the newly copied row.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-row-mapping.jpg" alt="Copy row mapping">&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Field or text&lt;/strong> - you can select a field within your form or type in text manually to represent the value you want your field in the new row to contain.&lt;/li>
-&lt;li>&lt;strong>To table&lt;/strong> - select the field from the table you are copying to, to contain the value specified in the &lt;strong>Field or text&lt;/strong> section.&lt;/li>
-&lt;li>&lt;strong>Add mapping&lt;/strong> - you can choose to set multiple fields of a row by clicking on &lt;strong>Add mapping&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select the form outside both tables. Choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Copy small orders&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select the button and choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Copy table rows&lt;/strong>. Enter &lt;code>Copy small orders for review&lt;/code> for &lt;strong>Title&lt;/strong>. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this exercise.&lt;/li>
+&lt;li>Set &lt;strong>Table to copy rows from&lt;/strong> to &lt;strong>Purchase lines&lt;/strong>. Set &lt;strong>Table to copy rows to&lt;/strong> to &lt;strong>Review lines&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-copy-source.jpg" alt="The source box contains Purchase lines. The empty destination box on the right is where you select Review lines.">&lt;/p>
+&lt;p>&lt;em>Halfway through the selection. Choose the destination on the right to reveal the row conditions and mapping.&lt;/em>&lt;/p>
+&lt;h3 id="select-which-rows-to-copy">Select which rows to copy&lt;/h3>
+&lt;ol start="4">
+&lt;li>Open &lt;strong>Copy row conditions&lt;/strong> and select &lt;strong>Add a conditions group&lt;/strong>. Choose &lt;strong>Qty&lt;/strong> under &lt;strong>row1&lt;/strong>, set the comparison to &lt;strong>Less than&lt;/strong>, type &lt;code>3&lt;/code> and click &lt;strong>OK&lt;/strong>. Check for &lt;strong>(Qty Less than 3)&lt;/strong> under the button.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Copy row conditions&lt;/strong> tests each source row. Leave it empty to include all source rows. Use &lt;strong>Edit conditions&lt;/strong> at the top only if the entire operation depends on another condition, such as a form&amp;rsquo;s review status.&lt;/p>
+&lt;h3 id="map-the-columns">Map the columns&lt;/h3>
+&lt;ol start="5">
+&lt;li>Under &lt;strong>Column mapping&lt;/strong>, click &lt;strong>Add mapping&lt;/strong>. In &lt;strong>Field or text&lt;/strong>, search for &lt;strong>Description&lt;/strong> and select it under &lt;strong>Purchase lines &amp;gt; row1&lt;/strong>. Under &lt;strong>To table&lt;/strong>, select &lt;strong>Description&lt;/strong> in &lt;strong>Review lines&lt;/strong>.&lt;/li>
+&lt;li>Click &lt;strong>Add mapping&lt;/strong> again. Select the source &lt;strong>Qty&lt;/strong> on the left and the destination &lt;strong>Qty&lt;/strong> on the right. Leave &lt;strong>Unit price&lt;/strong> out of the mapping. Use the red bin to remove an unwanted pair.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-copy-columns.jpg" alt="Copy row conditions shows Qty Less than 3. Column mapping pairs the source row’s Description and Qty with the corresponding destination columns.">&lt;/p>
+&lt;p>&lt;em>Close-up of the mapping controls. Each source field on the left supplies one destination column on the right. The &lt;strong>row1&lt;/strong> label identifies a row field in the picker. The test applies to each source row.&lt;/em>&lt;/p>
+&lt;ol start="7">
+&lt;li>Check the two table names, the filter and both pairs. Click &lt;strong>OK&lt;/strong> and save the test design. Open a test form with the three purchase lines and an empty review table. Click &lt;strong>Copy small orders&lt;/strong> once.&lt;/li>
+&lt;/ol>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Source line&lt;/th>
+&lt;th>Qty Less than 3&lt;/th>
+&lt;th>What appears in Review lines&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps, 3 at €19.95&lt;/td>
+&lt;td>No&lt;/td>
+&lt;td>No Lamps row&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Cables, 2 at €7.25&lt;/td>
+&lt;td>Yes&lt;/td>
+&lt;td>Cables, 2&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Stands, 1 at €30.00&lt;/td>
+&lt;td>Yes&lt;/td>
+&lt;td>Stands, 1&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Confirm that &lt;strong>Purchase lines&lt;/strong> still has three rows and &lt;strong>Review lines&lt;/strong> has two. If the source has a &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">request total&lt;/a>, it should stay at &lt;strong>€104.35&lt;/strong>. Check both descriptions and quantities. If the destination field contains the word &lt;code>Description&lt;/code> in every row, reopen &lt;strong>Field or text&lt;/strong> and select the source field from the picker. Typed text is a fixed value.&lt;/p>
+&lt;h3 id="check-unexpected-results">Check unexpected results&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>The mapping is missing.&lt;/strong> Select both tables first, expand &lt;strong>Column mapping&lt;/strong>, then click &lt;strong>Add mapping&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>All three rows were copied.&lt;/strong> Look for &lt;strong>Qty Less than 3&lt;/strong> under &lt;strong>Copy row conditions&lt;/strong>. A check under &lt;strong>Edit conditions&lt;/strong> alone does not filter individual rows.&lt;/li>
+&lt;li>&lt;strong>An extra blank line appears.&lt;/strong> Inspect &lt;strong>Review lines&lt;/strong> before the click. Check &lt;strong>Add first row onload&lt;/strong> on the destination.&lt;/li>
+&lt;li>&lt;strong>The button can run again.&lt;/strong> Test a second click with disposable data and check the existing destination rows. If the review should happen only once, restrict the button or rule to that stage of the process.&lt;/li>
+&lt;/ul>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Copy small orders&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Click the rule name to edit it, use its switch to disable it or the copy icon to duplicate it. After changing either table, check the filter and remap the columns. The bin beside the rule removes the whole rule.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Clear table rows</title><link>https://docs.kianda.com/platform/rules/tables/clear-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/clear-table-rows/</guid><description>
+&lt;p>Compare &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a> to see what the same filter removes, or explore &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Clear table rows</title><link>https://docs.kianda.com/platform/rules/tables/clear-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/clear-table-rows/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Clear table rows&lt;/strong> rule allows you clear/delete all or some rows from a specified table in your process. This rule acts similar to &lt;strong>Remove table row&lt;/strong> except with the &lt;strong>Clear table rows&lt;/strong>, you can delete multiple rows and filter out which rows to delete by adding conditions. To learn more about &lt;strong>Remove table row&lt;/strong> go to &lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">Remove table row&lt;/a>.&lt;/p>
+&lt;p>Use &lt;strong>Clear table rows&lt;/strong> to remove every row that passes a test. In a purchase request, a buyer wants to keep orders of three units or more. Set &lt;strong>Criteria to delete rows&lt;/strong> to &lt;strong>Qty Less than 3&lt;/strong>. Cables and Stands are removed. Lamps stays because its quantity is exactly three.&lt;/p>
+&lt;p>&lt;strong>Leaving the row criteria empty clears the whole table when the rule runs.&lt;/strong> Check the criteria before you try the button.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you want clear all rows from a table or by adding criteria to delete rows, you can filter out which rows to clear from the table.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Buyer’s intention&lt;/th>
+&lt;th>Setting or rule&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Remove every line below a quantity of three&lt;/td>
+&lt;td>&lt;strong>Clear table rows&lt;/strong> with &lt;strong>Qty Less than 3&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start again with an empty list&lt;/td>
+&lt;td>&lt;strong>Clear table rows&lt;/strong> with no row criteria&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove only the line the buyer clicked&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">Remove table row&lt;/a> on a button in that row&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Keep the original lines and send small orders for review&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a> to a second table&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you want to clear rows in. To learn how to add a table to your process go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">three purchase lines&lt;/a> with a numeric &lt;strong>Qty&lt;/strong> column. Test with disposable rows. Submitting from Designer preview can create a real record.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Clear table rows&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Clear table rows&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/clear-rows-edit-rule.jpg" alt="Edit rule - Clear table rows">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
+&lt;li>Select the form outside the table. Choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Remove lines below 3 units&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select the button, then choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Clear table rows&lt;/strong>. Set the rule &lt;strong>Title&lt;/strong> to &lt;code>Clear small orders&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Table to clear rows from&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>. The &lt;strong>Criteria to delete rows&lt;/strong> button appears.&lt;/li>
+&lt;li>Click &lt;strong>Criteria to delete rows&lt;/strong> and choose &lt;strong>Add a conditions group&lt;/strong>. In the first box, select the &lt;strong>Qty&lt;/strong> field under &lt;strong>row1&lt;/strong>. Choose &lt;strong>Less than&lt;/strong> in the middle and type &lt;code>3&lt;/code> on the right. Click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Check that &lt;strong>(Qty Less than 3)&lt;/strong> appears by &lt;strong>Criteria to delete rows&lt;/strong>. Leave &lt;strong>Edit conditions&lt;/strong> empty for this exercise. Click &lt;strong>OK&lt;/strong> to finish the rule and save the test design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-clear-qty-filter.jpg" alt="Clear table rows shows Edit conditions above the action and Qty Less than 3 beside Criteria to delete rows for Purchase lines.">&lt;/p>
+&lt;p>&lt;em>The lower condition selects rows for deletion. The upper &lt;strong>Edit conditions&lt;/strong> button controls whether the entire rule runs.&lt;/em>&lt;/p>
+&lt;h3 id="check-what-remains">Check what remains&lt;/h3>
+&lt;p>With the three starting rows in place, click &lt;strong>Remove lines below 3 units&lt;/strong> once. Inspect the remaining lines without submitting.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rows-clear-example.gif">
+&lt;img src="https://docs.kianda.com/images/rows-clear-example-still.png" alt="Cables with quantity 2 and Stands with quantity 1 meet the deletion test. Lamps with quantity 3 remains in Purchase lines." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Only the matching lines disappear.&lt;/em> &lt;a href="https://docs.kianda.com/images/rows-clear-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/rows-clear-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Starting quantities&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;th>Why&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps 3, Cables 2, Stands 1&lt;/td>
+&lt;td>Lamps only&lt;/td>
+&lt;td>Two rows match.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lamps 3&lt;/td>
+&lt;td>Lamps only&lt;/td>
+&lt;td>Clicking again finds no match.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lamps 2, Cables 2, Stands 1&lt;/td>
+&lt;td>Empty table&lt;/td>
+&lt;td>All three rows match.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If you configured the &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">request total&lt;/a>, check the first test again. The amount should fall from &lt;strong>€104.35&lt;/strong> to &lt;strong>€59.85&lt;/strong>, the cost of the three lamps.&lt;/p>
+&lt;h3 id="restrict-when-clearing-is-allowed">Restrict when clearing is allowed&lt;/h3>
+&lt;p>If the form has a &lt;strong>Status&lt;/strong> field, use &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> to require &lt;strong>Status Equals Draft&lt;/strong>. Keep the quantity test under &lt;strong>Criteria to delete rows&lt;/strong>. With the original three lines, a draft should keep only Lamps. When the status changes to a value other than Draft, the rule should leave all three starting lines untouched.&lt;/p>
+&lt;h3 id="if-the-wrong-rows-disappear">If the wrong rows disappear&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Table to clear rows from&lt;/strong> - select the table you wish target when clearing rows from. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. When the &lt;strong>Table to clear rows from&lt;/strong> is assigned, the &lt;strong>Criteria to delete rows&lt;/strong> is presented.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Criteria to delete rows&lt;/strong> - allows you to add a condition which works like a filter. Adding a condition will allow you to filter out which rows to delete and which to keep when using the &lt;strong>Clear table rows&lt;/strong> rule. For example if a table looks like this:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-row-country-example.jpg" alt="Copy row table example">&lt;/p>
-&lt;p>We can set a condition using the &lt;strong>Criteria to delete rows&lt;/strong> button. For example if we want to delete all rows in which the &lt;strong>Country&lt;/strong> field contains the word &amp;ldquo;land&amp;rdquo;. To achieve this, the &lt;strong>Criteria to delete rows&lt;/strong> would look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-rows-copy-conditions.jpg" alt="Copy row mapping">&lt;/p>
-&lt;p>&lt;strong>Box 1&lt;/strong> represents the field from the table which you are clearing rows in.&lt;/p>
-&lt;p>&lt;strong>Box 2&lt;/strong> represents the conditional check.&lt;/p>
-&lt;p>&lt;em>This is an example of the output using the conditions shown above:&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/clear-rows-output-table.jpg" alt="Example output table">&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Every row disappeared.&lt;/strong> Check for an empty row criterion or a condition entered only under &lt;strong>Edit conditions&lt;/strong>. A true rule condition with no row filter clears every line.&lt;/li>
+&lt;li>&lt;strong>Lamps disappeared too.&lt;/strong> Check for &lt;strong>Less or equal&lt;/strong>. That comparison includes three. Use &lt;strong>Less than&lt;/strong> to keep the boundary value.&lt;/li>
+&lt;li>&lt;strong>No rows changed.&lt;/strong> Check that the rule ran, that it targets &lt;strong>Purchase lines&lt;/strong> and that the comparison uses the row&amp;rsquo;s numeric &lt;strong>Qty&lt;/strong> field.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Use the switch to disable the rule while investigating. Click its name to edit it or the copy icon to duplicate it. Check the target table and row criteria on each copy. The bin beside the rule removes the rule from the design.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Lookup value from table</title><link>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</guid><description>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a> with the same filter or return to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Lookup value from table</title><link>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>The &lt;strong>Lookup value from table&lt;/strong> rule allows you look for a column field within a row that contains a value specified in a lookup condition. When the lookup condition is met, you can extract any column value from that row and set a different field from within your process with that value.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>

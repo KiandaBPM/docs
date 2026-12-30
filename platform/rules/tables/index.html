@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Table rules | Kianda low-code platform for business process automation</title><meta name=description content="Table rules is one category of rules to enable table operations such as sorting, copying table rows to another table, exporting and importing table …">
+<title>Table rules | Kianda low-code platform for business process automation</title><meta name=description content="A purchase request has two lines with fewer than three units. Should the buyer remove those lines or send a copy to a second team for review? Both …">
 <meta property="og:title" content="Table rules">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4a0bdabbb4472e70263e96aab98a0f9d.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.c59f156b013e0e5208c78f860244b820.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4a0bdabbb4472e70263e96aab98a0f9d.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.c59f156b013e0e5208c78f860244b820.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -715,7 +715,7 @@
 <ul>
 <li><a href=#getting-started-with-table-rules>Getting started with Table rules</a>
 <ul>
-<li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#choose-a-rule>Choose a rule</a></li><li><a href=#try-the-same-purchase-in-each-guide>Try the same purchase in each guide</a></li><li><a href=#sort-a-table-by-price>Sort a table by price</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -726,20 +726,31 @@
 <a href=https://docs.kianda.com/platform/rules/tables/>Table rules</a>
 </li></ol></nav><div class=td-content>
 <h1>Table rules</h1><header class=article-meta>
-</header><p><strong>Table</strong> rules is one category of <a href=/platform/rules/>rules</a> to enable table operations such as sorting, copying table rows to another table, exporting and importing table data as .csv files and adding and removing table rows. These operations are useful to implement in external data sources, automating actions using Kianda processes.</p><p>Take an example of a <strong>Sort table</strong> rule. Implementing this rule will result in a table being sorted in an <strong>ascending</strong> or <strong>descending</strong> manner depending on what column of the table you want to sort by. For an example, take the image below as your table.</p><p><img src=/images/table-rules-table-example.jpg alt="Example table"></p><p>You can attach the <strong>Sort table</strong> rule to a button and selecting one of the columns available, for example <strong>Total Price</strong>, and the order of sorting for example <strong>descending</strong>. The result of the table after sorting will look as follows:</p><p><img src=/images/table-rules-result-table.jpg alt="Example table"></p><h2 id=getting-started-with-table-rules>Getting started with Table rules</h2><p>If you go to <strong>Administration</strong> > <strong>Designer</strong> and click on a process or create a new process, then click on <strong>Add a rule</strong>, the <strong>Table</strong> rules are found in the left-hand pane when you click on <strong>Tables</strong>.</p><p><img src=/images/table-rules-all.jpg alt="Table rules"></p><p>There are 12 types of Table rules as follows:</p><ul>
-<li>
-<p><strong>Loop table</strong> - this rule loops through table rows, where other rules can be triggered and implemented.</p></li><li>
-<p><strong>Add table row</strong> - this rule adds a new row to a table.</p></li><li>
-<p><strong>Remove table row</strong> - this rule removes a current row from a table.</p></li><li>
-<p><strong>Import CSV</strong> - this rule imports .csv or .xlsx file data into a table, based on mapping provided within the rule.</p></li><li>
-<p><strong>Export CSV</strong> - this rule is export the contents of a table to a .csv file.</p></li><li>
-<p><strong>Copy table rows</strong> - this rule copies table rows from one table to another.</p></li><li>
-<p><strong>Clear table rows</strong> - this rule removes table rows that match given criteria.</p></li><li>
-<p><strong>Lookup value from table</strong> - this rule performs a lookup on a table value that match given criteria</p></li><li>
-<p><strong>Update table values</strong> -this rule updates table columns that match given criteria.</p></li><li>
-<p><strong>Sort table</strong> -this rule sorts table data based on multiple conditions.</p></li><li>
-<p><strong>Aggregate table</strong> - this rule aggregates table values.</p></li><li>
-<p><strong>Hide/Show column</strong> - this rule allows you to hide or show columns within a table</p></li></ul><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>To read more about each of the rule types go to the links below:</p><div class=section-index>
+</header><p>A purchase request has two lines with fewer than three units. Should the buyer remove those lines or send a copy to a second team for review? Both rules can use the same test, <strong>Qty Less than 3</strong>. The choice of rule determines what happens to the original rows.</p><p><img src=/images/rows-choose-rule.svg alt="Add creates one row. Remove uses the position of the trigger. Clear removes matching rows. Copy writes selected fields to a destination."></p><h2 id=getting-started-with-table-rules>Getting started with Table rules</h2><p>Open a test process in <strong>Administration > Designer</strong> with <strong>Administrator</strong> or <strong>Design business process</strong> access. Add a <a href=/platform/controls/input/table/>Table</a> before setting up the rule. Select the field, form or process that should run it, then choose <strong>Add a rule > Tables</strong> in the left pane.</p><p><img src=/images/rows-designer-menu.jpg alt="The Tables menu lists twelve rules, from Loop table to Hide / Show column."></p><p><em>For the examples below, select a <a href=/platform/controls/actions/button/>Button</a> first. Check the name in the rule dialog before you enter the settings.</em></p><p>A button runs its rules when clicked. A form rule runs on submission and a process rule runs on load. Check the <a href=/platform/rules/general/multiple-rules/>order of rules</a> before combining actions. For example, copying lines for review must happen before clearing those lines from the source.</p><h3 id=choose-a-rule>Choose a rule</h3><table>
+<thead>
+<tr>
+<th>What do you want to do?</th><th>Choose</th><th>What to check</th></tr></thead><tbody>
+<tr>
+<td>Create one line with starting values</td><td><a href=/platform/rules/tables/add-table-row/>Add table row</a></td><td>Map each value to a column in the new row.</td></tr><tr>
+<td>Remove one line</td><td><a href=/platform/rules/tables/remove-table-row/>Remove table row</a></td><td>Inside a row, the rule removes that row. Outside a row, it removes the first row.</td></tr><tr>
+<td>Remove all lines or a matching set</td><td><a href=/platform/rules/tables/clear-table-rows/>Clear table rows</a></td><td>Without row criteria, every row is cleared when the rule runs.</td></tr><tr>
+<td>Send selected values to another table</td><td><a href=/platform/rules/tables/copy-table-rows/>Copy table rows</a></td><td>Choose the source rows and map the columns to copy.</td></tr><tr>
+<td>Change values on existing lines</td><td><a href=/platform/rules/tables/update-table-values/>Update table values</a></td><td>Specify which rows and columns should change.</td></tr><tr>
+<td>Run a sequence of actions for each line</td><td><a href=/platform/rules/tables/loop-table/>Loop table</a></td><td>Check which actions repeat for each row.</td></tr><tr>
+<td>Find a value on a matching line</td><td><a href=/platform/rules/tables/lookup-value-from-table/>Lookup value from table</a></td><td>Choose the search criteria and the value to return.</td></tr><tr>
+<td>Calculate a total, average or count</td><td><a href=/platform/rules/tables/aggregate-table/>Aggregate table</a></td><td>Count rows to count lines. Sum <strong>Qty</strong> to count units.</td></tr><tr>
+<td>Change the order of lines</td><td><a href=/platform/rules/tables/sort-table/>Sort table</a></td><td>Choose the column and the sort direction.</td></tr><tr>
+<td>Change which columns people see</td><td><a href=/platform/rules/tables/hide-show-column/>Hide / Show column</a></td><td>Choose the table, columns and visibility.</td></tr><tr>
+<td>Load rows from a file</td><td><a href=/platform/rules/tables/import-csv/>Import CSV</a></td><td>Match file columns to table fields. Check the format before importing an Excel workbook.</td></tr><tr>
+<td>Save the table contents as a CSV file</td><td><a href=/platform/rules/tables/export-csv/>Export CSV</a></td><td>Check the exported headings and values.</td></tr></tbody></table><h3 id=try-the-same-purchase-in-each-guide>Try the same purchase in each guide</h3><p>Use an isolated test process with notifications and external actions disabled. Submitting from Designer preview can create a real record. You can compare the rows in these exercises without submitting the form.</p><p>In <strong>Purchase lines</strong>, use a text field for <strong>Description</strong> and number fields for <strong>Qty</strong> and <strong>Unit price</strong>. Enter the rows in this order. If the table starts with a blank row, fill it first.</p><table>
+<thead>
+<tr>
+<th>Description</th><th style=text-align:right>Qty</th><th style=text-align:right>Unit price (€)</th></tr></thead><tbody>
+<tr>
+<td>Lamps</td><td style=text-align:right>3</td><td style=text-align:right>19.95</td></tr><tr>
+<td>Cables</td><td style=text-align:right>2</td><td style=text-align:right>7.25</td></tr><tr>
+<td>Stands</td><td style=text-align:right>1</td><td style=text-align:right>30.00</td></tr></tbody></table><p>Start each test with a fresh copy of the three rows. For <strong>Add table row</strong>, start with just <strong>Lamps</strong>. For <strong>Copy table rows</strong>, also create an empty table called <strong>Review lines</strong>.</p><ul>
+<li>Use <strong><a href=/platform/rules/general/conditions/>Edit conditions</a></strong> to decide whether the rule runs at all.</li><li>Use <strong>Criteria to delete rows</strong> or <strong>Copy row conditions</strong> to test each row. With <strong>Qty Less than 3</strong>, Cables and Stands match. Lamps is exactly at the boundary and stays out of the selection.</li><li>Use <strong>mapping</strong> to decide what goes into each column. Check the headings carefully. Add puts the destination on the left. Copy puts it on the right.</li></ul><h3 id=sort-a-table-by-price>Sort a table by price</h3><p>In this separate example, the buyer wants the largest amount first. Attach <strong>Sort table</strong> to a button, choose <strong>Total Price</strong> and select descending order. Check that the quantity travels with its price.</p><p><img src=/images/table-rules-table-example.jpg alt="Before sorting, the first price is 25.00 and the fourth is 120.00 with a quantity of 2."></p><p><em>Before sorting, the highest price is on the fourth row.</em></p><p><img src=/images/table-rules-result-table.jpg alt="After sorting, prices run from 120.00 down to 25.00. The quantity beside 120.00 is still 2."></p><p><em>After sorting, 120.00 and 2 appear together at the top. All five rows remain.</em></p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Start with <a href=/platform/rules/tables/add-table-row/>Add table row</a>, compare the two <a href=/platform/rules/tables/remove-table-row/>Remove table row</a> buttons, then try the same quantity test in <a href=/platform/rules/tables/copy-table-rows/>Copy</a> and <a href=/platform/rules/tables/clear-table-rows/>Clear</a>.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>

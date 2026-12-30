@@ -363,55 +363,128 @@
 &lt;/ol>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/#prepare-three-file-fields">the two-page merge exercise&lt;/a> with fictional PDFs. To let someone fill in a form, see &lt;a href="https://docs.kianda.com/platform/rules/communications/anonymous-form-link/">Anonymous form link&lt;/a>. For a SharePoint sharing link, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/">Create an anonymous link&lt;/a>.&lt;/p></description></item><item><title>Platform: Table rules</title><link>https://docs.kianda.com/platform/rules/tables/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/</guid><description>
-&lt;p>&lt;strong>Table&lt;/strong> rules is one category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> to enable table operations such as sorting, copying table rows to another table, exporting and importing table data as .csv files and adding and removing table rows. These operations are useful to implement in external data sources, automating actions using Kianda processes.&lt;/p>
-&lt;p>Take an example of a &lt;strong>Sort table&lt;/strong> rule. Implementing this rule will result in a table being sorted in an &lt;strong>ascending&lt;/strong> or &lt;strong>descending&lt;/strong> manner depending on what column of the table you want to sort by. For an example, take the image below as your table.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-rules-table-example.jpg" alt="Example table">&lt;/p>
-&lt;p>You can attach the &lt;strong>Sort table&lt;/strong> rule to a button and selecting one of the columns available, for example &lt;strong>Total Price&lt;/strong>, and the order of sorting for example &lt;strong>descending&lt;/strong>. The result of the table after sorting will look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-rules-result-table.jpg" alt="Example table">&lt;/p>
+&lt;p>A purchase request has two lines with fewer than three units. Should the buyer remove those lines or send a copy to a second team for review? Both rules can use the same test, &lt;strong>Qty Less than 3&lt;/strong>. The choice of rule determines what happens to the original rows.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-choose-rule.svg" alt="Add creates one row. Remove uses the position of the trigger. Clear removes matching rows. Copy writes selected fields to a destination.">&lt;/p>
 &lt;h2 id="getting-started-with-table-rules">Getting started with Table rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong>, the &lt;strong>Table&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Tables&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-rules-all.jpg" alt="Table rules">&lt;/p>
-&lt;p>There are 12 types of Table rules as follows:&lt;/p>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Add a &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a> before setting up the rule. Select the field, form or process that should run it, then choose &lt;strong>Add a rule &amp;gt; Tables&lt;/strong> in the left pane.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rows-designer-menu.jpg" alt="The Tables menu lists twelve rules, from Loop table to Hide / Show column.">&lt;/p>
+&lt;p>&lt;em>For the examples below, select a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> first. Check the name in the rule dialog before you enter the settings.&lt;/em>&lt;/p>
+&lt;p>A button runs its rules when clicked. A form rule runs on submission and a process rule runs on load. Check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">order of rules&lt;/a> before combining actions. For example, copying lines for review must happen before clearing those lines from the source.&lt;/p>
+&lt;h3 id="choose-a-rule">Choose a rule&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What do you want to do?&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Create one line with starting values&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a>&lt;/td>
+&lt;td>Map each value to a column in the new row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove one line&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">Remove table row&lt;/a>&lt;/td>
+&lt;td>Inside a row, the rule removes that row. Outside a row, it removes the first row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove all lines or a matching set&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a>&lt;/td>
+&lt;td>Without row criteria, every row is cleared when the rule runs.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Send selected values to another table&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a>&lt;/td>
+&lt;td>Choose the source rows and map the columns to copy.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change values on existing lines&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/update-table-values/">Update table values&lt;/a>&lt;/td>
+&lt;td>Specify which rows and columns should change.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Run a sequence of actions for each line&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/loop-table/">Loop table&lt;/a>&lt;/td>
+&lt;td>Check which actions repeat for each row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Find a value on a matching line&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/">Lookup value from table&lt;/a>&lt;/td>
+&lt;td>Choose the search criteria and the value to return.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Calculate a total, average or count&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">Aggregate table&lt;/a>&lt;/td>
+&lt;td>Count rows to count lines. Sum &lt;strong>Qty&lt;/strong> to count units.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the order of lines&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/sort-table/">Sort table&lt;/a>&lt;/td>
+&lt;td>Choose the column and the sort direction.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change which columns people see&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/hide-show-column/">Hide / Show column&lt;/a>&lt;/td>
+&lt;td>Choose the table, columns and visibility.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Load rows from a file&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/import-csv/">Import CSV&lt;/a>&lt;/td>
+&lt;td>Match file columns to table fields. Check the format before importing an Excel workbook.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Save the table contents as a CSV file&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/export-csv/">Export CSV&lt;/a>&lt;/td>
+&lt;td>Check the exported headings and values.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="try-the-same-purchase-in-each-guide">Try the same purchase in each guide&lt;/h3>
+&lt;p>Use an isolated test process with notifications and external actions disabled. Submitting from Designer preview can create a real record. You can compare the rows in these exercises without submitting the form.&lt;/p>
+&lt;p>In &lt;strong>Purchase lines&lt;/strong>, use a text field for &lt;strong>Description&lt;/strong> and number fields for &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong>. Enter the rows in this order. If the table starts with a blank row, fill it first.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Description&lt;/th>
+&lt;th style="text-align:right">Qty&lt;/th>
+&lt;th style="text-align:right">Unit price (€)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">19.95&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Cables&lt;/td>
+&lt;td style="text-align:right">2&lt;/td>
+&lt;td style="text-align:right">7.25&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Stands&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;td style="text-align:right">30.00&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Start each test with a fresh copy of the three rows. For &lt;strong>Add table row&lt;/strong>, start with just &lt;strong>Lamps&lt;/strong>. For &lt;strong>Copy table rows&lt;/strong>, also create an empty table called &lt;strong>Review lines&lt;/strong>.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Loop table&lt;/strong> - this rule loops through table rows, where other rules can be triggered and implemented.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add table row&lt;/strong> - this rule adds a new row to a table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Remove table row&lt;/strong> - this rule removes a current row from a table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Import CSV&lt;/strong> - this rule imports .csv or .xlsx file data into a table, based on mapping provided within the rule.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Export CSV&lt;/strong> - this rule is export the contents of a table to a .csv file.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Copy table rows&lt;/strong> - this rule copies table rows from one table to another.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Clear table rows&lt;/strong> - this rule removes table rows that match given criteria.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Lookup value from table&lt;/strong> - this rule performs a lookup on a table value that match given criteria&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Update table values&lt;/strong> -this rule updates table columns that match given criteria.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Sort table&lt;/strong> -this rule sorts table data based on multiple conditions.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Aggregate table&lt;/strong> - this rule aggregates table values.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Hide/Show column&lt;/strong> - this rule allows you to hide or show columns within a table&lt;/p>
-&lt;/li>
+&lt;li>Use &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> to decide whether the rule runs at all.&lt;/li>
+&lt;li>Use &lt;strong>Criteria to delete rows&lt;/strong> or &lt;strong>Copy row conditions&lt;/strong> to test each row. With &lt;strong>Qty Less than 3&lt;/strong>, Cables and Stands match. Lamps is exactly at the boundary and stays out of the selection.&lt;/li>
+&lt;li>Use &lt;strong>mapping&lt;/strong> to decide what goes into each column. Check the headings carefully. Add puts the destination on the left. Copy puts it on the right.&lt;/li>
 &lt;/ul>
+&lt;h3 id="sort-a-table-by-price">Sort a table by price&lt;/h3>
+&lt;p>In this separate example, the buyer wants the largest amount first. Attach &lt;strong>Sort table&lt;/strong> to a button, choose &lt;strong>Total Price&lt;/strong> and select descending order. Check that the quantity travels with its price.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-rules-table-example.jpg" alt="Before sorting, the first price is 25.00 and the fourth is 120.00 with a quantity of 2.">&lt;/p>
+&lt;p>&lt;em>Before sorting, the highest price is on the fourth row.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-rules-result-table.jpg" alt="After sorting, prices run from 120.00 down to 25.00. The quantity beside 120.00 is still 2.">&lt;/p>
+&lt;p>&lt;em>After sorting, 120.00 and 2 appear together at the top. All five rows remain.&lt;/em>&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: Date rules</title><link>https://docs.kianda.com/platform/rules/dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/</guid><description>
+&lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a>, compare the two &lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">Remove table row&lt;/a> buttons, then try the same quantity test in &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear&lt;/a>.&lt;/p></description></item><item><title>Platform: Date rules</title><link>https://docs.kianda.com/platform/rules/dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/</guid><description>
 &lt;p>&lt;strong>Date&lt;/strong> rules is a category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> that allows for the calculation, manipulation and general formatting of times and dates. Date rules can be utilised to set the time of a scheduled task, determine which process user submitted an instance first, and format dates that are inputted in date fields. To learn more about dates, see &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>.&lt;/p>
 &lt;p>Below is an example of a date rule in operation; a &lt;strong>Compare date&lt;/strong> rule is applied to a date field input in a form. If the date entered is after a set deadline, the field &lt;strong>Status - After Deadline?&lt;/strong> in this process is set to Yes. You could use this to ensure that process instances must be completed before an upcoming deadline.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-compare-date-screen.jpg" alt="Date rules">&lt;/p>
