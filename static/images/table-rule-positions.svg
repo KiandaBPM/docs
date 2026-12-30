@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="337" viewBox="0 0 720 337" role="img" aria-labelledby="title description">
+<title id="title">Which field runs the calculation?</title>
+<desc id="description">The Qty and Unit price rules both set the current row’s Line total. Aggregate table sums the line totals into Estimated cost.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="335" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="40" font-size="24" fill="#122E50" font-weight="700" text-anchor="start" >Which field runs the calculation?</text>
+<text x="27" y="81" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">WHEN EITHER CHANGES</text>
+<text x="444" y="81" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">IN THE SAME ROW</text>
+<rect x="24" y="98" width="207" height="54" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="43" y="132" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >Qty</text>
+<text x="212" y="132" font-size="20" fill="#153554" font-weight="600" text-anchor="end" style="font-variant-numeric:tabular-nums">3</text>
+<rect x="24" y="163" width="207" height="54" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="43" y="197" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >Unit price</text>
+<text x="212" y="197" font-size="20" fill="#153554" font-weight="600" text-anchor="end" style="font-variant-numeric:tabular-nums">€19.95</text>
+<path d="M232 125H268Q278 125 278 135V179Q278 190 268 190H232" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M278 157h137" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(415 157) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="346" y="141" font-size="18" fill="#244CB5" font-weight="700" text-anchor="middle" >Multiply</text>
+<rect x="429" y="98" width="267" height="119" rx="12" fill="#E2F7F1" stroke="#A9DBD3" stroke-width="1"/>
+<text x="450" y="136" font-size="21" fill="#00786E" font-weight="700" text-anchor="start" >Line total</text>
+<text x="450" y="187" font-size="31" fill="#122E50" font-weight="700" text-anchor="start" >€59.85</text>
+<path d="M564 217V241m-7 -7l7 7 7 -7" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="24" y="251" width="672" height="63" rx="12" fill="#122E50" stroke="none" stroke-width="1"/>
+<text x="44" y="290" font-size="20" fill="#FFFFFF" font-weight="600" text-anchor="start" >Sum all line totals</text>
+<path d="M258 283h81" stroke="#7EE3D4" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(339 283) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#7EE3D4" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="362" y="290" font-size="21" fill="#FFFFFF" font-weight="700" text-anchor="start" >Estimated cost (EUR)</text>
+</g>
+</svg>
