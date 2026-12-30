@@ -1,108 +1,73 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Input controls</title><link>https://docs.kianda.com/platform/controls/input/</link><description>Recent content in Input controls on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/controls/input/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Date control</title><link>https://docs.kianda.com/platform/controls/input/date/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/date/</guid><description>
-&lt;p>&lt;strong>Date controls&lt;/strong> or &lt;strong>Date fields&lt;/strong> can be inserted in a form when you want a user to be able to input a date and time by using a date and time picker.&lt;/p>
-&lt;p>For example, in a Training Request form, you may want the user to select the date and time of the training course they want to attend.&lt;/p>
+&lt;p>Use &lt;strong>Date&lt;/strong> to ask when a purchase is needed. A delivery deadline may need only a day. A review meeting needs both a start time and an end time. Decide which question the field should answer before you set a default.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/date-choice.svg" alt="Needed by uses Date only. Review starts and Review ends each use Date and time.">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with administrator or &lt;strong>Design business process&lt;/strong> access. Select the form or panel where the field belongs.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>Date field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>Date&lt;/strong>.&lt;/p>
-&lt;p>A date field will be added to your form with the default title of &amp;lsquo;&lt;strong>Date 1&lt;/strong>&amp;rsquo; and a pop-up message will say &amp;lsquo;Field added&amp;rsquo;.&lt;/p>
-&lt;/li>
+&lt;li>Choose &lt;strong>Controls &amp;gt; Input &amp;gt; Date&lt;/strong>. Select the new field and click the blue pencil to open its settings.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-field-added.jpg" alt="List inside and outside a panel">&lt;/p>
-&lt;p>The Date field has a small calendar icon on the right hand side - when the user clicks on this icon a calendar is displayed, allowing them to select a date.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-field-expanded.jpg" alt="List inside and outside a panel">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/date-field-tools.jpg" alt="The selected Needed by field has a blue pencil between Move and the red bin.">&lt;/p>
+&lt;p>&lt;em>Use the pencil to edit the field. This example shows the field after you name it.&lt;/em>&lt;/p>
+&lt;ol start="2">
+&lt;li>Enter &lt;strong>Needed by&lt;/strong> as the &lt;strong>Title&lt;/strong>. Check &lt;strong>Name (Unique)&lt;/strong>. Designer suggests a name based on the title.&lt;/li>
+&lt;li>In &lt;strong>Help text&lt;/strong>, enter &lt;code>Choose the day the items must arrive.&lt;/code> The user can open this hint from the question mark beside the title.&lt;/li>
+&lt;li>Choose &lt;strong>Date only&lt;/strong> under &lt;strong>Display format&lt;/strong>. Set &lt;strong>Default date&lt;/strong> to &lt;strong>No&lt;/strong> so the requester chooses the deadline.&lt;/li>
+&lt;li>Set &lt;strong>Manual date entry&lt;/strong> to &lt;strong>Yes&lt;/strong> to allow typing as well as the calendar. Choose &lt;strong>No&lt;/strong> to use the picker alone. For phone users, check &lt;strong>Mobile date picker&lt;/strong> on a device they use.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/date-needed-by.jpg" alt="Date settings with Date only selected, Manual date entry set to Yes and Default date set to No.">&lt;/p>
+&lt;p>&lt;em>With these settings, the requester can type a date or use the calendar. The field starts blank.&lt;/em>&lt;/p>
+&lt;ol start="6">
+&lt;li>Click &lt;strong>OK&lt;/strong>. In &lt;strong>Field properties&lt;/strong>, select &lt;strong>Required&lt;/strong> if every purchase must have a delivery date.&lt;/li>
+&lt;/ol>
+&lt;h3 id="check-the-date-when-you-reopen-a-request">Check the date when you reopen a request&lt;/h3>
+&lt;p>In an isolated test process, start a new request with &lt;strong>Run&lt;/strong>. Check that &lt;strong>Needed by&lt;/strong> is empty.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/date-field-expanded.jpg" alt="The calendar icon at the right of a Date field opens the day picker.">&lt;/p>
+&lt;p>&lt;em>Select the calendar icon to open the day picker.&lt;/em>&lt;/p>
+&lt;p>Select a future date, save the test request and reopen that same request. The date you entered should still be there. Opening another new request tests the default again.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/date-return-example.gif">
+&lt;img src="https://docs.kianda.com/images/date-return-example-still.png" alt="A blank delivery field is set to 12 May and still shows 12 May when the same request is reopened." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated check for a deadline the requester chooses.&lt;/em> &lt;a href="https://docs.kianda.com/images/date-return-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/date-return-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="choose-a-default-for-a-different-date-field">Choose a default for a different date field&lt;/h3>
+&lt;p>For a field such as &lt;strong>Requested on&lt;/strong>, set &lt;strong>Default date&lt;/strong> to &lt;strong>Yes&lt;/strong> and explicitly select &lt;strong>Default date value&lt;/strong>. With &lt;strong>Date only&lt;/strong>, you cannot see a difference in the time of day. Use &lt;strong>Date and time&lt;/strong> to check it.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Choice&lt;/th>
+&lt;th>Example when the form opens at 10:15 on 12 May&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Now&lt;/strong>&lt;/td>
+&lt;td>12 May at 10:15&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Today&lt;/strong>&lt;/td>
+&lt;td>12 May at 00:00&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Relative from now&lt;/strong>&lt;/td>
+&lt;td>For 1 day, 2 hours and 0 minutes, 13 May at 12:15&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For &lt;strong>Relative from now&lt;/strong>, enter the offset in &lt;strong>Days&lt;/strong>, &lt;strong>Hours&lt;/strong> and &lt;strong>Minutes&lt;/strong>. The example assumes no clock change.&lt;/p>
+&lt;p>Leave &lt;strong>Always set default date&lt;/strong> clear to keep an existing value. Select it only if you intend to reapply the default when the form opens, even when the field already has a value. If a date changes on reopening, check this setting and any rules that write to the field.&lt;/p>
+&lt;h3 id="set-up-a-timed-review">Set up a timed review&lt;/h3>
+&lt;ol>
+&lt;li>Add two &lt;strong>Date&lt;/strong> fields called &lt;strong>Review starts&lt;/strong> and &lt;strong>Review ends&lt;/strong>. Choose &lt;strong>Date and time&lt;/strong> for each and make both required.&lt;/li>
+&lt;li>Check &lt;strong>Default time&lt;/strong> if the review normally starts at a set time. For this test, enter both times yourself. Use 10:00 and 10:30 on the same future day.&lt;/li>
+&lt;li>Check that the end is later than the start. In &lt;a href="https://docs.kianda.com/platform/rules/communications/meeting-request/">Meeting request&lt;/a>, map &lt;strong>Start time&lt;/strong> to &lt;strong>Review starts&lt;/strong> and &lt;strong>End time&lt;/strong> to &lt;strong>Review ends&lt;/strong>. Keep the invitation rule disabled while checking the fields.&lt;/li>
+&lt;/ol>
+&lt;p>If reviewers work in different time zones, check &lt;strong>Adjust to user timezone&lt;/strong> and &lt;strong>Store value timezone offset&lt;/strong> separately on both fields. Record the expected local time for each reviewer. Compare the same saved request in both time zones, including a meeting near midnight. If the date shifts, check the field settings and the calendar time zone before changing the meeting time.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-date-fields">How to edit, move and delete Date fields&lt;/h3>
-&lt;p>To edit a &lt;strong>Date field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/select-date-field-to-edit.jpg" alt="Select date field to edit">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit field&lt;/strong> dialog box will open, enabling you to choose from a range of options.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-date-field-dialog-box3.png" alt="Edit date field dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - you can change the title of the date field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - you can insert help text a user can view when completing the date field. If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the Date to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Display format&lt;/strong> - you can choose whether the date field shows the date only or the date and time.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Allow manual entry of date format?&lt;/strong> - choosing yes will allow you to manually type in the date into the field, whereas choosing no will only allow you to utilise the date drop-down feature.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Adjust to user timezone&lt;/strong> - you can select this if you want the date field to adjust to the time zone of the form user.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Set default date onload&lt;/strong> - if you choose &amp;lsquo;&lt;strong>Yes&lt;/strong>&amp;rsquo;, this means that the date field will automatically be populated (with a date stamp) when a user opens the form to start completing it; by default, the date that will be inserted is today&amp;rsquo;s date. If you choose &amp;lsquo;&lt;strong>No&lt;/strong>&amp;rsquo;, then the user will need to manually complete the date field.&lt;/p>
-&lt;p>If you choose &amp;lsquo;Yes&amp;rsquo;, two additional options then appear in the dialog box:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Default date&lt;/strong> - this is where you can choose the default date that will be automatically inserted in the form when a user opens it. You can choose from &amp;lsquo;&lt;strong>Now&lt;/strong>&amp;rsquo;, &amp;lsquo;&lt;strong>Today&lt;/strong>&amp;rsquo; (which inserts today&amp;rsquo;s date and a time of 00:00 midnight) or &amp;lsquo;&lt;strong>Relative from now&amp;rsquo;&lt;/strong> (you can insert the date you want to use, in terms of the number of days, hours and minutes from now).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Always set date even if not empty&lt;/strong> - if you select this option, this means that the default date you&amp;rsquo;ve chosen to be automatically inserted when a user opens the form will be updated/changed &lt;em>each time&lt;/em> the user goes into the form. In other words, the initial date that was inserted when the form was first opened will be replaced/updated when the user goes back into the form. If you want the date field to retain the initial date the user started to complete the form, do not tick this checkbox.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable native picker on mobile&lt;/strong> - you can choose to allow users who are completing the date field on a mobile phone to use the default pop-up date picker associated with their mobile phone.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ol>
-&lt;p>To move a &lt;strong>Date field&lt;/strong>, simply&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Drag and drop the field wherever you want to move it to within your form.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/move-date-field-drag-handle.jpg" alt="Date field drag handle">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>To delete a &lt;strong>Date field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>Select the field and click the pencil to edit it. Use &lt;strong>OK&lt;/strong> to apply your changes or &lt;strong>Close&lt;/strong> to leave the editor. Drag the field by its handle to reposition it. Before deleting, check which conditions and rules use the date. Update those references, then select the bin and confirm with &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-edit-date-field-properties">How to edit Date field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>Date field&lt;/strong>, select the field (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-field-properties-new.jpg" alt="Field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>Date field&lt;/strong> titled &amp;lsquo;Date&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Date&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Date&amp;rsquo;.&lt;/li>
-&lt;li>&lt;strong>Show title&lt;/strong> - If this is selected, the Date field title will be shown in the form.&lt;/li>
-&lt;li>&lt;strong>Required&lt;/strong> - If this is selected, the Date field will be mandatory for the form user.&lt;/li>
-&lt;li>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/li>
-&lt;li>&lt;strong>Visible&lt;/strong> - If this is selected, the Date field will be visible in the form.&lt;/li>
-&lt;li>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the Date field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the field to open &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>. Check &lt;strong>Show title&lt;/strong>, &lt;strong>Required&lt;/strong>, &lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong> together. A requester needs an editable, visible field to supply a missing date. Use &lt;strong>Layout&lt;/strong> to adjust the width and expand it for the mobile layout. For custom styling, enter a &lt;strong>Custom CSS class name&lt;/strong> in the editor that matches your &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: File upload control</title><link>https://docs.kianda.com/platform/controls/input/file-upload/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/file-upload/</guid><description>
+&lt;p>Select &lt;strong>Save&lt;/strong> in Designer to keep the design changes. The version button at the top right opens &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>. Saving the design and saving a test request are separate steps.&lt;/p></description></item><item><title>Platform: File upload control</title><link>https://docs.kianda.com/platform/controls/input/file-upload/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/file-upload/</guid><description>
 &lt;p>Use a &lt;strong>File&lt;/strong> field to collect an upload, store a template or receive a document from a rule. Decide what belongs in the field and who can remove it. &lt;strong>Removing an attachment can also delete the file from storage&lt;/strong>, depending on the settings you choose.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;p>In this example a requester uploads a Word file to &lt;strong>Review document&lt;/strong>. A separate &lt;a href="https://docs.kianda.com/platform/rules/files/convert-to-pdf/">Convert to PDF&lt;/a> rule can then write the PDF to a second field.&lt;/p>
@@ -199,116 +164,127 @@
 &lt;/ol>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Use separate File fields to &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">generate a Word document&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/files/convert-to-pdf/">convert an existing document to PDF&lt;/a>. For other input types, see &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p></description></item><item><title>Platform: List control</title><link>https://docs.kianda.com/platform/controls/input/list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/list/</guid><description>
-&lt;p>&lt;strong>List fields&lt;/strong> (controls) can be manually entered into a form or can be linked to from an external site like SharePoint. There are different display options - from drop-down lists to checklists - as well as other options (like the ability to make a list field mandatory for a user to complete).&lt;/p>
-&lt;p>For example, you could insert a list field in your form that will show a drop-down list of Types of Training that is maintained on SharePoint. The &lt;strong>advantage&lt;/strong> of linking to an external data source like this is that your list will stay &lt;strong>up-to-date&lt;/strong> with any changes made to the list on SharePoint.&lt;/p>
+&lt;p>Use a &lt;strong>List&lt;/strong> when people should choose from known options. In this example, a buyer sees a supplier name, while the form uses the selected record’s &lt;strong>Process ID&lt;/strong> to look up payment terms. A separate &lt;strong>Purchase type&lt;/strong> list shows how to pair short codes with readable labels.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with administrator or &lt;strong>Design business process&lt;/strong> access. Select the form or panel where the field belongs. Choose &lt;strong>Controls &amp;gt; Input &amp;gt; List&lt;/strong>. In the &lt;strong>New field&lt;/strong> dialog, enter the &lt;strong>Title&lt;/strong>, check &lt;strong>Name (Unique)&lt;/strong> and choose a &lt;strong>List source&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Where are the options maintained?&lt;/th>
+&lt;th>List source&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A few fixed choices you maintain in Designer&lt;/td>
+&lt;td>&lt;strong>Entered manually&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A field on the form, such as a table of items&lt;/td>
+&lt;td>&lt;strong>Form data&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A Kianda process or a connected list such as SharePoint&lt;/td>
+&lt;td>&lt;strong>Data source&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="give-each-purchase-type-a-code">Give each purchase type a code&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>List field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible). If you want to add the List field to a panel within your form, first select the panel by clicking on it and then add the &lt;strong>List field&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>List&lt;/strong>. A &lt;strong>New field - List&lt;/strong> dialog box will open with a range of options you can choose from for your new List field.&lt;/p>
-&lt;/li>
+&lt;li>Set &lt;strong>Title&lt;/strong> to &lt;strong>Purchase type&lt;/strong> and choose &lt;strong>Entered manually&lt;/strong>.&lt;/li>
+&lt;li>Replace the sample choices in &lt;strong>Display Field&lt;/strong>. Enter one label per line.&lt;/li>
+&lt;li>Select &lt;strong>Enable different value and text fields&lt;/strong>. Enter one code per line in &lt;strong>Value Field&lt;/strong>. Keep the two columns in the same order.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-field-dialog-box2.jpg" alt="New list field dialog box">&lt;/p>
-&lt;ol start="5">
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - You can change the name of the List field from the default title &lt;strong>List 1&lt;/strong>. For example, if you are working on a Training Request form, you may want to insert a List field to contain the types of training and may choose to title this &amp;lsquo;Type of Training&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - You can insert text to help the form user to complete the List field. If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted. In this example, the list field is titled &amp;lsquo;Type of Training&amp;rsquo; and has associated help text:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-field-help-text.jpg" alt="List field help text example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the List to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>List source&lt;/strong> - You have three main options in terms of the source of the choices that will appear in your List field:&lt;/p>
-&lt;p>a) &lt;strong>Entered manually&lt;/strong>&lt;/p>
-&lt;p>b) &lt;strong>Form data&lt;/strong>&lt;/p>
-&lt;p>c) &lt;strong>Data source&lt;/strong>&lt;/p>
-&lt;p>We will look at each of these three list source options in turn.&lt;/p>
-&lt;p>If you select the &lt;strong>Entered manually&lt;/strong> checkbox, you must then manually type the choices you want to appear in your list into the &lt;strong>List source&lt;/strong> box. Three default choices are shown - simply replace these with the choices you want to appear in your list (keeping the same format of one choice per line). You can insert more than three choices.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-source-manually.jpg" alt="Manually entered list">&lt;/p>
-&lt;p>If you select the &lt;strong>Form data&lt;/strong> checkbox (so the source of your list options is a form field), then the box under &lt;strong>List source&lt;/strong> will now show the instruction &amp;lsquo;Select a form field&amp;hellip;&amp;rsquo; and two further options will appear below this - &lt;strong>Display field&lt;/strong> and &lt;strong>Value field&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-source-form-data.jpg" alt="List field list source form data">&lt;/p>
-&lt;p>Click into the &lt;strong>List source&lt;/strong> box and select the form field you wish to use as your &lt;strong>List source&lt;/strong> and then choose a &lt;strong>Display field&lt;/strong> (the field used to display values) and &lt;strong>Value field&lt;/strong> to specify how you want to map the values from your data source into your list field.&lt;/p>
-&lt;p>Select the &lt;strong>Data source&lt;/strong> checkbox if you want to use an external data source as the source for the choices to appear in your list:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-source-datasource.jpg" alt="List field list source datasource">&lt;/p>
-&lt;p>Then click on the &lt;strong>Datasource&lt;/strong> button &lt;img src="https://docs.kianda.com/images/datasource.png" alt="Data source button"> to open the &lt;strong>Select datasource&lt;/strong> dialog box and choose the data source you want to connect to - for example, SharePoint. From there you can drill down into the datasource tree and select a specific data item to pull into the list. For more information on how to connect to data sources in Kianda, go to &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-select-data-source.jpg" alt="List field select data source dialog box">&lt;/p>
-&lt;p>Once you&amp;rsquo;ve selected a data source, click &lt;strong>OK&lt;/strong> - a range of new options will now be shown below the &lt;strong>Datasource&lt;/strong> button in the &lt;strong>New field - List&lt;/strong> dialog box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-datasource-options.jpg" alt="List field Data source options example">&lt;/p>
-&lt;p>Select the &lt;strong>Display field&lt;/strong>, &lt;strong>Value field&lt;/strong> and a field to &lt;strong>Sort by&lt;/strong> (the &amp;lsquo;Sort by&amp;rsquo; option appears once you&amp;rsquo;ve selected a data source). As the datasource chosen in the example is a Kianda process, the fields will appear as form fields. Once you&amp;rsquo;ve chosen a field to sort by, an additional option - &lt;strong>Direction&lt;/strong> - appears, enabling you to choose to sort values in &lt;strong>Ascending&lt;/strong> or &lt;strong>Descending&lt;/strong> order. In the example shown here, Kianda has been chosen as the data source and a field titled &amp;lsquo;Type of Training&amp;rsquo; from a form called &amp;lsquo;Training Request&amp;rsquo; has been chosen as both the Display field and Value field.&lt;/p>
-&lt;p>Click on the &lt;strong>Edit conditions&lt;/strong> button if you want to add a condition to your List field - for example, if you want to create a cascading list where the options available in a second list are dependent upon the option the user has chosen from a first list. To learn more about applying conditions, go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">&lt;strong>Conditions&lt;/strong>&lt;/a> and to find out more about creating cascading lists, watch the video on &lt;a href="https://docs.kianda.com/how-to/create-cascading-dropdown-lists/">&lt;strong>How to create cascading dropdown lists&lt;/strong>&lt;/a>.&lt;/p>
-&lt;p>If you choose Kianda as the data source for your list field, two additional options will be displayed - &lt;strong>Query any process&lt;/strong> (checks all processes within Kianda for the field you have selected as the source for your list) and &lt;strong>Query type&lt;/strong> (you can select anything created by or assigned to a particular user).&lt;/p>
-&lt;p>Once you&amp;rsquo;ve selected your &lt;strong>List source&lt;/strong> and the various options associated with it, complete the remaining options in the &lt;strong>New field - List&lt;/strong> dialog box:&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable offline cache&lt;/strong> - You can choose this option to make list data available when offline (only available for lists with less than 500 options). This can be useful if you know you are going to be working in areas with poor connectivity such as remote environments with known dead zones.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Display format&lt;/strong> - You can choose to have your list field appear as either a Drop-down list, a Radio list, Multi-select or a Checkbox list.&lt;/p>
-&lt;p>By default, the &lt;strong>Dropdown list&lt;/strong> radio button is selected, along with two additional options - &lt;strong>Filter mode&lt;/strong> (you can choose either &amp;lsquo;Starts With&amp;rsquo; or &amp;lsquo;Contains&amp;rsquo;) and &lt;strong>Enable native selector on mobile&lt;/strong> (so a user completing the list field on their mobile phone can use the default list selector on it).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-display-format.jpg" alt="Dropdown list display format">&lt;/p>
-&lt;p>If you choose &lt;strong>Radio list&lt;/strong> or &lt;strong>Checkbox list&lt;/strong> you can choose a &lt;strong>List display position&lt;/strong> of either Vertical or Horizontal.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once you complete the &lt;strong>New field - List&lt;/strong> dialog box and click &lt;strong>OK&lt;/strong> button, a new &lt;strong>List field&lt;/strong> is added to your form, with the name you inserted as the &lt;strong>Title&lt;/strong> in the dialog box (by default, the title is &lt;strong>List 1&lt;/strong> unless you change it).&lt;/p>
-&lt;/li>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Display Field&lt;/th>
+&lt;th>Value Field&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Equipment&lt;/td>
+&lt;td>EQ&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Services&lt;/td>
+&lt;td>SV&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Software&lt;/td>
+&lt;td>SW&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ol start="4">
+&lt;li>Choose &lt;strong>Dropdown list&lt;/strong>, enter &lt;code>Choose a purchase type&lt;/code> in &lt;strong>Placeholder&lt;/strong> and click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>If we take the example of a Training Request form with a list field that contains the different types of training a user can request, the list field (which is titled &amp;lsquo;Type of Training&amp;rsquo; and has a drop-down list format) could look like this when a user views it on their mobile phone:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-example-mobile.jpg" alt="List field dropdown list example mobile phone">&lt;/p>
-&lt;p>To see how your form or field will look like on a mobile, view it in &lt;strong>Mobile preview&lt;/strong> by clicking the &lt;strong>Preview&lt;/strong> button &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview">(play icon) after first saving your changes.&lt;/p>
-&lt;h3 id="how-to-edit-move-and-delete-file-upload-fields">How to edit, move and delete File upload fields&lt;/h3>
-&lt;p>To edit a &lt;strong>List field&lt;/strong>:&lt;/p>
+&lt;p>Check all three pairs before using the field in a rule. For example, &lt;strong>Services&lt;/strong> should supply &lt;code>SV&lt;/code>. When you reorder labels, move their codes too. If you only need the labels, leave the separate value option off.&lt;/p>
+&lt;h3 id="use-a-field-on-the-form">Use a field on the form&lt;/h3>
+&lt;p>Choose &lt;strong>Form data&lt;/strong> and select the field under &lt;strong>Form field source&lt;/strong>. For a table of proposed items, select the item description as &lt;strong>Display field&lt;/strong> and the item code as &lt;strong>Value field&lt;/strong>. Check the choices with two populated rows. If no choices appear, inspect the source rows and the two column selections first.&lt;/p>
+&lt;h3 id="show-a-supplier-name-and-use-its-id">Show a supplier name and use its ID&lt;/h3>
+&lt;p>For this example, you need a &lt;strong>Supplier Directory&lt;/strong> process with a &lt;strong>Supplier details&lt;/strong> form, a &lt;strong>Supplier name&lt;/strong> field and two test records. Check that the intended requester can read the relevant records. For an external system, first configure the appropriate &lt;a href="https://docs.kianda.com/platform/connectors/">data connector&lt;/a>.&lt;/p>
 &lt;ol>
-&lt;li>Select the field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/li>
+&lt;li>Add a List called &lt;strong>Supplier&lt;/strong>. Choose &lt;strong>Data source&lt;/strong>, then &lt;strong>Datasource &amp;gt; Kianda &amp;gt; Processes &amp;gt; Supplier Directory&lt;/strong>. Confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Display field&lt;/strong> to &lt;strong>Supplier details &amp;gt; Supplier name&lt;/strong>. For &lt;strong>Value field&lt;/strong>, select &lt;strong>Common fields &amp;gt; Process ID&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Sort by&lt;/strong> to &lt;strong>Supplier name&lt;/strong> and &lt;strong>Direction&lt;/strong> to &lt;strong>Ascending&lt;/strong>.&lt;/li>
+&lt;li>Keep &lt;strong>Query any process?&lt;/strong> at &lt;strong>No&lt;/strong> and &lt;strong>Query type&lt;/strong> at &lt;strong>Default&lt;/strong> for this example. Check &lt;strong>Edit conditions&lt;/strong> for any filters that would exclude the test records.&lt;/li>
+&lt;li>Choose &lt;strong>Dropdown list&lt;/strong>, enter &lt;code>Select a supplier&lt;/code> in &lt;strong>Placeholder&lt;/strong>, set &lt;strong>Filter mode&lt;/strong> to &lt;strong>Contains&lt;/strong> and click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-select-to-edit.jpg" alt="Select file upload file to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field - List&lt;/strong> dialog box will open, enabling you to choose from the same range of options as appear in the &lt;strong>New field - List&lt;/strong> dialog box (as already discussed in &lt;a href="https://docs.kianda.com/platform/controls/input/list#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-edit-dialog-example2.jpg" alt="Edit date field dialog box">&lt;/p>
-&lt;p>You can make any changes you wish in this dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
-&lt;p>To move a &lt;strong>List field&lt;/strong>, simply&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-key.svg" alt="The dropdown shows Supplier name. It supplies the Process ID for a Find items filter that matches Process ID to Supplier.">&lt;/p>
+&lt;p>&lt;em>The name helps the buyer choose. The ID lets a rule find the selected record. If two names are identical, give buyers a way to tell them apart in the display field too.&lt;/em>&lt;/p>
+&lt;h3 id="clear-old-details-before-a-lookup">Clear old details before a lookup&lt;/h3>
+&lt;p>A &lt;strong>Find items&lt;/strong> query with no matching rows leaves previously mapped fields untouched. Without a reset, the previous supplier’s email can appear alongside a new selection.&lt;/p>
+&lt;p>Add &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields called &lt;strong>Supplier code&lt;/strong>, &lt;strong>Payment terms&lt;/strong> and &lt;strong>Contact email&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong> on each if the directory supplies the values. Select the &lt;strong>Supplier&lt;/strong> List. Choose &lt;strong>Add a rule&lt;/strong> for each of the following rules and check their &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">execution order&lt;/a>.&lt;/p>
 &lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it to within your form.&lt;/li>
+&lt;li>&lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong>. Target all three text boxes and leave their values blank. Run this reset on every change, including when the buyer clears the selection.&lt;/li>
+&lt;li>&lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>&lt;/strong>. In &lt;strong>Edit conditions&lt;/strong>, use &lt;strong>Supplier Not blank&lt;/strong>. Select the same directory and set &lt;strong>Data source filter&lt;/strong> to &lt;strong>Process ID Equals Supplier&lt;/strong>. On the left choose the directory ID. On the right select the purchase form’s &lt;strong>Supplier&lt;/strong> field.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-move-draghandle.jpg" alt="Date field drag handle">&lt;/p>
-&lt;p>To delete a &lt;strong>List field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>In &lt;strong>Find items&lt;/strong>, set &lt;strong>Max rows&lt;/strong> to &lt;code>1&lt;/code> and &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. Map each directory field to the text box of the same name. The filter selects the record. The row limit only caps the number returned.&lt;/p>
+&lt;p>Try two test suppliers, Alder (&lt;code>SUP-001&lt;/code>) and Birch (&lt;code>SUP-002&lt;/code>), with different terms and email addresses. Select Alder, switch to Birch, then clear the field. Check all three outputs after each change. When you clear the field, all three should be blank. If a selected supplier returns no details, verify the record and access before using the values in a message.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/list-switch-example.gif">
+&lt;img src="https://docs.kianda.com/images/list-switch-example-still.png" alt="Alder gives SUP-001, Birch gives SUP-002 and clearing Supplier clears the code after the reset rule runs." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated result with both rules configured. The supplier code is a mapped detail, separate from the Process ID.&lt;/em> &lt;a href="https://docs.kianda.com/images/list-switch-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/list-switch-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="choose-how-people-select-options">Choose how people select options&lt;/h3>
+&lt;p>Use &lt;strong>Dropdown list&lt;/strong> or &lt;strong>Radio list&lt;/strong> for one choice. Use &lt;strong>Multi select&lt;/strong> or &lt;strong>Checkbox list&lt;/strong> for several. For radio buttons and checkboxes, check &lt;strong>List display position&lt;/strong> for vertical or horizontal choices.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-display-format.jpg" alt="Dropdown list settings with Starts With and Contains filters and the mobile selector option.">&lt;/p>
+&lt;p>&lt;em>With &lt;strong>Starts With&lt;/strong>, search from the beginning of a name. Choose &lt;strong>Contains&lt;/strong> to find a word in the middle. Check &lt;strong>Enable native selector on mobile&lt;/strong> on the target phone.&lt;/em>&lt;/p>
+&lt;h3 id="troubleshoot-missing-choices">Troubleshoot missing choices&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A requester sees fewer records&lt;/td>
+&lt;td>Compare their access, &lt;strong>Edit conditions&lt;/strong> and &lt;strong>Query type&lt;/strong>. Check whether &lt;strong>Created By&lt;/strong> or &lt;strong>Assigned To&lt;/strong> is selected.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A known supplier is missing&lt;/td>
+&lt;td>Check the spelling, filter mode and sort order. The Kianda editor shows a default &lt;strong>List items limit&lt;/strong> of 50. Test a record beyond the first 50.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The list works online but is empty offline&lt;/td>
+&lt;td>Check whether &lt;strong>Enable offline cache&lt;/strong> is available for this source. Test &lt;strong>Work offline&lt;/strong> on the intended device. Verify both the choices and the lookup results before relying on them offline.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>An online query can return records while the offline dropdown remains empty. If that happens, return online and check the source and cache configuration. Keep the form online until the offline test passes.&lt;/p>
+&lt;p>&lt;a id="how-to-edit-move-and-delete-file-upload-fields">&lt;/a>&lt;/p>
+&lt;h3 id="how-to-edit-move-and-delete-list-fields">How to edit, move and delete List fields&lt;/h3>
+&lt;p>Select the field and click the pencil. Use &lt;strong>Help text&lt;/strong> for guidance beside the title or &lt;strong>Custom CSS class name&lt;/strong> for a style defined in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>. Click &lt;strong>OK&lt;/strong> to apply changes. Drag the handle to move the field. Before using the bin and confirming &lt;strong>OK&lt;/strong>, check for rules and conditions that depend on the selection.&lt;/p>
 &lt;h3 id="how-to-edit-list-field-properties">How to edit List field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>List field&lt;/strong>, select the field (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-field-properties.jpg" alt="List properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>List field&lt;/strong> titled &amp;lsquo;Type of Training&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>List&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Type of Training&amp;rsquo;.&lt;/li>
-&lt;li>&lt;strong>Show title&lt;/strong> - If this is selected, the List field title will be shown in the form.&lt;/li>
-&lt;li>&lt;strong>Required&lt;/strong> - If this is selected, the List field will be mandatory for the form user.&lt;/li>
-&lt;li>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/li>
-&lt;li>&lt;strong>Visible&lt;/strong> - If this is selected, the List field will be visible in the form.&lt;/li>
-&lt;li>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the List field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the List to open &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>. Check &lt;strong>Show title&lt;/strong>, &lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong>. Select &lt;strong>Required&lt;/strong> if every request needs a choice. For a conditional requirement, see &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Conditions&lt;/a>. Expand &lt;strong>Layout&lt;/strong> to check the mobile width.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Select &lt;strong>Save&lt;/strong> in Designer to keep the design changes. The version button at the top right opens &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>. Use &lt;strong>Run&lt;/strong> only in an isolated test process. Check the choices as a requester before publishing.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>List controls&lt;/strong>, find out more about the other types of &lt;strong>Input fields&lt;/strong> you can add to a Kianda process:&lt;/p>
+&lt;p>Explore the other &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p>
 &lt;ul>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>&lt;/li>
@@ -630,159 +606,96 @@
 &lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
 &lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: Text box control</title><link>https://docs.kianda.com/platform/controls/input/textbox/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/textbox/</guid><description>
-&lt;p>The &lt;strong>Text box control&lt;/strong> can be used if you want a user to manually input text into a form. For example, in a Training Request form, you may want the user to insert their first name and surname and may want those fields to be mandatory for the user to complete.&lt;/p>
-&lt;p>There are various options available when creating a Text box field, such as formatting it to allow multiple lines of text, to contain a password (text input is not shown) or to autofill with saved information such as the user&amp;rsquo;s address or email. More advanced options include applying a rule or expression to a Text box field - for more information, see &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder">Expression builder&lt;/a>.&lt;/p>
+&lt;p>Add a &lt;strong>Text box&lt;/strong> for a short item name or a longer explanation. On a purchase request, &lt;strong>Purchase item&lt;/strong> answers “What do you need?” and &lt;strong>Business justification&lt;/strong> answers “Why do you need it?” Keeping them separate lets a reviewer see the item in a short summary and read the explanation on the form.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/text-entry.svg" alt="Use Single line of text for Purchase item, Multiple lines of text for Business justification and Rich text for formatted instructions.">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with administrator or &lt;strong>Design business process&lt;/strong> access. Select the form or panel where the field belongs.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>Text box&lt;/strong> field to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>Text box&lt;/strong>.&lt;/p>
-&lt;p>A Text box field will be added to your form with the default title of &amp;lsquo;&amp;rsquo;&lt;strong>Text box 1&lt;/strong>&amp;rsquo;&amp;rsquo; and a pop-up message will say &amp;lsquo;Field added&amp;rsquo;.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-inserted.jpg" alt="Text box inserted">&lt;/p>
-&lt;p>In the example shown here, a Text box field has been added to a form called &amp;lsquo;Training Request&amp;rsquo; in a process called &amp;lsquo;Training Process&amp;rsquo;, as the first step in adding two Text box fields (which will be used to capture the first name and surname of the user who is completing the form).&lt;/p>
-&lt;p>You can also place a Text box within an element - such as within a panel in a form. In the example above, the Text box was inserted outside the panel in the form. If you wanted to insert it &lt;em>within&lt;/em> the panel, simply select the panel itself by clicking on its drag handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag Handle icon"> and then click on &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Input&lt;/strong> &amp;gt; &lt;strong>Text box&lt;/strong> - this will result in the new Text box being added inside the panel, as shown here:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-inside-panel.jpg" alt="Text box inside a panel">&lt;/p>
-&lt;/li>
+&lt;li>Choose &lt;strong>Controls &amp;gt; Input &amp;gt; Text box&lt;/strong>. Select the new field and click the pencil.&lt;/li>
+&lt;li>Enter &lt;strong>Purchase item&lt;/strong> as the &lt;strong>Title&lt;/strong> and check &lt;strong>Name (Unique)&lt;/strong>. If the suggested name is &lt;code>purchaseItem&lt;/code>, use that name when checking references later.&lt;/li>
+&lt;li>Choose &lt;strong>Single line of text&lt;/strong> under &lt;strong>Mode&lt;/strong>. Set &lt;strong>Max length&lt;/strong> to &lt;code>40&lt;/code>, &lt;strong>Text style&lt;/strong> to &lt;strong>Normal&lt;/strong> and &lt;strong>Control type&lt;/strong> to &lt;strong>Text&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Placeholder&lt;/strong>, enter &lt;code>Conference microphones&lt;/code>. For a longer instruction, enter &lt;code>Name the item without the price or quantity.&lt;/code> in &lt;strong>Help text&lt;/strong>. The user can open the help from the question mark beside the title.&lt;/li>
+&lt;li>Click &lt;strong>OK&lt;/strong>. In &lt;strong>Field properties&lt;/strong>, select &lt;strong>Required&lt;/strong> if every purchase must have an item.&lt;/li>
 &lt;/ol>
+&lt;h3 id="check-the-hint-and-the-character-limit">Check the hint and the character limit&lt;/h3>
+&lt;p>In an isolated test process, choose &lt;strong>Run&lt;/strong>. The placeholder is an example. The field is still empty until someone enters a value or the process supplies one.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/text-hint-example.gif">
+&lt;img src="https://docs.kianda.com/images/text-hint-example-still.png" alt="The hint Conference microphones appears in an empty field. Typing Desk lamps supplies a value. Clearing the text restores the hint and leaves the field empty." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated check for the difference between a hint and an answer.&lt;/em> &lt;a href="https://docs.kianda.com/images/text-hint-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/text-hint-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>Try the following checks before using the field in a summary.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Test&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Type &lt;code>Desk lamps&lt;/code> and clear it&lt;/td>
+&lt;td>The hint returns. A required field still needs an answer.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Paste &lt;code>Black headsets for the main meeting room&lt;/code>&lt;/td>
+&lt;td>The complete phrase fits the 40-character limit, including spaces.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Add one more character&lt;/td>
+&lt;td>Check whether the extra character is accepted. If users need longer names, review &lt;strong>Max length&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="give-the-requester-room-to-explain">Give the requester room to explain&lt;/h3>
+&lt;p>Add a second Text box called &lt;strong>Business justification&lt;/strong>. Select &lt;strong>Multiple lines of text&lt;/strong>. Set &lt;strong>Rows&lt;/strong> to &lt;code>4&lt;/code> and &lt;strong>Max length&lt;/strong> to &lt;code>500&lt;/code>. Enter &lt;code>Explain why the purchase is needed and what it will enable.&lt;/code> as the placeholder.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-multiple-lines-options.jpg" alt="The Multiple lines of text editor shows separate Rows and Max length boxes above Text style and Placeholder.">&lt;/p>
+&lt;p>&lt;em>Rows changes the space visible on the form. Max length controls how many characters the answer can contain.&lt;/em>&lt;/p>
+&lt;p>Try writing two sentences, then a second paragraph. If the text is hard to read on a phone, check the mobile layout and the number of visible rows before increasing the character limit.&lt;/p>
+&lt;h3 id="choose-the-other-text-settings">Choose the other text settings&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>When to use it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Rich text&lt;/strong>&lt;/td>
+&lt;td>Choose this mode when authors need formatting. Check &lt;strong>Max length&lt;/strong> and &lt;strong>Text style&lt;/strong>. Switch back to &lt;strong>Multiple lines of text&lt;/strong> for &lt;strong>Rows&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Text style&lt;/strong>&lt;/td>
+&lt;td>Choose &lt;strong>Normal&lt;/strong>, &lt;strong>Capitalise&lt;/strong>, &lt;strong>Uppercase&lt;/strong> or &lt;strong>Lowercase&lt;/strong> for appearance. Check the actual value passed to a rule before relying on letter case.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Control type&lt;/strong>&lt;/td>
+&lt;td>In single-line mode, &lt;strong>Password&lt;/strong> masks the characters on screen. Masking alone tells you nothing about who can read the stored value.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Autofill type&lt;/strong>&lt;/td>
+&lt;td>In single-line mode, choose &lt;strong>Default&lt;/strong>, &lt;strong>Off&lt;/strong>, &lt;strong>Password&lt;/strong>, &lt;strong>Address&lt;/strong>, &lt;strong>Email&lt;/strong> or &lt;strong>Phone&lt;/strong>. Suggestions depend on the browser, device and saved information. Keep a way to enter the value manually.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="use-the-entered-value-in-another-field">Use the entered value in another field&lt;/h3>
+&lt;p>For a purchase summary, add a separate Text box. Open the ellipsis beside &lt;strong>Expression&lt;/strong> in its editor. In &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a>, select &lt;strong>Purchase item&lt;/strong> under the correct form and choose &lt;strong>Add to expression&lt;/strong>. Check the reference in &lt;strong>Expression&lt;/strong> before clicking &lt;strong>OK&lt;/strong>. For a field named &lt;code>purchaseItem&lt;/code> the reference is &lt;code>[purchaseItem]&lt;/code>.&lt;/p>
+&lt;p>Enter &lt;code>Desk lamps&lt;/code> in the original field and check the summary. If you see the words “Purchase item” instead, check whether you typed the title as plain text. If you see an unexpected value, inspect both the expression and any &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> that write to the summary.&lt;/p>
+&lt;p>For details such as &lt;strong>Supplier code&lt;/strong> that come from a directory, use the &lt;a href="https://docs.kianda.com/platform/controls/input/list/#clear-old-details-before-a-lookup">supplier lookup example&lt;/a>. To collect a delivery date, use a &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date field&lt;/a> so you can choose how to handle defaults.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-text-box-fields">How to edit, move and delete Text box fields&lt;/h3>
-&lt;p>As we go through the options available for editing a Text box, we will keep in mind the example of adding two text boxes to the &amp;lsquo;Training Request&amp;rsquo; form to capture a user&amp;rsquo;s first name and surname.&lt;/p>
 &lt;h4 id="how-to-edit-a-text-box-field">How to edit a Text box field&lt;/h4>
-&lt;p>To edit a &lt;strong>Text box field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the Text box (by either clicking on its title or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-edit-button.jpg" alt="Select text box edit button">&lt;/p>
-&lt;p>The &lt;strong>Edit field - Text box&lt;/strong> dialog box will open, enabling you to choose from a range of options:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-edit-dialog2.jpg" alt="Edit table field dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - you can change the title of the Text box from the default &amp;lsquo;&lt;strong>Text box 1&lt;/strong>&amp;rsquo;. In our example, we could change the name of the first Text box to &amp;lsquo;First Name&amp;rsquo; and the second Text box to &amp;lsquo;Surname&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - you can insert text to help the form user to complete the Table. If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-help-text.jpg" alt="Table help text example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the Textbox to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Mode&lt;/strong> - you can decide whether your Text box is limited to a &lt;strong>Single line of text&lt;/strong> or will allow for &lt;strong>Multiple lines of text&lt;/strong> or can choose &lt;strong>Rich text&lt;/strong>. Different additional options will then be shown, depending on the Mode you have chosen.&lt;/p>
-&lt;p>If you choose &amp;lsquo;&lt;strong>Single line of text&lt;/strong>&amp;rsquo; as the Mode for your Text box - as in the example shown above - these additional options will be shown:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Max length&lt;/strong> - choose the maximum number of characters for the text inserted in your Text box by either typing in a number or by clicking the up/down arrow buttons &lt;img src="https://docs.kianda.com/images/up-down-arrows.jpg" alt="Up down arrow buttons"> at the right side of the blank field beneath it&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Text style&lt;/strong> - choose &lt;strong>Normal&lt;/strong>, &lt;strong>Capitalise&lt;/strong>, &lt;strong>Uppercase&lt;/strong> or &lt;strong>Lowercase&lt;/strong>, depending on how you want the text input in the Text box to appear&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Control type&lt;/strong> - choose either &lt;strong>Text&lt;/strong> or &lt;strong>Password&lt;/strong>. If you choose Password, then the text input by the user in the Text box will not be visible:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-password.jpg" alt="Text box formatted as a password">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Autofill type&lt;/strong> - you can choose between &lt;strong>Default&lt;/strong>, &lt;strong>Off&lt;/strong>, &lt;strong>Password&lt;/strong>, &lt;strong>Address&lt;/strong>, &lt;strong>Email&lt;/strong> and &lt;strong>Phone&lt;/strong>. If, for example, you select Address, this means that when the user is completing this Text box field, it will automatically populate with the user&amp;rsquo;s saved address information (if the user has that saved information on their PC or mobile phone).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Placeholder&lt;/strong> - you can insert placeholder text to appear in the Text box field to assist the user. For example, this Text box field titled &amp;lsquo;Address 1&amp;rsquo; has placeholder text:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-placeholder.jpg" alt="Example of Text box placeholder text">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>If you choose &amp;lsquo;&lt;strong>Multiple lines of text&lt;/strong>&amp;rsquo; as the Mode for your Text box, these additional options will be shown:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-multiple-lines-options.jpg" alt="Text box multiple lines of text options">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Rows&lt;/strong> - you can decide how many rows of text you want your Text box to have. Either manually type in a number or use the up/down arrows &lt;img src="https://docs.kianda.com/images/up-down-arrows.jpg" alt="Up down arrow buttons"> on the right-side of the field&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Max length&lt;/strong> - you can set a maximum number of characters for the Text box&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Text style&lt;/strong> - choose from &lt;strong>Normal&lt;/strong>, &lt;strong>Capitalise&lt;/strong>, &lt;strong>Uppercase&lt;/strong> or &lt;strong>Lowercase&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Placeholder&lt;/strong> - you can insert placeholder text to appear in the Text box field to assist the user.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>If you choose &amp;lsquo;&lt;strong>Rich text&lt;/strong>&amp;rsquo; as the Mode for your Text box, you will have the additional options of setting a &lt;strong>Max length&lt;/strong> (maximum number of characters that can be input in the field) and choosing a &lt;strong>Text style&lt;/strong>, as shown here:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-richtext-options.jpg" alt="Text box Rich text options">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Expression&lt;/strong> - If you want to use your Text box field in a way that is more dynamic, you could decide to add an expression to it. For example, an Expression can be used to return a value - if you apply the Expression &amp;lsquo;&lt;strong>Date()&lt;/strong>&amp;rsquo; to your Text box field, it will return the current date and time.&lt;/p>
-&lt;p>To add an Expression to your Text box field, click on the ellipsis button &lt;img src="https://docs.kianda.com/images/ellipsis.png" alt="Ellipsis button in the Expression box"> to the right. This will open the &lt;strong>Expression builder&lt;/strong> dialog box:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expression-builder.jpg" alt="Expression builder dialog box">&lt;/p>
-&lt;p>You can click on the &lt;strong>Reference&lt;/strong> button &lt;img src="https://docs.kianda.com/images/reference.png" alt="Reference button in the Expression builder dialog box"> to see some of the most commonly used Expressions. To learn more about using Expressions, go to &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder">Expression builder&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Make whatever changes you want to make to the Text box field in the &lt;strong>Edit field - Text box&lt;/strong> dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Select the field and click the pencil. Check &lt;strong>Mode&lt;/strong> first if a setting is missing. To apply an existing style, enter the &lt;strong>Custom CSS class name&lt;/strong> defined in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>. Click &lt;strong>OK&lt;/strong> to apply your changes or &lt;strong>Close&lt;/strong> to exit the editor.&lt;/p>
 &lt;h4 id="how-to-move-text-box-fields">How to move Text box fields&lt;/h4>
-&lt;p>To move a &lt;strong>Text box&lt;/strong> within your form:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Drag and drop the field wherever you want to move it to.&lt;/p>
-&lt;p>In our example, the two new Text boxes titled &amp;lsquo;First Name&amp;rsquo; and &amp;lsquo;Surname&amp;rsquo; can be moved from the bottom of the form to the top:&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-move.jpg" alt="Table field drag handle">&lt;/p>
+&lt;p>Drag the field by its handle. Place the item name above the justification and check the order on a phone.&lt;/p>
 &lt;h4 id="how-to-delete-text-box-fields">How to delete Text box fields&lt;/h4>
-&lt;p>To delete a &lt;strong>Text box field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm (or click on &lt;strong>Cancel&lt;/strong> if you wish to cancel the deletion).&lt;/li>
-&lt;/ol>
+&lt;p>Check expressions, mappings and rules for references to the field. Update them before selecting the bin and confirming &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-edit-text-box-field-properties">How to edit Text box field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>Text box field&lt;/strong>, select the field (by clicking on its title or its drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-properties.jpg" alt="Field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>Text box field&lt;/strong> titled &amp;lsquo;First Name&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Text box&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;First Name&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show title&lt;/strong> - If this is selected, the Text box field title will be shown in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Required&lt;/strong> - If this is selected, the Text box field will be a mandatory field that users must complete (denoted by a red asterisk next to the field title).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - If this is selected, the Text box field will be visible in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the Text box field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
-&lt;p>You can check how the Text box will appear to users on their PC or mobile phone by first saving your form and then clicking on the Preview button &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview button">. Our simple example of the &amp;lsquo;First Name&amp;rsquo; and &amp;lsquo;Surname&amp;rsquo; fields in a Training Request form could look like this when viewed on a user&amp;rsquo;s mobile phone:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textbox-preview-mobile.jpg" alt="Sample table in preview">&lt;/p>
+&lt;p>Select the field to open &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>. Check &lt;strong>Show title&lt;/strong>, &lt;strong>Required&lt;/strong>, &lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong> for a display field that users should not edit. If a required field is disabled, verify how it will receive its value. Expand &lt;strong>Layout&lt;/strong> to check the mobile width.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Select &lt;strong>Save&lt;/strong> in Designer to keep the design changes. The version button at the top right opens &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Text box control&lt;/strong>, find out more about the other types of &lt;strong>Input fields&lt;/strong> you can add to a Kianda process:&lt;/p>
+&lt;p>Explore the other &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p>
 &lt;ul>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>&lt;/li>
@@ -909,151 +822,90 @@
 &lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
 &lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: User picker control</title><link>https://docs.kianda.com/platform/controls/input/user-picker/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/user-picker/</guid><description>
-&lt;p>The &lt;strong>User picker field&lt;/strong> can be used in a form if you want the form user to select a user, multiple users or a group of users. You can format the User picker field so that, for example, the form user can choose any user, can only choose a user or users from a pre-configured group - for example, users in the HR Department - or can choose multiple users.&lt;/p>
-&lt;p>You can pre-define Groups on Kianda by using the Users function under Kianda Administration. To learn more about how you can set up and manage Groups, go to &lt;a href="https://docs.kianda.com/platform/users-groups/">Users &amp;amp; Groups&lt;/a>.&lt;/p>
-&lt;p>For example, in a &amp;lsquo;Training Request&amp;rsquo; form, you may insert a &lt;strong>User picker field&lt;/strong> titled &amp;lsquo;Manager&amp;rsquo; so that the user can select their manager (who will subsequently need to approve or reject their training request once it has been submitted).&lt;/p>
+&lt;p>Use a &lt;strong>User picker&lt;/strong> to record who should review a purchase. If the reviewer also needs to edit the next form, configure &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to use that selection.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/picker-purpose.svg" alt="Single selects one reviewer. Multiple with a maximum of two allows up to two reviewers. Default to current user suits a requester field.">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with administrator or &lt;strong>Design business process&lt;/strong> access. Select the form or panel where the field belongs. To limit the choice to a team, first check its membership in &lt;a href="https://docs.kianda.com/platform/users-groups/">Users &amp;amp; Groups&lt;/a>. For the example, use a test group called &lt;strong>Purchase reviewers&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>User picker field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>User picker&lt;/strong>. If you want to insert the new field into a panel in your form, first select the panel by clicking on the drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button"> and then insert the new User picker field from the Controls menu.&lt;/p>
-&lt;/li>
+&lt;li>Choose &lt;strong>Controls &amp;gt; Input &amp;gt; User picker&lt;/strong>. In the &lt;strong>New field&lt;/strong> dialog, enter &lt;strong>Reviewer&lt;/strong> as the &lt;strong>Title&lt;/strong> and check &lt;strong>Name (Unique)&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;code>Choose the person who will review this purchase.&lt;/code> in &lt;strong>Help text&lt;/strong>. The question mark beside the field title opens the hint.&lt;/li>
+&lt;li>Set &lt;strong>Selection mode&lt;/strong> to &lt;strong>Single&lt;/strong> and &lt;strong>Default to current user&lt;/strong> to &lt;strong>No&lt;/strong>. This leaves the choice of reviewer to the requester.&lt;/li>
+&lt;li>Under &lt;strong>Member(s) of group(s)&lt;/strong>, select &lt;strong>Purchase reviewers&lt;/strong>. Leave this blank if the field should have no group restriction.&lt;/li>
+&lt;li>Under &lt;strong>Selection options&lt;/strong>, select &lt;strong>Users&lt;/strong> only. Set &lt;strong>Default selection option&lt;/strong> to &lt;strong>Users&lt;/strong> and &lt;strong>Show selection option menu&lt;/strong> to &lt;strong>No&lt;/strong>.&lt;/li>
+&lt;li>Click &lt;strong>OK&lt;/strong>. In &lt;strong>Field properties&lt;/strong>, select &lt;strong>Required&lt;/strong> if every purchase must have a reviewer.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-insert.jpg" alt="Insert User picker field">&lt;/p>
-&lt;ol start="5">
-&lt;li>
-&lt;p>A &lt;strong>New field - User picker&lt;/strong> dialog box will open with a range of options you can choose from for your new User picker field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-dialog2.jpg" alt="New field user picker dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - You can change the name of the User picker field from the default &amp;lsquo;&amp;rsquo;&lt;strong>User picker 1&lt;/strong>&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - You can insert text to help the form user to complete the User Picker field. Taking the example of the &amp;lsquo;Manager&amp;rsquo; User picker field in a &amp;lsquo;Training Request&amp;rsquo; form, you could insert help text to this effect:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-helptext-example.jpg" alt="User picker field help text example dialog box">&lt;/p>
-&lt;p>If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-helptext-shown.jpg" alt="User picker field help text example icon">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the User picker to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Selection Mode&lt;/strong> - You can choose whether the user will only be able to select one user from the User Picker list (by selecting &lt;strong>Single&lt;/strong>) or whether the user will be able to select multiple users (by selecting &lt;strong>Multiple&lt;/strong>).&lt;/p>
-&lt;p>If you choose to allow the user to select multiple users, by selecting &lt;strong>Multiple&lt;/strong> as the Selection mode, an additional option then displays - &lt;strong>Max users to select&lt;/strong>. Here you can set a maximum number of users that can be selected - you can do this by either manually typing the number into the box or by clicking on the up/down buttons &lt;img src="https://docs.kianda.com/images/up-down-arrows.jpg" alt="Up down buttons"> at the right-hand side of the box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-multiple.jpg" alt="User picker multiple">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Default to current user&lt;/strong> - You can choose to have the current user display in the User picker field once the form is opened to be edited. If you select &amp;lsquo;&lt;strong>Yes&lt;/strong>&amp;rsquo;, so the User picker field shows the current user by default, an additional option then displays - &lt;strong>Allow override picker value&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-default-current-user.jpg" alt="User picker default to current user">&lt;/p>
-&lt;p>If you choose &lt;strong>Yes&lt;/strong> for &lt;strong>Allow override picker value&lt;/strong>, this automatically allows the override of the user in the User Picker field.&lt;/p>
-&lt;p>For example, in an &amp;lsquo;Annual Leave Request&amp;rsquo; form, there could be an &amp;lsquo;Employee Name&amp;rsquo; User picker field that defaults to the current user; but we may want the Employee&amp;rsquo;s Manager to be able to override the name in this field if they are submitting an annual leave request on behalf of an employee.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Member of group&lt;/strong> - You can choose to restrict the users available to be selected in the User picker field to a certain group - for example, only users in the HR Team. Alternatively, you can leave this field blank.&lt;/p>
-&lt;p>When you click into the &lt;strong>Member of group&lt;/strong> field, you will see a drop-down list of all of the Groups you can select:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-member-of-group.jpg" alt="User picker field select Member of group">&lt;/p>
-&lt;p>In Kianda, Groups can be configured under the Administration menu - to learn more about how you can set up and manage Groups, go to &lt;a href="https://docs.kianda.com/platform/administration/users/">Users &amp;amp; Groups&lt;/a>.&lt;/p>
-&lt;p>For example, if you select &amp;lsquo;HR Team&amp;rsquo;, the end user completing the form will only be able to select users who are members of the &amp;lsquo;HR Team&amp;rsquo; group in this User picker field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Selection options&lt;/strong> - You can choose what selection options are available to the form user to the right of the User picker field. You can choose to show as many of these three selection options as like: &lt;strong>Users&lt;/strong> (all users), &lt;strong>Groups&lt;/strong> (such as HR) and &lt;strong>Partners&lt;/strong>.&lt;/p>
-&lt;p>For example, if you choose to make all three selection options available, your User picker field will have a drop-down menu to the right where the form user can switch between Users, Groups and Partners:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-selection-options.jpg" alt="Selection options in a User picker field">&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: If you have inserted a Group in the &lt;strong>Member of group&lt;/strong> field, this selection will limit the users or groups available to be selected in the User picker field, regardless of what &lt;strong>Selection options&lt;/strong> you choose to make available to the form user.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Default selection option&lt;/strong> - You can choose to have a certain selection option displayed to the right of the User picker field by default - either &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> or &lt;strong>Partners&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show selection option menu&lt;/strong> - You can choose whether or not the selection option menu (where the form user can switch between &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> and &lt;strong>Partners&lt;/strong>) is shown on the right-hand side of the User picker field.&lt;/p>
-&lt;p>If you choose &lt;strong>No&lt;/strong>, there will not be a selection option menu:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-no-options.jpg" alt="User picker without selection option menu">&lt;/p>
-&lt;p>If you choose &lt;strong>Yes&lt;/strong>, a selection option menu will be available to the form user to click (to change the list of users they can select from):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-options.jpg" alt="User picker field with selection option menu">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once you complete the &lt;strong>New field - User picker&lt;/strong> dialog box and click &lt;strong>OK&lt;/strong>, a new &lt;strong>User picker field&lt;/strong> is added to your form, with the name you inserted as the &lt;strong>Title&lt;/strong> in the dialog box (by default the title is &lt;strong>User picker 1&lt;/strong> unless you change it).&lt;/p>
-&lt;p>In the example of our Training Request Form, the new User picker field (titled &lt;strong>Manager&lt;/strong>) added to the form could look like this when a user views it on their mobile phone:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-mobile-example.jpg" alt="File upload example mobile phone">&lt;/p>
-&lt;p>To see how your form or field will look on a mobile, view it in &lt;strong>Mobile preview&lt;/strong> by using the &lt;strong>Preview&lt;/strong> option which can be opened by clicking the play button icon &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview">. You also have the options to see how it will look on a PC or tablet.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;h3 id="check-who-can-be-selected">Check who can be selected&lt;/h3>
+&lt;p>In an isolated test process, choose &lt;strong>Run&lt;/strong> and search for a known member of the group, then a non-member. You should be able to select the member only. Replace the first selection and check that the field holds one person.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>If you need to…&lt;/th>
+&lt;th>Use this setting&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Limit the people available to a team&lt;/td>
+&lt;td>&lt;strong>Member(s) of group(s)&lt;/strong> restricts the available choices.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select the whole group as the value&lt;/td>
+&lt;td>Enable &lt;strong>Groups&lt;/strong> in &lt;strong>Selection options&lt;/strong>. Selecting a group and choosing one of its members serve different purposes.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Offer users, groups or partners&lt;/td>
+&lt;td>Enable the relevant &lt;strong>Selection options&lt;/strong> and set &lt;strong>Show selection option menu&lt;/strong> to &lt;strong>Yes&lt;/strong> so people can switch.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Choose which category appears first&lt;/td>
+&lt;td>Set &lt;strong>Default selection option&lt;/strong> to an enabled category. Hiding the menu only changes the controls people see.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-selection-options.jpg" alt="A User picker with its selection menu open showing Users, Groups and Partners.">&lt;/p>
+&lt;p>&lt;em>This example offers all three categories. For one named reviewer, keep only Users enabled.&lt;/em>&lt;/p>
+&lt;p>If a person is missing, check the selected category and their group membership before changing access. If the person is selected but cannot open the request, check &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">form owners&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">Process security&lt;/a>.&lt;/p>
+&lt;h3 id="allow-up-to-two-reviewers">Allow up to two reviewers&lt;/h3>
+&lt;p>Change &lt;strong>Selection mode&lt;/strong> to &lt;strong>Multiple&lt;/strong>. Enter &lt;code>2&lt;/code> under &lt;strong>Max users to select&lt;/strong>. A maximum of two still allows one reviewer. If your policy requires exactly two, test the one-person case before relying on the field.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-multiple.jpg" alt="Choosing Multiple reveals Max users to select below the selection mode.">&lt;/p>
+&lt;p>&lt;em>Enter the limit in the box below Multiple.&lt;/em>&lt;/p>
+&lt;p>Select two people, try to add a third, then remove one and choose a replacement. Check the names that remain in the field.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/picker-limit-example.gif">
+&lt;img src="https://docs.kianda.com/images/picker-limit-example-still.png" alt="Alex fills the first place, Sam fills the second and removing Alex frees one place." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated check for a two-person limit.&lt;/em> &lt;a href="https://docs.kianda.com/images/picker-limit-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/picker-limit-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="default-the-requester-to-the-current-user">Default the requester to the current user&lt;/h3>
+&lt;p>For a separate &lt;strong>Requester&lt;/strong> field, set &lt;strong>Default to current user&lt;/strong> to &lt;strong>Yes&lt;/strong>. This reveals &lt;strong>Allow override picker value&lt;/strong>. Choose &lt;strong>Yes&lt;/strong> if someone can request a purchase on another person’s behalf. Choose &lt;strong>No&lt;/strong> if the requester should keep the default. Test with two accounts, especially if a second person will reopen the request.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-user-picker-fields">How to edit, move and delete User picker fields&lt;/h3>
-&lt;p>As we go through the options available for editing a User picker field, we will keep in mind the example of the &amp;lsquo;Manager&amp;rsquo; User picker field in the &amp;lsquo;Training Request&amp;rsquo; form.&lt;/p>
 &lt;h4 id="how-to-edit-a-user-picker-field">How to edit a User picker field&lt;/h4>
-&lt;p>To edit a &lt;strong>User picker field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-edit.jpg" alt="Select User picker field to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field - User picker&lt;/strong> dialog box will open, enabling you to choose from the same range of options as appear in the &lt;strong>New field - User picker&lt;/strong> dialog box (as already discussed in &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-edit-dialog2.jpg" alt="Edit User picker field dialog box">&lt;/p>
-&lt;p>You can make any changes you wish in this dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
+&lt;p>Select the field and click the pencil. Check the selection mode, group restriction and defaults together. Enter a &lt;strong>Custom CSS class name&lt;/strong> if the field uses &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>. Click &lt;strong>OK&lt;/strong> to apply the changes or &lt;strong>Close&lt;/strong> to exit the editor.&lt;/p>
 &lt;h4 id="how-to-move-a-user-picker-field">How to move a User picker field&lt;/h4>
-&lt;p>To move a &lt;strong>User picker field&lt;/strong> simply select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button"> and drag and drop the field wherever you want to move it to within your form.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-move.jpg" alt="User picker drag handle">&lt;/p>
+&lt;p>Drag the field by its handle to the new position. Keep the reviewer beside the purchase details needed to make the choice.&lt;/p>
 &lt;h4 id="how-to-delete-a-user-picker-field">How to delete a User picker field&lt;/h4>
-&lt;p>To delete a &lt;strong>User picker field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s title or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>Check assignments, alerts and lookup rules for references first. Update the rules, select the field, click the bin and confirm with &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-edit-user-picker-field-properties">How to edit User picker field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>User picker field&lt;/strong>, select the field (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-field-properties.jpg" alt="User picker field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>User picker&lt;/strong> field titled &amp;lsquo;Manager&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>User picker&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Manager&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show title&lt;/strong> - If this is selected, the User picker field title will be shown in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Required&lt;/strong> - If this is selected, the User picker field will be a mandatory field that users must complete (denoted by a red asterix next to the field title).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - If this is selected, the User picker field will be visible in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the User picker field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the field to open &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>. Check &lt;strong>Show title&lt;/strong>, &lt;strong>Required&lt;/strong>, &lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong>. Expand &lt;strong>Layout&lt;/strong> and check that longer names fit on mobile.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Select &lt;strong>Save&lt;/strong> in Designer to keep the design changes. The version button at the top right opens &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>.&lt;/p>
 &lt;h3 id="user-tips-target-iconimages05png">User tips &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Rules can be applied to User picker fields to make your form dynamic. Rules allow actions based upon conditions resulting from user interaction with fields. To learn about the different types of rules you can apply, go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p>
-&lt;p>For example, you could apply a &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field">Set form field&lt;/a> rule so that the User picker field is set to be the current user or the user who started the process off. The section below describes how to use a User picker field in forms with two rules in order to extract a value from a datasource.&lt;/p>
+&lt;ul>
+&lt;li>To give the reviewer the next task, use &lt;strong>Defined in a user field&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a>. Under &lt;strong>Select form field&lt;/strong>, choose &lt;strong>Reviewer&lt;/strong>. Check &lt;strong>Override&lt;/strong> or &lt;strong>Append&lt;/strong> against the existing owners.&lt;/li>
+&lt;li>To notify the reviewer, select &lt;strong>Defined in a user field&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/rules/communications/user-alert/">User alert&lt;/a> and choose &lt;strong>Reviewer&lt;/strong>. Keep notifications disabled while testing the picker.&lt;/li>
+&lt;/ul>
 &lt;h2 id="example-of-user-picker-use-with-find-items-and-lookup-user-rules">Example of User Picker use with Find Items and Lookup User rules&lt;/h2>
-&lt;p>The steps below detail how to use a User Picker field to &lt;strong>pull a value from a datasource&lt;/strong> and &lt;strong>use properties within the Kianda&lt;/strong> system associated with that value &lt;strong>within a Kianda form&lt;/strong> to &lt;strong>auto-populate a user picker field&lt;/strong>. This procedure is used when you need to populate &lt;strong>more than one value&lt;/strong> in a user picker. Two rules are applied &lt;a href="https://docs.kianda.com/platform/rules/data/find-items">Find Items rule&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property">Lookup user by property&lt;/a>.&lt;/p>
-&lt;p>For example we start with a SharePoint list or other &lt;strong>datasource&lt;/strong> that has a list of values, for example we could use a Kianda process as a datasource that holds values called &amp;lsquo;Employee number&amp;rsquo; and &amp;lsquo;Employee&amp;rsquo; in the system.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-datasource.png" alt="Example of a process acting as a datasource">&lt;/p>
-&lt;p>In the image above an Employee number or code is entered via a process for 3 system users, in this example the number &amp;lsquo;400&amp;rsquo; represents 3 users, Bartosz, Caitriona and Cian. More records could be created with Employee numbers representing other employees or combinations of users.&lt;/p>
-&lt;p>We will use the values from the first process which acts as a datasource in a second process called &amp;lsquo;User Lookup&amp;rsquo; where fields will be auto-populated based on the Employee No. value entered.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/populate-find-items.png" alt="Display names based on datasource value">&lt;/p>
-&lt;p>For example if &amp;lsquo;400&amp;rsquo; is entered into this process, then the fields &amp;lsquo;Display names&amp;rsquo; and &amp;lsquo;User picker 1&amp;rsquo; are auto-filled. This is as a result of 2 rules on the Employee No. field the system &lt;strong>property&lt;/strong> to display a value linked to these 3 users.&lt;/p>
+&lt;p>If a directory already identifies the reviewer, use a code to find their email, then use that email to find the Kianda account. Start with one code that maps to exactly one test account.&lt;/p>
+&lt;ol>
+&lt;li>Add two &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields called &lt;strong>Employee code&lt;/strong> and &lt;strong>Reviewer email&lt;/strong>. Use a &lt;strong>Single&lt;/strong> picker called &lt;strong>Reviewer&lt;/strong>. Confirm that the test account is eligible for the picker.&lt;/li>
+&lt;li>On &lt;strong>Employee code&lt;/strong>, add &lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong> as the first rule. Clear &lt;strong>Reviewer email&lt;/strong> before each search. If the editor offers &lt;strong>Reviewer&lt;/strong> as a reset target, include it and test that the previous person is removed.&lt;/li>
+&lt;li>Next, add &lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>&lt;/strong>. Select your directory, filter its employee code against the form’s &lt;strong>Employee code&lt;/strong> and map its email to &lt;strong>Reviewer email&lt;/strong>. Check this intermediate value before setting up the next rule.&lt;/li>
+&lt;li>On the same field, add &lt;strong>Users &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a>&lt;/strong> after &lt;strong>Find items&lt;/strong>. Set &lt;strong>Type of user&lt;/strong> to &lt;strong>Person&lt;/strong> and &lt;strong>User property to locate user by&lt;/strong> to &lt;strong>Email&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Field value or text&lt;/strong>, select &lt;strong>Reviewer email&lt;/strong>. Under &lt;strong>User field to store lookup result&lt;/strong>, select &lt;strong>Reviewer&lt;/strong>. Run the lookup only when &lt;strong>Reviewer email&lt;/strong> is populated.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Test a missing code after a valid one.&lt;/strong> A search returning no records can leave the earlier email in place. Check both the email and the picker after a missing code and after a valid code whose email has no matching account. If the old person remains, stop and correct the reset or require the requester to select a reviewer manually. Keep assignments and alerts disabled until a failed lookup cannot reuse the previous reviewer.&lt;/p>
+&lt;p>If one code represents several people, use &lt;strong>Multiple&lt;/strong> and check the maximum. Inspect the returned values and compare the selected accounts with the expected team. Do not rely on a single email to identify several accounts.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>User picker control&lt;/strong>, find out more about the other types of &lt;strong>Input fields&lt;/strong> you can add to a Kianda process:&lt;/p>
+&lt;p>Explore the other &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p>
 &lt;ul>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>&lt;/li>

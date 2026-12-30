@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" viewBox="0 0 720 312" role="img" aria-labelledby="title description">
+<title id="title">Who should appear in the field?</title>
+<desc id="description">One reviewer → Single. Up to two reviewers → Multiple, maximum 2. Person filling it in → Default to current user. To give someone a task, configure the assignment separately.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="310" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="41" font-size="23" fill="#122E50" font-weight="700" text-anchor="start" >Who should appear in the field?</text>
+<rect x="20" y="60" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 88) scale(1)">
+<circle cx="0" cy="0" r="23" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-12 11 C-11 -1 11 -1 12 11Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="95" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >One reviewer</text>
+<path d="M363 88h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 88) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="95" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Single</text>
+<rect x="20" y="126" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 154) scale(1)">
+<circle cx="0" cy="0" r="23" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-12 11 C-11 -1 11 -1 12 11Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="161" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Up to two reviewers</text>
+<path d="M363 154h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 154) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="161" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Multiple, maximum 2</text>
+<rect x="20" y="192" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 220) scale(1)">
+<circle cx="0" cy="0" r="23" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#00786E" stroke-width="2"/>
+<path d="M-12 11 C-11 -1 11 -1 12 11Z" stroke="#00786E" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="227" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Person filling it in</text>
+<path d="M363 220h28" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 220) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="227" font-size="19" fill="#00786E" font-weight="700" text-anchor="start" >Default to current user</text>
+<circle cx="34" cy="282" r="10" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M29 282l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="287" font-size="17" fill="#153554" font-weight="600" text-anchor="start" >To give someone a task, configure the assignment separately.</text>
+</g>
+</svg>
