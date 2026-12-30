@@ -4,212 +4,103 @@ weight: 8
 typora-root-url: ..\..\..\..\static
 ---
 
-The **User picker field** can be used in a form if you want the form user to select a user, multiple users or a group of users. You can format the User picker field so that, for example, the form user can choose any user, can only choose a user or users from a pre-configured group - for example, users in the HR Department - or can choose multiple users.
+Use a **User picker** to record who should review a purchase. If the reviewer also needs to edit the next form, configure [Assign form](/platform/rules/workflow/assign-form/) to use that selection.
 
-You can pre-define Groups on Kianda by using the Users function under Kianda Administration. To learn more about how you can set up and manage Groups, go to [Users & Groups](/platform/users-groups/).
-
-For example, in a 'Training Request' form, you may insert a **User picker field** titled 'Manager' so that the user can select their manager (who will subsequently need to approve or reject their training request once it has been submitted). 
-
-
+![Single selects one reviewer. Multiple with a maximum of two allows up to two reviewers. Default to current user suits a requester field.](/images/picker-purpose.svg)
 
 ## How to get started
 
-1. To add a **User picker field** to a form, first open the relevant process. 
+Open a test process in **Administration > Designer** with administrator or **Design business process** access. Select the form or panel where the field belongs. To limit the choice to a team, first check its membership in [Users & Groups](/platform/users-groups/). For the example, use a test group called **Purchase reviewers**.
 
-2. Then select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible).
+1. Choose **Controls > Input > User picker**. In the **New field** dialog, enter **Reviewer** as the **Title** and check **Name (Unique)**.
+2. Enter `Choose the person who will review this purchase.` in **Help text**. The question mark beside the field title opens the hint.
+3. Set **Selection mode** to **Single** and **Default to current user** to **No**. This leaves the choice of reviewer to the requester.
+4. Under **Member(s) of group(s)**, select **Purchase reviewers**. Leave this blank if the field should have no group restriction.
+5. Under **Selection options**, select **Users** only. Set **Default selection option** to **Users** and **Show selection option menu** to **No**.
+6. Click **OK**. In **Field properties**, select **Required** if every purchase must have a reviewer.
 
-3. Click on **Controls** in the left-hand pane to expand the Controls menu.
+### Check who can be selected
 
-4. Select **Input** to view the range of Input controls and click on **User picker**. If you want to insert the new field into a panel in your form, first select the panel by clicking on the drag handle button ![Drag handle button](/images/draghandlewhite-frame.png) and then insert the new User picker field from the Controls menu.
+In an isolated test process, choose **Run** and search for a known member of the group, then a non-member. You should be able to select the member only. Replace the first selection and check that the field holds one person.
 
-  ![Insert User picker field](/images/user-picker-insert.jpg)
+| If you need to… | Use this setting |
+| --- | --- |
+| Limit the people available to a team | **Member(s) of group(s)** restricts the available choices. |
+| Select the whole group as the value | Enable **Groups** in **Selection options**. Selecting a group and choosing one of its members serve different purposes. |
+| Offer users, groups or partners | Enable the relevant **Selection options** and set **Show selection option menu** to **Yes** so people can switch. |
+| Choose which category appears first | Set **Default selection option** to an enabled category. Hiding the menu only changes the controls people see. |
 
-5. A **New field - User picker** dialog box will open with a range of options you can choose from for your new User picker field.
+![A User picker with its selection menu open showing Users, Groups and Partners.](/images/user-picker-selection-options.jpg)
 
-   ![New field user picker dialog box](/images/user-picker-dialog2.jpg)
+*This example offers all three categories. For one named reviewer, keep only Users enabled.*
 
-   
+If a person is missing, check the selected category and their group membership before changing access. If the person is selected but cannot open the request, check [form owners](/platform/designer/forms/owners/) and [Process security](/platform/rules/workflow/process-security/).
 
-6. **Title** - You can change the name of the User picker field from the default ''**User picker 1**'.
+### Allow up to two reviewers
 
-7. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
+Change **Selection mode** to **Multiple**. Enter `2` under **Max users to select**. A maximum of two still allows one reviewer. If your policy requires exactly two, test the one-person case before relying on the field.
 
-8. **Help text** - You can insert text to help the form user to complete the User Picker field. Taking the example of the 'Manager' User picker field in a 'Training Request' form, you could insert help text to this effect:
+![Choosing Multiple reveals Max users to select below the selection mode.](/images/user-picker-multiple.jpg)
 
-   ![User picker field help text example dialog box](/images/user-picker-helptext-example.jpg)
+*Enter the limit in the box below Multiple.*
 
-   If you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
+Select two people, try to add a third, then remove one and choose a replacement. Check the names that remain in the field.
 
-   ![User picker field help text example icon](/images/user-picker-helptext-shown.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/picker-limit-example.gif">
+  <img src="/images/picker-limit-example-still.png" alt="Alex fills the first place, Sam fills the second and removing Alex frees one place." style="max-width:100%;height:auto">
+</picture>
 
-9. **Custom CSS class name** - You can type the name of a CSS class to allow the User picker to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
+*Illustrated check for a two-person limit.* [Replay the GIF](/images/picker-limit-example.gif) · [View the still](/images/picker-limit-example-still.png)
 
-   
+### Default the requester to the current user
 
-10. **Selection Mode** - You can choose whether the user will only be able to select one user from the User Picker list (by selecting **Single**) or whether the user will be able to select multiple users (by selecting **Multiple**). 
-
-    If you choose to allow the user to select multiple users, by selecting **Multiple** as the Selection mode, an additional option then displays - **Max users to select**. Here you can set a maximum number of users that can be selected - you can do this by either manually typing the number into the box or by clicking on the up/down buttons ![Up down buttons](/images/up-down-arrows.jpg) at the right-hand side of the box.
-
-    ![User picker multiple](/images/user-picker-multiple.jpg)
-
-    
-
-11. **Default to current user** - You can choose to have the current user display in the User picker field once the form is opened to be edited. If you select '**Yes**', so the User picker field shows the current user by default, an additional option then displays - **Allow override picker value**.  
-
-    ![User picker default to current user](/images/user-picker-default-current-user.jpg)
-
-    If you choose **Yes** for **Allow override picker value**, this automatically allows the override of the user in the User Picker field.
-
-    For example, in an 'Annual Leave Request' form, there could be an 'Employee Name' User picker field that defaults to the current user; but we may want the Employee's Manager to be able to override the name in this field if they are submitting an annual leave request on behalf of an employee.
-
-12. **Member of group** - You can choose to restrict the users available to be selected in the User picker field to a certain group - for example, only users in the HR Team. Alternatively, you can leave this field blank.
-
-    When you click into the **Member of group** field, you will see a drop-down list of all of the Groups you can select:
-
-    ![User picker field select Member of group](/images/user-picker-member-of-group.jpg)
-
-    In Kianda, Groups can be configured under the Administration menu - to learn more about how you can set up and manage Groups, go to [Users & Groups](/platform/administration/users/).
-
-    For example, if you select 'HR Team', the end user completing the form will only be able to select users who are members of the 'HR Team' group in this User picker field.
-
-    
-
-13. **Selection options** - You can choose what selection options are available to the form user to the right of the User picker field. You can choose to show as many of these three selection options as like: **Users** (all users), **Groups** (such as HR) and **Partners**.
-
-    For example, if you choose to make all three selection options available, your User picker field will have a drop-down menu to the right where the form user can switch between Users, Groups and Partners:
-
-    ![Selection options in a User picker field](/images/user-picker-selection-options.jpg)
-
-    **Note**: If you have inserted a Group in the **Member of group** field, this selection will limit the users or groups available to be selected in the User picker field, regardless of what **Selection options** you choose to make available to the form user.
-
-14. **Default selection option** - You can choose to have a certain selection option displayed to the right of the User picker field by default - either **Users**, **Groups** or **Partners**.
-
-15. **Show selection option menu** - You can choose whether or not the selection option menu (where the form user can switch between **Users**, **Groups** and **Partners**) is shown on the right-hand side of the User picker field.
-
-    If you choose **No**, there will not be a selection option menu:
-
-    ![User picker without selection option menu](/images/user-picker-no-options.jpg)
-
-    If you choose **Yes**, a selection option menu will be available to the form user to click (to change the list of users they can select from):
-
-     ![User picker field with selection option menu](/images/user-picker-options.jpg)
-
-    
-
-16. Once you complete the **New field - User picker** dialog box and click **OK**, a new **User picker field** is added to your form, with the name you inserted as the **Title** in the dialog box (by default the title is **User picker 1** unless you change it). 
-
-    In the example of our Training Request Form, the new User picker field (titled **Manager**) added to the form could look like this when a user views it on their mobile phone:
-
-      ![File upload example mobile phone](/images/user-picker-mobile-example.jpg)
-
-    
-
-    To see how your form or field will look on a mobile, view it in **Mobile preview** by using the **Preview** option which can be opened by clicking the play button icon ![Preview](/images/preview.png). You also have the options to see how it will look on a PC or tablet.
-
-
+For a separate **Requester** field, set **Default to current user** to **Yes**. This reveals **Allow override picker value**. Choose **Yes** if someone can request a purchase on another person’s behalf. Choose **No** if the requester should keep the default. Test with two accounts, especially if a second person will reopen the request.
 
 ### How to edit, move and delete User picker fields
 
-As we go through the options available for editing a User picker field, we will keep in mind the example of the 'Manager' User picker field in the 'Training Request' form. 
-
 #### How to edit a User picker field
 
-To edit a **User picker field**:
-
-1. Select the field (by either clicking on the field title or on the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
-
-![Select User picker field to edit](/images/user-picker-edit.jpg)
-
-
-
-The **Edit field - User picker** dialog box will open, enabling you to choose from the same range of options as appear in the **New field - User picker** dialog box (as already discussed in [How to get started](/platform/controls/input/user-picker#how-to-get-started)).
-
-![Edit User picker field dialog box](/images/user-picker-edit-dialog2.jpg)
-
-You can make any changes you wish in this dialog box and then click **OK** to confirm. 
+Select the field and click the pencil. Check the selection mode, group restriction and defaults together. Enter a **Custom CSS class name** if the field uses [Global CSS](/low-code/global-css/). Click **OK** to apply the changes or **Close** to exit the editor.
 
 #### How to move a User picker field
 
-To move a **User picker field** simply select the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png) and drag and drop the field wherever you want to move it to within your form.
-
-![User picker drag handle](/images/user-picker-move.jpg)
-
-
+Drag the field by its handle to the new position. Keep the reviewer beside the purchase details needed to make the choice.
 
 #### How to delete a User picker field
 
-To delete a **User picker field** from your form:
-
-1. Select the field (by either clicking on the field's title or its **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png).
-3. Click on **OK** to confirm.
-
-
-
+Check assignments, alerts and lookup rules for references first. Update the rules, select the field, click the bin and confirm with **OK**.
 
 ### How to edit User picker field properties
 
-To view or edit the field properties associated with a **User picker field**, select the field (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
-
-![User picker field properties](/images/user-picker-field-properties.jpg)
-
-
-
-For example, the **Field Properties** associated with a **User picker** field titled 'Manager' are shown here and include:
-
-- **Field type** - The type of field, in this case a **User picker** field.
-
-- **Title** - The Title of the field, in this case 'Manager'.
-
-- **Show title** - If this is selected, the User picker field title will be shown in the form.
-
-- **Required** - If this is selected, the User picker field will be a mandatory field that users must complete (denoted by a red asterix next to the field title).
-
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-
-- **Visible** - If this is selected, the User picker field will be visible in the form.
-
-- **Layout** - The width of the blue bar can be adjusted to change the width of the User picker field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
-
-
+Select the field to open [Field properties](/platform/controls/properties/#field-properties). Check **Show title**, **Required**, **Enabled** and **Visible**. Expand **Layout** and check that longer names fit on mobile.
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
-
-
+Select **Save** in Designer to keep the design changes. The version button at the top right opens **Design Version History**. See [Manage process versions](/how-to/manage-process-versions/).
 
 ### User tips ![Target icon](/images/05.png)
-Rules can be applied to User picker fields to make your form dynamic. Rules allow actions based upon conditions resulting from user interaction with fields. To learn about the different types of rules you can apply, go to [Rules](/platform/rules/). 
 
-For example, you could apply a [Set form field](/platform/rules/data/set-form-field) rule so that the User picker field is set to be the current user or the user who started the process off. The section below describes how to use a User picker field in forms with two rules in order to extract a value from a datasource. 
-
-
+- To give the reviewer the next task, use **Defined in a user field** in [Assign form](/platform/rules/workflow/assign-form/). Under **Select form field**, choose **Reviewer**. Check **Override** or **Append** against the existing owners.
+- To notify the reviewer, select **Defined in a user field** in [User alert](/platform/rules/communications/user-alert/) and choose **Reviewer**. Keep notifications disabled while testing the picker.
 
 ## Example of User Picker use with Find Items and Lookup User rules
 
-The steps below detail how to use a User Picker field to **pull a value from a datasource** and **use properties within the Kianda** system associated with that value **within a Kianda form** to **auto-populate a user picker field**. This procedure is used when you need to populate **more than one value** in a user picker. Two rules are applied [Find Items rule](/platform/rules/data/find-items) and [Lookup user by property](/platform/rules/users/lookup-user-by-property). 
+If a directory already identifies the reviewer, use a code to find their email, then use that email to find the Kianda account. Start with one code that maps to exactly one test account.
 
-For example we start with a SharePoint list or other **datasource** that has a list of values, for example we could use a Kianda process as a datasource that holds values called 'Employee number' and 'Employee' in the system.
+1. Add two [Text box](/platform/controls/input/textbox/) fields called **Employee code** and **Reviewer email**. Use a **Single** picker called **Reviewer**. Confirm that the test account is eligible for the picker.
+2. On **Employee code**, add **Data > [Set form field](/platform/rules/data/set-form-field/)** as the first rule. Clear **Reviewer email** before each search. If the editor offers **Reviewer** as a reset target, include it and test that the previous person is removed.
+3. Next, add **Data > [Find items](/platform/rules/data/find-items/)**. Select your directory, filter its employee code against the form’s **Employee code** and map its email to **Reviewer email**. Check this intermediate value before setting up the next rule.
+4. On the same field, add **Users > [Lookup user by property](/platform/rules/users/lookup-user-by-property/)** after **Find items**. Set **Type of user** to **Person** and **User property to locate user by** to **Email**.
+5. Under **Field value or text**, select **Reviewer email**. Under **User field to store lookup result**, select **Reviewer**. Run the lookup only when **Reviewer email** is populated.
 
-![Example of a process acting as a datasource](/images/process-datasource.png)
+**Test a missing code after a valid one.** A search returning no records can leave the earlier email in place. Check both the email and the picker after a missing code and after a valid code whose email has no matching account. If the old person remains, stop and correct the reset or require the requester to select a reviewer manually. Keep assignments and alerts disabled until a failed lookup cannot reuse the previous reviewer.
 
-In the image above an Employee number or code is entered via a process for 3 system users, in this example the number '400' represents 3 users, Bartosz, Caitriona and Cian. More records could be created with Employee numbers representing other employees or combinations of users.
-
-We will use the values from the first process which acts as a datasource in a second process called 'User Lookup' where fields will be auto-populated based on the Employee No. value entered.
-
-![Display names based on datasource value](/images/populate-find-items.png)
-
-For example if '400' is entered into this process, then the fields 'Display names' and 'User picker 1' are auto-filled. This is as a result of 2 rules on the Employee No. field the system **property** to display a value linked to these 3 users. 
-
-
+If one code represents several people, use **Multiple** and check the maximum. Inspect the returned values and compare the selected accounts with the expected team. Do not rely on a single email to identify several accounts.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **User picker control**, find out more about the other types of **Input fields** you can add to a Kianda process:
+Explore the other [Input controls](/platform/controls/input/).
 
 - [Date control](/platform/controls/input/date/)
 - [File upload control](/platform/controls/input/file-upload/)

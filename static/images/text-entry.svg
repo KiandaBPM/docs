@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" viewBox="0 0 720 312" role="img" aria-labelledby="title description">
+<title id="title">Which text mode fits?</title>
+<desc id="description">Purchase item → Single line of text. Business justification → Multiple lines of text. Formatted instructions → Rich text. Use Rows for visible space and Max length for the character limit.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="310" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="41" font-size="23" fill="#122E50" font-weight="700" text-anchor="start" >Which text mode fits?</text>
+<rect x="20" y="60" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 88) scale(1)">
+<rect x="-18" y="-16" width="36" height="32" rx="5" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-10 -7H10M0 -7V8M-5 8H5" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="95" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Purchase item</text>
+<path d="M363 88h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 88) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="95" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Single line of text</text>
+<rect x="20" y="126" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 154) scale(1)">
+<rect x="-18" y="-16" width="36" height="32" rx="5" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-11 -7H11M-11 0H11M-11 7H2" stroke="#244CB5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="161" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Business justification</text>
+<path d="M363 154h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 154) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="161" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Multiple lines of text</text>
+<rect x="20" y="192" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 220) scale(1)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#E2F7F1" stroke="#00786E" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#00786E" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#00786E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#00786E" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="227" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Formatted instructions</text>
+<path d="M363 220h28" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 220) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="227" font-size="19" fill="#00786E" font-weight="700" text-anchor="start" >Rich text</text>
+<circle cx="34" cy="282" r="10" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M29 282l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="287" font-size="17" fill="#153554" font-weight="600" text-anchor="start" >Use Rows for visible space and Max length for the character limit.</text>
+</g>
+</svg>
