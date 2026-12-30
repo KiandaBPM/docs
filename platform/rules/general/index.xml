@@ -120,6 +120,12 @@
 &lt;li>&lt;strong>Saving and closing.&lt;/strong> The configured save and close actions run last.&lt;/li>
 &lt;/ol>
 &lt;p>Moving an email higher in the list cannot make it run before validation. &lt;strong>Execute in series&lt;/strong> on &lt;a href="https://docs.kianda.com/platform/rules/workflow/start-a-process/">Start a process&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> controls server-side execution. It does not rearrange the rules on your button.&lt;/p>
+&lt;h3 id="prevent-infinite-loops">Prevent infinite loops&lt;/h3>
+&lt;blockquote>
+&lt;p>&lt;strong>Warning.&lt;/strong> Kianda runs rules in a cascade. When a rule changes a field, the rules attached to that field run too. &lt;strong>Kianda does not currently prevent infinite loops.&lt;/strong> A cycle can make the browser unresponsive. Check the rules in Designer before running the form.&lt;/p>
+&lt;/blockquote>
+&lt;p>For example, a rule on &lt;strong>Qty&lt;/strong> calculates &lt;strong>Line total&lt;/strong>. If a rule on &lt;strong>Line total&lt;/strong> adds one to &lt;strong>Qty&lt;/strong> every time the total changes, the two rules can keep triggering each other. With a unit price of €10, a quantity of 2 gives €20, which raises the quantity to 3, then the total to €30, and so on.&lt;/p>
+&lt;p>Open &lt;strong>Rules&lt;/strong> on each field the first rule changes. Follow each subsequent change and check whether it leads back to an earlier field. If it does, break the cycle. In this example, let &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong> determine &lt;strong>Line total&lt;/strong> and remove the action that writes back to &lt;strong>Qty&lt;/strong>. Moving that action down the list still leaves the cycle in place.&lt;/p>
 &lt;h2 id="rule-order-example">Rule order example&lt;/h2>
 &lt;p>Open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Use a test account that can read a &lt;strong>Supplier Directory&lt;/strong> process with &lt;strong>Supplier code&lt;/strong> and &lt;strong>Supplier name&lt;/strong> fields. Use unique codes and leave one code out of the directory.&lt;/p>
 &lt;table>

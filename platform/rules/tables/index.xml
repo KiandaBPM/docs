@@ -1,82 +1,125 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Table rules</title><link>https://docs.kianda.com/platform/rules/tables/</link><description>Recent content in Table rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/tables/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Loop table</title><link>https://docs.kianda.com/platform/rules/tables/loop-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/loop-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Loop table&lt;/strong> rule allows you to loop through table rows within a table of choice from within your process. When selected the rule allows you to trigger fields or rules to perform a particular action within the specified table. For example if a button is added to the table with an associated action, you can then trigger that action while looping through the table.&lt;/p>
-&lt;p>For example in the table below, there is a &lt;strong>Calculate total&lt;/strong> button in a Calculate total column. This button has a rule that will set a value in the field in the &lt;strong>Total&lt;/strong> column. Using the &lt;strong>Loop table&lt;/strong> rule every row is looped through and this &lt;strong>Calculate total&lt;/strong> button rule is triggered, completing the fields for each row in the &lt;strong>Total&lt;/strong> column.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/loop-table-purchase-table.jpg" alt="Edit rule - purchase table">&lt;/p>
-&lt;p>If the &lt;strong>Loop table&lt;/strong> rule isn&amp;rsquo;t used, the user has to manually click on the &lt;strong>Calculate Total&lt;/strong> button for each row, to populate the field in the &lt;strong>Total&lt;/strong> column.&lt;/p>
+&lt;p>A buyer wants to check every line of a purchase with one click. Use &lt;strong>Loop table&lt;/strong> to run the existing &lt;strong>Calculate line from quantity&lt;/strong> rule on each row. Each calculation reads that row’s quantity and unit price and writes its own line total.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-loop-sequence.svg" alt="One Recalculate lines button runs the selected calculation once for each row. Lamps gives 59.85, Cables gives 14.50 and Stands gives 30.00.">&lt;/p>
+&lt;p>&lt;em>Illustrated example. The button starts one loop. Three purchase lines give three separate calculations.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule is often used when the same action must be performed for multiple rows within a table.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Task&lt;/th>
+&lt;th>Rule to choose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Repeat an action already defined on a column or row button&lt;/td>
+&lt;td>&lt;strong>Loop table&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Set a quantity on every line that passes a test&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/update-table-values/">Update table values&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Combine the line totals into a single purchase total&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">Aggregate table&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use a separate button for an on-demand calculation across the whole table. If &lt;strong>Update table values&lt;/strong> changes &lt;strong>Qty&lt;/strong>, Kianda already runs the rules attached to &lt;strong>Qty&lt;/strong> on the changed rows. An extra loop would repeat work and could repeat other actions attached to the trigger.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Warning.&lt;/strong> A loop over three rows can still run indefinitely if a rule it triggers starts the same loop again. Kianda does not currently prevent infinite loops. Before testing, &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">trace the rules that run next&lt;/a>. Keep &lt;strong>Recalculate lines&lt;/strong> as the only action that starts this loop.&lt;/p>
+&lt;/blockquote>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>To demonstrate this rule, we will loop through a simple &lt;strong>Purchase table&lt;/strong> described in the introduction above, in which we will calculate the total price spent on each item bought. To learn more on how to add a table into your form go to In the table we will have the following columns:&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#build-the-purchase-columns">Purchase lines table&lt;/a> with &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong>, &lt;strong>Unit price&lt;/strong> and &lt;strong>Line total&lt;/strong>.&lt;/p>
+&lt;p>Select a &lt;strong>Qty&lt;/strong> cell and open &lt;strong>Rules&lt;/strong>. Look for &lt;strong>Calculate line from quantity&lt;/strong>. If it already exists, check its target and expression below. If you need to create it, follow &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">Calculate the edited row&lt;/a>.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Item&lt;/strong> - text box field representing the name of the item bought. To learn how to add a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Price&lt;/strong> - number field representing the price of the item. To learn how to add a number field go to &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Quantity&lt;/strong> - number field representing the quantity of the item.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Total&lt;/strong> - number field representing the total quantity spent on the item.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Calculate total&lt;/strong> - a button with a &lt;strong>Set form field&lt;/strong> rule attached. To learn more on how to add and how to use the &lt;strong>Set form field&lt;/strong> go to &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field rule&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/loop-table-purchase-table.jpg" alt="Edit rule - purchase table">&lt;/p>
-&lt;/li>
+&lt;li>The rule type is &lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Form field to set&lt;/strong> is &lt;strong>Purchase lines &amp;gt; row1 &amp;gt; Line total&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Value or expression&lt;/strong>, use the &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> to insert the quantity and unit price fields from the same row. This example uses the field names &lt;code>qty&lt;/code> and &lt;code>unitPrice&lt;/code>.&lt;/li>
 &lt;/ul>
-&lt;p>The goal in this example is to loop though the table and trigger the &lt;strong>Calculate total&lt;/strong> button so that for each item purchased, the total can be calculated depending on its quantity.&lt;/p>
+&lt;p>&lt;code>Math.round((Number([qty]) || 0) * (Number([unitPrice]) || 0) * 100) / 100&lt;/code>&lt;/p>
+&lt;p>Check one line first. A quantity of &lt;strong>2&lt;/strong> at &lt;strong>7.25&lt;/strong> should give &lt;strong>14.50&lt;/strong>. Resolve any error in the individual calculation before repeating it across the table.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Loop table&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Loop table&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Select a table&lt;/strong> option, select the table you want to loop through.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Select a column field or rule to trigger&lt;/strong> option, select a field or rule you want to trigger when looping through the table. In this example, we will select the &lt;strong>Calculate total&lt;/strong> button from the table column.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/loop-table-edit-rule.jpg" alt="Edit rule - loop table">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable start action&lt;/strong> gives you two options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Yes&lt;/strong> - allows you to select a field that will execute before the loop starts.&lt;/li>
-&lt;li>&lt;strong>No&lt;/strong> - means no changes are made, the loop will execute straight away.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable end action&lt;/strong> gives you two options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Yes&lt;/strong> - allows you to select a field that will execute after the loop finishes.&lt;/li>
-&lt;li>&lt;strong>No&lt;/strong> - means no changes are made, the loop will end without any action.&lt;/li>
-&lt;/ul>
-&lt;/li>
+&lt;li>Select the purchase form &lt;strong>outside&lt;/strong> the table. Choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Recalculate lines&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Recalculate lines&lt;/strong>, then &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Loop table&lt;/strong>. Check that the dialog names the button. Give the rule the title &lt;code>Recalculate all purchase lines&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Select a table&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Select a column field or rule to trigger&lt;/strong>, type &lt;code>Calculate&lt;/code> to narrow the list. Expand &lt;strong>row1 &amp;gt; Qty &amp;gt; Rules&lt;/strong> and choose &lt;strong>Calculate line from quantity&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-loop-picker.jpg" alt="The Loop picker shows Calculate line from quantity below row1, Qty and Rules.">&lt;/p>
+&lt;p>&lt;em>Select the named rule under &lt;strong>Qty&lt;/strong>. The table’s own rules appear in a different branch.&lt;/em>&lt;/p>
+&lt;ol start="5">
+&lt;li>Set &lt;strong>Enable start action&lt;/strong> and &lt;strong>Enable end action&lt;/strong> to &lt;strong>No&lt;/strong>. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this exercise. Click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-loop-target.jpg" alt="Purchase lines is selected. The trigger ends in Qty, Rules, Calculate line from quantity. Start and end actions are both set to No.">&lt;/p>
+&lt;p>&lt;em>Check the whole selection. A similarly named rule under Unit price may also appear in search results.&lt;/em>&lt;/p>
+&lt;h3 id="choose-when-each-action-runs">Choose when each action runs&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Timing&lt;/th>
+&lt;th>Setting&lt;/th>
+&lt;th>Example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Once before processing the rows&lt;/td>
+&lt;td>&lt;strong>Enable start action &amp;gt; Yes&lt;/strong> and select a field to trigger&lt;/td>
+&lt;td>Run a separate action that clears a previous summary.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Once per row&lt;/td>
+&lt;td>&lt;strong>Select a column field or rule to trigger&lt;/strong>&lt;/td>
+&lt;td>Calculate the current line total.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Once after processing the rows&lt;/td>
+&lt;td>&lt;strong>Enable end action &amp;gt; Yes&lt;/strong> and select a field to trigger&lt;/td>
+&lt;td>Run an action that refreshes the summary.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>To reuse an existing &lt;strong>Calculate total&lt;/strong> button in a table column, select that button under &lt;strong>row1&lt;/strong> as the trigger instead. Check every rule attached to the button first. Keep actions meant to happen once outside the repeated step.&lt;/p>
+&lt;h3 id="check-the-result-on-three-lines">Check the result on three lines&lt;/h3>
+&lt;p>Enter the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">three purchase lines&lt;/a> and click &lt;strong>Recalculate lines&lt;/strong> once. Check each amount before checking any summary.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Description&lt;/th>
+&lt;th style="text-align:right">Qty&lt;/th>
+&lt;th style="text-align:right">Unit price (€)&lt;/th>
+&lt;th style="text-align:right">Line total (€)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">19.95&lt;/td>
+&lt;td style="text-align:right">59.85&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Cables&lt;/td>
+&lt;td style="text-align:right">2&lt;/td>
+&lt;td style="text-align:right">7.25&lt;/td>
+&lt;td style="text-align:right">14.50&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Stands&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;td style="text-align:right">30.00&lt;/td>
+&lt;td style="text-align:right">30.00&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If you already &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">sum the line totals&lt;/a>, the purchase should show &lt;strong>€104.35&lt;/strong>. Run the button again. The amounts and the number of rows should stay the same.&lt;/p>
+&lt;p>If totals are already correct before you click, use the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">rule debugger&lt;/a> in the isolated test process to check which action runs. If every line takes the same value, inspect both row tokens and the result path. If each line is correct but the purchase total is stale, check the &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes">aggregate rule on Line total&lt;/a>.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Recalculate lines&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Use the rule name to edit, the switch to disable, the copy icon to duplicate or the bin to delete the loop. Check the selected trigger after copying. To change the arithmetic, edit the rule on &lt;strong>Qty&lt;/strong>.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Add table row</title><link>https://docs.kianda.com/platform/rules/tables/add-table-row/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/add-table-row/</guid><description>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/">Lookup value from table&lt;/a> to read a single matching line or compare &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Add table row</title><link>https://docs.kianda.com/platform/rules/tables/add-table-row/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/add-table-row/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>Give a buyer an &lt;strong>Add cables&lt;/strong> button that creates one purchase line with &lt;strong>Cables&lt;/strong>, &lt;strong>2&lt;/strong> and &lt;strong>7.25&lt;/strong> already filled in. Use &lt;strong>Add table row&lt;/strong> once and map all three values to the same new row.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
@@ -566,203 +609,323 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a> with the same filter or return to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Lookup value from table</title><link>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Lookup value from table&lt;/strong> rule allows you look for a column field within a row that contains a value specified in a lookup condition. When the lookup condition is met, you can extract any column value from that row and set a different field from within your process with that value.&lt;/p>
+&lt;p>A buyer looks up &lt;strong>Cables&lt;/strong> and sees a unit price of &lt;strong>€7.25&lt;/strong>. The next search is for &lt;strong>Chairs&lt;/strong>, which the order does not contain. &lt;strong>Lookup value from table&lt;/strong> leaves the previous result in place when no row matches. Clear the result before each lookup so the buyer can tell the difference.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-lookup-order.svg" alt="Clear the result first. A search for Cables then writes 7.25. A search for Chairs finds no match and leaves the cleared result blank.">&lt;/p>
+&lt;p>&lt;em>Illustrated rule order. The first rule clears the price. The second writes a value only when it finds a matching row.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you want to extract values from the first row when a condition is met.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use this rule to read one or more columns from the &lt;strong>first matching row&lt;/strong> in a table on the form. Here, &lt;strong>Description&lt;/strong> identifies the row and &lt;strong>Unit price&lt;/strong> supplies the result. If you need all matching lines, use &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a>. For the sum of several lines, use &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">Aggregate table&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you wanttarget when looking up values. To learn how to add a table to your process go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">three purchase lines&lt;/a> with a text &lt;strong>Description&lt;/strong> and a numeric &lt;strong>Unit price&lt;/strong>.&lt;/p>
+&lt;p>Add these controls to the form &lt;strong>outside&lt;/strong> the table. Use a separate result field so the lookup cannot overwrite the purchase total.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Control&lt;/th>
+&lt;th>Title&lt;/th>
+&lt;th>Purpose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a>&lt;/td>
+&lt;td>Item to find&lt;/td>
+&lt;td>Holds the description to search for.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a>&lt;/td>
+&lt;td>Found unit price&lt;/td>
+&lt;td>Set &lt;strong>Decimal places&lt;/strong> to &lt;code>2&lt;/code>. Clear &lt;strong>Enabled&lt;/strong> and leave the starting value blank.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/td>
+&lt;td>Find price&lt;/td>
+&lt;td>Runs both rules in order.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="clear-the-previous-result">Clear the previous result&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Lookup value from table&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Lookup value from table&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/lookup-table-edit-rule.jpg" alt="Edit rule - Lookup value from table">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Table to lookup value from&lt;/strong> - select the table you wish target when looking up values from. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. When the &lt;strong>Table to lookup value from&lt;/strong> is assigned, two more options are presented:&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Table lookup conditions&lt;/strong> - allows you to add a condition that works like a filter. Adding a condition will allow you to target a column of a row and check if it has a specific value. For example checking if a currency column is equals to Euro, the condition will look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/lookup-table-condition.jpg" alt="Copy row mapping">&lt;/p>
-&lt;p>&lt;strong>Box 1&lt;/strong> represents the column from a row which you are looking up.&lt;/p>
-&lt;p>&lt;strong>Box 2&lt;/strong> represents the value you are making the check against.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Lookup mapping&lt;/strong> - allows you to extract a value from the row that met the lookup condition.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Column to extract&lt;/strong> - select the specific column from the row to extract the value.&lt;/li>
-&lt;li>&lt;strong>Field to store extracted value&lt;/strong> - select a pre-created field to store the value from the selected column in the &lt;strong>Column to extract&lt;/strong> section.&lt;/li>
-&lt;li>&lt;strong>Add mapping&lt;/strong> - you can choose to extract multiple values from a row by clicking on &lt;strong>Add mapping&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Find price&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Clear found price&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Field value mapping&lt;/strong>, select &lt;strong>Found unit price&lt;/strong> under &lt;strong>Form field to set&lt;/strong>. Leave &lt;strong>Value or expression&lt;/strong> empty. Keep the mapping pair.&lt;/li>
+&lt;li>Leave &lt;strong>Edit conditions&lt;/strong> empty so this rule runs on every click, including when the search box is blank. Click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>A zero price can be a real value. Keeping the reset blank lets you distinguish a match at zero from a search that returned nothing.&lt;/p>
+&lt;h3 id="find-the-row-and-map-its-value">Find the row and map its value&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Find price&lt;/strong> again. Choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Lookup value from table&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Read purchase price&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Table to lookup value from&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>. Open &lt;strong>Table lookup conditions&lt;/strong> and select &lt;strong>Add a conditions group&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>row1 &amp;gt; Description&lt;/strong>, then &lt;strong>Equals&lt;/strong>. For a first check, type &lt;code>Cables&lt;/code> in the last box. Click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-lookup-test.jpg" alt="The condition compares the row’s Description with the fixed text Cables using Equals.">&lt;/p>
+&lt;p>&lt;em>This fixed test always looks for Cables. You will replace it with a form field below.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>Under &lt;strong>Lookup mapping&lt;/strong>, click &lt;strong>Add mapping&lt;/strong>. Set &lt;strong>Column to extract&lt;/strong> to &lt;strong>Unit price&lt;/strong>. In &lt;strong>Field to store extracted value&lt;/strong>, choose &lt;strong>Found unit price&lt;/strong> outside the table.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-lookup-mapping.jpg" alt="Purchase lines is filtered by Description Equals Cables. Unit price is selected on the left and the result field on the right is still empty.">&lt;/p>
+&lt;p>&lt;em>The selection is halfway complete. Choose &lt;strong>Found unit price&lt;/strong> in the empty box on the right. To return another column from the same row, add another pair and include its result field in the reset rule.&lt;/em>&lt;/p>
+&lt;ol start="5">
+&lt;li>Confirm the rule with &lt;strong>OK&lt;/strong> and save the test design. With the three lines entered, click &lt;strong>Find price&lt;/strong>. Check for &lt;strong>7.25&lt;/strong>, the price of one cable. The line total for two is &lt;strong>14.50&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;h3 id="let-the-buyer-change-the-search">Let the buyer change the search&lt;/h3>
+&lt;ol>
+&lt;li>Reopen &lt;strong>Read purchase price&lt;/strong>. Under &lt;strong>Table lookup conditions&lt;/strong>, remove the fixed text &lt;code>Cables&lt;/code>. Use the picker to select &lt;strong>Item to find&lt;/strong> on the form. Keep &lt;strong>Description&lt;/strong> and &lt;strong>Equals&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> on the lookup rule, set &lt;strong>Item to find Not blank&lt;/strong>. This skips the search when the box is empty. The reset must still run.&lt;/li>
+&lt;li>Click &lt;strong>OK&lt;/strong>. In &lt;strong>Rules&lt;/strong> on &lt;strong>Find price&lt;/strong>, check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#changing-the-rule-order-of-multiple-rules">rule order&lt;/a>. Put &lt;strong>Clear found price&lt;/strong> first and &lt;strong>Read purchase price&lt;/strong> second. Save the design.&lt;/li>
+&lt;/ol>
+&lt;h3 id="test-successive-searches">Test successive searches&lt;/h3>
+&lt;p>Run these checks in order on the same form. Click &lt;strong>Find price&lt;/strong> each time. You can inspect the results without submitting.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Item to find&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;th>What the test proves&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Cables&lt;/td>
+&lt;td>7.25&lt;/td>
+&lt;td>The rule reads the unit price from the matching row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Chairs&lt;/td>
+&lt;td>Blank&lt;/td>
+&lt;td>A missing item cannot leave the Cables price on screen.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lamps&lt;/td>
+&lt;td>19.95&lt;/td>
+&lt;td>A later match replaces the blank result.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Empty search box&lt;/td>
+&lt;td>Blank&lt;/td>
+&lt;td>The reset runs even when the lookup is skipped.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For a duplicate test, add another Cables row at &lt;strong>8.50&lt;/strong> below the original. The first matching row supplies &lt;strong>7.25&lt;/strong>. Where descriptions can repeat, use a unique item code or add enough conditions to identify one row. A &lt;a href="https://docs.kianda.com/platform/rules/tables/sort-table/">sort&lt;/a> can change which match comes first.&lt;/p>
+&lt;p>If the same price appears every time, check for fixed text in the filter. If even a known item returns blank, check the rule order, the selected result field and the contents of the source row. When the search text changes, the button runs only on the next click. To refresh on an edit instead, put both rules on &lt;strong>Item to find&lt;/strong> in the same order.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Find price&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Click a name to edit it, use its switch to disable it or use the copy icon to duplicate it. The bin beside a mapping removes one pair. The bin beside a rule removes that rule. When changing the output, update the reset as well.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Update table values</title><link>https://docs.kianda.com/platform/rules/tables/update-table-values/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/update-table-values/</guid><description>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/tables/update-table-values/">Update table values&lt;/a> to change matching rows or compare &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Update table values</title><link>https://docs.kianda.com/platform/rules/tables/update-table-values/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/update-table-values/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Update table values&lt;/strong> rule loops through a table allowing you to update column values. You can update all values in a selected column or update just the columns that match a condition.&lt;/p>
+&lt;p>A supplier now sells each item in quantities of at least three. Use &lt;strong>Update table values&lt;/strong> to raise &lt;strong>Qty&lt;/strong> to &lt;strong>3&lt;/strong> on the Cables and Stands lines. Lamps already has three units, so its quantity stays the same.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/lines-update-example.gif">
+&lt;img src="https://docs.kianda.com/images/lines-update-example-still.png" alt="Cables changes from 2 units to 3 and Stands from 1 to 3. Lamps stays at 3. With the calculation rules in place, the purchase total changes from €104.35 to €171.60." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. The filter selects the two quantities below three. The mapping sets each selected quantity to three.&lt;/em> &lt;a href="https://docs.kianda.com/images/lines-update-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/lines-update-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you want to update a column value in rows that match the condition specified inside the rule.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use this rule to change one or more columns on existing rows. &lt;strong>Table lookup conditions&lt;/strong> determines which rows to change. &lt;strong>Update table rows&lt;/strong> determines which fields to write and the value for each one.&lt;/p>
+&lt;p>&lt;strong>An empty row filter updates every row when the rule runs.&lt;/strong> If the intention is to read a price without changing the table, use &lt;a href="https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/">Lookup value from table&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you want to update values in. To learn how to add a table to your process go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">Purchase lines&lt;/a> with &lt;strong>Qty&lt;/strong> as an integer.&lt;/p>
+&lt;p>To check the amounts as well as the quantities, set up the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">line calculation on Qty&lt;/a> and the &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">purchase total&lt;/a>. When Kianda changes a quantity, it also runs the rules attached to &lt;strong>Qty&lt;/strong>.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Warning.&lt;/strong> Kianda does not currently prevent infinite loops. If &lt;strong>Qty&lt;/strong> updates &lt;strong>Line total&lt;/strong> and a rule on &lt;strong>Line total&lt;/strong> keeps changing &lt;strong>Qty&lt;/strong>, the two rules can trigger each other indefinitely. Before applying the update, &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">check for a cycle&lt;/a>. In this example, let the total change without writing back to &lt;strong>Qty&lt;/strong>.&lt;/p>
+&lt;/blockquote>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Update table values&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Update table values&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/update-table-edit-rule.jpg" alt="Edit rule - Update table values">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
+&lt;li>Select the form outside the table and choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Apply minimum quantity&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select the button. Choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Update table values&lt;/strong> and give the rule the title &lt;code>Raise quantities below three&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Table to update&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Table lookup conditions&lt;/strong>. Click &lt;strong>Add a conditions group&lt;/strong>, choose &lt;strong>row1 &amp;gt; Qty&lt;/strong>, select &lt;strong>Less than&lt;/strong> and type &lt;code>3&lt;/code>. Click &lt;strong>OK&lt;/strong>. Check for &lt;strong>(Qty Less than 3)&lt;/strong> beside the filter.&lt;/li>
+&lt;li>Under &lt;strong>Update table rows&lt;/strong>, click &lt;strong>Add mapping&lt;/strong>. Choose &lt;strong>Qty&lt;/strong> on the left under &lt;strong>Table row field&lt;/strong>. Type &lt;code>3&lt;/code> on the right under &lt;strong>Form field or text&lt;/strong>.&lt;/li>
+&lt;li>Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this exercise. Check the filter and mapping, then click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-update-qty.jpg" alt="Table to update is Purchase lines. Table lookup conditions shows Qty Less than 3. Under Update table rows, Qty is mapped to the value 3.">&lt;/p>
+&lt;p>&lt;em>The first 3 is the upper limit for selecting rows. The second 3 is the replacement quantity. A quantity of 1 becomes 3.&lt;/em>&lt;/p>
+&lt;h3 id="choose-when-and-where-to-update">Choose when and where to update&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Question it answers&lt;/th>
+&lt;th>Example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Edit conditions&lt;/strong>&lt;/td>
+&lt;td>Should the action run at all?&lt;/td>
+&lt;td>Only while a form’s Status field equals Draft.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Table lookup conditions&lt;/strong>&lt;/td>
+&lt;td>Which rows qualify?&lt;/td>
+&lt;td>Each row with Qty below 3.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Table row field&lt;/strong>&lt;/td>
+&lt;td>Which column changes?&lt;/td>
+&lt;td>Qty.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Form field or text&lt;/strong>&lt;/td>
+&lt;td>What replaces its value?&lt;/td>
+&lt;td>The fixed number 3 or a selected form field.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If the buyer enters a minimum on the form, create a numeric &lt;strong>Minimum quantity&lt;/strong> field. Select that field in both the comparison and the mapping. Check the field selections and test a different minimum. Use &lt;strong>Add mapping&lt;/strong> again only if another column should also change on the same matching rows.&lt;/p>
+&lt;h3 id="check-the-quantities-and-calculations">Check the quantities and calculations&lt;/h3>
+&lt;p>Enter the three starting lines. Click &lt;strong>Apply minimum quantity&lt;/strong> once. Check the quantities first, then compare the calculated amounts.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Description&lt;/th>
+&lt;th style="text-align:right">Qty before&lt;/th>
+&lt;th style="text-align:right">Qty after&lt;/th>
+&lt;th style="text-align:right">Unit price (€)&lt;/th>
+&lt;th style="text-align:right">New line total (€)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">19.95&lt;/td>
+&lt;td style="text-align:right">59.85&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Cables&lt;/td>
+&lt;td style="text-align:right">2&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">7.25&lt;/td>
+&lt;td style="text-align:right">21.75&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Stands&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">30.00&lt;/td>
+&lt;td style="text-align:right">90.00&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>With the calculation rules in place, the purchase total rises from &lt;strong>€104.35&lt;/strong> to &lt;strong>€171.60&lt;/strong>. Kianda runs rules in a cascade. Updating &lt;strong>Qty&lt;/strong> triggers its calculation on the changed rows. You do not need a second &lt;strong>Loop table&lt;/strong> rule to trigger those calculations.&lt;/p>
+&lt;p>Click the button again. No quantity is below three, so the amounts should stay the same. For a stronger check, change Lamps to &lt;strong>5&lt;/strong> and Cables to &lt;strong>2&lt;/strong>. Run the button again. Lamps should stay at &lt;strong>5&lt;/strong> and Cables should return to &lt;strong>3&lt;/strong>. If Lamps drops to three, check the row filter before using the rule again.&lt;/p>
+&lt;h3 id="if-the-result-is-unexpected">If the result is unexpected&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Table to update&lt;/strong> - select the table you wish target to update values in. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. When the &lt;strong>Table to update&lt;/strong> is assigned, three more options are presented:&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Table lookup conditions&lt;/strong> - allows you to add a condition that works like a filter. Adding a condition will allow you to target the specific row that the condition specifies. For example checking if a currency column is equal to Euro, the condition will look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/lookup-table-condition.jpg" alt="Copy row mapping">&lt;/p>
-&lt;p>&lt;strong>Box 1&lt;/strong> represents the column from a row which you are looking up.&lt;/p>
-&lt;p>&lt;strong>Box 2&lt;/strong> represents the value you are making the check against.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Table column to update&lt;/strong> - allows you to select a column you want to update when a condition in the &lt;strong>Table lookup conditions&lt;/strong> option is met. This field will be updated with the value given in &lt;strong>Field or text to update table column with&lt;/strong> section.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Field or text to update table column with&lt;/strong> - you can select a field within your form or type in text manually to represent the value you want your updated column to contain.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>No quantity changes.&lt;/strong> Check the button’s rule switch, its conditions and the numeric &lt;strong>Qty&lt;/strong> column selected in the row filter.&lt;/li>
+&lt;li>&lt;strong>The quantities change but the lines do not.&lt;/strong> Open &lt;strong>Rules&lt;/strong> on &lt;strong>Qty&lt;/strong>. Check the calculation is enabled and targets &lt;strong>row1 &amp;gt; Line total&lt;/strong>. A rule attached only to &lt;strong>Unit price&lt;/strong> will miss a quantity change.&lt;/li>
+&lt;li>&lt;strong>The lines change but the purchase total stays at €104.35.&lt;/strong> Check the &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes">aggregate rule on Line total&lt;/a>.&lt;/li>
+&lt;li>&lt;strong>Other fields change too.&lt;/strong> Check both the additional mappings and the rules attached to each updated column.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Use the switch to disable the rule while you investigate. Click the rule name to edit it or the copy icon to duplicate it. Check the filter on the copy. A bin beside a mapping removes one assignment. The bin beside the rule removes the entire update.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Sort table</title><link>https://docs.kianda.com/platform/rules/tables/sort-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/sort-table/</guid><description>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/tables/loop-table/">Loop table&lt;/a> to run an action on demand for every line, or &lt;a href="https://docs.kianda.com/platform/rules/tables/sort-table/">Sort table&lt;/a> to change the order of the rows.&lt;/p></description></item><item><title>Platform: Sort table</title><link>https://docs.kianda.com/platform/rules/tables/sort-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/sort-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Sort table&lt;/strong> rule loops through a table allowing you to sort data in an &lt;strong>ascending&lt;/strong> or &lt;strong>descending&lt;/strong> manner. In the rule options, you can select which column of the table to sort by. The column you select can be any of the &lt;strong>Control input&lt;/strong> fields, the sorting algorithm takes the numerical or text value of each field and sorts it accordingly. For example if there is a &lt;strong>User picker&lt;/strong> column in the table like shown below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sort-table-user-before.jpg" alt="Sort table users before sort">&lt;/p>
-&lt;p>The sorting algorithm will use the &lt;strong>text&lt;/strong> value or in this case the name of each user and sort it in an alphabetical order as the order is set to &lt;strong>ascending&lt;/strong>. Take note that the &lt;strong>Favorite Image&lt;/strong> column has also changes the order to the matching user as the sorting rule targets the whole row, &lt;strong>not just the column&lt;/strong>. The result of the sort is as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sort-table-user-after.jpg" alt="Sort table users before sort">&lt;/p>
+&lt;p>A buyer wants the most expensive &lt;strong>unit&lt;/strong> at the top of a purchase request. Use &lt;strong>Sort table&lt;/strong> with &lt;strong>Unit price&lt;/strong> set to &lt;strong>Desc&lt;/strong>. Stands moves from the last row to the first, along with its quantity of one and its €30.00 price.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/lines-sort-example.gif">
+&lt;img src="https://docs.kianda.com/images/lines-sort-example-still.png" alt="The starting order is Lamps, Cables, Stands. Sorting by descending unit price moves Stands first, then Lamps and Cables. The quantities stay with the items and the amount stays at €104.35." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Follow Stands through the sort. The whole row moves together.&lt;/em> &lt;a href="https://docs.kianda.com/images/lines-sort-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/lines-sort-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you want to sort a table in an ascending or descending manner. The rule allows you to select the column by which you want to sort it, a field which identifies that column will make your table dynamic and very versatile. For example having a &lt;strong>List&lt;/strong> field with options for all columns in your table.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Choose the column that answers the buyer’s question. The highest unit price and the largest line total can belong to different items.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Question&lt;/th>
+&lt;th>Column to sort&lt;/th>
+&lt;th>Sort order&lt;/th>
+&lt;th>First item in this example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Which item costs most per unit?&lt;/td>
+&lt;td>Unit price&lt;/td>
+&lt;td>&lt;strong>Desc&lt;/strong>&lt;/td>
+&lt;td>Stands at €30.00&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Which line costs most overall?&lt;/td>
+&lt;td>Line total&lt;/td>
+&lt;td>&lt;strong>Desc&lt;/strong>&lt;/td>
+&lt;td>Lamps at €59.85&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Which item is cheapest per unit?&lt;/td>
+&lt;td>Unit price&lt;/td>
+&lt;td>&lt;strong>Asc&lt;/strong>&lt;/td>
+&lt;td>Cables at €7.25&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Which description comes first alphabetically?&lt;/td>
+&lt;td>Description&lt;/td>
+&lt;td>&lt;strong>Asc&lt;/strong>&lt;/td>
+&lt;td>Cables&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;strong>Asc&lt;/strong> for low to high or A to Z. Use &lt;strong>Desc&lt;/strong> for high to low or Z to A. For a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> column, check the displayed names and confirm the other values stay with the same person.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you want to be sorted. To learn how to add a table to your process go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">three purchase lines&lt;/a> with &lt;strong>Unit price&lt;/strong> as a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> and &lt;strong>Description&lt;/strong> as text. For the line total comparison, add the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">line calculation&lt;/a>.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Sort table&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Sort table&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sort-table-edit-rule.jpg" alt="Edit rule - Sort table">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select a table&lt;/strong> - select the table you wish target when sorting values in. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Column to sort&lt;/strong> - allows you to select a column within your table you wish to sort by.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Sort order&lt;/strong> - radio button selection of the sorting order:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Asc&lt;/strong> - Ascending order. For example sorting number in an ascending order will look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sort-table-asc.jpg" alt="Numbers Ascending">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Desc&lt;/strong> - Descending order. For example sorting number in an descending order will look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sort-table-desc.jpg" alt="Numbers Descending">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add Sort&lt;/strong> - you can choose to set multiple columns to sort your table by clicking on &lt;strong>Add Sort&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select the form outside the table and choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Highest unit price first&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select the button and choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Sort table&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Sort purchase lines by unit price&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Select a table&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>. Click &lt;strong>Add Sort&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Column to sort&lt;/strong>, select &lt;strong>row1 &amp;gt; Unit price&lt;/strong> from the picker. Check that the selected field is &lt;strong>Unit price&lt;/strong>. Under &lt;strong>Sort order&lt;/strong>, choose &lt;strong>Desc&lt;/strong>.&lt;/li>
+&lt;li>Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for the test. Click &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-sort-price.jpg" alt="The sort rule targets Purchase lines and has one sort entry for Unit price with Desc selected.">&lt;/p>
+&lt;p>&lt;em>Select the number field itself. The picker can also show rules attached to that field.&lt;/em>&lt;/p>
+&lt;h3 id="check-that-the-rows-stay-together">Check that the rows stay together&lt;/h3>
+&lt;p>Start with Lamps, Cables and Stands in that order. Click &lt;strong>Highest unit price first&lt;/strong> once. Check all three columns.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Description&lt;/th>
+&lt;th style="text-align:right">Qty&lt;/th>
+&lt;th style="text-align:right">Unit price (€)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Stands&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;td style="text-align:right">30.00&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lamps&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">19.95&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Cables&lt;/td>
+&lt;td style="text-align:right">2&lt;/td>
+&lt;td style="text-align:right">7.25&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>All three lines remain, and the &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">purchase total&lt;/a> should still be &lt;strong>€104.35&lt;/strong>. Change the rule to &lt;strong>Asc&lt;/strong>, save and retest. The order should be &lt;strong>Cables, Lamps, Stands&lt;/strong>.&lt;/p>
+&lt;h3 id="break-a-tie-with-a-second-column">Break a tie with a second column&lt;/h3>
+&lt;p>When two prices match, use &lt;strong>Description&lt;/strong> to order those two rows.&lt;/p>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>Return the first entry to &lt;strong>Unit price &amp;gt; Desc&lt;/strong>. Click &lt;strong>Add Sort&lt;/strong> again.&lt;/li>
+&lt;li>In the second entry, choose &lt;strong>Description&lt;/strong> and leave &lt;strong>Asc&lt;/strong> selected. Click &lt;strong>OK&lt;/strong> and save.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-sort-ties.jpg" alt="The first entry sorts Unit price descending and the second sorts Description ascending.">&lt;/p>
+&lt;p>&lt;em>Use a second entry in the same rule to handle equal prices.&lt;/em>&lt;/p>
+&lt;ol start="3">
+&lt;li>In a fresh test, set Cables to &lt;strong>19.95&lt;/strong> so it ties with Lamps. Keep Stands at &lt;strong>30.00&lt;/strong>. Run the rule. Check for &lt;strong>Stands, Cables, Lamps&lt;/strong>. Stands has the highest price. Cables comes before Lamps within the tie.&lt;/li>
+&lt;/ol>
+&lt;h3 id="let-the-buyer-choose-the-order">Let the buyer choose the order&lt;/h3>
+&lt;p>For two choices, add a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a> called &lt;strong>Sort by&lt;/strong> with options &lt;strong>Highest price&lt;/strong> and &lt;strong>Item name&lt;/strong>. Add one &lt;strong>Sort table&lt;/strong> rule per choice on the list. Use &lt;strong>Edit conditions&lt;/strong> to run the price rule only for &lt;strong>Highest price&lt;/strong> and the &lt;strong>Description &amp;gt; Asc&lt;/strong> rule only for &lt;strong>Item name&lt;/strong>. Check both choices with the original three lines.&lt;/p>
+&lt;p>If prices appear in text order, check the column’s field type. If the sort seems to have no effect, start with deliberately unsorted rows and check for a later rule that sorts the same table again.&lt;/p>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>Select the button or list and open &lt;strong>Rules&lt;/strong>. Use the rule name to edit, the switch to disable or the copy icon to duplicate the rule. The bin beside a sort entry removes that key. The bin beside the rule removes the entire sort.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Aggregate table</title><link>https://docs.kianda.com/platform/rules/tables/aggregate-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/aggregate-table/</guid><description>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/hide-show-column/">Hide / Show column&lt;/a> for a shorter view. If another rule uses the &lt;a href="https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/">first matching row&lt;/a>, test that lookup after sorting.&lt;/p></description></item><item><title>Platform: Aggregate table</title><link>https://docs.kianda.com/platform/rules/tables/aggregate-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/aggregate-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use &lt;strong>Aggregate table&lt;/strong> to add the two line totals and put &lt;strong>€94.30&lt;/strong> in &lt;strong>Estimated cost (EUR)&lt;/strong> on the form.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/aggregate-three-operations.svg" alt="For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows.">&lt;/p>
@@ -900,67 +1063,73 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Explore &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a> or return to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Hide or Show table column</title><link>https://docs.kianda.com/platform/rules/tables/hide-show-column/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/hide-show-column/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Hide / Show column&lt;/strong> rule allows you change the visibility of a selected column within a table in a process. You can either disable or enable the property, you can also toggle between both of the visible states.&lt;/p>
+&lt;p>A buyer checking quantities on a small screen wants to put prices out of the way. Use &lt;strong>Hide / Show column&lt;/strong> to hide &lt;strong>Unit price&lt;/strong> and &lt;strong>Line total&lt;/strong> together. A second button can bring both back so the buyer can check the amounts.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/lines-column-example.gif">
+&lt;img src="https://docs.kianda.com/images/lines-column-example-still.png" alt="All three purchase lines first show quantities, unit prices and totals. The compact view keeps Description and Qty. Showing the two price columns restores the full view." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. The compact view shows just Description and Qty. Show prices restores both amount columns.&lt;/em> &lt;a href="https://docs.kianda.com/images/lines-column-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/lines-column-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule to hide or show specific columns in your table. This rule is often used when hiding private data from users that do not need access to it. For example you can choose to show total earning column of a table to your managers but not other employees. You can also apply this rule to a button and give it the toggle function which will allow you to toggle the visible property of a column.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Choose a fixed action when a button promises a specific view. Use &lt;strong>Toggle visible&lt;/strong> when one button should switch a column back and forth.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>If the column starts visible&lt;/th>
+&lt;th>If the column starts hidden&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Hide&lt;/strong>&lt;/td>
+&lt;td>Becomes hidden&lt;/td>
+&lt;td>Stays hidden&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Show&lt;/strong>&lt;/td>
+&lt;td>Stays visible&lt;/td>
+&lt;td>Becomes visible&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Toggle visible&lt;/strong>&lt;/td>
+&lt;td>Becomes hidden&lt;/td>
+&lt;td>Becomes visible&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use this rule to change the layout. For confidential data, configure &lt;a href="https://docs.kianda.com/security/process-level-security/">access permissions&lt;/a> separately and test with the intended user roles. Hiding a column alone is insufficient to restrict access.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work you need to have one or more tables in your process. This will allow you to select a table in which you want to hide or show a column in. To learn how to add a table to your process go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Start with &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong>, &lt;strong>Unit price&lt;/strong> and &lt;strong>Line total&lt;/strong> visible in the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#build-the-purchase-columns">Purchase lines table&lt;/a>.&lt;/p>
+&lt;p>Select the form outside the table. Use &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong> to add two buttons, &lt;strong>Check quantities&lt;/strong> and &lt;strong>Show prices&lt;/strong>. Keep the buttons outside the columns that will disappear.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="hide-two-columns-together">Hide two columns together&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Hide/Show column&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Hide/Show column&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/hide-show-table.jpg" alt="Edit rule - Aggregate table">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select a table to hide / show columns from&lt;/strong> - select the table you wish target. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. When the table is selected, an &lt;strong>+ Add&lt;/strong> button appears. Click on it to add a field where you can select the column you wish to hide or show.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/hide-show-select-fields.jpg" alt="Select field and visible property">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>[1] Column to hide / show&lt;/strong> - select the column you want to target you want the &lt;strong>hide / show&lt;/strong> rule to apply to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>[2] Visible&lt;/strong> - select to which visible property you want the column to be set to.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Hide&lt;/strong> - will set the visible property to disabled.&lt;/li>
-&lt;li>&lt;strong>Show&lt;/strong>- will set the visible property to enabled.&lt;/li>
-&lt;li>&lt;strong>Toggle visible&lt;/strong> - will set the visible property as the opposite of what it is. For example if the current state of the visible property is enabled, when this rule is triggered, it will set the visible property to disabled.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add&lt;/strong> - you can choose to change visibile property of multiple columns in your table by clicking on &lt;strong>+ Add&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Check quantities&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Hide / Show column&lt;/strong>. Give the rule the &lt;strong>Title&lt;/strong> &lt;code>Hide purchase amounts&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Select a table to hide / show columns from&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>. Click &lt;strong>Add&lt;/strong>.&lt;/li>
+&lt;li>In the left box, choose &lt;strong>row1 &amp;gt; Unit price&lt;/strong>. In the dropdown beside it, choose &lt;strong>Hide&lt;/strong>.&lt;/li>
+&lt;li>Click &lt;strong>Add&lt;/strong> again. Choose &lt;strong>Line total&lt;/strong> and &lt;strong>Hide&lt;/strong> on the second line. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for the exercise. Click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-column-hide.jpg" alt="Purchase lines is selected. Unit price and Line total each have a separate Hide setting.">&lt;/p>
+&lt;p>&lt;em>Each entry targets an entire column. Select both amounts so the compact view shows just the item and quantity.&lt;/em>&lt;/p>
+&lt;h3 id="bring-the-columns-back">Bring the columns back&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Show prices&lt;/strong>. Add another &lt;strong>Hide / Show column&lt;/strong> rule and name it &lt;code>Show purchase amounts&lt;/code>.&lt;/li>
+&lt;li>Select the same table and add the same two columns. Choose &lt;strong>Show&lt;/strong> for &lt;strong>both&lt;/strong> entries. Click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;li>Enter the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">three purchase lines&lt;/a>. Click &lt;strong>Check quantities&lt;/strong> twice. Only &lt;strong>Description&lt;/strong> and &lt;strong>Qty&lt;/strong> should be visible among the four example columns after either click.&lt;/li>
+&lt;li>Click &lt;strong>Show prices&lt;/strong> twice. Both amount columns should stay visible. Check that Cables still shows a quantity of &lt;strong>2&lt;/strong> at &lt;strong>€7.25&lt;/strong> each and a line total of &lt;strong>€14.50&lt;/strong> if you configured the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">line calculation&lt;/a>.&lt;/li>
+&lt;/ol>
+&lt;h3 id="switch-one-column-with-a-single-button">Switch one column with a single button&lt;/h3>
+&lt;p>For a single switch, add a separate button called &lt;strong>Toggle unit price&lt;/strong>. Add &lt;strong>Hide / Show column&lt;/strong>, select &lt;strong>Purchase lines&lt;/strong>, click &lt;strong>Add&lt;/strong> and choose &lt;strong>Unit price &amp;gt; Toggle visible&lt;/strong>. Click &lt;strong>OK&lt;/strong> and save.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/lines-column-toggle.jpg" alt="Unit price is the only selected column and its dropdown is set to Toggle visible.">&lt;/p>
+&lt;p>&lt;em>Start with prices visible. The first click hides Unit price and the second brings it back. Line total stays visible throughout.&lt;/em>&lt;/p>
+&lt;p>If you use &lt;strong>Toggle visible&lt;/strong> on two columns that start in opposite states, one becomes visible as the other disappears. Use &lt;strong>Hide&lt;/strong> for both or &lt;strong>Show&lt;/strong> for both when they must end in the same state.&lt;/p>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>One price column remains.&lt;/strong> Check that the rule contains two entries and that both dropdowns use the same action.&lt;/li>
+&lt;li>&lt;strong>The view changes back immediately.&lt;/strong> Check for a second rule on the button and any later visibility rules on the form.&lt;/li>
+&lt;li>&lt;strong>The buyer cannot complete a required value.&lt;/strong> Show the column again. Check field requirements and the point at which the buyer enters the amount. Test the form with an incomplete line before making the compact view the starting view.&lt;/li>
+&lt;/ul>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Use the rule name to edit, the switch to disable or the copy icon to duplicate. When copying a hide rule to the restore button, change every entry to &lt;strong>Show&lt;/strong>. The bin beside a column removes it from the rule. The bin beside the rule removes the rule from the design.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>Compare &lt;a href="https://docs.kianda.com/platform/rules/tables/sort-table/">Sort table&lt;/a> for changing the row order or return to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item></channel></rss>

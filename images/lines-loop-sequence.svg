@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="423" viewBox="0 0 720 423" role="img" aria-labelledby="title description">
+<title id="title">One click recalculates three lines</title>
+<desc id="description">The button runs Loop table. Each row uses its own quantity and unit price. A separate aggregate can sum the three line totals.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="421" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="25" y="42" font-size="27" font-weight="700" fill="#122E50" text-anchor="start">One click recalculates three lines</text>
+<rect x="24" y="62" width="672" height="58" rx="10" fill="#122E50" stroke="none"/>
+<text x="43" y="99" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">Recalculate lines</text>
+<path d="M252 90 L304 90" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M297 96 L304 90" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M297 84 L304 90" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="330" y="99" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start">Loop through Purchase lines</text>
+<path d="M360 120 L360 143" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M354 137 L360 143" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M366 137 L360 143" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<rect x="24" y="148" width="672" height="212" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="42" y="180" font-size="22" font-weight="700" fill="#244CB5" text-anchor="start">Calculate line from quantity</text>
+<text x="675" y="179" font-size="15" font-weight="700" fill="#244CB5" text-anchor="end">ONCE PER ROW</text>
+<rect x="38" y="192" width="644" height="47" rx="7" fill="#ECF2FC" stroke="none"/>
+<text x="53" y="223" font-size="21" font-weight="700" fill="#122E50" text-anchor="start">Lamps</text>
+<text x="243" y="223" font-size="21" font-weight="400" fill="#122E50" text-anchor="start">3 × €19.95</text>
+<path d="M428 216 L474 216" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M467 222 L474 216" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M467 210 L474 216" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="655" y="223" font-size="22" font-weight="700" fill="#006B61" text-anchor="end">€59.85</text>
+<rect x="38" y="245" width="644" height="47" rx="7" fill="#DCF6F1" stroke="none"/>
+<text x="53" y="276" font-size="21" font-weight="700" fill="#122E50" text-anchor="start">Cables</text>
+<text x="243" y="276" font-size="21" font-weight="400" fill="#122E50" text-anchor="start">2 × €7.25</text>
+<path d="M428 269 L474 269" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M467 275 L474 269" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M467 263 L474 269" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="655" y="276" font-size="22" font-weight="700" fill="#006B61" text-anchor="end">€14.50</text>
+<rect x="38" y="298" width="644" height="47" rx="7" fill="#ECF2FC" stroke="none"/>
+<text x="53" y="329" font-size="21" font-weight="700" fill="#122E50" text-anchor="start">Stands</text>
+<text x="243" y="329" font-size="21" font-weight="400" fill="#122E50" text-anchor="start">1 × €30.00</text>
+<path d="M428 322 L474 322" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M467 328 L474 322" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M467 316 L474 322" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="655" y="329" font-size="22" font-weight="700" fill="#006B61" text-anchor="end">€30.00</text>
+<text x="26" y="398" font-size="20" font-weight="400" fill="#405D78" text-anchor="start">The loop writes each line total. A separate Sum gives €104.35.</text>
+</g>
+</svg>
