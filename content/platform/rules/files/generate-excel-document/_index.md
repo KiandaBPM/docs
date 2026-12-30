@@ -6,72 +6,78 @@ weight: 4
 
 ## Introduction
 
-This rule generates an Excel workbook from data **stored in a process** using an Excel `.xlsx` template. The Excel **template** needs to be **pre-created** before using this rule and must be **attached to a file field**, this way the rule will know which template you want to use when creating the workbook. 
+Use **Generate excel workbook** to create a spreadsheet from one Kianda record. In this example a buyer chooses **Generate purchase workbook** and opens a copy showing the supplier code and a row for each purchase item.
 
-## When to use 
+![The source File field is Workbook template, which holds PurchaseLines.xlsx. The destination File field is Purchase workbook, which receives the completed copy.](/images/workbook-file-roles.svg)
 
-Use this rule when your process requires **dynamic workbook generation** where the structure of those workbooks is the same for every instance, but the values of fields are different. Use this rule with combination of the **Table** control to output big tables and transfer them into the Excel workbook, to learn more about table control go to [Table control](/platform/controls/input/table/). This rule will use an **Excel template** previously mapped with **smart tags**. Smart tags are created in Excel when a field is selected using the Kianda add-in task pane, and then inserted into the document, see image below for more details. 
+*Give each File field a distinct name so that you can tell which file to upload and which to open.*
 
-![Smart tag explanation](/images/excel-add-in-smart-tag.jpg)
+## When to use
 
-You can add this rule:
+Choose this rule when the layout stays the same and the values or number of rows change between requests. To prepare the layout, use the [Excel workbook add-in](/platform/document-generation/excel-workbook-add-in/).
 
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+You can attach the rule to a field, to a form on submission or to the process on load. For the first test use a separate button so you can check the request before generating a file.
 
 ## Before you get started
 
-In advance of using the **Generate Excel workbook** rule, in your process you need to have created at least one or more forms. The rule also requires **two file fields**, one for storing the Excel template and the other for storing the generated Excel workbook. To learn how to add a file go to [File upload control](/platform/controls/input/file-upload/).
+Use an isolated test process in **Administration > Designer**. You need administrator or **Design business process** access to edit it and permission to use the chosen file storage.
 
-- **File field** **(Template)** - used as a container to store the Excel template used to generate the workbook.
-- **File field** **(Generated Excel workbook)** - used as a container to store the generated Excel workbook.
-
-An Excel template that is used to generate the Excel workbook also needs to be **pre-created** using the **Kianda add-in for Excel**. You can make each generated Excel workbook very **dynamic** by using the **smart tags** that Kianda add-in uses to **retrieve** information for your form fields and places the values into the Excel workbook when generating it. To learn more about how to install and use Kianda add-in in Excel, go to [Excel workbook add-in](/platform/document-generation/excel-workbook-add-in/).
+1. Prepare `PurchaseLines.xlsx` in Excel. Insert a **Supplier code** smart tag in **B2** and the **Purchase lines** table starting in **A7**. See the [template steps](/platform/document-generation/excel-workbook-add-in/#using-the-kianda-add-in-for-excel).
+2. On the **Purchase request** form, add two [File fields](/platform/controls/input/file-upload/) from **Controls > Input > File**. Name them **Workbook template** and **Purchase workbook**. Check that both allow `.xlsx` files and that the destination is writable. Keep them visible during testing.
+3. Add a [Button](/platform/controls/actions/button/) from **Controls > Actions > Button**. Call it **Generate purchase workbook**. Leave email, submission and other file actions off this button for the first test.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Generate purchase workbook** in Designer. Choose **Add a rule > File management > Generate excel workbook**.
+2. Enter **Create purchase workbook** as the **Title**. If the rule should run only for certain requests, use [Edit conditions](/platform/rules/general/conditions/).
+3. Under **Excel workbook template**, expand **Purchase request** and choose **Workbook template**. Look for **Upload template file** below the selector.
+4. Choose **Browse**, upload `PurchaseLines.xlsx` and check the displayed filename.
+5. Under **Generated workbook destination**, select **Purchase request > Purchase workbook**. Check that the source and destination are different.
+6. Select **OK**, save the draft and reopen the rule to check both selections and the template filename. Use **Close** to exit the dialog.
 
-2. Click on **Add a rule** > **File management** > **Generate excel workbook**.
+![Excel workbook template selector with Purchase request and the option to add a field.](/images/workbook-file-picker.jpg)
 
-3. In the **Edit rule - Generate excel workbook** dialog box, give the rule a title in the **Title** field.
+*Expand the form to choose your existing File field. The + Add option is for creating a field.*
 
-   ![Edit rule - copy file](/images/generate-excel-edit-rule.jpg)
+![Upload template file shows a Browse button after a field has been chosen.](/images/workbook-upload-file.jpg)
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png), see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*Use Browse here to upload the mapped workbook.*
 
-5. Under the **Action** section fill out the following:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/workbook-source-example.gif">
+  <img src="/images/workbook-source-example-still.png" alt="Selecting an empty File field reveals Browse. A different field already contains PurchaseReview.docx, which is unsuitable for the Excel rule." style="max-width:100%;height:auto">
+</picture>
 
-   - **Excel workbook template** - select a file field that stores the Excel template. Your template can pull all values from **Input** fields in the **Controls** section of Kianda. For example if a text box field contains "This is a test" text, the value pulled into the generated Excel workbook is "This is a test".
+*Kianda dialog examples. The fields here belong to a Word exercise. Use your own Workbook template field for Excel.* [Replay the GIF](/images/workbook-source-example.gif) · [View the still](/images/workbook-source-example-still.png)
 
-     ![word document example](/images/generate-excel-example.jpg)
+### Check the finished workbook
 
-   - **Generated workbook destination** - select a file field that will store the generated word document.
+1. Open a saved test request with supplier code `SUP-002`. Add one microphone at EUR 200 and one stand at EUR 50 if the request has no items. Save and reopen the request to check both lines.
+2. Start with an empty **Purchase workbook** field. Select **Generate purchase workbook** once. Download the file that appears in **Purchase workbook**.
+3. Open it in Excel. For the [example layout](/platform/document-generation/excel-workbook-add-in/), check **B2** for `SUP-002`. Check rows **7** and **8** for the microphone and the stand. The two line totals should add up to EUR 250.
+4. Open **Workbook template** separately. You should still see the smart tags there. Keep this template for the next request.
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+### If the workbook is missing or incorrect
+
+![A File field called Review template already shows PurchaseReview.docx under Upload template file in the Excel rule.](/images/workbook-source-check.jpg)
+
+*This is a mismatch. A field named Review template already contains a Word document. Leave that file in place and select the dedicated Excel template field.*
+
+| What you see | What to check |
+| --- | --- |
+| No **Browse** button | Check that a File field is selected under **Excel workbook template**. |
+| A `.docx` file is listed | Check the selected field before changing anything. Use a separate field for `PurchaseLines.xlsx`. |
+| No file in the destination | Check the button, the rule switch and conditions. If validation runs and fails, execution stops before normal rules. Then check the destination’s file restrictions and storage permissions. |
+| A file opens but still shows tags or misses items | Check that you opened the destination. Compare the saved request with the [table mapping](/platform/document-generation/excel-workbook-add-in/#check-the-first-workbook) and check which template version you uploaded. |
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule, click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and find **Create purchase workbook** under **Rules**. Select the title to edit it, use the switch to disable it or choose **Duplicate** to copy it. Check the copy’s conditions and destination. The bin removes the rule.
 
 ### User tip ![Target icon](/images/05.png)
 
-- When using this rule, create a **utility panel** and make it **invisible** to other users. You can then **move** the Excel template file field and the generated Excel workbook file field inside the utility panel. This way other users will not be able to see the **unnecessary** file fields and will not be able to **tamper** with them. To see an example of a utility panel, go to [Creating a utility panel](/examples/inspection/inspect-form/#creating-a-utility-panel).
-- Use this rule when working with **tables** inside of Kianda. It is very easy to create an Excel spreadsheet by **transferring data** from your processes into Excel using the **Excel add-in**. Use **smart tags** from the add-in to add a table, the data from your table will be transferred into the Excel spreadsheet without manually typing them. See [Excel workbook add-in](/platform/document-generation/excel-workbook-add-in/) for more detail.
+After testing, you can move the template field to a [utility panel](/platform/controls/layout/panel/) to simplify the form. Review [panel and button security](/security/process-level-security/#panel-and-button-security) and storage permissions separately. Leave the finished workbook accessible to the people who need it.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other File management rules go to [File management rules](/platform/rules/files/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
-
-
+Check [rule order](/platform/rules/general/multiple-rules/) before using the workbook in another action. See [File management rules](/platform/rules/files/) for other ways to work with files.

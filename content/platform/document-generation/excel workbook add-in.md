@@ -6,76 +6,68 @@ typora-root-url: ..\..\..\..\static
 
 ## Introduction
 
-You can **generate excel workbooks** within Kianda processes and **populate** the workbooks with **data captured** within each process instance. This could be useful, for example, when working with a lot of table data within Kianda. The add-in will **automatically** populate excel cells with the data from a table within your process. Each time value changes inside of a table, those values will be reflected in the Excel workbook every time you generate a new workbook.
+Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The **Kianda add-in** inserts smart tags into the template. The [Generate excel workbook rule](/platform/rules/files/generate-excel-document/) fills a new workbook with values from a particular request.
+
+![Worksheet plan with Supplier code in A2, a smart tag in B2, headings in row 6 and table tags starting in A7.](/images/excel-purchase-layout.svg)
+
+*Plan the positions first. The bracketed names show where the add-in will insert tags.*
 
 ## Before you get started
 
-In advance of creating a template, you need to install Kianda add-in for word. Go to [Installing Kianda add-in for Word or Excel](/platform/document-generation/#installing-kianda-add-in-to-word-or-excel) and follow the steps of installation. You also need to create a template outline before starting, to learn more about what a template outline is, go to [template outline](/platform/document-generation/#heading).
+- [Install the Kianda add-in in Excel](/platform/document-generation/#installing-kianda-add-in-to-word-or-excel). Open a blank workbook.
+- Choose a process you can access. This example uses **Purchase Request Approval** and the **Purchase request** form. Use the equivalent names in your process.
+- Identify a single field such as **Supplier code** and a [Table](/platform/controls/input/table/) such as **Purchase lines**. For the first test use two different items so that a missing row is easy to spot.
+
+![Purchase lines table in Kianda with Description, Qty, Unit price, Line total and Invalid line columns.](/images/excel-purchase-lines.jpg)
+
+*The exercise follows the first four columns. Your table may also include fields such as Invalid line. Check all the columns in the finished copy before sharing it.*
 
 ### Using the Kianda Add-in for Excel
 
-1. On the right-hand side of the Home tab, click on the **Kianda Add-in**.
+1. On the **Home** tab, choose **Show Kianda Taskpane**. Sign in, choose the subscription that contains your process and select **Continue**.
+2. Select the **process link** button in the pane (two arrows pointing in opposite directions). Choose **Purchase Request Approval** and expand **Purchase request**.
+3. Type the label **Supplier code** in **A2**. Select **B2**, choose the **Supplier code** field in the pane and select **Insert** at the bottom. Check that the tag is in B2.
+4. Type **Description**, **Qty**, **Unit price** and **Line total** in **A6** to **D6**. Match the order of the columns in your process.
+5. Select **A7**. In the pane, choose the **Purchase lines** table and select **Insert** once. Check that the column tags appear across the row. Leave space below for the items.
+6. To add another single value, select its empty cell, choose the field and select **Insert**. Adjust column widths and save the workbook as `PurchaseLines.xlsx`.
 
-   ![Kianda button in word](/images/excel-show-pane.jpg)
+![Show Kianda Taskpane on the Excel Home ribbon.](/images/excel-show-pane.jpg)
 
-2. In the Kianda pane, log in using your Kianda username and password, select your subscription and press **Continue**.
+*Open the pane from Excel to choose the process and form.*
 
-3. Click on the process link button ![Process link button](https://academy.kianda.com/wp-content/uploads/2022/02/process-link-button.gif) to get a drop-down list of Kianda processes that you have access to.
+![The Excel add-in shows Population table selected and the Insert button at the bottom of the pane.](/images/excel-field-select.jpg)
 
-4. Select a relevant process and a relevant form that you want to create a template for.
+*In this smaller example the table is called Population table. Select the table itself.*
 
-5. Select a **cell** in the Excel workbook that you want to use to **store** the data from your process.
+![Row 7 of the example template contains City and Population smart tags in adjacent cells.](/images/excel-table-template.jpg)
 
-6. Select the Kianda form field you would like to add to the Excel template. For example **Population table** field in the **Generate Excel** form as shown below.
+*One row of tags is enough for the table. The individual cities appear when you generate a workbook.*
 
-   ![Field select in Kianda add-in](/images/excel-field-select.jpg)
+### Check the first workbook
 
-7. Click on ![insert button](/images/insert-kianda-add-in.jpg) at the bottom of Kianda task pane to add the form field into the template. Note that when you select a **Table** into the template, only the **Title** columns appear. This is because the add-in will look for all rows with the specific column name and insert the values into the excel workbook. See below for an example:
+Use [Generate excel workbook](/platform/rules/files/generate-excel-document/#how-to-get-started) to upload the saved template and generate a copy. For a request with supplier code `SUP-002`, one microphone at EUR 200 and one stand at EUR 50, check B2 and the two rows starting at A7.
 
-   ![Table example - excel template](/images/excel-table-example.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/excel-row-example.gif">
+  <img src="/images/excel-row-example-still.png" alt="Headings in row 6 stay in place. The Purchase lines table starts in A7 and produces two example rows for a microphone and a stand." style="max-width:100%;height:auto">
+</picture>
 
-   When you add in the above table into Excel as a template **smart tag**, it will look as follows:
+*Illustration of the template and expected output for a two-item request.* [Replay the GIF](/images/excel-row-example.gif) · [View the still](/images/excel-row-example-still.png)
 
-   ![excel table smart tag](/images/excel-table-template.jpg)
-
-   The resulting excel workbook of the above table and template is shown below:
-
-   ![excel table smart tag](/images/excel-table-result.jpg)
-
-8. Repeat steps 9 - 11 for as many form fields as needed and format the workbook as necessary.
-
-9. Save the template. You can then add in the template as a **File** field within the process in Kianda.
-
-
+- **Only the column names appear.** Check that you opened the generated file. The template shows the tags. If the copy is also missing rows, check the request has items and reinsert the table at A7 using the add-in.
+- **A value is out of date.** Generate a fresh copy from the updated record. Compare it with the saved request.
+- **A tag is in the wrong cell.** Correct the template, save it and check which version the rule uses before testing again.
 
 ### List of field types accessible by Excel add-in
 
-You can use different types of input controls when creating your template for an Excel workbook, the images below represents the value pulled from the form into an Excel workbook for each of the input controls that are available in Kianda:
+| Kianda control | What to check in Excel |
+| --- | --- |
+| Text box, List, Number or Date | The field value appears in the tagged cell. Check the formatting of dates and numbers. |
+| Table | The template shows column tags. The generated workbook contains values for each row. |
+| File | The cell contains the filename. Open the original File field in Kianda to access the attachment. |
+| User picker | The cell contains the user’s name. |
+| Toggle | The value is **Yes** when on and **No** when off. |
 
-*Example form with all input controls in Kianda.*
+### What's next ![Idea icon](/images/18.png)
 
-![Example form representing all input controls of Kianda](/images/excel-add-in-inputs.jpg)
-
-*Excel template used to represent all values from the above form.*
-
-![Excel template](/images/excel-add-in-template.jpg)
-
-*Excel workbook result for the example values from the above form.*
-
-![Excel workbook result from a process instance](/images/excel-add-in-result.jpg)
-
-- **Text box control** - retrieves the value from the text box into the cell that the smart tag was inserted.
-- **List control** - retrieves the value from the list field into the cell that the smart tag was inserted.
-- **Number control** - retrieves the value from the number field into the cell that the smart tag was inserted.
-- **Date control** - retrieves the value from the date field into the cell that the smart tag was inserted.
-- **Table control** - retrieves the values for each row inside of the table. Note that when the smart tag is inserted, only the **column** name is presented.
-- **File control** - retrieves the **name** of the file that is stored in the file field, **not the actual file** therefore you **cannot** view any files that are retrieved from file fields.
-- **User picker control** - retrieves the **name** of the user as a value.
-- **Toggle control** - retrieves a **No** value when the toggle is turned **off**, and a **Yes** value when the toggle is turned **on**.
-
-### What's next ![Idea icon](/images/18.png) 
-
-With Kianda Excel add-in you can create templates which can be then used to generate dynamic Excel workbooks, to learn more on how to generate a Excel workbooks go to [Generate excel workbooks](/platform/rules/files/generate-excel-document/).
-
-There is a Kianda Add-in for Word that is added in the same way as the Kianda Add-in for Excel. Usage is very similar allowing you to connect a Word document to Kianda processes to create a templates that can pull data from specific process instances. To learn more about adding Kianda to excel go to [Word document add-in](/platform/document-generation/word-document-add-in/).
-
+[Set up the two File fields and the workbook rule](/platform/rules/files/generate-excel-document/). For a formatted report, see [Word document add-in](/platform/document-generation/word-document-add-in/).
