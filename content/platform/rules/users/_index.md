@@ -12,7 +12,7 @@ A buyer knows a reviewer's email address. The purchase request needs a **User pi
 | --- | --- | --- |
 | Find an account from an email address | [Lookup user by property](/platform/rules/users/lookup-user-by-property/) | A User picker on the form |
 | Show a profile value for someone you already know | [Get user property](/platform/rules/users/get-user-property/) | A form field, such as **Requested by** |
-| Change a phone number on an account | [Update user property](/platform/rules/users/update-user-property/) | The selected user's profile |
+| Change a phone number on an account | [Update user property](/platform/rules/users/update-user-property/) | Your own profile, or any user's profile if you are an administrator |
 | Invite a supplier to a shared process | [Invite partner](/platform/rules/users/invite-partner/) | An invitation email or a link stored in a field |
 
 ![Get copies Display Name from a profile to Requested by on the form. Update writes New phone from the form to Phone number on a profile.](/images/user-rule-direction.svg)

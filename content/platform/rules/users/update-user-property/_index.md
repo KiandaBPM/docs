@@ -14,7 +14,16 @@ A requester may supply a temporary number for one delivery or change the number 
 
 ## Before getting started
 
-Open a test process in **Administration > Designer** with permission to edit it. Use a dedicated test account that you are authorised to update. Record its original phone number so you can restore it. Confirm who may run the action and which profiles they may change before enabling it for others.
+**Who can run the update?** The permissions of the person running the rule determine whose profile can change.
+
+| Signed-in user | Which profile can they update? |
+| --- | --- |
+| End user | Only their own profile |
+| Administrator | Their own profile or any other user's profile |
+
+Selecting someone in a User picker does not grant permission to update that person. For self-service, choose **Current user**. Reserve actions that update someone else's profile for administrators.
+
+Open a test process in **Administration > Designer** with permission to edit it. Use a dedicated test account and record its original phone number so you can restore it.
 
 Add a [Text box](/platform/controls/input/textbox/) called **New phone** and a [Button](/platform/controls/actions/button/) called **Update my phone**. Use **Current user** for this example. You only need a User picker to choose another account.
 
@@ -36,15 +45,17 @@ Add a [Text box](/platform/controls/input/textbox/) called **New phone** and a [
 
 In an authorised test, enter a different test number, confirm the account and use **Update my phone** once. Read **Phone number** back into a separate **Saved phone** field with [Get user property](/platform/rules/users/get-user-property/) on another button. Check it matches the intended number, then restore and verify the original value.
 
-If the saved number is unchanged, check the condition, source, property and account permissions before trying again. Seeing the number in **New phone** only proves it was entered on the form.
+If the saved number is unchanged, check the signed-in user's role and the target account first. Then check the condition, source and property. Seeing the number in **New phone** only proves it was entered on the form.
 
 ### Target an account in a picker
 
-For an authorised action on another profile, choose **User picker field**. Under **Pick a user field**, select a [User picker](/platform/controls/input/user-picker/) set to **Single**. Require a selection and have the operator confirm the person's identity and new value before updating.
+For an administrator updating another person's profile, choose **User picker field**. Under **Pick a user field**, select a [User picker](/platform/controls/input/user-picker/) set to **Single**. Require a selection and have the operator confirm the person's identity and new value before updating.
 
 ![User picker field selected, revealing Pick a user field for the account to update.](/images/user-rule-update-source.jpg)
 
-*The picker selects whose profile changes. Field or text supplies the replacement value.*
+*The picker identifies the account. Field or text supplies the replacement value.*
+
+For example, Avery selects Casey in the picker. If Avery is an end user, Avery cannot change Casey's phone number. If Avery is an administrator, Avery can update Casey's profile. With **Current user**, the target is Avery in both cases.
 
 Use **+** for another property and give it a separate source field. The bin beside a row removes the mapping. Check the choices in **User property to update** for your workspace. A property available to Get may be absent from Update.
 
