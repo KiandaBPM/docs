@@ -6,51 +6,54 @@ weight: 3
 
 ## Introduction
 
-The **Remove table row** rule allows you to remove rows within a specified table. The rule targets **only the last row** in a table and will do nothing when there are no rows present in a table. You can apply conditions to this rule which will allow you to perform checks and only remove rows when a certain condition is met.
+**Remove table row** removes one row from the selected table. **Where the rule starts determines which row goes.** If the button is inside a row, clicking it removes that row. If the rule starts outside a row, it removes the **first row**. An empty table stays empty.
 
-## When to use 
+![From Lamps, Cables and Stands, a button inside Cables leaves Lamps and Stands. A button outside the rows leaves Cables and Stands.](/images/rows-remove-position.svg)
 
-You can use this rule paired up with the **Add table row** rule. The add table rule will allow you to add a row with data in its columns and remove table row rule could be applied to a button, used to remove a row if wrong data has been entered. This gives the user the ability to add a row and remove rows. Give the remove table row rule a condition to make sure not to delete valuable data, see [Conditions](/platform/rules/general/add-conditions/) for more detail. To learn more about **Add table row** rule go to [Add table row](/platform/rules/tables/add-table-row/).
+*Illustrated example. Both buttons target Purchase lines. Each test starts with the same three rows.*
 
-You can add this rule:
+## When to use
 
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+- To let a buyer remove a particular line, put a **Remove this line** button **inside the table**. For simple manual removal, the table's built-in row bin may already do what you need.
+- To take the first item off a list, put a **Remove first line** button **outside the table**. Make its effect clear in the label.
+- To delete lines by value, such as every row with **Qty Less than 3**, use [Clear table rows](/platform/rules/tables/clear-table-rows/) with row criteria.
 
 ## Before you get started
 
-For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you want to target when removing rows. To learn how to add a table to your process go to [Table control](/platform/controls/input/table/).
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. Use the [Purchase lines example](/platform/rules/tables/#try-the-same-purchase-in-each-guide) with three different descriptions. With just one row, both button positions give the same result.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select the **Purchase lines** [table](/platform/controls/input/table/). Choose **Controls > Actions > [Button](/platform/controls/actions/button/)**. Set **Title** to `Remove this line` and click **OK**. Check that the button is a column in the table.
+2. Select the button itself. Choose **Add a rule > Tables > Remove table row**. Check that the dialog names the button.
+3. Set **Title** to `Remove this purchase line`. Under **Select a table**, choose **Purchase request > Purchase lines**.
 
-2. Click on **Add a rule** > **Table** > **Remove table row**.
+![Select a table points to the Purchase lines table on the Purchase request form.](/images/rows-remove-target.jpg)
 
-3. In the **Edit rule - Remove table row** dialog box, give the rule a title in the **Title** field.
+*This setting chooses the table. The position of the button determines the row.*
 
-   ![Edit rule - Remove table row](/images/remove-row-edit-rule.jpg)
+4. To restrict when the button can remove a line, use **[Edit conditions](/platform/rules/general/conditions/)**. For example, if the form has a **Status** field, allow the rule to run only when **Status Equals Draft**. Leave conditions empty for the first test.
+5. Click **OK** and save the test design. To compare the second behaviour, select the form outside the table and add a separate button called **Remove first line**. Repeat steps 2 to 4 on that button, name its rule `Remove first purchase line` and select the same table. Confirm with **OK** and save.
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details. It is a good idea to add condition to this rule to prevent deleting valuable information from the table.
+### Test both positions
 
-5. In the **Select a table** option, select the table you want to remove a row from.
+Use disposable rows and reset the table before each test. You can inspect the result without submitting the form.
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+| Starting rows, in order | Action | Rows left, in order |
+| --- | --- | --- |
+| Lamps, Cables, Stands | Click **Remove this line** beside Cables | Lamps, Stands |
+| Lamps, Cables, Stands | Click **Remove first line** outside the table | Cables, Stands |
+| Lamps, Cables, Stands | Click either button with a rule condition that is false | Lamps, Cables, Stands |
+| Empty table | Click **Remove first line** | Empty table |
 
+If you also set up the [request total](/platform/rules/tables/aggregate-table/), start at **€104.35**. After removing Cables, check for **€89.85**. Reset the three rows and remove the first line instead. The expected total is **€44.50**. If the rows change but the amount stays the same, check **Auto update result?** on the table’s **Sum** rule.
+
+If the first line disappears when you intended to remove Cables, check that the rule belongs to the button **in the Cables row**. A button just below the table is outside every row. **Edit conditions** can stop the rule from running, but it does not select a different row.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Click the rule name to edit it or use its switch to disable it. The copy icon opens **Duplicate Rule**. Check the new button's location and table before enabling a copy. Two active removal rules can remove more than one line. The bin beside the rule deletes the rule from the design.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+Compare [Clear table rows](/platform/rules/tables/clear-table-rows/) for filtered deletion, [Add table row](/platform/rules/tables/add-table-row/) for new lines or [all Table rules](/platform/rules/tables/).

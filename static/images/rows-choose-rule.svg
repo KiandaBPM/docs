@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="399" viewBox="0 0 720 399" role="img" aria-labelledby="title description">
+<title id="title">What should happen to the rows?</title>
+<desc id="description">Four choices link each task to its row rule. Adding supplies starting values. Removing depends on the trigger. Clearing uses row criteria. Copying can preserve the original table.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="397" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="24" y="42" font-size="27" font-weight="700" fill="#122E50" text-anchor="start">What should happen to the rows?</text>
+<rect x="21" y="62" width="678" height="72" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="37" y="105" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Create one new line</text>
+<path d="M258 98 L287 98" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 104 L287 98" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 92 L287 98" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="312" y="91" font-size="21" font-weight="700" fill="#244CB5" text-anchor="start">Add table row</text>
+<text x="312" y="116" font-size="18" font-weight="400" fill="#405D78" text-anchor="start">Supply starting values or leave it unmapped.</text>
+<rect x="21" y="144" width="678" height="72" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="37" y="187" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Remove a single line</text>
+<path d="M258 180 L287 180" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 186 L287 180" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 174 L287 180" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="312" y="173" font-size="21" font-weight="700" fill="#006B61" text-anchor="start">Remove table row</text>
+<text x="312" y="198" font-size="18" font-weight="400" fill="#405D78" text-anchor="start">Choose where to put the button.</text>
+<rect x="21" y="226" width="678" height="72" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="37" y="269" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Delete a set of lines</text>
+<path d="M258 262 L287 262" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 268 L287 262" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 256 L287 262" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="312" y="255" font-size="21" font-weight="700" fill="#244CB5" text-anchor="start">Clear table rows</text>
+<text x="312" y="280" font-size="18" font-weight="400" fill="#405D78" text-anchor="start">Set a filter or clear every row.</text>
+<rect x="21" y="308" width="678" height="72" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="37" y="351" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Keep the originals</text>
+<path d="M258 344 L287 344" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 350 L287 344" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M280 338 L287 344" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="312" y="337" font-size="21" font-weight="700" fill="#006B61" text-anchor="start">Copy table rows</text>
+<text x="312" y="362" font-size="18" font-weight="400" fill="#405D78" text-anchor="start">Send selected values to a second table.</text>
+</g>
+</svg>
