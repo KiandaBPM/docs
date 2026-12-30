@@ -12,20 +12,32 @@ Use **Date** to ask when a purchase is needed. A delivery deadline may need only
 
 Open a test process in **Administration > Designer** with administrator or **Design business process** access. Select the form or panel where the field belongs.
 
-1. Choose **Controls > Input > Date**. Select the new field and click the pencil.
+1. Choose **Controls > Input > Date**. Select the new field and click the blue pencil to open its settings.
+
+![The selected Needed by field has a blue pencil between Move and the red bin.](/images/date-field-tools.jpg)
+
+*Use the pencil to edit the field. This example shows the field after you name it.*
+
 2. Enter **Needed by** as the **Title**. Check **Name (Unique)**. Designer suggests a name based on the title.
 3. In **Help text**, enter `Choose the day the items must arrive.` The user can open this hint from the question mark beside the title.
 4. Choose **Date only** under **Display format**. Set **Default date** to **No** so the requester chooses the deadline.
 5. Set **Manual date entry** to **Yes** to allow typing as well as the calendar. Choose **No** to use the picker alone. For phone users, check **Mobile date picker** on a device they use.
+
+![Date settings with Date only selected, Manual date entry set to Yes and Default date set to No.](/images/date-needed-by.jpg)
+
+*With these settings, the requester can type a date or use the calendar. The field starts blank.*
+
 6. Click **OK**. In **Field properties**, select **Required** if every purchase must have a delivery date.
-
-![The calendar icon at the right of a Date field opens the day picker.](/images/date-field-expanded.jpg)
-
-*Select the calendar icon, then choose the delivery day.*
 
 ### Check the date when you reopen a request
 
-In an isolated test process, start a new request with **Run**. Check that **Needed by** is empty. Select a future date, save the test request and reopen that same request. The date you entered should still be there. Opening another new request tests the default again.
+In an isolated test process, start a new request with **Run**. Check that **Needed by** is empty.
+
+![The calendar icon at the right of a Date field opens the day picker.](/images/date-field-expanded.jpg)
+
+*Select the calendar icon to open the day picker.*
+
+Select a future date, save the test request and reopen that same request. The date you entered should still be there. Opening another new request tests the default again.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/date-return-example.gif">
