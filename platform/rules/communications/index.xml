@@ -98,7 +98,7 @@
 &lt;p>&lt;img src="https://docs.kianda.com/images/email-review-attachment.jpg" alt="Attach file to email with Review document selected in File field and the Insert attachment button.">&lt;/p>
 &lt;p>&lt;em>The rule saves a field selection. Check the actual file on the request that triggers the message.&lt;/em>&lt;/p>
 &lt;h3 id="email-connector">Email connector&lt;/h3>
-&lt;p>Check with your administrator whether the subscription uses a &lt;a href="https://docs.kianda.com/platform/connectors/email/#setting-up-a-global-smtp-mail-connector">Global SMTP mail connector&lt;/a> under &lt;strong>Administration &amp;gt; Subscription &amp;gt; Subscription Details &amp;gt; General settings&lt;/strong>. A global connector takes precedence over the sender settings in the rule.&lt;/p>
+&lt;p>Check with your administrator whether the subscription uses a &lt;a href="https://docs.kianda.com/platform/connectors/email/#setting-up-a-global-smtp-mail-connector">Global SMTP mail connector&lt;/a> under &lt;strong>Administration &amp;gt; Settings &amp;gt; General Settings &amp;gt; Platform preferences&lt;/strong>. Look for &lt;strong>Use a custom email connector&lt;/strong>. A global connector takes precedence over the sender settings in the rule.&lt;/p>
 &lt;ul>
 &lt;li>&lt;strong>Send via connector — Yes.&lt;/strong> Select an existing &lt;strong>Email connector&lt;/strong> and choose whether to &lt;strong>Save Sent Items&lt;/strong> in that account. For a specific &lt;strong>From&lt;/strong> address, use a connector authorised to send from it. Typing an address alone is insufficient.&lt;/li>
 &lt;li>&lt;strong>Send via connector — No.&lt;/strong> Check the workspace’s sender configuration and confirm the actual sender in the test inbox.&lt;/li>

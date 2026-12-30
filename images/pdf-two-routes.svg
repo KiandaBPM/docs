@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="title description">
+<title id="title">Choose a PDF route</title>
+<desc id="description">Convert a filled Review document into Review PDF. To create a PDF from a blank Review template, enable conversion in Generate Word document and use its destination.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="348" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="34" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">PDF OUTPUT</text>
+<text x="24" y="71" font-size="27" fill="#122E50" font-weight="700" text-anchor="start" >Do you already have a filled Word file?</text>
+<g transform="translate(24 94) scale(1)">
+<rect x="0" y="0" width="672" height="111" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.3"/>
+<text x="15" y="29" font-size="19" fill="#153554" font-weight="700" text-anchor="start" >Yes   /   Convert to PDF</text>
+<rect x="15" y="48" width="237" height="45" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="133" y="77" font-size="18" fill="#244CB5" font-weight="700" text-anchor="middle" >Review document</text>
+<path d="M268 71h134" stroke="#425F7C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(402 71) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#425F7C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="336" y="61" font-size="15" fill="#425F7C" font-weight="600" text-anchor="middle" >Convert</text>
+<rect x="417" y="48" width="239" height="45" rx="7" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="536" y="77" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >Review PDF</text>
+</g>
+<g transform="translate(24 218) scale(1)">
+<rect x="0" y="0" width="672" height="111" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.3"/>
+<text x="15" y="29" font-size="19" fill="#153554" font-weight="700" text-anchor="start" >No   /   Generate Word document with Convert to PDF? set to Yes</text>
+<rect x="15" y="48" width="237" height="45" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="133" y="77" font-size="18" fill="#244CB5" font-weight="700" text-anchor="middle" >Review template</text>
+<path d="M268 71h134" stroke="#425F7C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(402 71) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#425F7C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="336" y="61" font-size="15" fill="#425F7C" font-weight="600" text-anchor="middle" >Fill and convert</text>
+<rect x="417" y="48" width="239" height="45" rx="7" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="536" y="77" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >Review document</text>
+</g>
+</g>
+</svg>

@@ -103,144 +103,102 @@
 &lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
 &lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: File upload control</title><link>https://docs.kianda.com/platform/controls/input/file-upload/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/file-upload/</guid><description>
-&lt;p>&lt;strong>File upload controls&lt;/strong> (fields) can be inserted in a form if you want form users to be able to upload or store a file(s). File upload fields can also be useful if you want a file to be generated from the information entered in a form or if you want a file to be sent as part of your process - see &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> for more information.&lt;/p>
-&lt;p>For example, in an Inspection process, you may want the user (an inspector) to be able to upload the details of their inspection as a PDF file or photos as they complete an Inspection Form; or you may want the Kianda system to generate a report based on the information in the Inspection Form and to email this as a PDF file to a supervisor.&lt;/p>
+&lt;p>Use a &lt;strong>File&lt;/strong> field to collect an upload, store a template or receive a document from a rule. Decide what belongs in the field and who can remove it. &lt;strong>Removing an attachment can also delete the file from storage&lt;/strong>, depending on the settings you choose.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>In this example a requester uploads a Word file to &lt;strong>Review document&lt;/strong>. A separate &lt;a href="https://docs.kianda.com/platform/rules/files/convert-to-pdf/">Convert to PDF&lt;/a> rule can then write the PDF to a second field.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>File upload field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>File&lt;/strong>. A &lt;strong>New field - File&lt;/strong> dialog box will open with a range of options you can choose from for your new File upload field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/new-file-field2.jpg" alt="Edit file upload field dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong>: You can change the name of the File upload field from the default &amp;lsquo;&lt;strong>File 1&lt;/strong>&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong>: You can insert text to help the form user to complete the File upload field - if you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-upload-help-text.jpg" alt="File upload help text example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the File upload to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Save location&lt;/strong>: This is the location the file will be saved to. When you click on the &lt;strong>Destination&lt;/strong> button, a &lt;strong>Select datasource&lt;/strong> dialog box opens in which you can choose where to save the file(s):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-upload-datasource.jpg" alt="Select datasource dialog box">&lt;/p>
-&lt;p>You can choose to save the file or files to Kianda or to another external data source.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Open file behaviour&lt;/strong>: You can choose whether the file is downloaded or opens in an internet browser.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Folder structure&lt;/strong>: If you have chosen an external data source as the &amp;lsquo;Save location&amp;rsquo; for the file(s) uploaded to the file upload field, you can then choose the folder structure you want to use for saving the files to that external data source.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Allow file override&lt;/strong>: You can choose whether or not to allow file override. If you choose &amp;lsquo;Yes&amp;rsquo;, if a user goes back into the form and uploads another file to the File upload field, this will override the original file they had uploaded. This option works in conjunction with the &lt;strong>Allow uploading multiple files&lt;/strong> option - if you choose to allow multiple files to be uploaded, then the &amp;lsquo;Allow file override&amp;rsquo; option is no longer relevant (as uploading more files will not override file/files already uploaded).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Allow remove file&lt;/strong>: If you select &lt;strong>Yes&lt;/strong>, this allows the form user to come back into the form and remove the file they had previously uploaded, and another option appears - &lt;strong>Remove and delete file&lt;/strong>: if you choose &lt;strong>Yes&lt;/strong>, when the file is removed, it will also be deleted from the location where it was stored specified in the &lt;strong>Save location&lt;/strong>; if you choose &lt;strong>No&lt;/strong>, then only the reference to the file is removed from the form and the file remains in the &lt;strong>Save location&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Allow uploading multiple files&lt;/strong>: Choose &lt;strong>No&lt;/strong> to only allow the user to upload one file or choose &lt;strong>Yes&lt;/strong> to allow the user to upload multiple files.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>File name options&lt;/strong>: Choose whether to keep the original file name, to have the file name auto generated by the system, or to be based on a form field. If you choose &lt;strong>From form field&lt;/strong>, another option appears - &lt;strong>File name field&lt;/strong> - allows you to select a field representing the name of the file:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-name-field.jpg" alt="File name field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>File extension&lt;/strong>: You can set/limit the type of file(s) that can be uploaded by inserting a specific file type. For example, if you insert &lt;strong>.pdf&lt;/strong> in the File extension box, when the user browses for the file to attach, the file type will automatically be set to .pdf. If you want to allow any type of file to be attached, leave this option blank.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable media capture&lt;/strong>: If you choose &lt;strong>Yes&lt;/strong>, this enables the user to capture media to upload - on a mobile device, when the user clicks on the Upload button their camera/video recorder will open (depending on whether you&amp;rsquo;ve selected the file extension to be image or video).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Button text&lt;/strong>: By default, the File upload icon has the text &lt;strong>Browse&lt;/strong>, but you can change this here.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Button icon&lt;/strong>: By default, the file upload icon is &lt;img src="https://docs.kianda.com/images/file-upload-icon.jpg" alt="File upload icon"> but you can change this by clicking the &lt;strong>Button icon&lt;/strong> drop-down menu and choosing a different icon from the large range of icons available.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable background upload&lt;/strong>: Select this checkbox to enable files to be uploaded using a background operation. This option is typically used in conjunction with the &lt;strong>Enable chunked upload&lt;/strong> option.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable chunked upload&lt;/strong>: Select this checkbox to upload files using resumable chunks. This option can be useful if the file size is likely to be large or the network speed is likely to be slow.&lt;/p>
-&lt;p>&lt;strong>Note:&lt;/strong> If you select &lt;strong>Enable background upload&lt;/strong> and &lt;strong>Enable chunked upload&lt;/strong> there is an additional step you need to take to ensure that these upload options work. In your form, you need to select &lt;u>each field or button&lt;/u> that has a &lt;strong>Save process rule&lt;/strong> applied to it, click on that rule to open the &lt;strong>Edit rule&lt;/strong> dialog box and select the &lt;strong>Perform background save&lt;/strong> checkbox. Then click &lt;strong>OK&lt;/strong>. This will ensure that the upload options you&amp;rsquo;ve chosen for your File upload field work as intended.&lt;/p>
-&lt;p>For example, you would need to select the &amp;lsquo;Save process&amp;rsquo; rule attached to the &amp;lsquo;Save&amp;rsquo; button in your form (by clicking on the &lt;strong>Save&lt;/strong> button and then clicking on the &lt;strong>Save process&lt;/strong> rule):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/selecting-save-process-rule.jpg" alt="Selecting Save Process rule">&lt;/p>
-&lt;p>This opens the &lt;strong>Edit rule - Save form&lt;/strong> dialog box - check the &lt;strong>Perform background save&lt;/strong> option and then click &lt;strong>OK&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/save-process-rule-perform-background.jpg" alt="Edit rule dialog box perform background save">&lt;/p>
-&lt;p>If the &lt;strong>Enable background upload&lt;/strong> and &lt;strong>Enable chunked upload&lt;/strong> options are chosen and a user completes a form while they are in an area with poor coverage, once the user re-establishes internet connection they will need to go back into Kianda and click the &lt;strong>Force refresh&lt;/strong> button &lt;img src="https://docs.kianda.com/images/refresh.png" alt="Refresh button"> at the top right of the &lt;strong>Home&lt;/strong> page.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Show uploaded files count&lt;/strong>: Select &lt;strong>Yes&lt;/strong> to show the number of uploaded files.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Once you complete the &lt;strong>New field - File&lt;/strong> dialog box and click &lt;strong>OK&lt;/strong>, a new &lt;strong>File upload field&lt;/strong> is added to your form, with the name you inserted as the &lt;strong>Title&lt;/strong> in the dialog box (by default the title is &lt;strong>File 1&lt;/strong> unless you change it).&lt;/p>
-&lt;/li>
+&lt;li>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> as an &lt;strong>Administrator&lt;/strong> or a user with &lt;strong>Design business process&lt;/strong> access to that process. Select the &lt;strong>Purchase request&lt;/strong> form.&lt;/li>
+&lt;li>Select &lt;strong>Controls &amp;gt; Input &amp;gt; File&lt;/strong>. In &lt;strong>New field - File&lt;/strong>, set &lt;strong>Title&lt;/strong> to &lt;strong>Review document&lt;/strong>. Check the unique &lt;strong>Name&lt;/strong> suggested from the title, for example &lt;code>reviewDocument&lt;/code>.&lt;/li>
+&lt;li>Add &lt;strong>Help text&lt;/strong>, such as &lt;em>Upload one completed Word document for review.&lt;/em> Users can open this guidance from the question mark beside the title. Use &lt;strong>Custom CSS class name&lt;/strong> only if you have a matching style in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>.&lt;/li>
+&lt;li>Select &lt;strong>Destination&lt;/strong> and choose a location you can use for testing. Choose &lt;strong>None&lt;/strong> under &lt;strong>Folder structure&lt;/strong> to save directly there. Start with &lt;strong>Original file name&lt;/strong>.&lt;/li>
+&lt;li>For this single upload, enter &lt;code>.docx&lt;/code> in &lt;strong>File extension&lt;/strong>. Set &lt;strong>Allow uploading multiple files&lt;/strong>, &lt;strong>Allow file override&lt;/strong> and &lt;strong>Allow remove file&lt;/strong> to &lt;strong>No&lt;/strong>. Leave the button text as &lt;strong>Browse&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong>. Save the draft in Designer. Use a disposable file and an isolated test record to &lt;a href="#saving-changes-and-version-history">check the upload&lt;/a>.&lt;/li>
 &lt;/ol>
-&lt;p>In the example of our Inspection Form, the new File upload field (titled &lt;strong>Upload photos&lt;/strong>) added to the form could look like this when a user views it on a mobile phone (to see how your form or field will look on a mobile, view it in &lt;strong>Mobile preview&lt;/strong> by using the &lt;strong>Preview&lt;/strong> option which can be opened by clicking the play button icon &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview">):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-upload-example-mobile.jpg" alt="File upload example mobile phone">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-selected-document.jpg" alt="The selected Review document field shows Browse, the drag handle and the edit and delete controls.">&lt;/p>
+&lt;p>&lt;em>Select the field title to configure it in Designer. Use Browse on the running form to choose a file.&lt;/em>&lt;/p>
+&lt;h3 id="choose-where-to-store-the-file">Choose where to store the file&lt;/h3>
+&lt;p>Under &lt;strong>Save location&lt;/strong>, select &lt;strong>Destination&lt;/strong> to choose Kianda storage or a configured external data source. Check access to the destination and the folder before using a live process. Set &lt;strong>Open file behaviour&lt;/strong> to &lt;strong>Download&lt;/strong> or &lt;strong>Open in browser&lt;/strong> to suit the file and the device.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-folder-options.jpg" alt="The Kianda Files destination with Download and the four Folder structure choices. None is selected.">&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Folder structure&lt;/th>
+&lt;th style="text-align:left">Where to look for the file&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>None&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">Directly in the selected location&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Process&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">In a folder for the process&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Process / Form&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">In a form folder under the process folder&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Custom&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">In the hierarchy you set up using the folder options&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="choose-how-to-name-the-file">Choose how to name the file&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Original file name&lt;/strong> keeps the name supplied with the file.&lt;/li>
+&lt;li>&lt;strong>Auto generated&lt;/strong> lets Kianda supply the name.&lt;/li>
+&lt;li>&lt;strong>From form field&lt;/strong> reveals &lt;strong>File name field&lt;/strong>. Select a field, for example &lt;strong>Purchase request &amp;gt; Item or service&lt;/strong>, and fill it in before uploading. If two requests can have the same item, choose a more distinctive value such as a request reference.&lt;/li>
+&lt;/ul>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/upload-name-example.gif">
+&lt;img src="https://docs.kianda.com/images/upload-name-example-still.png" alt="Original file name, Auto generated and From form field are the three choices. The last reveals File name field with Item or service selected." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>The same File field with three different naming options. Only From form field needs a source field.&lt;/em> &lt;a href="https://docs.kianda.com/images/upload-name-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/upload-name-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="control-replacement-and-removal">Control replacement and removal&lt;/h3>
+&lt;p>Under &lt;strong>Upload &amp;amp; file handling&lt;/strong>, decide whether users need one file or several. For a single file, &lt;strong>Allow file override&lt;/strong> lets a later upload replace the current one. With &lt;strong>Allow uploading multiple files&lt;/strong> set to &lt;strong>Yes&lt;/strong>, users can add files alongside the existing ones. Use &lt;strong>Show uploaded files count&lt;/strong> to show the number of files.&lt;/p>
+&lt;p>Set &lt;strong>Allow remove file&lt;/strong> to &lt;strong>Yes&lt;/strong> only if the user should be able to remove an attachment. This reveals &lt;strong>Remove and delete file&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-remove-or-delete.svg" alt="With Allow remove file enabled, No removes only the form reference. Yes also deletes the stored file.">&lt;/p>
+&lt;ul>
+&lt;li>Choose &lt;strong>No&lt;/strong> to remove the link from the form and leave the file in its save location.&lt;/li>
+&lt;li>Choose &lt;strong>Yes&lt;/strong> to delete the stored file as well. Check who else uses that file before enabling this option.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-file-options.jpg" alt="File settings with multiple uploads, removal and deletion enabled. The extension and background upload settings appear below.">&lt;/p>
+&lt;p>&lt;em>This example allows several files and deletes stored files on removal. For the single review document above, leave those options off.&lt;/em>&lt;/p>
+&lt;h3 id="choose-file-types-and-upload-methods">Choose file types and upload methods&lt;/h3>
+&lt;ul>
+&lt;li>Use &lt;strong>File extension&lt;/strong> to filter the file picker, for example &lt;code>.pdf&lt;/code> for a PDF or &lt;code>image/*&lt;/code> for images. Leave it empty to allow any file type.&lt;/li>
+&lt;li>Enable &lt;strong>Allow drag &amp;amp; drop&lt;/strong> for users who want to drag a file onto the field. For photos or video, try &lt;strong>Enable media capture&lt;/strong> with the corresponding file type on the intended mobile device.&lt;/li>
+&lt;li>Under &lt;strong>Button settings&lt;/strong>, adjust the text, icon and colour. A label such as &lt;strong>Upload quote&lt;/strong> can distinguish this field from others on the same form.&lt;/li>
+&lt;/ul>
+&lt;h3 id="set-up-background-and-chunked-uploads">Set up background and chunked uploads&lt;/h3>
+&lt;p>&lt;strong>Enable background upload&lt;/strong> lets the upload run in the background. &lt;strong>Enable chunked upload&lt;/strong> transfers the file in resumable parts. Kianda recommends chunks for larger files (over 2 MB) and slower networks. The 2 MB figure is guidance for choosing an upload method.&lt;/p>
+&lt;ol>
+&lt;li>Open the File field, enable the upload options you need and select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select the form&amp;rsquo;s &lt;strong>Save&lt;/strong> button. In &lt;strong>Rules&lt;/strong>, open its &lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a> rule. The rule in this example is titled &lt;strong>Save process&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Action&lt;/strong>, select &lt;strong>Perform background save&lt;/strong> and choose &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Repeat for &lt;strong>every&lt;/strong> field or button with a Save form rule that can save this upload, including a separate submit button if it has one. Save the process design and test each path.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-save-rules.jpg" alt="The Save button has two rules. Save process appears above Close.">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-save-options.jpg" alt="The Save form rule titled Save process with the Perform background save checkbox under Action.">&lt;/p>
+&lt;p>&lt;em>The checkbox is clear in this example. Select it on each relevant save rule.&lt;/em>&lt;/p>
+&lt;p>If a connection drops during an upload, reconnect, return to Kianda and use &lt;strong>Force refresh&lt;/strong> on the Home page. Reopen the record and check for the file in the field and at the destination before trying another upload.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-file-upload-fields">How to edit, move and delete File upload fields&lt;/h3>
-&lt;p>To edit a &lt;strong>File upload field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Select the File upload field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-upload-edit-field.jpg" alt="Select file upload field to edit">&lt;/p>
-&lt;ol start="3">
-&lt;li>The &lt;strong>Edit field - File&lt;/strong> dialog box will open, enabling you to choose from the same range of options as appear in the &lt;strong>New field - File&lt;/strong> dialog box (as already discussed in &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload#how-to-get-started">How to get started&lt;/a>).&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-upload-edit-field-dialog2.jpg" alt="Edit date field dialog box">&lt;/p>
-&lt;p>​ You can make any changes you wish in this dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
-&lt;p>To move a &lt;strong>File upload field&lt;/strong>, simply:&lt;/p>
-&lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it to within your form.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/upload-file-draghandle.jpg" alt="Date field drag handle">&lt;/p>
-&lt;p>To delete a &lt;strong>File upload field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>Select the field title or drag handle in Designer. Use the &lt;strong>pen&lt;/strong> to change the settings and &lt;strong>OK&lt;/strong> to confirm. Drag the handle to reposition the field. To delete the field from the design, check which rules depend on it, then use the &lt;strong>bin&lt;/strong> and confirm with &lt;strong>OK&lt;/strong>. To remove an attachment from a record, use the &lt;a href="#control-replacement-and-removal">removal settings&lt;/a> instead.&lt;/p>
 &lt;h3 id="how-to-edit-file-upload-field-properties">How to edit File upload field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>File upload field&lt;/strong>, select the field (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-upload-field-prop.jpg" alt="Field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>File upload field&lt;/strong> titled &amp;lsquo;Upload photos&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>File&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Upload photos&amp;rsquo;.&lt;/li>
-&lt;li>&lt;strong>Show title&lt;/strong> - If this is selected, the File upload field title will be shown in the form.&lt;/li>
-&lt;li>&lt;strong>Required&lt;/strong> - If this is selected, the File upload field will be mandatory for the form user.&lt;/li>
-&lt;li>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/li>
-&lt;li>&lt;strong>Visible&lt;/strong> - If this is selected, the File upload field will be visible in the form.&lt;/li>
-&lt;li>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the File upload field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the field and open &lt;strong>Field properties&lt;/strong> on the right. Check &lt;strong>Field type&lt;/strong> and &lt;strong>Title&lt;/strong>. Use &lt;strong>Show title&lt;/strong>, &lt;strong>Required&lt;/strong>, &lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong> to control how users interact with it. Adjust &lt;strong>Layout&lt;/strong> and check both desktop and mobile widths.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-document-properties.jpg" alt="Review document is a visible, enabled File field with Show title selected and Required clear.">&lt;/p>
+&lt;p>&lt;em>For a rule&amp;rsquo;s output, check whether making the destination required would block the user before the rule creates the file.&lt;/em> See &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Save the design in Designer. Use &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Design Version History&lt;/a> to review earlier designs. To verify an actual upload, run a test with permission to save a record.&lt;/p>
+&lt;ol>
+&lt;li>Use &lt;strong>Browse&lt;/strong> to attach a small &lt;code>.docx&lt;/code> file, save the test request and reopen it.&lt;/li>
+&lt;li>Open the attachment. Check the name, contents and destination. Repeat as the intended reader if they need to open the file.&lt;/li>
+&lt;li>If the file is missing, check the selected folder and naming option. If it only fails on one button, compare its &lt;strong>Perform background save&lt;/strong> setting with the working path. If the reader sees a link but cannot open it, check their access to the stored file.&lt;/li>
+&lt;/ol>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>File upload control&lt;/strong>, find out more about the other types of &lt;strong>Input fields&lt;/strong> you can add to a Kianda process:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/list/">List control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: List control</title><link>https://docs.kianda.com/platform/controls/input/list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/list/</guid><description>
+&lt;p>Use separate File fields to &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">generate a Word document&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/files/convert-to-pdf/">convert an existing document to PDF&lt;/a>. For other input types, see &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p></description></item><item><title>Platform: List control</title><link>https://docs.kianda.com/platform/controls/input/list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/list/</guid><description>
 &lt;p>&lt;strong>List fields&lt;/strong> (controls) can be manually entered into a form or can be linked to from an external site like SharePoint. There are different display options - from drop-down lists to checklists - as well as other options (like the ability to make a list field mandatory for a user to complete).&lt;/p>
 &lt;p>For example, you could insert a list field in your form that will show a drop-down list of Types of Training that is maintained on SharePoint. The &lt;strong>advantage&lt;/strong> of linking to an external data source like this is that your list will stay &lt;strong>up-to-date&lt;/strong> with any changes made to the list on SharePoint.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>

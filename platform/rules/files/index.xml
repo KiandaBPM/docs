@@ -79,70 +79,93 @@
 &lt;p>To find out more about other File management rules go to &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p>
 &lt;p>​&lt;/p></description></item><item><title>Platform: Convert to PDF</title><link>https://docs.kianda.com/platform/rules/files/convert-to-pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/convert-to-pdf/</guid><description>
-&lt;p>The &lt;strong>Convert to PDF&lt;/strong> rule allows you to convert a Word document (.doc or .docx) into a PDF (.pdf) file. This rule is very useful when sharing Word documents using the &lt;strong>send email&lt;/strong> rule, the &lt;strong>Convert to PDF&lt;/strong> rule will convert a file into PDF which can be &lt;strong>attached&lt;/strong> to an email. This will allow other users to open the PDF file on any device.&lt;/p>
+&lt;p>Use &lt;strong>Convert to PDF&lt;/strong> to turn an existing Word file (&lt;code>.doc&lt;/code> or &lt;code>.docx&lt;/code>) into a PDF in a separate File field. Start by opening the Word file. If it still contains blank labels or template tags, finish generating the document first.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you need to convert a .doc or .docx file into a PDF. PDF files are very useful as they can be opened on any device.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/pdf-two-routes.svg" alt="If you have a finished Word file, convert Review document into Review PDF. If you have a template, use Generate Word document with its PDF option and put the result in Review document.">&lt;/p>
 &lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
+&lt;li>&lt;strong>You already have a completed Word file.&lt;/strong> Follow this guide. A requester can open the Word copy, check it and select &lt;strong>Create PDF&lt;/strong> when ready.&lt;/li>
+&lt;li>&lt;strong>You have a blank template and only need the PDF.&lt;/strong> Use &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate Word document&lt;/a> with &lt;strong>Convert to PDF?&lt;/strong> set to &lt;strong>Yes&lt;/strong>. Check that the selected destination accepts PDF files. You can skip the separate conversion rule.&lt;/li>
 &lt;/ul>
+&lt;p>You can attach the rule to a field, a form or a process. A button gives the user control over when to convert. A form rule runs on submission and a process rule runs on load. Consider what happens if someone reopens a request. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Convert to PDF&lt;/strong> rule, in your process you need to have created at least one or more forms. The rule also requires two file fields in order to select a &lt;strong>Word document&lt;/strong> file and the other is used to store the &lt;strong>converted PDF version&lt;/strong>. To learn how to add a file go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>File field&lt;/strong> &lt;strong>(Word document)&lt;/strong> - used to hold the Word document file that you want to convert.&lt;/li>
-&lt;li>&lt;strong>File field&lt;/strong> &lt;strong>(Converted PDF file)&lt;/strong> - used to store the converted PDF version of the original Word document file.&lt;/li>
-&lt;/ul>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. On &lt;strong>Purchase request&lt;/strong>, add or identify these &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File fields&lt;/a>. Keep both visible for the test.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">File field&lt;/th>
+&lt;th style="text-align:left">What it holds&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Review document&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">One completed Word file. Open it and check the purchase details.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Review PDF&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">The destination for the new PDF. Start with an empty field and check that it accepts &lt;code>.pdf&lt;/code> files.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If your process also generates the Word file, keep &lt;strong>Review template&lt;/strong> as a third, separate field. Leave conversion off in &lt;strong>Generate Word document&lt;/strong> so &lt;strong>Review document&lt;/strong> contains a Word file for this rule.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>File management&lt;/strong> &amp;gt; &lt;strong>Convert to PDF&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Convert to PDF&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/convert-to-pdf-edit-rule.jpg" alt="Edit rule - convert to PDF">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Convert Word File&lt;/strong> - used to hold the Word document file that you want to convert.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Converted PDF File&lt;/strong> - used to store the converted PDF version of the original Word document file.&lt;/p>
-&lt;p>See below for an example of a Word document before and after conversion, note the file extension in the &lt;strong>Word file&lt;/strong> field before converting into a PDF:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/convert-to-pdf-example-before.jpg" alt="Convert to pdf before">&lt;/p>
-&lt;p>Below is an image representing the result after converting the Word document file into a PDF, note the file extension in the &lt;strong>Converted PDF file&lt;/strong> field:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/convert-to-pdf-example.jpg" alt="Edit rule - convert to PDF">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>On the form, choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Name the button &lt;strong>Create PDF&lt;/strong> and select it. Keep email and submission actions off this button for the first test.&lt;/li>
+&lt;li>Select &lt;strong>Add a rule &amp;gt; File management &amp;gt; Convert to PDF&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Create review PDF&lt;/strong>. Use &lt;strong>Edit conditions&lt;/strong> if conversion should run only for certain requests. See &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Conditions&lt;/a>.&lt;/li>
+&lt;li>Under &lt;strong>Action&lt;/strong>, open &lt;strong>Convert Word File&lt;/strong>. Expand &lt;strong>Purchase request&lt;/strong> and choose &lt;strong>Review document&lt;/strong>, the field with the completed copy.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/pdf-pick-file.jpg" alt="The source picker lists Review template and Review document under Purchase request. Choose Review document.">&lt;/p>
+&lt;p>&lt;em>If these are the only two fields in your template-based process, close the dialog and add Review PDF to the form. Reopen or add the rule and select the source again.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/pdf-choose-source.jpg" alt="Convert Word File contains Review document. Converted PDF File is still empty on the right.">&lt;/p>
+&lt;p>&lt;em>The source is selected. The destination on the right is still empty.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>In &lt;strong>Converted PDF File&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Review PDF&lt;/strong>.&lt;/li>
+&lt;li>Check that the two fields are different. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;/ol>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>Open a saved test request. Upload a completed Word file to &lt;strong>Review document&lt;/strong> or generate one from the template. Check a value you can recognise, such as supplier code &lt;strong>SUP-002&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Create PDF&lt;/strong> once. Look for a new file ending in &lt;code>.pdf&lt;/code> in &lt;strong>Review PDF&lt;/strong>.&lt;/li>
+&lt;li>Open that PDF. Compare the supplier code, totals, table rows and page breaks with the Word document. If an approver needs to open the stored copy, check access as that reader before sharing the link.&lt;/li>
 &lt;/ol>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/pdf-result-example.gif">
+&lt;img src="https://docs.kianda.com/images/pdf-result-example-still.png" alt="The original example has a .docx in Word file. After conversion, Converted PDF file holds a separate .pdf." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Before and after in an earlier Kianda example. Word file corresponds to Review document and Converted PDF file to Review PDF.&lt;/em> &lt;a href="https://docs.kianda.com/images/pdf-result-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/pdf-result-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="troubleshoot-conversion">Troubleshoot conversion&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Symptom&lt;/th>
+&lt;th style="text-align:left">First check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">The source is missing from the picker&lt;/td>
+&lt;td style="text-align:left">Check the form and the field type. Both selectors need File fields.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">The button produces no PDF&lt;/td>
+&lt;td style="text-align:left">Check that the source opens as a Word file. Inspect the rule switch, conditions and &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>. If the button performs validation, resolve any validation errors first.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">The PDF contains empty tags&lt;/td>
+&lt;td style="text-align:left">Open the source. If it is the blank template, select the completed Word field and try again with an empty test destination.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">The PDF shows an older request&lt;/td>
+&lt;td style="text-align:left">Check the file already in the destination and its &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/#control-replacement-and-removal">replacement settings&lt;/a>. Use a fresh test record to isolate the conversion.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>Select the button, form or process that owns the rule. Under &lt;strong>Rules&lt;/strong>, select the rule title to edit it or use the switch to disable it. Use &lt;strong>Duplicate&lt;/strong> to copy a rule and check the new conditions and destination before enabling it. Use the &lt;strong>bin&lt;/strong> to remove an unwanted rule. Save the design after making changes.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;ul>
-&lt;li>When converting files to a &lt;strong>PDF format&lt;/strong>, you can set the &lt;strong>destination&lt;/strong> of the &lt;strong>converted file field&lt;/strong> to a location where you want to &lt;strong>store&lt;/strong> the PDF. This will save you some time as you will not have to &lt;strong>download&lt;/strong> the converted file because the &lt;strong>destination&lt;/strong> that you choose in the file field will keep a separate copy.&lt;/li>
-&lt;/ul>
+&lt;p>Choose the storage location on &lt;strong>Review PDF&lt;/strong> itself. Open the field with the pen and select &lt;strong>Destination&lt;/strong>. Check the folder and write access there if the source opens but the PDF cannot be stored.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other File management rules go to &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Generate Word document</title><link>https://docs.kianda.com/platform/rules/files/generate-word-document/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/generate-word-document/</guid><description>
+&lt;p>For email, select &lt;strong>Review PDF&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#attachments">Attachments&lt;/a> and check the attachment before sending. See &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a> for other file actions.&lt;/p></description></item><item><title>Platform: Generate Word document</title><link>https://docs.kianda.com/platform/rules/files/generate-word-document/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/generate-word-document/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>Use &lt;strong>Generate Word document&lt;/strong> to fill a Word template with values from a process. For a purchase review, keep the blank template in &lt;strong>Review template&lt;/strong> and send the completed copy to &lt;strong>Review document&lt;/strong>. The first file proves you have a template. Open the second to check that the purchase details came through.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/word-review-destination.svg" alt="Review template and the stored purchase details feed Generate Word document. Review document holds the copy to check before sending.">&lt;/p>

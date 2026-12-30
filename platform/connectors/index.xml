@@ -442,110 +442,106 @@
 &lt;/ol>
 &lt;h2 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
 &lt;p>Your &lt;strong>Oracle database connector&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Email connector</title><link>https://docs.kianda.com/platform/connectors/email/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/email/</guid><description>
-&lt;p>In your company&amp;rsquo;s Kianda platform you can connect an emailing service such as Outlook or Gmail. This allows you to send automated emails from a specified email account such as support@ or info@. The email connector feature It is mostly used when applying the &lt;strong>Send email&lt;/strong> rule, which allows you to set a &lt;strong>From&lt;/strong> field. For example setting up a payroll &lt;strong>Email connector&lt;/strong> would be used to send automated emails to employees with their payslips attached. To learn more about send email rule go to &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email&lt;/a>.&lt;/p>
+&lt;p>To send a purchase approval from a shared address, first check whether your workspace already uses a &lt;a href="#setting-up-a-global-smtp-mail-connector">global SMTP connector&lt;/a>. If the process only needs to send messages, choose &lt;strong>SMTP only&lt;/strong>. You can set up sending without configuring an incoming mailbox.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>You need the &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage data sources&lt;/strong> role to manage data sources. Check your rights to edit an existing connection before changing it. Agree the sending account, permitted sender address and a test inbox with your mail administrator.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>+ Add new&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new data connector button"> and choose &lt;strong>Email&lt;/strong> from the list of data sources provided.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be automatically brought to the &lt;strong>Email connection details&lt;/strong> page where we can start setting up the email connector.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/email-connector-settings.jpg" alt="Sharepoint datasources">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Choose a &lt;strong>Display name&lt;/strong> for your email connector. This is used to distinguish between different email connectors on your platform.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the following example we will use an outlook office 365 IMAP to set up the connector. Fill in the following details:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>IMAP server&lt;/strong> - the IMAP server address of your provider. &lt;strong>outlook.office365.com&lt;/strong> in this example&lt;/li>
-&lt;li>&lt;strong>IMAP server port&lt;/strong> - the IMAP port your provider listens to. Port number is &lt;strong>993&lt;/strong> in this example.&lt;/li>
-&lt;li>&lt;strong>Use SSL&lt;/strong> - IMAP security of your provider. Outlook uses SSL therefore we need to &lt;strong>enable&lt;/strong> it.&lt;/li>
-&lt;li>&lt;strong>Username / email&lt;/strong> - the email provider credentials. In this example we are creating a support@ connector.&lt;/li>
-&lt;li>&lt;strong>Password&lt;/strong> - the password to access your email account.&lt;/li>
-&lt;li>&lt;strong>Enable mail send from&lt;/strong> - allows you to fill in details used to send emails.&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about IMAP settings and how to obtain them, go to &lt;a href="https://docs.kianda.com/platform/connectors/email/#imap-settings">IMAP settings&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/email-connector-imap.jpg" alt="IMAP settings">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you select &lt;strong>Yes&lt;/strong> in the &lt;strong>Enable mail send from&lt;/strong>, you are prested with SMTP details. Fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>SMTP server&lt;/strong> - the SMTP server address of your provider. In this example it is &lt;strong>smtp.office365.com&lt;/strong>.&lt;/li>
-&lt;li>&lt;strong>SMTP server port&lt;/strong> - the SMTP port your provider listens to. In this example it&amp;rsquo;s port &lt;strong>587&lt;/strong>.&lt;/li>
-&lt;li>&lt;strong>Use SSL&lt;/strong> - IMAP security of your provider. Outlook uses SSL therefore we need to &lt;strong>enable&lt;/strong> it.&lt;/li>
-&lt;li>&lt;strong>Email Address&lt;/strong> - Used to send test email to ensure emails are delivered.&lt;/li>
-&lt;li>&lt;strong>Use same credentials as above&lt;/strong>
-&lt;ul>
-&lt;li>&lt;strong>Yes&lt;/strong> - selecting this will ensure to use the same credentials as stated in the above IMAP settings.&lt;/li>
-&lt;li>&lt;strong>No&lt;/strong> - selecting this will enable you to use different credentials for the SMTP server.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about IMAP settings and how to obtain them, go to &lt;a href="https://docs.kianda.com/platform/connectors/email/#smtp-details">SMTP settings&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you have added Email details, you are ready to test your connection and add security. At the bottom of the &lt;strong>Email details&lt;/strong> page, click on &lt;strong>Test connection&lt;/strong> button &lt;img src="https://docs.kianda.com/images/test-connection.jpg" alt="Test connection for REST Service"> and if the service has been correctly configured, then you should receive a notification saying &lt;strong>Connection test succeeded&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/save-connection.jpg" alt="Save connection button">to save the connection and you will receive a notification saying &lt;strong>Details saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add Security settings by clicking on the &lt;strong>Security&lt;/strong> button, go to &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Setting security for data sources&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Close&lt;/strong> to close the details page and return to the datasource management main view.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration &amp;gt; Data sources&lt;/strong>. Check for an existing connector approved for this use.&lt;/li>
+&lt;li>To create one, select &lt;strong>Add new data source &amp;gt; Email&lt;/strong>. On &lt;strong>Email connection details&lt;/strong>, enter a &lt;strong>Display name&lt;/strong> that tells designers what it does, for example &lt;strong>Purchase review mail&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Email provider&lt;/strong> and &lt;strong>Connection mode&lt;/strong>. Follow the &lt;a href="#connect-office-365">Office 365&lt;/a> or &lt;a href="#connect-another-provider">Other&lt;/a> steps below.&lt;/li>
 &lt;/ol>
-&lt;h3 id="imap-settings">IMAP settings&lt;/h3>
-&lt;p>Internet Message Access Protocol, or IMAP, is &lt;strong>a standard email retrieval (incoming) protocol&lt;/strong>. It stores email messages on a mail server and enables the recipient to view and manipulate them as though they were stored locally on their device(s). These settings are needed to connect to your emailing service and authentication of ownership. In order to activate your email connector we need to fill out the following:&lt;/p>
-&lt;blockquote>
-&lt;p>Note: some email providers need IMAP settings enabled as they are disabled by default.&lt;/p>
-&lt;/blockquote>
-&lt;ul>
-&lt;li>&lt;strong>IMAP server&lt;/strong> - IMAP server is an address for a given mailing service, it usually comes in the form of &lt;strong>imap.yourdomain.com&lt;/strong>. For example Google&amp;rsquo;s IMAP is &lt;strong>imap.gmail.com&lt;/strong>. To access your IMAP address, contact your email provider or email server.&lt;/li>
-&lt;li>&lt;strong>IMAP server port&lt;/strong> - Indicates which port your IMAP server listens to. The IMAP server typically listen to a well known port &lt;strong>143&lt;/strong> or &lt;strong>993&lt;/strong> with &lt;strong>SSL/TSL&lt;/strong> functionality. The port information can be found by contacting your email provider.&lt;/li>
-&lt;li>&lt;strong>Use SSL&lt;/strong> - Secure Socket Layer (SSL) is a standard technology for keeping the internet connection secure and safeguarding. Contact your email provider to find out if &lt;strong>SSL&lt;/strong> is required when accessing IMAP server.&lt;/li>
-&lt;li>&lt;strong>Username/ email&lt;/strong> - The credentials used to access your emailing account. Indicates which email will be used to send mail.&lt;/li>
-&lt;li>&lt;strong>Password&lt;/strong> - The credentials used to access your emailing account.&lt;/li>
-&lt;li>&lt;strong>Enable mail send from&lt;/strong> - With this option you can choose the ability to send email &lt;strong>OUT&lt;/strong> to others using the connected emailing service. If you choose &lt;strong>Yes&lt;/strong>, you need to fill in &lt;strong>SMTP details&lt;/strong>. To find out more got to &lt;a href="https://docs.kianda.com/platform/connectors/email/#smtp-details">SMTP detail&lt;/a>.&lt;/li>
-&lt;/ul>
-&lt;h3 id="smtp-details">SMTP details&lt;/h3>
-&lt;p>Simple Mail Transfer Protocol or SMTP, is &lt;strong>a standard email outgoing (sending) protocol&lt;/strong>. It is used for sending email messages from one email account to another via the internet. The SMTP server checks whether the two emails are valid and proceeds with sending of the email. To be able sending of email using your email provider, the following details need to be filled out:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>SMTP server&lt;/strong> - SMTP server is an address for a given mailing service, it usually comes in the form of &lt;strong>smtp.yourdomain.com&lt;/strong>. For example Google&amp;rsquo;s SMTP is &lt;strong>smtp.gmail.com&lt;/strong>. To access your IMAP address, contact your email provider or email server.&lt;/li>
-&lt;li>&lt;strong>SMTP server port&lt;/strong> - Indicates which port your SMTP server listens to. The SMTP servers typically listen to port &lt;strong>25&lt;/strong> if unencrypted or &lt;strong>465&lt;/strong> with &lt;strong>SSL&lt;/strong> encryption. The port information can be found by contacting your email provider.&lt;/li>
-&lt;li>&lt;strong>Email address&lt;/strong> - Used to send test email to ensure emails are delivered.&lt;/li>
-&lt;li>&lt;strong>Use same credentials as above&lt;/strong> - By choosing &lt;strong>Yes&lt;/strong>, you will be using the same credentials to log into your SMTP server as you are to the IMAP server. If your SMTP server credentials are different, select &lt;strong>No&lt;/strong> to be presented with:
-&lt;ul>
-&lt;li>&lt;strong>SMTP Username&lt;/strong> - The credentials used to access your SMTP provider.&lt;/li>
-&lt;li>&lt;strong>Password&lt;/strong> - The credentials used to access your SMTP provider.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;h2 id="setting-up-a-global-smtp-mail-connector">Setting up a Global SMTP mail connector&lt;/h2>
-&lt;p>As mentioned above, you can create multiple &lt;strong>Email connectors&lt;/strong> and use them to send emails using different email accounts such as support@ or info@. You can also choose to ignore all &lt;strong>email connectors&lt;/strong> as well as the &lt;a href="mailto:no-reply@kianda.com">no-reply@kianda.com&lt;/a> emails by enabling one &lt;strong>Global SMTP connector&lt;/strong> which forces all sent email to come from one single connector. To set a &lt;strong>Global SMTP connector&lt;/strong>, you need &lt;strong>Administrator&lt;/strong> rights in your Kianda platform.&lt;/p>
-&lt;blockquote>
-&lt;p>Note: to set up a global SMTP mail connector, you need to have an &lt;strong>Email connector&lt;/strong> set up, see the steps under &lt;a href="#how-to-get-started">How to get started&lt;/a> on how to set up an email connector.&lt;/p>
-&lt;/blockquote>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">What the process needs&lt;/th>
+&lt;th style="text-align:left">Connection mode&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">Read incoming messages&lt;/td>
+&lt;td style="text-align:left">&lt;strong>IMAP only&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Send messages, such as a review request&lt;/td>
+&lt;td style="text-align:left">&lt;strong>SMTP only&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Read and send messages&lt;/td>
+&lt;td style="text-align:left">&lt;strong>IMAP &amp;amp; SMTP (Read &amp;amp; Send Emails)&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/mail-mode-example.gif">
+&lt;img src="https://docs.kianda.com/images/mail-mode-example-still.png" alt="The Connection mode selector shows IMAP only for reading, SMTP only for sending, and IMAP and SMTP for both." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Three alternative settings. Choose the one that matches the work this connector needs to do.&lt;/em> &lt;a href="https://docs.kianda.com/images/mail-mode-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/mail-mode-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="connect-office-365">Connect Office 365&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Subscription&lt;/strong> &amp;gt; &lt;strong>Subscription Details&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under General settings, select &lt;strong>Yes&lt;/strong> on the &lt;strong>Enable Global SMTP Main Connector&lt;/strong> option.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A &lt;strong>SMTP Email&lt;/strong> connector dropdown box appears. Select your desired email connector.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Enable save to &amp;ldquo;Sent Items&amp;rdquo;&lt;/strong> option select &lt;strong>Yes&lt;/strong> if you want your email to save all emails sent and select &lt;strong>No&lt;/strong> to not save. If you select &lt;strong>Yes&lt;/strong>, the emails will be saved in the &lt;strong>Sent Items&lt;/strong> folder in your email.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/email-connector-global-settings.jpg" alt="Global settings">&lt;/p>
-&lt;/li>
-&lt;/ol></description></item><item><title>Platform: File system</title><link>https://docs.kianda.com/platform/connectors/file-system/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/file-system/</guid><description>
+&lt;li>Set &lt;strong>Email provider&lt;/strong> to &lt;strong>Office 365&lt;/strong> and confirm the mode. Enter the authorised sign-in address in &lt;strong>Office 365 username&lt;/strong>.&lt;/li>
+&lt;li>For a mode that reads mail, enter &lt;strong>Mailbox email&lt;/strong> if the mailbox differs from the sign-in address. Leave it empty to use the same mailbox. Check that the account has access.&lt;/li>
+&lt;li>For a mode that sends mail, check &lt;strong>SMTP default &amp;ldquo;from&amp;rdquo; email&lt;/strong>. Use an address the account is authorised to send from.&lt;/li>
+&lt;li>Select &lt;strong>Authorize&lt;/strong> and complete the sign-in with the approved account. Check the connection status, then &lt;a href="#test-and-save-the-connection">test and save&lt;/a>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mail-office-account.jpg" alt="The Office 365 provider with both protocols selected shows Office 365 username, Mailbox email, SMTP default from email and Authorize.">&lt;/p>
+&lt;p>&lt;em>Both sets of fields appear here because the example uses IMAP &amp;amp; SMTP. For an outgoing review email, select SMTP only.&lt;/em>&lt;/p>
+&lt;p>If an older setup asks you to enter a mailbox password for Exchange Online IMAP, use the &lt;strong>Office 365&lt;/strong> authorisation path. Microsoft has &lt;a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online">retired basic authentication for Exchange Online IMAP&lt;/a>. If sign-in or consent is blocked, ask your mail administrator to check the account and organisation policy.&lt;/p>
+&lt;h3 id="connect-another-provider">Connect another provider&lt;/h3>
+&lt;p>Select &lt;strong>Other&lt;/strong>. Get the server names, ports, encryption requirements and supported sign-in method from the provider. Complete the sections shown for your mode. Use your provider&amp;rsquo;s values for each server, even if the form shows a different example.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mail-other-settings.jpg" alt="Other with both modes enabled shows separate IMAP and SMTP server, port, Use SSL and account fields, plus SMTP Test Email Address.">&lt;/p>
+&lt;h3 id="imap-settings">IMAP settings&lt;/h3>
+&lt;p>For incoming mail, enter &lt;strong>IMAP server&lt;/strong> and &lt;strong>IMAP server port&lt;/strong>. Set &lt;strong>Use SSL&lt;/strong> as specified for that server. Enter the receiving account&amp;rsquo;s &lt;strong>Username / email&lt;/strong> and &lt;strong>Password&lt;/strong> in &lt;strong>IMAP Settings&lt;/strong>. Check with the provider that this mailbox can use IMAP and the sign-in method shown.&lt;/p>
+&lt;h3 id="smtp-details">SMTP details&lt;/h3>
+&lt;p>For outgoing mail, enter &lt;strong>SMTP server&lt;/strong> and &lt;strong>SMTP server port&lt;/strong>. Check &lt;strong>Use SSL&lt;/strong> for the outgoing server separately. Fill in &lt;strong>SMTP Username&lt;/strong> and &lt;strong>Password&lt;/strong> under &lt;strong>SMTP Settings&lt;/strong>. Put an approved test inbox you can inspect in &lt;strong>SMTP Test Email Address&lt;/strong>. This is the recipient for testing.&lt;/p>
+&lt;p>If your organisation uses &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">Kianda Cloud Connect&lt;/a>, confirm the connection requirements with its administrator before changing &lt;strong>Use Kianda Cloud Connect?&lt;/strong>.&lt;/p>
+&lt;h3 id="test-and-save-the-connection">Test and save the connection&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mail-test-actions.jpg" alt="The connector actions are Test connection, Save, Security and Close.">&lt;/p>
+&lt;ol>
+&lt;li>Treat &lt;strong>Test connection&lt;/strong> as a possible live send. Check the account and any test address, then select &lt;strong>Test connection&lt;/strong>. If it fails, check the selected mode and the account settings for that mode before retrying.&lt;/li>
+&lt;li>After a successful test, select &lt;strong>Save&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Security&lt;/strong>. Set &lt;strong>Connection administrators&lt;/strong> for people who can edit the connection and &lt;strong>Connection users&lt;/strong> for those who need to query it. Leaving &lt;strong>Connection users&lt;/strong> empty allows any user to query the data source. Review &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">data source security&lt;/a> before sharing access.&lt;/li>
+&lt;li>Save the security settings and select &lt;strong>Close&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;h3 id="verify-one-review-email">Verify one review email&lt;/h3>
+&lt;p>In an isolated test process, open the &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#email-connector">Send email rule&lt;/a>. Set &lt;strong>Send via connector&lt;/strong> to &lt;strong>Yes&lt;/strong>, select &lt;strong>Purchase review mail&lt;/strong> in &lt;strong>Email connector&lt;/strong> and choose whether to &lt;strong>Save Sent Items&lt;/strong>. Set &lt;strong>To&lt;/strong> to the approved test inbox only. Leave &lt;strong>CC&lt;/strong>, &lt;strong>BCC&lt;/strong> and attachments empty for the first check.&lt;/p>
+&lt;p>When authorised to send, trigger the rule once. Confirm that one message arrives with the expected sender and subject. A successful connection test alone cannot tell you which sender the recipient saw.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Symptom&lt;/th>
+&lt;th style="text-align:left">What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">No outgoing settings&lt;/td>
+&lt;td style="text-align:left">Check &lt;strong>Connection mode&lt;/strong>. IMAP only is for reading.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Reading works but sending fails&lt;/td>
+&lt;td style="text-align:left">Check the SMTP settings or Office 365 authorisation and the account&amp;rsquo;s permission to use the sender address.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Connection test passes but the inbox is empty&lt;/td>
+&lt;td style="text-align:left">Check the rule&amp;rsquo;s recipients, switch and conditions, then &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a> and the test inbox&amp;rsquo;s junk folder. Check before sending again.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">An unexpected sender appears&lt;/td>
+&lt;td style="text-align:left">Check the global preference below, the selected connector and the account&amp;rsquo;s authorised sender.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="setting-up-a-global-smtp-mail-connector">Setting up a Global SMTP mail connector&lt;/h2>
+&lt;p>A global connector takes precedence over individual sender settings. Changing it affects platform email beyond this one process. You need &lt;strong>Administrator&lt;/strong> access and a tested connector that can send mail.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mail-connector-scope.svg" alt="With the custom connector preference off, check Send via connector in the rule. With it on, check the platform SMTP connector first.">&lt;/p>
+&lt;ol>
+&lt;li>Open &lt;strong>Administration &amp;gt; Settings &amp;gt; General Settings &amp;gt; Platform preferences&lt;/strong>. Locate &lt;strong>Use a custom email connector&lt;/strong>. If you are investigating a sender, inspect the current setting before making changes.&lt;/li>
+&lt;li>For an approved platform-wide change, record the current selection, choose &lt;strong>Yes&lt;/strong> and select the intended SMTP connector. Review any option to save messages to &lt;strong>Sent Items&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Save changes&lt;/strong>. Verify the sender in an approved test inbox for the process and for a separate platform email affected by the change.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mail-global-preference.jpg" alt="Use a custom email connector is set to No. The help text says Send platform email through your SMTP connector.">&lt;/p>
+&lt;p>&lt;em>This example shows the global preference off. Leave it unchanged when you only need to configure one rule.&lt;/em>&lt;/p></description></item><item><title>Platform: File system</title><link>https://docs.kianda.com/platform/connectors/file-system/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/file-system/</guid><description>
 &lt;p>A &lt;strong>File system&lt;/strong> data connector allows you to use your local file system as a data source for your Kianda forms or dashboards. This means that as your processes are running, they will use the information from the local file system or depending on the process, update or delete information at the local file system location. Kianda has the ability to extract files, navigate subfolders and write new files into the directory, this includes local file and internet file systems.&lt;/p>
 &lt;p>Using this type of datasource is useful when you want Kianda to have access to your directory, to extract and read files as well as writing files to the directory.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>

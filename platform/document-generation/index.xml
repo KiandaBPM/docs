@@ -1,80 +1,115 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Document generation</title><link>https://docs.kianda.com/platform/document-generation/</link><description>Recent content in Document generation on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/document-generation/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Word document add-in</title><link>https://docs.kianda.com/platform/document-generation/word-document-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/word-document-add-in/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>You can &lt;strong>generate reports&lt;/strong> within Kianda processes and &lt;strong>populate&lt;/strong> the reports with &lt;strong>data captured&lt;/strong> within each process instance. This could be useful, for example, when performing a health &amp;amp; safety check on a building site. A template can be used by an inspector to have a &lt;strong>generic outline&lt;/strong> of what needs to be completed when preforming the check. Each time a check is performed, the generated report may contain different data. This data is &lt;strong>pulled&lt;/strong> directly from the each &lt;strong>individual check&lt;/strong> when performed by an inspector.&lt;/p>
+&lt;p>Create a Word template once, then use it to produce a review copy for each purchase request. Type the fixed words &lt;strong>Purchase for&lt;/strong> in Word. Use the Kianda add-in to insert &lt;strong>Item or service&lt;/strong> after them. For a request with &lt;strong>Conference microphones&lt;/strong> in that field, the generated copy should show those words after the label.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/word-tag-and-value.svg" alt="The Word template contains the Item or service field. In the generated example, Conference microphones follows the fixed words Purchase for.">&lt;/p>
+&lt;p>A &lt;strong>smart tag&lt;/strong> links a position in the document to a Kianda field. The add-in inserts the tag. The &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate Word document rule&lt;/a> fills it with the value from a particular request.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of creating a template, you need to install Kianda add-in for word. Go to &lt;a href="https://docs.kianda.com/platform/document-generation/#installing-kianda-add-in-to-word-or-excel">Installing Kianda add-in for Word or Excel&lt;/a> and follow the steps of installation. You also need to create an template outline before starting, to learn more about what a template outline is, go to &lt;a href="https://docs.kianda.com/platform/document-generation/#heading">template outline&lt;/a>.&lt;/p>
+&lt;ul>
+&lt;li>Open Word with the &lt;a href="https://docs.kianda.com/platform/document-generation/#installing-kianda-add-in-to-word-or-excel">Kianda add-in installed&lt;/a>. You need access to the &lt;a href="https://marketplace.microsoft.com/en-us/product/wa104381285?tab=overview">add-in&lt;/a> and the Kianda subscription containing your process.&lt;/li>
+&lt;li>Identify the process, form and fields that hold the values you need. This example uses &lt;strong>Purchase Request Approval &amp;gt; Purchase request&lt;/strong>.&lt;/li>
+&lt;li>Start a blank Word document. Add a heading, then type &lt;strong>Purchase for&lt;/strong>, &lt;strong>Supplier code&lt;/strong> and &lt;strong>Payment terms&lt;/strong> on separate lines. Leave a space after each label. If someone else maintains the process, agree who will upload the finished template and test it.&lt;/li>
+&lt;/ul>
 &lt;h3 id="using-the-kianda-add-in-for-word">Using the Kianda Add-in for Word&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>On the right-hand side of the Home tab, click on the &lt;strong>Kianda Add-in&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/word-kianda-add-in-button.jpg" alt="Kianda button in word">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the Kianda pane log in using your Kianda username and password, select your subscription and press &lt;strong>Continue&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the process link button &lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/process-link-button.gif" alt="Process link button"> to get a drop-down list of Kianda processes that you have access to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select a relevant process and a relevant form that you want to create a template for.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Position your cursor in the Word document at the point where you would like to add in form fields.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the Kianda form field you would like to add to the Word template. For example &lt;strong>Company&lt;/strong> field in the &lt;strong>Request&lt;/strong> form as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/word-kianda-field-select.jpg" alt="Field select in Kianda add-in">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;img src="https://docs.kianda.com/images/insert-kianda-add-in.jpg" alt="insert button"> at the bottom of Kianda task pane to add the form field into the template&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Repeat steps 9 - 11 for as many form fields as needed and format the document as necessary.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Save the template. You can then add in the template as a File field within the process in Kianda.&lt;/p>
-&lt;/li>
+&lt;li>On the &lt;strong>Home&lt;/strong> tab in Word, select &lt;strong>Show Kianda Taskpane&lt;/strong>.&lt;/li>
+&lt;li>Sign in to Kianda, choose the subscription containing the process and select &lt;strong>Continue&lt;/strong>.&lt;/li>
+&lt;li>In the Kianda pane, select the &lt;strong>process link&lt;/strong> button (two arrows pointing in opposite directions). Choose &lt;strong>Purchase Request Approval&lt;/strong>. On the &lt;strong>Fields&lt;/strong> tab, expand &lt;strong>Purchase request&lt;/strong>.&lt;/li>
+&lt;li>Place the cursor after &lt;strong>Purchase for&lt;/strong> in Word. Select &lt;strong>Item or service&lt;/strong> in the pane and choose &lt;strong>Insert&lt;/strong> at the bottom.&lt;/li>
+&lt;li>Move the cursor after &lt;strong>Supplier code&lt;/strong>, select the corresponding field and choose &lt;strong>Insert&lt;/strong>. Do the same for &lt;strong>Payment terms&lt;/strong>. Format the text in Word.&lt;/li>
+&lt;li>If the request has a &lt;a href="#insert-a-table-of-purchase-lines">table of purchase lines&lt;/a>, add it before saving. Save the document as &lt;code>PurchaseReview.docx&lt;/code>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/word-kianda-add-in-button.jpg" alt="The Show Kianda Taskpane button on the right of the Word Home ribbon.">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/word-kianda-field-select.jpg" alt="The process selector is at the top right of the Kianda pane. Company is selected under Request form and Insert is at the bottom left.">&lt;/p>
+&lt;p>&lt;em>The pane shows an inspection example. To try it with that process, place the cursor after a Company label, choose Request form &amp;gt; Company and select Insert.&lt;/em>&lt;/p>
+&lt;h3 id="insert-a-table-of-purchase-lines">Insert a table of purchase lines&lt;/h3>
+&lt;ol>
+&lt;li>Position the cursor below the purchase details. In the Kianda pane select the &lt;strong>Purchase lines&lt;/strong> table and choose &lt;strong>Insert&lt;/strong>.&lt;/li>
+&lt;li>Check the column headings and the row beneath them. If Word shows extra rows containing the same tags, delete those extra &lt;strong>rows&lt;/strong> in Word. Keep the header and &lt;strong>one data row&lt;/strong> containing the tags for each column.&lt;/li>
+&lt;li>Save the template. For a two-line test, enter one microphone at EUR 200 and one stand at EUR 50 on a separate test request. Generate a copy and check that each item appears once with its own quantity and price.&lt;/li>
+&lt;/ol>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/word-table-rows-example.gif">
+&lt;img src="https://docs.kianda.com/images/word-table-rows-example-still.png" alt="Keep the header and one tagged row. In the illustrated output, a microphone and a stand occupy two rows." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustration of the template and its expected output. The number of purchase lines comes from the request.&lt;/em> &lt;a href="https://docs.kianda.com/images/word-table-rows-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/word-table-rows-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h3 id="list-of-field-types-accessible-by-word-add-in">List of field types accessible by Word add-in&lt;/h3>
-&lt;p>You can use different types of input controls when creating your template for an Word document, the images below represents the value pulled from the form into a Word document for each of the input controls that are available in Kianda:&lt;/p>
-&lt;h6 id="example-form-with-all-input-controls-in-kianda">&lt;em>Example form with all input controls in Kianda.&lt;/em>&lt;/h6>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-add-in-inputs.jpg" alt="Example form representing all input controls of Kianda">&lt;/p>
-&lt;p>&lt;em>Word template used to represent all values from the above &lt;a href="https://docs.kianda.com/platform/document-generation/word-document-add-in/#example-form-with-all-input-controls-in-kianda">form&lt;/a>.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/word-add-in-template.jpg" alt="Excel template">&lt;/p>
-&lt;p>&lt;em>Word document result for the example values from the above &lt;a href="https://docs.kianda.com/platform/document-generation/word-document-add-in/#example-form-with-all-input-controls-in-kianda">form&lt;/a>.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/word-add-in-result.jpg" alt="Excel workbook result from a process instance">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Text box control&lt;/strong> - retrieves the value from the text box into the place that the smart tag was inserted.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>List control&lt;/strong> - retrieves the value from the list field into the place that the smart tag was inserted.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Number control&lt;/strong> - retrieves the value from the number field into the place that the smart tag was inserted.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Date control&lt;/strong> - retrieves the date from the date field into the place that the smart tag was inserted.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Table control&lt;/strong> - retrieves the values for each row inside of the table. Note that when the smart tag is inserted, extra rows will appear with the same smart tags, as shown in the image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/word-add-in-table.jpg" alt="Word table smart tag">&lt;/p>
-&lt;p>You need to delete all extra rows that appear and only leave one, as shown in the image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/word-add-in-table2.jpg" alt="Word table smart tag">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>File control&lt;/strong> - retrieves the &lt;strong>hyperlink&lt;/strong> to the file that is stored in the file field. When you click on the file, it will open it in browser.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>User picker control&lt;/strong> - retrieves the &lt;strong>name&lt;/strong> of the user as a value.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Toggle control&lt;/strong> - retrieves a &lt;strong>No&lt;/strong> value when the toggle is turned &lt;strong>off&lt;/strong>, and a &lt;strong>Yes&lt;/strong> value when the toggle is turned &lt;strong>on&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Kianda control&lt;/th>
+&lt;th style="text-align:left">What to check in the generated copy&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">Text box&lt;/td>
+&lt;td style="text-align:left">The entered text, such as a supplier code&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">List&lt;/td>
+&lt;td style="text-align:left">The selected value&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Number&lt;/td>
+&lt;td style="text-align:left">The value and the decimal places needed for the report&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Date&lt;/td>
+&lt;td style="text-align:left">The date recorded on the form&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Table&lt;/td>
+&lt;td style="text-align:left">Each source row and its corresponding column values&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">File&lt;/td>
+&lt;td style="text-align:left">A link to the stored file. Check that the reader has permission to open it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">User picker&lt;/td>
+&lt;td style="text-align:left">The selected user&amp;rsquo;s name&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Toggle&lt;/td>
+&lt;td style="text-align:left">&lt;strong>Yes&lt;/strong> when on and &lt;strong>No&lt;/strong> when off&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="example-form-with-all-input-controls-in-kianda">Example form with all input controls in Kianda&lt;/h3>
+&lt;p>The template below uses all eight controls. The highlighted entries are fields outside the table. The blue header and the single row below it show what to keep for a repeating table. Use &lt;strong>Insert&lt;/strong> to create the links in your own document. Typing the bracketed text from this example will only add text.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/word-add-in-template.jpg" alt="Example Word template with highlighted tags for individual fields and a table with one row of tags below the headings.">&lt;/p>
+&lt;h3 id="check-the-finished-template">Check the finished template&lt;/h3>
+&lt;ol>
+&lt;li>In a test process, prepare two &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File fields&lt;/a> called &lt;strong>Review template&lt;/strong> and &lt;strong>Review document&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access to edit the design, plus permission to use the file destination.&lt;/li>
+&lt;li>Open &lt;strong>Generate Word document&lt;/strong>. Under &lt;strong>Select document template&lt;/strong>, select &lt;strong>Review template&lt;/strong>. Under &lt;strong>Upload template file&lt;/strong>, select &lt;strong>Browse&lt;/strong> and upload &lt;code>PurchaseReview.docx&lt;/code>. Set &lt;strong>Select document destination&lt;/strong> to &lt;strong>Review document&lt;/strong>. Leave &lt;strong>Convert to PDF?&lt;/strong> at &lt;strong>No&lt;/strong> for this check.&lt;/li>
+&lt;li>Save the rule and design. Follow the &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">worked example&lt;/a> to generate a copy from a saved test request. Open &lt;strong>Review document&lt;/strong> and compare the item, supplier code and terms with the request.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/word-uploaded-template.jpg" alt="The Review template field contains PurchaseReview.docx above the Browse button.">&lt;/p>
+&lt;p>&lt;em>This confirms that the template is present. The completed copy belongs in Review document.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">What went wrong&lt;/th>
+&lt;th style="text-align:left">What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">A process or field is missing&lt;/td>
+&lt;td style="text-align:left">Check the subscription, process access and expanded form. A field in another form can have a similar label.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">You see labels or tags where values should be&lt;/td>
+&lt;td style="text-align:left">Check that you opened the generated copy. Verify the source value, reinsert the field with the add-in and upload the revised template.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">A purchase line repeats&lt;/td>
+&lt;td style="text-align:left">Compare the rows on the request with the template. Keep one tagged data row under the header.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>With Kianda word add-in you can create templates which can be then used to generate dynamic word documents from the created template, to learn more how to generate a word document go to &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate word document&lt;/a>.&lt;/p>
-&lt;p>There is a Kianda Add-in for Excel that is added in the same way as the Kianda Add-in for Word. Usage is very similar allowing you to connect an Excel spreadsheet to Kianda processes to create a template that can be used within processes. To learn more about adding Kianda to excel go to &lt;a href="https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/">Excel workbook add-in&lt;/a>.&lt;/p></description></item><item><title>Platform: Excel workbook add-in</title><link>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate a review document&lt;/a> or prepare a spreadsheet with the &lt;a href="https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/">Excel workbook add-in&lt;/a>.&lt;/p></description></item><item><title>Platform: Excel workbook add-in</title><link>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>You can &lt;strong>generate excel workbooks&lt;/strong> within Kianda processes and &lt;strong>populate&lt;/strong> the workbooks with &lt;strong>data captured&lt;/strong> within each process instance. This could be useful, for example, when working with a lot of table data within Kianda. The add-in will &lt;strong>automatically&lt;/strong> populate excel cells with the data from a table within your process. Each time value changes inside of a table, those values will be reflected in the Excel workbook every time you generate a new workbook.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
