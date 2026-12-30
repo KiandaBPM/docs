@@ -4,36 +4,52 @@ typora-root-url: ..\..\..\..\..\static
 weight: 5
 ---
 
-**File management** rules is one category of [rules](/platform/rules/) to enable operations such as the generation of Word documents, conversion to PDF format and merging PDF files together. These operations are useful when creating Word/Excel where the structure of those documents is the same for every instance but values are different. You can also use the **File management** rules for creating anonymous links which give access to files without permissions.
+Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether **anyone who receives the link** may see it.
 
-Take an example of a **Create a file anonymous link** rule. Implementing this rule will result in a **randomly generated link** which will lead to a file that you want to share. This link can be opened in **any browser** and can be **accessible** by anyone and there is **no need for authentication** when opening the link. You can also set the expiry time of the created link which will cause the link not to exist after the specified time. See images below for an example of the **Create a file anonymous link** rule:
+![A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link.](/images/file-rule-selection.svg)
 
-![File management rules](/images/file-managemt-rules-example.jpg)
+*Choose the rule by the result you need. Only the last example creates a link for use without signing in.*
 
 ## Getting started with File management rules
 
-If you go to **Administration** > **Designer** and click on a process or create a new process, then click on **Add a rule** the **File management** rules are found in the left-hand pane when you click on **File management**.
+Open a test process in **Administration > Designer**. You need administrator or **Design business process** access to edit it. Check who can read the original and who can write to the destination before working with live documents.
 
-![File management rules](/images/file-managemt-rules.jpg)
+1. Select the field or form that should run the rule. For a first test, use a separate [Button](/platform/controls/actions/button/) without submission or email actions.
+2. Select **Add a rule > File management**. Choose an action from the table below.
+3. Give the rule a **Title** that describes its purpose. Choose the fields required by that rule. Select **OK**, save the design and test it with a sample record.
 
-There are seven types of **File management** rules as follows:
+![The File management menu in Designer with all seven actions, from Copy file to Create a file anonymous link.](/images/file-actions-menu.jpg)
 
-- **Copy file** - allows copying files between datasources. Use this file together with two file fields to move files between two different file locations. For example to copy files between an on premises folder and a SharePoint folder.
+*Use the menu in Designer to add the rule. Use the File field’s settings to [choose its storage location](/platform/controls/input/file-upload/#choose-where-to-store-the-file).*
 
-- **Convert to PDF** - this rule allows the conversation of DOCX and DOC files into PDF format.
+### Choose the rule
 
-- **Generate word document** - this rule generates a Word document from data associated with a process instance using a user-designed template.
+| What you have | What you need | Rule |
+| --- | --- | --- |
+| A file in a File field | A copy in another field, possibly using different storage | [Copy file](/platform/rules/files/copy-file/) |
+| A Word file (`.doc` or `.docx`) | A PDF in a separate field | [Convert to PDF](/platform/rules/files/convert-to-pdf/) |
+| A mapped Word template and a record | A completed document or PDF | [Generate word document](/platform/rules/files/generate-word-document/) |
+| A mapped Excel template and a record | A workbook with values and repeating rows | [Generate excel workbook](/platform/rules/files/generate-excel-document/) |
+| A file already in the configured storage location | The file available in a field on the form | [Set existing file](/platform/rules/files/set-file-field/) |
+| Two PDFs, or a PDF followed by receipt images | A single PDF pack | [Merge PDF](/platform/rules/files/merge-pdf/) |
+| A file approved for anonymous sharing | A time-limited link in a Text box | [Create a file anonymous link](/platform/rules/files/create-a-file-anonymous/) |
 
-- **Generate excel document** - this rule generates an Excel workbook from data associated with a process instance using a user-designed template.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/file-route-example.gif">
+  <img src="/images/file-route-example-still.png" alt="Examples of Copy file for a second field, Set existing file for a stored file and Create a file anonymous link for temporary access." style="max-width:100%;height:auto">
+</picture>
 
-- **Set existing file** - this rule is used to make an existing file accessible by a link, available within a configured file field. For example when you have access to a file through a link, you can use this link to store the file in a file field within your process.
+*Three ways to use an existing document, with the corresponding Kianda menu entries.* [Replay the GIF](/images/file-route-example.gif) · [View the still](/images/file-route-example-still.png)
 
-- **Merge PDF** - this rule allows you to merge two or more PDF files into a single PDF file. It also allows you to merge image file such as PNG or JPG to an existing PDF file.
+### Build a purchase review pack
 
-- **Create a file anonymous link** - this rule generates file links that can be shared anonymously with external users. No authentication is required when opening the anonymous link to a file.
+A buyer needs the purchase review and the supplier quote in **one PDF**. Copying both files into a field would still leave two documents.
 
-  
+1. Start with the completed review in **Review document** and the quote in **Supplier quote**. If the quote is already attached, use that field directly.
+2. If the review is a Word file, run **Convert to PDF** and open the result in **Review PDF**. If it is already a PDF, skip that step.
+3. In **Merge PDF**, select the review PDF first, then the quote. Choose a separate **Review pack** field for the result.
+4. Open **Review pack**. Check both pages and the supplier before adding any sharing action. If one rule depends on another, check the [order of execution](/platform/rules/general/multiple-rules/).
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To read more about each of the rule types go to the links below:
+Try [the two-page merge exercise](/platform/rules/files/merge-pdf/#prepare-three-file-fields) with fictional PDFs. To let someone fill in a form, see [Anonymous form link](/platform/rules/communications/anonymous-form-link/). For a SharePoint sharing link, see [Create an anonymous link](/platform/rules/sharepoint/create-anonymous-link/).
