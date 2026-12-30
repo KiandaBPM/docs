@@ -38,11 +38,11 @@ If a person is missing, check the selected category and their group membership b
 
 ### Allow up to two reviewers
 
-Change **Selection mode** to **Multiple**. Enter `2` under **Max users to select**. A maximum of two still allows one reviewer. If your policy requires exactly two, test the one-person case before relying on the field.
+Keep **Reviewer** set to **Single** for the lookup example below. To try the two-person option, add a separate User picker called **Reviewers** with the same group restriction and **Users** as the only selection option. Set **Selection mode** to **Multiple**, enter `2` under **Max users to select** and click **OK**.
 
-![Choosing Multiple reveals Max users to select below the selection mode.](/images/user-picker-multiple.jpg)
+![Selection mode set to Multiple and Max users to select set to 2.](/images/picker-two-reviewers.jpg)
 
-*Enter the limit in the box below Multiple.*
+*Two is the maximum. One reviewer still fits the limit. If your policy requires exactly two, test the one-person case before relying on the field.*
 
 Select two people, try to add a third, then remove one and choose a replacement. Check the names that remain in the field.
 

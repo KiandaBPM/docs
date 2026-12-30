@@ -56,7 +56,11 @@ For a field such as **Requested on**, set **Default date** to **Yes** and explic
 | **Today** | 12 May at 00:00 |
 | **Relative from now** | For 1 day, 2 hours and 0 minutes, 13 May at 12:15 |
 
-For **Relative from now**, enter the offset in **Days**, **Hours** and **Minutes**. The example assumes no clock change.
+Select **Relative from now** to display the three offset boxes.
+
+![Date and time with Default date set to Yes and Relative from now selected. Days, Hours and Minutes are ready for input.](/images/date-relative-settings.jpg)
+
+*For the example above, enter `1` in **Days**, `2` in **Hours** and `0` in **Minutes**. The example assumes no clock change.*
 
 Leave **Always set default date** clear to keep an existing value. Select it only if you intend to reapply the default when the form opens, even when the field already has a value. If a date changes on reopening, check this setting and any rules that write to the field.
 
