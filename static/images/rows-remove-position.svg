@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title description">
+<title id="title">One table, two button positions</title>
+<desc id="description">With the button on the Cables row, Cables is removed. With the button outside the table, Lamps is removed because it is first.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="448" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="24" y="42" font-size="27" font-weight="700" fill="#122E50" text-anchor="start">Where did the buyer click?</text>
+<rect x="22" y="61" width="676" height="57" rx="10" fill="#153857" stroke="none"/>
+<text x="360" y="97" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Start each test with Lamps, Cables and Stands</text>
+<path d="M187 118 L187 142" stroke="#405D78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="22" y="141" width="330" height="289" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<rect x="34" y="153" width="306" height="39" rx="8" fill="#E7EEFF" stroke="none"/>
+<text x="187" y="180" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">In the Cables row</text>
+<text x="187" y="224" font-size="21" font-weight="700" fill="#122E50" text-anchor="middle">Remove this line</text>
+<rect x="39" y="242" width="296" height="39" rx="6" fill="#EFF5FA" stroke="none"/>
+<text x="53" y="269" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Lamps</text>
+<text x="316" y="268" font-size="18" font-weight="400" fill="#405D78" text-anchor="end">Kept</text>
+<rect x="39" y="287" width="296" height="39" rx="6" fill="#FFEBE7" stroke="none"/>
+<text x="53" y="314" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Cables</text>
+<text x="316" y="313" font-size="18" font-weight="700" fill="#9F3327" text-anchor="end">Removed</text>
+<rect x="39" y="332" width="296" height="39" rx="6" fill="#EFF5FA" stroke="none"/>
+<text x="53" y="359" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Stands</text>
+<text x="316" y="358" font-size="18" font-weight="400" fill="#405D78" text-anchor="end">Kept</text>
+<text x="187" y="407" font-size="20" font-weight="700" fill="#244CB5" text-anchor="middle">Lamps and Stands remain</text>
+<path d="M533 118 L533 142" stroke="#405D78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="368" y="141" width="330" height="289" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<rect x="380" y="153" width="306" height="39" rx="8" fill="#DCF6F1" stroke="none"/>
+<text x="533" y="180" font-size="21" font-weight="700" fill="#006B61" text-anchor="middle">Outside the table</text>
+<text x="533" y="224" font-size="21" font-weight="700" fill="#122E50" text-anchor="middle">Remove first line</text>
+<rect x="385" y="242" width="296" height="39" rx="6" fill="#FFEBE7" stroke="none"/>
+<text x="399" y="269" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Lamps</text>
+<text x="662" y="268" font-size="18" font-weight="700" fill="#9F3327" text-anchor="end">Removed</text>
+<rect x="385" y="287" width="296" height="39" rx="6" fill="#EFF5FA" stroke="none"/>
+<text x="399" y="314" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Cables</text>
+<text x="662" y="313" font-size="18" font-weight="400" fill="#405D78" text-anchor="end">Kept</text>
+<rect x="385" y="332" width="296" height="39" rx="6" fill="#EFF5FA" stroke="none"/>
+<text x="399" y="359" font-size="20" font-weight="700" fill="#122E50" text-anchor="start">Stands</text>
+<text x="662" y="358" font-size="18" font-weight="400" fill="#405D78" text-anchor="end">Kept</text>
+<text x="533" y="407" font-size="20" font-weight="700" fill="#006B61" text-anchor="middle">Cables and Stands remain</text>
+</g>
+</svg>

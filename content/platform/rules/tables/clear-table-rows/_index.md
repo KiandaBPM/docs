@@ -6,68 +6,68 @@ weight: 7
 
 ## Introduction
 
-The **Clear table rows** rule allows you clear/delete all or some rows from a specified table in your process. This rule acts similar to **Remove table row** except with the **Clear table rows**, you can delete multiple rows and filter out which rows to delete by adding conditions. To learn more about **Remove table row** go to [Remove table row](/platform/rules/tables/remove-table-row/).
+Use **Clear table rows** to remove every row that passes a test. In a purchase request, a buyer wants to keep orders of three units or more. Set **Criteria to delete rows** to **Qty Less than 3**. Cables and Stands are removed. Lamps stays because its quantity is exactly three.
+
+**Leaving the row criteria empty clears the whole table when the rule runs.** Check the criteria before you try the button.
 
 ## When to use
 
-You can use this rule when you want clear all rows from a table or by adding criteria to delete rows, you can filter out which rows to clear from the table.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+| Buyer’s intention | Setting or rule |
+| --- | --- |
+| Remove every line below a quantity of three | **Clear table rows** with **Qty Less than 3** |
+| Start again with an empty list | **Clear table rows** with no row criteria |
+| Remove only the line the buyer clicked | [Remove table row](/platform/rules/tables/remove-table-row/) on a button in that row |
+| Keep the original lines and send small orders for review | [Copy table rows](/platform/rules/tables/copy-table-rows/) to a second table |
 
 ## Before you get started
 
-For this rule to work you need to have one or more tables in your process. This will allow you to select a table that you want to clear rows in. To learn how to add a table to your process go to [Table control](/platform/controls/input/table/).
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. Use the [three purchase lines](/platform/rules/tables/#try-the-same-purchase-in-each-guide) with a numeric **Qty** column. Test with disposable rows. Submitting from Designer preview can create a real record.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select the form outside the table. Choose **Controls > Actions > [Button](/platform/controls/actions/button/)**. Set **Title** to `Remove lines below 3 units` and click **OK**.
+2. Select the button, then choose **Add a rule > Tables > Clear table rows**. Set the rule **Title** to `Clear small orders`.
+3. Under **Table to clear rows from**, choose **Purchase request > Purchase lines**. The **Criteria to delete rows** button appears.
+4. Click **Criteria to delete rows** and choose **Add a conditions group**. In the first box, select the **Qty** field under **row1**. Choose **Less than** in the middle and type `3` on the right. Click **OK**.
+5. Check that **(Qty Less than 3)** appears by **Criteria to delete rows**. Leave **Edit conditions** empty for this exercise. Click **OK** to finish the rule and save the test design.
 
-2. Click on **Add a rule** > **Table** > **Clear table rows**.
+![Clear table rows shows Edit conditions above the action and Qty Less than 3 beside Criteria to delete rows for Purchase lines.](/images/rows-clear-qty-filter.jpg)
 
-3. In the **Edit rule - Clear table rows** dialog box, give the rule a title in the **Title** field.
+*The lower condition selects rows for deletion. The upper **Edit conditions** button controls whether the entire rule runs.*
 
-   ![Edit rule - Clear table rows](/images/clear-rows-edit-rule.jpg)
+### Check what remains
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+With the three starting rows in place, click **Remove lines below 3 units** once. Inspect the remaining lines without submitting.
 
-5. Under the **Action** section fill out the following:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/rows-clear-example.gif">
+  <img src="/images/rows-clear-example-still.png" alt="Cables with quantity 2 and Stands with quantity 1 meet the deletion test. Lamps with quantity 3 remains in Purchase lines." style="max-width:100%;height:auto">
+</picture>
 
-   - **Table to clear rows from** - select the table you wish target when clearing rows from. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. When the **Table to clear rows from** is assigned, the **Criteria to delete rows** is presented.
+*Illustrated example. Only the matching lines disappear.* [Replay the GIF](/images/rows-clear-example.gif) · [View the still](/images/rows-clear-example-still.png)
 
-   - **Criteria to delete rows** - allows you to add a condition which works like a filter. Adding a condition will allow you to filter out which rows to delete and which to keep when using the **Clear table rows** rule. For example if a table looks like this:
+| Starting quantities | Expected result | Why |
+| --- | --- | --- |
+| Lamps 3, Cables 2, Stands 1 | Lamps only | Two rows match. |
+| Lamps 3 | Lamps only | Clicking again finds no match. |
+| Lamps 2, Cables 2, Stands 1 | Empty table | All three rows match. |
 
-     ![Copy row table example](/images/copy-row-country-example.jpg)
+If you configured the [request total](/platform/rules/tables/aggregate-table/), check the first test again. The amount should fall from **€104.35** to **€59.85**, the cost of the three lamps.
 
-     We can set a condition using the **Criteria to delete rows** button. For example if we want to delete all rows in which the **Country** field contains the word "land". To achieve this, the **Criteria to delete rows** would look as follows: 
+### Restrict when clearing is allowed
 
-     ![Copy row mapping](/images/copy-rows-copy-conditions.jpg)
+If the form has a **Status** field, use **[Edit conditions](/platform/rules/general/conditions/)** to require **Status Equals Draft**. Keep the quantity test under **Criteria to delete rows**. With the original three lines, a draft should keep only Lamps. When the status changes to a value other than Draft, the rule should leave all three starting lines untouched.
 
-     **Box 1** represents the field from the table which you are clearing rows in.
+### If the wrong rows disappear
 
-     **Box 2** represents the conditional check.
-
-     *This is an example of the output using the conditions shown above:*
-
-     ![Example output table](/images/clear-rows-output-table.jpg)
-
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
+- **Every row disappeared.** Check for an empty row criterion or a condition entered only under **Edit conditions**. A true rule condition with no row filter clears every line.
+- **Lamps disappeared too.** Check for **Less or equal**. That comparison includes three. Use **Less than** to keep the boundary value.
+- **No rows changed.** Check that the rule ran, that it targets **Purchase lines** and that the comparison uses the row's numeric **Qty** field.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Use the switch to disable the rule while investigating. Click its name to edit it or the copy icon to duplicate it. Check the target table and row criteria on each copy. The bin beside the rule removes the rule from the design.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+Try [Copy table rows](/platform/rules/tables/copy-table-rows/) with the same filter or return to [Table rules](/platform/rules/tables/).

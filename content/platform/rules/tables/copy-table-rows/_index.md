@@ -6,80 +6,78 @@ weight: 6
 
 ## Introduction
 
-The **Copy table rows** rule allows you copy any field from within a specified table into another table within your process. You can select the same tables which will act similar to **Add table row**, see [Add table row](/platform/rules/tables/add-table-row/) for more detail.
+A buyer wants a second team to review lines with fewer than three units. Use **Copy table rows** to send **Description** and **Qty** to **Review lines**. Keep all three original rows and their unit prices in **Purchase lines**.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/rows-copy-example.gif">
+  <img src="/images/rows-copy-example-still.png" alt="Purchase lines keeps Lamps, Cables and Stands. Review lines receives Cables with quantity 2 and Stands with quantity 1, without unit prices." style="max-width:100%;height:auto">
+</picture>
+
+*Illustrated example. Two rows match. Only the two mapped columns go to the review table.* [Replay the GIF](/images/rows-copy-example.gif) · [View the still](/images/rows-copy-example-still.png)
 
 ## When to use
 
-You can use this rule when you want to copy specific fields from one table to another. You do not need to copy all columns from a row. For example, from a table row that has **Country**, **City**, **Currency** columns, you can just copy the **City** column.
+Use **Copy table rows** to create a line for each matching source row. Use [Add table row](/platform/rules/tables/add-table-row/) when one click should create a single new line from fixed values or other form fields.
 
-You can add this rule:
-
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+You can choose the same table as both source and destination. Use that option only if you intend to create extra rows in the source. For a separate review list, choose two different tables.
 
 ## Before you get started
 
-For this rule to work you need to have one or more tables in your process. This will allow you to select a table to copy from and to. It is possible to have only one table in your process but that will limit you to copy a row from the specific table to the same table.
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. On the purchase form, prepare two [tables](/platform/controls/input/table/).
+
+| Table | Columns | Starting rows |
+| --- | --- | --- |
+| **Purchase lines** | Description (text), Qty (number), Unit price (number) | [Lamps 3, Cables 2, Stands 1](/platform/rules/tables/#try-the-same-purchase-in-each-guide) |
+| **Review lines** | Description (text), Qty (number) | None. Set **Add first row onload** to **No**. |
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select the form outside both tables. Choose **Controls > Actions > [Button](/platform/controls/actions/button/)**. Set **Title** to `Copy small orders` and click **OK**.
+2. Select the button and choose **Add a rule > Tables > Copy table rows**. Enter `Copy small orders for review` for **Title**. Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for this exercise.
+3. Set **Table to copy rows from** to **Purchase lines**. Set **Table to copy rows to** to **Review lines**.
 
-2. Click on **Add a rule** > **Table** > **Copy table rows**.
+![The source box contains Purchase lines. The empty destination box on the right is where you select Review lines.](/images/rows-copy-source.jpg)
 
-3. In the **Edit rule - Copy table rows** dialog box, give the rule a title in the **Title** field.
+*Halfway through the selection. Choose the destination on the right to reveal the row conditions and mapping.*
 
-   ![Edit rule - Copy table rows](/images/copy-row-edit-rule.jpg)
+### Select which rows to copy
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+4. Open **Copy row conditions** and select **Add a conditions group**. Choose **Qty** under **row1**, set the comparison to **Less than**, type `3` and click **OK**. Check for **(Qty Less than 3)** under the button.
 
-5. Under the **Action** section fill out the following:
+**Copy row conditions** tests each source row. Leave it empty to include all source rows. Use **Edit conditions** at the top only if the entire operation depends on another condition, such as a form's review status.
 
-   - **Table to copy rows from** - select the table you wish to copy fields from. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show.
-   - **Table to copy rows to** - select the table you wish to copy fields to. This field must be pre-created before adding this rule. You can select the same table as in the **Table to copy from** section. This will act similar to add table row rule, see [Add table row](/platform/rules/tables/add-table-row/) for more detail.
+### Map the columns
 
-   When both the **Table to copy rows from** and **Table to copy rows to** are assigned, more options are presented.
+5. Under **Column mapping**, click **Add mapping**. In **Field or text**, search for **Description** and select it under **Purchase lines > row1**. Under **To table**, select **Description** in **Review lines**.
+6. Click **Add mapping** again. Select the source **Qty** on the left and the destination **Qty** on the right. Leave **Unit price** out of the mapping. Use the red bin to remove an unwanted pair.
 
-   - **Copy row conditions** - allows you to add conditions to the fields you want to copy into the new table. These conditions work like filters. For example if a table looks like this:
+![Copy row conditions shows Qty Less than 3. Column mapping pairs the source row’s Description and Qty with the corresponding destination columns.](/images/rows-copy-columns.jpg)
 
-     ![Copy row table example](/images/copy-row-country-example.jpg)
+*Close-up of the mapping controls. Each source field on the left supplies one destination column on the right. The **row1** label identifies a row field in the picker. The test applies to each source row.*
 
-     We can set a condition using the **Copy row condition** to copy only specific rows. For example we only want to copy the rows which contain the word "land" in the country field. To achieve this, the **Copy row condition** would look as follows: 
+7. Check the two table names, the filter and both pairs. Click **OK** and save the test design. Open a test form with the three purchase lines and an empty review table. Click **Copy small orders** once.
 
-     ![Copy row mapping](/images/copy-rows-copy-conditions.jpg)
+### Check the result
 
-     **Box 1** represents the field from the table which you are copying from.
+| Source line | Qty Less than 3 | What appears in Review lines |
+| --- | --- | --- |
+| Lamps, 3 at €19.95 | No | No Lamps row |
+| Cables, 2 at €7.25 | Yes | Cables, 2 |
+| Stands, 1 at €30.00 | Yes | Stands, 1 |
 
-     **Box 2** represents the conditional check.
+Confirm that **Purchase lines** still has three rows and **Review lines** has two. If the source has a [request total](/platform/rules/tables/aggregate-table/), it should stay at **€104.35**. Check both descriptions and quantities. If the destination field contains the word `Description` in every row, reopen **Field or text** and select the source field from the picker. Typed text is a fixed value.
 
-     *This is an example of the output using the conditions shown above. Note we are only copying the country and currency into the new table:*
+### Check unexpected results
 
-     ![Example output table](/images/copy-row-output-table.jpg)
-
-   - **Column mapping** - allows you to assign values from fields within your process into the newly copied row. 
-
-     ![Copy row mapping](/images/copy-row-mapping.jpg)
-
-     - **Field or text** - you can select a field within your form or type in text manually to represent the value you want your field in the new row to contain.
-     - **To table** - select the field from the table you are copying to, to contain the value specified in the **Field or text** section.
-     - **Add mapping** - you can choose to set multiple fields of a row by clicking on **Add mapping** button. You can also remove fields by clicking on the **Bin/Trash** icon ![Bin/Trash button](/images/bin.png).
-
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
+- **The mapping is missing.** Select both tables first, expand **Column mapping**, then click **Add mapping**.
+- **All three rows were copied.** Look for **Qty Less than 3** under **Copy row conditions**. A check under **Edit conditions** alone does not filter individual rows.
+- **An extra blank line appears.** Inspect **Review lines** before the click. Check **Add first row onload** on the destination.
+- **The button can run again.** Test a second click with disposable data and check the existing destination rows. If the review should happen only once, restrict the button or rule to that stage of the process.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select **Copy small orders** and open **Rules**. Click the rule name to edit it, use its switch to disable it or the copy icon to duplicate it. After changing either table, check the filter and remap the columns. The bin beside the rule removes the whole rule.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+Compare [Clear table rows](/platform/rules/tables/clear-table-rows/) to see what the same filter removes, or explore [Table rules](/platform/rules/tables/).
