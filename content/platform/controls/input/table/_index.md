@@ -59,7 +59,9 @@ In this example a blank operand contributes zero while the buyer types. The expr
 
 ### Add the request total
 
-Select **Purchase lines** itself and choose **Add a rule > Tables > [Aggregate table](/platform/rules/tables/aggregate-table/)**. Select **Purchase lines** as the table, **Sum** as the operation, **Line total** as the numeric column and **Estimated cost (EUR)** as the result. Select **Auto update result?** and click **OK**.
+Select **Purchase lines** itself and open **Rules**. If **Sum purchase lines** is already there, open it to check the settings. Otherwise choose **Add a rule > Tables > [Aggregate table](/platform/rules/tables/aggregate-table/)** and name the rule **Sum purchase lines**.
+
+Select **Purchase lines** as the table, **Sum** as the operation, **Line total** as the numeric column and **Estimated cost (EUR)** as the result. Leave both sets of conditions empty so every row contributes. Select **Auto update result?** and click **OK**.
 
 If users can revise existing requests, also [copy the rule to Line total](/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes). Test a saved request without adding or removing a row. A correct line beside an old request total is a sign to check where the aggregate runs.
 
@@ -79,7 +81,13 @@ If a price change leaves the line unchanged, check the rule on **Unit price**. I
 
 ### Check empty tables and incomplete rows
 
-**Required** on the table checks for at least one row. **Required** on a column checks for a value in that column. Test an empty table, a blank second row and one complete row separately.
+Use **Required** on the table to ask for at least one row. Use **Required** on individual columns to ask for a value in each row. Fill in the other required fields first, then check these cases separately.
+
+| Test | Expected result |
+| --- | --- |
+| Remove every row | The table requirement should block an empty request. |
+| Enter one complete line, then add a blank row | The new row needs a description, quantity and unit price. |
+| Remove the blank row and keep the complete line | The remaining line should satisfy both the table and column requirements. |
 
 If a complete row still produces a table-level required message, check which field the message names. In an isolated copy, clear **Required** on the table only, keep the column requirements and repeat all three tests. Record the design version and steps if the message persists. Check that empty requests are blocked before publishing.
 

@@ -32,6 +32,8 @@ Open an isolated test process in **Administration > Designer** with **Administra
 
 ## How to get started
 
+If you followed [Add the request total](/platform/controls/input/table/#add-the-request-total), you already have this rule. Select **Purchase lines**, open **Rules** and check **Sum purchase lines** against the settings below. Add it only if it is missing.
+
 1. Select the **Purchase lines** table itself. Choose **Add a rule > Tables > Aggregate table**. Check that the dialog names **Purchase lines (field)**.
 2. Enter **Sum purchase lines** as the **Title**. Leave **Edit conditions** empty for this exercise.
 3. Under **Select a table field**, choose **Purchase lines**. Select **Sum** and leave **Table aggregate conditions** empty to include all lines.
@@ -50,13 +52,15 @@ Use **[Edit conditions](/platform/rules/general/conditions/)** to decide **when*
 
 On a returned purchase, a buyer can change a price without adding or removing a row. Check that both the line and the request total change. In the worked example, the table rule handled changes to the rows, but an existing line could change while the total stayed at its previous value.
 
-Keep the table rule and add a copy on the calculated column.
+Keep the table rule. Select a **Line total** cell and check **Rules**. If **Sum purchase lines** is already there, skip to step 4. Otherwise, copy the rule from the table.
+
+For the optional correction count, follow the same steps using **Count invalid lines** as the rule, **Invalid line** as the destination column and **Lines needing correction** as the result.
 
 1. Select **Purchase lines** and open **Rules**. Beside **Sum purchase lines**, select the icon with two overlapping sheets.
 
 ![The Rules panel shows the copy icon between the switch and the bin beside Sum purchase lines.](/images/aggregate-rules.jpg)
 
-*Use the copy icon beside the rule name. **Clone** in the field toolbar applies to the field.*
+*Use the copy icon beside the rule name. **Clone** in the field toolbar applies to the field. The second rule shown here is only needed for the optional [line checks](/platform/controls/input/number/#check-every-purchase-line).*
 
 2. In **Duplicate Rule**, set **Clone Mode** to **Copy To Another Field**.
 
@@ -67,9 +71,20 @@ Keep the table rule and add a copy on the calculated column.
 3. Remove the preselected **Purchase lines** token using its **×**. In the field picker, select **Purchase lines > row1 > Line total**. Confirm that the selection ends in **Line total**, then click **OK**.
 4. Select a **Line total** cell and open **Rules**. Confirm that the copy reads the same table and writes to **Estimated cost (EUR)**. Keep the original on **Purchase lines**. Save the design.
 
+### Check where each rule belongs
+
+Select the table and then each calculated column in turn. Each rule belongs on **Purchase lines**, with one copy on the column it sums. Check that the original and its copy use **Sum** and write to the same result field.
+
+| Rule on Purchase lines | Column for the copy | Result outside the table |
+| --- | --- | --- |
+| Sum purchase lines | Line total | Estimated cost (EUR) |
+| Count invalid lines (optional) | Invalid line | Lines needing correction |
+
+Despite its name, **Count invalid lines** adds the `1` or `0` on each row. With one valid and one invalid line, **Sum** gives one correction. An unfiltered **Count** gives two rows.
+
 ### Test a revised purchase
 
-Use a test request with a quantity of one on each of two lines. Set their unit prices to €900 and €100.01. Reopen it for editing. Keep the same two rows throughout.
+In an isolated test process with notifications and external actions disabled, use two lines with a quantity of one each. Set their unit prices to €900 and €100.01. Save the test request and reopen it for editing. Keep the same two rows throughout. Submitting from Designer preview can create a real record.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/aggregate-revision-example.gif">

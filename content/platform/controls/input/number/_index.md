@@ -68,21 +68,24 @@ A €900 item and two items priced at −€5 still give a positive total of €
 **Count corrections and block an invalid request**
 
 1. Outside the table, add an **Integer** Number called **Lines needing correction**. Clear **Enabled**.
-2. On **Purchase lines**, add [Aggregate table](/platform/rules/tables/aggregate-table/). Name the rule **Count invalid lines**. Choose **Sum** for **Invalid line**, set **Result field** to **Lines needing correction** and select **Auto update result?**. **Count** would count rows, including valid ones.
-3. [Copy the rule to the calculated column](/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes). For this rule, choose **row1 > Invalid line**.
+2. Select **Purchase lines**. Keep **Sum purchase lines** for the cost. Add a separate [Aggregate table](/platform/rules/tables/aggregate-table/) rule called **Count invalid lines**. Select **Purchase lines**, choose **Sum** for **Invalid line**, set **Result field** to **Lines needing correction** and select **Auto update result?**. Leave the row filter empty. Click **OK**.
+3. [Copy the rule to the calculated column](/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes). For this rule, copy **Count invalid lines** to **row1 > Invalid line**. Check [both rules and their destinations](/platform/rules/tables/aggregate-table/#check-where-each-rule-belongs).
 4. Select **Submit** and check **Perform validation**. Choose **Add a rule > Form actions > [Validate input](/platform/rules/form-actions/validate-input/)**. Under **Edit conditions**, set **Lines needing correction Greater than 0**. Enter `Check each line. Enter a quantity of at least 1 and a unit price of at least €0.01.` as the error message.
 
 When that condition applies, validation stops execution before normal rules, saving or closing. Keep a [separate empty-table check](/platform/controls/input/table/#check-empty-tables-and-incomplete-rows). A table with no rows has no row to flag.
 
 ### Test the second row
 
-Use an isolated test process with external actions disabled. Start with one item at €900. Fill in both descriptions and change only the second row.
+Use an isolated test process with external actions disabled. To compare the totals below, first [add the request total](/platform/controls/input/table/#add-the-request-total). Start with one item at €900. Fill in both descriptions and change only the second row.
 
 | Second row | Request total | Lines needing correction |
 | --- | ---: | ---: |
 | 2 × −€5 | €890.00 | 1 |
+| 0 × €0 | €900.00 | 1 |
 | 0 × €0.01 | €900.00 | 1 |
 | 2 × €0.01 | €900.02 | 0 |
+
+With a zero quantity and a zero price, the same row fails two checks. It contributes just one correction. If you see two corrections even after fixing both values, check that you chose **Sum** and left the row filter empty.
 
 If the count stays unchanged, check both input mappings and the rule on **Invalid line**. Once the tests pass, clear **Visible** on **Invalid line** to hide the helper column. Recheck the count with the column hidden. Submitting from **Run** can create a real record.
 

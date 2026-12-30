@@ -24,9 +24,9 @@ Open a test process in **Administration > Designer** as an **Administrator** or 
 
 1. On the same form, add a [Text box](/platform/controls/input/textbox/) called **Delivery address**. Choose **Multiple lines of text**. Leave **Visible** and **Enabled** on and **Required** off.
 2. Select **Delivery required** and choose **Add a rule > Workflow > [Make required](/platform/rules/workflow/make-required/)**. Name the rule **Require address for delivery**.
-3. Under **Edit conditions**, select **Add a conditions group**. Choose **Delivery required** and set the condition to match its selected value, `Yes` in this example. Check the condition summary and confirm.
+3. Under **Edit conditions**, select **Add a conditions group**. Choose **Delivery required** and set the condition for the selected state. Check the summary against **Value when enabled** (`Yes` in this example), then confirm.
 4. Under **Action**, select **Delivery address** and choose **Required**.
-5. Choose **Add otherwise action**. If the section is empty, choose **Add**. Target **Delivery address** again and select **Not Required**. Confirm with **OK** and save the design.
+5. Choose **Add otherwise action**. If the section is empty, choose **Add**. Target **Delivery address** again and select **Not Required**. Confirm with **OK** and save the design. Reopen the rule on **Delivery required** and check that both actions still target **Delivery address**.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/toggle-delivery-example.gif">
