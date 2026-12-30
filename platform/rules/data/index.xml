@@ -288,4 +288,111 @@
 &lt;/ol>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find out more about other Data rules go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Set subform field rule</title><link>https://docs.kianda.com/platform/rules/data/set-subform-field/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/set-subform-field/</guid><description>
+&lt;p>An approver has checked both insurance certificates in a subcontractor&amp;rsquo;s pre-qualification questionnaire (PQQ). Use &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set subform field&lt;/strong> on the approval button to change &lt;strong>Verification status&lt;/strong> from &lt;strong>Pending&lt;/strong> to &lt;strong>Verified&lt;/strong> on the certificates themselves.&lt;/p>
+&lt;h2 id="which-records-change">Which records change?&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Where does the value belong?&lt;/th>
+&lt;th>Rule to use&lt;/th>
+&lt;th>Scope in this example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>On the PQQ&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/td>
+&lt;td>A field on the parent, such as a review note&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>On a standalone &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Sub-Form&lt;/a>&lt;/td>
+&lt;td>&lt;strong>Set subform field&lt;/strong>&lt;/td>
+&lt;td>The certificate displayed by that control&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>On a Sub-Form linked to a table&lt;/td>
+&lt;td>&lt;strong>Set subform field&lt;/strong>&lt;/td>
+&lt;td>Every certificate in the linked table&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Kianda detects the table link and runs the update for each child record. One rule covers both rows. You do not need a separate &lt;strong>Loop table&lt;/strong> rule.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Approve the whole set only.&lt;/strong> If the public liability certificate is valid but the employers’ liability certificate needs replacing, choose &lt;strong>Changes requested&lt;/strong> in this example. A single approval would mark both as verified. If reviewers must decide separately, put the decision on each certificate and design an individual review for it.&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-decision.svg" alt="Approved runs Set subform field for both records. Changes requested skips the rule and preserves their current values.">&lt;/p>
+&lt;p>&lt;em>The condition applies to the approval decision on the PQQ. It does not filter individual rows.&lt;/em>&lt;/p>
+&lt;h2 id="prepare-the-approval-step">Prepare the approval step&lt;/h2>
+&lt;p>Use a test process you can edit with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access.&lt;/p>
+&lt;ol>
+&lt;li>Follow &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/#use-a-sub-form-in-a-table">Use a Sub-Form in a table&lt;/a> in a test design. The &lt;strong>Certificates&lt;/strong> table contains the &lt;strong>Certificate&lt;/strong> Sub-Form. Each &lt;strong>Subcontractor Certificate&lt;/strong> has a &lt;strong>Verification status&lt;/strong> text box.&lt;/li>
+&lt;li>Use &lt;strong>Insurance&lt;/strong> as the approval form on the test PQQ. On that form, add a single-choice &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a> called &lt;strong>Decision&lt;/strong>. Choose &lt;strong>Entered manually&lt;/strong> and enter &lt;code>Approved&lt;/code> and &lt;code>Changes requested&lt;/code> on separate lines. Use the same stored values as the labels. Make the decision required.&lt;/li>
+&lt;li>Select the approver&amp;rsquo;s &lt;strong>Submit&lt;/strong> button on the PQQ. Check its existing &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form actions&lt;/a> and enable &lt;strong>Perform validation&lt;/strong>. Keep the verification rule off the draft &lt;strong>Save&lt;/strong> button.&lt;/li>
+&lt;/ol>
+&lt;h2 id="verify-the-certificates-on-approval">Verify the certificates on approval&lt;/h2>
+&lt;ol>
+&lt;li>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>, open &lt;strong>Subcontractor PQQ&lt;/strong>. Select &lt;strong>Submit&lt;/strong> on the approval form. Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set subform field&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;code>Verify certificates on approval&lt;/code> as the &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Edit conditions&lt;/strong> &amp;gt; &lt;strong>Add a conditions group&lt;/strong>. Choose &lt;strong>Decision&lt;/strong>, select &lt;strong>Equals&lt;/strong> and enter &lt;code>Approved&lt;/code>. Click &lt;strong>OK&lt;/strong>. Check that the summary reads &lt;strong>Decision Equals Approved&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-rule.jpg" alt="Set subform field rule on Submit showing the title, Decision Equals Approved and the empty selector for the subform">&lt;/p>
+&lt;p>&lt;em>The condition is in place. The next step is to choose the Sub-Form that holds the certificates.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>Under &lt;strong>Action&lt;/strong>, use &lt;strong>Select a sub-form field&lt;/strong> to choose &lt;strong>Certificate&lt;/strong> in the &lt;strong>Certificates&lt;/strong> table. Check that the selected control points to &lt;strong>Subcontractor Certificate&lt;/strong>.&lt;/li>
+&lt;li>In the mapping, choose &lt;strong>Verification status&lt;/strong> as the field to update on the child record. Type &lt;code>Verified&lt;/code> directly as the value. Leave &lt;strong>Add otherwise action&lt;/strong> unused so a request for changes preserves the current status of each certificate.&lt;/li>
+&lt;li>Click &lt;strong>OK&lt;/strong>. Under &lt;strong>Rules&lt;/strong> on &lt;strong>Submit&lt;/strong>, drag &lt;strong>Verify certificates on approval&lt;/strong> to the top of the list. Reuse the button&amp;rsquo;s existing form actions and save the design.&lt;/li>
+&lt;/ol>
+&lt;h3 id="check-the-button-order">Check the button order&lt;/h3>
+&lt;p>For this approval step, use &lt;strong>Set subform field&lt;/strong> → &lt;strong>Submit form&lt;/strong> → &lt;strong>Save form&lt;/strong> → &lt;strong>Close form&lt;/strong>. Put the verification rule first so the next designer can see what the approval changes.&lt;/p>
+&lt;p>Validation still runs first. If validation stops the submission, the verification rule does not run. Otherwise, Kianda runs &lt;strong>Set subform field&lt;/strong> before any save rule on the button, regardless of where the save rule appears in the list. &lt;strong>Save form&lt;/strong> saves the PQQ and its child records.&lt;/p>
+&lt;p>The condition controls only this update. If &lt;strong>Changes requested&lt;/strong> should return the PQQ for correction, configure that route separately with &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow rules&lt;/a>.&lt;/p>
+&lt;h3 id="copy-a-value-from-the-pqq">Copy a value from the PQQ&lt;/h3>
+&lt;p>The mapping can also take a value from the parent. For example, add a &lt;strong>Review reference&lt;/strong> text box to both designs. Map the PQQ&amp;rsquo;s &lt;strong>Review reference&lt;/strong> to the child field of the same name. When the approver enters &lt;code>REV-42&lt;/code> on the PQQ and approves it, both certificates receive &lt;code>REV-42&lt;/code>. Keep this separate from each certificate&amp;rsquo;s own &lt;strong>Reference&lt;/strong>, &lt;strong>INS-101&lt;/strong> or &lt;strong>INS-202&lt;/strong>.&lt;/p>
+&lt;h2 id="check-the-result">Check the result&lt;/h2>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/subform-verify.gif">
+&lt;img src="https://docs.kianda.com/images/subform-verify-still.png" alt="After approval, INS-101 and INS-202 both show Verified in place of Pending." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. One approval changes both certificates.&lt;/em> &lt;a href="https://docs.kianda.com/images/subform-verify.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/subform-verify-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>Use separate test PQQs for each case. Save the initial certificate details on the parent first. Check the result by reopening the child records and comparing their references and statuses. Preview can create real records, so use fictional data and test accounts.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Starting statuses for INS-101 and INS-202&lt;/th>
+&lt;th>Action on the PQQ&lt;/th>
+&lt;th>Expected statuses&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Pending and Pending&lt;/td>
+&lt;td>Select &lt;strong>Approved&lt;/strong> and submit&lt;/td>
+&lt;td>Verified and Verified&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Pending and Pending&lt;/td>
+&lt;td>Select &lt;strong>Changes requested&lt;/strong> and submit&lt;/td>
+&lt;td>Pending and Pending&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Verified and Pending&lt;/td>
+&lt;td>Select &lt;strong>Changes requested&lt;/strong> and submit&lt;/td>
+&lt;td>Verified and Pending&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Pending and Pending&lt;/td>
+&lt;td>Select &lt;strong>Approved&lt;/strong> and save a draft&lt;/td>
+&lt;td>Pending and Pending&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Check a certificate belonging to a different PQQ as well. Its status should be unchanged.&lt;/p>
+&lt;h3 id="if-the-result-is-unexpected">If the result is unexpected&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Neither certificate changed.&lt;/strong> Check the button and condition. If the list stores a different value from its label, compare the stored value. Check that validation passed and the PQQ was saved.&lt;/li>
+&lt;li>&lt;strong>Only one changed.&lt;/strong> Check that you confirmed the &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/#use-a-sub-form-in-a-table">table link&lt;/a> and selected the linked &lt;strong>Certificate&lt;/strong> field. Check both record references before adding another rule.&lt;/li>
+&lt;li>&lt;strong>A status changed again.&lt;/strong> Review other rules attached to the fields involved. Field changes can trigger more rules. Kianda does not automatically prevent infinite loops. Trace the dependencies before running the design and break any cycle that could keep writing back to the original field.&lt;/li>
+&lt;/ul>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>Review the &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/#choose-how-the-child-form-opens">Sub-Form settings&lt;/a> or check &lt;a href="https://docs.kianda.com/platform/rules/#rule-order">rule order&lt;/a> before adding another action to the button.&lt;/p></description></item></channel></rss>

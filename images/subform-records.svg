@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="458" viewBox="0 0 720 458" role="img" aria-labelledby="title description">
+<title id="title">Two linked certificate records</title>
+<desc id="description">The Certificates table on one PQQ displays public liability certificate INS-101 and employers’ liability certificate INS-202. Each certificate has its own record.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="456" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="24" y="43" font-size="31" font-weight="700" fill="#122E50" text-anchor="start">One PQQ, two certificate records</text>
+<rect x="22" y="65" width="674" height="87" rx="12" fill="#153857" stroke="none"/>
+<text x="43" y="102" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="start">Subcontractor PQQ</text>
+<text x="43" y="133" font-size="22" font-weight="500" fill="#CEDEF4" text-anchor="start">Certificates table</text>
+<text x="676" y="116" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="end">2 rows</text>
+<path d="M55 152 L55 232" stroke="#244CB5" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M55 232 L91 232" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M84 238 L91 232" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M84 226 L91 232" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="101" y="188" width="591" height="90" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="122" y="220" font-size="21" font-weight="600" fill="#405D78" text-anchor="start">Row 1</text>
+<text x="122" y="255" font-size="24" font-weight="700" fill="#122E50" text-anchor="start">Public liability</text>
+<rect x="439" y="198" width="240" height="70" rx="9" fill="#DCF6F1" stroke="none"/>
+<text x="559" y="226" font-size="20" font-weight="600" fill="#006B61" text-anchor="middle">Child record</text>
+<text x="559" y="254" font-size="24" font-weight="700" fill="#122E50" text-anchor="middle">INS-101</text>
+<path d="M55 277 L55 342" stroke="#244CB5" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M55 342 L91 342" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M84 348 L91 342" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M84 336 L91 342" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="101" y="298" width="591" height="90" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="122" y="330" font-size="21" font-weight="600" fill="#405D78" text-anchor="start">Row 2</text>
+<text x="122" y="365" font-size="24" font-weight="700" fill="#122E50" text-anchor="start">Employers’ liability</text>
+<rect x="439" y="308" width="240" height="70" rx="9" fill="#DCF6F1" stroke="none"/>
+<text x="559" y="336" font-size="20" font-weight="600" fill="#006B61" text-anchor="middle">Child record</text>
+<text x="559" y="364" font-size="24" font-weight="700" fill="#122E50" text-anchor="middle">INS-202</text>
+<text x="28" y="432" font-size="25" font-weight="600" fill="#122E50" text-anchor="start">Each row displays a separate certificate.</text>
+</g>
+</svg>

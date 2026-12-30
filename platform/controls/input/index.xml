@@ -477,6 +477,7 @@
 &lt;img src="https://docs.kianda.com/images/table-purchase-example-still.png" alt="Two lines total €74.35. Changing the first quantity from 3 to 4 raises the total to €94.30. Removing the second line leaves €79.80." style="max-width:100%;height:auto">
 &lt;/picture>
 &lt;p>&lt;em>Illustrated example. Check the line and the request total after an edit and after removing a row.&lt;/em> &lt;a href="https://docs.kianda.com/images/table-purchase-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/table-purchase-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>If each row needs its own record, see &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/#use-a-sub-form-in-a-table">Use a Sub-Form in a table&lt;/a>. For example, each certificate in a subcontractor questionnaire can have its own expiry date and verification status in a separate process.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Use an isolated copy with external actions and notifications disabled.&lt;/p>
 &lt;ol>

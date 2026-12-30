@@ -548,4 +548,121 @@
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/layout/field-group/">Field group control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/layout/dialog/">Modal dialog control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">Panel layout control&lt;/a>&lt;/li>
-&lt;/ul></description></item></channel></rss>
+&lt;/ul></description></item><item><title>Platform: Sub-Form control</title><link>https://docs.kianda.com/platform/controls/layout/subform/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/layout/subform/</guid><description>
+&lt;p>A subcontractor supplies two insurance certificates with a pre-qualification questionnaire (PQQ). The approver needs to see both in the questionnaire, and the team needs to track each certificate&amp;rsquo;s expiry date separately. Use &lt;strong>Layout&lt;/strong> &amp;gt; &lt;strong>Sub-Form&lt;/strong> to display the certificate records inside the PQQ.&lt;/p>
+&lt;p>Each questionnaire is a &lt;strong>parent record&lt;/strong>. Each certificate is a &lt;strong>child record&lt;/strong> in a separate process. The fields you display still belong to the certificate. Changing the certificate&amp;rsquo;s verification status changes the child record.&lt;/p>
+&lt;h2 id="choose-a-layout">Choose a layout&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What does the user need?&lt;/th>
+&lt;th>What to add&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>One certificate on the questionnaire&lt;/td>
+&lt;td>A &lt;strong>Sub-Form&lt;/strong> on the parent form&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A variable number of certificates, each with its own record&lt;/td>
+&lt;td>A &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a> linked to a &lt;strong>Sub-Form&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A list of values that belong only to the questionnaire&lt;/td>
+&lt;td>An ordinary &lt;strong>Table&lt;/strong> with a field for each column&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Answers from another form in the same process&lt;/td>
+&lt;td>A &lt;a href="https://docs.kianda.com/platform/controls/layout/field-group/">Field group&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-records.svg" alt="The PQQ has two rows. The first displays certificate INS-101 and the second displays INS-202.">&lt;/p>
+&lt;p>&lt;em>The questionnaire holds the two rows together. Each reference identifies a different certificate.&lt;/em>&lt;/p>
+&lt;h2 id="create-the-child-process-first">Create the child process first&lt;/h2>
+&lt;p>Use a test workspace where you have &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, create a process called &lt;strong>Subcontractor Certificate&lt;/strong>. Add the following fields to its first form and save the design.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field in Subcontractor Certificate&lt;/th>
+&lt;th>Control&lt;/th>
+&lt;th>First example&lt;/th>
+&lt;th>Second example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Certificate type&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a>&lt;/td>
+&lt;td>Public liability&lt;/td>
+&lt;td>Employers’ liability&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Reference&lt;/td>
+&lt;td>Text box&lt;/td>
+&lt;td>INS-101&lt;/td>
+&lt;td>INS-202&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Expiry date&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date&lt;/a>&lt;/td>
+&lt;td>30 June 2027&lt;/td>
+&lt;td>31 December 2027&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Verification status&lt;/td>
+&lt;td>Text box&lt;/td>
+&lt;td>Pending&lt;/td>
+&lt;td>Pending&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>These are sample fields and values. The references help you check which record you are viewing. Enter &lt;strong>Pending&lt;/strong> as the starting value in this exercise. In a live process, restrict changes to verification details to authorised reviewers.&lt;/p>
+&lt;p>Create or open the parent process, &lt;strong>Subcontractor PQQ&lt;/strong>. Use its &lt;strong>Insurance&lt;/strong> form for this exercise. Choose &lt;strong>one&lt;/strong> of the two setups below. Follow the &lt;a href="#use-a-sub-form-in-a-table">table setup&lt;/a> for the two-certificate approval exercise.&lt;/p>
+&lt;h3 id="display-one-certificate">Display one certificate&lt;/h3>
+&lt;ol>
+&lt;li>Select the &lt;strong>Insurance&lt;/strong> form on the PQQ. Choose &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Layout&lt;/strong> &amp;gt; &lt;strong>Sub-Form&lt;/strong>.&lt;/li>
+&lt;li>Enter a &lt;strong>Title&lt;/strong>, for example &lt;code>Certificates&lt;/code>. Check the generated &lt;strong>Name (Unique)&lt;/strong>.&lt;/li>
+&lt;li>&lt;a href="#select-the-child-process-and-fields">Select the child process and fields&lt;/a>, review the display settings and click &lt;strong>OK&lt;/strong>. Save the parent design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-new.jpg" alt="New field dialog for a Sub-Form titled Certificates with the Select a process design button">&lt;/p>
+&lt;p>&lt;em>Use Select a process design to choose the child process.&lt;/em>&lt;/p>
+&lt;h3 id="use-a-sub-form-in-a-table">Use a Sub-Form in a table&lt;/h3>
+&lt;ol>
+&lt;li>On &lt;strong>Insurance&lt;/strong>, choose &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Input&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong>. Name the table &lt;code>Certificates&lt;/code>. Set &lt;strong>Add row text&lt;/strong> to &lt;code>Add certificate&lt;/code> and &lt;strong>Enable adding rows&lt;/strong> to &lt;strong>Yes&lt;/strong>. Click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Start with an empty table layout. On a new table, remove the default &lt;strong>Text 1&lt;/strong> and &lt;strong>Text 2&lt;/strong> fields. Use a fresh table if an existing one already contains fields you need.&lt;/li>
+&lt;li>Select the &lt;strong>table itself&lt;/strong> by its title or drag handle. With the table selected, choose &lt;strong>Layout&lt;/strong> &amp;gt; &lt;strong>Sub-Form&lt;/strong>. Give the new field the title &lt;code>Certificate&lt;/code>.&lt;/li>
+&lt;li>&lt;a href="#select-the-child-process-and-fields">Select the child process and fields&lt;/a>. Review the display settings, then click &lt;strong>OK&lt;/strong> in the Sub-Form dialog.&lt;/li>
+&lt;li>When Kianda asks whether to link the Sub-Form to the table, &lt;strong>confirm the link&lt;/strong>. Save the parent design.&lt;/li>
+&lt;/ol>
+&lt;p>A certificate instance now takes the place of the ordinary row layout. Each new row represents another certificate. If you miss the link prompt, check that you selected the table before adding the Sub-Form. Placing the two controls next to one another leaves them separate.&lt;/p>
+&lt;h3 id="select-the-child-process-and-fields">Select the child process and fields&lt;/h3>
+&lt;p>Use these settings in either setup while the &lt;strong>New field - Sub-Form&lt;/strong> dialog is open.&lt;/p>
+&lt;ol>
+&lt;li>Click &lt;strong>Select a process design&lt;/strong>. Under &lt;strong>Select a sub-form process&lt;/strong>, choose &lt;strong>Subcontractor Certificate&lt;/strong>.&lt;/li>
+&lt;li>Expand the child form and any panels with &lt;strong>+&lt;/strong>. Select &lt;strong>Certificate type&lt;/strong>, &lt;strong>Reference&lt;/strong>, &lt;strong>Expiry date&lt;/strong> and &lt;strong>Verification status&lt;/strong>. The selected fields turn blue.&lt;/li>
+&lt;li>Under &lt;strong>Sub-Form fields overrides&lt;/strong>, drag the fields into display order. Use the pencil to adjust &lt;strong>Field title&lt;/strong> or &lt;strong>Layout&lt;/strong> for this view. For example, put &lt;strong>Reference&lt;/strong> first to help the approver distinguish similar certificates.&lt;/li>
+&lt;li>Click &lt;strong>Save Changes&lt;/strong> to return to the Sub-Form settings. To change the selection later, edit the Sub-Form and use &lt;strong>Select Subcontractor Certificate fields to display&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>If a field is missing, check the selected process and expand the panel containing the field. The selection references existing child fields. You do not need matching text boxes on the PQQ.&lt;/p>
+&lt;h3 id="choose-how-the-child-form-opens">Choose how the child form opens&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-options.jpg" alt="Sub-Form settings with form tabs, footer buttons, edit display mode and cascade delete set to No and the default form left blank">&lt;/p>
+&lt;p>&lt;em>Leave Default form to display empty to open the child record&amp;rsquo;s current form. Choose a particular form if reviewers should always start there.&lt;/em>&lt;/p>
+&lt;p>Keep &lt;strong>Show form tabs&lt;/strong>, &lt;strong>Show form footer buttons&lt;/strong> and &lt;strong>Allow edit display mode&lt;/strong> at &lt;strong>No&lt;/strong> for this exercise. Use the first two options to show the child form&amp;rsquo;s tabs or footer buttons when the user needs them.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Check before enabling cascade deletion.&lt;/strong> With &lt;strong>Cascade delete child records&lt;/strong> set to &lt;strong>Yes&lt;/strong>, deleting a parent also deletes all its related child records. Leave it at &lt;strong>No&lt;/strong> for certificates that must remain available independently.&lt;/p>
+&lt;/blockquote>
+&lt;p>Expand &lt;strong>Sub-Form buttons&lt;/strong> to change the labels users see. For example, you can rename &lt;strong>Edit record&lt;/strong> to &lt;strong>Edit certificate&lt;/strong>. Keep the labels shown here to follow the exercise.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-labels.jpg" alt="Sub-Form buttons showing Edit record, Save and close, and Close as the three dialog labels">&lt;/p>
+&lt;p>&lt;em>The dialog&amp;rsquo;s OK button is labelled Save &amp;amp; close. The parent still needs to be saved.&lt;/em>&lt;/p>
+&lt;h2 id="save-and-check-the-certificates">Save and check the certificates&lt;/h2>
+&lt;p>Use fictional records in a test process. Saving or submitting in Preview can create records. For end-user testing, publish the test designs and check the test account&amp;rsquo;s access to both processes.&lt;/p>
+&lt;ol>
+&lt;li>Start a test PQQ. In the table version, use the first row or add one if the table is empty. Enter the details for &lt;strong>INS-101&lt;/strong>. If you use &lt;strong>Edit record&lt;/strong>, select &lt;strong>Save &amp;amp; close&lt;/strong> to return to the PQQ.&lt;/li>
+&lt;li>In the table version, select &lt;strong>Add certificate&lt;/strong> to create a second row and enter &lt;strong>INS-202&lt;/strong>. Check the different expiry dates before continuing.&lt;/li>
+&lt;li>&lt;strong>Save the PQQ as a draft&lt;/strong>. Kianda saves the child records only when the parent is saved, either as a draft or on submission. Closing a child dialog alone does not save a separate certificate record.&lt;/li>
+&lt;li>Reopen the PQQ. Check each reference, expiry date and &lt;strong>Pending&lt;/strong> status. With access to the child process, check the same references in &lt;strong>Subcontractor Certificate&lt;/strong>. Expect one record for the standalone setup and two for the table.&lt;/li>
+&lt;/ol>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/data/set-subform-field/">Set subform field&lt;/a> to mark both certificates as &lt;strong>Verified&lt;/strong> when the approver accepts the complete set.&lt;/p></description></item></channel></rss>

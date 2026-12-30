@@ -259,8 +259,8 @@
 &lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/td>
 &lt;/tr>
 &lt;tr>
-&lt;td>Select a subform as the target&lt;/td>
-&lt;td>&lt;a href="#set-subform-field">Set subform field&lt;/a>&lt;/td>
+&lt;td>Update a field on a linked child record&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/set-subform-field/">Set subform field&lt;/a>&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>Read one record into fields or many records into a table&lt;/td>
@@ -301,9 +301,7 @@
 &lt;p>&lt;strong>Find items&lt;/strong> can return no matching record without clearing a previous value. If old details remain, check that the reset runs first and has no condition. If all three fields stay blank for a known supplier, check the stored ID, read access and the direction of each mapping. A blank result alone cannot tell you why the lookup failed.&lt;/p>
 &lt;p>For several matches, try a list of cities in SharePoint. Filter by the selected &lt;strong>Country&lt;/strong>, set &lt;strong>Map results to table&lt;/strong> to &lt;strong>Yes&lt;/strong> and map the city name to a table column. Selecting &lt;strong>Portugal&lt;/strong> should return the matching cities. Set the row limit to accommodate the results.&lt;/p>
 &lt;h3 id="set-subform-field">Set subform field&lt;/h3>
-&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set subform field&lt;/strong>. Under &lt;strong>Select a sub-form field&lt;/strong>, choose the subform on your form. For a text box such as &lt;strong>Payment terms&lt;/strong> on the request itself, use &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> instead.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-subform.jpg" alt="Set subform field dialog with the Select a sub-form field picker under Action">&lt;/p>
-&lt;p>&lt;em>Select the subform in the Action section.&lt;/em>&lt;/p>
+&lt;p>A subcontractor&amp;rsquo;s certificate has its own record. The &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Sub-Form control&lt;/a> displays it in a pre-qualification questionnaire. When an approver accepts the evidence, use &lt;a href="https://docs.kianda.com/platform/rules/data/set-subform-field/">Set subform field&lt;/a> to mark the certificate as verified. Use &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> for a value on the questionnaire itself.&lt;/p>
 &lt;h3 id="before-writing-to-a-data-source">Before writing to a data source&lt;/h3>
 &lt;p>Check which operations the connection and account allow. For an update or deletion, first check the filter with &lt;strong>Find items&lt;/strong> on test records. Match a unique ID and check the returned record before using that filter to write. A supplier name can match more than one record.&lt;/p>
 &lt;p>For &lt;strong>Create item&lt;/strong>, use &lt;strong>On success mapping&lt;/strong> to keep an ID if the source returns one. Use &lt;strong>On error mapping&lt;/strong> to capture an error. If a create fails, check whether a record exists before trying again.&lt;/p>

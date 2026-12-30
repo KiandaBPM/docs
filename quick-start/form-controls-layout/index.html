@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.46c1479e8cf5e666bde1360a6f1b7530.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.46c1479e8cf5e666bde1360a6f1b7530.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -152,6 +152,9 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformcontrolslayoutrichtext-li>
 <input type=checkbox id=m-platformcontrolslayoutrichtext-check>
 <label for=m-platformcontrolslayoutrichtext-check><a href=/platform/controls/layout/richtext/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolslayoutrichtext><span>Richtext control</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformcontrolslayoutsubform-li>
+<input type=checkbox id=m-platformcontrolslayoutsubform-check>
+<label for=m-platformcontrolslayoutsubform-check><a href=/platform/controls/layout/subform/ title="Sub-Form control" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolslayoutsubform><span>Sub-Form</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformcontrolsactions-li>
 <input type=checkbox id=m-platformcontrolsactions-check>
 <label for=m-platformcontrolsactions-check><a href=/platform/controls/actions/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolsactions><span>Actions</span></a></label>
@@ -251,6 +254,9 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformrulesdatadelete-item-li>
 <input type=checkbox id=m-platformrulesdatadelete-item-check>
 <label for=m-platformrulesdatadelete-item-check><a href=/platform/rules/data/delete-item/ title="Delete data item rule" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesdatadelete-item><span>Delete item</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformrulesdataset-subform-field-li>
+<input type=checkbox id=m-platformrulesdataset-subform-field-check>
+<label for=m-platformrulesdataset-subform-field-check><a href=/platform/rules/data/set-subform-field/ title="Set subform field rule" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesdataset-subform-field><span>Set subform field</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformrulesusers-li>
 <input type=checkbox id=m-platformrulesusers-check>
 <label for=m-platformrulesusers-check><a href=/platform/rules/users/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesusers><span>User rules</span></a></label>
@@ -737,17 +743,16 @@ Your browser does not support the video tag.
 <h2 id=3-understanding-controls>3. Understanding Controls</h2><p>In Kianda, controls are the building blocks of your forms. They allow you to capture user inputs, organize the layout, perform actions, and even create custom functionality.</p><p>Controls are grouped into four main categories: Input, Layout, Actions, and Custom. Each category serves a distinct purpose, helping you create interactive and responsive forms tailored to your business needs. The table below lists the controls available under each category.</p><table>
 <thead>
 <tr>
-<th><strong>Input Controls</strong></th><th><strong>Layout Controls</strong></th><th><strong>Action Controls</strong></th><th><strong>Custom Controls</strong></th></tr></thead><tbody>
+<th>Input</th><th>Layout</th><th>Actions</th><th>Custom</th></tr></thead><tbody>
 <tr>
-<td>Text Box</td><td>Panel</td><td>Button</td><td>Custom controls created using HTML, Handlebars, and JavaScript</td></tr><tr>
-<td>List (Dropdown, Radio Button, Multi-select, Checkbox)</td><td>Dialog Box</td><td>Link</td><td></td></tr><tr>
-<td>Number</td><td>Rich Text</td><td></td><td></td></tr><tr>
-<td>Date</td><td>Field Group</td><td></td><td></td></tr><tr>
-<td>File</td><td></td><td></td><td></td></tr><tr>
+<td>Text box</td><td>Panel</td><td>Button</td><td>Controls created with HTML, Handlebars and JavaScript</td></tr><tr>
+<td>List (dropdown, radio buttons, multi-select or checkboxes)</td><td>Dialog</td><td>Link</td><td></td></tr><tr>
+<td>Number</td><td>Richtext</td><td>Image</td><td></td></tr><tr>
+<td>Date</td><td>Field group</td><td>Signature</td><td></td></tr><tr>
+<td>File</td><td><a href=/platform/controls/layout/subform/>Sub-Form</a></td><td></td><td></td></tr><tr>
 <td>Table</td><td></td><td></td><td></td></tr><tr>
-<td>User Picker</td><td></td><td></td><td></td></tr><tr>
-<td>Toggle</td><td></td><td></td><td></td></tr><tr>
-<td>Signature Pad</td><td></td><td></td><td></td></tr></tbody></table><h2 id=4-adding-controls-to-a-form>4. Adding Controls to a Form</h2><p>Adding controls to a form in Kianda is a straightforward process. Once you have accessed the form builder, you can drag and drop the desired controls from the control panel onto your form canvas.</p><p>Each control can be customized through its properties, which are displayed on the right side of the screen. You can configure settings such as visibility, required fields, responsiveness, and more. This intuitive interface allows you to quickly build and modify forms to suit your specific needs, ensuring an efficient and user-friendly experience for end-users.</p><video class=inline-video-player loading=lazy muted loop playsinline autoplay poster>
+<td>User picker</td><td></td><td></td><td></td></tr><tr>
+<td>Toggle</td><td></td><td></td><td></td></tr></tbody></table><p>For example, use a <strong>Table</strong> for repeated purchase lines. If each entry needs to be a separate record, such as a certificate that a reviewer can verify, see the <a href=/platform/controls/layout/subform/>Sub-Form example</a>.</p><h2 id=4-adding-controls-to-a-form>4. Adding Controls to a Form</h2><p>Adding controls to a form in Kianda is a straightforward process. Once you have accessed the form builder, you can drag and drop the desired controls from the control panel onto your form canvas.</p><p>Each control can be customized through its properties, which are displayed on the right side of the screen. You can configure settings such as visibility, required fields, responsiveness, and more. This intuitive interface allows you to quickly build and modify forms to suit your specific needs, ensuring an efficient and user-friendly experience for end-users.</p><video class=inline-video-player loading=lazy muted loop playsinline autoplay poster>
 <source src=/videos/Add-Controls.mp4>
 Your browser does not support the video tag.
 </source>

@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Layout controls | Kianda low-code platform for business process automation</title><meta name=description content="Layout fields are one category of controls (fields). They are fields that can be used to enhance the layout of your form - for example, responsive …">
+<title>Layout controls | Kianda low-code platform for business process automation</title><meta name=description content="Use Layout to group fields, show instructions or bring a separate record into a form. For example, use Panel to group the subcontractor&rsquo;s …">
 <meta property="og:title" content="Layout controls">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.46c1479e8cf5e666bde1360a6f1b7530.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.46c1479e8cf5e666bde1360a6f1b7530.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -152,6 +152,9 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformcontrolslayoutrichtext-li>
 <input type=checkbox id=m-platformcontrolslayoutrichtext-check>
 <label for=m-platformcontrolslayoutrichtext-check><a href=/platform/controls/layout/richtext/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolslayoutrichtext><span>Richtext control</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformcontrolslayoutsubform-li>
+<input type=checkbox id=m-platformcontrolslayoutsubform-check>
+<label for=m-platformcontrolslayoutsubform-check><a href=/platform/controls/layout/subform/ title="Sub-Form control" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolslayoutsubform><span>Sub-Form</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformcontrolsactions-li>
 <input type=checkbox id=m-platformcontrolsactions-check>
 <label for=m-platformcontrolsactions-check><a href=/platform/controls/actions/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolsactions><span>Actions</span></a></label>
@@ -251,6 +254,9 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformrulesdatadelete-item-li>
 <input type=checkbox id=m-platformrulesdatadelete-item-check>
 <label for=m-platformrulesdatadelete-item-check><a href=/platform/rules/data/delete-item/ title="Delete data item rule" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesdatadelete-item><span>Delete item</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformrulesdataset-subform-field-li>
+<input type=checkbox id=m-platformrulesdataset-subform-field-check>
+<label for=m-platformrulesdataset-subform-field-check><a href=/platform/rules/data/set-subform-field/ title="Set subform field rule" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesdataset-subform-field><span>Set subform field</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformrulesusers-li>
 <input type=checkbox id=m-platformrulesusers-check>
 <label for=m-platformrulesusers-check><a href=/platform/rules/users/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesusers><span>User rules</span></a></label>
@@ -726,32 +732,16 @@
 <a href=https://docs.kianda.com/platform/controls/layout/>Layout controls</a>
 </li></ol></nav><div class=td-content>
 <h1>Layout controls</h1><header class=article-meta>
-</header><p>Layout fields are one category of <a href=/platform/controls/>controls</a> (fields). They are fields that can be used to enhance the layout of your form - for example, responsive panels, dialog boxes and rich text fields.</p><h2 id=getting-started-with-layout-fields>Getting started with Layout fields</h2><ol>
-<li>To insert a <strong>Layout field</strong> into a form, first open an existing process or create a new process by going to <strong>Administration</strong>><strong>Designer</strong> in the left side menu. See <a href=/getting-started/create-first-process/>Create First Process</a> to learn how to create your first process.</li></ol><p><img src=/images/administration-designer-inputcont.jpg alt="Opening Designer from left side menu by choosing Administration>Designer"></p><ol start=2>
-<li>
-<p>Then select the form within that process that you want to add the Layout field to (so that the <strong>Edit Form</strong> button <img src=/images/penicon.png alt="Edit form button"> is visible).</p></li><li>
-<p>Next, click on <strong>Controls</strong> in the left-hand pane to expand the Controls menu and select <strong>Layout</strong> to view the Layout fields.</p></li><li>
-<p>Click on the Layout field you want to insert.</p></li></ol><p><img src=/images/layout-insert.jpg alt="Layout fields menu"></p><pre><code>There are 4 types of layout fields:
-</code></pre><ul>
-<li>
-<p><strong>Panel</strong> - The Panel field provides responsive panels to hold elements of your form like text boxes and lists and enables flexible layout options for better design. To learn more, go to <a href=/platform/controls/layout/panel/>Panel control</a>.</p></li><li>
-<p><strong>Dialog</strong> - The Dialog field is used to create modal dialogs to alert or prompt form users. For example, a warning message could display to remind the user to complete part of a form before they proceed to the next section. To learn more, go to <a href=/platform/controls/layout/dialog/>Modal Dialog control</a>.</p></li><li>
-<p><strong>Richtext</strong> - The Richtext field is used to create rich content in forms, such as an attractive banner or static html, and provides optimum formatting options. To learn more, go to <a href=/platform/controls/layout/richtext/>Richtext control</a>.</p></li><li>
-<p><strong>Field group</strong> - The Field Group control can be used to mirror a group of fields from another form or location and reference those fields in your new form, making process design sleeker and more efficient. To learn more, go to <a href=/platform/controls/layout/field-group/>Field group control</a>.</p></li></ul><h3 id=how-to-add-edit-move-and-delete-layout-fields>How to add, edit, move and delete Layout fields</h3><h4 id=how-to-add-layout-fields>How to add Layout fields</h4><p>To insert a <strong>Layout field</strong> into your form, click on the field type you want to add from the <strong>Layout</strong> menu.</p><p>For example, to add a new panel to your form, click on <strong>Panel</strong> - a pop-up message will appear saying &lsquo;<strong>Field added</strong>&rsquo; and a panel field with the default name <strong>Panel 1</strong> will be added to your form (by default, the title of the new panel will not be shown but you can make it visible by selecting the &lsquo;<strong>Show title</strong>&rsquo; checkbox in the <strong>Field properties</strong> panel to the right).</p><p><img src=/images/panel-insert.jpg alt="Insert panel field"></p><h4 id=how-to-edit-layout-fields>How to edit Layout fields</h4><p>To edit whatever type of <strong>Layout field</strong> you have added to your form:</p><ol>
-<li>
-<p>Select the field (by either clicking on the field name or on the <strong>Drag handle</strong> button <img src=/images/draghandlewhite-frame.png alt="Drag handle button">)</p></li><li>
-<p>Click on the <strong>Edit Field</strong> button (Pen icon) <img src=/images/penicon.png alt="Pen button">.</p><p>In our example, we have selected the <strong>Panel field</strong> by clicking the Drag handle button and can then click on the Edit field button to edit it.</p></li><li>
-<p>This will open up the <strong>Edit Field</strong> dialog box where you can make various changes (such as changing the Title of the field) and where a variety of options will be available to you, depending on the type of Layout field you have selected.</p></li></ol><p><img src=/images/panel-select-to-edit.jpg alt="Select panel to edit"></p><h4 id=how-to-move-layout-fields>How to move Layout fields</h4><p>To move a Layout field:</p><ol>
-<li>Select the field&rsquo;s <strong>Drag handle</strong> button <img src=/images/draghandlewhite-frame.png alt="Drag handle button"></li><li>Drag and drop the field wherever you want to move it within your form</li></ol><h4 id=how-to-delete-layout-fields>How to delete Layout fields</h4><p>To delete an input field from your form:</p><ol>
-<li>Select the field (by either clicking on the field&rsquo;s name or its <strong>Drag handle</strong> button <img src=/images/draghandlewhite-frame.png alt="Drag handle button">)</li><li>Click on the <strong>Bin/Trash</strong> button <img src=/images/binicon.png alt="Bin icon"></li><li>Click on <strong>OK</strong> to confirm</li></ol><h3 id=how-to-edit-layout-field-properties>How to edit Layout field properties</h3><p>To view or edit the field properties associated with a <strong>Layout field</strong>, select the field (by clicking on the field title or drag handle button <img src=/images/draghandlewhite-frame.png alt="Drag handle button">) - the <strong>Field properties</strong> menu will appear in the right-hand pane.</p><p><img src=/images/panel-field-properties.jpg alt="Panel field properties"></p><p>For example, the <strong>Field Properties</strong> associated with a <strong>Panel field</strong> titled &lsquo;Existing Qualifications&rsquo; are shown here and include:</p><ul>
-<li>
-<p><strong>Field type</strong> - The type of field, in this case a <strong>Panel</strong>.</p></li><li>
-<p><strong>Title</strong> - The Title of the field, in this case &lsquo;Existing Qualifications&rsquo;.</p></li><li>
-<p><strong>Show title</strong> - If this is selected, the field title will be shown in the form.</p></li><li>
-<p><strong>Required</strong> - If this is selected, the field will be a mandatory field that users must complete (denoted by a red asterix next to the field title).</p></li><li>
-<p><strong>Enabled</strong> - If this is selected, the user will be able to edit or interact with the field.</p></li><li>
-<p><strong>Visible</strong> - If this is selected, the field will be visible in the form.</p></li><li>
-<p><strong>Layout</strong> - The width of the field is denoted by the width of the blue bar. Click on the bar to change the width of the field as it will appear on a PC or mobile phone (to view the Mobile layout, click on the expand button <img src=/images/expand-icon.jpg alt="Expand button"> to the right).</p></li></ul><p>To learn more about the different options within the Field properties menu, go to <a href=/platform/controls/properties#field-properties>Field Properties</a>.</p><h3 id=saving-changes-and-version-history>Saving changes and version history</h3><p>Make sure to save any changes you make by clicking on the <strong>Save</strong> button <img src=/images/saveprocess.png alt=Save>. You will always have the option to revert back to previous versions of your form by clicking the <strong>Design Version History</strong> <img src=/images/version8.png alt="Version button"> button in the top right corner.</p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>We have briefly introduced each of the four types of <strong>Layout controls</strong>. Now let&rsquo;s look at each of these types of Layout controls in more detail:</p><div class=section-index>
+</header><p>Use <strong>Layout</strong> to group fields, show instructions or bring a separate record into a form. For example, use <strong>Panel</strong> to group the subcontractor&rsquo;s contact details and <strong>Sub-Form</strong> to display a certificate with its own record.</p><h2 id=getting-started-with-layout-fields>Getting started with Layout fields</h2><p>In <strong>Administration</strong> > <a href=/platform/designer/>Designer</a>, open a test process you can edit. You need <strong>Administrator</strong> or <strong>Design business process</strong> access. Select the destination form and expand <strong>Controls</strong> > <strong>Layout</strong>.</p><p><img src=/images/subform-menu.jpg alt="Layout in Designer lists Panel, Dialog, Richtext, Field group and Sub-Form"></p><p><em>Select the form first. If you select a panel or a table, the new control can go inside it.</em></p><table>
+<thead>
+<tr>
+<th>What should appear on the form?</th><th>Choose</th></tr></thead><tbody>
+<tr>
+<td>A section of related fields with a responsive layout</td><td><a href=/platform/controls/layout/panel/>Panel</a></td></tr><tr>
+<td>A message or a prompt in a separate window</td><td><a href=/platform/controls/layout/dialog/>Dialog</a></td></tr><tr>
+<td>Formatted instructions, a heading or a banner</td><td><a href=/platform/controls/layout/richtext/>Richtext</a></td></tr><tr>
+<td>Fields from another form in the same process, such as the original requester&rsquo;s answers</td><td><a href=/platform/controls/layout/field-group/>Field group</a></td></tr><tr>
+<td>An independent record from a child process, such as a subcontractor&rsquo;s certificate</td><td><a href=/platform/controls/layout/subform/>Sub-Form</a></td></tr></tbody></table><h3 id=how-to-add-edit-move-and-delete-layout-fields>How to add, edit, move and delete Layout fields</h3><h4 id=how-to-add-layout-fields>How to add Layout fields</h4><p>Choose the control from <strong>Layout</strong>. For a <strong>Panel</strong>, select the new panel, give it a <strong>Title</strong> and turn on <strong>Show title</strong> if the heading should be visible. Select the panel before adding the fields that belong together.</p><p>For a <strong>Sub-Form</strong>, create the child process first. In the new field dialog, choose <strong>Select a process design</strong> and select the fields to display. See <a href=/platform/controls/layout/subform/>Sub-Form</a> for a worked example.</p><h4 id=how-to-edit-layout-fields>How to edit Layout fields</h4><p>Select the field title or drag handle <img src=/images/draghandlewhite-frame.png alt="Drag handle">. Choose the pencil <img src=/images/penicon.png alt="Edit field"> to edit the field. Check the title in the dialog before making changes. Select <strong>OK</strong> to keep your edits or <strong>Close</strong> to leave the dialog.</p><h4 id=how-to-move-layout-fields>How to move Layout fields</h4><p>Drag the field by its handle <img src=/images/draghandlewhite-frame.png alt="Drag handle"> to the new position. If you move a panel, the fields inside it move together. Check the result on a narrow screen.</p><h4 id=how-to-delete-layout-fields>How to delete Layout fields</h4><p>Select the field, check which controls it contains and review rules that refer to it. Select the bin <img src=/images/binicon.png alt="Delete field"> and confirm with <strong>OK</strong> to remove the control from the design.</p><p>Deleting a parent record is a separate operation. Check <a href=/platform/controls/layout/subform/#choose-how-the-child-form-opens>Cascade delete child records</a> before allowing anyone to delete records containing subforms.</p><h3 id=how-to-edit-layout-field-properties>How to edit Layout field properties</h3><p>Select a control to see <strong>Field properties</strong> on the right. Check <strong>Field type</strong> and <strong>Title</strong> to confirm the selection. <strong>Show title</strong> controls the heading. <strong>Visible</strong> controls whether the field is shown and <strong>Enabled</strong> controls interaction. Where available, <strong>Required</strong> marks a value as mandatory.</p><p>Use the blue <strong>Layout</strong> bar to set the width. Expand the layout options to check <strong>Mobile Layout</strong>. For example, two fields that share a row on desktop can each use the full width on a phone. See <a href=/platform/controls/properties/#field-properties>Field properties</a>.</p><h3 id=saving-changes-and-version-history>Saving changes and version history</h3><p>Choose <strong>Save</strong> <img src=/images/saveprocess.png alt="Save the design"> in Designer. Use <a href=/platform/designer/#version-history>Version History</a> to review earlier designs before reverting a change.</p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p><a href=/platform/controls/layout/subform/>Display subcontractor certificates in a questionnaire</a> and <a href=/platform/rules/data/set-subform-field/>mark a certificate as verified on approval</a>.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>
@@ -765,7 +755,10 @@
 </h5><p></p></div><div class=entry>
 <h5>
 <a href=/platform/controls/layout/richtext/>Richtext control</a>
-</h5><p></p></div></div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
+</h5><p></p></div><div class=entry>
+<h5>
+<a href=/platform/controls/layout/subform/>Sub-Form control</a>
+</h5><p>Display a child record on a form or link a Sub-Form to a table so each row is a separate record.</p></div></div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 </li><li>
 </li></ul></main></div></div></div><script src=https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js integrity=sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN crossorigin=anonymous></script>

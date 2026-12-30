@@ -124,105 +124,59 @@
 &lt;p>Use &lt;strong>Run&lt;/strong> in an isolated test process with notifications and external actions disabled. Check that the placeholder disappears when you type. If you added a table and a delivery date, add another row and confirm that the date appears only once. Stop before submitting unless you intend to create a record. A submission from Designer preview can create a real process instance.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Build &lt;a href="https://docs.kianda.com/platform/controls/input/table/">purchase lines&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">total the rows&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">check each quantity and price&lt;/a>. For a conditional field, try &lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">requiring an address for delivery&lt;/a>.&lt;/p></description></item><item><title>Platform: Layout controls</title><link>https://docs.kianda.com/platform/controls/layout/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/layout/</guid><description>
-&lt;p>Layout fields are one category of &lt;a href="https://docs.kianda.com/platform/controls/">controls&lt;/a> (fields). They are fields that can be used to enhance the layout of your form - for example, responsive panels, dialog boxes and rich text fields.&lt;/p>
+&lt;p>Use &lt;strong>Layout&lt;/strong> to group fields, show instructions or bring a separate record into a form. For example, use &lt;strong>Panel&lt;/strong> to group the subcontractor&amp;rsquo;s contact details and &lt;strong>Sub-Form&lt;/strong> to display a certificate with its own record.&lt;/p>
 &lt;h2 id="getting-started-with-layout-fields">Getting started with Layout fields&lt;/h2>
-&lt;ol>
-&lt;li>To insert a &lt;strong>Layout field&lt;/strong> into a form, first open an existing process or create a new process by going to &lt;strong>Administration&lt;/strong>&amp;gt;&lt;strong>Designer&lt;/strong> in the left side menu. See &lt;a href="https://docs.kianda.com/getting-started/create-first-process/">Create First Process&lt;/a> to learn how to create your first process.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/administration-designer-inputcont.jpg" alt="Opening Designer from left side menu by choosing Administration&amp;gt;Designer">&lt;/p>
-&lt;ol start="2">
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the Layout field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Next, click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu and select &lt;strong>Layout&lt;/strong> to view the Layout fields.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the Layout field you want to insert.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/layout-insert.jpg" alt="Layout fields menu">&lt;/p>
-&lt;pre>&lt;code>There are 4 types of layout fields:
-&lt;/code>&lt;/pre>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Panel&lt;/strong> - The Panel field provides responsive panels to hold elements of your form like text boxes and lists and enables flexible layout options for better design. To learn more, go to &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">Panel control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Dialog&lt;/strong> - The Dialog field is used to create modal dialogs to alert or prompt form users. For example, a warning message could display to remind the user to complete part of a form before they proceed to the next section. To learn more, go to &lt;a href="https://docs.kianda.com/platform/controls/layout/dialog/">Modal Dialog control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Richtext&lt;/strong> - The Richtext field is used to create rich content in forms, such as an attractive banner or static html, and provides optimum formatting options. To learn more, go to &lt;a href="https://docs.kianda.com/platform/controls/layout/richtext/">Richtext control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Field group&lt;/strong> - The Field Group control can be used to mirror a group of fields from another form or location and reference those fields in your new form, making process design sleeker and more efficient. To learn more, go to &lt;a href="https://docs.kianda.com/platform/controls/layout/field-group/">Field group control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, open a test process you can edit. You need &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the destination form and expand &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Layout&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/subform-menu.jpg" alt="Layout in Designer lists Panel, Dialog, Richtext, Field group and Sub-Form">&lt;/p>
+&lt;p>&lt;em>Select the form first. If you select a panel or a table, the new control can go inside it.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What should appear on the form?&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A section of related fields with a responsive layout&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">Panel&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A message or a prompt in a separate window&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/layout/dialog/">Dialog&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Formatted instructions, a heading or a banner&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/layout/richtext/">Richtext&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Fields from another form in the same process, such as the original requester&amp;rsquo;s answers&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/layout/field-group/">Field group&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An independent record from a child process, such as a subcontractor&amp;rsquo;s certificate&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Sub-Form&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="how-to-add-edit-move-and-delete-layout-fields">How to add, edit, move and delete Layout fields&lt;/h3>
 &lt;h4 id="how-to-add-layout-fields">How to add Layout fields&lt;/h4>
-&lt;p>To insert a &lt;strong>Layout field&lt;/strong> into your form, click on the field type you want to add from the &lt;strong>Layout&lt;/strong> menu.&lt;/p>
-&lt;p>For example, to add a new panel to your form, click on &lt;strong>Panel&lt;/strong> - a pop-up message will appear saying &amp;lsquo;&lt;strong>Field added&lt;/strong>&amp;rsquo; and a panel field with the default name &lt;strong>Panel 1&lt;/strong> will be added to your form (by default, the title of the new panel will not be shown but you can make it visible by selecting the &amp;lsquo;&lt;strong>Show title&lt;/strong>&amp;rsquo; checkbox in the &lt;strong>Field properties&lt;/strong> panel to the right).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/panel-insert.jpg" alt="Insert panel field">&lt;/p>
+&lt;p>Choose the control from &lt;strong>Layout&lt;/strong>. For a &lt;strong>Panel&lt;/strong>, select the new panel, give it a &lt;strong>Title&lt;/strong> and turn on &lt;strong>Show title&lt;/strong> if the heading should be visible. Select the panel before adding the fields that belong together.&lt;/p>
+&lt;p>For a &lt;strong>Sub-Form&lt;/strong>, create the child process first. In the new field dialog, choose &lt;strong>Select a process design&lt;/strong> and select the fields to display. See &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Sub-Form&lt;/a> for a worked example.&lt;/p>
 &lt;h4 id="how-to-edit-layout-fields">How to edit Layout fields&lt;/h4>
-&lt;p>To edit whatever type of &lt;strong>Layout field&lt;/strong> you have added to your form:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field (by either clicking on the field name or on the &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">)&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit Field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;p>In our example, we have selected the &lt;strong>Panel field&lt;/strong> by clicking the Drag handle button and can then click on the Edit field button to edit it.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>This will open up the &lt;strong>Edit Field&lt;/strong> dialog box where you can make various changes (such as changing the Title of the field) and where a variety of options will be available to you, depending on the type of Layout field you have selected.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/panel-select-to-edit.jpg" alt="Select panel to edit">&lt;/p>
+&lt;p>Select the field title or drag handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle">. Choose the pencil &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field"> to edit the field. Check the title in the dialog before making changes. Select &lt;strong>OK&lt;/strong> to keep your edits or &lt;strong>Close&lt;/strong> to leave the dialog.&lt;/p>
 &lt;h4 id="how-to-move-layout-fields">How to move Layout fields&lt;/h4>
-&lt;p>To move a Layout field:&lt;/p>
-&lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it within your form&lt;/li>
-&lt;/ol>
+&lt;p>Drag the field by its handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle"> to the new position. If you move a panel, the fields inside it move together. Check the result on a narrow screen.&lt;/p>
 &lt;h4 id="how-to-delete-layout-fields">How to delete Layout fields&lt;/h4>
-&lt;p>To delete an input field from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">)&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm&lt;/li>
-&lt;/ol>
+&lt;p>Select the field, check which controls it contains and review rules that refer to it. Select the bin &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Delete field"> and confirm with &lt;strong>OK&lt;/strong> to remove the control from the design.&lt;/p>
+&lt;p>Deleting a parent record is a separate operation. Check &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/#choose-how-the-child-form-opens">Cascade delete child records&lt;/a> before allowing anyone to delete records containing subforms.&lt;/p>
 &lt;h3 id="how-to-edit-layout-field-properties">How to edit Layout field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>Layout field&lt;/strong>, select the field (by clicking on the field title or drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/panel-field-properties.jpg" alt="Panel field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>Panel field&lt;/strong> titled &amp;lsquo;Existing Qualifications&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Panel&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Existing Qualifications&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show title&lt;/strong> - If this is selected, the field title will be shown in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Required&lt;/strong> - If this is selected, the field will be a mandatory field that users must complete (denoted by a red asterix next to the field title).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - If this is selected, the field will be visible in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout&lt;/strong> - The width of the field is denoted by the width of the blue bar. Click on the bar to change the width of the field as it will appear on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select a control to see &lt;strong>Field properties&lt;/strong> on the right. Check &lt;strong>Field type&lt;/strong> and &lt;strong>Title&lt;/strong> to confirm the selection. &lt;strong>Show title&lt;/strong> controls the heading. &lt;strong>Visible&lt;/strong> controls whether the field is shown and &lt;strong>Enabled&lt;/strong> controls interaction. Where available, &lt;strong>Required&lt;/strong> marks a value as mandatory.&lt;/p>
+&lt;p>Use the blue &lt;strong>Layout&lt;/strong> bar to set the width. Expand the layout options to check &lt;strong>Mobile Layout&lt;/strong>. For example, two fields that share a row on desktop can each use the full width on a phone. See &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Choose &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save the design"> in Designer. Use &lt;a href="https://docs.kianda.com/platform/designer/#version-history">Version History&lt;/a> to review earlier designs before reverting a change.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced each of the four types of &lt;strong>Layout controls&lt;/strong>. Now let&amp;rsquo;s look at each of these types of Layout controls in more detail:&lt;/p></description></item><item><title>Platform: Actions</title><link>https://docs.kianda.com/platform/controls/actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/actions/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Display subcontractor certificates in a questionnaire&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/data/set-subform-field/">mark a certificate as verified on approval&lt;/a>.&lt;/p></description></item><item><title>Platform: Actions</title><link>https://docs.kianda.com/platform/controls/actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/actions/</guid><description>
 &lt;p>&lt;strong>Action fields&lt;/strong> are one category of &lt;a href="https://docs.kianda.com/platform/controls/">controls&lt;/a> and include the fields that allow user interface actions like buttons or links.&lt;/p>
 &lt;h2 id="getting-started-with-action-controls">Getting started with Action controls&lt;/h2>
 &lt;p>There are four types of &lt;strong>Action fields&lt;/strong>:&lt;/p>

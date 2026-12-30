@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.46c1479e8cf5e666bde1360a6f1b7530.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.46c1479e8cf5e666bde1360a6f1b7530.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -152,6 +152,9 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformcontrolslayoutrichtext-li>
 <input type=checkbox id=m-platformcontrolslayoutrichtext-check>
 <label for=m-platformcontrolslayoutrichtext-check><a href=/platform/controls/layout/richtext/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolslayoutrichtext><span>Richtext control</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformcontrolslayoutsubform-li>
+<input type=checkbox id=m-platformcontrolslayoutsubform-check>
+<label for=m-platformcontrolslayoutsubform-check><a href=/platform/controls/layout/subform/ title="Sub-Form control" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolslayoutsubform><span>Sub-Form</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformcontrolsactions-li>
 <input type=checkbox id=m-platformcontrolsactions-check>
 <label for=m-platformcontrolsactions-check><a href=/platform/controls/actions/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformcontrolsactions><span>Actions</span></a></label>
@@ -251,6 +254,9 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformrulesdatadelete-item-li>
 <input type=checkbox id=m-platformrulesdatadelete-item-check>
 <label for=m-platformrulesdatadelete-item-check><a href=/platform/rules/data/delete-item/ title="Delete data item rule" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesdatadelete-item><span>Delete item</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformrulesdataset-subform-field-li>
+<input type=checkbox id=m-platformrulesdataset-subform-field-check>
+<label for=m-platformrulesdataset-subform-field-check><a href=/platform/rules/data/set-subform-field/ title="Set subform field rule" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesdataset-subform-field><span>Set subform field</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformrulesusers-li>
 <input type=checkbox id=m-platformrulesusers-check>
 <label for=m-platformrulesusers-check><a href=/platform/rules/users/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformrulesusers><span>User rules</span></a></label>
@@ -724,7 +730,7 @@
 <a href=https://docs.kianda.com/platform/controls/>Controls</a>
 </li></ol></nav><div class=td-content>
 <h1>Controls</h1><div class=lead>Intro to form controls and their options</div><header class=article-meta>
-</header><p><strong>Controls</strong> (commonly called <strong>fields</strong>) are predefined field widgets that allow you to add specific elements to your forms and processes, such as lists, text boxes, buttons and tables. There are 16 types of controls (fields) you can add to a form - see the controls list below for details.</p><table>
+</header><p><strong>Controls</strong> are the fields you add to a form in Designer. Use <strong>Input</strong> to collect values, <strong>Layout</strong> to organise the form or display linked records and <strong>Actions</strong> to give users buttons, links, images and signatures.</p><table>
 <thead>
 <tr>
 <th>Category</th><th>Field Name</th><th>Purpose</th></tr></thead><tbody>
@@ -741,11 +747,12 @@
 <td></td><td>Dialog</td><td>Creates a pop-up dialog box prompting users for information.</td></tr><tr>
 <td></td><td>Richtext</td><td>Creates text with formats, images, and links that can be displayed in forms.</td></tr><tr>
 <td></td><td>Field group</td><td>Mirrors a group of fields already created, allowing for easier form linking and reuse by process designers.</td></tr><tr>
+<td></td><td><a href=/platform/controls/layout/subform/>Sub-Form</a></td><td>Displays an independent child record in the parent, such as a certificate in a subcontractor questionnaire.</td></tr><tr>
 <td><strong>Actions</strong></td><td>Button</td><td>Creates custom buttons with various display/control options, including security settings for specific users.</td></tr><tr>
 <td></td><td>Link</td><td>Creates a hyperlink for users to click, with options to open in a new or the same tab.</td></tr><tr>
 <td></td><td>Image</td><td>Allows images to be added to forms.</td></tr><tr>
 <td></td><td>Signature</td><td>Adds electronic signatures with options for authentication or manual/drawn signature uploads.</td></tr></tbody></table><p>If you have developer skills, you can create your own custom field widget - see <a href=/low-code/>Development</a> for more information.</p><h2 id=getting-started-with-controls>Getting started with Controls</h2><p>If you go to <strong>Administration</strong> > <strong>Designer</strong> and click on an existing process or create a new process and then select a form within that process so that the <strong>Edit Form</strong> button (Pen icon <img src=/images/penicon.png alt="Pen button">) is visible, the predefined fields you can add to forms are found in the left-hand pane.</p><p><img src=/images/access-controlsmenu-select-form.jpg alt=Controls></p><p><strong>Note:</strong> By default, three buttons are automatically added to any new form created - <strong>Submit</strong>, <strong>Save</strong> and <strong>Close</strong> (as shown in this form canvas image).</p><p>There are three categories of controls (fields):</p><ol>
-<li><strong>Input</strong> - There are eight types of Input fields. These include the most commonly used data fields such as text box, user picker, date field, table, checkbox, drop-down and number field. See <a href=/platform/controls/input/>Input</a> for more information.</li><li><strong>Layout</strong> - There are four Layout fields that serve the purpose of perfecting the layout of your form. They include responsive panels, dialog box, field groups and rich text fields - see <a href=/platform/controls/layout/>Layout</a> for more information.</li><li><strong>Action</strong> - There are four Action fields that allow user interface actions like buttons, links or even signature components - see <a href=/platform/controls/actions/>Actions</a> for more information.</li></ol><p>If you develop custom fields, they will be available to form designers under a fourth category of controls called <strong>Custom</strong>.</p><h3 id=adding-moving-and-removing-controls>Adding, moving and removing controls</h3><p>To start <strong>adding</strong> controls or fields to a form:</p><ol>
+<li><a href=/platform/controls/input/>Input</a> includes <strong>Table</strong> for repeated entries such as purchase lines.</li><li><a href=/platform/controls/layout/>Layout</a> includes <a href=/platform/controls/layout/subform/>Sub-Form</a> for records that also need to exist independently. A table can use a separate child record for each row.</li><li><a href=/platform/controls/actions/>Actions</a> includes <strong>Button</strong> for actions such as submitting a form.</li></ol><p>If you develop custom fields, they will be available to form designers under a fourth category of controls called <strong>Custom</strong>.</p><h3 id=adding-moving-and-removing-controls>Adding, moving and removing controls</h3><p>To start <strong>adding</strong> controls or fields to a form:</p><ol>
 <li>
 <p>Select the form you want to work on so that the <strong>Edit Form</strong> button (Pen icon <img src=/images/penicon.png alt="Pen button">) appears.</p></li><li>
 <p>Click on a Controls <strong>category</strong> (Input, Layout or Action) and control type in the left-hand pane. For example, you could choose the <strong>Input</strong> category and select <strong>Text box</strong> to insert a text box into your form.</p></li><li>

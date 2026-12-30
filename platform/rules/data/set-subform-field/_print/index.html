@@ -1,0 +1,97 @@
+<!doctype html><html lang=en class=no-js>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no">
+<meta name=generator content="Hugo 0.93.3">
+<link rel=canonical type=text/html href=https://docs.kianda.com/platform/rules/data/set-subform-field/>
+<link rel=alternate type=application/rss+xml href=https://docs.kianda.com/platform/rules/data/set-subform-field/index.xml>
+<meta name=robots content="noindex, nofollow">
+<link rel="shortcut icon" href=/favicons/favicon.ico>
+<link rel=apple-touch-icon href=/favicons/apple-touch-icon-180x180.png sizes=180x180>
+<link rel=icon type=image/png href=/favicons/favicon-16x16.png sizes=16x16>
+<link rel=icon type=image/png href=/favicons/favicon-32x32.png sizes=32x32>
+<link rel=icon type=image/png href=/favicons/android-36x36.png sizes=36x36>
+<link rel=icon type=image/png href=/favicons/android-48x48.png sizes=48x48>
+<link rel=icon type=image/png href=/favicons/android-72x72.png sizes=72x72>
+<link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
+<link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
+<link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
+<title>Set subform field rule | Kianda low-code platform for business process automation</title><meta name=description content="Update a child record on approval and see which records change when the Sub-Form is linked to a table.">
+<meta property="og:title" content="Set subform field rule">
+<meta property="og:description" content="Update a child record on approval and see which records change when the Sub-Form is linked to a table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.kianda.com/platform/rules/data/set-subform-field/">
+<meta itemprop=name content="Set subform field rule">
+<meta itemprop=description content="Update a child record on approval and see which records change when the Sub-Form is linked to a table."><meta name=twitter:card content="summary">
+<meta name=twitter:title content="Set subform field rule">
+<meta name=twitter:description content="Update a child record on approval and see which records change when the Sub-Form is linked to a table.">
+<link rel=preload href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css as=style>
+<link href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css rel=stylesheet integrity>
+<script src=https://code.jquery.com/jquery-3.5.1.min.js integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://unpkg.com/lunr@2.3.8/lunr.min.js integrity=sha384-vRQ9bDyE0Wnu+lMfm57BlYLO0/XauFuKpVsZPs7KEDwYKktWi5+Kz3MP8++DFlRY crossorigin=anonymous></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2463M5RV55"></script>
+<script>var doNotTrack=!1;if(!doNotTrack){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-2463M5RV55",{anonymize_ip:!1})}</script>
+</head><body class=td-section>
+<header>
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+<a class=navbar-brand href=/ title="Kianda Low-code Platform documentation">
+<span class=navbar-logo><svg width="124" height="26" viewBox="0 0 124 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M47.0114 22.8609 39.9609 12.543l6.7638-9.80049H41.5085L35.3752 11.4796V2.74251H30.7895V22.8609h4.5857V13.549l6.4199 9.3119h5.2163z" fill="#fff"/><path d="M50.7365 7.22603c1.4044.0 2.5795-1.17836 2.5795-2.58665.0-1.40828-1.1751-2.58665-2.5795-2.58665-1.4043.0-2.5794 1.17837-2.5794 2.58665.0 1.40829 1.1751 2.58665 2.5794 2.58665zM48.587 22.8609h4.2991V8.49062H48.587V22.8609z" fill="#fff"/><path d="M66.4358 8.49062v1.3508C65.49 8.74928 64.0856 8.08825 62.1654 8.08825c-3.7545.0-6.8499 3.30515-6.8499 7.58755.0 4.2823 3.0954 7.5875 6.8499 7.5875C64.0856 23.2633 65.49 22.6022 66.4358 21.5101v1.3508h4.2991V8.49062H66.4358zM63.0252 19.1821c-1.9776.0-3.4106-1.3508-3.4106-3.5063.0-2.1556 1.433-3.5064 3.4106-3.5064s3.4106 1.3508 3.4106 3.5064c0 2.1555-1.43300000000001 3.5063-3.4106 3.5063z" fill="#fff"/><path d="M82.2864 8.08825C80.3948 8.08825 78.9618 8.77802 78.188 9.84142V8.49062H73.8889V22.8609H78.188V15.0147C78.188 12.9741 79.2771 12.0544 80.8534 12.0544 82.2291 12.0544 83.3469 12.8879 83.3469 14.6698v8.1911H87.6459V14.0375c0-3.8799-2.4648-5.94925-5.3595-5.94925z" fill="#fff"/><path d="M101.002 2.74251V9.84142C100.056 8.74928 98.6518 8.08825 96.7316 8.08825 92.977 8.08825 89.8817 11.3934 89.8817 15.6758 89.8817 19.9581 92.977 23.2633 96.7316 23.2633 98.6518 23.2633 100.056 22.6022 101.002 21.5101v1.3508H105.301V2.74251H101.002zM97.5914 19.1821C95.6138 19.1821 94.1808 17.8313 94.1808 15.6758 94.1808 13.5202 95.6138 12.1694 97.5914 12.1694 99.569 12.1694 101.002 13.5202 101.002 15.6758 101.002 17.8313 99.569 19.1821 97.5914 19.1821z" fill="#fff"/><path d="M118.859 8.49062v1.3508C117.913 8.74928 116.509 8.08825 114.588 8.08825 110.834 8.08825 107.739 11.3934 107.739 15.6758c0 4.2823 3.095 7.5875 6.84899999999999 7.5875C116.509 23.2633 117.913 22.6022 118.859 21.5101v1.3508H123.158V8.49062H118.859zM115.448 19.1821c-1.97699999999999.0-3.41-1.3508-3.41-3.5063.0-2.1556 1.43300000000001-3.5064 3.41-3.5064 1.97800000000001.0 3.411 1.3508 3.411 3.5064.0 2.1555-1.43299999999999 3.5063-3.411 3.5063z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0 5.28125C0 2.3645 2.3645.0 5.28125.0H20.7188C23.6355.0 26 2.3645 26 5.28125V20.7188C26 23.6355 23.6355 26 20.7188 26H5.28125C2.3645 26 0 23.6355.0 20.7188V5.28125zM23.4063 7.40596C22.6063 5.00596 12.7397 5.7393 7.90634 6.40596c2.83336.16663 8.89996.89989 10.49996 2.49989 1.6 1.60005-2 6.33335-4 8.50005 3.3334-2.3333 9.8-7.59994 9-9.99994zM18.9742 19.4062C14.1409 20.0729 4.27421 20.8062 3.47421 18.4062c-.8-2.4 5.66667-7.6666 8.99999-9.99986-2 2.16666-5.59999 6.89996-3.99999 8.49996 1.59999 1.6 7.66669 2.3333 10.49999 2.4999z" fill="#fff"/></svg></span><span class="text-uppercase font-weight-bold">Kianda low-code platform for business process automation</span>
+</a>
+<div class="td-navbar-nav-scroll ml-md-auto" id=main_navbar>
+<ul class="navbar-nav mt-2 mt-lg-0">
+<li class="nav-item mr-4 mb-2 mb-lg-0">
+<a class="nav-link active" href=/><span class=active>Documentation</span></a>
+</li><li class="nav-item mr-4 mb-2 mb-lg-0">
+<a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</div></nav></header><div class="container-fluid td-outer">
+<div class=td-main>
+<div class="row flex-xl-nowrap">
+<main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<div class=td-content>
+<div class="pageinfo pageinfo-primary d-print-none">
+<p>
+This is the multi-page printable view of this section.
+<a href=# onclick="return print(),!1">Click here to print</a>.
+</p><p>
+<a href=/platform/rules/data/set-subform-field/>Return to the regular view of this page</a>.
+</p></div><h1 class=title>Set subform field rule</h1><div class=lead>Update a child record on approval and see which records change when the Sub-Form is linked to a table.</div><ul>
+</ul><div class=content>
+<p>An approver has checked both insurance certificates in a subcontractor&rsquo;s pre-qualification questionnaire (PQQ). Use <strong>Data</strong> > <strong>Set subform field</strong> on the approval button to change <strong>Verification status</strong> from <strong>Pending</strong> to <strong>Verified</strong> on the certificates themselves.</p><h2 id=which-records-change>Which records change?</h2><table>
+<thead>
+<tr>
+<th>Where does the value belong?</th><th>Rule to use</th><th>Scope in this example</th></tr></thead><tbody>
+<tr>
+<td>On the PQQ</td><td><a href=/platform/rules/data/set-form-field/>Set form field</a></td><td>A field on the parent, such as a review note</td></tr><tr>
+<td>On a standalone <a href=/platform/controls/layout/subform/>Sub-Form</a></td><td><strong>Set subform field</strong></td><td>The certificate displayed by that control</td></tr><tr>
+<td>On a Sub-Form linked to a table</td><td><strong>Set subform field</strong></td><td>Every certificate in the linked table</td></tr></tbody></table><p>Kianda detects the table link and runs the update for each child record. One rule covers both rows. You do not need a separate <strong>Loop table</strong> rule.</p><blockquote>
+<p><strong>Approve the whole set only.</strong> If the public liability certificate is valid but the employers’ liability certificate needs replacing, choose <strong>Changes requested</strong> in this example. A single approval would mark both as verified. If reviewers must decide separately, put the decision on each certificate and design an individual review for it.</p></blockquote><p><img src=/images/subform-decision.svg alt="Approved runs Set subform field for both records. Changes requested skips the rule and preserves their current values."></p><p><em>The condition applies to the approval decision on the PQQ. It does not filter individual rows.</em></p><h2 id=prepare-the-approval-step>Prepare the approval step</h2><p>Use a test process you can edit with <strong>Administrator</strong> or <strong>Design business process</strong> access.</p><ol>
+<li>Follow <a href=/platform/controls/layout/subform/#use-a-sub-form-in-a-table>Use a Sub-Form in a table</a> in a test design. The <strong>Certificates</strong> table contains the <strong>Certificate</strong> Sub-Form. Each <strong>Subcontractor Certificate</strong> has a <strong>Verification status</strong> text box.</li><li>Use <strong>Insurance</strong> as the approval form on the test PQQ. On that form, add a single-choice <a href=/platform/controls/input/list/>List</a> called <strong>Decision</strong>. Choose <strong>Entered manually</strong> and enter <code>Approved</code> and <code>Changes requested</code> on separate lines. Use the same stored values as the labels. Make the decision required.</li><li>Select the approver&rsquo;s <strong>Submit</strong> button on the PQQ. Check its existing <a href=/platform/rules/form-actions/>Form actions</a> and enable <strong>Perform validation</strong>. Keep the verification rule off the draft <strong>Save</strong> button.</li></ol><h2 id=verify-the-certificates-on-approval>Verify the certificates on approval</h2><ol>
+<li>In <strong>Administration</strong> > <strong>Designer</strong>, open <strong>Subcontractor PQQ</strong>. Select <strong>Submit</strong> on the approval form. Choose <strong>Add a rule</strong> > <strong>Data</strong> > <strong>Set subform field</strong>.</li><li>Enter <code>Verify certificates on approval</code> as the <strong>Title</strong>.</li><li>Select <strong>Edit conditions</strong> > <strong>Add a conditions group</strong>. Choose <strong>Decision</strong>, select <strong>Equals</strong> and enter <code>Approved</code>. Click <strong>OK</strong>. Check that the summary reads <strong>Decision Equals Approved</strong>.</li></ol><p><img src=/images/subform-rule.jpg alt="Set subform field rule on Submit showing the title, Decision Equals Approved and the empty selector for the subform"></p><p><em>The condition is in place. The next step is to choose the Sub-Form that holds the certificates.</em></p><ol start=4>
+<li>Under <strong>Action</strong>, use <strong>Select a sub-form field</strong> to choose <strong>Certificate</strong> in the <strong>Certificates</strong> table. Check that the selected control points to <strong>Subcontractor Certificate</strong>.</li><li>In the mapping, choose <strong>Verification status</strong> as the field to update on the child record. Type <code>Verified</code> directly as the value. Leave <strong>Add otherwise action</strong> unused so a request for changes preserves the current status of each certificate.</li><li>Click <strong>OK</strong>. Under <strong>Rules</strong> on <strong>Submit</strong>, drag <strong>Verify certificates on approval</strong> to the top of the list. Reuse the button&rsquo;s existing form actions and save the design.</li></ol><h3 id=check-the-button-order>Check the button order</h3><p>For this approval step, use <strong>Set subform field</strong> → <strong>Submit form</strong> → <strong>Save form</strong> → <strong>Close form</strong>. Put the verification rule first so the next designer can see what the approval changes.</p><p>Validation still runs first. If validation stops the submission, the verification rule does not run. Otherwise, Kianda runs <strong>Set subform field</strong> before any save rule on the button, regardless of where the save rule appears in the list. <strong>Save form</strong> saves the PQQ and its child records.</p><p>The condition controls only this update. If <strong>Changes requested</strong> should return the PQQ for correction, configure that route separately with <a href=/platform/rules/workflow/>Workflow rules</a>.</p><h3 id=copy-a-value-from-the-pqq>Copy a value from the PQQ</h3><p>The mapping can also take a value from the parent. For example, add a <strong>Review reference</strong> text box to both designs. Map the PQQ&rsquo;s <strong>Review reference</strong> to the child field of the same name. When the approver enters <code>REV-42</code> on the PQQ and approves it, both certificates receive <code>REV-42</code>. Keep this separate from each certificate&rsquo;s own <strong>Reference</strong>, <strong>INS-101</strong> or <strong>INS-202</strong>.</p><h2 id=check-the-result>Check the result</h2><picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset=/images/subform-verify.gif>
+<img src=/images/subform-verify-still.png alt="After approval, INS-101 and INS-202 both show Verified in place of Pending." style=max-width:100%;height:auto>
+</picture>
+<p><em>Illustrated example. One approval changes both certificates.</em> <a href=/images/subform-verify.gif>Replay the GIF</a> · <a href=/images/subform-verify-still.png>View the still</a></p><p>Use separate test PQQs for each case. Save the initial certificate details on the parent first. Check the result by reopening the child records and comparing their references and statuses. Preview can create real records, so use fictional data and test accounts.</p><table>
+<thead>
+<tr>
+<th>Starting statuses for INS-101 and INS-202</th><th>Action on the PQQ</th><th>Expected statuses</th></tr></thead><tbody>
+<tr>
+<td>Pending and Pending</td><td>Select <strong>Approved</strong> and submit</td><td>Verified and Verified</td></tr><tr>
+<td>Pending and Pending</td><td>Select <strong>Changes requested</strong> and submit</td><td>Pending and Pending</td></tr><tr>
+<td>Verified and Pending</td><td>Select <strong>Changes requested</strong> and submit</td><td>Verified and Pending</td></tr><tr>
+<td>Pending and Pending</td><td>Select <strong>Approved</strong> and save a draft</td><td>Pending and Pending</td></tr></tbody></table><p>Check a certificate belonging to a different PQQ as well. Its status should be unchanged.</p><h3 id=if-the-result-is-unexpected>If the result is unexpected</h3><ul>
+<li><strong>Neither certificate changed.</strong> Check the button and condition. If the list stores a different value from its label, compare the stored value. Check that validation passed and the PQQ was saved.</li><li><strong>Only one changed.</strong> Check that you confirmed the <a href=/platform/controls/layout/subform/#use-a-sub-form-in-a-table>table link</a> and selected the linked <strong>Certificate</strong> field. Check both record references before adding another rule.</li><li><strong>A status changed again.</strong> Review other rules attached to the fields involved. Field changes can trigger more rules. Kianda does not automatically prevent infinite loops. Trace the dependencies before running the design and break any cycle that could keep writing back to the original field.</li></ul><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Review the <a href=/platform/controls/layout/subform/#choose-how-the-child-form-opens>Sub-Form settings</a> or check <a href=/platform/rules/#rule-order>rule order</a> before adding another action to the button.</p></div></div></main></div></div><footer class="bg-dark py-5 row d-print-none">
+<div class="container-fluid mx-sm-5">
+<div class=row>
+<div class="col-6 col-sm-4 text-xs-center order-sm-2">
+</div><div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+</div><div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+<small class=text-white>&copy; 2026 Kianda Technologies All Rights Reserved</small>
+<small class=ml-1><a href=https://www.kianda.com/privacy target=_blank rel=noopener>Privacy Policy</a></small>
+</div></div></div></footer></div><script src=https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js integrity=sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN crossorigin=anonymous></script>
+<script src=https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js integrity="sha512-UR25UO94eTnCVwjbXozyeVd6ZqpaAE9naiEUBK/A+QDbfSTQFhPGj5lOR6d8tsgbBk84Ggb5A3EkjsOgPRPcKA==" crossorigin=anonymous></script>
+<script src=/js/tabpane-persist.js></script>
+<script src=/js/main.min.e969fcc6c6f4a5f274732e5cfc9517216922476c3623b07b387618dcb82a2ada.js integrity="sha256-6Wn8xsb0pfJ0cy5c/JUXIWkiR2w2I7B7OHYY3LgqKto=" crossorigin=anonymous></script>
+<script type=text/javascript language=javascript>$(document).ready(function(){var e=$("#td-sidebar-menu a.active");e&&e.length>0&&e[0].scrollIntoView({behavior:"auto",block:"center",inline:"nearest"})})</script>
+</body></html>
