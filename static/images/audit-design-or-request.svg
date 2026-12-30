@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="292" viewBox="0 0 860 292" role="img" aria-labelledby="title description">
+<title id="title">Design history and record history</title>
+<desc id="description">Use Designer version history for an added field. Use Process history on a saved record to investigate a changed supplier.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="858" height="290" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="42" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >Which history answers your question?</text>
+<g transform="translate(24 66) scale(1)">
+<rect x="0" y="0" width="396" height="201" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="18" y="18" width="42" height="42" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<g transform="translate(39 39) scale(1)">
+<rect x="-13" y="-12" width="26" height="24" rx="3" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-12 -4H12 M-3 -4V11" stroke="#244CB5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="76" y="45" font-size="15" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">PROCESS DESIGN</text>
+<text x="18" y="94" font-size="22" fill="#122E50" font-weight="700" text-anchor="start" >Who added Review preview?</text>
+<text x="18" y="126" font-size="18" fill="#425F7C" font-weight="500" text-anchor="start" >Open the process in Designer.</text>
+<path d="M18 146H378" stroke="#C7D7EB" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="18" y="180" font-size="20" fill="#244CB5" font-weight="700" text-anchor="start" >Version history</text>
+<path d="M179 173h29" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(208 173) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="225" y="180" font-size="18" fill="#153554" font-weight="600" text-anchor="start" >Fields added</text>
+</g>
+<g transform="translate(440 66) scale(1)">
+<rect x="0" y="0" width="396" height="201" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<rect x="18" y="18" width="42" height="42" rx="9" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<g transform="translate(39 39) scale(1)">
+<path d="M-10 -4A12 12 0 1 1-10 6M-11 -11V-3H-4 M0 -6V1L5 5" stroke="#00786E" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="76" y="45" font-size="15" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">ONE SAVED REQUEST</text>
+<text x="18" y="94" font-size="22" fill="#122E50" font-weight="700" text-anchor="start" >Who changed the supplier?</text>
+<text x="18" y="126" font-size="18" fill="#425F7C" font-weight="500" text-anchor="start" >Open the record in a list.</text>
+<path d="M18 146H378" stroke="#C7D7EB" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="18" y="180" font-size="20" fill="#00786E" font-weight="700" text-anchor="start" >Process history</text>
+<path d="M179 173h29" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(208 173) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="225" y="180" font-size="18" fill="#153554" font-weight="600" text-anchor="start" >Fields modified</text>
+</g>
+</g>
+</svg>

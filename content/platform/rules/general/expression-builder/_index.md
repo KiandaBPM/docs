@@ -6,90 +6,90 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-Expressions allow you to put together form **identifiers** (form field IDs) and **constants** with **operators** and **functions** to return a **dynamic value** that can be used in various places – for example, in a form or field rule to automate processes.
+Use the **Expression builder** to insert a field value into a message, calculate a result or add a link to the current record. For example, a reviewer needs to know what someone ordered. Write the sentence once and let each purchase request supply its own item.
 
-***Expressions***
+![The field label Item or service becomes the token [itemOrService] and displays Conference microphones in the example sentence.](/images/expression-label-to-value.svg)
 
-![Expression elements](https://academy.kianda.com/wp-content/uploads/2022/02/expressions.gif)
-
-For example, expressions could be used in the body of an automated email sent using the **Send email** rule, as shown here:
-
-***Expression example***
-
-![Expression example](/images/expression-example.gif)
-
-In the example above, **[RequesterName]** and **[category]** are identifiers, that are unique IDs for form fields. **ProcessLink()** is a function that will return a link to that process instance. Using the expressions above in an email will mean that every time an instance of the process runs, the values will be presented in an automated email, creating greater efficiencies and personalising the email for the recipient.
+The **label** is what the requester sees. The text between the brackets is the field’s unique **Name**. The **value** is what the requester entered. If your field has a different name, use the picker to insert your own token.
 
 ## Getting started with expressions – example Email body text
 
-Expressions are recognisable in Kianda from the **Expressions** button ![Expressions](https://academy.kianda.com/wp-content/uploads/2022/02/ellipsis.png) found in **Edit rule dialog boxes** and **other menu items**, such as enabling **quick actions** for processes and **number fields**.
+Work in a test draft in **Administration > Designer**. You need access to edit the process as an administrator or through the **Design business process** role. You can try the first sentence with one text field called **Item or service**.
 
-Within rules, expressions can be created using the **Expression builder** where you can **Add field to an expression** or use the handy **Reference** guide to get a list of commonly used functions.
+1. Select the button that will start the action. Choose **Add a rule > Communications > Send email** or open an existing [Send email](/platform/rules/communications/send-email/) rule. Keep the rule disabled while you check the text.
+2. In **Body**, type `Please review` followed by a space and place the cursor after it. Select the **ellipsis (…)** to the right of **Body**. The ellipsis beside **Subject** edits the subject instead.
+3. Under **Add field to expression**, open **Purchase request** and choose **Item or service**. Check the form name if several fields have similar labels.
+4. Select **Add to expression**. Check that `[itemOrService]` appears in the **Expression** box on the left. Selecting the field on the right is only the first step.
+5. Select **OK** to insert the token. Complete the sentence with a full stop. With the example data, the result should read “Please review Conference microphones.”
+6. To insert another value, move the cursor and reopen the builder. If the previous field is still selected, use the **×** beside its name before choosing the next field.
 
-***Expression builder***
+![Expression builder with Purchase request and Item or service selected on the right and the inserted token on the left.](/images/expression-item-token.jpg)
 
-![Expression builder example in action](/images/expression-builder-eg.gif)
+*Check the Expression box before selecting OK. Use Reference to look up functions.*
 
-Let's look at an example of using an expression in the **Body** section of an email being sent using the **Send email** rule:
+### Test the text without sending an email
 
-1. First, add a **Send email** rule to a form or forms, field or fields by selecting **Add a rule** > **Communications**> **Send email** from the left-side pane.
+For a longer message, choose **Controls > Layout > [Richtext](/platform/controls/layout/richtext/)** on the form. Call the control **Review preview** and enter the following two lines. Use the names of the fields in your process.
 
-2. Type in any text that you want in the email **Body** and position your cursor where you want to add the expression.
+> `[requestedBy] requested [itemOrService] for EUR [estimatedCostEUR].`\
+> `Supplier [supplierCode] · [paymentTerms] · [contactEmail]`
 
-   ![Cursor positioning in an email body to add an expression](/images/cursor-in-expression.jpg)
+In **Preview**, enter **Demo requester** and **Conference microphones**. In this example two microphones at EUR 125 each give a total of EUR 250.00. Leave the last input and check the total before changing suppliers.
 
-3. On the right of the **Body** section of the email, click on the **Expressions** button ![Expressions](https://academy.kianda.com/wp-content/uploads/2022/02/ellipsis.png).
+![Purchase request showing Conference microphones, Demo requester, Birch AV Demo, EUR 250.00 and the three supplier fields.](/images/expression-birch-fields.jpg)
 
-4. The **Expression builder** dialog box appears.
+The example copies the selected supplier’s code, terms and contact into fields on the request. The expression reads those fields. If your process has no supplier lookup, enter sample values in the three fields yourself.
 
-5. Click on the blank box under **Add field to expression** and find the field you want to reference in your email, for example, a text box with a name **'EmployeeName'**.
+![Review preview shows the requester, item, EUR 250.00, code SUP-002, 14 days and the Birch contact.](/images/expression-birch-preview.jpg)
 
-6. Click **Add to expression**. The result is that the field appears in the Expression box. 
+*The first line stays the same as the supplier changes. Look at all three values on the second line.*
 
-   ![Expression builder example](/images/expression-builder-example.jpg)
+| In the example form | Expected second line |
+| :--- | :--- |
+| Select **Birch AV Demo** | `Supplier SUP-002 · 14 days · sales@birch.example` |
+| Switch to **Alder Office Demo** | `Supplier SUP-001 · 30 days · orders@alder.example` |
+| Clear the selection and the copied values | `Supplier · ·` |
 
-7. Click **OK** to add the expression to the email body text, or click on **Close** to exit the dialog box without making changes.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/expression-switch-example.gif">
+  <img src="/images/expression-switch-example-still.png" alt="Birch changes to Alder and then clears. The supplier details disappear but the separators and EUR 250.00 remain." style="max-width:100%;height:auto">
+</picture>
 
-8. To add additional field expressions, click on the **Expressions** button ![Expressions](https://academy.kianda.com/wp-content/uploads/2022/02/ellipsis.png)again, under **Add field to expression**, click on **X** beside the field name to clear the expression box and then search for the desired field from a form.
+*Three captured previews of the same request. The dots are literal text.* [Replay the GIF](/images/expression-switch-example.gif) · [View the still](/images/expression-switch-example-still.png)
 
-9. To add a function, click on **Reference** and copy the function into the body of the email. A list of references are available below.
+### If the preview looks wrong
 
-   
+- **A field is missing.** Reinsert it from the correct form. Check the value in Preview with data entered. An empty design canvas may have no calculated total yet.
+- **The previous supplier is still there.** Check the copied fields first. A [Find items](/platform/rules/data/find-items/) lookup that returns no rows can leave earlier values in place. Reset the destination fields before the lookup and check the result before using them.
+- **Only the dots remain.** Hide the supplier line until the values are available, or put it in a separate control with a [condition](/platform/rules/general/conditions/). Remove the test preview when you finish.
+
+Richtext lets you check the field values. Check the received message separately for email formatting, attachments and delivery.
 
 ## Expression functions
 
-All JavaScript expressions and functions can be used in the Expression builder to create the impact you want, see [Javascript expressions](/low-code/javascript-expressions/) for more details.
+Open **Reference** in the builder. Use the functions available there for the context you are editing. Replace the sample names with your own field or form names.
 
-In addition to defining your own expressions there is a set list of expressions found under **References**, see table below for meaning.
+| Expression | Result or use |
+| :--- | :--- |
+| `+`, `-`, `/`, `*` | Add, subtract, divide or multiply numeric values. |
+| `Sum(arg1, arg2, ...)` | Add the supplied values. |
+| `Date(arg1)` | Convert a value to a date. |
+| `DateAdd(dateArg, day, month, year, hour, min)` | Add the specified days, months, years, hours and minutes to a date. |
+| `Status()`, `ProcessID()` | Read the current process status or instance ID. |
+| `FormOwner('formName')` | Get the owners of the specified form. |
+| `FormCompleted('formName')` | Get the completion date of the specified form. |
+| `Pad(value, size, symbol)` | Pad the left of the value with the given symbol. |
+| `QueryString('parameter')` | Read a URL parameter. An absent parameter returns an empty string. |
+| `IsOnline()` | Check the connection. The result is `yes` or `no`. |
+| `WorkspaceURL()` | Get the workspace URL. |
+| `ProcessLink()` | Insert an HTML link to the current record in email or rich text. Use `ProcessLink("Review purchase")` for descriptive link text. Check the recipient’s access to the saved record. |
+| `Digest()` | Show a table of changes with original and new field values. |
+| `Digest('supplierCode','paymentTerms')` | Limit the changes to the named fields. |
+| `GetFieldText('fieldName')` | Read the text displayed for a field. |
+| `GetFieldValue('fieldName')` | Read the field’s underlying value. |
 
-| Expression                                    | Function                                                     |
-| :-------------------------------------------- | :----------------------------------------------------------- |
-| +, -, /, \*                                   | Performs one of the basic mathematical operations: add, subtract, divide or multiply. |
-| Sum(arg1, arg2, ...)                          | Returns the sum of the arguments listed between the parentheses. |
-| Date(arg1)                                    | Converts the argument into a date.                           |
-| DateAdd(dateArg, day, month, year, hour, min) | Adds time to a given date. The date is stored in dateArg and the time to be added is stored in the day, month, year, hour and min arguments. |
-| Status()                                      | Returns the status of the current process.                   |
-| ProcessID()                                   | Returns the ID of the current process.                       |
-| FormOwner(formName)                           | Returns the form owner(s) for the given form.                |
-| FormCompleted(formName)                       | Returns the date completed for the given form.               |
-| Pad(value, size, symbol)                      | Adds left padding to the value with the symbol provided.     |
-| QueryString(parameter)                        | Returns the URL query string for the given parameter (or an empty string if undefined). |
-| IsOnline()                                    | Returns "yes" or "no" depending on the status of the online connection. |
-| ProcessLink()                                 | Returns the HTML link to the current process  The link text can be added between the parantheses e.g. ProcessLink("click here"). This expression is for use in emails and rich text fields. |
-| Digest()                                      | Returns a summary of changes to fields in the current process.  A table will be given with the original and new values. |
-| Digest('fieldName1','fieldName2')             | Returns a summary of the changes for the given fields.  See note below. |
-| GetFieldText('fieldName')                     | Returns the text in the given field. See note below.         |
-| GetFieldValue('fieldName')                    | Returns the value in the given field. See note below.        |
-
-**Note**: In the case of the last three expressions, you should select a field which contains data.  If you give the name of a button field for example, then no data will be returned.
+For a list, compare the displayed text with the stored value before using it in a message. Use fields that hold data for the field functions and filtered digest. A button has no input value to return.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about rule implementation, go to the main [Rules](/platform/rules/) page and then click on the links to the different rule categories.
-
-To see how expressions are used in controls such as Number fields, go to [Number control](/platform/controls/input/number/).
-
-To learn more about how to use JavaScript expressions in expression builder go to [Javascript expressions](/low-code/javascript-expressions/) for more details.
-
-
-
+Use the values in a [Send email rule](/platform/rules/communications/send-email/) or a [Number control](/platform/controls/input/number/). For a [Word document](/platform/rules/files/generate-word-document/), insert fields with the Kianda Word add-in.
