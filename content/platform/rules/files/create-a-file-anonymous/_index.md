@@ -6,73 +6,94 @@ weight: 7
 
 ## Introduction
 
-The **Create a file anonymous link** rule enables you to create a link to a file from your process. The link is **fully anonymous** which means anybody can **access** the file if they have the link. You can set an expiry time of the link (in hours), the count down will start from the time the link was created. It is possible to create anonymous link for multiple files as long as your file field supports it, see image below for an example:
+Use **Create a file anonymous link** to give someone temporary access to a file without signing in to Kianda. The rule takes a **File** field as its source and writes the result to a **Text box**.
 
-*Multiple files uploaded to a file field.*
+**Anyone with a valid link can open the file**, including someone who receives a forwarded message. If access must be limited to named people, use an authenticated way to share the document.
 
-![Multiple files in a file field](/images/anonymous-file-multiple-files.jpg)
+![An anonymous link to a review PDF can be used by the intended recipient and anyone they forward it to.](/images/file-link-access.svg)
 
-*File field settings to allow multiple files to be uploaded.*
+*Check the contents of the file before you create the link. An expiry time limits how long the link works. It cannot recall copies already downloaded.*
 
-![Multiple files in a file field](/images/anonymous-file-settings.jpg)
+## When to use
 
-## When to use 
-Use this rule when your process or application requires sharing anonymously a file stored in one of the supported file connectors. For example when sharing a file link to a report stored behind an authenticated file system.
+Use this rule for a document approved for anonymous access, such as a sample review PDF stored through a supported file connector.
 
-Add this rule to any form element.
+- If someone needs to **fill in a form**, see [Anonymous form link](/platform/rules/communications/anonymous-form-link/).
+- For the **SharePoint** sharing rule, see [Create an anonymous link](/platform/rules/sharepoint/create-anonymous-link/).
 
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+You can add the rule to a field, a form on submission or the process on load. Use a dedicated button for the first test. This lets you check the document before you create a link.
 
 ## Before you get started
 
-In advance of using the **Anonymous form link**, in your process you need to have created at least one or more forms. The create a file anonymous link rule also requires two control fields in order to store a file which you want to share and a text box control for storing the link. You can also create another text box or a number field to store the link duration, this field is optional but can be a good idea if you want to customise the duration of the link dynamically.
+Open an isolated test process in **Administration > Designer**. You need administrator or **Design business process** access to edit it. Check that the storage connection supports the action and that your organisation permits anonymous sharing of the chosen document.
 
-- **File field** - used to store the file which you want to create a link to. To learn how to create a file filed go to [File upload control](/platform/controls/input/file-upload/).
-- **Text box field** - used to store the generated anonymous link which can be shared with other users. To learn how to create a text box field go to [Text box control](/platform/controls/input/textbox/).
-- **Text box or Number field (optional)** - allows you to determine  the duration of the link in hours. To learn hot to create a number field go to [Number control](/platform/controls/input/number/).
+Add the following controls to **Purchase request**. Keep the test fields visible and leave email and submission actions off the button.
+
+| Name | Control | Purpose |
+| --- | --- | --- |
+| **Review document** | [File](/platform/controls/input/file-upload/) | Holds the PDF you intend to share. Start with one file. |
+| **Review link** | [Text box](/platform/controls/input/textbox/) | Receives the result. Use a dedicated, empty field so you can recognise a new value. |
+| **Create review link** | [Button](/platform/controls/actions/button/) | Runs the rule when selected. |
+| **Hours valid** (optional) | [Number](/platform/controls/input/number/) or Text box | Supplies a duration in hours if it varies by request. Start with a fixed value for this test. |
+
+Use **Controls > Input** for the fields and **Controls > Actions > Button** for the button. Download the fictional [purchase-review.pdf](/downloads/document-generation/purchase-review.pdf) for testing. It has a large **A** on the page.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Create review link** in Designer. Choose **Add a rule > File management > Create a file anonymous link**.
+2. Enter **Share review for two hours** as the **Title**. Use [Edit conditions](/platform/rules/general/conditions/) if the rule should run only after an approval.
+3. Under **Select a file field to create anonymous link(s) for**, expand **Purchase request** and select **Review document**.
+4. In **Link duration in hours**, enter `2`. The dialog shows a default of **6 hours** if you leave this setting blank. To vary the duration, select **Hours valid** and check its value before running the rule.
+5. Under **Select a field to store resulting anonymous link(s)**, select **Purchase request > Review link**.
+6. Select **OK**, save the design and reopen the rule. Check the source, duration and output. Use **Close** to exit the dialog.
 
-2. Click on **Add a rule** > **File management** > **Create a file anonymous link**.
+![The source picker offers Review template and Review document in the Purchase request form.](/images/file-link-picker.jpg)
 
-3. In the **Edit rule - Create a file anonymous link** dialog box, give the rule a title in the **Title** field.
+*Select the finished document. Open it first if the template and completed file have similar names.*
 
-   ![Edit rule -Create a file anonymous link](/images/anonymous-file-edit-rule.jpg)
+![Review document is selected, the duration is 2 hours and the lower selector is empty.](/images/file-link-duration.jpg)
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*One step remains in this screenshot. Choose Review link in the bottom selector to store the result.*
 
-5. Under the **Action** section fill out the following:
+### Check access and expiry
 
-   - **Select a file field to create anonymous link(s) for** - select the field that contain the file that you want to create the link for.
+1. On a fresh test request, attach `purchase-review.pdf` to **Review document** and check the **A** marker. Save and reopen the request. Confirm that **Review link** is empty.
+2. Select **Create review link** once. Note the time and check that **Review link** contains a value. Keep the test link private.
+3. Open the link in a private browser window where you are signed out of Kianda. Check that the expected review opens. Close the window.
+4. After the duration has elapsed, open the same link in a fresh private window. The link should no longer give access. Test the link itself, since a previously downloaded PDF can still open.
 
-   - **Link duration in hours (Default is 6 hours)** - an optional field indicating the link expiry in hours.
+The clock starts when the link is **created**. A two-hour link created at 09:00 expires at 11:00, even if the recipient first reads the email at 10:30.
 
-   - **Select a filed to store resulting anonymous link(s)** - field to store the generated link. When there are multiple files uploaded to create the links for, the resulted links will be displayed between square brackets`[]` and separated by a `,` see below image:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/link-window-example.gif">
+  <img src="/images/link-window-example-still.png" alt="A two-hour link created at 09:00 has 30 minutes remaining at 10:30 and reaches expiry at 11:00." style="max-width:100%;height:auto">
+</picture>
 
-     ![Multiple links result](/images/anonymous-file-links.jpg)
+*Illustration of the access window for a two-hour link.* [Replay the GIF](/images/link-window-example.gif) · [View the still](/images/link-window-example-still.png)
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+### When the field contains several files
+
+If the field allows [multiple uploads](/platform/controls/input/file-upload/#control-replacement-and-removal), check **every file** in it. The result can contain several links separated by commas inside square brackets. For example, `[link A,link B]` represents two links. Open each address separately to confirm which document it gives access to.
+
+If only one document should be shared, put it in a dedicated File field and generate a link for that field.
+
+### If the link is missing or incorrect
+
+| Symptom | Check |
+| --- | --- |
+| **Review link** stays empty | Open the source PDF, confirm the destination Text box and check the rule switch and conditions. Check connector support with your administrator. |
+| The link opens a form or asks for sign-in | Verify the rule type and use the newly generated value in **Review link**. Check that you copied one complete address. |
+| The recipient reports an expired link | Compare the time the rule ran with the duration in hours. Recheck approval and the document before creating another link. |
+| A different document opens | Stop sharing. Check all source attachments and the selected field. If a link was sent in error, contact your administrator promptly. |
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select **Create review link** and find the title under **Rules**. Select it to edit, use the switch to disable it or choose **Duplicate** to copy it. The bin beside the rule removes it. Do not rely on editing the rule or clearing the Text box to revoke a link already shared.
 
 ### User tip ![Target icon](/images/05.png)
 
-- When sharing an anonymous link with someone, use the send email rule and attach the link in the body of the email. Make sure to generate the link before sending the email.
-- To make the rule versatile with setting the duration time, create a text box or a number field and select it in the **Link duration in hours** field. This way you can set the expiry of the link every time you create one.
+If you add [Send email](/platform/rules/communications/send-email/#expression-builder), run the file link rule **before** the email rule. Insert **Review link** in **Body** using the expression builder. Check the recipients, the resulting value and how much time remains before sending. Keep the email rule disabled while testing link creation.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other File management rules go to [File management rules](/platform/rules/files/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+[Check rule order](/platform/rules/general/multiple-rules/) or [compare the file management rules](/platform/rules/files/).

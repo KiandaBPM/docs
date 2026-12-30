@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="368" viewBox="0 0 720 368" role="img" aria-labelledby="title description">
+<title id="title">Split the location into a destination and a relative path</title>
+<desc id="description">If the destination is Purchases, use Quotes/supplier-quote.pdf as the relative path. The file name is supplier-quote.pdf.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="366" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="28" y="38" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">SET EXISTING FILE</text>
+<text x="28" y="77" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >Read the path from the destination</text>
+<rect x="26" y="99" width="668" height="112" rx="11" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.5"/>
+<rect x="43" y="114" width="194" height="81" rx="8" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<rect x="259" y="114" width="419" height="81" rx="8" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="57" y="139" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">DESTINATION</text>
+<text x="279" y="139" font-size="13" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">FILE URL FIELD OR TEXT</text>
+<g transform="translate(75 169) scale(0.78)">
+<path d="M-21 -10 V-13 Q-21 -16 -18 -16 H-6 L-1 -11 H16 Q19 -11 19 -8 V13 Q19 16 16 16H-18 Q-21 16 -21 13Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-16" y="-7" width="31" height="20" rx="2" fill="#FFFFFF" stroke="#244CB5" stroke-width="1.5"/>
+<path d="M-21 12V-1 Q-21 -3 -18 -3H19 Q22 -3 22 0 L20 13 Q20 16 17 16H-18 Q-21 16 -21 12Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-5 5H5" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="103" y="176" font-size="20" fill="#244CB5" font-weight="700" text-anchor="start" >Purchases</text>
+<text x="247" y="175" font-size="21" fill="#425F7C" font-weight="700" text-anchor="middle" >/</text>
+<text x="280" y="176" font-size="21" fill="#00786E" font-weight="700" text-anchor="start" >Quotes/supplier-quote.pdf</text>
+<g transform="translate(525 215) scale(1)">
+<path d="M0 0v22m-6 -6l6 6 6 -6" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="26" y="245" width="668" height="65" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<text x="46" y="283" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">FILENAME FIELD OR TEXT</text>
+<g transform="translate(364 277) scale(0.9)">
+<path d="M-17 -21H6L18 -9V21H-17Z" stroke="#00786E" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M6 -21V-9H18" stroke="#00786E" stroke-width="1.7" fill="#E2F7F1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="0" y="12" font-size="21" fill="#00786E" font-weight="700" text-anchor="middle" >B</text>
+</g>
+<text x="397" y="285" font-size="22" fill="#00786E" font-weight="700" text-anchor="start" >supplier-quote.pdf</text>
+<circle cx="34" cy="340" r="10" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M29 340l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="345" font-size="17" fill="#153554" font-weight="600" text-anchor="start" >Use the filename with its extension, without the folder name.</text>
+</g>
+</svg>

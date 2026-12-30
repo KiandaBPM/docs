@@ -6,65 +6,87 @@ weight: 5
 
 ## Introduction
 
-The **Set existing file** rule allows a user to **create** a file and **assign** it into a **file field** based on a provided file **URL path**. For example if you have access to a file **stored** in the **cloud** and have the URL, you can use this URL to **download** the file from the internet and place it in a file field with a name. The **name** you give to the **downloaded** file must **contain the extension**, for example if the file stored in the cloud is a PDF file and you want the name of the file to be "Workbook", then you need to set the name of the file to `Workbook.pdf`. You must provide the **correct extension** for the file otherwise the created file will **not be downloadable.**
+Use **Set existing file** to make a document already in storage available in a **File** field. For example, a buyer has saved a quote in the **Quotes** folder. You want the reviewer to open that quote from **Review document** on the purchase request.
 
-![Correct file extension](/images/set-file-extension2.jpg)
+Start with the **Destination** of the File field. The help for **File URL field or text** describes a path relative to that destination. The filename includes the extension.
 
-### When to use 
-Use this rule when your process requires you to bring an existing file that you have a link to but not the file itself. For example if you have a **link** that **leads** to a file that is **stored** in a **SharePoint** datasource, you can bring this file into your process by using this rule and storing it in a file field.
+![The destination is Purchases. The relative path is Quotes/supplier-quote.pdf and the filename is supplier-quote.pdf.](/images/existing-file-location.svg)
 
-You can add this rule:
+*The folder you start from determines how much of the path to enter.*
 
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+### When to use
+
+- **You know where the file is stored.** Use this rule to make it available on a form.
+- **The document is already attached and you need a second copy.** Use [Copy file](/platform/rules/files/copy-file/).
+- **The user will choose a file from their device.** Use a [File upload control](/platform/controls/input/file-upload/).
+
+You can attach the rule to a field, to a form on submission or to a process on load. Use a button for the first test so you can check the field before and after the rule runs.
 
 ## Before you get started
 
-In advance of using the **Set existing file** rule, in your process you need to have created at least one or more forms. The rule also requires **one file field** in order to **store** the file which is created from the given URL.  
+Use an isolated test process in **Administration > Designer**. You need administrator or **Design business process** access to edit it. Check that the configured connection can read the sample file and that the reviewer should have access to it.
 
-- **File field** **(required)** - used to store the created file from the given URL. To learn more on **File** fields go to [File upload control](/platform/controls/input/file-upload/).
+1. Download [supplier-quote.pdf](/downloads/document-generation/supplier-quote.pdf). Open it and look for the **B** marker. In a storage location you can use for testing, place it in a folder named **Quotes** under **Purchases**.
+2. On the **Purchase request** form, choose **Controls > Input > File**. Name the field **Review document**. Check that it accepts `.pdf` files.
+3. Edit the field and under **Save location > Destination** choose your **Purchases** location. For this example set **Folder structure** to **None**. Keep the field visible.
+4. Add a [Button](/platform/controls/actions/button/) from **Controls > Actions > Button** named **Find quote**. Leave email and submission actions off this button.
+
+![Save location in a File field with the Destination button and None selected for Folder structure.](/images/upload-folder-options.jpg)
+
+*Use Destination to check where the field starts. This screenshot shows Kianda Files. Your test location will depend on the storage you configured.*
+
+### Work out the relative path
+
+The same file can have different relative paths. For a file stored at `Purchases/Quotes/supplier-quote.pdf`, compare these two configurations.
+
+| File field destination | File URL field or text |
+| --- | --- |
+| `Purchases` | `Quotes/supplier-quote.pdf` |
+| `Purchases/Quotes` | `supplier-quote.pdf` |
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/existing-path-example.gif">
+  <img src="/images/existing-path-example-still.png" alt="Start at Purchases, enter Quotes/supplier-quote.pdf for the path and supplier-quote.pdf for the filename." style="max-width:100%;height:auto">
+</picture>
+
+*Illustrated example for a field whose destination is Purchases.* [Replay the GIF](/images/existing-path-example.gif) · [View the still](/images/existing-path-example-still.png)
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Find quote** in Designer. Choose **Add a rule > File management > Set existing file**.
+2. Enter **Show supplier quote** as the **Title**. Use [Edit conditions](/platform/rules/general/conditions/) if only certain requests have a quote.
+3. Under **Set File**, expand **Purchase request** and select **Review document**.
+4. In **FileName field or text**, enter `supplier-quote.pdf`. Include the extension even if your computer hides it.
+5. In **File URL field or text**, enter `Quotes/supplier-quote.pdf` for the first row of the table. Use the **?** beside the setting to check how the path is interpreted.
+6. Select **OK**, save the design and reopen the rule to check all three entries. Use **Close** to exit the dialog.
 
-2. Click on **Add a rule** > **File management** > **Set existing file**.
+![Set File points to Review document. FileName contains supplier-quote.pdf and File URL contains Quotes/supplier-quote.pdf.](/images/existing-file-path.jpg)
 
-3. In the **Edit rule - Set existing file** dialog box, give the rule a title in the **Title** field.
+*The first setting selects the field on the form. The last two specify the filename and where to find it.*
 
-   ![Edit rule - set existing file](/images/set-file-edit-rule.jpg)
+![Kianda help beside File URL says the URL is relative to the configured destination of the file control.](/images/existing-file-url-help.jpg)
 
-4. f you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*Check the starting folder before pasting a path. A browser sharing page may take you to a sign-in screen or a viewer.*
 
-5. Under the **Action** section fill out the following:
+### Check the document
 
-   - **Set File** - file field used as a container to **store** the created file using the given URL.
-   - **FileName field or text** - you can select a field within your form or type in text manually to **represent** the **name** you want your created file to have.
-   - **File URL field or text** - you can select a field within your form or type in text manually to **represent** the **URL** used to create the file.
+Open a test request with an empty **Review document** field. Select **Find quote** once. Open the file from **Review document** and check for **B**, supplier code `SUP-002` and a total of EUR 250. Save and reopen the request to check that the reviewer can still open the expected file.
 
-   Using a field for the **name** and a field for the **URL** will allow you to create a **different files** with a **different names** every time you use this rule, see the image below and note how the **File name** field corresponds to the created file in the **File** field:
-
-   ![created file ussing fields](/images/set-file-result.jpg)
-
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+| Symptom | Check |
+| --- | --- |
+| The field stays empty | Confirm the rule is enabled on the correct button, any conditions match and the connection can access the folder. |
+| The filename appears but the file will not open | Verify the extension, spelling and folder names against the stored file. Check whether the destination already includes **Quotes**. |
+| The wrong quote opens | Check the full location of the original. Files with the same name can be in different folders. |
+| The rule works for one person only | Compare access to the record and to the underlying file with your administrator. Keep the original permissions in place while investigating. |
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select **Find quote** and locate **Show supplier quote** under **Rules**. Select the title to edit it, use the switch to disable it or choose **Duplicate** to copy it. Check the destination on the copy. The bin beside the rule removes it.
 
 ### User tip ![Target icon](/images/05.png)
 
-- Create a **Text box field** that can be used to change the URL every time you want to create a file. This will make the rule dynamic and versatile. To laern more about text box field and how to create one, got to [Text box control](/platform/controls/input/textbox/).
-- Create another **Text box field** that can be used to change the name of the file every time you want to create it from a URL.
+Once the fixed example works, you can select [Text box fields](/platform/controls/input/textbox/) for the name and path. For example, use **Quote filename** and **Quote path**. Populate them from a trusted source and check both values on a second request before using the rule with live files.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other File management rules go to [File management rules](/platform/rules/files/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+[Combine the quote with a review PDF](/platform/rules/files/merge-pdf/) or [compare the other file management rules](/platform/rules/files/).
