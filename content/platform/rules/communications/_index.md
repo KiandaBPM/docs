@@ -6,44 +6,49 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-**Communication** rules is one category of [rules](/platform/rules/) to enable automated communications with process users, for example sending meeting requests or even user push notifications. 
+A buyer needs a supplier to confirm a quote, then an internal reviewer to check it. Which rule should run? Start with what each person needs to receive.
 
-Take an example of a **User alert** rule. Implementing this rule will result in a new item in the **user notification** in the [**Quick action menu**](/platform/general/quickaction/), for example a rule that alerts a user to complete a form. The user notification icon will look like this when the alert comes in, indicating there is one new notification: ![New user notification](/images/user-notification-new-item.jpg)
+![Use Send email for an inbox message, Meeting request for an invitation, User alert for a Kianda notification and Anonymous form link for access to a form without signing in.](/images/communication-outcomes.svg)
 
-Clicking on the notification icon, opens up a pop-up box with the notification, for example:
+## Choose a rule
 
-![User alert example to complete a form](/images/user-alert-example.jpg)
+| What you want to do | Rule and first check |
+| --- | --- |
+| Email the quote to a reviewer | [Send email](/platform/rules/communications/send-email/). Check **To** and open the attachment on the record before sending. |
+| Reserve time to discuss the quote | [Meeting request](/platform/rules/communications/meeting-request/). Prepare two date and time fields and a location. |
+| Let the supplier respond without a Kianda account | [Anonymous form link](/platform/rules/communications/anonymous-form-link/). Store the generated link in a field. To email it, add **Send email** afterwards. |
+| Remind the reviewer in Kianda | [User alert](/platform/rules/communications/user-alert/). Check the recipient and which record opens from the notification bell. |
 
-Clicking on the Reminder itself will bring the user to that form within the process instance, for the user to complete.
-
-Depending on how you configure the alert, you can create an alert message which appears as a warning in a user's workspace as shown in the image below.
-
-![user alert warning](/images/user-alert-warning2.jpg)
-
-
-
-
+A link to a file serves a different purpose. To share just the quote, see [Create a file anonymous link](/platform/rules/files/create-a-file-anonymous/).
 
 ## Getting started with Communication rules
 
-If you go to **Administration** > **Designer** and click on a process or create a new process, then click on **Add a rule** the **Communication** rules are found in the left-hand pane when you click on **Communications**.
+1. Open a test copy of the process in **Administration > Designer**. You need administrator or **Design business process** access.
+2. Select the item that should trigger the rule. For a first test, use a separate [Button](/platform/controls/actions/button/). A process rule runs on load, so reopening a request could repeat the action.
+3. Choose **Add a rule > Communications** and select the rule from the table. Give it a title that identifies the recipient and purpose, such as **Invite reviewer**.
+4. Use [Edit conditions](/platform/rules/general/conditions/) to limit when the action runs. Complete the settings in the linked guide and select **OK**. Review the order under **Rules** before testing.
 
-![Communication rules](/images/communication-rules-all.jpg)
+![Designer shows Send email, Meeting request, Anonymous form link and User alert under Communications.](/images/communications-choices.jpg)
 
+### Example — ask a supplier to respond
 
+Create the link for **Supplier response** first. Store it in **Response link**, then insert that field into the email body. Putting the email first could send a blank or outdated link.
 
-There are four types of **Communication** rules as follows:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/communications-route-example.gif">
+  <img src="/images/communications-route-example-still.png" alt="Create an anonymous form link, store it in Response link and insert that field in Send email." style="max-width:100%;height:auto">
+</picture>
 
-- **Send email** - This rule allows you to send automated emails that contain images, text, process and other links and attachments. Email templates are defined within the rule, allowing you to style emails the way you want and use [Expressions](/platform/rules/general/expression-builder/) to automate the process. You can map fields and content from within the process, for example using a userpicker field so that user input in a form determines who an email is sent to. Emails can be sent out using a predefined SMTP connector, see [Setting up a Global SMTP mail Connector](/platform/connectors/email/#setting-up-a-global-smtp-mail-connector) for more details. 
+*Illustrated rule order for a supplier email.* [Replay the GIF](/images/communications-route-example.gif) · [View the still](/images/communications-route-example-still.png)
 
-- **Meeting request** - This rule is similar to the **Send email** rule and allows you to send automated specially formatted emails that contain a meeting request. 
+### Check before sending
 
-- **Anonymous form link** - This rule creates an anonymous link to a form which can be sent to external users who do not need Kianda login details or accounts to access the form(s), for example contractors or third party providers. The receivers of the link can then simply click on the link and submit data back to a process instance in Kianda.
+Use fictional details and an approved test account. Preview can run real actions. Keep delivery rules disabled until you have checked all recipients, including recipients supplied by fields and form owners.
 
-- **User alert** - This rule sends an alert to a user which appears in the user notifications in the top right-hand quick actions menu bar. See [Quick action menu](/platform/general/quickaction/) for an introduction to the shortcuts available to users including notifications. You can configure the alert to appear the way you want for example to allow warning messages to appear as shown in the image in the [Introduction](#introduction) or to link to a form for a user to complete.
-
-  
+- **Nothing arrives.** On a button with **Perform validation** enabled, a matching [Validate input](/platform/rules/form-actions/validate-input/) rule stops execution before ordinary rules, saving and closing. Correct the input, then check the rule switch and conditions.
+- **Two notifications arrive.** Check whether [Assign form](/platform/rules/workflow/assign-form/) already notifies the reviewer. Look for another rule on the button, form or process that sends the same message.
+- **The wrong person receives the message.** Disable the rule and check the values on the triggering record. The supplier’s contact address and the internal reviewer can both appear on the same form.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To read more about each of the rule types go to the links below:
+[Check the order of multiple rules](/platform/rules/general/multiple-rules/) or [configure an email connector](/platform/connectors/email/).

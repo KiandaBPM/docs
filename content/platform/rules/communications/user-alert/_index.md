@@ -4,69 +4,62 @@ typora-root-url: ..\..\..\..\..\static
 weight: 4
 ---
 
-The **User alert** rule sends an alert to a user who can click on the alert to open the process instance, for example to a form that needs to be completed by a given user.  A user can view all alerts by clicking on the **notifications** or bell icon on the top right-hand corner of their screen.
+A **User alert** appears under the notification bell in Kianda. Select the alert to open the associated process instance. Decide who should receive the alert and which record they should open.
 
-For example in the image below there is one new notification.
+## When to use
 
-![User notification](/images/user-alert-notification.jpg)
+Alex requests a purchase review. Sam owns **Purchase approval**. For a first test, Alex can send the reminder to **Current user** and check it personally. To notify Sam, choose **Form owner(s)** and select **Purchase approval**.
 
-When the user clicks on the icon, the alert created using the **User alert** rule appears. 
+![Current user alerts Alex, who selects the button. The owner of Purchase approval is Sam. Leaving Process ID blank targets the current record.](/images/alert-review-routing.svg)
 
-![User alert example](/images/user-alert-example.jpg)
-
-In this example clicking on the alert itself, will bring the user to a form that they need to fill out. 
-
-## When to use 
-
-There are a lot of uses for the user alert rule. For example, the rule can be used as a reminder to complete a form or when a form is submitted and the form needs to be reviewed, a manger can receive the alert to review the information in the form.
-
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+You can attach the rule to a field, to a form on submission or to a process on load. Use a button for this example. A rule on load could create another reminder each time someone opens the request.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](https://docs.kianda.com/images/penicon.png).
+Open an isolated test process in **Administration > Designer**. You need administrator or **Design business process** access. Use a test account that can open the request. Preview can trigger real notifications.
 
-2. Click on **Add a rule** > **Communications** > **Anonymous form link**.
+1. Add a [Button](/platform/controls/actions/button/) named **Remind me** to **Purchase request**. Select the button and choose **Add a rule > Communications > User alert**.
+2. Enter **Remind buyer** in **Title**. This identifies the rule in Designer. Use [Edit conditions](/platform/rules/general/conditions/) to limit when it runs.
+3. Under **Send alert to**, select **Current user**. The person who selects the button will receive the reminder.
+4. Set **Alert title** to `Purchase review` and **Alert message** to `Check the supplier quote before approval.` You can type text or select a field for each. Keep the message within **200 characters**, including any value supplied by a field.
+5. Choose a colour under **Alert Status** and an **Alert icon**. State the action in the text so the reader can understand it without the colour.
+6. Leave **Process ID** blank to open the current record. Select **OK** and save the test design.
 
-3. In the **Edit rule - User alert** dialog box, give the rule a title in the **Title** field.
+![User alert with Current user selected, Purchase review as the alert title, a short reminder and an empty Process ID. The icon is still to be chosen.](/images/alert-current-review.jpg)
 
-   ![Edit rule - Anonymous link dialog box](/images/user-alert-edit-box.jpg)
+### Check the reminder
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](https://docs.kianda.com/images/editconditions.png) to create conditions for the rule, see [Conditions](https://docs.kianda.com/platform/rules/general/add-conditions/) for more details.
+Open a saved test request and note its record number. Select **Remind me** once. Open the notification bell in the [Quick action menu](/platform/general/quickaction/) at the top right. Look for **Purchase review**, read the message and select it. Compare the record that opens with the number you noted.
 
-5. **Send alert to** - choose from the radio buttons:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/alert-review-example.gif">
+  <img src="/images/alert-review-example-still.png" alt="Alex selects Remind me on request 42, finds Purchase review under the bell and opens request 42." style="max-width:100%;height:auto">
+</picture>
 
-   - **Any user** - choose from **Users**, **Groups** and/or **Partners** in the drop-down list. All users must be predefined in the system, see [Users and Groups](/platform/administration/users/) for more details.
-   - **Current user** - make the current user of the form, whoever is submitting or saving information, as the person that the alert is being sent to.
-   - **Defined in a user field** - choose a user picker field from the process, where the selected users, groups or partners will have an alert sent to.
-   - **Form owner(s)** - selecting this option means that the form owner(s) defined during form creation/editing will have the alert sent to, see [Form owners](https://docs.kianda.com/platform/application-designer/forms/form-owners/) for more details on what form ownership is and how to create form owners.
+*Illustrated example with Current user selected and Process ID blank.* [Replay the GIF](/images/alert-review-example.gif) · [View the still](/images/alert-review-example-still.png)
 
-6. **Alert title** - select a field from the process to be the title or type one in.
+### Choose the recipient
 
-7. **Alert message** - select a field from the process for the message of the alert or type one in. *Note: Maximum of 200 characters allowed in message.*
+Once the personal test works, edit **Remind buyer** under **Rules**. Rename the button and rule to match the intended action. Verify the recipient on a test record before enabling delivery to anyone else.
 
-8. **Alert Status** - choose from four different colours to be applied to the tile of the alert.
+| Send alert to | Who receives it |
+| --- | --- |
+| **Any user** | The users, groups or partners you choose under **Select user(s)**. Check group membership before testing. |
+| **Current user** | The person performing the action, Alex in this example. |
+| **Defined in a user field** | The selection in a [User picker](/platform/controls/input/user-picker/) on this record. Choose the field that holds the reviewer. |
+| **Form owner(s)** | The owners of the form you select. Choose **Purchase approval** to reach Sam in this example. |
 
-9. **Alert icon** - choose an icon from the drop-down list.
+### Check which record opens
 
-   ![Edit rule - Anonymous link dialog box](/images/user-alert-settings.jpg)
+Use **Process ID** only when the reminder should open another instance. Enter its ID or choose a field that holds that ID. Verify the recipient can open that record under the existing [process security settings](/security/process-level-security/).
 
-   The resulting alert design looks like this:
-
-   ![Edit rule - Anonymous link dialog box](/images/user-alert-reminder.jpg)
-
-10. **Process ID** - when the user receives an alert and clicks on it, he will open the process instance defined in the Process ID field.
-
-    * If left blank, this field will contain the current Process ID.  
-
-    * A different process ID can be added by typing or copying in the ID (or if the Process ID is stored in a field, then that field can be selected). 
+| Symptom | Check |
+| --- | --- |
+| The buyer sees the alert instead of the reviewer | Check for **Current user**. Choose the approval form’s owners or the reviewer field. |
+| The alert opens a different request | Check **Process ID** for a fixed test ID or a field from another record. Clear it for the current request. |
+| The alert appears but the record is unavailable | Check the target ID and the recipient’s access with the process owner. |
+| No alert appears | Check the signed-in account, the rule switch and conditions, the selected field or owner, and whether validation stopped the action. |
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other communication rules go to [Communication rules](/platform/rules/communications/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+[Compare Communication rules](/platform/rules/communications/) or [check whether Assign form already notifies the reviewer](/platform/rules/workflow/assign-form/).

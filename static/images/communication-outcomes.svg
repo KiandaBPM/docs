@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="348" viewBox="0 0 720 348" role="img" aria-labelledby="title description">
+<title id="title">What should the recipient get?</title>
+<desc id="description">Choose the rule by the result. A link needs a separate delivery step.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="346" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="41" font-size="23" fill="#122E50" font-weight="700" text-anchor="start" >What should the recipient get?</text>
+<rect x="20" y="62" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 90) scale(1)">
+<rect x="-21" y="-14" width="42" height="29" rx="4" fill="#FFFFFF" stroke="#244CB5" stroke-width="2.4"/>
+<path d="M-19 -12L0 2L19 -12" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="97" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >A message in their inbox</text>
+<path d="M363 90h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 90) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="97" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Send email</text>
+<rect x="20" y="128" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 156) scale(1)">
+<rect x="-19" y="-16" width="38" height="34" rx="4" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-18 -6H18 M-10 -20v9 M10 -20v9" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-5 6l3.5 3.5 6.5-7.5" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="163" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >A calendar invitation</text>
+<path d="M363 156h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 156) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="163" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Meeting request</text>
+<rect x="20" y="194" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 222) scale(1)">
+<path d="M-16 10Q-12 5 -12 -3C-12 -21 12 -21 12 -3Q12 5 16 10Z" stroke="#244CB5" stroke-width="2.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4 14Q0 21 4 14 M0 -16v-3" stroke="#244CB5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="13" cy="-11" r="7" fill="#00786E" stroke="#FFFFFF" stroke-width="2"/>
+</g>
+<text x="92" y="229" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >A Kianda notification</text>
+<path d="M363 222h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 222) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="229" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >User alert</text>
+<rect x="20" y="260" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 288) scale(1)">
+<path d="M-1 -8L6 -15 A8 8 0 0 1 17 -4L10 3 Q5 8 -1 4M1 8L-6 15 A8 8 0 0 1 -17 4L-10 -3 Q-5 -8 1 -4 M-6 6L6 -6" stroke="#00786E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="295" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >A form without sign-in</text>
+<path d="M363 288h28" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 288) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="295" font-size="19" fill="#00786E" font-weight="700" text-anchor="start" >Anonymous form link</text>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img" aria-labelledby="title description">
+<title id="title">Who gets the notification?</title>
+<desc id="description">In this example Alex selects the button. Sam owns the approval form. The Process ID sets the destination independently of the recipient.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="312" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="41" font-size="23" fill="#122E50" font-weight="700" text-anchor="start" >Alex requests a review. Sam owns the approval form.</text>
+<rect x="20" y="65" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 93) scale(1)">
+<circle cx="0" cy="0" r="23" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-12 11 C-11 -1 11 -1 12 11Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="100" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Current user</text>
+<path d="M363 93h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 93) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="100" font-size="19" fill="#244CB5" font-weight="700" text-anchor="start" >Alex</text>
+<rect x="20" y="132" width="680" height="56" rx="10" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<g transform="translate(55 160) scale(1)">
+<circle cx="0" cy="0" r="23" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#00786E" stroke-width="2"/>
+<path d="M-12 11 C-11 -1 11 -1 12 11Z" stroke="#00786E" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="92" y="167" font-size="19" fill="#153554" font-weight="600" text-anchor="start" >Form owner(s) of approval</text>
+<path d="M363 160h28" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(391 160) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="417" y="167" font-size="19" fill="#00786E" font-weight="700" text-anchor="start" >Sam</text>
+<rect x="20" y="205" width="680" height="86" rx="11" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<g transform="translate(54 246) scale(1)">
+<path d="M-16 10Q-12 5 -12 -3C-12 -21 12 -21 12 -3Q12 5 16 10Z" stroke="#00786E" stroke-width="2.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4 14Q0 21 4 14 M0 -16v-3" stroke="#00786E" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="13" cy="-11" r="7" fill="#00786E" stroke="#FFFFFF" stroke-width="2"/>
+</g>
+<text x="92" y="238" font-size="20" fill="#00786E" font-weight="700" text-anchor="start" >Where does the alert open?</text>
+<text x="92" y="267" font-size="18" fill="#153554" font-weight="500" text-anchor="start" >Leave Process ID blank to open the current record.</text>
+</g>
+</svg>
