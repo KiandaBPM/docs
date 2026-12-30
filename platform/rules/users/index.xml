@@ -1,330 +1,269 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – User rules</title><link>https://docs.kianda.com/platform/rules/users/</link><description>Recent content in User rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/users/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Get user profile property</title><link>https://docs.kianda.com/platform/rules/users/get-user-property/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/get-user-property/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Get user property&lt;/strong> rule allows you to retrieve a &lt;strong>property&lt;/strong> of a user that has been selected. You can select a user by defining one in a &lt;strong>user picker&lt;/strong> field or selecting the &lt;strong>current user&lt;/strong>, meaning that the user currently filling out the form will be selected when retrieving a profile property of a profile attribute. For example you can retrieve properties such as &lt;strong>First Name&lt;/strong>, &lt;strong>Last Name&lt;/strong>, &lt;strong>Email&lt;/strong> or &lt;strong>Phone number&lt;/strong> of a current user, those property values can be used fill in fields associated with a user.&lt;/p>
+&lt;p>Use &lt;strong>Get user property&lt;/strong> to copy a value from a profile into a form. For example, the person raising a purchase request can fill &lt;strong>Requested by&lt;/strong> with their display name. The profile stays unchanged.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule when you need to retrieve a profile property or a profile attribute from a current user or a user defined in a user picker field.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Whose details do you need?&lt;/th>
+&lt;th>&lt;strong>User profile source&lt;/strong>&lt;/th>
+&lt;th>What else do you need?&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The person using the form now&lt;/td>
+&lt;td>&lt;strong>Current user&lt;/strong>&lt;/td>
+&lt;td>A destination field&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A reviewer already selected on the form&lt;/td>
+&lt;td>&lt;strong>Defined in a user picker field&lt;/strong>&lt;/td>
+&lt;td>A User picker for the source and a separate destination field&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If all you have is an email address, &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">look up the account&lt;/a> first. To change the profile itself, see &lt;a href="https://docs.kianda.com/platform/rules/users/update-user-property/">Update user property&lt;/a>.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Get user property&lt;/strong> rule, in your process you need to have created at least one or more forms. The rule also requires you to select a &lt;strong>user profile source&lt;/strong>, the source can be the &lt;strong>current user&lt;/strong> of the form or a user chosen within a &lt;strong>User picker&lt;/strong> field. When selecting the &lt;strong>current user&lt;/strong> option, you will target the &lt;strong>property&lt;/strong> of the user that is &lt;strong>currently&lt;/strong> using the form. When you pick the &lt;strong>user picker field&lt;/strong>, you need to create a &lt;strong>User picker&lt;/strong> field which is used to select a user to target when &lt;strong>retrieving&lt;/strong> a property. The rule also requires a &lt;strong>text box&lt;/strong> field which is used as a &lt;strong>container&lt;/strong> to store the &lt;strong>retrieved value&lt;/strong> of the property.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>User picker (required)&lt;/strong> - field used to select a user for which you want to update a property. To learn more about user picker field go to &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box (required)&lt;/strong> - field used as a container to store the value of the property. To learn more about text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with permission to edit it. Add a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> called &lt;strong>Requested by&lt;/strong> and a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Use my name&lt;/strong>. For &lt;strong>Current user&lt;/strong>, you can leave the User picker out.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Users&lt;/strong> &amp;gt; &lt;strong>Update user property&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Update user property&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/get-property-edit-rule.jpg" alt="Get user property - edit rule dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>User profile source&lt;/strong> - select which type of source you want to use as the user to update the property for, choose from:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Current user&lt;/strong> - selecting this option will result in targeting the user that is currently using the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Defined in a user picker field&lt;/strong> - selecting this option will result in a &lt;strong>Pick a user field&lt;/strong> option to appear allowing you to select a user picker field from your process. This will then specify which user you are targeting when wanting to retrieve a property, see image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/get-property-user-picker.jpg" alt="Selecting the user picker field option">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Field to store user profile property&lt;/strong> - you can select a field within your process to store the value of the retrieved property.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>User profile property&lt;/strong> - list of profile properties and profile attributes that you can retrieve. Note that you can create your own profile attributes which also appear in the list, to learn more about profile attributes go to &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Profile attributes&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>You can choose to retrieve more than one property of a user, to do so click on the &lt;img src="https://docs.kianda.com/images/update-propert-plus.jpg" alt="Selecting the user picker field option"> button. This will result in adding more &lt;strong>Field to store user profile property&lt;/strong> and &lt;strong>User profile property&lt;/strong> fields. You can also delete unwanted fields by clicking on the red &lt;strong>Bin/trash&lt;/strong> icon.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/get-property-add-delete.jpg" alt="Add/delete property selector">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Use my name&lt;/strong>. Choose &lt;strong>Add a rule &amp;gt; Users &amp;gt; Get user property&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Fill requester name&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>User profile source&lt;/strong>, choose &lt;strong>Current user&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Field to store user profile property&lt;/strong>, select &lt;strong>Requested by&lt;/strong>. In &lt;strong>User profile property&lt;/strong>, select &lt;strong>Display Name&lt;/strong>.&lt;/li>
+&lt;li>If the requester&amp;rsquo;s name should stay in place once filled, use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to run the rule only when &lt;strong>Requested by&lt;/strong> is empty.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> to keep the rule or &lt;strong>Close&lt;/strong> to discard it.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-get-name.jpg" alt="Current user selected, with Requested by as the destination and Display Name as the property.">&lt;/p>
+&lt;p>&lt;em>The destination appears on the left. The value comes from the profile property on the right.&lt;/em>&lt;/p>
+&lt;p>In an isolated test, select &lt;strong>Use my name&lt;/strong> with &lt;strong>Requested by&lt;/strong> empty. Check that the value matches the signed-in test user&amp;rsquo;s display name. A later approver is a different current user. Avoid refilling the original requester on every load.&lt;/p>
+&lt;h3 id="read-a-selected-reviewers-name">Read a selected reviewer&amp;rsquo;s name&lt;/h3>
+&lt;p>Add a &lt;strong>Reviewer&lt;/strong> &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> set to &lt;strong>Single&lt;/strong> and a &lt;strong>Reviewer name&lt;/strong> Text box. On a separate &lt;strong>Read reviewer&lt;/strong> button, add &lt;strong>Get user property&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>Choose &lt;strong>Defined in a user picker field&lt;/strong>. Under &lt;strong>Pick a user field&lt;/strong>, select &lt;strong>Reviewer&lt;/strong>.&lt;/li>
+&lt;li>Map &lt;strong>Display Name&lt;/strong> to &lt;strong>Reviewer name&lt;/strong>. Add a condition that &lt;strong>Reviewer&lt;/strong> has a value, then select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Choose a test reviewer different from the signed-in user. Select &lt;strong>Read reviewer&lt;/strong> and check that &lt;strong>Reviewer name&lt;/strong> shows the selected person. If your own name appears, recheck &lt;strong>User profile source&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-get-source.jpg" alt="Defined in a user picker field selected, revealing Pick a user field.">&lt;/p>
+&lt;p>&lt;em>Choose the picker that holds the account here. The destination for the name is a separate field.&lt;/em>&lt;/p>
+&lt;h3 id="read-more-than-one-property">Read more than one property&lt;/h3>
+&lt;p>Use &lt;strong>+&lt;/strong> for another mapping, for example &lt;strong>Email&lt;/strong> into &lt;strong>Reviewer contact&lt;/strong>. The bin beside a row removes that mapping. If a value is missing, check the selected profile has a value and confirm the exact &lt;a href="https://docs.kianda.com/platform/users-groups/#modify-profile-attributes">profile attribute&lt;/a> with an administrator.&lt;/p>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the user source and give each property its own destination.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;ul>
-&lt;li>Use this rule to &lt;strong>automate&lt;/strong> processes when a form &lt;strong>requires&lt;/strong> information from a &lt;strong>users profile&lt;/strong>. For example when a form contains field such as name, phone number or email address, you can use this rule to automatically set those fields by &lt;strong>retrieving&lt;/strong> the users name, phone number and email address &lt;strong>properties&lt;/strong>.&lt;/li>
-&lt;/ul>
+&lt;p>Keep the lookup email and the email returned from the profile in separate fields. Writing a result back into the search field can &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">trigger the lookup again&lt;/a>.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other User rules go to &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Lookup user by property</title><link>https://docs.kianda.com/platform/rules/users/lookup-user-by-property/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/lookup-user-by-property/</guid><description>
+&lt;p>Use the account in &lt;strong>Reviewer&lt;/strong> to &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">assign the next form&lt;/a>. Return to &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a> to compare the four actions.&lt;/p></description></item><item><title>Platform: Lookup user by property</title><link>https://docs.kianda.com/platform/rules/users/lookup-user-by-property/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/lookup-user-by-property/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Lookup user by property&lt;/strong> rule allows you to look up a user from your &lt;strong>subscription&lt;/strong> using one of the &lt;strong>properties&lt;/strong> in their &lt;strong>profile&lt;/strong> for example first name, last name, email or department. Using this rule you can also look up &lt;strong>groups&lt;/strong> or &lt;strong>partners&lt;/strong> by specifying one of the properties available. When looking up a user, group or a partner you can use the following properties:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>First Name&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Last name&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Display name&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Email&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Phone number&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Partner company name&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Partner main contact email&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Partner language&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Partner region&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>UserId&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Custom&lt;/strong> &lt;strong>profile attributes&lt;/strong>, to learn more about profile attributes go to &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Profile attributes&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Lookup user by property&lt;/strong> to turn a value such as a reviewer&amp;rsquo;s email address into a selection in a &lt;strong>User picker&lt;/strong>. For a purchase request, the buyer enters an address in &lt;strong>Reviewer email&lt;/strong> and checks the account returned in &lt;strong>Reviewer&lt;/strong>.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule when your process requires to &lt;strong>filter&lt;/strong> a &lt;strong>user&lt;/strong> using a profile property, for example, when a user fills out his email address, a user picker field is assigned with the user that &lt;strong>matches&lt;/strong> the entered email address. This rule is used to &lt;strong>automate&lt;/strong> a &lt;strong>user picker&lt;/strong> field when property input is provided.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Choose &lt;strong>Person&lt;/strong> for an individual, &lt;strong>Group&lt;/strong> for a group or &lt;strong>Partner&lt;/strong> for an existing partner. Choose a property that identifies the intended match and make sure the destination picker accepts that type. If you already have the person selected, &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a> reads their details.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Lookup user by property&lt;/strong> rule, in your process you need to have created at least one or more forms. The lookup user by property rule also requires a &lt;strong>User picker&lt;/strong> field which is used to store the user that matches the property you have entered. For best practice, you can also create a &lt;strong>text box&lt;/strong> field which holds the &lt;strong>value&lt;/strong> of the property that you want to look by, for example the email address of a user.&lt;/p>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with permission to edit it. Choose one eligible test account with a unique email address. Keep assignment, notification and profile update rules disabled while checking the result.&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>User picker (required)&lt;/strong> - field to store the user when the look up is performed. To learn more about user picker field, go to &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box (optional)&lt;/strong> - value of the property you want to look by. To learn more about text box field, go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
+&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> called &lt;strong>Reviewer email&lt;/strong>.&lt;/li>
+&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> called &lt;strong>Reviewer&lt;/strong>. Choose &lt;strong>Users&lt;/strong>, set &lt;strong>Selection mode&lt;/strong> to &lt;strong>Single&lt;/strong> and &lt;strong>Default to current user&lt;/strong> to &lt;strong>No&lt;/strong>. If you restrict selection to a group, check that the group includes the test account.&lt;/li>
+&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Find reviewer&lt;/strong>.&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Users&lt;/strong> &amp;gt; &lt;strong>Lookup user by property&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Lookup user by property&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/lookup-user-edit-rule.jpg" alt="Lookup user by property - edit rule dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Type of user&lt;/strong> - select the type of user you want to look for, the choices are:
-&lt;ul>
-&lt;li>&lt;strong>Person&lt;/strong> - individual user from your subscription.&lt;/li>
-&lt;li>&lt;strong>Group&lt;/strong> - user group that you have created in your subscription.&lt;/li>
-&lt;li>&lt;strong>Partner&lt;/strong> - user that is part of your subscription with partner rights.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;strong>User property to locate user by&lt;/strong> - list of profile properties and profile attributes that you want the user to be looked up by. Note that you can create your own profile attributes which also appear in the list, to learn more about profile attributes go to &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Profile attributes&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Field value or text&lt;/strong> - you can select a field within your form or type in text manually to represent the value of the property you want to look up by.&lt;/li>
-&lt;li>&lt;strong>User field to store lookup result&lt;/strong> - field to store the user that the property you searched by matches.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Find reviewer&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Users &amp;gt; Lookup user by property&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Find reviewer by email&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Type of user&lt;/strong> to &lt;strong>Person&lt;/strong> and &lt;strong>User property to locate user by&lt;/strong> to &lt;strong>Email&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Field value or text&lt;/strong>, select &lt;strong>Reviewer email&lt;/strong>. A fixed address is useful for a one-off check. Choose the field for a search that changes with the request.&lt;/li>
+&lt;li>In &lt;strong>User field to store lookup result&lt;/strong>, select &lt;strong>Reviewer&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to run the lookup only when &lt;strong>Reviewer email&lt;/strong> has a value. Select &lt;strong>OK&lt;/strong> to keep the rule or &lt;strong>Close&lt;/strong> to discard it.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-lookup.jpg" alt="Lookup editor with Person and Email selected, reviewer@example.org as fixed text and the result picker still to select.">&lt;/p>
+&lt;p>&lt;em>Designer shows a fixed example address. For the purchase request, replace it with the Reviewer email field and select Reviewer on the right.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-account-before-using-it">Check the account before using it&lt;/h3>
+&lt;p>&lt;strong>If an email matches no account, the lookup clears the Single User picker.&lt;/strong> Try these searches in order on the same form. Use test accounts you control in place of the fictional addresses.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Reviewer email&lt;/th>
+&lt;th>Expected result in Reviewer&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>reviewer@example.org&lt;/code>&lt;/td>
+&lt;td>Casey Example is selected.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>missing@example.org&lt;/code>&lt;/td>
+&lt;td>The picker is empty. Casey is removed.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>second@example.org&lt;/code>&lt;/td>
+&lt;td>Robin Example is selected.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>What if the buyer deletes the email?&lt;/strong> The condition in step 5 skips the lookup when the input is blank. The rule never runs, so it cannot clear Robin&amp;rsquo;s selection. Handle blank input separately and require a verified account before assigning the request.&lt;/p>
+&lt;p>If the picker is empty, check the address and the test account&amp;rsquo;s eligibility. If you also copied the reviewer&amp;rsquo;s name into a Text box, check that field separately before printing a document.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/user-rule-reviewer.gif">
+&lt;img src="https://docs.kianda.com/images/user-rule-reviewer-still.png" alt="The sample email identifies Casey Example in the Reviewer picker. A separate Get user property rule copies Display Name to the Reviewer name text field." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example with a unique match. Lookup fills the picker. A separate Get rule supplies the name for a document.&lt;/em> &lt;a href="https://docs.kianda.com/images/user-rule-reviewer.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/user-rule-reviewer-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="search-by-another-property">Search by another property&lt;/h3>
+&lt;p>Check &lt;strong>User property to locate user by&lt;/strong> for choices such as &lt;strong>Display Name&lt;/strong>, &lt;strong>Phone number&lt;/strong>, &lt;strong>UserId&lt;/strong> or &lt;strong>Partner main contact email&lt;/strong>. An administrator can also define &lt;a href="https://docs.kianda.com/platform/users-groups/#modify-profile-attributes">profile attributes&lt;/a>.&lt;/p>
+&lt;p>For a training request, a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a> supplies &lt;strong>Cork&lt;/strong>. Choose the &lt;strong>Location&lt;/strong> profile attribute and select the list under &lt;strong>Field value or text&lt;/strong>. Suppose two trainers match and Kianda returns Casey Example first, then Robin Example.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Trainer picker selection mode&lt;/th>
+&lt;th>What the picker displays&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Single&lt;/strong>&lt;/td>
+&lt;td>Only the first match, Casey Example&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Multiple&lt;/strong>&lt;/td>
+&lt;td>Both matches, Casey Example and Robin Example&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Single&lt;/strong> limits what you see. It does not mean only one trainer matched. If one specific person must run the course, search by a unique value or let the requester select the trainer. If you need the team, use &lt;strong>Multiple&lt;/strong> and check the &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/#allow-up-to-two-reviewers">selection limit&lt;/a>.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the search property and the destination picker.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Create a &lt;strong>datasource&lt;/strong> with all users and their &lt;strong>properties&lt;/strong>, you can create a &lt;strong>list&lt;/strong> field and set the field to the created datasource. You can set the display of the list field to the property value of the data source. With that you will have a &lt;strong>selection&lt;/strong> of &lt;strong>user properties&lt;/strong> which you can use as a search mechanism for users. For example search users that are based in a specific location. To learn more about list field go to &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List control&lt;/a>.&lt;/p>
+&lt;p>If the buyer starts with an employee code, follow the &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/#example-of-user-picker-use-with-find-items-and-lookup-user-rules">directory example&lt;/a> to retrieve the email first. Check that intermediate email before troubleshooting the picker.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other User rules go to &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Invite partner</title><link>https://docs.kianda.com/platform/rules/users/invite-partner/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/invite-partner/</guid><description>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/#read-a-selected-reviewers-name">Get user property&lt;/a> to copy the selected reviewer&amp;rsquo;s name. Configure &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> separately if the reviewer needs to take action.&lt;/p></description></item><item><title>Platform: Invite partner</title><link>https://docs.kianda.com/platform/rules/users/invite-partner/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/invite-partner/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Invite partner&lt;/strong> rule allows you to &lt;strong>dynamically&lt;/strong> send out an email to a partner organisation with an &lt;strong>invitation&lt;/strong> to &lt;strong>share&lt;/strong> a process from your subscription. This rule &lt;strong>creates a profile&lt;/strong> for the partner as well as shares a process specified in the rule. You can choose to &lt;strong>generate&lt;/strong> an invite link and store the link in a text box field if needed instead of sending out an automatic email.&lt;/p>
+&lt;p>Use &lt;strong>Invite partner&lt;/strong> to invite an external organisation to a shared process. For example, a buyer can invite Birch Supplies to complete a supplier review. Kianda can email the invitation or store the invitation link in a form field for separate delivery.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule when inviting a &lt;strong>third-party organisation&lt;/strong> from within a process instance, for example when your company must hire a third-party organisation to complete a specific task from your process, you can share this process with the third-party organisation to complete the task. Take a &lt;strong>maintenance&lt;/strong> company for example, a process is created to perform a maintenance check. The maintenance company performs a check but some broken parts need to be re-manufactured, therefore the maintenance company sends out a &lt;strong>Partner invitation&lt;/strong> to the &lt;strong>manufacturing&lt;/strong> company in order to manufacture missing or broken parts as the maintenance company makes checks and fixes but not manufacture parts.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Choose this rule when an approved contact needs an invitation. To select a partner who already has access, use a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a>.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>
-&lt;p>Before you get started with this rule, you need to create a &lt;strong>shared process instance&lt;/strong> of the process you intend to share with the partner. To learn more how to create a shared process instance, go to &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/">Shared processes&lt;/a>.&lt;/p>
-&lt;p>In advance of using the &lt;strong>Invite partner&lt;/strong> rule, in your process you need to have created at least one or more forms. The &lt;strong>Invite partner&lt;/strong> rule also requires you to create a list of fields that are used to hold information about the partner and which process you want to share. See below for the list of fields required in your process before using the invite partner rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Partner organisation&lt;/strong> - text box field representing the name of the organisation that the partner is part of.&lt;/li>
-&lt;li>&lt;strong>Shared process name&lt;/strong> - text box field representing the name of the process you want to share.&lt;/li>
-&lt;li>&lt;strong>Contact first name&lt;/strong> - text box field representing the first name of the partner you want to share a process with.&lt;/li>
-&lt;li>&lt;strong>Contact last name&lt;/strong> - text box field representing the last name of the partner you want to share a process with.&lt;/li>
-&lt;li>&lt;strong>Contact email&lt;/strong> - text box field representing the email address of the partner you want to share a process with.&lt;/li>
-&lt;li>&lt;strong>Partner country&lt;/strong> - text box field representing the country that your partner is situated in.&lt;/li>
-&lt;li>&lt;strong>Partner city&lt;/strong> - text box field representing the city that your partner is in.&lt;/li>
-&lt;/ul>
+&lt;ol>
+&lt;li>Confirm the &lt;a href="https://docs.kianda.com/platform/portals/">B2B portal&lt;/a> is set up. Ask an &lt;strong>Administrator&lt;/strong> or someone with &lt;strong>Manage partners&lt;/strong> to check the &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">shared process&lt;/a> under &lt;strong>Administration &amp;gt; Invite partners&lt;/strong> and review the &lt;a href="https://docs.kianda.com/platform/portals/data-access/">access granted&lt;/a>.&lt;/li>
+&lt;li>Copy the &lt;strong>Title&lt;/strong> of the shared process. If the design is &lt;strong>Supplier review&lt;/strong> and the share is &lt;strong>Supplier review - Birch&lt;/strong>, the value for &lt;strong>Shared process name&lt;/strong> must be &lt;strong>Supplier review - Birch&lt;/strong>.&lt;/li>
+&lt;li>With permission to edit the test process, open &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Add &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields for the seven values below and a separate &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Invite supplier&lt;/strong>. For link delivery, add an &lt;strong>Invite link&lt;/strong> Text box and restrict who can see it.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule setting&lt;/th>
+&lt;th>Example value in the form field&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Partner organisation&lt;/strong>&lt;/td>
+&lt;td>Birch Supplies&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Shared process name&lt;/strong>&lt;/td>
+&lt;td>Supplier review - Birch&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Contact first name&lt;/strong>&lt;/td>
+&lt;td>Alex&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Contact last name&lt;/strong>&lt;/td>
+&lt;td>Example&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Contact email&lt;/strong>&lt;/td>
+&lt;td>&lt;code>alex@example.org&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Partner country&lt;/strong>&lt;/td>
+&lt;td>Ireland&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Partner city&lt;/strong>&lt;/td>
+&lt;td>Cork&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The address is fictional. Confirm the approved recipient and the exact share with the process owner before using live details.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Users&lt;/strong> &amp;gt; &lt;strong>Invite partner&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Invite partner&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-edit-rule.jpg" alt="Invite partner - edit rule dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Partner organisation&lt;/strong> - field representing the name of the organisation that the partner is part of.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Shared process name&lt;/strong> - field representing the name of the process you want to share. Note that this name needs to match the name of the &lt;strong>Shared process&lt;/strong> instance and not the name of a process. For example if your subscription has a process called &lt;strong>Maintenance check&lt;/strong>, you need to create a shared process instance and give it an appropriate shared process name, for example &lt;strong>Maintenance check - Plumbing Partner&lt;/strong>. In this field you need to use the Maintenance check - Plumbing Partner as the name.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact first name&lt;/strong> - field representing the first name of the partner you want to share a process with.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact last name&lt;/strong> - field representing the last name of the partner you want to share a process with.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact email&lt;/strong> - field representing the email address of the partner you want to share a process with.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Partner country&lt;/strong> - field representing the country that your partner is situated in.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Partner city&lt;/strong> - field representing the city that your partner is in.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Partner logo&lt;/strong> - text box field representing the URL of the partners logo or a file field with the uploaded logo.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Send invite email&lt;/strong> - radio list representing whether to send an email to the partner. If &lt;strong>No&lt;/strong> is selected an extra field appears:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Field to store invite link&lt;/strong> - field used as a container to store the generated invite link.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-link.jpg" alt="Invite link field">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Partner account&lt;/strong> - a user picker field used to specify the account of the partner. You can pre-create an account for your partner and set this field with his user. This will prevent the invited partner to create an account when accepting the invite link.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Invite supplier&lt;/strong>. Choose &lt;strong>Add a rule &amp;gt; Users &amp;gt; Invite partner&lt;/strong> and set &lt;strong>Title&lt;/strong> to &lt;strong>Invite approved supplier&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to limit the action to approved requests with the required details. Keep the invitation on a deliberate action so it cannot run each time the form opens.&lt;/li>
+&lt;li>Under &lt;strong>Action&lt;/strong>, select the form field for each setting in the table. For &lt;strong>Contact email&lt;/strong>, choose the supplier contact&amp;rsquo;s email field. For &lt;strong>Partner logo&lt;/strong>, use a File field or a field containing the logo URL if you need a logo.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-invite-mapping.jpg" alt="Invite partner field mappings with Contact email selected from Supplier details and the help for Partner logo open.">&lt;/p>
+&lt;p>&lt;em>This example shows the contact email mapping. Complete the other fields with the approved supplier details.&lt;/em>&lt;/p>
+&lt;h3 id="choose-how-to-deliver-the-invitation">Choose how to deliver the invitation&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-delivery.svg" alt="For the Supplier review - Birch share, Yes sends an email and No requires a destination field for the link.">&lt;/p>
+&lt;p>&lt;em>Illustration of the two delivery choices for the same shared process.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Send invite email? → Yes&lt;/strong> sends the invitation to &lt;strong>Contact email&lt;/strong> when the rule runs. Check that the address belongs to the intended partner.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-invite-yes.jpg" alt="Send invite email set to Yes with Partner account beside it.">&lt;/p>
+&lt;p>&lt;em>Yes is selected when you open a new rule.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Send invite email? → No&lt;/strong> reveals &lt;strong>Field to store invite link&lt;/strong>. Select &lt;strong>Invite link&lt;/strong>. Arrange for the authorised person to deliver the link privately to the approved contact.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-invite-no.jpg" alt="Send invite email set to No with Field to store invite link and Partner account visible.">&lt;/p>
+&lt;p>&lt;em>No adds a destination for the link. Treat the link as private.&lt;/em>&lt;/p>
+&lt;p>If you have set up a partner account in advance, select the User picker that holds it under &lt;strong>Partner account&lt;/strong>. Confirm that it identifies the intended partner. See &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Partner profile&lt;/a> for the acceptance process.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Choosing No changes delivery. The rule still generates an invitation link when it runs.&lt;/strong> To inspect the settings without inviting anyone, select &lt;strong>Close&lt;/strong> and leave the rule unapplied. Select &lt;strong>OK&lt;/strong> only when you want to keep the configuration.&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="check-before-sending-again">Check before sending again&lt;/h3>
+&lt;p>If the contact has no email, check the delivery choice first. For &lt;strong>No&lt;/strong>, inspect the selected link field. For &lt;strong>Yes&lt;/strong>, verify the address and check the invitation status with the partner administrator. Confirm the share title and existing invitation before retrying to avoid duplicate invitations.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. Check for a second enabled invitation on the same action before using a copy.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Prior to inviting a partner, create a &lt;strong>shared process instance&lt;/strong> of a process that you intend your partner to use. Give it a unique name for example use the original process name followed by the partners name. If you have a process called &lt;strong>Inspection Checklist&lt;/strong> and your partners name is &lt;strong>Windmill Inspections&lt;/strong>, call your shared process instance &lt;strong>Inspection Checklist - Windmill Inspections&lt;/strong>. This will help you differentiate between your original process and the shared process.&lt;/p>
+&lt;p>Give each share a distinct title. Two suppliers may use the same process design but need different access. Keep the approved share title under the control of the person managing the invitation.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other User rules go to &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Update user property</title><link>https://docs.kianda.com/platform/rules/users/update-user-property/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/update-user-property/</guid><description>
+&lt;p>Review &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Shared processes&lt;/a> and &lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a> with the administrator. Return to &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a> for account lookups and profile settings.&lt;/p></description></item><item><title>Platform: Update user property</title><link>https://docs.kianda.com/platform/rules/users/update-user-property/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/update-user-property/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Update user property&lt;/strong> rule allows you to &lt;strong>change/update&lt;/strong> a profile property of a user within your subscription. When updating a property of a user, you can choose to select between the &lt;strong>current user&lt;/strong> of the form or a user that can be selected from a &lt;strong>user picker&lt;/strong> field. To learn more about a user picker field go to &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>. You can update the following properties of a user:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Phone number&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Partner language&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Partner region&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Custom profile attributes&lt;/strong>, to learn more about profile attributes go to &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Profile attributes&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>&lt;strong>Update user property&lt;/strong> writes a value to a user&amp;rsquo;s profile. Use it when someone deliberately changes their contact details, for example their phone number. If you only want a phone number on a purchase request, use &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a> instead.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule when you need to update a profile &lt;strong>property&lt;/strong> or a profile &lt;strong>attribute&lt;/strong> of a user. Select the &lt;strong>current user&lt;/strong> option to update a property of the user that is &lt;strong>currently&lt;/strong> filling out a form, or create a &lt;strong>user picker&lt;/strong> field to have more &lt;strong>flexibility&lt;/strong> with user selection.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>A requester may supply a temporary number for one delivery or change the number colleagues should use in future. Store a temporary number on the request. Offer a separate &lt;strong>Update my phone&lt;/strong> action for a profile change.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Update user property&lt;/strong> rule, in your process you need to have created at least one or more forms. The update user property rule also requires you to select a &lt;strong>user profile source&lt;/strong>, the source can be the &lt;strong>Current user&lt;/strong> or a &lt;strong>User picker&lt;/strong> field. When selecting the &lt;strong>current user&lt;/strong> option, you will target the &lt;strong>property&lt;/strong> of the user that is &lt;strong>currently&lt;/strong> using the form. When you pick the &lt;strong>user picker field&lt;/strong>, you need to create a &lt;strong>User picker&lt;/strong> field which is used to specify a user when updating a property. For best practices you can create a text box field which will represent the new value of the property you want to update.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>User picker (required)&lt;/strong> - field used to select a user for which you want to update a property. To learn more about user picker field go to &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box (optional)&lt;/strong> - field representing the &lt;strong>new value&lt;/strong> of the property you want to update. To learn more about text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>&lt;strong>Who can run the update?&lt;/strong> The permissions of the person running the rule determine whose profile can change.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Signed-in user&lt;/th>
+&lt;th>Which profile can they update?&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>End user&lt;/td>
+&lt;td>Only their own profile&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Administrator&lt;/td>
+&lt;td>Their own profile or any other user&amp;rsquo;s profile&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Selecting someone in a User picker does not grant permission to update that person. For self-service, choose &lt;strong>Current user&lt;/strong>. Reserve actions that update someone else&amp;rsquo;s profile for administrators.&lt;/p>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with permission to edit it. Use a dedicated test account and record its original phone number so you can restore it.&lt;/p>
+&lt;p>Add a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> called &lt;strong>New phone&lt;/strong> and a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Update my phone&lt;/strong>. Use &lt;strong>Current user&lt;/strong> for this example. You only need a User picker to choose another account.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Check the target before testing.&lt;/strong> A profile change can affect other processes that read the same property. Use a dedicated button. Avoid attaching the action to the process or to fields that may change repeatedly.&lt;/p>
+&lt;/blockquote>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Users&lt;/strong> &amp;gt; &lt;strong>Update user property&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Update user property&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/update-property-edit-rule.jpg" alt="Update user property - edit rule dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>User profile source&lt;/strong> - select which type of source you want to use as the user to update the property for, choose from:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Current user&lt;/strong> - selecting this option will result in targeting the user that is currently using the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>User picker field&lt;/strong> - selecting this option will result in a &lt;strong>Pick a user field&lt;/strong> option appearing allowing you to select a user picker field from your process. This will then specify which user you are targeting when wanting to update a property. See image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/update-propert-user-picker.jpg" alt="Selecting the user picker field option">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Field or text&lt;/strong> - you can select a field within your form or type in text manually to represent the value of the property you want to update.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>User property to update&lt;/strong> - list of profile properties and profile attributes that you want the update. Note that you can create your own profile attributes which also appear in the list, to learn more about profile attributes go to &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Profile attributes&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>You can choose to update more than one property of a user, to do so click on the &lt;img src="https://docs.kianda.com/images/update-propert-plus.jpg" alt="Selecting the user picker field option"> This will result in adding more &lt;strong>Field or text&lt;/strong> and &lt;strong>User property to update&lt;/strong> fields. You can also delete unwanted property selectors by clicking on the red &lt;strong>Bin/Trash&lt;/strong> icon.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/update-property-add-delete.jpg" alt="Add/delete property selector">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Update my phone&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Users &amp;gt; Update user property&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Change my profile phone&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Current user&lt;/strong> under &lt;strong>User profile source&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Field or text&lt;/strong>, select &lt;strong>New phone&lt;/strong>. Under &lt;strong>User property to update&lt;/strong>, select &lt;strong>Phone number&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require a non-empty &lt;strong>New phone&lt;/strong>. Check any other rules on the button before enabling it.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> to keep the rule or &lt;strong>Close&lt;/strong> to discard it.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-update.jpg" alt="Current user and Phone number selected with a fixed demonstration number in Field or text.">&lt;/p>
+&lt;p>&lt;em>Designer also accepts fixed text. A fixed number would be reused each time the action runs. Select the New phone field so each user supplies their own number.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-result-independently">Check the result independently&lt;/h3>
+&lt;p>In an authorised test, enter a different test number, confirm the account and use &lt;strong>Update my phone&lt;/strong> once. Read &lt;strong>Phone number&lt;/strong> back into a separate &lt;strong>Saved phone&lt;/strong> field with &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a> on another button. Check it matches the intended number, then restore and verify the original value.&lt;/p>
+&lt;p>If the saved number is unchanged, check the signed-in user&amp;rsquo;s role and the target account first. Then check the condition, source and property. Seeing the number in &lt;strong>New phone&lt;/strong> only proves it was entered on the form.&lt;/p>
+&lt;h3 id="target-an-account-in-a-picker">Target an account in a picker&lt;/h3>
+&lt;p>For an administrator updating another person&amp;rsquo;s profile, choose &lt;strong>User picker field&lt;/strong>. Under &lt;strong>Pick a user field&lt;/strong>, select a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> set to &lt;strong>Single&lt;/strong>. Require a selection and have the operator confirm the person&amp;rsquo;s identity and new value before updating.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-update-source.jpg" alt="User picker field selected, revealing Pick a user field for the account to update.">&lt;/p>
+&lt;p>&lt;em>The picker identifies the account. Field or text supplies the replacement value.&lt;/em>&lt;/p>
+&lt;p>For example, Avery selects Casey in the picker. If Avery is an end user, Avery cannot change Casey&amp;rsquo;s phone number. If Avery is an administrator, Avery can update Casey&amp;rsquo;s profile. With &lt;strong>Current user&lt;/strong>, the target is Avery in both cases.&lt;/p>
+&lt;p>Use &lt;strong>+&lt;/strong> for another property and give it a separate source field. The bin beside a row removes the mapping. Check the choices in &lt;strong>User property to update&lt;/strong> for your workspace. A property available to Get may be absent from Update.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. Keep copies disabled until you have checked the target account, property and conditions.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>When updating multiple properties at once, create a text box field for each property you want to update. This way you have more control of the value you want to assign to each property. To learn more about text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">Text box control&lt;/a>.&lt;/p>
+&lt;p>If two &lt;a href="https://docs.kianda.com/platform/users-groups/#modify-profile-attributes">profile attributes&lt;/a> have similar names, confirm the correct one with the administrator. Check one mapping at a time before combining them.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other User rules go to &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>Review &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">how to prevent infinite loops&lt;/a> before adding any rule that writes back to &lt;strong>New phone&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/users/">User rules&lt;/a> for the other actions.&lt;/p></description></item></channel></rss>

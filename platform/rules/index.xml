@@ -260,35 +260,56 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>We have briefly introduced each of the five types of &lt;strong>Data rules&lt;/strong>. Click on the links below to find out more about each rule in detail.&lt;/p></description></item><item><title>Platform: User rules</title><link>https://docs.kianda.com/platform/rules/users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>&lt;strong>User rules&lt;/strong> is one of the category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> available in Kianda, that enables user-based operations associated with user &lt;strong>properties&lt;/strong>, for example &lt;strong>updating&lt;/strong> a user property, &lt;strong>retrieving&lt;/strong> a user property and &lt;strong>finding&lt;/strong> a user based on a property. The user rules also allow you to &lt;strong>invite partners&lt;/strong> and &lt;strong>share&lt;/strong> a particular process with them. These rules are very useful when you want to do any property actions on a user like find a user or update a property of a specific user.&lt;/p>
-&lt;p>Take an example of a &lt;strong>Look up user by property&lt;/strong> rule. Implementing this rule will allow you to store a user in a &lt;strong>User picker&lt;/strong> field by providing a property of a user, for example user role or email address. See image below when a location is being chosen, a trainer is found that is assigned to the location:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/lookup-user-location.jpg" alt="User rules">&lt;/p>
-&lt;p>In this example the &lt;strong>Location of training&lt;/strong> is a &lt;strong>List&lt;/strong> control is connected to a &lt;strong>SQL Server connector&lt;/strong>. The Display field, Value field and Sort by of the List control is set to &lt;strong>Location&lt;/strong>. With the list control set up that way, we are provided with a list based on our Location column in the database. For more information on how to create a List control and set its datasource go to &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List control&lt;/a>. See image below to see how the &lt;strong>Location of training&lt;/strong> field is set up:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/users-list-control-example.jpg" alt="User rules">&lt;/p>
-&lt;p>With all of our users, we have set up a &lt;strong>Location property&lt;/strong> and each user is assigned a different locations based on where they operate and provide training. The &lt;strong>lookup user by property&lt;/strong> is set to &lt;strong>Location&lt;/strong> which we provide to the rule by selecting our &lt;strong>Location of training&lt;/strong> field. The outcome of this combination will set our &lt;strong>Trainer&lt;/strong> field with the user that the &lt;strong>Location property&lt;/strong> matches the value specified in the &lt;strong>Location of training&lt;/strong> field. To learn more about how to create your own user properties and attributes go to &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Modifying profile attributes&lt;/a>. See image below of the Lookup user by property rule:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/users-lookup.jpg" alt="User rules">&lt;/p>
-&lt;p>For example when a user selects &lt;strong>Galway&lt;/strong> from the &lt;strong>Location of training&lt;/strong>, the lookup rule will search for a user that has the location property set to Galway and the result is &lt;strong>Mark Lycette&lt;/strong>. See image below to see the SQL database and that Mark Lycette matches with the Galway location.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/lookup-user-db.jpg" alt="User rules">&lt;/p>
+&lt;p>A buyer knows a reviewer&amp;rsquo;s email address. The purchase request needs a &lt;strong>User picker&lt;/strong> to identify the reviewer and a &lt;strong>Text box&lt;/strong> to print their name. Use &lt;strong>Lookup user by property&lt;/strong> to find the account, then &lt;strong>Get user property&lt;/strong> to copy its display name.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What do you need to do?&lt;/th>
+&lt;th>Choose under &lt;strong>Users&lt;/strong>&lt;/th>
+&lt;th>Where does the result go?&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Find an account from an email address&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a>&lt;/td>
+&lt;td>A User picker on the form&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Show a profile value for someone you already know&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a>&lt;/td>
+&lt;td>A form field, such as &lt;strong>Requested by&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change a phone number on an account&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/update-user-property/">Update user property&lt;/a>&lt;/td>
+&lt;td>Your own profile, or any user&amp;rsquo;s profile if you are an administrator&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Invite a supplier to a shared process&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/invite-partner/">Invite partner&lt;/a>&lt;/td>
+&lt;td>An invitation email or a link stored in a field&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-direction.svg" alt="Get copies Display Name from a profile to Requested by on the form. Update writes New phone from the form to Phone number on a profile.">&lt;/p>
+&lt;p>&lt;em>Illustration of the two directions. If you only need a name on a document, choose Get.&lt;/em>&lt;/p>
 &lt;h2 id="getting-started-with-user-rules">Getting started with User rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong> the User rules are found in the left-hand pane when you click on &lt;strong>Users&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-rules-intro.jpg" alt="User rules">&lt;/p>
-&lt;p>There are four types of User rules as follows:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Get user property&lt;/strong> - this rule allows you to retrieve user profile properties like email, department and so on for a current user, or a user defined via a user picker field, and map these properties for use in form logic.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Lookup user by property&lt;/strong> - this rule allows you to find users, groups or partner accounts based on input filters.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Invite partner&lt;/strong> - this rule sends an invitation to a contact in a partner organization for them to access a shared process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Update user property&lt;/strong> - this rule allows you to update user profile properties, for example if a user moves department, where the update happens in a dynamic way.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> as an administrator or a user with &lt;strong>Design business process&lt;/strong> access. Select the form, field or process that should trigger the action. For the examples, select a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> on the form and open &lt;strong>Add a rule &amp;gt; Users&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/user-rule-menu.jpg" alt="Users menu showing Get user property, Lookup user by property, Invite partner and Update user property.">&lt;/p>
+&lt;p>&lt;em>Designer lists the read action as Get user property.&lt;/em>&lt;/p>
+&lt;p>Choose &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#what-runs-first">when the rule runs&lt;/a>. A process rule runs on load, a form rule on submission, a field rule when its value changes and a button rule when clicked. Use a separate button for a profile change or invitation so someone can check the details first.&lt;/p>
+&lt;h3 id="find-a-reviewer-for-a-purchase">Find a reviewer for a purchase&lt;/h3>
+&lt;ol>
+&lt;li>Add a &lt;strong>Reviewer email&lt;/strong> Text box and a &lt;strong>Reviewer&lt;/strong> &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> set to &lt;strong>Single&lt;/strong>. Use &lt;strong>Lookup user by property&lt;/strong> to find one person by &lt;strong>Email&lt;/strong>.&lt;/li>
+&lt;li>Check the account in &lt;strong>Reviewer&lt;/strong>. If the email matches no account, the lookup clears the picker. Once you have a match, use &lt;strong>Get user property&lt;/strong> with that picker as the source. Copy &lt;strong>Display Name&lt;/strong> into a separate &lt;strong>Reviewer name&lt;/strong> Text box.&lt;/li>
+&lt;li>To give that person the next form, configure &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> with the picker. A name in a Text box cannot assign the form.&lt;/li>
+&lt;/ol>
+&lt;blockquote>
+&lt;p>&lt;strong>Prevent infinite loops.&lt;/strong> Changing a field can run rules attached to it. Keep the lookup input separate from the results. If a rule on the result writes back to the input, the two rules can keep triggering each other. Kianda does not prevent this automatically. Check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">rule chain&lt;/a> before testing.&lt;/p>
+&lt;/blockquote>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: File management rules</title><link>https://docs.kianda.com/platform/rules/files/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/</guid><description>
+&lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a> if you have an email address. Go straight to &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a> if the reviewer is already selected.&lt;/p></description></item><item><title>Platform: File management rules</title><link>https://docs.kianda.com/platform/rules/files/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/</guid><description>
 &lt;p>Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether &lt;strong>anyone who receives the link&lt;/strong> may see it.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/file-rule-selection.svg" alt="A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link.">&lt;/p>
 &lt;p>&lt;em>Choose the rule by the result you need. Only the last example creates a link for use without signing in.&lt;/em>&lt;/p>
