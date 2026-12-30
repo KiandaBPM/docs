@@ -17,7 +17,7 @@ Open a test process in **Administration** > **Designer** with **Administrator** 
 | What do you want to do? | Choose |
 | --- | --- |
 | Clear a field, copy a value or calculate one with an [expression](/platform/rules/general/expression-builder/) | [Set form field](/platform/rules/data/set-form-field/) |
-| Select a subform as the target | [Set subform field](#set-subform-field) |
+| Update a field on a linked child record | [Set subform field](/platform/rules/data/set-subform-field/) |
 | Read one record into fields or many records into a table | [Find items](/platform/rules/data/find-items/) |
 | Add a record to a connected source | [Create item](/platform/rules/data/create-item/) |
 | Change mapped values on an existing record | [Update item](/platform/rules/data/update-item/) |
@@ -58,11 +58,7 @@ For several matches, try a list of cities in SharePoint. Filter by the selected 
 
 ### Set subform field
 
-Choose **Add a rule** > **Data** > **Set subform field**. Under **Select a sub-form field**, choose the subform on your form. For a text box such as **Payment terms** on the request itself, use [Set form field](/platform/rules/data/set-form-field/) instead.
-
-![Set subform field dialog with the Select a sub-form field picker under Action](/images/rule-guide-subform.jpg)
-
-*Select the subform in the Action section.*
+A subcontractor's certificate has its own record. The [Sub-Form control](/platform/controls/layout/subform/) displays it in a pre-qualification questionnaire. When an approver accepts the evidence, use [Set subform field](/platform/rules/data/set-subform-field/) to mark the certificate as verified. Use [Set form field](/platform/rules/data/set-form-field/) for a value on the questionnaire itself.
 
 ### Before writing to a data source
 

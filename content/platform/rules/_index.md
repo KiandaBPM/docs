@@ -78,7 +78,7 @@ Use your browser's Find command to search for a rule by name. The 61 actions bel
 
 **[Data](/platform/rules/data/)**
 
-[Set form field](/platform/rules/data/set-form-field/) · [Set subform field](/platform/rules/data/#set-subform-field) · [Find items](/platform/rules/data/find-items/) · [Create item](/platform/rules/data/create-item/) · [Update item](/platform/rules/data/update-item/) · [Delete item](/platform/rules/data/delete-item/)
+[Set form field](/platform/rules/data/set-form-field/) · [Set subform field](/platform/rules/data/set-subform-field/) · [Find items](/platform/rules/data/find-items/) · [Create item](/platform/rules/data/create-item/) · [Update item](/platform/rules/data/update-item/) · [Delete item](/platform/rules/data/delete-item/)
 
 **[Users](/platform/rules/users/)**
 

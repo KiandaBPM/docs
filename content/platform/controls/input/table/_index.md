@@ -14,6 +14,8 @@ Use a **Table** when the same questions apply to each item on a form. In this ex
 
 *Illustrated example. Check the line and the request total after an edit and after removing a row.* [Replay the GIF](/images/table-purchase-example.gif) · [View the still](/images/table-purchase-example-still.png)
 
+If each row needs its own record, see [Use a Sub-Form in a table](/platform/controls/layout/subform/#use-a-sub-form-in-a-table). For example, each certificate in a subcontractor questionnaire can have its own expiry date and verification status in a separate process.
+
 ## How to get started
 
 Open a test process in **Administration > Designer** with **Administrator** or **Design business process** access. Use an isolated copy with external actions and notifications disabled.

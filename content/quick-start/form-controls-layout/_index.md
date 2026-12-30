@@ -47,17 +47,18 @@ In Kianda, controls are the building blocks of your forms. They allow you to cap
 
 Controls are grouped into four main categories: Input, Layout, Actions, and Custom. Each category serves a distinct purpose, helping you create interactive and responsive forms tailored to your business needs. The table below lists the controls available under each category.
 
-| **Input Controls**                                    | **Layout Controls** | **Action Controls** | **Custom Controls**                                          |
-| ----------------------------------------------------- | ------------------- | ------------------- | ------------------------------------------------------------ |
-| Text Box                                              | Panel               | Button              | Custom controls created using HTML, Handlebars, and JavaScript |
-| List (Dropdown, Radio Button, Multi-select, Checkbox) | Dialog Box          | Link                |                                                              |
-| Number                                                | Rich Text           |                     |                                                              |
-| Date                                                  | Field Group         |                     |                                                              |
-| File                                                  |                     |                     |                                                              |
-| Table                                                 |                     |                     |                                                              |
-| User Picker                                           |                     |                     |                                                              |
-| Toggle                                                |                     |                     |                                                              |
-| Signature Pad                                         |                     |                     |                                                              |
+| Input | Layout | Actions | Custom |
+| --- | --- | --- | --- |
+| Text box | Panel | Button | Controls created with HTML, Handlebars and JavaScript |
+| List (dropdown, radio buttons, multi-select or checkboxes) | Dialog | Link | |
+| Number | Richtext | Image | |
+| Date | Field group | Signature | |
+| File | [Sub-Form](/platform/controls/layout/subform/) | | |
+| Table | | | |
+| User picker | | | |
+| Toggle | | | |
+
+For example, use a **Table** for repeated purchase lines. If each entry needs to be a separate record, such as a certificate that a reviewer can verify, see the [Sub-Form example](/platform/controls/layout/subform/).
 
 ## 4. Adding Controls to a Form
 

@@ -6,8 +6,7 @@ typora-root-url: ..\..\..\static
 description: "Intro to form controls and their options"
 ---
 
-**Controls** (commonly called **fields**) are predefined field widgets that allow you to add specific elements to your forms and processes, such as lists, text boxes, buttons and tables. There are 16 types of controls (fields) you can add to a form - see the controls list below for details.
-
+**Controls** are the fields you add to a form in Designer. Use **Input** to collect values, **Layout** to organise the form or display linked records and **Actions** to give users buttons, links, images and signatures.
 
 | Category | Field Name   | Purpose                                                                                                                    |
 |----------|--------------|----------------------------------------------------------------------------------------------------------------------------|
@@ -23,6 +22,7 @@ description: "Intro to form controls and their options"
 |          | Dialog        | Creates a pop-up dialog box prompting users for information.                                                               |
 |          | Richtext      | Creates text with formats, images, and links that can be displayed in forms.                                               |
 |          | Field group   | Mirrors a group of fields already created, allowing for easier form linking and reuse by process designers.                |
+|          | [Sub-Form](/platform/controls/layout/subform/) | Displays an independent child record in the parent, such as a certificate in a subcontractor questionnaire. |
 | **Actions** | Button        | Creates custom buttons with various display/control options, including security settings for specific users.               |
 |          | Link          | Creates a hyperlink for users to click, with options to open in a new or the same tab.                                     |
 |          | Image         | Allows images to be added to forms.                                                                                        |
@@ -40,9 +40,9 @@ If you go to **Administration** > **Designer** and click on an existing process 
 
 There are three categories of controls (fields):
 
-1. **Input** - There are eight types of Input fields. These include the most commonly used data fields such as text box, user picker, date field, table, checkbox, drop-down and number field. See [Input](/platform/controls/input/) for more information. 
-2. **Layout** - There are four Layout fields that serve the purpose of perfecting the layout of your form. They include responsive panels, dialog box, field groups and rich text fields - see [Layout](/platform/controls/layout/) for more information.
-3. **Action** - There are four Action fields that allow user interface actions like buttons, links or even signature components - see [Actions](/platform/controls/actions/) for more information.
+1. [Input](/platform/controls/input/) includes **Table** for repeated entries such as purchase lines.
+2. [Layout](/platform/controls/layout/) includes [Sub-Form](/platform/controls/layout/subform/) for records that also need to exist independently. A table can use a separate child record for each row.
+3. [Actions](/platform/controls/actions/) includes **Button** for actions such as submitting a form.
 
 If you develop custom fields, they will be available to form designers under a fourth category of controls called **Custom**.
 
