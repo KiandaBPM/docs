@@ -3,133 +3,78 @@ title: "Toggle control"
 weight: 7
 ---
 
-**Toggle fields** (controls) can be used in a form to record a decision, confirm that an action has been taken or an item has been received, or to record a yes/no type answer. They can be used as either a toggle or as a checkbox - for example, Toggle fields could be used to create a series of checkboxes in an Onboarding Form to record whether a new employee has received required training, been assigned an employee number and so on. 
+Use a **Toggle** for an option with two states, such as **Delivery required**. This example keeps the **Delivery address** visible and makes it required when the buyer selects delivery. Clearing the checkbox makes the address optional again.
 
-Rules can be applied to **Toggle fields** to make your form more dynamic. One such rule, the **Show, hide or disable rule** can be applied to a Toggle field to have the effect of showing or hiding remaining options/sections in the form dependent on whether the toggle/checkbox is selected or not. 
-
-For example, in a Training Request form, a Toggle field could be used to record a manager's decision to either approve or reject an employee's training request - by applying the **Show, hide or disable** rule to this field, a different last section of the form will display based on the manager's decision. If the manager select's to approve the training, a sign-off button then appears; if the manager reject's the request, a 'Reason' text box appears for them to insert their feedback. To learn more about applying rules to fields, see [Rules](/platform/rules/) and [Expression builder](/platform/rules/general/expression-builder). To find out more about this specific rule, go to [Show, hide or disable](/platform/rules/workflow/hide-or-disable).
-
-
+For a decision that needs an explicit answer, such as **Approved** or **Rejected**, use a required [List](/platform/controls/input/list/) with no initial choice. An untouched checkbox can look the same as a deliberate “No”.
 
 ## How to get started
 
-1. To add a **Toggle field** to a form, first open the relevant process. 
+Open a test process in **Administration > Designer** as an **Administrator** or a user with **Design business process** access. Select the purchase form or the panel where you want the option.
 
-2. Then select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible). If you want to add the Toggle field to a panel within your form, first select the panel by clicking on it and then add the **Toggle field**.
+1. Choose **Controls > Input > Toggle**. In the **New field - Toggle** dialog, enter **Delivery required** as the **Title** and check **Name (Unique)**.
+2. In **Help text**, enter `Select this if the supplier must deliver the order.` The question mark beside the field title opens the hint.
+3. Set **Value when enabled** to `Yes` and **Value when disabled** to `No`. These are the values for the selected and unselected states.
+4. Under **Display mode**, choose **Checkbox**. Set **Label position** to **Right** and click **OK**. Choose **Toggle button** instead if you prefer a switch.
 
-3. Insert the new **Toggle field** by clicking on **Controls** in the left-hand pane to expand the Controls menu, then select **Input** to view the range of Input controls and click on **Toggle**. 
+![Toggle settings with Yes and No as the two values, Checkbox selected and Label position set to Right.](/images/toggle-delivery-required.jpg)
 
-   ![Insert toggle field](/images/toggle-insert.jpg)
+*Choosing **Checkbox** reveals **Label position**. The **Enabled** property in the right pane controls whether the buyer can change the field.*
 
-4. A **New field - Toggle** dialog box will open with a range of options you can choose from for your new Toggle field.
+### Require an address for delivery
 
-  
+1. On the same form, add a [Text box](/platform/controls/input/textbox/) called **Delivery address**. Choose **Multiple lines of text**. Leave **Visible** and **Enabled** on and **Required** off.
+2. Select **Delivery required** and choose **Add a rule > Workflow > [Make required](/platform/rules/workflow/make-required/)**. Name the rule **Require address for delivery**.
+3. Under **Edit conditions**, select **Add a conditions group**. Choose **Delivery required** and set the condition to match its selected value, `Yes` in this example. Check the condition summary and confirm.
+4. Under **Action**, select **Delivery address** and choose **Required**.
+5. Choose **Add otherwise action**. If the section is empty, choose **Add**. Target **Delivery address** again and select **Not Required**. Confirm with **OK** and save the design.
 
-  ![New toggle field dialog box](/images/toggle-dialog2.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/toggle-delivery-example.gif">
+  <img src="/images/toggle-delivery-example-still.png" alt="Delivery address is optional when the box is clear, required when selected and optional again when cleared." style="max-width:100%;height:auto">
+</picture>
 
-  
+*Illustrated example. Watch the requirement on the address change in both directions.* [Replay the GIF](/images/toggle-delivery-example.gif) · [View the still](/images/toggle-delivery-example-still.png)
 
-5. **Title** - You can change the name of the Toggle field from the default title **Toggle 1**. 
+Set both outcomes explicitly. **Toggle Required** reverses the current setting each time the rule runs. A repeated check of the same delivery choice should leave the requirement unchanged.
 
-6. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
+### Test both directions
 
-7. **Help text** - You can insert text to explain to the form user what selecting the toggle/checkbox means. If you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted. In this example, the Toggle field is titled 'Approve Training' and has associated help text:
+Use **Run** in an isolated test process with notifications and external actions disabled. A preview submission can create a real record.
 
-   ![Toggle field help text icon](/images/toggle-approve-training.jpg)
+| Check | Expected result for this setup |
+| --- | --- |
+| Open a new request | Check the initial choice. If the box is clear, **Delivery address** should be optional. |
+| Select **Delivery required** | An asterisk should appear beside **Delivery address**. With validation enabled, an empty required address should prevent submission. |
+| Clear the checkbox | The address should remain visible and lose its asterisk. |
+| Select delivery again | The address should become required again. |
+| Reopen a saved test request | Check that the requirement matches the saved choice before touching the checkbox. |
 
-   ![List field help text example](/images/toggle-helptext-example.jpg)
+If the asterisk never appears, check the rule is attached to **Delivery required**, then compare its condition with **Value when enabled**. If the asterisk remains after clearing, check the **Not Required** action and any other rules that target the address.
 
-8. **Custom CSS class name** - You can type the name of a CSS class to allow the Toggle to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
-
-9. **Value when enabled** - You can set the value for when the user selects the toggle/checkbox. For example, the value when it is selected could be 'Yes'.
-
-10. **Value when disabled** - You can set the value for when the user does *not* select the toggle/checkbox. For example, the value when it is not selected could be 'No'.
-
-11. **Display mode** - You can choose to have the Toggle field display as either a **Toggle button** ![Toggle button icon](/images/toggle-icon.jpg) or **Checkbox** ![Checkbox icon](/images/toggle-checkbox-icon.jpg).
-
-12. Once you complete the **New field - Toggle** dialog box and click **OK** button, a new **Toggle field** is added to your form, with the name you inserted as the **Title** in the dialog box (by default, the title is **Toggle 1** unless you change it).
-
-
-If we take the example of the Training Request form we already discussed, with a Toggle field called 'Approve Training Request' that is formatted to be a checkbox, the Toggle field could look like this when a user views it on their mobile phone:
-
-![Toggle field example on a mobile phone](/images/toggle-example-mobile.jpg)
-
-To check how your form or field will look like on a mobile, view it in **Mobile preview** by clicking the **Preview** button ![Preview](/images/preview.png)(play icon) after first saving your changes.
-
-
+If the saved choice and requirement differ on reopening, check your [process load rules](/platform/rules/workflow/make-required/). A change rule alone may leave the initial state unchecked.
 
 ### How to edit, move and delete Toggle fields
 
-As we go through the options available for editing a Toggle field, we will keep in mind the example of the 'Approve Training Request' Toggle field in our Training Request form. 
-
 #### How to edit a Toggle field
 
-To edit a **Toggle field**:
+Select the field and click the pencil. Check the title, both values and the display mode. If you change a value, review [conditions](/platform/rules/general/conditions/) that compare it. Use **Custom CSS class name** for a style defined in [Global CSS](/low-code/global-css/). Click **OK** to confirm.
 
-1. Select the field (by either clicking on the field title or on the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
+To show or hide a delivery panel, use [Hide or disable](/platform/rules/workflow/hide-or-disable/) with **Show** and **Hide** actions. Decide separately whether the address must be completed and whether an existing address should be kept. Use **Hide and clear** only if you intend to discard its contents.
 
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
-
-   ![Select toggle field to edit](/images/toggle-edit.jpg)
-
-   The **Edit field - Toggle** dialog box will open, enabling you to choose from the same range of options as appear in the **New field - Toggle** dialog box (as already discussed in [How to get started](/platform/controls/input/toggle#how-to-get-started)).
-
-   ![Edit toggle field dialog box](/images/toggle-example-dialog2.jpg)
-
-3. You can make any changes you wish in this dialog box and then click **OK** to confirm. 
-
-You can apply rules to a **Toggle field** to make it more dynamic so that, for example, it generates information that is automatically inserted into another field. 
-
-For example, you could apply a '**Set date**' rule to your ''**Order Received**' toggle field so that it generates a date to be displayed in a '**Date received**' field when **Order received** is selected by the user - this will mean that when the user selects the Order Received toggle field, this automatically generates a date stamp for when the order was received:
-
-![Toggle example date rule](/images/toggle-rule-date.jpg)
-
-To learn more about applying rules to fields, see [Rules](/platform/rules/) and [Expression builder](/platform/rules/general/expression-builder). To find out more about the specific rule added in our example - where a date is automatically populated in another field - go to [Set form field](/platform/rules/data/set-form-field).
+To record a separate **Date received**, add a [Date](/platform/controls/input/date/) field and configure a [Set form field](/platform/rules/data/set-form-field/) rule. Decide whether selecting **Order received** a second time should replace the original date. Test that case before relying on the date as a receipt record.
 
 #### How to move a Toggle field
 
-To move a **Toggle field**:
-
-1. Simply select the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png).
-2. Drag and drop the field wherever you want to move it to within your form.
-
-![Toggle field drag handle](/images/toggle-move.jpg)
+Drag the handle to reposition the field. Keep the delivery choice beside the address it controls.
 
 #### How to delete a Toggle field
 
-To delete a **Toggle field** from your form:
-
-1. Select the field (by either clicking on the field's name or its **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png). 
-3. Click on **OK** to confirm.
-
+Update rules and conditions that use the choice first. Select the field, click the bin and confirm **OK**.
 
 ### How to edit Toggle field properties
 
-To view or edit the field properties associated with a **Toggle field**, select the field (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
-
-![Toggle field properties](/images/toggle-field-properties.jpg)
-
-For example, the **Field Properties** associated with a **Toggle field** titled 'Approve Training Request' are shown here and include:
-
-- **Field type** - The type of field, in this case a **Toggle** field.
-
-- **Title** - The Title of the field, in this case 'Approve Training Request'.
-
-- **Show title** - If this is selected, the Toggle field title will be shown in the form.
-
-- **Required** - If this is selected, the Toggle field will be a mandatory field that users must complete (denoted by a red asterix next to the field title).
-
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-
-- **Visible** - If this is selected, the Toggle field will be visible in the form.
-
-- **Layout** - The width of the blue bar can be adjusted to change the width of the Toggle field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
-
-
+Select the Toggle to open [Field properties](/platform/controls/properties/#field-properties). Check **Show title**, **Enabled** and **Visible**. Leave **Required** off on **Delivery required** for this example so collection remains an option. Expand **Layout** and check the label and address together on a phone.
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
+Choose **Save** in Designer. Use the version button at the top right to open **Design Version History**. See [Manage process versions](/how-to/manage-process-versions/).

@@ -5,156 +5,103 @@ weight: 4
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**Number controls** (fields) can be inserted in a form if you want form users to insert a numerical value. Number fields can be formatted to be integers (whole numbers), currency or percentages. 
-
-For example, in a Purchase Order Request form, you may want to use Number fields to allow the user to insert the number, unit price and total cost of items being ordered and you may apply rules to some of those fields so that they perform calculations or pull values from other fields or forms. Go to [Rules](/platform/rules/) and [Expression builder](/platform/rules/general/expression-builder) for more information on how you make your forms dynamic.
+Use **Number** for values you calculate with, such as a quantity or a price. For a code such as `0042`, use a [Text box](/platform/controls/input/textbox/) to keep the leading zeros.
 
 ## How to get started
 
-1. To add a **Number field** to a form, first open the relevant process. 
+Open a test process in **Administration > Designer** as an **Administrator** or a user with **Design business process** access.
 
-2. Then select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible). 
+1. Select the form, panel or table where the number belongs. Choose **Controls > Input > Number**.
+2. Select the field and click the pencil. Enter **Unit price** as the **Title** and check **Name (Unique)**. The purchase example uses `unitPrice`.
+3. Choose **Default** under **Display format** and set **Decimal places** to `2`. Click **OK**. In **Field properties**, select **Required** if every item needs a price.
 
-3. Click on **Controls** in the left-hand pane to expand the Controls menu.
+![The Number editor shows Default format, the up and down arrows enabled, native mobile input off and Decimal places set to 2.](/images/number-unit-price.jpg)
 
-4. Select **Input** to view the range of Input controls and click on **Number**. 
+*Set the precision explicitly. Enter a price such as 19.95 and check it again after leaving the field.*
 
-   A number field will be added to your form with the default title of ''**Number 1**'' and a pop-up message will say 'Field added'.
+### Choose a display format
 
-   ![Number field added](/images/number-field-added.jpg)
+| Format | Example | What to check |
+| --- | --- | --- |
+| **Default** | Unit price of 19.95 | Set **Decimal places** to `2`. Try a value with a third decimal place and check the value used in the calculation. |
+| **Integer** | Qty of 3 | Test a fractional entry. For purchases that require positive quantities, also check zero and negative values. |
+| **Currency** | Estimated cost in euros | Select **Currency format**. With **Euro**, choose the **Country format** used by the intended readers. |
+| **Percentage** | Discount rate | Enter a known rate, reopen the request and verify the calculated discount before using it in a total. |
 
-   
+![Currency selected with Euro and the Ireland country format. Other currency options include US Dollar, Australian Dollar, Japanese Yen, Pound Sterling and Canadian Dollar.](/images/number-euro-options.jpg)
 
-   By default, the new **Number field** will have up and down arrow buttons ![Up and down arrows](/images/up-down-arrows.jpg) at the right that users can click to increase or decrease the number in the field and will show any numbers entered to two decimal places. These settings can be amended by editing the field. 
+*For Euro, the editor offers **Ireland**, **Portugal** and **France**. Check decimal and thousands separators with an amount such as ten thousand euros.*
 
-   In the example shown here, a new Number field has been added to form called 'Training Request'. This new Number field could be edited to rename it 'Cost of Training Course' and could be formatted as currency (Euro) so that users could insert the cost of the training course they want to take.
+### Calculate a line from quantity and price
 
-   
+Use the [Purchase lines table](/platform/controls/input/table/#build-the-purchase-columns) with **Qty** set to **Integer**, **Unit price** set to two decimal places and **Line total** disabled for manual entry.
 
+A field’s **Expression** can supply an initial value. For a calculation that must refresh when the buyer edits either input, add a **Set form field** rule to **Qty** and another to **Unit price**. Both write to the current row’s **Line total**. Follow [Calculate the edited row](/platform/controls/input/table/#calculate-the-edited-row) for the expression and targets.
+
+Try `3 × 19.95`. The result should be `59.85`. Change only the price to `20.00` and check for `60.00`. If the quantity triggers a change but the price does not, inspect the rule on **Unit price**.
+
+### Check every purchase line
+
+A €900 item and two items priced at −€5 still give a positive total of €890. A check on the whole purchase would miss the negative price. This example requires a positive whole quantity and a price of at least €0.01. Adapt the limits if your process allows credits or free items.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/number-line-check-example.gif">
+  <img src="/images/number-line-check-example-still.png" alt="With a €900 first row, a second row of 2 times minus €5 or 0 times €0.01 needs one correction. Two items at €0.01 clear the correction." style="max-width:100%;height:auto">
+</picture>
+
+*Illustrated example. A positive request total can include a line that needs correction.* [Replay the GIF](/images/number-line-check-example.gif) · [View the still](/images/number-line-check-example-still.png)
+
+**Mark each row that needs attention**
+
+1. In **Purchase lines**, add a Number column called **Invalid line** with the name `invalidLine`. Choose **Integer** and clear **Enabled**. Leave it visible while testing.
+2. In the field’s **Expression**, use the ellipsis to open the [Expression builder](/platform/rules/general/expression-builder/) and enter the following check. Use the actual names of the two row fields.
+
+`(Number([qty]) >= 1 && Number.isInteger(Number([qty])) && Number([unitPrice]) >= 0.01) ? 0 : 1`
+
+3. Open the **Set form field** rule on **Qty**. Keep the **Line total** mapping. Choose **Add mapping**, target **row1 > Invalid line** and use the same check in **Value or expression**.
+4. Repeat on **Unit price**. Each invalid row contributes `1`, even when both entries are wrong. A valid row contributes `0`.
+
+![Field value mapping shows row1 Line total and row1 Invalid line as the two targets on Qty.](/images/table-qty-mappings.jpg)
+
+*Use both mappings on both inputs. The editor shows only the start of each expression. Open the ellipsis to check the full text.*
+
+**Count corrections and block an invalid request**
+
+1. Outside the table, add an **Integer** Number called **Lines needing correction**. Clear **Enabled**.
+2. On **Purchase lines**, add [Aggregate table](/platform/rules/tables/aggregate-table/). Name the rule **Count invalid lines**. Choose **Sum** for **Invalid line**, set **Result field** to **Lines needing correction** and select **Auto update result?**. **Count** would count rows, including valid ones.
+3. [Copy the rule to the calculated column](/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes). For this rule, choose **row1 > Invalid line**.
+4. Select **Submit** and check **Perform validation**. Choose **Add a rule > Form actions > [Validate input](/platform/rules/form-actions/validate-input/)**. Under **Edit conditions**, set **Lines needing correction Greater than 0**. Enter `Check each line. Enter a quantity of at least 1 and a unit price of at least €0.01.` as the error message.
+
+When that condition applies, validation stops execution before normal rules, saving or closing. Keep a [separate empty-table check](/platform/controls/input/table/#check-empty-tables-and-incomplete-rows). A table with no rows has no row to flag.
+
+### Test the second row
+
+Use an isolated test process with external actions disabled. Start with one item at €900. Fill in both descriptions and change only the second row.
+
+| Second row | Request total | Lines needing correction |
+| --- | ---: | ---: |
+| 2 × −€5 | €890.00 | 1 |
+| 0 × €0.01 | €900.00 | 1 |
+| 2 × €0.01 | €900.02 | 0 |
+
+If the count stays unchanged, check both input mappings and the rule on **Invalid line**. Once the tests pass, clear **Visible** on **Invalid line** to hide the helper column. Recheck the count with the column hidden. Submitting from **Run** can create a real record.
 
 ### How to edit, move and delete Number fields
 
-To edit a **Number field**:
+Use the pencil to edit **Title**, **Name (Unique)** and the format. **Placeholder** shows a hint in an empty field. **Help text** appears through the question mark beside the title. Use **Custom CSS class name** for a style defined in [Global CSS](/low-code/global-css/).
 
-1. Select the field (by either clicking on the field title or on the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png). 
+Set **Show number up / down arrows** to suit the input. If you select **Enable native number input on mobile**, check decimal entry on the intended device.
 
-	![Select number field to edit](/images/number-field-edit2.jpg)
-
-	The **Edit field - Number** dialog box will open, enabling you to choose from a range of options:
-
-	![Edit number field dialog box](/images/number-edit-dialog2.jpg)
-
-	
-
-3. **Title** - you can change the title of the Number field from the default '**Number 1**'.
-
-4. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
-
-5. **Help text** - you can insert text to help the form user to complete the Number field. If you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
-
-   ![File upload help text example](/images/number-help-text.jpg)
-
-6. **Custom CSS class name** - You can type the name of a CSS class to allow the Number to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
-
-7. **Display format** - you can choose whether the number inserted by the user is formatted to be an integer (whole number), currency or a percentage. 
-
-   If you select **Currency** as the Display format, a new option will appear - **Currency format** - where you can select the currency you want to use.
-
-   ![Number field currency options](/images/number-currency.jpg)
-
-   If you select **Euro** as the Currency format, a new format option called **Country format** appears to the right. This is a drop-down list from which you can choose from three different ways that Euro amounts can be displayed: 
-
-   ![Euro format options](/images/number-euro-format.jpg)
-
-   If you choose **Ireland** as the Country format, Euro amounts will be displayed like this:
-
-   ![Euro Ireland currency format](/images/number-euro-Ireland.jpg)
-
-   If you choose **Portugal** as the Country format, Euro amounts will be displayed like this:
-
-   ![Euro Portugal currency format](/images/number-euro-portugal.jpg)
-
-   If you choose **France** as the Country format, Euro amounts will be displayed like this:
-
-   ![Euro France currency format](/images/number-euro-france.jpg)
-
-
-
-8. **Show number up/down arrows** - you can choose whether or not you want the Number field to have up/down arrow buttons ![Up and down arrows](/images/up-down-arrows.jpg) that enable the user to increase or decrease the number in the field.
-
-9. **Enable native number input on mobile** - you can select this to enable native number input when a user is completing the Number field on their mobile phone.
-
-10. **Decimal places** - you can insert the number of decimal places you want the figure in the Number field to have.
-
-11. **Placeholder** - you can insert placeholder text to appear in the Number field to assist the user. For example, this Number field titled 'Salary' has placeholder text:
-
-    ![Number field with placeholder text](/images/number-placeholder.jpg)
-
-12. **Expression** - you can add an expression to your Number field if, for example, you want the field to contain a calculation based on another field or want it to pull values from other fields. To add an expression, click on the expression button (ellipsis) ![Expression button ellipsis](/images/ellipsis.png) to open the **Expression builder** dialog box - here you can add expressions to perform math operations and various other actions. 
-
-    For example, let's say you have a Number field called 'Salary' where the user inputs their salary and another Number field called 'Bonus' which you want to be automatically populated with a figure that is 20% of the 'Salary' figure. To do this, you add an Expression to the 'Bonus' field:
-
-    ![Expression builder](/images/number-expression-example.jpg)
-
-    Now when a user completes the 'Salary' field, the Bonus field automatically populates with a figure that is 20% of their salary:
-
-    ![Number expression example](/images/number-expression-example2.jpg)
-
-    To learn more about applying rules and expressions to Number fields, go to [Rules](/platform/rules/) and [Expression builder](/platform/rules/general/expression-builder).
-
-
-
-13. Make whatever changes you want in this **Edit field - Number** dialog box and then click **OK** to confirm. 
-
-    
-
-
-To move a **Number field**:
-
-1. Select the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png).
-2. Drag and drop the field wherever you want to move it to within your form.
-
-![Date field drag handle](/images/number-move.jpg)
-
-To delete a **Number field** from your form:
-
-1. Select the field (by either clicking on the field's name or its **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png). 
-3. Click on **OK** to confirm.
+Drag the handle to reposition a field. In a table, use the column arrows. Before clicking the bin and confirming **OK**, check for expressions and rules that refer to the number.
 
 ### How to edit Number field properties
 
-To view or edit the field properties associated with a **Number field**, select the field (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
-
-![Field properties](/images/number-properties.jpg)
-
-For example, the **Field Properties** associated with a **Number field** titled 'Salary' are shown here and include:
-
-- **Field type** - The type of field, in this case a **Number** field.
-- **Title** - The Title of the field, in this case 'Salary'.
-- **Show title** - If this is selected, the Number field title will be shown in the form.
-- **Required** - If this is selected, the Number field will be mandatory for the form user.
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-- **Visible** - If this is selected, the Number field will be visible in the form.
-- **Layout** - The width of the blue bar can be adjusted to change the width of the Number field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
+Select the field to see **Show title**, **Required**, **Enabled**, **Visible** and **Layout**. Check the mobile width and the longest value you expect to display. See [Field properties](/platform/controls/properties/#field-properties).
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
-
-
+Choose **Save** in Designer. Use the version button at the top right to open **Design Version History**. See [Manage process versions](/how-to/manage-process-versions/).
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **Number control**, find out more about the other types of **Input fields** you can add to a Kianda process:
-
-- [Date control](/platform/controls/input/date/)
-- [File upload control](/platform/controls/input/file-upload/)
-- [List control](/platform/controls/input/list/)
-- [Table control](/platform/controls/input/table/)
-- [Text box control](/platform/controls/input/textbox/)
-- [Toggle control](/platform/controls/input/toggle/)
-- [User picker control](/platform/controls/input/user-picker/)
+Try [making Supplier required at €1,000](/platform/rules/workflow/make-required/). Explore the other [Input controls](/platform/controls/input/), including [Date](/platform/controls/input/date/), [File](/platform/controls/input/file-upload/), [List](/platform/controls/input/list/), [Toggle](/platform/controls/input/toggle/) and [User picker](/platform/controls/input/user-picker/).

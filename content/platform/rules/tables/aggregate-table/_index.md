@@ -6,65 +6,90 @@ weight: 11
 
 ## Introduction
 
-The **Aggregate table** rule loops through a table allowing you to aggregate a specific column and store the value in another field from within you process. There are three functions of the **Aggregate table** rule which are **Sum**, **Average** and **Count**. **Sum and Average** only work on **number fields** while **Count** will **count the number of rows** it looped through.
+A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use **Aggregate table** to add the two line totals and put **€94.30** in **Estimated cost (EUR)** on the form.
+
+![For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows.](/images/aggregate-three-operations.svg)
 
 ## When to use
 
-You can use this rule to sum up all the values in a column or get the average. **Sum** and **Average** functions of the aggregate rule work only on number fields. The **Count** function can be used to count the rows that the aggregate rule looped through.
+| Question | Operation | What to select |
+| --- | --- | --- |
+| What is the total cost? | **Sum** | The numeric **Line total** column |
+| What is the average cost per line? | **Average** | The numeric **Line total** column |
+| How many lines qualify? | **Count** | The table and any row filter |
+| How many individual units are on order? | **Sum** | The numeric **Qty** column |
 
-You can add this rule:
+Four lamps and two cables make **six units** on **two rows**. To count only lines that need correction, you can [mark invalid lines with 1 and valid lines with 0](/platform/controls/input/number/#check-every-purchase-line), then sum that column.
 
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+Attach the rule where the calculation needs to run. The purchase example uses field rules so the buyer can see changes while editing. A form rule runs on submission. A process rule runs on load.
 
 ## Before you get started
 
-For this rule to work there are a couple of prerequisites needed inside of your process:
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access.
 
-- **Table** - needed to let the rule know which table will be used to aggregate columns together, for more detail on how to add a table go to [Table control](/platform/controls/input/table/).
-- **Text box** - needed as a container to hold the result from the aggregate. For more detail on how to add a text box field go to [Text box control](/platform/controls/input/textbox/).
+- Set up a [Table](/platform/controls/input/table/) called **Purchase lines** with a numeric **Line total** column. To calculate each line, [multiply quantity by unit price](/platform/controls/input/table/#calculate-the-edited-row).
+- Outside the table, add a [Number](/platform/controls/input/number/) called **Estimated cost (EUR)**. Set **Decimal places** to `2`. Clear **Enabled** so the buyer cannot overwrite the result. Reuse this field if you already created it in the Table guide.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select the **Purchase lines** table itself. Choose **Add a rule > Tables > Aggregate table**. Check that the dialog names **Purchase lines (field)**.
+2. Enter **Sum purchase lines** as the **Title**. Leave **Edit conditions** empty for this exercise.
+3. Under **Select a table field**, choose **Purchase lines**. Select **Sum** and leave **Table aggregate conditions** empty to include all lines.
+4. Under **Select a number field to aggregate**, choose **Line total**. Under **Result field**, select **Estimated cost (EUR)** on the purchase form.
+5. Check **Auto update result?** and click **OK**. Save the design. Add a row and remove it again to check that the amount updates.
 
-2. Click on **Add a rule** > **Table** > **Aggregate table**.
+![Aggregate table with Purchase lines selected, Sum applied to Line total, Estimated cost (EUR) as the result and Auto update result checked.](/images/table-sum-purchase-lines.jpg)
 
-3. In the **Edit rule - Aggregate table** dialog box, give the rule a title in the **Title** field.
+*Read the rule from top to bottom. The table supplies the rows, the column supplies the amounts and the field outside the table receives the result.*
 
-   ![Edit rule - Aggregate table](/images/aggregate-table-edit-rule.jpg)
+### Choose when the rule runs and which rows it uses
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+Use **[Edit conditions](/platform/rules/general/conditions/)** to decide **when** to run the rule. Use **Table aggregate conditions** to decide **which rows** contribute. For example, to sum only lines with a quantity of at least three, filter **Qty Greater or equal 3**. In the example above, only the four lamps qualify, so the sum should be €79.80. Clear the filter before testing the full total.
 
-5. Under the **Action** section fill out the following:
+### Update the total when a saved line changes
 
-   - **Select a table field** - select the table you wish target when aggregating values. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show. 
-   
-   - **Table aggregate conditions** - allows you to add a condition that works like a filter. Adding a condition will allow you to target the specific row that the condition matches. For example, you want to aggregate all rows that the avarage score is more than 50%.
-   - **Operation** - radio selection of the operation that you want performed on the aggregate rule:
-      - **Sum** - counts all fields together and outputs the total(only works with numbers). Requires a **Number** field within your table. To lean more on Number field, got to [Number control](/platform/controls/input/number/).
-     - **Average** - gets the average from all the values provided in a column(only works with numbers). Requires a **Number** field within your table. To lean more on Number field, got to [Number control](/platform/controls/input/number/).
-     - **Count** - counts all row instances that the aggregate rule looped through.
-     - **Select a number field to aggregate** - allows you to select a number field within your table. It is only used with the **Sum** and **Average** operations.
-   
-   - **Result field** - select the field you want to store the value of the aggregation.
-   - **Auto update result** - checkbox allowing you to enable or disable auto update. This will determine if the result field will be updated when more rows are added after the aggregation. 
-   
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+On a returned purchase, a buyer can change a price without adding or removing a row. Check that both the line and the request total change. In the worked example, the table rule handled changes to the rows, but an existing line could change while the total stayed at its previous value.
 
+Keep the table rule and add a copy on the calculated column.
+
+1. Select **Purchase lines** and open **Rules**. Beside **Sum purchase lines**, select the icon with two overlapping sheets.
+
+![The Rules panel shows the copy icon between the switch and the bin beside Sum purchase lines.](/images/aggregate-rules.jpg)
+
+*Use the copy icon beside the rule name. **Clone** in the field toolbar applies to the field.*
+
+2. In **Duplicate Rule**, set **Clone Mode** to **Copy To Another Field**.
+
+![The Duplicate Rule dialog has Copy To Another Field selected and still shows the original Purchase lines table in the destination box.](/images/aggregate-copy-target.jpg)
+
+*Check the destination before confirming. This example still points to the original table.*
+
+3. Remove the preselected **Purchase lines** token using its **×**. In the field picker, select **Purchase lines > row1 > Line total**. Confirm that the selection ends in **Line total**, then click **OK**.
+4. Select a **Line total** cell and open **Rules**. Confirm that the copy reads the same table and writes to **Estimated cost (EUR)**. Keep the original on **Purchase lines**. Save the design.
+
+### Test a revised purchase
+
+Use a test request with a quantity of one on each of two lines. Set their unit prices to €900 and €100.01. Reopen it for editing. Keep the same two rows throughout.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/aggregate-revision-example.gif">
+  <img src="/images/aggregate-revision-example-still.png" alt="A €900 first line stays fixed. Changing the other line from €100.01 to minus €5 and then €95 changes the total from €1,000.01 to €895 and then €995." style="max-width:100%;height:auto">
+</picture>
+
+*Illustrated example. Change an existing line without adding or removing a row.* [Replay the GIF](/images/aggregate-revision-example.gif) · [View the still](/images/aggregate-revision-example-still.png)
+
+| Change | Expected total | What to check |
+| --- | ---: | --- |
+| Start with €900 and €100.01 | €1,000.01 | Both lines contribute. |
+| Change the second price to −€5 | €895.00 | The total changes. A [positive-price check](/platform/controls/input/number/#check-every-purchase-line) should flag that line if configured. |
+| Change the second price to €95 | €995.00 | The total reflects the correction. Recheck any [supplier threshold](/platform/rules/workflow/make-required/). |
+
+If the line stays unchanged, inspect the rules on **Qty** and **Unit price**. If the line changes but the total stays the same, inspect the copy on **Line total**, the selected column, the result field and both condition settings. If you also sum **Invalid line**, copy that rule to **Invalid line** and test the correction count separately.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the field, form or process that owns the rule. Under **Rules**, click the rule name to edit it or use its switch to disable it. Use the copy icon and choose **Duplicate** to make a copy on the same target. Before using the bin, check which calculations and decisions depend on the result.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+Explore [Table rules](/platform/rules/tables/) or return to [Rules](/platform/rules/).

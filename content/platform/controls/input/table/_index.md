@@ -5,229 +5,136 @@ weight: 5
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**Table controls** (fields) can be inserted in a form if you want form users to complete a table, if you want display data pulled from external sources in a table, or if you want a table to be autofilled as part of a rule. Tables can include different types of fields, such as text boxes, date fields, number fields, and list fields. 
+Use a **Table** when the same questions apply to each item on a form. In this example a buyer enters a description, quantity and unit price for each purchase. Changing either number recalculates that row. A separate rule adds the line totals together.
 
-For example, in a Purchase Order Request form, you may want to use a Table field to display certain information about items or suppliers and/or to capture details the user inputs about items being ordered. In addition, you could apply rules to some of the fields within the table to, for example, automatically calculate totals or percentages or to pull in data from external data sources. 
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/table-purchase-example.gif">
+  <img src="/images/table-purchase-example-still.png" alt="Two lines total €74.35. Changing the first quantity from 3 to 4 raises the total to €94.30. Removing the second line leaves €79.80." style="max-width:100%;height:auto">
+</picture>
 
-For more information about applying rules to fields and forms go to [Rules](/platform/rules/) and for more specific information about applying rules to **Table fields** see [Table rules](/platform/rules/tables/).
-
-We will now go through:
-- [How to add a Table field to a form](/platform/controls/input/table#how-to-get-started)
-- [How to edit column fields in a Table](/platform/controls/input/table#how-to-edit-column-fields-in-a-table)
-- [How to change the title of a Table colulmn](/platform/controls/input/table#how-to-change-the-title-of-a-table-column)
-- [How to delete a column from a Table](/platform/controls/input/table#how-to-delete-a-column-from-a-table)
-- [How to change the field type of an existing Table column](/platform/controls/input/table#how-to-change-the-field-type-of-an-existing-table-column)
-- [How to insert new columns in a Table](/platform/controls/input/table#how-to-insert-new-columns-in-a-table)
-- [How to move columns in a Table](/platform/controls/input/table#how-to-move-columns-in-a-table)
-- [How to edit the Table field](/platform/controls/input/table#how-to-edit-the-table-field)
-- [How to move Table fields](/platform/controls/input/table#how-to-move-table-fields)
-- [How to delete Table fields](/platform/controls/input/table#how-to-delete-table-fields)
-- [How to edit Table field properties](/platform/controls/input/table#how-to-edit-table-field-properties)
+*Illustrated example. Check the line and the request total after an edit and after removing a row.* [Replay the GIF](/images/table-purchase-example.gif) · [View the still](/images/table-purchase-example-still.png)
 
 ## How to get started
 
-1. To add a **Table field** to a form, first open the relevant process. 
+Open a test process in **Administration > Designer** with **Administrator** or **Design business process** access. Use an isolated copy with external actions and notifications disabled.
 
-2. Then select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible). 
+1. Select the **Purchase request** form. Choose **Controls > Input > Table**.
+2. Select the table title or drag handle and click the pencil. Enter **Purchase lines** for **Title** and check that **Name (Unique)** is `purchaseLines`.
+3. Set **Add row text** to `Add item`. Choose **Yes** for **Enable adding rows**, **Enable removing rows** and **Add first row onload**. Click **OK**.
 
-3. Click on **Controls** in the left-hand pane to expand the Controls menu.
+![The table editor shows Add item, a page size of 10, adding and removing rows enabled, Show row count enabled and Add first row onload set to Yes.](/images/table-row-options.jpg)
 
-4. Select **Input** to view the range of Input controls and click on **Table**. 
+*The first row gives the buyer somewhere to start. **Page size** controls how many rows appear on a page.*
 
-   A Table field will be added to your form with the default title of ''**Table 1**'' and a pop-up message will say 'Field added'.
+### Build the purchase columns
 
-   ![Table field added](/images/table-added.jpg)
+Start with the two text columns in the new table. Use the pencil to set each **Title** and check **Name (Unique)** before confirming with **OK**. Select a **cell** to work on its column. If the editor shows the table settings, close it and click inside the cell.
 
-   
+| Column | Name | Set up the field |
+| --- | --- | --- |
+| Description | `description` | Rename **Text 1**. Keep it as a [Text box](/platform/controls/input/textbox/) and select **Required**. |
+| Qty | `qty` | Select **Text 2**, choose **Change field > Number** and confirm. Choose **Integer** and select **Required**. |
+| Unit price | `unitPrice` | Select the table, then **Controls > Input > Number**. Choose **Default**, set **Decimal places** to `2` and select **Required**. |
+| Line total | `lineTotal` | Add another Number with two decimal places. Clear **Enabled** so the buyer can read the calculated amount without editing it. |
 
-   By default, the new **Table field** will have one row with two columns of text fields, titled **Text 1** and **Text 2**. You can add rows, columns and various different types of fields to the table by editing the table field, as outlined in the next section. In the example shown here, a new table has been added to a form called 'Training Request'.
+Select the **form** again. Outside the table, add a [Number](/platform/controls/input/number/) called **Estimated cost (EUR)** with two decimal places. Clear **Enabled**. You need one total for the whole purchase.
 
+![Designer showing Purchase lines with the four purchase columns and an optional fifth column, Invalid line. The column arrows sit beside each heading.](/images/table-purchase-lines.jpg)
+
+*The finished example also has an **Invalid line** column for [checking each row](/platform/controls/input/number/#check-every-purchase-line). You can build and test the four purchase columns first.*
+
+### Calculate the edited row
+
+![A change to Qty or Unit price runs Set form field for that row. Aggregate table sums the Line total column into Estimated cost outside the table.](/images/table-rule-positions.svg)
+
+1. Click inside a **Qty** cell. Choose **Add a rule > Data > [Set form field](/platform/rules/data/set-form-field/)**. Check that the dialog names **Qty (field)**. Give the rule the title **Calculate line from quantity**.
+2. In **Field value mapping**, choose **Purchase lines > row1 > Line total** under **Form field to set**.
+3. Under **Value or expression**, open the [Expression builder](/platform/rules/general/expression-builder/) with the ellipsis. Use the row fields in the expression below. If you chose different names, insert your own field tokens.
+
+`Math.round((Number([qty]) || 0) * (Number([unitPrice]) || 0) * 100) / 100`
+
+4. Confirm the expression and the rule. Select a **Unit price** cell and create **Calculate line from price** with the same target and expression. Check that the second dialog names **Unit price (field)**.
+
+In this example a blank operand contributes zero while the buyer types. The expression rounds each line to two decimal places. The two rules let either input update the line. In the two-row example, choosing **row1** in the field picker targets the row being edited. Check this by editing the second line while watching the first.
+
+### Add the request total
+
+Select **Purchase lines** itself and choose **Add a rule > Tables > [Aggregate table](/platform/rules/tables/aggregate-table/)**. Select **Purchase lines** as the table, **Sum** as the operation, **Line total** as the numeric column and **Estimated cost (EUR)** as the result. Select **Auto update result?** and click **OK**.
+
+If users can revise existing requests, also [copy the rule to Line total](/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes). Test a saved request without adding or removing a row. A correct line beside an old request total is a sign to check where the aggregate runs.
+
+### Test two items
+
+Save the design and choose **Run**. Use fictional items. Stop before submitting unless you intend to create a record. Designer preview can create real records.
+
+| Action | Line totals in EUR | Request total in EUR |
+| --- | --- | ---: |
+| Enter 3 lamps at 19.95 | 59.85 | 59.85 |
+| Choose **Add item** and enter 2 cables at 7.25 | 59.85 and 14.50 | 74.35 |
+| Change the lamp quantity to 4 | 79.80 and 14.50 | 94.30 |
+| Remove the cable row using the bin at the end of the row | 79.80 | 79.80 |
+| Remove the last row | No rows | 0.00 |
+
+If a price change leaves the line unchanged, check the rule on **Unit price**. If the amount changes on the wrong line, check the row fields and target. If removing a row leaves an old request total, check the table rule and **Auto update result?**.
+
+### Check empty tables and incomplete rows
+
+**Required** on the table checks for at least one row. **Required** on a column checks for a value in that column. Test an empty table, a blank second row and one complete row separately.
+
+If a complete row still produces a table-level required message, check which field the message names. In an isolated copy, clear **Required** on the table only, keep the column requirements and repeat all three tests. Record the design version and steps if the message persists. Check that empty requests are blocked before publishing.
+
+For purchases that must have a positive total, add a separate [Validate input](/platform/rules/form-actions/validate-input/) rule on **Submit**. Keep **Perform validation** enabled. Use **Estimated cost (EUR) Less or equal 0** and the message `Add at least one purchase line with a positive total.` This policy excludes zero-value requests. Add a [check on each line](/platform/controls/input/number/#check-every-purchase-line) if negative prices are forbidden.
 
 ## How to edit, move and delete Table fields
 
-As we go through the options available for editing a Table, we will keep in mind the example of the table we added to the 'Training Request' form above. 
-
 ### How to edit column fields in a Table
 
-First, decide **how many columns** you need in your table and **what type of input field** you want to use for each column. To learn more about the eight different types of Input fields that you can use, go to [Input controls](/platform/controls/input/).
-
-In our example, we want to change the default table that was inserted - titled **Table 1** with two columns of text box fields - into a table called '**Existing Qualifications**' to capture the existing qualifications of the user who is requesting further training. 
-
-We want our table to have three columns: the first column will be a text box field titled '**Qualification Description**' where the user will manually type in the name of a qualification, the second column will be a drop-down list titled '**Educational Institution**' (which could link to an external data source) where the user will choose the relevant institution, and the third column will be a date field titled '**Date Qualification Obtained**', as shown here:
-
-![Table example training](/images/table-training-example.jpg)
+Click inside a cell and check **Field properties** before editing. The selected column controls that field in every row.
 
 #### How to change the title of a Table column
 
-To change the default title of the first column texbox field from **Text 1**:
-
-1. Select that field by either clicking on the field title or by clicking into the blank text box so that the **Edit field** button ![Edit field button](/images/penicon.png) (Pen icon) displays.
-2. Click the Edit field button.
-
-![Table select field to edit](/images/table-edit-field.jpg)
-
-The **Edit field - Text** dialog box will open and you can change the title of the field here. There are also a number of other options available to you - see [Text box control](/platform/controls/input/textbox/) for more information on how you can edit text box fields.
-
-**Note**: The unique names of fields outside of a table do not conflict with the unique names of fields *within* a table. Fields with duplicate unique names within the same table *are not* allowed however.
+Click the pencil, edit **Title**, check **Name (Unique)** and choose **OK**. Give each column a distinct name within its row. A field outside the table can have the same name, so check the path when picking a field in a rule.
 
 ##### How to delete a column from a Table
 
-To delete a column from a Table field:
-
-1. Select the column field you want to delete (either by clicking on the title or clicking into the blank field below the title) so that the Edit field and **Bin/Trash** button ![Bin icon](/images/binicon.png)is shown.
-2. Click on the **Bin/Trash** button.
-
-![Delete Table column](/images/table-delete-column.jpg)
+Select the column field. Check calculations, rules and exports that use it, then use its bin and confirm **OK**. The bin at the end of a row in a running form removes that row.
 
 #### How to change the field type of an existing Table column
 
-In our example, we want the second column in our table to be a drop-down list. We can either delete the default second text box column and then insert a new list column or we can **change the field type of the existing column** from text box to list. 
-
-To change the field type of an existing column:
-
-1. Select the column field you want to change (by either clicking on the column Title or clicking into the blank box below it) so that the Edit field button ![Edit field button](/images/penicon.png) (Pen icon) is shown.
-2. Click on the **Change field** button in the right-hand pane:
-
-	![Change Table column type](/images/table-change-column-type.jpg)
-
-	A **Change** dialog box will open up, allowing you to change the existing column field type to another type of input field - there are many options to choose from (only some of which are shown here):
-
-	![Table change column type dialog box](/images/table-change-column-type-dialog.jpg)
-
-In our example, if we want to change the 'Text 2' text box column to be a List field, we would select the **List** radio box and then click **OK** to confirm. An **Edit field** dialog box for the type of input field you have chosen will then open, allowing you to change the column field title (in our case, we will rename it as 'Educational Institution') and to choose from a range of options relevant to that field type. 
+Select a cell, choose **Change field** in the right pane, select the new type and click **OK**. Review its settings and any rules that depend on the old type. Test with representative values before publishing.
 
 #### How to insert new columns in a Table
 
-To **insert new columns into a Table**:
-
-1. Either select the Table field itself or select one of the individual columns.
-
-2. Go to **Controls>Input** in the menu in the left-hand pane and click on the **type of input field** you want to insert. 
-
-   The new column will be inserted to the right of the existing columns, or, if you selected one of the existing columns before inserting the new column, it will be inserted to that right of that column.
-
-In our example, we will insert a date field to be our third column (and can then rename it as 'Date Qualification Obtained' by clicking on **Edit field** button ![Edit field button](/images/penicon.png) (Pen icon) and changing it in the **Edit field - Date** dialog box):
-
-![Date field inserted in Table](/images/table-date-column-added.jpg) 
+Select the table to append a column, or select a column to insert the new field to its right. Choose a field type under **Controls > [Input](/platform/controls/input/)**.
 
 #### How to move columns in a Table
 
-To re-order columns in a Table, simply
+Select the table and use the left or right arrows beside the column heading. Check that the quantity, price and result are still easy to compare on a narrow screen.
 
-1. Select the column field you want to move (by either clicking the column title or clicking into the blank box below the title) so the **Edit field** button ![Edit field button](/images/penicon.png) (Pen icon) displays.
-2. Click on the left or right arrow buttons ![Left or right arrow buttons](/images/left-right-arrows.jpg) to move that column to the left or right:
+## How to edit the Table field
 
-![Move table columns](/images/table-move-columns.jpg)
+Select the table title and click the pencil. Use **Help text** for entry instructions and **Custom CSS class name** for styles defined in [Global CSS](/low-code/global-css/).
 
-## How to edit the Table field 
+| To help people… | Check these settings |
+| --- | --- |
+| Find and compare rows | **Enable search**, **Enable sorting**, **Show row count** and **Page size** |
+| Enter the right number of items | **Add first row onload**, **Enable adding rows**, **Add row text** and **Enable removing rows** |
+| Download a CSV file | **Enable export to csv**, **CSV Separator**, **Export CSV Button Text** and **Columns to export**. Check the exported columns before making this available. |
 
-To edit the **Table field** itself:
-
-1. Select the Table (by either clicking on the Table title or on the table's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
-
-   ![Select table field to edit](/images/table-edit.jpg)
-
-   The **Edit field - Table** dialog box will open, enabling you to choose from a range of options:
-
-   ![Edit table field dialog box](/images/table-edit-dialog2.jpg)
-
-
-
-3. **Title** - you can change the title of the Table from the default '**Table 1**'. In our example, we could change the name of the table to 'Existing Qualifications'.
-
-4. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
-
-5. **Help text** - you can insert text to help the form user to complete the Table. If you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
-
-   ![Table help text example](/images/table-helptext.jpg)
-
-6. **Custom CSS class name** - You can type the name of a CSS class to allow the Table to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
-
-7. **Add row text** - you can insert the text you want to appear with the Add Row button ![Table add row button](/images/table-add-row.jpg). By default, this will be 'add row'.
-
-8. **Page size** - you can increase or decrease the number of row items you will see per page by clicking the up/down arrow buttons ![Up and down arrows](/images/up-down-arrows.jpg) at the right of the field. By default, it is set to show 10 row items per page.
-
-9. **Enable adding rows** - selecting 'Yes' enables the user to add rows to the table when they are completing it and displays the **Add row** button ![Table add row button](/images/table-add-row.jpg) and selecting 'No' removes this option. By default, this option is set to 'Yes'.
-
-10. **Enable removing rows** - selecting 'Yes' enables the user to remove rows from the table as they are completing it (by clicking on the **Bin/Trash** button ![Bin icon](/images/binicon.png) at the end of each table row) and selecting 'No' removes this option. By default, this option is set to 'Yes'.
-
-11. **Show row count** - you can choose to display text showing the number of rows in the table. This text will appear below the **Add row** button:
-
-    ![Number field with placeholder text](/images/table-row-count.jpg)
-
-12. **Enable sorting** - you can select 'Yes' to enable the form user to sort the data in the table 
-
-13. **Enable search** - you can select 'Yes' to enable the form user to search the data in the table. If you choose this option, the form user will see a search field at the top of the table:
-
-    ![Table search field](/images/table-search.jpg)
-
-14. **Add first row onload** -  by default, this is set to 'Yes', meaning that when the form is loaded the first row is automatically shown.
-
-15. **Enable export to csv** - you can select 'Yes' to enable the form user to export the table contents to a csv file. If you select 'Yes', some additional options appear in the **Edit field - Table** dialog box: 
-
-    ![Table enable export to csv](/images/table-export-csv.jpg)
-
-    The **CSV Separator** is set to be a comma by default (but you can change this) and you can insert text you want to appear on the **Export CSV** button. For example, if you insert 'Export to CSV' as the text to appear on the button, it will appear like this in the form to the user:
-
-    ![Table export to CSV button](/images/table-export-csv-button.jpg)
-
-    The **Columns to export** will automatically show the columns in your table
-
-16. Make whatever changes you want to make to the table in the **Edit field - Table** dialog box and then click **OK** to confirm. 
-
-    If you want to make your table more dynamic - for example, so that calculations are made or information is autofilled into part of the table - you can add rules to it. To learn about applying rules to fields and forms go to [Rules](/platform/rules/) and for more specific information about applying rules to **Table fields** see [Table rules](/platform/rules/tables/).
-
-
+Tables can also display values from a data source. See [Find items](/platform/rules/data/find-items/) and [Table rules](/platform/rules/tables/) for populating and updating rows.
 
 ### How to move Table fields
 
-To move a **Table field** within your form:
-
-1. Select the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png). 
-2. Drag and drop the field wherever you want to move it to.
-
-![Table field drag handle](/images/table-move.jpg)
-
-
+Drag the table by its handle to move it as a unit.
 
 ### How to delete Table fields
 
-To delete a **Table field** from your form:
-
-1. Select the field (by either clicking on the field's name or its **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png).
-3. Click on **OK** to confirm.
-
-
+Select the table itself. Check rules that read its columns or write to the total, then click the table’s bin and confirm **OK**.
 
 ### How to edit Table field properties
 
-To view or edit the field properties associated with a **Table field**, select the table (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
-
-![Field properties](/images/table-field-properties.jpg)
-
-For example, the **Field Properties** associated with a **Table field** titled 'Existing Qualifications' are shown here and include:
-
-- **Field type** - The type of field, in this case a **Table** field.
-- **Title** - The Title of the field, in this case 'Existing Qualifications'.
-- **Show title** - If this is selected, the Table field title will be shown in the form.
-- **Required** - If this is selected, the Table field will be mandatory for the form user.
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-- **Visible** - If this is selected, the Table field will be visible in the form.
-- **Layout** - The width of the blue bar can be adjusted to change the width of the Table field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-
-
-You can then check how the Table will appear to users on their PC or mobile phone by first saving your form and then clicking on the Preview button ![Preview button](/images/preview.png). Our sample table, **Existing Qualifications** could look like this when viewed on a PC:
-
-![Sample table in preview](/images/table-preview-example.jpg)
-
-You can also view and edit the **properties of the individual column fields** within the Table by selecting the column field.
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
+Select the table for **Show title**, **Required**, **Enabled**, **Visible** and **Layout**. Expand **Layout** to check the mobile width. For an individual column, select a cell instead. See [Field properties](/platform/controls/properties/#field-properties).
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
+Choose **Save** in Designer. Use the version button at the top right to open **Design Version History**. See [Manage process versions](/how-to/manage-process-versions/).
