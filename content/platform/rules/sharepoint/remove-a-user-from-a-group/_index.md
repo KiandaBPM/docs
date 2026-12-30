@@ -3,62 +3,39 @@ title: "Remove a user from a group"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to remove a user from a SharePoint group using Kianda.
-
 ## When to use
 
-This rule should be used when a user within Kianda should be removed from a SharePoint Group, for example, an employee leaving a company and to ensure they are removed from team groups.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+At the end of the Atlas assignment, the coordinator needs to remove one reviewer from **Atlas reviewers**. **Remove a user from a group** ends that membership. The account still exists. Other memberships and direct permissions may still give the person access.
 
 ## Before you get started
 
-In advance of using the **Remove a user from a group** rule, you need to have created one or more forms in your process. In the forms you must have created two separate fields which are needed for:
-
-- Field which will represent the **title** of the group you want to remove a user from, for example a **Text box** field. To learn more about how to create a text box field go to [Text box control](/platform/controls/input/textbox/).
-- Field which will represent the **description** of the group, this can also be a text box field.
+1. Ask the site owner to confirm that the test reviewer currently belongs to **Atlas reviewers**. Agree how to restore the membership if needed. Use an isolated test site and a [SharePoint connection](/platform/connectors/sharepoint/) authorised to manage that group.
+2. Run [Find a user](/platform/rules/sharepoint/find-a-user/) on the same site. Compare the returned username and ID with the member to be removed. Reset the result and confirmation whenever the selected person or group changes.
+3. In **Administration > Designer**, restrict this step to authorised operators. Show the confirmed **Group title**, **SharePoint username** and **SharePoint user ID** as read-only values. Add fields for **Decision**, **Removed user ID** and **Membership message**. Provide a separate [Remove reviewer button](/platform/controls/actions/button/).
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user to be removed from a group. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Select **Remove reviewer**, then **Add a rule > SharePoint > Remove a user from a group**. Set **Title** to `Remove project reviewer`.
+2. Choose the same SharePoint connection. Set **Group title field** to **Group title** and **Username or User Id field** to **SharePoint user ID**.
 
-1. Select the field or other item to attach the rule to.
+![Remove project reviewer has a SharePoint source, Group title field and Username or User Id field.](/images/sp-guide-remove.jpg)
 
-2. Click on **Add a rule** > **SharePoint** > **Remove a user from a group**.
+*For the example membership, supply Atlas reviewers and the ID returned by Find a user.*
 
-3. In the **Edit rule - Remove a user from a group** dialog box, give the rule a **Title**. Then select a SharePoint data source from the drop-down list.
+![The membership inputs are the group title Atlas reviewers and the SharePoint user ID 17. The numeric group ID is separate.](/images/sp-guide-pair.svg)
 
-    ![Remove a user from a group dialog box](/images/remove-user-group-rule.jpg)
+### Confirm the person and group
 
-4. Two new fields will appear: **Username** and **Group name**. These are used to confirm the user which is to be removed and the group they are to be removed from. 
-   For **Group title** **field**, select the field where the group title is stored for example, a list field.
-   For **Username or User Id**, select the field where the Username or User id is stored.
+1. In [Edit conditions](/platform/rules/general/conditions/), use **And** to require **Decision Equals Remove**, **Group title Equals Atlas reviewers** and a populated **SharePoint user ID**. Leave the decision blank by default. Keep removal off the lookup and any form load event.
+2. Clear the two response fields before this attempt. In **On success mapping**, map **User Id** to **Removed user ID**. To capture the group, map **Group Title** to a separate form field. The other available properties are **Group Id** and **Username**.
+3. In **On error mapping**, map `Check the current members` to **Membership message**. Select **OK** and save the design.
 
-5. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information. 
-
-6. The final two sections are optional: **On success mapping** and **Error mapping**. See [Success and Error Mapping](/platform/rules/general/success-error-mapping/) for more information. 
-
-7. Click on **OK** when complete.
-
-   
+**Check the result.** With approval for the test change, verify the displayed person and group, select **Remove** and choose **Remove reviewer** once. Compare the returned ID with the intended reviewer. In SharePoint, check that this member is absent and another known member remains. If the response is unclear, check the member list before retrying.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
+If the reviewer can still open a document, ask the site owner to check other groups and direct sharing. See Microsoft's [guidance on SharePoint sharing and permissions](https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions). Avoid resetting an item's permissions to resolve one person's membership.
 
 ## What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Remove a user from a group**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
-
-   
-
-   
-
-   
-
+If the wrong membership was removed, notify the site owner. After they confirm the correction, [add the intended member back](/platform/rules/sharepoint/add-a-user-to-a-group/) and recheck the group.

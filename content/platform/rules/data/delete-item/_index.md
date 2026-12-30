@@ -7,50 +7,42 @@ weight: 5
 
 ## Introduction
 
-This rule implements the Delete function which is one of the CRUD (Create, Read, Update and Database) functions.  The rule will delete an item data from a chosen data source, for example SharePoint, SAP or Oracle databases, see [Data connectors](/platform/connectors/) for more details. 
+**Delete item** removes a record from a connected data source. Use it for the **delete** operation in create, read, update and delete (CRUD). In this exercise you can remove a disposable inspection task from SharePoint while keeping the purchase request and the other tasks.
 
-The **Data source filter** in this rule is used for targeting specific data item in your data connection. The item you want to delete within your data source is targeted by filtering it out using a field within your form. It is a good idea to connect a dummy field to your data source first and then use that field to filter for the item you want to delete. 
+> Use a separate test list and an item you created for this exercise. Skip the deletion if you cannot verify the site, list and exact ID, or if you need to keep the record.
 
-## When to use 
+## When to use
 
-The Delete item rule should be used whenever you want to delete an existing item within a data source of your choice. 
+Use **Delete item** only when removal is intended and authorised. To keep the history of completed work, consider [Update item](/platform/rules/data/update-item/) to change the task status instead. To remove an action from a design, use the rule's bin icon.
 
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Data rules can run on a field, form or process. A process rule runs on load. Keep this deletion on a dedicated [Button](/platform/controls/actions/button/) called **Delete test task**, with a separate confirmation and no other write actions.
 
 ## How to get started
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
-2. Click on **Add a rule** > **Data** > **Delete item**.
 
-3. In the **Edit rule - Delete item** dialog box, give the rule a title in the **Title** field.
+1. Confirm the [SharePoint connection](/platform/connectors/sharepoint/) has permission to delete the test item. Restrict the step to authorised operators. Use [Find items](/platform/rules/data/find-items/) to read the task. Show **Task ID**, **Matched ID** and **Current title** as read-only fields.
+2. Add **Confirm deletion**, initially blank, and a text field called **Task message**. Reset confirmation whenever the selection changes or a new lookup starts. Clear old lookup results before each search.
+3. In **Administration > Designer**, select **Delete test task**, then **Add a rule > Data > Delete item**. Name it `Delete confirmed test task`.
+4. Under [Edit conditions](/platform/rules/general/conditions/), require all three checks with **And**. **Task ID** must have a value, **Matched ID** must equal **Task ID** and **Confirm deletion** must equal the stored value `Delete`.
+5. Under **Select data source**, choose **SharePoint > Tasks**. Open **Data source filter**, add a conditions group and set **ID Equals Task ID**. Select the list column on the left and the form field on the right. Confirm with **OK** and recheck the summary.
 
-   ![Edit rule - Delete item dialog box](/images/delete-item-edit-rule.jpg)
+![Delete item for the SharePoint Tasks list with Data source filter, On success mapping and On error mapping.](/images/sp-guide-deleteitem.jpg)
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*Edit conditions decides whether the rule runs. The filter selects the record to delete. There are no new column values to send.*
 
-5. Click on **Select data source** button ![Select data source](/images/button-select-data-source.jpg)to select the data source you want to update an item in. When you select your data source, new mapping options are presented.
+### Check before and after deletion
 
-   ![Delete item - mapping options](/images/delete-item-mapping.jpg)
+1. Reset **Task message** before each attempt. In **On success mapping**, map `Check that the task is gone` to **Task message**. In **On error mapping**, map `Deletion could not be confirmed` to the same field. Select **OK** and save the design.
+2. Review the filter and conditions with **Confirm deletion** blank. Never test a missing or broad filter. Compare the returned ID and title with the disposable item in SharePoint. A matching title alone is insufficient.
+3. For an authorised test, select `Delete` and choose **Delete test task** once. Reset the confirmation. Check **Tasks** directly. The selected ID should be absent and the second task should remain. Refresh the lookup after clearing the previous result.
 
-6. **Data source filter** - works on condition bases where by you can filter the specific item that you want to delete from your data source. The condition uses a field from within your form and therefore it is good practice to create a field and connect it to your data source to have the ability of selecting an item that you want to delete. To learn more about conditions go to [Conditions](/platform/rules/general/add-conditions/).
-
-7. **On success mapping** - select the field(s) in the form which will store information and populate the **data source field or text** field with the respective data source value. To learn more about success mapping go to [On Success Mapping](/platform/rules/general/success-error-mapping/#on-success-mapping).
-
-8. **On error mapping** - select the field(s) in the form which will store error messages. Then type in a value or use Error message, to create a system generated error message if an error occurs during rule execution. To learn more about error mapping go to [On Error Mapping](/platform/rules/general/success-error-mapping/#on-error-mapping).
+If the confirmation is unclear, stop. Check whether the task still exists and whether the rule reported an error. A blank form field alone cannot prove deletion. If the wrong item was removed, contact the site owner promptly about recovery. Avoid retrying or widening the filter.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+In **Rules**, select the rule name to edit it. Use the slider to disable it, **Duplicate** ![Duplicate rule](/images/duplicate-button.jpg) to copy it or the bin ![Delete rule](/images/bin.png) to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Data rules go to [Data rules](/platform/rules/data/).
+Return to the [SharePoint list exercise](/platform/connectors/sharepoint/#work-with-a-sharepoint-list) or see [Create item](/platform/rules/data/create-item/) to start with a fresh test task.
 
-To find out more about other rules go to [Rules](/platform/rules/).
+See [Data rules](/platform/rules/data/) for related actions and [Mappings](/platform/rules/general/mappings/) for the direction of each field pair.

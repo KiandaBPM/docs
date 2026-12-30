@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="374" viewBox="0 0 720 374" role="img" aria-labelledby="title description">
+<title id="title">Choose the destination</title>
+<desc id="description">Use Data rules for list items, a File field for library uploads and SharePoint rules for group membership.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="372" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="26" y="43" font-size="26" font-weight="700" fill="#122E50" text-anchor="start">Where should the purchase request send this?</text>
+<rect x="24" y="66" width="310" height="86" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="43" y="100" font-size="23" font-weight="700" fill="#122E50" text-anchor="start">A task</text>
+<text x="43" y="130" font-size="20" font-weight="400" fill="#405D78" text-anchor="start">Inspect pump</text>
+<path d="M344 109 L375 109" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M368 115 L375 109" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M368 103 L375 109" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="385" y="66" width="310" height="86" rx="12" fill="#E7EEFF" stroke="none"/>
+<text x="405" y="100" font-size="23" font-weight="700" fill="#244CB5" text-anchor="start">Data rules</text>
+<text x="405" y="130" font-size="20" font-weight="400" fill="#122E50" text-anchor="start">Tasks list · ID 42</text>
+<rect x="24" y="164" width="310" height="86" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="43" y="198" font-size="23" font-weight="700" fill="#122E50" text-anchor="start">A quote or photo</text>
+<text x="43" y="228" font-size="20" font-weight="400" fill="#405D78" text-anchor="start">pump.jpg</text>
+<path d="M344 207 L375 207" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M368 213 L375 207" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M368 201 L375 207" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="385" y="164" width="310" height="86" rx="12" fill="#DCF6F1" stroke="none"/>
+<text x="405" y="198" font-size="23" font-weight="700" fill="#006B61" text-anchor="start">File field</text>
+<text x="405" y="228" font-size="20" font-weight="400" fill="#122E50" text-anchor="start">Documents or Photos</text>
+<rect x="24" y="262" width="310" height="86" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="43" y="296" font-size="23" font-weight="700" fill="#122E50" text-anchor="start">A reviewer</text>
+<text x="43" y="326" font-size="20" font-weight="400" fill="#405D78" text-anchor="start">SharePoint user ID 17</text>
+<path d="M344 305 L375 305" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M368 311 L375 305" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M368 299 L375 305" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="385" y="262" width="310" height="86" rx="12" fill="#E1EBF7" stroke="none"/>
+<text x="405" y="296" font-size="23" font-weight="700" fill="#153857" text-anchor="start">SharePoint rules</text>
+<text x="405" y="326" font-size="20" font-weight="400" fill="#122E50" text-anchor="start">Atlas reviewers group</text>
+</g>
+</svg>

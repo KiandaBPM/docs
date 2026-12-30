@@ -3,58 +3,56 @@ title: "Find a user"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to find a user from a data source using a Kianda process.
-
 ## When to use
 
-Use this rule to pull user data into a Kianda form for example when someone wants to add employee information to a form using SharePoint details.
+Use **Find a user** when you know a reviewer's email address but need their SharePoint **Username** or **User Id**. For example, before granting access to the Atlas documents, check which account belongs to the reviewer. Looking up the person leaves group membership unchanged.
 
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+For a **Kianda** User picker, use [Lookup user by property](/platform/rules/users/lookup-user-by-property/).
 
 ## Before you get started
 
-In advance of using the **Find a user** rule, you need to have created at least one or more forms within your process. The find a user rule also requires you to create a field which is used as the **search term** for the user. You can retrieve two pieces of data from a user that you are looking for, a **Username** and a **User Id**. You can store the retrieved data in a field within your form, for example in a [Text box field](/platform/controls/input/textbox/). 
+Ask the site owner for a test account that the [SharePoint connection](/platform/connectors/sharepoint/) can find. Use the same site as the intended **Atlas reviewers** group. In **Administration > Designer**, open a test form and add the following fields.
+
+| Field | Purpose |
+| --- | --- |
+| **Contact email** | Enter the approved test address. In the example this field is in **Supplier details**. |
+| **SharePoint username** | Display the account returned by SharePoint. |
+| **SharePoint user ID** | Keep the returned identifier for a later group rule. |
+| **Lookup message** | Show a reported error separately from the account details. |
+
+Use [Text boxes](/platform/controls/input/textbox/) for these values and make the three outputs read-only for the operator. Add a [Button](/platform/controls/actions/button/) called **Check user**.
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you have your user located. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Use [Set form field](/platform/rules/data/set-form-field/) to clear the three outputs when **Contact email** changes and again as the first rule on **Check user**. Reset any earlier approval for that person. Keep the reset separate from the input so the rules cannot trigger each other in a loop.
+2. Select **Check user**, then **Add a rule > SharePoint > Find a user**. Enter `Find reviewer by email` as the rule **Title**.
+3. Under **Select a SharePoint data source**, choose the connection. Set **Find user by** to **Email**. Under **Search term field**, select **Contact email**. Use **Edit conditions** to run the search only when an address is present.
 
-1. Select a field or other item to attach the rule to.
+![Find user by is set to Email. The Search term field points to Contact email under Supplier details.](/images/sp-guide-search.jpg)
 
-2. Click on **Add a rule** > **SharePoint** > **Find a user**.
+*Use Display name for a known name, Email for an address or Id for a known SharePoint user ID. Change the search field to match your choice.*
 
-3. In the **Edit rule - Find a user** dialog box, give the rule a **Title**. Then select a SharePoint data source from the drop-down list.
+### Return the account to the form
 
- ![Find a user dialog box](/images/find-a-user-rule.jpg)
+Expand **On success mapping**. Select **Add mapping** for each value. Choose the receiving form field on the left and the property under **List properties** on the right.
 
-5. You will be presented with two options within the dialog box:
+| Form field | Data source field or text |
+| --- | --- |
+| SharePoint username | Username |
+| SharePoint user ID | User Id |
 
-     - **Find user by** provides the search criteria to find the user that is, **display name**, **email**, or **ID**. These are all SharePoint parameters.
+![The List properties menu in Find a user offers Username and User Id.](/images/sp-guide-findfields.jpg)
 
-     - **Search term field** is used to select the Kianda form field which will be used to lookup the user details from the data source. 
+*The group rule can use either returned value. This exercise uses User Id.*
 
+Under **On error mapping**, choose **Lookup message** and enter `Could not check the account` under **Error message or text**. Confirm with **OK**. Save the design and test the lookup on its own.
 
-6. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information. 
-
-7. **On success mapping** is used to retrieve data from the user we are searching for. The two pieces of data you can retrieve is a **Username** and **User Id**. Go to [On success mapping](/platform/rules/general/success-error-mapping/#on-success-mapping) to learn how to retrieve data and populate it in a form field.
-
-8. The final section is optional: **Error mapping**. See [On error Mapping](/platform/rules/general/success-error-mapping/#on-error-mapping) for more information. 
-
-9. Click on **OK** when complete.
-
-
+**Check the result.** Enter the approved test address and choose **Check user**. Verify the username and ID with the site owner. Now change the address. Both earlier results should disappear before the next search. If they remain, check the reset rule on **Contact email**.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
-
+If there is no verified account, stop before changing any membership. Check the email, the selected site and the search option. If the rule reports an error, check the connection and use the [error mapping](/platform/rules/general/mappings/) to diagnose it in a private test. A blank message alone does not confirm a match.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Find a user**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
+Confirm the group title with the owner, then [add the reviewer](/platform/rules/sharepoint/add-a-user-to-a-group/). If the group is missing, see [Create a group](/platform/rules/sharepoint/create-a-group/).

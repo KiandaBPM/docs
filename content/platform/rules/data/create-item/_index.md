@@ -7,55 +7,46 @@ weight: 3
 
 ## Introduction
 
-This rule implements the Create function which is one of the four CRUD (Create, Read, Update and Database) functions.  The rule will create one or more items of data from a chosen data source, for example SharePoint, SAP or Oracle databases, see [Data connectors](/platform/connectors/) for more details. 
+A buyer requests a pump inspection. Use **Create item** to add a task to the maintenance team's SharePoint list. Keep the ID SharePoint returns so the buyer can open that exact task later, even if another task has the same title.
 
-The **Create item** rule allows you to create an item of any type in the specified data connector. When applying this rule, you must select a data source in which you want to create the item. When the data source is connecter, you can map inputs from your form fields into your source. Also, you could map a data source field or text back to Kianda on success or store an error message on failure.
+## When to use
 
-## When to use 
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Use **Create item** to add a record to an existing [data source](/platform/connectors/). It covers **create** in the four operations create, read, update and delete (CRUD). To edit an existing task, use [Update item](/platform/rules/data/update-item/). To store the supplier's PDF or a photo, choose a [File field destination](/platform/connectors/sharepoint/#store-quotes-and-site-photos).
+
+A Data rule can run on a field, form or process. A process rule runs on load. For this write, use a dedicated [Button](/platform/controls/actions/button/) called **Create task** so opening a request cannot create a task.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+Use a [SharePoint test connection](/platform/connectors/sharepoint/) with permission to add items to **Tasks**. Check the list includes **Title** and **Description** and supply any other columns your list requires. On a test purchase request, add **Item or service**, **Business justification**, a read-only **Task ID** for the returned ID and a text field called **Task message**.
 
-2. Click on **Add a rule** > **Data** > **Create item**.
+1. In **Administration > Designer**, select **Create task** and choose **Add a rule > Data > Create item**. Set **Title** to `Create inspection task`.
+2. Open [Edit conditions](/platform/rules/general/conditions/). Require **Item or service** to have a value and **Task ID** to be blank. This helps prevent a repeat click after the ID is returned.
+3. Choose **Select data source > SharePoint > Tasks**. Expand **Input mapping**. Select the form field on the left and the list column on the right.
 
-3. In the **Edit rule - Create item** dialog box, give the rule a title in the **Title** field.
+| Form field or text | Data source field | Example value |
+| --- | --- | --- |
+| Item or service | Title | Inspect pump |
+| Business justification | Description | Check the seal before ordering parts |
 
-   ![Edit rule - Assign form dialog box](/images/create-item-edit-rule.jpg)
+![Create item input mapping sends Item or service on the purchase request to Title on the task.](/images/sp-guide-title.jpg)
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png), see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*Use Add mapping for the Description column of the same task. Each row pairs a value with a column.*
 
-5. Click on **Select data source** button ![Select data source](/images/button-select-data-source.jpg)to select the data source you want to create a new item in. When you select your data source, new mapping options are presented.
+### Keep the new task ID
 
-   ![create item - mapping options](/images/create-item-mapping.jpg)
+1. Open **On success mapping**. Select **Task ID** under **Form field** on the left, then **ID** under **Data source field or text** on the right. With another connector, check which identifier it returns.
+2. Clear any old **Task message** before the attempt. In **On error mapping**, choose **Task message** and enter `Check the task list before retrying` under **Error message or text**. Select **OK** and save the design.
+3. On a fresh test request, enter both example values and select **Create task** once. Check **Tasks** in SharePoint. One new task should contain the title and description. Compare its **ID** with **Task ID** on the form.
+4. Save the test request and reopen it. Keep the ID for the next steps. The other guides use `42` as an example. Use the actual ID from your list.
 
-   - **Input mapping** - used to create an item inside of the data source that you selected.
-     - **Form field or text** - you can select a field within your form or type in text manually to represent the value you want to your new item to contain.
-     - **Data source field** -  select a field in your data source to hold the new value.
-     - **Add mapping** - you can choose to create multiple items in your data source by clicking on **Add mapping** button. You can also remove fields by clicking on the **Bin/Trash** icon ![Bin/Trash button](/images/bin.png).
-   - **On success mapping** - select the field(s) in the form which will store information and populate the **data source field or text** field with the respective data source value. To learn more about success mapping go to [On Success Mapping](/platform/rules/general/success-error-mapping/#on-success-mapping).
-   - **On error mapping** - select the field(s) in the form which will store error messages. Then type in a value or use Error message, to create a system generated error message if an error occurs during rule execution. To learn more about error mapping go to [On Error Mapping](/platform/rules/general/success-error-mapping/#on-error-mapping).
+**If the response is missing**, check SharePoint before trying again. A missing ID on the form does not establish that the write failed. If the task exists, check the success mapping. If it is absent, check access, required columns and the error response. Do not clear an existing ID simply to enable another attempt.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+In **Rules**, select the rule name to edit it. Use the slider to disable it, **Duplicate** ![Duplicate rule](/images/duplicate-button.jpg) to copy it or the bin ![Delete rule](/images/bin.png) to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Data rules go to [Data rules](/platform/rules/data/).
+[Find the task by ID](/platform/rules/data/find-items/) and read its title back into the request.
 
-To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
-
-
+See [Data rules](/platform/rules/data/) for related actions and [Mappings](/platform/rules/general/mappings/) for the direction of each field pair.

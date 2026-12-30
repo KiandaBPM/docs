@@ -8,119 +8,93 @@ typora-root-url: ..\..\..\..\static
 
 ### Overview
 
-The **SharePoint data connector** lets Kianda processes interact directly with SharePoint data—whether to display data in forms or dashboards or to update SharePoint lists dynamically.
+A buyer requests a pump inspection. The maintenance team needs a task, the buyer needs a copy of the quote and the engineer wants to attach photos from site. You can use one SharePoint connection for all three if it has access to the relevant list and libraries.
 
----
+![A task goes to a list through Data rules. A quote or photo goes to a library through a File field. A reviewer joins a group through SharePoint rules.](/images/sp-guide-routes.svg)
+
+| What do you want to do? | Where to start in Kianda |
+| --- | --- |
+| Store a quote or capture site photos | [File field and library settings](#store-quotes-and-site-photos) |
+| Offer a choice of existing tasks | [List field](#3-binding-sharepoint-data-to-kianda-ui) |
+| Create, find, update or delete a task | [Data rules](#work-with-a-sharepoint-list) |
+| Find the SharePoint account for a reviewer | [Find a user](#5-quick-example-retrieving-a-user-id-from-sharepoint) |
+| Create a group or change its membership | [SharePoint rules](/platform/rules/sharepoint/) |
 
 ### 1. Setup: Adding a SharePoint Data Connector
 
-To add a SharePoint connector:
+If a site owner has already provided a test connection, confirm the site, list and libraries with them. Skip registration and use that connection in Designer. The names **SharePoint**, **Tasks**, **Documents** and **Photos** below are examples.
 
-1. Go to **Administration → Data sources**.
-2. Click **“Add new”**, then select **SharePoint**.
-3. Configure:
+1. In **Administration > Data sources**, select **Add new data source**. In **Register a new datasource**, choose **SharePoint** for the settings shown here.
+2. In **SharePoint details**, enter a recognisable **Display name** and the **Site URL**. Use the site that contains the list or library. A sharing link to a single file points to a different resource.
+3. Choose the **SharePoint version** that matches your site. The options shown are **SharePoint Online**, **SharePoint 2016** and **SharePoint 2013**. For this single site, choose **Site** under **Scope**. Choose **Site Collection** only if the connection needs that wider scope.
+4. Ask the site administrator which **Authentication mode** to use. Complete the settings for **Microsoft Entra** or **System User Credentials** as appropriate. For a private network, check whether you need [Kianda Cloud Connect](/platform/connectors/#kianda-cloud-connect).
+5. Select **Test connection**. If it succeeds, select **Save** and review **Security**. Set [Connection administrators and Connection users](/platform/connectors/#setting-security-for-data-sources) to control who can edit or use this connection. Confirm permission for each intended operation in SharePoint separately.
 
-   * **Display Name**: Choose a meaningful identifier (e.g., “HR Site Connector”).
-   * **Site URL**: Link to your SharePoint site.
-   * **SharePoint Version**: Choose from:
+![SharePoint details with SharePoint Online and Site selected. Microsoft Entra and System User Credentials are authentication choices.](/images/sp-guide-setup.jpg)
 
-     * SharePoint Online (Microsoft 365)
-     * SharePoint 2016
-     * SharePoint 2013
-   * **Scope**: Select either one **Site** or an entire **Site Collection**.
-   * **Authentication Mode**:
-
-     * **SharePoint Online Authorization** (requires admin rights)
-     * **System User Credentials** (uses username/password, no admin rights needed)
-4. Click **Test connection**—if successful, click **Save**, then optionally set up additional **Security** settings.([docs.kianda.com][1])
-
----
+*These settings belong to the SharePoint registration option. The separate SharePoint Online option opens Datasource details with Datasource Name, Site URL, Scope, Delegated Permissions and Authorize. Check which connection your administrator has provisioned before following these steps.*
 
 ### 2. SharePoint Query Parameters You Can Access
 
-Once connected, the connector exposes both default SharePoint metadata and any custom list columns. Common fields include:
+Choose a list or library before you pick columns. The available fields depend on that selection. Look for **ID** and **Title** in **Tasks**. Other columns can include **Description**, **Priority**, **Status**, **Created**, **Modified** and custom fields such as **Location**.
 
-`ID`, `Content Type`, `Title`, `Modified`, `Created`, `Created By`, `Modified By`, `Version`, `Server Relative URL`, `Item Child Count`, and more. Custom columns (e.g., `Location`) also appear in display, value, and sort dropdowns.
-
----
+An item ID identifies a row within its list. Titles can repeat. The **Title** on a photo is library metadata. Giving it the same text as a task makes it easier to find but does not link the two records.
 
 ### 3. Binding SharePoint Data to Kianda UI
 
-To display SharePoint list items:
+For a task picker, add a [List field](/platform/controls/input/list/) called **Task**. Choose **Data source**, then the connection and **Tasks**. Set **Display field** to **Title**, **Value field** to **ID** and **Sort by** to **Title**. If users cannot tell two titles apart, use a display column that also includes a reference. Keep **ID** as the value for the [Find items filter](/platform/rules/data/find-items/).
 
-* Use the **List Control** in a form:
+#### Store quotes and site photos
 
-  1. Design or open your form in the **Process Designer**.
-  2. Add a **List** input control.
-  3. Under **List Source → Data source**, select your SharePoint connector.
-  4. Set **Display Field**, **Value Field**, and optionally **Sort by** (and sort direction).
-  5. Optionally, apply **Conditions** or cascading logic.
+In **Administration > Designer**, open a test purchase request with a text field called **Item or service**. Add two [File fields](/platform/controls/input/file-upload/) so that a PDF and a set of photos can have different destinations and file types.
 
-This makes the list option dynamic—automatically reflecting updates from SharePoint.
+1. Name the first field **Supplier quote**. Under **Save location > Destination**, choose the SharePoint connection and the **Documents** library. Set **Folder structure** to **None** to save directly in the chosen location. Enter `.pdf` under **File extension** and confirm the field.
+2. Name the second field **Site photos**. Choose **Destination > SharePoint > Photos**. Select **Process** to keep uploads under the process folder. All requests in this process can use the same folder, so choose distinct filenames.
+3. On **Site photos**, set **Allow uploading multiple files** and **Enable media capture** to **Yes**. Set **File extension** to `image/*`. Keep **Allow file override** and **Allow remove file** off for this exercise. Try the camera on the intended device or select images from the file picker.
 
----
+![Supplier quote uses the Documents library and the None option to save directly in the selected location.](/images/sp-guide-documents.jpg)
+
+*Use None for a quote that belongs directly in Documents.*
+
+![Site photos uses the Photos library and a Process folder. Multiple uploads and media capture are enabled, with image/* as the file filter.](/images/sp-guide-photos.jpg)
+
+*Process groups uploads by process. If each request needs its own folder, review the Custom option in the [File guide](/platform/controls/input/file-upload/#choose-where-to-store-the-file).*
+
+#### Give the photos a title
+
+In **Site photos**, expand **SharePoint metadata mapping**. Select **Add mapping**. On the left, under **Form field or text**, select **Purchase request > Item or service**. On the right, under **Data source field**, choose **Title**. Confirm with **OK**.
+
+![SharePoint metadata mapping sends Item or service on the purchase request to Title in the photo library.](/images/sp-guide-metadata.jpg)
+
+*The library can show Inspect pump in its Title column while each file keeps a distinct name, such as pump-front.jpg or pump-seal.jpg.*
+
+**Check the result in a test site.** Enter `Inspect pump`, attach a sample PDF and choose two different test images. Save the test request. Reopen it and check the files in both fields. In SharePoint, open **Documents** to check the PDF, then **Photos** to check the process folder, both filenames and the **Title** column. If a file is missing, check the selected library, folder and upload permissions. If only the title is missing, check the source value and the metadata mapping on **Site photos**.
+
+Already have a document in SharePoint? Use [Set existing file](/platform/rules/files/set-file-field/) with a path relative to the data source, such as `/docs/filename.pdf` for a root site with a `docs` library. For files attached to a **list item**, use [Get attachments](/platform/rules/sharepoint/get-attachments/).
 
 ### 4. Managing SharePoint from Kianda via Rules
 
-Kianda offers a suite of SharePoint-specific rules to perform CRUD operations and permission management via the SharePoint API.
+#### Work with a SharePoint list
 
-Available rules include:
+Treat **Tasks** as a table. Each item has an ID and columns. In Designer, choose **Add a rule > Data** to work with items in an existing list. The four operations are create, read, update and delete (CRUD).
 
-* **Create objects**:
-  * **Create Item / Document** — Create items and upload documents..
-  * **Create Site** — start a new SharePoint site using a template.
-  * **Create List** — add a new list to a SharePoint site.
-  * **Create Group** — create a user group in SharePoint.
+| Step | Rule | What to check in the test list |
+| --- | --- | --- |
+| 1 | [Create item](/platform/rules/data/create-item/) | Send **Item or service** to **Title**. Keep the returned **ID** in **Task ID**. |
+| 2 | [Find items](/platform/rules/data/find-items/) | Filter by **ID Equals Task ID**. Read the title back before making a change. |
+| 3 | [Update item](/platform/rules/data/update-item/) | Change that title to `Inspect pump seal`. Check another task with the original title is untouched. |
+| 4 | [Delete item](/platform/rules/data/delete-item/) | Optionally remove only your disposable test task after checking its ID. |
 
-* **User and Permissions Management**:
-
-  * **Find a User** — search by display name, email, or ID; retrieve User ID or Username.
-  * **Add User to Group**
-  * **Remove User from Group**
-  * **Reset Item Permissions**
-
-* **File and Attachment Handling**:
-
-  * **Check In / Out an Item** — with support for comments.
-  * **Get List Item Attachments** — retrieve attachments for use in forms.
-  * **Create Anonymous Link** — generate a public-access link to a file.
-
-Workflow integration:
-
-* Attach rules to form fields, processes, or buttons.
-* Provide a title, set optional **Conditions**, map **Success** and **Error** outputs.
-* Rules can run automatically (e.g., on load) or via manual triggers.
-
----
+Use [SharePoint rules](/platform/rules/sharepoint/) for site operations such as creating the **list itself** or managing a SharePoint group. Adding a person to a group is a separate decision from storing a quote.
 
 ### 5. Quick Example: Retrieving a User ID from SharePoint
 
-**Use case**: Auto-populate a form based on user lookup.
-
-1. Create a text field in your form (e.g., "Email Input").
-2. Attach a **Find a User** rule:
-
-   * Choose your SharePoint data source.
-   * Set search criteria (e.g., “Search by Email”).
-   * Map “Username” or “User ID” into target fields.
-3. Optionally add success/error mapping and rules conditions.
-4. Trigger the rule (on load or via button).
-
----
+1. Add **Contact email**, **SharePoint username** and **SharePoint user ID** to your form. Select a dedicated **Check user** button.
+2. Choose **Add a rule > SharePoint > Find a user**. Select the connection, set **Find user by** to **Email** and use **Contact email** as the search term.
+3. Under **On success mapping**, map **Username** and **User Id** to the two output fields. See [Find a user](/platform/rules/sharepoint/find-a-user/) for the full check before using the ID for a membership change.
 
 ### Summary & Best Practices
 
-| Task                 | Approach                                                               |
-| -------------------- | ---------------------------------------------------------------------- |
-| **Set up connector** | Admin → Add new → Choose SharePoint → Configure → Test → Save          |
-| **Populate UI**      | Bind SharePoint via List Control with proper mapping and filters       |
-| **Run operations**   | Use SharePoint rules—Define rule, set source, conditions, and mappings |
-| **Handle data flow** | Use Success/Error mapping to chain logic or give user feedback         |
-
-**Tips for Developers**:
-
-* Use consistent names for connectors to avoid confusion.
-* Apply conditions and error mappings for robust user experience.
-* Use rule chaining (e.g., Find user → Add to group) to build advanced logic.
-* Test thoroughly with both Site and Site Collection scopes, and across auth methods.
-
+- Keep the site and list together with the item ID. The same number can identify a different item in another list.
+- Check files in the destination library and on the reopened form. A file name and its library title serve different purposes.
+- Reset lookup results before a fresh search. Use [error mappings](/platform/rules/general/mappings/) for reported failures. Check the destination before retrying a write whose result is unclear.
