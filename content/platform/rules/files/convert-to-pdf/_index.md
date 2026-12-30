@@ -4,68 +4,75 @@ typora-root-url: ..\..\..\..\..\static
 weight: 2
 ---
 
-The **Convert to PDF** rule allows you to convert a Word document (.doc or .docx) into a PDF (.pdf) file. This rule is very useful when sharing Word documents using the **send email** rule, the **Convert to PDF** rule will convert a file into PDF which can be **attached** to an email. This will allow other users to open the PDF file on any device.
+Use **Convert to PDF** to turn an existing Word file (`.doc` or `.docx`) into a PDF in a separate File field. Start by opening the Word file. If it still contains blank labels or template tags, finish generating the document first.
 
-## When to use 
+## When to use
 
-You can use this rule when you need to convert a .doc or .docx file into a PDF. PDF files are very useful as they can be opened on any device. 
+![If you have a finished Word file, convert Review document into Review PDF. If you have a template, use Generate Word document with its PDF option and put the result in Review document.](/images/pdf-two-routes.svg)
 
-You can add this rule:
+- **You already have a completed Word file.** Follow this guide. A requester can open the Word copy, check it and select **Create PDF** when ready.
+- **You have a blank template and only need the PDF.** Use [Generate Word document](/platform/rules/files/generate-word-document/) with **Convert to PDF?** set to **Yes**. Check that the selected destination accepts PDF files. You can skip the separate conversion rule.
 
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+You can attach the rule to a field, a form or a process. A button gives the user control over when to convert. A form rule runs on submission and a process rule runs on load. Consider what happens if someone reopens a request. See [Multiple rules](/platform/rules/general/multiple-rules/).
 
 ## Before you get started
 
-In advance of using the **Convert to PDF** rule, in your process you need to have created at least one or more forms. The rule also requires two file fields in order to select a **Word document** file and the other is used to store the **converted PDF version**. To learn how to add a file go to [File upload control](/platform/controls/input/file-upload/).
+Open a test process in **Administration > Designer** with **Administrator** or **Design business process** access. On **Purchase request**, add or identify these [File fields](/platform/controls/input/file-upload/). Keep both visible for the test.
 
-- **File field** **(Word document)** - used to hold the Word document file that you want to convert.
-- **File field** **(Converted PDF file)** - used to store the converted PDF version of the original Word document file.
+| File field | What it holds |
+| :--- | :--- |
+| **Review document** | One completed Word file. Open it and check the purchase details. |
+| **Review PDF** | The destination for the new PDF. Start with an empty field and check that it accepts `.pdf` files. |
+
+If your process also generates the Word file, keep **Review template** as a third, separate field. Leave conversion off in **Generate Word document** so **Review document** contains a Word file for this rule.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. On the form, choose **Controls > Actions > [Button](/platform/controls/actions/button/)**. Name the button **Create PDF** and select it. Keep email and submission actions off this button for the first test.
+2. Select **Add a rule > File management > Convert to PDF**. Set **Title** to **Create review PDF**. Use **Edit conditions** if conversion should run only for certain requests. See [Conditions](/platform/rules/general/conditions/).
+3. Under **Action**, open **Convert Word File**. Expand **Purchase request** and choose **Review document**, the field with the completed copy.
 
-2. Click on **Add a rule** > **File management** > **Convert to PDF**.
+![The source picker lists Review template and Review document under Purchase request. Choose Review document.](/images/pdf-pick-file.jpg)
 
-3. In the **Edit rule - Convert to PDF** dialog box, give the rule a title in the **Title** field.
+*If these are the only two fields in your template-based process, close the dialog and add Review PDF to the form. Reopen or add the rule and select the source again.*
 
-   ![Edit rule - convert to PDF](/images/convert-to-pdf-edit-rule.jpg)
+![Convert Word File contains Review document. Converted PDF File is still empty on the right.](/images/pdf-choose-source.jpg)
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*The source is selected. The destination on the right is still empty.*
 
-5. Under the **Action** section fill out the following:
+4. In **Converted PDF File**, choose **Purchase request > Review PDF**.
+5. Check that the two fields are different. Select **OK** and save the design.
 
-   - **Convert Word File** - used to hold the Word document file that you want to convert.
+### Check the result
 
-   - **Converted PDF File** - used to store the converted PDF version of the original Word document file.
+1. Open a saved test request. Upload a completed Word file to **Review document** or generate one from the template. Check a value you can recognise, such as supplier code **SUP-002**.
+2. Select **Create PDF** once. Look for a new file ending in `.pdf` in **Review PDF**.
+3. Open that PDF. Compare the supplier code, totals, table rows and page breaks with the Word document. If an approver needs to open the stored copy, check access as that reader before sharing the link.
 
-      See below for an example of a Word document before and after conversion, note the file extension in the **Word file** field before converting into a PDF:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/pdf-result-example.gif">
+  <img src="/images/pdf-result-example-still.png" alt="The original example has a .docx in Word file. After conversion, Converted PDF file holds a separate .pdf." style="max-width:100%;height:auto">
+</picture>
 
-     ![Convert to pdf before](/images/convert-to-pdf-example-before.jpg)
+*Before and after in an earlier Kianda example. Word file corresponds to Review document and Converted PDF file to Review PDF.* [Replay the GIF](/images/pdf-result-example.gif) · [View the still](/images/pdf-result-example-still.png)
 
-     Below is an image representing the result after converting the Word document file into a PDF, note the file extension in the **Converted PDF file** field:
+### Troubleshoot conversion
 
-     ![Edit rule - convert to PDF](/images/convert-to-pdf-example.jpg)
-
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+| Symptom | First check |
+| :--- | :--- |
+| The source is missing from the picker | Check the form and the field type. Both selectors need File fields. |
+| The button produces no PDF | Check that the source opens as a Word file. Inspect the rule switch, conditions and [Rule diagnostics](/troubleshooting/rule-diagnostics/). If the button performs validation, resolve any validation errors first. |
+| The PDF contains empty tags | Open the source. If it is the blank template, select the completed Word field and try again with an empty test destination. |
+| The PDF shows an older request | Check the file already in the destination and its [replacement settings](/platform/controls/input/file-upload/#control-replacement-and-removal). Use a fresh test record to isolate the conversion. |
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button, form or process that owns the rule. Under **Rules**, select the rule title to edit it or use the switch to disable it. Use **Duplicate** to copy a rule and check the new conditions and destination before enabling it. Use the **bin** to remove an unwanted rule. Save the design after making changes.
 
 ### User tip ![Target icon](/images/05.png)
 
-- When converting files to a **PDF format**, you can set the **destination** of the **converted file field** to a location where you want to **store** the PDF. This will save you some time as you will not have to **download** the converted file because the **destination** that you choose in the file field will keep a separate copy.
+Choose the storage location on **Review PDF** itself. Open the field with the pen and select **Destination**. Check the folder and write access there if the source opens but the PDF cannot be stored.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other File management rules go to [File management rules](/platform/rules/files/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+For email, select **Review PDF** in [Attachments](/platform/rules/communications/send-email/#attachments) and check the attachment before sending. See [File management rules](/platform/rules/files/) for other file actions.

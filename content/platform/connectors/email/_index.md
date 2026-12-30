@@ -4,94 +4,90 @@ weight: 6
 typora-root-url: ..\..\..\..\static
 ---
 
-In your company's Kianda platform you can connect an emailing service such as Outlook or Gmail. This allows you to send automated emails from a specified email account such as support@ or info@. The email connector feature It is mostly used when applying the **Send email** rule, which allows you to set a **From** field. For example setting up a payroll **Email connector** would be used to send automated emails to employees with their payslips attached. To learn more about send email rule go to [Send email](/platform/rules/communications/send-email/).
+To send a purchase approval from a shared address, first check whether your workspace already uses a [global SMTP connector](#setting-up-a-global-smtp-mail-connector). If the process only needs to send messages, choose **SMTP only**. You can set up sending without configuring an incoming mailbox.
 
 ## How to get started
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+You need the **Administrator** or **Manage data sources** role to manage data sources. Check your rights to edit an existing connection before changing it. Agree the sending account, permitted sender address and a test inbox with your mail administrator.
 
-2. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and choose **Email** from the list of data sources provided.
+1. Open **Administration > Data sources**. Check for an existing connector approved for this use.
+2. To create one, select **Add new data source > Email**. On **Email connection details**, enter a **Display name** that tells designers what it does, for example **Purchase review mail**.
+3. Choose **Email provider** and **Connection mode**. Follow the [Office 365](#connect-office-365) or [Other](#connect-another-provider) steps below.
 
-3. You will be automatically brought to the **Email connection details** page where we can start setting up the email connector.
+| What the process needs | Connection mode |
+| :--- | :--- |
+| Read incoming messages | **IMAP only** |
+| Send messages, such as a review request | **SMTP only** |
+| Read and send messages | **IMAP & SMTP (Read & Send Emails)** |
 
-   ![Sharepoint datasources](/images/email-connector-settings.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/mail-mode-example.gif">
+  <img src="/images/mail-mode-example-still.png" alt="The Connection mode selector shows IMAP only for reading, SMTP only for sending, and IMAP and SMTP for both." style="max-width:100%;height:auto">
+</picture>
 
-4. Choose a **Display name** for your email connector. This is used to distinguish between different email connectors on your platform.
+*Three alternative settings. Choose the one that matches the work this connector needs to do.* [Replay the GIF](/images/mail-mode-example.gif) · [View the still](/images/mail-mode-example-still.png)
 
-5. In the following example we will use an outlook office 365 IMAP to set up the connector. Fill in the following details:
+### Connect Office 365
 
-   - **IMAP server** - the IMAP server address of your provider. **outlook.office365.com** in this example
-   - **IMAP server port** - the IMAP port your provider listens to. Port number is **993** in this example.
-   - **Use SSL** - IMAP security of your provider. Outlook uses SSL therefore we need to **enable** it.
-   - **Username / email** - the email provider credentials. In this example we are creating a support@ connector.
-   - **Password** - the password to access your email account.
-   - **Enable mail send from** - allows you to fill in details used to send emails.
+1. Set **Email provider** to **Office 365** and confirm the mode. Enter the authorised sign-in address in **Office 365 username**.
+2. For a mode that reads mail, enter **Mailbox email** if the mailbox differs from the sign-in address. Leave it empty to use the same mailbox. Check that the account has access.
+3. For a mode that sends mail, check **SMTP default "from" email**. Use an address the account is authorised to send from.
+4. Select **Authorize** and complete the sign-in with the approved account. Check the connection status, then [test and save](#test-and-save-the-connection).
 
-   To learn more about IMAP settings and how to obtain them, go to [IMAP settings](/platform/connectors/email/#imap-settings).
+![The Office 365 provider with both protocols selected shows Office 365 username, Mailbox email, SMTP default from email and Authorize.](/images/mail-office-account.jpg)
 
-   ![IMAP settings](/images/email-connector-imap.jpg)
+*Both sets of fields appear here because the example uses IMAP & SMTP. For an outgoing review email, select SMTP only.*
 
-6. If you select **Yes** in the **Enable mail send from**, you are prested with SMTP details. Fill out the following:
+If an older setup asks you to enter a mailbox password for Exchange Online IMAP, use the **Office 365** authorisation path. Microsoft has [retired basic authentication for Exchange Online IMAP](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online). If sign-in or consent is blocked, ask your mail administrator to check the account and organisation policy.
 
-   - **SMTP server** - the SMTP server address of your provider. In this example it is **smtp.office365.com**.
-   - **SMTP server port** - the SMTP port your provider listens to. In this example it's port **587**.
-   - **Use SSL** - IMAP security of your provider. Outlook uses SSL therefore we need to **enable** it.
-   - **Email Address** - Used to send test email to ensure emails are delivered.
-   - **Use same credentials as above**
-     - **Yes** - selecting this will ensure to use the same credentials as stated in the above IMAP settings.
-     - **No** - selecting  this will enable you to use different credentials for the SMTP server.
+### Connect another provider
 
-   To learn more about IMAP settings and how to obtain them, go to [SMTP settings](/platform/connectors/email/#smtp-details).
+Select **Other**. Get the server names, ports, encryption requirements and supported sign-in method from the provider. Complete the sections shown for your mode. Use your provider's values for each server, even if the form shows a different example.
 
-7. When you have added Email details, you are ready to test your connection and add security. At the bottom of the **Email details** page, click on **Test connection** button ![Test connection for REST Service](/images/test-connection.jpg) and if the service has been correctly configured, then you should receive a notification saying **Connection test succeeded**.
-
-8. Click on **Save** ![Save connection button](/images/save-connection.jpg)to save the connection and you will receive a notification saying **Details saved successfully**.
-
-9. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
-
-10. Click on **Close** to close the details page and return to the datasource management main view.
+![Other with both modes enabled shows separate IMAP and SMTP server, port, Use SSL and account fields, plus SMTP Test Email Address.](/images/mail-other-settings.jpg)
 
 ### IMAP settings
 
-Internet Message Access Protocol, or IMAP, is **a standard email retrieval (incoming) protocol**. It stores email messages on a mail server and enables the recipient to view and manipulate them as though they were stored locally on their device(s). These settings are needed to connect to your emailing service and authentication of ownership. In order to activate your email connector we need to fill out the following:
-
-> Note: some email providers need IMAP settings enabled as they are disabled by default.
-
-- **IMAP server** - IMAP server is an address for a given mailing service, it usually comes in the form of **imap.yourdomain.com**. For example Google's IMAP is **imap.gmail.com**. To access your IMAP address, contact your email provider or email server.
-- **IMAP server port** - Indicates which port your IMAP server listens to. The IMAP server typically listen to a well known port **143** or **993** with **SSL/TSL** functionality. The port information can be found by contacting your email provider.
-- **Use SSL** - Secure Socket Layer (SSL) is a standard technology for keeping the internet connection secure and safeguarding. Contact your email provider to find out if **SSL** is required when accessing IMAP server.
-- **Username/ email** - The credentials used to access your emailing account. Indicates which email will be used to send mail.
-- **Password** -  The credentials used to access your emailing account.
-- **Enable mail send from** - With this option you can choose the ability to send email **OUT** to others using the connected emailing service. If you choose **Yes**, you need to fill in **SMTP details**. To find out more got to [SMTP detail](/platform/connectors/email/#smtp-details).
+For incoming mail, enter **IMAP server** and **IMAP server port**. Set **Use SSL** as specified for that server. Enter the receiving account's **Username / email** and **Password** in **IMAP Settings**. Check with the provider that this mailbox can use IMAP and the sign-in method shown.
 
 ### SMTP details
 
-Simple Mail Transfer Protocol or SMTP, is **a standard email outgoing (sending) protocol**. It is used for sending email messages from one email account to another via the internet. The SMTP server checks whether the two emails are valid and proceeds with sending of the email. To be able sending of email using your email provider, the following details need to be filled out:
+For outgoing mail, enter **SMTP server** and **SMTP server port**. Check **Use SSL** for the outgoing server separately. Fill in **SMTP Username** and **Password** under **SMTP Settings**. Put an approved test inbox you can inspect in **SMTP Test Email Address**. This is the recipient for testing.
 
-- **SMTP server** -  SMTP server is an address for a given mailing service, it usually comes in the form of **smtp.yourdomain.com**. For example Google's SMTP is **smtp.gmail.com**. To access your IMAP address, contact your email provider or email server.
-- **SMTP server port** - Indicates which port your SMTP server listens to. The SMTP servers typically listen to port **25** if unencrypted or **465** with **SSL** encryption. The port information can be found by contacting your email provider.
-- **Email address** - Used to send test email to ensure emails are delivered.
-- **Use same credentials as above** - By choosing **Yes**, you will be using the same credentials to log into your SMTP server as you are to the IMAP server. If your SMTP server credentials are different, select **No** to be presented with:
-  - **SMTP Username** - The credentials used to access your SMTP provider.
-  - **Password** - The credentials used to access your SMTP provider.
+If your organisation uses [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/), confirm the connection requirements with its administrator before changing **Use Kianda Cloud Connect?**.
 
+### Test and save the connection
 
+![The connector actions are Test connection, Save, Security and Close.](/images/mail-test-actions.jpg)
+
+1. Treat **Test connection** as a possible live send. Check the account and any test address, then select **Test connection**. If it fails, check the selected mode and the account settings for that mode before retrying.
+2. After a successful test, select **Save**.
+3. Open **Security**. Set **Connection administrators** for people who can edit the connection and **Connection users** for those who need to query it. Leaving **Connection users** empty allows any user to query the data source. Review [data source security](/platform/connectors/#setting-security-for-data-sources) before sharing access.
+4. Save the security settings and select **Close**.
+
+### Verify one review email
+
+In an isolated test process, open the [Send email rule](/platform/rules/communications/send-email/#email-connector). Set **Send via connector** to **Yes**, select **Purchase review mail** in **Email connector** and choose whether to **Save Sent Items**. Set **To** to the approved test inbox only. Leave **CC**, **BCC** and attachments empty for the first check.
+
+When authorised to send, trigger the rule once. Confirm that one message arrives with the expected sender and subject. A successful connection test alone cannot tell you which sender the recipient saw.
+
+| Symptom | What to check |
+| :--- | :--- |
+| No outgoing settings | Check **Connection mode**. IMAP only is for reading. |
+| Reading works but sending fails | Check the SMTP settings or Office 365 authorisation and the account's permission to use the sender address. |
+| Connection test passes but the inbox is empty | Check the rule's recipients, switch and conditions, then [Rule diagnostics](/troubleshooting/rule-diagnostics/) and the test inbox's junk folder. Check before sending again. |
+| An unexpected sender appears | Check the global preference below, the selected connector and the account's authorised sender. |
 
 ## Setting up a Global SMTP mail connector
 
-As mentioned above, you can create multiple **Email connectors** and use them to send emails using different email accounts such as support@ or info@. You can also choose to ignore all **email connectors** as well as the no-reply@kianda.com emails by enabling one **Global SMTP connector** which forces all sent email to come from one single connector. To set a **Global SMTP connector**, you need **Administrator** rights in your Kianda platform.
+A global connector takes precedence over individual sender settings. Changing it affects platform email beyond this one process. You need **Administrator** access and a tested connector that can send mail.
 
-> Note: to set up a global SMTP mail connector, you need to have an **Email connector** set up, see the steps under [How to get started](#how-to-get-started) on how to set up an email connector. 
+![With the custom connector preference off, check Send via connector in the rule. With it on, check the platform SMTP connector first.](/images/mail-connector-scope.svg)
 
-1. From the Kianda home page, click on **Administration** > **Subscription** > **Subscription Details**.
+1. Open **Administration > Settings > General Settings > Platform preferences**. Locate **Use a custom email connector**. If you are investigating a sender, inspect the current setting before making changes.
+2. For an approved platform-wide change, record the current selection, choose **Yes** and select the intended SMTP connector. Review any option to save messages to **Sent Items**.
+3. Select **Save changes**. Verify the sender in an approved test inbox for the process and for a separate platform email affected by the change.
 
-2. Under General settings, select **Yes** on the **Enable Global SMTP Main Connector** option.
+![Use a custom email connector is set to No. The help text says Send platform email through your SMTP connector.](/images/mail-global-preference.jpg)
 
-3. A **SMTP Email** connector dropdown box appears. Select your desired email connector.
-
-4. In the **Enable save to "Sent Items"** option select **Yes** if you want your email to save all emails sent and select **No** to not save. If you select **Yes**, the emails will be saved in the **Sent Items** folder in your email.
-
-   ![Global settings](/images/email-connector-global-settings.jpg)
-
-
-
+*This example shows the global preference off. Leave it unchanged when you only need to configure one rule.*

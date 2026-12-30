@@ -4,146 +4,107 @@ weight: 2
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**File upload controls** (fields) can be inserted in a form if you want form users to be able to upload or store a file(s). File upload fields can also be useful if you want a file to be generated from the information entered in a form or if you want a file to be sent as part of your process - see [Rules](/platform/rules/) for more information. 
-
-For example, in an Inspection process, you may want the user (an inspector) to be able to upload the details of their inspection as a PDF file or photos as they complete an Inspection Form; or you may want the Kianda system to generate a report based on the information in the Inspection Form and to email this as a PDF file to a supervisor.
+Use a **File** field to collect an upload, store a template or receive a document from a rule. Decide what belongs in the field and who can remove it. **Removing an attachment can also delete the file from storage**, depending on the settings you choose.
 
 ## How to get started
 
-1. To add a **File upload field** to a form, first open the relevant process. 
+In this example a requester uploads a Word file to **Review document**. A separate [Convert to PDF](/platform/rules/files/convert-to-pdf/) rule can then write the PDF to a second field.
 
-2. Select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible).
+1. Open a test process in **Administration > Designer** as an **Administrator** or a user with **Design business process** access to that process. Select the **Purchase request** form.
+2. Select **Controls > Input > File**. In **New field - File**, set **Title** to **Review document**. Check the unique **Name** suggested from the title, for example `reviewDocument`.
+3. Add **Help text**, such as *Upload one completed Word document for review.* Users can open this guidance from the question mark beside the title. Use **Custom CSS class name** only if you have a matching style in [Global CSS](/low-code/global-css/).
+4. Select **Destination** and choose a location you can use for testing. Choose **None** under **Folder structure** to save directly there. Start with **Original file name**.
+5. For this single upload, enter `.docx` in **File extension**. Set **Allow uploading multiple files**, **Allow file override** and **Allow remove file** to **No**. Leave the button text as **Browse**.
+6. Select **OK**. Save the draft in Designer. Use a disposable file and an isolated test record to [check the upload](#saving-changes-and-version-history).
 
-3. Click on **Controls** in the left-hand pane to expand the Controls menu.
+![The selected Review document field shows Browse, the drag handle and the edit and delete controls.](/images/upload-selected-document.jpg)
 
-4. Select **Input** to view the range of Input controls and click on **File**. A **New field - File** dialog box will open with a range of options you can choose from for your new File upload field.
+*Select the field title to configure it in Designer. Use Browse on the running form to choose a file.*
 
-   ![Edit file upload field dialog box](/images/new-file-field2.jpg)
+### Choose where to store the file
 
-   
+Under **Save location**, select **Destination** to choose Kianda storage or a configured external data source. Check access to the destination and the folder before using a live process. Set **Open file behaviour** to **Download** or **Open in browser** to suit the file and the device.
 
-5. **Title**: You can change the name of the File upload field from the default '**File 1**'.
+![The Kianda Files destination with Download and the four Folder structure choices. None is selected.](/images/upload-folder-options.jpg)
 
-6. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
+| Folder structure | Where to look for the file |
+| :--- | :--- |
+| **None** | Directly in the selected location |
+| **Process** | In a folder for the process |
+| **Process / Form** | In a form folder under the process folder |
+| **Custom** | In the hierarchy you set up using the folder options |
 
-7. **Help text**: You can insert text to help the form user to complete the File upload field - if you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
+### Choose how to name the file
 
-   ![File upload help text example](/images/file-upload-help-text.jpg)
-   
-8. **Custom CSS class name** - You can type the name of a CSS class to allow the File upload to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
+- **Original file name** keeps the name supplied with the file.
+- **Auto generated** lets Kianda supply the name.
+- **From form field** reveals **File name field**. Select a field, for example **Purchase request > Item or service**, and fill it in before uploading. If two requests can have the same item, choose a more distinctive value such as a request reference.
 
-9. **Save location**: This is the location the file will be saved to. When you click on the **Destination** button, a **Select datasource** dialog box opens in which you can choose where to save the file(s):
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/upload-name-example.gif">
+  <img src="/images/upload-name-example-still.png" alt="Original file name, Auto generated and From form field are the three choices. The last reveals File name field with Item or service selected." style="max-width:100%;height:auto">
+</picture>
 
-   ![Select datasource dialog box](/images/file-upload-datasource.jpg)
+*The same File field with three different naming options. Only From form field needs a source field.* [Replay the GIF](/images/upload-name-example.gif) · [View the still](/images/upload-name-example-still.png)
 
-   You can choose to save the file or files to Kianda or to another external data source.
+### Control replacement and removal
 
-10. **Open file behaviour**: You can choose whether the file is downloaded or opens in an internet browser.
+Under **Upload & file handling**, decide whether users need one file or several. For a single file, **Allow file override** lets a later upload replace the current one. With **Allow uploading multiple files** set to **Yes**, users can add files alongside the existing ones. Use **Show uploaded files count** to show the number of files.
 
-11. **Folder structure**: If you have chosen an external data source as the 'Save location' for the file(s) uploaded to the file upload field, you can then choose the folder structure you want to use for saving the files to that external data source.
+Set **Allow remove file** to **Yes** only if the user should be able to remove an attachment. This reveals **Remove and delete file**.
 
-12. **Allow file override**: You can choose whether or not to allow file override. If you choose 'Yes', if a user goes back into the form and uploads another file to the File upload field, this will override the original file they had uploaded. This option works in conjunction with the **Allow uploading multiple files** option - if you choose to allow multiple files to be uploaded, then the 'Allow file override' option is no longer relevant (as uploading more files will not override file/files already uploaded).
+![With Allow remove file enabled, No removes only the form reference. Yes also deletes the stored file.](/images/upload-remove-or-delete.svg)
 
-13. **Allow remove file**: If you select **Yes**, this allows the form user to come back into the form and remove the file they had previously uploaded, and another option appears - **Remove and delete file**: if you choose **Yes**, when the file is removed, it will also be deleted from the location where it was stored specified in the **Save location**; if you choose **No**, then only the reference to the file is removed from the form and the file remains in the **Save location**.
+- Choose **No** to remove the link from the form and leave the file in its save location.
+- Choose **Yes** to delete the stored file as well. Check who else uses that file before enabling this option.
 
-14. **Allow uploading multiple files**: Choose **No** to only allow the user to upload one file or choose **Yes** to allow the user to upload multiple files.
+![File settings with multiple uploads, removal and deletion enabled. The extension and background upload settings appear below.](/images/upload-file-options.jpg)
 
-15. **File name options**: Choose whether to keep the original file name, to have the file name auto generated by the system, or to be based on a form field. If you choose **From form field**, another option appears - **File name field** - allows you to select a field representing the name of the file:
+*This example allows several files and deletes stored files on removal. For the single review document above, leave those options off.*
 
-    ![File name field](/images/file-name-field.jpg)
+### Choose file types and upload methods
 
-16. **File extension**: You can set/limit the type of file(s) that can be uploaded by inserting a specific file type. For example, if you insert **.pdf** in the File extension box, when the user browses for the file to attach, the file type will automatically be set to .pdf. If you want to allow any type of file to be attached, leave this option blank.
+- Use **File extension** to filter the file picker, for example `.pdf` for a PDF or `image/*` for images. Leave it empty to allow any file type.
+- Enable **Allow drag & drop** for users who want to drag a file onto the field. For photos or video, try **Enable media capture** with the corresponding file type on the intended mobile device.
+- Under **Button settings**, adjust the text, icon and colour. A label such as **Upload quote** can distinguish this field from others on the same form.
 
-17. **Enable media capture**: If you choose **Yes**, this enables the user to capture media to upload - on a mobile device, when the user clicks on the Upload button their camera/video recorder will open (depending on whether you've selected the file extension to be image or video).
+### Set up background and chunked uploads
 
-18. **Button text**: By default, the File upload icon has the text **Browse**, but you can change this here.
+**Enable background upload** lets the upload run in the background. **Enable chunked upload** transfers the file in resumable parts. Kianda recommends chunks for larger files (over 2 MB) and slower networks. The 2 MB figure is guidance for choosing an upload method.
 
-19. **Button icon**: By default, the file upload icon is ![File upload icon](/images/file-upload-icon.jpg) but you can change this by clicking the **Button icon** drop-down menu and choosing a different icon from the large range of icons available.
+1. Open the File field, enable the upload options you need and select **OK**.
+2. Select the form's **Save** button. In **Rules**, open its [Save form](/platform/rules/form-actions/save-form/) rule. The rule in this example is titled **Save process**.
+3. Under **Action**, select **Perform background save** and choose **OK**.
+4. Repeat for **every** field or button with a Save form rule that can save this upload, including a separate submit button if it has one. Save the process design and test each path.
 
-20. **Enable background upload**: Select this checkbox to enable files to be uploaded using a background operation. This option is typically used in conjunction with the **Enable chunked upload** option.
+![The Save button has two rules. Save process appears above Close.](/images/upload-save-rules.jpg)
 
-21. **Enable chunked upload**: Select this checkbox to upload files using resumable chunks. This option can be useful if the file size is likely to be large or the network speed is likely to be slow.
+![The Save form rule titled Save process with the Perform background save checkbox under Action.](/images/upload-save-options.jpg)
 
-    **Note:** If you select **Enable background upload** and **Enable chunked upload** there is an additional step you need to take to ensure that these upload options work. In your form, you need to select <u>each field or button</u> that has a **Save process rule** applied to it, click on that rule to open the **Edit rule** dialog box and select the **Perform background save** checkbox. Then click **OK**. This will ensure that the upload options you've chosen for your File upload field work as intended.
+*The checkbox is clear in this example. Select it on each relevant save rule.*
 
-    For example, you would need to select the 'Save process' rule attached to the 'Save' button in your form (by clicking on the **Save** button and then clicking on the **Save process** rule):
-
-    ![Selecting Save Process rule](/images/selecting-save-process-rule.jpg)
-
-    This opens the **Edit rule - Save form** dialog box - check the **Perform background save** option and then click **OK**:
-
-    ![Edit rule dialog box perform background save](/images/save-process-rule-perform-background.jpg)
-
-    If the **Enable background upload** and **Enable chunked upload** options are chosen and a user completes a form while they are in an area with poor coverage, once the user re-establishes internet connection they will need to go back into Kianda and click the **Force refresh** button ![Refresh button](/images/refresh.png) at the top right of the **Home** page.
-
-    - **Show uploaded files count**: Select **Yes** to show the number of uploaded files.
-
-    
-
-22. Once you complete the **New field - File** dialog box and click **OK**, a new **File upload field** is added to your form, with the name you inserted as the **Title** in the dialog box (by default the title is **File 1** unless you change it). 
-
-   In the example of our Inspection Form, the new File upload field (titled **Upload photos**) added to the form could look like this when a user views it on a mobile phone (to see how your form or field will look on a mobile, view it in **Mobile preview** by using the **Preview** option which can be opened by clicking the play button icon ![Preview](/images/preview.png)):
-
-![File upload example mobile phone](/images/file-upload-example-mobile.jpg)
+If a connection drops during an upload, reconnect, return to Kianda and use **Force refresh** on the Home page. Reopen the record and check for the file in the field and at the destination before trying another upload.
 
 ### How to edit, move and delete File upload fields
 
-To edit a **File upload field**:
-
-1. Select the File upload field (by either clicking on the field title or on the field's **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
-
-![Select file upload field to edit](/images/file-upload-edit-field.jpg)
-
-3. The **Edit field - File** dialog box will open, enabling you to choose from the same range of options as appear in the **New field - File** dialog box (as already discussed in [How to get started](/platform/controls/input/file-upload#how-to-get-started)).
-
-![Edit date field dialog box](/images/file-upload-edit-field-dialog2.jpg)
-
-​	You can make any changes you wish in this dialog box and then click **OK** to confirm. 
-
-To move a **File upload field**, simply:
-
-1. Select the field's **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png).
-2. Drag and drop the field wherever you want to move it to within your form.
-
-![Date field drag handle](/images/upload-file-draghandle.jpg)
-
-To delete a **File upload field** from your form:
-
-1. Select the field (by either clicking on the field's name or its **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png).
-3. Click on **OK** to confirm.
+Select the field title or drag handle in Designer. Use the **pen** to change the settings and **OK** to confirm. Drag the handle to reposition the field. To delete the field from the design, check which rules depend on it, then use the **bin** and confirm with **OK**. To remove an attachment from a record, use the [removal settings](#control-replacement-and-removal) instead.
 
 ### How to edit File upload field properties
-To view or edit the field properties associated with a **File upload field**, select the field (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
 
-![Field properties](/images/file-upload-field-prop.jpg)
+Select the field and open **Field properties** on the right. Check **Field type** and **Title**. Use **Show title**, **Required**, **Enabled** and **Visible** to control how users interact with it. Adjust **Layout** and check both desktop and mobile widths.
 
-For example, the **Field Properties** associated with a **File upload field** titled 'Upload photos' are shown here and include:
+![Review document is a visible, enabled File field with Show title selected and Required clear.](/images/upload-document-properties.jpg)
 
-- **Field type** - The type of field, in this case a **File** field.
-- **Title** - The Title of the field, in this case 'Upload photos'.
-- **Show title** - If this is selected, the File upload field title will be shown in the form.
-- **Required** - If this is selected, the File upload field will be mandatory for the form user.
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-- **Visible** - If this is selected, the File upload field will be visible in the form.
-- **Layout** - The width of the blue bar can be adjusted to change the width of the File upload field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
+*For a rule's output, check whether making the destination required would block the user before the rule creates the file.* See [Field properties](/platform/controls/properties/#field-properties).
 
 ### Saving changes and version history
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
 
+Save the design in Designer. Use [Design Version History](/how-to/manage-process-versions/) to review earlier designs. To verify an actual upload, run a test with permission to save a record.
 
+1. Use **Browse** to attach a small `.docx` file, save the test request and reopen it.
+2. Open the attachment. Check the name, contents and destination. Repeat as the intended reader if they need to open the file.
+3. If the file is missing, check the selected folder and naming option. If it only fails on one button, compare its **Perform background save** setting with the working path. If the reader sees a link but cannot open it, check their access to the stored file.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **File upload control**, find out more about the other types of **Input fields** you can add to a Kianda process:
-
-- [Date control](/platform/controls/input/date/)
-- [List control](/platform/controls/input/list/)
-- [Number control](/platform/controls/input/number/)
-- [Table control](/platform/controls/input/table/)
-- [Text box control](/platform/controls/input/textbox/)
-- [Toggle control](/platform/controls/input/toggle/)
-- [User picker control](/platform/controls/input/user-picker/)
+Use separate File fields to [generate a Word document](/platform/rules/files/generate-word-document/) or [convert an existing document to PDF](/platform/rules/files/convert-to-pdf/). For other input types, see [Input controls](/platform/controls/input/).
