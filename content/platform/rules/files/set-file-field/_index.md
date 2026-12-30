@@ -6,13 +6,9 @@ weight: 5
 
 ## Introduction
 
-Use **Set existing file** to make a document already in storage available in a **File** field. For example, a buyer has saved a quote in the **Quotes** folder. You want the reviewer to open that quote from **Review document** on the purchase request.
+Use **Set existing file** to make a stored document available in a **File** field. Always enter the file path **relative to the data source**. For a SharePoint connection to the root site and a document library named `docs`, enter `/docs/filename.pdf` in **File URL field or text**.
 
-Start with the **Destination** of the File field. The help for **File URL field or text** describes a path relative to that destination. The filename includes the extension.
-
-![The destination is Purchases. The relative path is Quotes/supplier-quote.pdf and the filename is supplier-quote.pdf.](/images/existing-file-location.svg)
-
-*The folder you start from determines how much of the path to enter.*
+![The SharePoint data source connects to the root site. The docs library contains filename.pdf. FileName is filename.pdf and File URL is /docs/filename.pdf.](/images/existing-sharepoint-location.svg)
 
 ### When to use
 
@@ -26,47 +22,37 @@ You can attach the rule to a field, to a form on submission or to a process on l
 
 Use an isolated test process in **Administration > Designer**. You need administrator or **Design business process** access to edit it. Check that the configured connection can read the sample file and that the reviewer should have access to it.
 
-1. Download [supplier-quote.pdf](/downloads/document-generation/supplier-quote.pdf). Open it and look for the **B** marker. In a storage location you can use for testing, place it in a folder named **Quotes** under **Purchases**.
-2. On the **Purchase request** form, choose **Controls > Input > File**. Name the field **Review document**. Check that it accepts `.pdf` files.
-3. Edit the field and under **Save location > Destination** choose your **Purchases** location. For this example set **Folder structure** to **None**. Keep the field visible.
-4. Add a [Button](/platform/controls/actions/button/) from **Controls > Actions > Button** named **Find quote**. Leave email and submission actions off this button.
-
-![Save location in a File field with the Destination button and None selected for Folder structure.](/images/upload-folder-options.jpg)
-
-*Use Destination to check where the field starts. This screenshot shows Kianda Files. Your test location will depend on the storage you configured.*
+1. Check that the [SharePoint data source](/platform/connectors/sharepoint/) connects to the root site. Use a test document library named `docs` for this example.
+2. Download [supplier-quote.pdf](/downloads/document-generation/supplier-quote.pdf) and check the **B** marker. Rename the downloaded copy to `filename.pdf` and place it directly in `docs`. Use an empty test location to avoid replacing an existing file.
+3. On **Purchase request**, add a [File field](/platform/controls/input/file-upload/) named **Review document**. Under **Save location > Destination**, select the SharePoint location for this example. Check that the field is visible and accepts PDF files.
+4. Add a [Button](/platform/controls/actions/button/) named **Find quote**. Leave email and submission actions off this button.
 
 ### Work out the relative path
 
-The same file can have different relative paths. For a file stored at `Purchases/Quotes/supplier-quote.pdf`, compare these two configurations.
+Start at the site the data source connects to. In this example the library is one level below that site, so keep `/docs/` in the path even when you have already selected the library in the File field settings. Omit the site address and any sharing link parameters.
 
-| File field destination | File URL field or text |
-| --- | --- |
-| `Purchases` | `Quotes/supplier-quote.pdf` |
-| `Purchases/Quotes` | `supplier-quote.pdf` |
+| Where the file is stored | FileName field or text | File URL field or text |
+| --- | --- | --- |
+| Directly in the `docs` library | `filename.pdf` | `/docs/filename.pdf` |
+| In the `Quotes` folder inside `docs` | `filename.pdf` | `/docs/Quotes/filename.pdf` |
 
 <picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/existing-path-example.gif">
-  <img src="/images/existing-path-example-still.png" alt="Start at Purchases, enter Quotes/supplier-quote.pdf for the path and supplier-quote.pdf for the filename." style="max-width:100%;height:auto">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/existing-sharepoint-example.gif">
+  <img src="/images/existing-sharepoint-example-still.png" alt="For the root site connection, combine the docs library and filename.pdf to make /docs/filename.pdf." style="max-width:100%;height:auto">
 </picture>
 
-*Illustrated example for a field whose destination is Purchases.* [Replay the GIF](/images/existing-path-example.gif) · [View the still](/images/existing-path-example-still.png)
+*Illustrated path for a file directly in the library.* [Replay the GIF](/images/existing-sharepoint-example.gif) · [View the still](/images/existing-sharepoint-example-still.png)
 
 ## How to get started
 
 1. Select **Find quote** in Designer. Choose **Add a rule > File management > Set existing file**.
 2. Enter **Show supplier quote** as the **Title**. Use [Edit conditions](/platform/rules/general/conditions/) if only certain requests have a quote.
 3. Under **Set File**, expand **Purchase request** and select **Review document**.
-4. In **FileName field or text**, enter `supplier-quote.pdf`. Include the extension even if your computer hides it.
-5. In **File URL field or text**, enter `Quotes/supplier-quote.pdf` for the first row of the table. Use the **?** beside the setting to check how the path is interpreted.
+4. In **FileName field or text**, enter `filename.pdf`. Include the extension.
+5. In **File URL field or text**, enter `/docs/filename.pdf`. If a picker opens while you type, click a blank area of the dialog and check the text.
 6. Select **OK**, save the design and reopen the rule to check all three entries. Use **Close** to exit the dialog.
 
-![Set File points to Review document. FileName contains supplier-quote.pdf and File URL contains Quotes/supplier-quote.pdf.](/images/existing-file-path.jpg)
-
-*The first setting selects the field on the form. The last two specify the filename and where to find it.*
-
-![Kianda help beside File URL says the URL is relative to the configured destination of the file control.](/images/existing-file-url-help.jpg)
-
-*Check the starting folder before pasting a path. A browser sharing page may take you to a sign-in screen or a viewer.*
+![Set File points to Review document. FileName contains filename.pdf and File URL contains /docs/filename.pdf.](/images/existing-sharepoint-path.jpg)
 
 ### Check the document
 
@@ -75,13 +61,13 @@ Open a test request with an empty **Review document** field. Select **Find quote
 | Symptom | Check |
 | --- | --- |
 | The field stays empty | Confirm the rule is enabled on the correct button, any conditions match and the connection can access the folder. |
-| The filename appears but the file will not open | Verify the extension, spelling and folder names against the stored file. Check whether the destination already includes **Quotes**. |
+| The filename appears but the file will not open | Verify the extension, spelling and folder names against the stored file. Check the data source’s starting site. For this root site example, include `/docs/` once and keep the leading slash. |
 | The wrong quote opens | Check the full location of the original. Files with the same name can be in different folders. |
 | The rule works for one person only | Compare access to the record and to the underlying file with your administrator. Keep the original permissions in place while investigating. |
 
 ### Editing, deleting or duplicating rules
 
-Select **Find quote** and locate **Show supplier quote** under **Rules**. Select the title to edit it, use the switch to disable it or choose **Duplicate** to copy it. Check the destination on the copy. The bin beside the rule removes it.
+Select **Find quote** and locate **Show supplier quote** under **Rules**. Select the title to edit it, use the switch to disable it or choose **Duplicate** to copy it. Check the data source and path on the copy. The bin beside the rule removes it.
 
 ### User tip ![Target icon](/images/05.png)
 
