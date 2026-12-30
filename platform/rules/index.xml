@@ -133,48 +133,59 @@
 &lt;li>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Add and group conditions&lt;/a>.&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Step through the rules in preview&lt;/a>.&lt;/li>
 &lt;/ul></description></item><item><title>Platform: Workflow rules</title><link>https://docs.kianda.com/platform/rules/workflow/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/</guid><description>
-&lt;p>&lt;strong>Workflow&lt;/strong> rules is one category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> that relates to user interactions with form components. Using Workflow rules will allow you to change the flow of information within a process. For example in a simple Training Process that is made up of three forms by default, the &lt;strong>first form&lt;/strong> in a process is the &lt;strong>current form&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/3-form-example.jpg" alt="Three form process example">&lt;/p>
-&lt;p>In the example above, the workflow for this process would be completion of the forms in this order: &lt;strong>Training Request&lt;/strong> &amp;gt; &lt;strong>Training Approval&lt;/strong> &amp;gt; &lt;strong>Training Attendance&lt;/strong>, however using Workflow rules, you could use &lt;strong>Go to form&lt;/strong> to force the &lt;strong>Training Attendance&lt;/strong> form to be the current form after the Training Request form has been completed.&lt;/p>
-&lt;p>You could also use the &lt;strong>Assign form&lt;/strong> rule to assign editing rights to particular users so they can edit forms. See more about Go to form and Assign form below.&lt;/p>
-&lt;p>Using rules in this way changes the flow of the process, and additional levels of security and user interaction can be added using &lt;strong>Process security&lt;/strong> and &lt;strong>Hide or disable&lt;/strong> see below.&lt;/p>
+&lt;p>A purchase request needs approval. &lt;strong>Assign form&lt;/strong> decides who owns the approval. &lt;strong>Go to form&lt;/strong> can send the request back for changes. &lt;strong>Process security&lt;/strong> controls who can open the record. Choose the rule that matches the decision you need to make.&lt;/p>
 &lt;h2 id="getting-started-with-workflow-rules">Getting started with Workflow rules&lt;/h2>
-&lt;p>If you have the role &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong>, go to &lt;strong>Administration&lt;/strong> in the left-hand side menu and then &lt;strong>Designer&lt;/strong> and click on an existing process or create a new process. Then decide on a form or field to add the rule to by clicking on that item and click on &lt;strong>Add a rule&lt;/strong>.&lt;/p>
-&lt;p>The &lt;strong>Workflow&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Workflow&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/workflow-rules.jpg" alt="Workflow rules">&lt;/p>
-&lt;p>There are seven types of &lt;strong>Workflow&lt;/strong> rules as follows:&lt;/p>
-&lt;ol>
-&lt;li>
+&lt;p>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>. Select the field or button that should start the action, then choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong>. Check &lt;a href="https://docs.kianda.com/platform/rules/#where-to-apply-rules">where to apply rules&lt;/a> when the action should happen on load or submission.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-workflow.jpg" alt="Workflow menu showing Hide or disable, Make required, Go to form, Assign form, Process security, Start a process and Schedule a rule">&lt;/p>
+&lt;p>&lt;em>The seven Workflow rules in Designer.&lt;/em>&lt;/p>
+&lt;p>The examples use a &lt;strong>Purchase request&lt;/strong> form followed by &lt;strong>Purchase approval&lt;/strong>. The requester chooses a &lt;strong>Supplier&lt;/strong> and enters an &lt;strong>Estimated cost (EUR)&lt;/strong>. The approver can accept the request or ask for changes.&lt;/p>
 &lt;h3 id="hide-or-disable">Hide or disable&lt;/h3>
-&lt;p>This rule is used to hide, disable, &lt;strong>show or enable one or more fields, one or more sections or entire forms&lt;/strong>. This rule has special meaning in terms of workflow allowing the application to direct user action and flow by hiding or showing entire sections of the application.&lt;/p>
-&lt;/li>
-&lt;li>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/hide-or-disable/">Hide or disable&lt;/a> to show, hide, enable or disable a field, panel or form. On &lt;strong>Supplier&lt;/strong>, show &lt;strong>Supplier details&lt;/strong> when the selection is &lt;strong>Not blank&lt;/strong> and hide the panel otherwise. Keep the list outside that panel. To restrict access to the record, check &lt;a href="#process-security">Process security&lt;/a>.&lt;/p>
 &lt;h3 id="make-required">Make required&lt;/h3>
-&lt;p>Use this rule to make individual &lt;strong>fields required or entire forms&lt;/strong>. Unlike the field property &amp;lsquo;Required&amp;rsquo;, this rule will dynamically allocate a mandatory status on chosen forms or fields, that users must complete and submit.&lt;/p>
-&lt;/li>
-&lt;li>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">Make required&lt;/a> when the requirement changes. On &lt;strong>Estimated cost (EUR)&lt;/strong>, make &lt;strong>Supplier&lt;/strong> &lt;strong>Required&lt;/strong> when the cost is &lt;strong>Greater or equal&lt;/strong> to &lt;code>1000&lt;/code>. Under &lt;strong>Add otherwise action&lt;/strong>, set &lt;strong>Supplier&lt;/strong> to &lt;strong>Not Required&lt;/strong>. Lower the cost again and check that the requirement clears.&lt;/p>
 &lt;h3 id="go-to-form">Go to form&lt;/h3>
-&lt;p>&lt;strong>Go to form&lt;/strong> rule &lt;strong>navigates&lt;/strong> the user from the current form to the destination form. This rule could also set the destination form&amp;rsquo;s display mode.&lt;/p>
-&lt;/li>
-&lt;li>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a> to take the user to another form in the same record.&lt;/p>
+&lt;ul>
+&lt;li>For a &lt;strong>View request&lt;/strong> button, select &lt;strong>Purchase request&lt;/strong> and set &lt;strong>Set as current form&lt;/strong> to &lt;strong>No&lt;/strong>. The approval stays current. Leave the record open so the approver can read the request.&lt;/li>
+&lt;li>To return a request when &lt;strong>Decision&lt;/strong> &lt;strong>Equals&lt;/strong> &lt;strong>Changes requested&lt;/strong>, choose &lt;strong>Yes&lt;/strong>. Put &lt;strong>Go to form&lt;/strong> after &lt;strong>Submit form&lt;/strong> and before &lt;strong>Save form&lt;/strong> on the approval button. Check that the requester can reopen and edit &lt;strong>Purchase request&lt;/strong>.&lt;/li>
+&lt;/ul>
 &lt;h3 id="assign-form">Assign form&lt;/h3>
-&lt;p>This rule &lt;strong>enables dynamic form ownership&lt;/strong> and form security assignment of a form owner by assigning a user or a group to a form. You could also choose to override or append the form owner. By default only form owners can see the form in edit&lt;/p>
-&lt;/li>
-&lt;li>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to choose the next owner. Prepare two test groups, &lt;strong>Procurement approver&lt;/strong> and &lt;strong>Finance approver&lt;/strong>. On the &lt;strong>Submit&lt;/strong> button of &lt;strong>Purchase request&lt;/strong>, add two assignments before &lt;strong>Submit form&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Estimated cost (EUR)&lt;/th>
+&lt;th>Owner of Purchase approval&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Less than&lt;/strong> &lt;code>1000&lt;/code>&lt;/td>
+&lt;td>Procurement approver&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Greater or equal&lt;/strong> &lt;code>1000&lt;/code>&lt;/td>
+&lt;td>Finance approver&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>In each rule, choose &lt;strong>Purchase approval&lt;/strong> under &lt;strong>Select form&lt;/strong>. Set &lt;strong>Assign to&lt;/strong> to &lt;strong>Any user&lt;/strong>, switch &lt;strong>Users&lt;/strong> to &lt;strong>Groups&lt;/strong> and choose only the matching group. Under &lt;strong>Existing user(s)&lt;/strong> choose &lt;strong>Override&lt;/strong> to replace the previous owners. &lt;strong>Append&lt;/strong> keeps the existing owners and adds the selection.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-finance.jpg" alt="Purchase approval assigned to the Finance approver group using Any user and Override">&lt;/p>
+&lt;p>&lt;em>The Finance rule includes exactly €1,000. Check that only Finance approver is selected in this rule.&lt;/em>&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rule-guide-route.gif">
+&lt;img src="https://docs.kianda.com/images/rule-guide-route-still.png" alt="At €999.99 Procurement owns the approval. On resubmission at €1,000 Finance takes over. At €980 Procurement takes over again." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Each time the requester resubmits after a change, Override replaces the previous group.&lt;/em> &lt;a href="https://docs.kianda.com/images/rule-guide-route.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/rule-guide-route-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>Save the design. In a test workspace, use a supplier and positive totals so validation can pass. Check &lt;strong>Assign to&lt;/strong> in the process list for €999.99 and €1,000. Return the €1,000 request for changes, revise it to €980 and resubmit. Only &lt;strong>Procurement approver&lt;/strong> should own the approval. If both groups remain, check &lt;strong>Override&lt;/strong> and the selected groups on both rules.&lt;/p>
 &lt;h3 id="process-security">Process security&lt;/h3>
-&lt;p>This rule &lt;strong>defines the security of the entire process instance&lt;/strong> (record). Using this rule, you could add any user or group with the right permissions to view/update any instances.&lt;/p>
-&lt;/li>
-&lt;li>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">Process security&lt;/a> to change access to this instance. If an approver owns the form but cannot open the record, check the security users for the instance. Test with an approver account and an account outside the intended group. Check access to the record separately from the ability to edit the current form.&lt;/p>
 &lt;h3 id="start-a-sub-process">Start a (sub) process&lt;/h3>
-&lt;p>&lt;strong>Start a process&lt;/strong> rule helps you &lt;strong>create a new instance of the same process or a different process&lt;/strong>. You could also map the inputs from the current instance to a new instance.&lt;/p>
-&lt;/li>
-&lt;li>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/start-a-process/">Start a process&lt;/a> to work with the same process design or another one. To read an existing supplier&amp;rsquo;s payment terms, set &lt;strong>Lookup existing process?&lt;/strong> to &lt;strong>Yes&lt;/strong>, identify the supplier by &lt;strong>Process ID&lt;/strong> and map the result back. Choose &lt;strong>No&lt;/strong> to create a new supplier. Use a deliberate action for creation so changing a selection does not create duplicates.&lt;/p>
 &lt;h3 id="schedule-a-rule">Schedule a rule&lt;/h3>
-&lt;p>This rule helps you &lt;strong>schedule a rule/rules to be triggered&lt;/strong> one time, with a recurring schedule or immediately. For example, this rule could be used to schedule a daily reminder email to a user if the task is not complete.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> for a one-time, recurring or immediate action. For an approval reminder, choose the email rule as the target and set a stop condition for completed requests. Selecting the whole button can run other actions on it, including the scheduling rule itself. Check the target before testing and use a test mailbox.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced each of the six types of &lt;strong>Workflow rules&lt;/strong>. Now let&amp;rsquo;s look at each of these types of rules in more detail:&lt;/p></description></item><item><title>Platform: Communication rules</title><link>https://docs.kianda.com/platform/rules/communications/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/</guid><description>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form actions&lt;/a> to complete and save a stage. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to check how validation, assignment and saving fit together.&lt;/p></description></item><item><title>Platform: Communication rules</title><link>https://docs.kianda.com/platform/rules/communications/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>A buyer needs a supplier to confirm a quote, then an internal reviewer to check it. Which rule should run? Start with what each person needs to receive.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/communication-outcomes.svg" alt="Use Send email for an inbox message, Meeting request for an invitation, User alert for a Kianda notification and Anonymous form link for access to a form without signing in.">&lt;/p>
@@ -230,35 +241,74 @@
 &lt;/ul>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check the order of multiple rules&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/email/">configure an email connector&lt;/a>.&lt;/p></description></item><item><title>Platform: Data rules</title><link>https://docs.kianda.com/platform/rules/data/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/</guid><description>
-&lt;p>&lt;strong>Data&lt;/strong> rules is the category of rules that enables the flow of data between data connectors and form elements, for example reading or writing data from a database table or performing data manipulation.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/data-rules-all.jpg" alt="Data rules">&lt;/p>
-&lt;p>Take an example of one of the rules in the Data rules category, the &lt;strong>Find items&lt;/strong> rule. This rule can be used to extract data from a data source and use this information in a Kianda form. Take an example of an Employee Onboarding or New hire process, where a user chooses a country for a &amp;lsquo;Country&amp;rsquo; field from a drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/find-items-example.jpg" alt="Drop-down list Find items example">&lt;/p>
-&lt;p>The drop-down list is populated using a SharePoint list in this example, and the &amp;lsquo;Country&amp;rsquo; field in turn uses a &lt;strong>Find item&lt;/strong> rule to populate the table below it in the form.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/find-items-populate.jpg" alt="Find items rule populating a table">&lt;/p>
-&lt;p>The section below introduces each of the Data rules.&lt;/p>
+&lt;p>A buyer selects a supplier and sees its payment terms. Use &lt;strong>Find items&lt;/strong> to read the terms into the purchase request. If the buyer needs to change the supplier&amp;rsquo;s terms in the directory, that is a separate &lt;strong>Update item&lt;/strong> action.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-direction.svg" alt="Find items copies terms from the directory into the request. Update item can write terms from the request back to the directory.">&lt;/p>
+&lt;p>&lt;em>The arrow points to the destination of the mapped value.&lt;/em>&lt;/p>
 &lt;h2 id="getting-started-with-data-rules">Getting started with Data rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong> the &lt;strong>Data&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Data&lt;/strong>.&lt;/p>
-&lt;p>There are five types of &lt;strong>Data&lt;/strong> rules as follows:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Create item&lt;/strong> - The create item rule is used to create an item on your data connection. This is a straightforward rule which allows you to connect to your data source and map inputs. You can also map a data source field or text back to Kianda on success or store an error message on failure.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Delete item&lt;/strong> - To delete an item from your data connection, you could use a data source filter and map data source field or text from a data connection to Kianda form field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Update item&lt;/strong> - This rule works in the same way as the Delete item rule. At any point, if you would like to update any item on your data connection, use this rule. To find an item to update, you could use a data source filter and map the input fields or text.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Find items&lt;/strong> - Use this rule together with a datasource to perform a query and return data for use with the form. To find an item, you could use a data source filter which acts as a conditional bridge between Kianda and data-connections. If the condition is true, you could map the data source field or text to the Kianda form field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Set form field&lt;/strong> - This rule is used to update the value of fields in a form. The field value could be simple text or based on a custom expression with the ability to define JavaScript expressions. Use this rule to copy content between fields or to apply a custom expression to set the value of a given field.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>Open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the field, button, form or process that should trigger the action. Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What do you want to do?&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Clear a field, copy a value or calculate one with an &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">expression&lt;/a>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select a subform as the target&lt;/td>
+&lt;td>&lt;a href="#set-subform-field">Set subform field&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Read one record into fields or many records into a table&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Add a record to a connected source&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change mapped values on an existing record&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove an item from a connected source&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-data.jpg" alt="Data menu with Set form field and Set subform field above Find items, Create item, Update item and Delete item">&lt;/p>
+&lt;p>&lt;em>The first two actions have similar names. Check which field you want to set.&lt;/em>&lt;/p>
+&lt;h3 id="load-details-for-one-supplier">Load details for one supplier&lt;/h3>
+&lt;p>Use a &lt;strong>Supplier&lt;/strong> list that displays the supplier name and stores the directory record&amp;rsquo;s &lt;strong>Process ID&lt;/strong>. The account running the lookup needs read access to &lt;strong>Supplier Directory&lt;/strong>. Add three text boxes to the request for &lt;strong>Supplier code&lt;/strong>, &lt;strong>Payment terms&lt;/strong> and &lt;strong>Contact email&lt;/strong>. Save the design before adding rules.&lt;/p>
+&lt;ol>
+&lt;li>Select &lt;strong>Supplier&lt;/strong> and add &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set form field&lt;/strong>. Name it &lt;code>Reset supplier details before lookup&lt;/code>. Under &lt;strong>Field value mapping&lt;/strong>, select each text box on the left and leave its &lt;strong>Value or expression&lt;/strong> empty. Leave the rule unconditional so it also runs when someone clears the list.&lt;/li>
+&lt;li>On the same field, add &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Find items&lt;/strong>. Name it &lt;code>Load selected supplier&lt;/code>. Under &lt;strong>Edit conditions&lt;/strong>, choose &lt;strong>Supplier&lt;/strong> &amp;gt; &lt;strong>Not blank&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Supplier Directory&lt;/strong> under &lt;strong>Select data source&lt;/strong>. In &lt;strong>Data source filter&lt;/strong>, match the directory&amp;rsquo;s &lt;strong>Process ID&lt;/strong> to the request&amp;rsquo;s &lt;strong>Supplier&lt;/strong> using &lt;strong>Equals&lt;/strong>. Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. This example uses &lt;strong>Max rows&lt;/strong> of &lt;code>1&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Results mapping&lt;/strong>, select each receiving &lt;strong>Form field&lt;/strong> on the left and its matching &lt;strong>Data source field or text&lt;/strong> on the right. Click &lt;strong>OK&lt;/strong>. In &lt;strong>Rules&lt;/strong> on &lt;strong>Supplier&lt;/strong>, put the reset before the lookup, then save the design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-reset.jpg" alt="Set form field maps Supplier code, Payment terms and Contact email to empty values">&lt;/p>
+&lt;p>&lt;em>The reset runs on every selection change. It leaves the Supplier list itself alone.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-filter.jpg" alt="Supplier Directory selected with Process ID Equals Supplier and Map results to table set to No">&lt;/p>
+&lt;p>&lt;em>The condition decides whether to search. The filter identifies the directory record.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-mapping.jpg" alt="Results mapping copies Supplier code, Payment terms and Contact email from the directory on the right to the request on the left">&lt;/p>
+&lt;p>&lt;em>Read each mapping from right to left. The two sides can have the same field names.&lt;/em>&lt;/p>
+&lt;h3 id="check-a-change-and-a-missing-result">Check a change and a missing result&lt;/h3>
+&lt;p>Select a test supplier with &lt;strong>30 days&lt;/strong> payment terms. Switch to one with &lt;strong>14 days&lt;/strong>, then clear the selection. Check that the terms change to &lt;strong>14 days&lt;/strong> and then clear along with the code and email.&lt;/p>
+&lt;p>&lt;strong>Find items&lt;/strong> can return no matching record without clearing a previous value. If old details remain, check that the reset runs first and has no condition. If all three fields stay blank for a known supplier, check the stored ID, read access and the direction of each mapping. A blank result alone cannot tell you why the lookup failed.&lt;/p>
+&lt;p>For several matches, try a list of cities in SharePoint. Filter by the selected &lt;strong>Country&lt;/strong>, set &lt;strong>Map results to table&lt;/strong> to &lt;strong>Yes&lt;/strong> and map the city name to a table column. Selecting &lt;strong>Portugal&lt;/strong> should return the matching cities. Set the row limit to accommodate the results.&lt;/p>
+&lt;h3 id="set-subform-field">Set subform field&lt;/h3>
+&lt;p>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set subform field&lt;/strong>. Under &lt;strong>Select a sub-form field&lt;/strong>, choose the subform on your form. For a text box such as &lt;strong>Payment terms&lt;/strong> on the request itself, use &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> instead.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-subform.jpg" alt="Set subform field dialog with the Select a sub-form field picker under Action">&lt;/p>
+&lt;p>&lt;em>Select the subform in the Action section.&lt;/em>&lt;/p>
+&lt;h3 id="before-writing-to-a-data-source">Before writing to a data source&lt;/h3>
+&lt;p>Check which operations the connection and account allow. For an update or deletion, first check the filter with &lt;strong>Find items&lt;/strong> on test records. Match a unique ID and check the returned record before using that filter to write. A supplier name can match more than one record.&lt;/p>
+&lt;p>For &lt;strong>Create item&lt;/strong>, use &lt;strong>On success mapping&lt;/strong> to keep an ID if the source returns one. Use &lt;strong>On error mapping&lt;/strong> to capture an error. If a create fails, check whether a record exists before trying again.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced each of the five types of &lt;strong>Data rules&lt;/strong>. Click on the links below to find out more about each rule in detail.&lt;/p></description></item><item><title>Platform: User rules</title><link>https://docs.kianda.com/platform/rules/users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/</guid><description>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for field pairs and &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> for a worked example with a missing supplier code.&lt;/p></description></item><item><title>Platform: User rules</title><link>https://docs.kianda.com/platform/rules/users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>A buyer knows a reviewer&amp;rsquo;s email address. The purchase request needs a &lt;strong>User picker&lt;/strong> to identify the reviewer and a &lt;strong>Text box&lt;/strong> to print their name. Use &lt;strong>Lookup user by property&lt;/strong> to find the account, then &lt;strong>Get user property&lt;/strong> to copy its display name.&lt;/p>
 &lt;table>
@@ -574,33 +624,74 @@
 &lt;p>To &lt;strong>block&lt;/strong> a late submission, use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> with a condition on the dates. Validation runs before ordinary button rules, so it cannot use a status that the same click has yet to calculate.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Compare dates&lt;/a> to show the status or &lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Calculate time&lt;/a> to show the difference. To plan the follow-up, &lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/">calculate the date&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/dates/format-date/">format it for a message&lt;/a>.&lt;/p></description></item><item><title>Platform: Form action rules</title><link>https://docs.kianda.com/platform/rules/form-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/</guid><description>
-&lt;p>Rules within the &lt;strong>Form action&lt;/strong> rules category allow you to perform form specific actions on forms and processes such as saving a form / process, submitting a form, closing a form, deleting a process and validating form input.&lt;/p>
+&lt;p>Should the buyer be able to come back and edit this request, or is it ready for approval? &lt;strong>Save form&lt;/strong> stores progress. &lt;strong>Submit form&lt;/strong> completes the current stage. A button can do both, then close the request.&lt;/p>
 &lt;h2 id="getting-started-with-form-action-rules">Getting started with Form action rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong> the &lt;strong>Form action&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Form action&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/form-action-rules-all.jpg" alt="Form action rules">&lt;/p>
-&lt;p>There are six &lt;strong>Form action&lt;/strong> rules as follows:&lt;/p>
+&lt;p>Open a test design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the button and expand &lt;strong>Rules&lt;/strong> on the right. Check the existing rules before adding any. Open a rule to see its type in the dialog heading. A rule called &lt;strong>Submit process&lt;/strong> can be a &lt;strong>Submit form&lt;/strong> rule.&lt;/p>
+&lt;p>For a missing action, choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-form.jpg" alt="The Form actions menu shows Validate input, Field display mode, Submit form, Save form, Close form and Delete form">&lt;/p>
+&lt;p>&lt;em>Use the menu names to identify the actions on your button.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>Effect&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a>&lt;/td>
+&lt;td>Show an error and stop when the invalid condition matches.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/field-display-mode/">Field display mode&lt;/a>&lt;/td>
+&lt;td>Temporarily override the automatic display mode of a field or form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/submit-form/">Submit form&lt;/a>&lt;/td>
+&lt;td>Complete the current form and make it read-only. By default the next form becomes active.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a>&lt;/td>
+&lt;td>Store the process instance, including any changes of stage.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/close-form/">Close form&lt;/a>&lt;/td>
+&lt;td>Leave the form and navigate to the configured destination.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/delete-form/">Delete form&lt;/a>&lt;/td>
+&lt;td>Mark the entire process instance for deletion. Saving commits the deletion.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="choose-the-button-sequence">Choose the button sequence&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Validate input&lt;/strong> - provides ability perform flexible data validation and prevents incorrect data submission&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Field display mode&lt;/strong> - this rule forces the display mode to override the automatic display mode of fields and forms&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Submit form&lt;/strong> - marks the current form as complete and makes it read-only&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Save form&lt;/strong> - commits a record or process instance in the server&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Close form&lt;/strong> - closes the form and navigates to another resource&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Delete form&lt;/strong> - marks the record or process instance to be deleted&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Save a draft and keep editing.&lt;/strong> Use &lt;strong>Save form&lt;/strong>. Leave &lt;strong>Submit form&lt;/strong> and &lt;strong>Close form&lt;/strong> off this button.&lt;/li>
+&lt;li>&lt;strong>Save a draft and leave.&lt;/strong> Use &lt;strong>Save form&lt;/strong> followed by &lt;strong>Close form&lt;/strong>. Reopen the record to continue at the same stage.&lt;/li>
+&lt;li>&lt;strong>Send for approval.&lt;/strong> Validate the request, &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">assign the next form&lt;/a>, then run &lt;strong>Submit form&lt;/strong> → &lt;strong>Save form&lt;/strong> → &lt;strong>Close form&lt;/strong>. Reuse the default actions where present.&lt;/li>
 &lt;/ul>
+&lt;p>For a process with &lt;strong>Purchase request&lt;/strong> followed by &lt;strong>Purchase approval&lt;/strong>, &lt;strong>Auto (Current form title)&lt;/strong> on &lt;strong>Submit form&lt;/strong> sets the status to &lt;strong>Purchase approval&lt;/strong> when that form becomes active. If several forms become active together, Kianda uses the first form title in the group.&lt;/p>
+&lt;h3 id="stop-a-request-with-a-zero-or-negative-total">Stop a request with a zero or negative total&lt;/h3>
+&lt;p>Suppose &lt;strong>Estimated cost (EUR)&lt;/strong> is the numeric total of the purchase lines. Check the total on &lt;strong>Submit&lt;/strong> before assigning an approver. Make sure the total is available before the click. An ordinary calculation rule on that button would run after validation.&lt;/p>
+&lt;ol>
+&lt;li>Select the &lt;strong>Submit&lt;/strong> button on &lt;strong>Purchase request&lt;/strong>. Under &lt;strong>Field properties&lt;/strong>, enable &lt;strong>Perform validation&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Validate input&lt;/strong>. Give the rule the title &lt;code>Check purchase total&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Edit conditions&lt;/strong>, choose &lt;strong>Estimated cost (EUR)&lt;/strong>, &lt;strong>Less or equal&lt;/strong> and &lt;code>0&lt;/code>. Describe the &lt;strong>invalid&lt;/strong> case.&lt;/li>
+&lt;li>In the error message, enter &lt;code>Add at least one purchase line with a positive total.&lt;/code> Click &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-perform.jpg" alt="Submit button properties with Perform validation selected">&lt;/p>
+&lt;p>&lt;em>Check Perform validation on the button itself.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-validate.jpg" alt="Validate input on Submit checks Estimated cost (EUR) Less or equal 0 and asks for a positive purchase line">&lt;/p>
+&lt;p>&lt;em>The condition describes when the buyer should see the message.&lt;/em>&lt;/p>
+&lt;p>In an isolated test process, try a zero total. The message should appear and the request should stay open. Kianda skips the assignment, submission, save and close actions even if an assignment appears above the check in &lt;strong>Rules&lt;/strong>. With a positive total, the button can proceed if the remaining checks pass.&lt;/p>
+&lt;p>If a zero total gets through, check the selected button, &lt;strong>Perform validation&lt;/strong> and the comparison. If a positive request stays open, check the other validation messages and whether &lt;strong>Close form&lt;/strong> is present. Use fictional data and test recipients. Preview can create records.&lt;/p>
+&lt;h3 id="delete-a-complete-record">Delete a complete record&lt;/h3>
+&lt;blockquote>
+&lt;p>&lt;strong>Warning.&lt;/strong> &lt;strong>Delete form&lt;/strong> affects all forms in the instance, including any feedback held in those forms. To remove an item in a connected source, see &lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a>.&lt;/p>
+&lt;/blockquote>
+&lt;p>For a deliberate deletion on submission, use &lt;strong>Submit form&lt;/strong> → &lt;strong>Delete form&lt;/strong> → &lt;strong>Save form&lt;/strong> → &lt;strong>Close form&lt;/strong>. Put an explicit condition on &lt;strong>Delete form&lt;/strong>, such as &lt;strong>Delete this request&lt;/strong> &lt;strong>Equals&lt;/strong> &lt;strong>Yes&lt;/strong>, so an ordinary submission keeps the record. Check both choices with disposable test records.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: AI rules</title><link>https://docs.kianda.com/platform/rules/kianda-ai/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/kianda-ai/</guid><description>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/#rule-order">Rule order&lt;/a> for the three queues and &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a> for returning a request to its owner.&lt;/p></description></item><item><title>Platform: AI rules</title><link>https://docs.kianda.com/platform/rules/kianda-ai/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/kianda-ai/</guid><description>
 &lt;p>&lt;strong>Kianda AI&lt;/strong> rules is one category of rules in Kianda that is used to analyse text within fields of your process, for example analysing a feedback text box of a process.&lt;/p>
 &lt;p>&lt;strong>AI&lt;/strong> (Artificial Intelligence) is a form of intelligence demonstrated by machines, opposed to natural intelligence displayed by humans or animals. The AI system used in the &lt;strong>Kianda AI&lt;/strong> rules is &lt;strong>Text Analysis&lt;/strong>.&lt;/p>
 &lt;p>&lt;strong>Text Analysis&lt;/strong> is a process by which the AI is programmed to distil information and meaning from text. For example, this can be analysing text written in feedback forms, item reviews or analysing documentation to understand its purpose.&lt;/p>

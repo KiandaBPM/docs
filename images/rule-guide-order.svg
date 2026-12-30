@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="416" viewBox="0 0 720 416" role="img" aria-labelledby="title description">
+<title id="title">A Submit button with validation enabled</title>
+<desc id="description">If the total is zero or less, show an error and stop. If all checks pass, run the assignment and submit rules, then the configured save and close actions.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="414" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="24" y="44" font-size="29" font-weight="700" fill="#122E50" text-anchor="start">What happens when you click Submit?</text>
+<rect x="24" y="67" width="392" height="95" rx="10" fill="#E7EEFF" stroke="none"/>
+<text x="43" y="104" font-size="25" font-weight="700" fill="#244CB5" text-anchor="start">1   Validate input</text>
+<text x="43" y="138" font-size="23" font-weight="400" fill="#122E50" text-anchor="start">Is the total zero or less?</text>
+<path d="M419 115 L493 115" stroke="#9F3327" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M486 121 L493 115" stroke="#9F3327" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M486 109 L493 115" stroke="#9F3327" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="455" y="97" font-size="20" font-weight="700" fill="#9F3327" text-anchor="middle">Yes</text>
+<rect x="500" y="67" width="197" height="95" rx="10" fill="#FFEBE7" stroke="none"/>
+<text x="598" y="103" font-size="24" font-weight="700" fill="#9F3327" text-anchor="middle">Show error</text>
+<text x="598" y="138" font-size="23" font-weight="700" fill="#9F3327" text-anchor="middle">Stop here</text>
+<path d="M68 163 L68 203" stroke="#006B61" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 196 L68 203" stroke="#006B61" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 196 L68 203" stroke="#006B61" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="91" y="191" font-size="21" font-weight="700" fill="#006B61" text-anchor="start">No, all checks pass</text>
+<rect x="24" y="208" width="673" height="75" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="43" y="253" font-size="24" font-weight="700" fill="#244CB5" text-anchor="start">2   Run rules</text>
+<text x="283" y="253" font-size="23" font-weight="400" fill="#122E50" text-anchor="start">Assign the approver and submit</text>
+<path d="M68 284 L68 313" stroke="#006B61" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 306 L68 313" stroke="#006B61" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 306 L68 313" stroke="#006B61" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="24" y="317" width="673" height="75" rx="10" fill="#DCF6F1" stroke="none"/>
+<text x="43" y="362" font-size="24" font-weight="700" fill="#006B61" text-anchor="start">3   Save and close</text>
+<text x="283" y="362" font-size="23" font-weight="400" fill="#122E50" text-anchor="start">Save the request, then close it</text>
+</g>
+</svg>
