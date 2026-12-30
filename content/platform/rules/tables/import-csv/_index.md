@@ -6,110 +6,110 @@ weight: 4
 
 ## Introduction
 
-The **Import CSV** rule allows you import a Comma-Separated Values (CSV) file and populate a specified table within your process. Using this rule automates and speeds up the process of populating a table when a lot of data is present. CSV files may look different depending on what program you will open it with, here is an example of a CSV file opened with **Excel**:
+A supplier sends three purchase lines as a CSV file or an Excel workbook. Use **Import CSV** for either format to load **Description**, **Qty** and **Unit price** into a table. For an `.xlsx` file, Kianda reads the **first worksheet**.
 
-![CSV file - excel](/images/csv-file-excel.jpg)
+> **Check Existing rows behaviour first.** The default, **Override**, replaces the existing rows. Choose **Append** to keep them and add the incoming rows at the end. Repeating an append can add the same items again.
 
-Here is the same file opened using **Notepad**:
+![The table starts with Pens. Override leaves Lamps, Cables and Stands. Append keeps Pens first, followed by those three items.](/images/purchase-import-rows.svg)
 
-![CSV file - notepad](/images/csv-file-notepad.jpg)
+*Illustrated example. Both choices use the same file. The difference is whether the existing Pens row stays.*
 
-As shown in the two images above, the format changes depending on what **program** you **open** the file with. Using the **Notepad**, each column is **separated** with a **comma** and **each new line is a row**. **Excel** formats commas and new lines automatically and creates **numbers for rows** and **letters for columns**. The CSV file can be separated using **different separators** other than comma. For example you can use `;` as a separator, keep in mind that **Excel** does **not format non-comma separated values correctly** and the file will look as follows when opened using **Excel**:
+## When to use
 
-![CSV file - excel](/images/import-csv-semicolon.jpg)
+Use a button when the buyer should choose the file and decide when to load it. You can also attach a rule to a field, a form or a process. A process rule runs on load, so use it only if the file is already available and the import should run each time the process loads.
 
-Here is the same file opened using **Notepad**:
-
-![CSV file - excel](/images/csv-file-notepad-semicolon.jpg)
-
-
-
-
-
-## When to use 
-
-You can use this rule to populate a table when there is a lot of data present in a CSV file. Apply this rule to a process so that your table is populated **automatically** when a process has been loaded.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+To save the rows to a file instead, use [Export CSV](/platform/rules/tables/export-csv/).
 
 ## Before you get started
 
-For this rule to work there are a couple of prerequisites needed inside of your process:
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. Use a disposable file and a test table. Check access to the file’s save location.
 
-- **Table** - needed to let the rule know which table will be populated using the csv file, for more detail on how to add a table go to [Table control](/platform/controls/input/table/).
-- **File** - needed as a container to hold your csv file. Using a file control, you can upload a csv file and use that csv file to populate a table. For more detail on how to add a file go to [File upload control](/platform/controls/input/file-upload/).
+### Prepare a sample file
 
-Keep in mind that in order to populate a table within your process correctly, you need to have the **same amount of columns** in the table as inside of the CSV file. For example a table looking as follows:
+Download [purchase-lines.xlsx](/downloads/table-rules/purchase-lines.xlsx) or [purchase-lines.csv](/downloads/table-rules/purchase-lines.csv). Both files contain the same three items and a header row. You can also save the following lines as a plain text file with a `.csv` extension.
 
-![Import CSV rule - Sample table](/images/import-csv-table.jpg)
+```text
+Description,Qty,Unit price
+Lamps,3,19.95
+Cables,2,7.25
+Stands,1,30.00
+```
 
-This indicates that the CSV file that we want to import should have three columns:
+### Put the purchase lines on the first worksheet
 
-![CSV file](/images/import-csv-file.jpg)
+You can upload an `.xlsx` workbook directly. If a cover or summary sheet comes first, make a copy of the workbook. In the copy, drag the **Purchase lines** tab to the first position and save the workbook. Simply opening the tab leaves the worksheet order unchanged.
+
+For this example, put **Description** in A1, **Qty** in B1 and **Unit price** in C1. Start the items in row 2 with Lamps. Leave out any title rows above the headings.
+
+### Prepare the form
+
+On the **Purchase request** form, add the following controls.
+
+| Control | What to set up |
+| --- | --- |
+| [Table](/platform/controls/input/table/#build-the-purchase-columns) | Create **Purchase lines** with a text **Description**, an integer **Qty** and a numeric **Unit price** with two decimal places. For an empty start, set **Add first row onload** to **No**. |
+| [File](/platform/controls/input/file-upload/) | Outside the table, choose **Controls > Input > File**. Set **Title** to `Purchase file`. Choose a test **Destination**. Set **File extension** to `.xlsx` for the workbook or `.csv` for the CSV examples. Set **Allow uploading multiple files** to **No**. |
+| [Button](/platform/controls/actions/button/) | Outside the table, choose **Controls > Actions > Button**. Set **Title** to `Import purchase lines` and click **OK**. |
+
+Check the [rules on the destination fields](/platform/rules/general/multiple-rules/#prevent-infinite-loops) before testing. If a calculation writes back to its own input, break the cycle first.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Match the file settings
 
-2. Click on **Add a rule** > **Table** > **Import CSV**.
+1. Select **Import purchase lines** and choose **Add a rule > Tables > Import CSV**. Set **Title** to `Load supplier lines`.
+2. Under **Select the CSV file field**, choose **Purchase request > Purchase file**. This points to the File field. The buyer will choose the actual file on the running form.
+3. Set **Num cols. in CSV** to `3` for the three source columns. Leave **CSV separator** at the default comma (`,`) for either sample above. For other CSV files, check the separator in a text editor.
+4. Choose **Yes** for **Skip first line?** because both samples have headings. If the first row contains the Lamps order itself, choose **No** to keep that item.
 
-3. In the **Edit rule - Import CSV** dialog box, give the rule a title in the **Title** field.
+![CSV separator contains a comma, Num cols. in CSV is 3 and Skip first line is set to Yes.](/images/purchase-import-header.jpg)
 
-   ![Edit rule - Import CSV](/images/import-csv-edit-rule.jpg)
+*Use the separator in the file. For the [semicolon sample](/downloads/table-rules/purchase-lines-semicolon.csv), enter `;` and keep the other two settings.*
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+### Choose what happens to existing rows
 
-5. Under the **Action** section fill out the following:
+Select **Purchase request > Purchase lines** under **Destination table**. For the first test, choose **Override** on an empty test table. If the table already holds rows that you must keep, choose **Append**.
 
-   - **Select the CSV file field** - select a file field containing a csv file. This file field needs to be **pre-created** as it is a required field when using this rule. the csv file attached to this field will be used to populate the table.
+![Existing rows behaviour is set to Append. CSV Date format shows the DD/MM/YYYY HH:mm hint.](/images/purchase-import-append.jpg)
 
-   - **CSV separator** - the default separator is a comma ( **,** ) but you can set it to any character, number or symbol you want. Keep in mind that the separator fields separates each column of a row. For example you can have a file that looks as follows:
+*This is the setting for keeping a row such as Pens. The purchase file has no dates, so leave CSV Date format empty.*
 
-     *This image represents how a table looks like applying the Import CSV rule with a sample file and when the CSV separator is set to a comma ( **,** ) see below:*
+If a source column contains dates, set **CSV Date format** to match the text in the file. For example, use `DD/MM/YYYY` for `23/04/2027`. Check a date with a day above 12 so a day and month mix-up is easier to spot.
 
-     ![Comma separated CSV file](/images/import-csv-comma.jpg)
+### Map the file columns
 
-   - **Num cols. in CSV** - this field represents the number of columns in your CSV file. From the example and image above, this field is set to three.
+Under **Table CSV mapping**, choose the destination on the left and the file column on the right. Complete the first pair and click **Add mapping** twice for the other two.
 
-   - **Skip first line** - radio button asking whether to skip the first line or add the first line of the CSV file. If the first line of your CSV file represents the title of the column, you can select **Yes** and the line will not be included in your table.
+| Table row field | CSV field or text | Check the Cables row |
+| --- | --- | --- |
+| **row1 > Description** | **Column 1** | Cables |
+| **row1 > Qty** | **Column 2** | 2 |
+| **row1 > Unit price** | **Column 3** | 7.25 |
 
-   - **Destination table** - field that allows you to select the table you want to target when populating data from the CSV file. New mapping options are presented when selecting a table.
+![Description maps to Column 1, Qty to Column 2 and Unit price to Column 3 under Table CSV mapping.](/images/purchase-import-columns.jpg)
 
-     ![Import CSV mapping options](/images/import-csv-mapping.jpg)
+*Select the numbered entries in the picker. Typing fixed text supplies that same text on every row. If the supplier changes the column order, update the pairs.*
 
-     - **Table row field** - select the row you want to target when setting a value.
-     - **CSV field or text** - you can select a field/column within your CSV file or type in text manually to represent the value you want your field to contain.
-     - **Add mapping** - you can choose to assign values to multiple fields in your row by clicking on **Add mapping** button. You can also remove fields by clicking on the **Bin/Trash** icon ![Bin/Trash button](/images/bin.png). 
+Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for this exercise. Before clicking **OK**, check all three pairs and the choice of **Override** or **Append**. Save the test design.
 
-       Going back to the CSV separator example image, to achieve the correct mapping, we need to add three fields as shown below:
-       
-       ![Import CSV mapping options](/images/import-csv-mapping-fields.jpg)
+### Check the imported rows
 
-   - **Existing rows behavior** - you have two options when populating data into your selected table:
-     - **Override** - will override all existing rows of your table with the new data from your CSV file.
-     - **Append** - will ignore the existing rows inside of your table and simply append all the new rows from your CSV file to the end of the table.
-     
-   - **CSV Date format** - type in manually the data format that you have set in your CSV file. This applies to a column when it is of type **Date**. The formatting of the date specified in tis field must be the same as in your CSV file. For example when your date format in the CSV file is DD/MM/YYYY and **CSV Date format** option is set to YYYY/DD/MM, you can encounter date bugs in your table.
+1. Open a fresh test form. Under **Purchase file**, use **Browse** to choose the sample that matches the File field’s extension. Wait for the upload to finish.
+2. Click **Import purchase lines** once. Check for **Lamps**, **Cables** and **Stands** in that order. The three lines contain **six units** in all. Check that Cables has a quantity of **2** at **7.25** each.
+3. To compare the two behaviours, start each test with just one **Pens** row. Use a quantity of **1** and a unit price of **2.50** for Pens. **Override** should leave three rows and **Append** should leave four. Inspect the result without submitting the form.
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
+| What went wrong? | What to check |
+| --- | --- |
+| An Excel import shows notes or summary figures | Move the data sheet to the first position in a copy of the workbook, save it and upload the copy. |
+| The first item is missing or headings appear as data | Check whether the first row contains headings and adjust **Skip first line?** accordingly. |
+| Each line appears as one value | Match **CSV separator** to the character between the values. Check **Num cols. in CSV** again. |
+| A quantity or price appears in the wrong field | Check the source column positions and the two numeric mappings. |
+| An extra row appears | Check **Add first row onload**, whether the table already had rows and how often the button ran with **Append** selected. |
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Use the rule name to edit, the switch to disable or the copy icon to duplicate. Check the source, destination and existing row setting on a copy. The bin beside a mapping removes one pair. The bin beside the rule deletes the rule.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+[Export the three columns](/platform/rules/tables/export-csv/) and compare the file with the original, or explore the other [Table rules](/platform/rules/tables/).
