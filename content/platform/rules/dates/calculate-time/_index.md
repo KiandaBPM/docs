@@ -6,123 +6,81 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Calculate time** rule allows you to calculate the difference in time units between one date field and another, or from the current date and a chosen date field. The resulting number is then stored within a separate field within a Kianda form. An example of this rule would be entering a date under **From date**, selecting the **Now()** radio button, and entering a field under **destination field**. This will display the amount of days that are between the entered date field, and now.
+The buyer needs an order by 14:00. The supplier promises it for 15:45 on the same day. **Calculate time** can put the difference, **1.75 hours**, in a Number field. The 45 minutes are three quarters of an hour.
 
-![Calculate Time Screen](/images/date-rules-calculate-time-screen.jpg)
+![From Needed by at 14:00 to Promised for at 15:45 is one full hour plus 45 minutes, or 1.75 hours.](/images/delivery-duration.svg)
 
-
-
-For example, the resulting number could be utilised as a countdown feature to communicate to the user that an important date is approaching, and that a task needs to be completed (as seen below). In this instance, there are 20 days before a deadline. To learn more about dates, see [Date control](/platform/controls/input/date/).
-
-![Calculate Time Results](/images/date-rules-time-calculate-result.jpg)
-
-
-
-
+*Illustrated calculation. The decimal part of an hour is a fraction of 60 minutes.*
 
 ## When to use
 
-The **Calculate time** rule should be used when a user wishes to calculate the time difference between a date field and another date/time. For example, creating a countdown function that returns the amount of time units between two set dates.
-
- 
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
-
- 
+Use this rule to measure an interval. Choose [Compare dates](/platform/rules/dates/compare-dates/) for a status such as **Late**, or [Add time to date](/platform/rules/dates/add-time-to-date/) to set a future date.
 
 ## Before you get started
 
-In advance of using this rule, you need to have **created one or more forms, complete with control fields**. For example, you must have a created field in your form that the **Calculate time** rule can be applied to. See [Date control](/platform/controls/input/date/) for more information on using date fields.
-
-
+In **Administration > Designer**, [prepare Check delivery and the two Date fields](/platform/rules/dates/#set-up-the-delivery-example). Use **Date and time** on both. Add a [Number](/platform/controls/input/number/) field called **Hours from deadline** and set **Decimal places** to `2`.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Choose the start and end
 
-2. Click on **Add a rule** > **Dates** > **Calculate time**.
+1. Select **Check delivery** and choose **Add a rule > Dates > Calculate time**. Enter `Measure the delivery difference` in **Title**.
+2. Under **Calculate time between dates**, set **Time unit** to **Hours**. Choose **Purchase request > Needed by** for **From date**.
+3. For **To date**, choose **Date field**. The **Select form field** box appears.
 
-   ![Selecting Calculate Time](/images/date-rules-select-calculate-time.jpg)
+![Calculate time shows Hours and From date set to Needed by. Date field is selected and the second field picker is empty.](/images/delivery-calculate-from.jpg)
 
-3. In the **Edit rule - Calculate time** dialog box, give the rule a title in the **Title** field.
+*Complete the empty box on the right with Promised for. Here To date means the end of the interval.*
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png). See [Conditions](/platform/rules/general/add-conditions/) for more details.
+4. Select **Promised for** under **Select form field**. Under **Destination field**, select **Hours from deadline**.
+5. Leave **Use business hours?** clear. Select **Include Weekends**. Choose **No** for **Count only full hours?**, then **No** for **Round result hours?**.
 
-   ![Selecting Calculate Time](/images/date-rules-calculate-time-screen-conditions.jpg)
+![Include Weekends is selected. Count only full hours and Round result hours are both set to No.](/images/delivery-calculate-options.jpg)
 
-5. Under **Action > Calculate time between dates**, create one or more actions for the rule by filling out the following:
+*Choose No on the left to reveal the rounding question on the right.*
 
-   * **Time unit** - choose an option from the drop-down list to serve as your calculation unit:
+6. Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for this test. Click **OK** and save the test design.
+7. Enter **15 January 2027** in both fields on the test form. Set **Needed by** to **14:00** and **Promised for** to **15:45**. Click **Check delivery** and look for **1.75** in **Hours from deadline**.
 
-     * Minutes
+### Choose how to handle part of an hour
 
-     * Hours
+Try the same times with each setting. The rounding question appears only when you choose **No** for full units.
 
-     * Days
+| Count only full hours? | Round result hours? | Expected hours |
+| --- | --- | ---: |
+| Yes | Hidden | 1 |
+| No | Yes | 2 |
+| No | No | 1.75 |
 
-     * Weeks
+For the same example, change **Time unit** to **Minutes** and check for **105**. Rename the destination to show the new unit. You can also choose **Days**, **Weeks**, **Months** or **Years**.
 
-     * Months
+### Check the direction of the calculation
 
-     * Years
+The interval runs from **From date** to **To date**. With both fields set to 14:00 on the same date, expect zero. If the result has an unexpected minus sign, check which date comes first.
 
-   * **From date** - click on the field and select another field from the drop-down list. This will be the date the calculation will start counting from.
+For a changing reference point, choose **Now()** for the time the rule runs or **Today()** for midnight at the start of that day. With a future deadline in **From date** and **Now()** as the end, the result can be negative. A button calculates a value when clicked. Click again to refresh it.
 
-   * **To date** - choose from the radio buttons:
+### Count only the time you need
 
-     * Now() - calculating the number of time units between the From date to now.
+| Date calculation settings | Time to count |
+| --- | --- |
+| **Include Weekends** | All days |
+| **Exclude Weekends** | Weekdays |
+| **Exclude Weekends and Special dates** | Weekdays except listed closures |
+| **Weekends only** | Only the weekend portion of the interval |
 
-     * Today() - calculating the number of time units between the From date to today at midnight.
+To omit a closure, choose **Exclude Weekends and Special dates** and use **Add special date**. Enter the label and date or use **Load special dates** to reuse a list. See the [warehouse closure example](/platform/rules/dates/add-time-to-date/#allow-for-a-warehouse-closure) for the controls.
 
-     * Date field -  calculating the number of time units between the From date to the date specified in another field.
-
-       ![Calculate time select date](/images/date-rules-calculate-time-select-date.jpg)
-
-   * **Destination date field** - choose the date field within your form which this new date is to be stored. If the **Use business hours?** checkbox is ticked, you will be prompted to enter the start and end time of your business' working day, using the time picker list.
-
-     ![Date rules destination date field](/images/date-rules-add-time-to-date-destination.jpg)
-
-   * **Date calculation settings** - you can select whether the time calculated:
-
-     * Includes weekends
-     * Excludes weekends
-     * Excludes weekends and special dates
-     * Excludes special dates
-
-     Beside the **Count only full hours?** label (or time unit chosen), if the No radio button is selected, the **Round result hours?** (or time unit chosen) label will appear to the right. You will be prompted to select either a Yes or No radio button, allowing you to neatly round the chosen time unit to the nearest whole number (if Yes is selected).
-
-   * **Special dates** - you can also define custom special dates and save them accordingly. Click on **Add special date** to add in a date. Enter a label for this special date in the left field and a date in the right field. By choosing a title for a new special date, and entering the date into the date field, the date can be saved using the **Save special dates for reuse** button ![Date rules save special date button](/images/save-special-date-btn.jpg). To load previously saved dates, click on the **Load special dates** button ![Date rules load special date button](/images/load-special-date-btn.jpg). You can delete a saved Special date by clicking on the **Bin/Trash** button![bin icon](/images/binicon.png). 
-
-     ![Calculate time calculations](/images/date-rules-calculate-time-calculations.jpg)
-   
-   6. Finally, clicking on the **OK** ![OK button](/images/ok.png) button will save the new rule you have just created and apply it to the chosen field.
-
-
+For working hours, select **Use business hours?** and enter the start and end of the working day. Test a known interval within that window, then one that extends beyond it.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](https://docs.kianda.com/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](https://docs.kianda.com/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
-
-
+Select **Check delivery** and open **Rules**. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the field order, unit and rounding settings.
 
 ### User tip ![Target icon](/images/05.png)
 
-Multiple **Special dates** can be loaded at once to allow you to select a number of specific dates to exclude from the rule.
-
-
+If the result is 1 or 2 when you expect 1.75, check both rule settings and the Number field’s decimal places. If you see zero, check that the two Date fields include times.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about other date rules go to [Dates](/platform/rules/dates/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+[Flag late deliveries](/platform/rules/dates/compare-dates/) or [choose another Date rule](/platform/rules/dates/).

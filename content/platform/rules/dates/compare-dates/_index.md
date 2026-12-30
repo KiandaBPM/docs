@@ -6,110 +6,81 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Compare dates** rule is utilised to compare two date fields. Depending on the selected comparison function, the result of this rule will be saved as a boolean value (true/false) in another Kianda form field.
+A delivery is late only if the supplier promises it **after** the deadline. Use **Compare dates** to write **Late** or **On time** into a field. For a 14:00 deadline, a promise of 14:00 is on time. A promise of 14:01 is late.
 
-In the below example, the Compare dates rule is applied to a date field input in a form. If the date entered is after a set deadline, the field **Status - After Deadline?** in this process is set to Yes. You could use this to ensure that process instances must be completed before an upcoming deadline.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/delivery-deadline.gif">
+  <img src="/images/delivery-deadline-still.png" alt="Is after date returns false for 13:59 and 14:00 against a 14:00 deadline. It returns true for 14:01." style="max-width:100%;height:auto">
+</picture>
 
- ![Date rules](/images/date-rules-compare-date-screen.jpg)
-
-
+*Illustrated test. The question is whether the supplier’s time is later than the buyer’s deadline.* [Replay the GIF](/images/delivery-deadline.gif) · [View the still](/images/delivery-deadline-still.png)
 
 ## When to use
 
-The Compare dates rule should be used when a user wishes to compare two different dates. For example, creating a submission deadline function that disallows form submissions after a specified date.
+Use **Compare dates** for a status that the buyer can see or a later rule can use in a [condition](/platform/rules/general/conditions/). Use [Calculate time](/platform/rules/dates/calculate-time/) to show how many hours separate the dates.
 
- 
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
-
- 
+> **A status alone cannot stop submission.** To block a late delivery, enable **Perform validation** on the submission button and use [Validate input](/platform/rules/form-actions/validate-input/#how-validation-affects-rule-execution) to check the dates directly. Validation runs before ordinary rules. A comparison on that same button would update the status too late for the check.
 
 ## Before you get started
 
-In advance of using this rule, you need to have **created one or more forms, complete with control fields**. For example, you must have a created field in your form that the Compare dates rule can be applied to. See [Date control](/platform/controls/input/date/) for more information on using date fields.
-
-
-
-
+In **Administration > Designer**, [prepare Check delivery, Needed by and Promised for](/platform/rules/dates/#set-up-the-delivery-example). Use **Date and time** on both dates. Add a [Text box](/platform/controls/input/textbox/) named **Delivery status**. Leave it empty so the first result is easy to spot.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Flag a late delivery
 
-2. Click on **Add a rule** > **Dates** > **Compare dates**.
+1. Select **Check delivery** and choose **Add a rule > Dates > Compare dates**. Set **Title** to `Check the delivery promise`.
+2. Under **Date to compare**, select **Promised for**. Under **Compare function**, select **Is after date**. Set **Compare to date** to **Needed by**.
+3. Read the test aloud. **Is Promised for after Needed by?** If the question is backwards, swap the fields.
+4. Under **Result**, select **Delivery status** as the **Destination field**. Replace the initial **Yes** and **No** with `Late` for **Value when true** and `On time` for **Value when false**.
 
-   ![Selecting Compare dates](/images/date-rules-select-compare-dates.jpg)
+![Value when true contains Late and Value when false contains On time.](/images/delivery-compare-labels.jpg)
 
-3. In the **Edit rule - Compare dates** dialog box, give the rule a title in the **Title** field.
+*The comparison is true or false. The text box receives the label you entered for that outcome.*
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png). See [Conditions](/platform/rules/general/add-conditions/) for more details.
+5. Leave **Edit conditions** empty for this test. Click **OK** and save the test design.
 
-   ![Compare dates screen conditions](/images/date-rules-compare-dates-screen-conditions.jpg)
+### Test the deadline
 
+On the test form, enter **15 January 2027 at 14:00** for **Needed by**. Set **Promised for** to the same date. Try each time below on the same form, clicking **Check delivery** after each change.
 
+| Promised for | Is after date | Delivery status |
+| --- | --- | --- |
+| 15:45 | True | Late |
+| 14:00 | False | On time |
+| 13:59 | False | On time |
+| 14:01 | True | Late |
 
-5. Under **Action > Compare dates**, create one or more actions for the rule by filling out the following:
+A later rule checking **Delivery status** should test for the text `Late`. Put that rule [after the comparison](/platform/rules/general/multiple-rules/#what-runs-first). If the result stays the same, check that both dates include the time and that the comparison ran again.
 
-   * **Date to compare** - choose a date field from the drop-down list to serve as the date you would like to compare. This date will be placed *before* the comparison function.
+### Check a delivery window
 
-   * **Compare to date** - choose a date field from the drop-down list to serve as the date you would like to compare to the initially selected date (Date to compare). This date will be placed *after* the comparison function.
+Choose **Is before date** if you only need to detect a promise earlier than a single cutoff. To check a window, use a separate test or change the same rule. Add a third Date field called **Window opens**. Choose **Date and time**.
 
-   * **Compare function** - Choose from the radio buttons:
+Select **Is between dates**. This reveals **Compare from date** alongside **Compare to date**.
 
-     * Is between dates - checking this button displays a new field **Compare from date**, where you must select a start date field from the drop-down list, as well as choosing a Compare to date from the other drop-down list (end date). This function returns true or false if the Date to compare falls within the start and end dates selected.
+![Is between dates is selected. Compare from date appears to the left of Compare to date, which holds Needed by.](/images/delivery-compare-range.jpg)
 
-       ![Between dates function](/images/date-rules-compare-date-between.jpg)
+*Keep Needed by as the end. Fill the two empty pickers with the promised delivery and the opening time.*
 
-     * Is before date - checking this button determines if the selected date for the Date to compare field falls *before* the selected date for the Compare to date field.
+| Setting | Field | Test value on 15 January 2027 |
+| --- | --- | --- |
+| **Date to compare** | Promised for | 11:00 |
+| **Compare from date** | Window opens | 09:00 |
+| **Compare to date** | Needed by | 14:00 |
 
-     * Is after date - checking this button determines if the selected date for the Date to compare field falls *after* the selected date for the Compare to date field.
+Change the true and false labels to `Inside window` and `Outside window`. An early delivery can be outside the window even though it meets the deadline. Select **OK**, save the test design and run the check again.
 
-       
-
-6. Under **Action > Result**:
-
-   * **Destination field** - choose the field within your Kianda form where you would like to store the resulting boolean value of the comparison function. As can be seen in the below example, you can utilise the result as a status checker using a destination text field.
-
-   * **Value when true** - if the result of the comparison function is *true*, enter what string of text you would like to return to your form. 
-
-   * **Value when false** - if the result of the comparison function is *false*, enter what string of text you would like to return to your form. 
-
-     The resulting value can be used in a Kianda **Condition** to control other parameters. See [Conditions](/platform/rules/general/add-conditions/) for more details.
-
-     ![Compare dates result](/images/date-rules-compare-date-result.jpg)
-
-7. Finally, clicking on the **OK** ![OK button](/images/ok.png) button will save the new rule you have just created and apply it to the chosen field.
-
-
+Check that 11:00 is inside and that 08:59 and 14:01 are outside. Also test 09:00 and 14:00 exactly before relying on a boundary.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](https://docs.kianda.com/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](https://docs.kianda.com/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
-
-
-
-
+Select **Check delivery** and open **Rules**. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the comparison and both result labels.
 
 ### User tip ![Target icon](/images/05.png)
 
-Selecting the **Compare to date** function displays an additional field where you can select two different dates, and determine if your Date to compare is within.
-
-The resulting boolean value can be used within other Kianda [Conditions](/platform/rules/general/add-conditions/).
-
-
+Use **Edit conditions** to check that the inputs are populated before assigning a status. If users can clear a date, decide how to clear any earlier status so an incomplete request cannot appear to be on time.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about other date rules go to [Dates](/platform/rules/dates/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+[Format the deadline for the supplier](/platform/rules/dates/format-date/) or [choose another Date rule](/platform/rules/dates/).

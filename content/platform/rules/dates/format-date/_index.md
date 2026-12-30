@@ -6,84 +6,67 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Format date** rule is used to reformat a selected date field within your Kianda form, and send it to a destination field. You can choose from a range of date formats where month or day leads, and time is also included, see step 5 in [How to get started](#how-to-get-started).
+A buyer needs the order on **15 January 2027**. The supplier expects **01/15/2027** on the purchase document. Use **Format date** to write that text to a separate field. Keep the original Date field for comparisons and calculations.
 
-In the below example, the Format date rule is applied to a selected field from the drop-down list and is formatted to the *MM/DD/YYYY* format. The resulting formatted date is then displayed in the **Formatted Date** field that is selected under **Select a destination field for the formatted date**. You can utilise this rule to format the entered date so that it matches various national date formatting standards. The default formatting for Kianda dates are *DD/MM/YYYY*, so in the below example an entered date of *23/08/2022* would become *08/23/2022*.
+![15 January 2027 written as 15/01/2027 with DD first and 01/15/2027 with MM first. The year stays last.](/images/delivery-patterns.svg)
 
-
-
-![Format date screen](/images/date-rules-format-date-screen.jpg)
-
-
+*Illustrated example. Choosing a day above 12 makes it easy to see which number is the month.*
 
 ## When to use
 
-The format date rule should be used when you wish to amend the formatting of a date field within Kianda. For example, you receive a date from a data source in one format and wish to present it in the form in another format.
-
- 
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
-
- 
+Use **Format date** for a label in a message, document or report. To let the buyer enter a time alongside the date, change **Display format** on the [Date control](/platform/controls/input/date/) itself. If a data source gives you text, check how the source maps to a Date field before formatting it.
 
 ## Before you get started
 
-In advance of using this rule, you need to have **created one or more forms, complete with control fields**. For example, you must have a created field in your form that the Format date rule can be applied to. See [Date control](/platform/controls/input/date/) for more information on using date fields.
-
-
+In **Administration > Designer**, [prepare Check delivery and Needed by](/platform/rules/dates/#set-up-the-delivery-example). On **Purchase request**, add a [Text box](/platform/controls/input/textbox/) called **Delivery label**. You only need one source date.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Write the date month first
 
-2. Click on **Add a rule** > **Dates** > **Format date**.
+1. Select **Check delivery** and choose **Add a rule > Dates > Format date**. Enter `Create the supplier date label` in **Title**.
+2. Under **Select a date field**, choose **Purchase request > Needed by**.
+3. Open the arrow beside **Define a format or select a predefined value**. Choose `MM/DD/YYYY`. You can also type a pattern in the box.
 
-   ![Select format date](/images/date-rules-select-format-date.jpg)
+![Needed by is the selected source. The format box to its right contains MM/DD/YYYY.](/images/delivery-format-source.jpg)
 
-3. In the **Edit rule - Format date** dialog box, give the rule a title in the **Title** field.
+*Check the pattern in the box before selecting the destination below it.*
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png). See [Conditions](/platform/rules/general/add-conditions/) for more details.
+4. Choose **Delivery label** as the destination for the formatted date. Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for this test. Click **OK** and save the test design.
+5. On the test form, enter **15 January 2027 at 14:00** in **Needed by** and click **Check delivery**. Expect `01/15/2027` in **Delivery label**. The original **Needed by** field should still contain the time.
 
-    ![Format date screen conditions](/images/date-rules-format-date-screen-conditions.jpg)
+### Choose a preset
 
-5. Under **Action**, create one or more actions for the rule by filling out the following:
+![The format picker lists six day-first patterns, three with a time, and one month-first pattern.](/images/delivery-format-presets.jpg)
 
-   *  **Select a date field** - choose a date field from the drop-down list you would like to be formatted. The help button ![help button](/images/help.png)provides you with additional support.
+*All seven examples use the same deadline. The seconds are zero.*
 
-   * **Define a format or select a predefined value** - choose from the drop-down list the type of date formatting you would like to change your date to:
+| Pattern | Delivery label |
+| --- | --- |
+| `DD/MM/YYYY` | `15/01/2027` |
+| `DD-MM-YYYY` | `15-01-2027` |
+| `DD.MM.YYYY` | `15.01.2027` |
+| `DD/MM/YYYY HH:mm:ss` | `15/01/2027 14:00:00` |
+| `DD-MM-YYYY HH:mm:ss` | `15-01-2027 14:00:00` |
+| `DD.MM.YYYY HH:mm:ss` | `15.01.2027 14:00:00` |
+| `MM/DD/YYYY` | `01/15/2027` |
 
-     ![date formats](/images/date-rules-different-date-formats.jpg)
+### Check a label that includes the time
 
-   * **Select a destination field for the formatted date** - choose a date field from the drop-down list where you would like to store the new formatted date.
+Use `DD/MM/YYYY HH:mm:ss` and try **15 January 2027 at 14:35**. The expected label is `15/01/2027 14:35:00`. Uppercase `MM` gives the month, `01`. Lowercase `mm` gives the minutes, `35`.
 
-6. Finally, clicking on the **OK** ![OK button](/images/ok.png) button will save the new rule you have just created and apply it to the chosen field.
-
-   
-
+- **The label is out of date.** Run the rule again after changing the source. If a document uses the label, [run Format date before the document rule](/platform/rules/general/multiple-rules/#what-runs-first).
+- **The time is missing.** Check that the source uses **Date and time** and the pattern includes the time.
+- **The day changed.** Check the source date, time and [time zone settings](/platform/controls/input/date/#set-up-a-timed-review) before changing the pattern.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](https://docs.kianda.com/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](https://docs.kianda.com/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
-
-
+Select **Check delivery** and open **Rules**. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. If you need a second format, give the copy its own destination.
 
 ### User tip ![Target icon](/images/05.png)
 
-This rule can be utilised to format a date to various national date formatting standards.
-
-
+Try a second value such as 5 April 2027. With the month-first pattern, check for `04/05/2027`. Ask the recipient which date they read. A day and month below 13 can be read in either order.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To find out more about other date rules go to [Dates](/platform/rules/dates/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+Use the original **Needed by** field to [compare delivery dates](/platform/rules/dates/compare-dates/) or [set a follow-up date](/platform/rules/dates/add-time-to-date/).

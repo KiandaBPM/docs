@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="357" viewBox="0 0 720 357" role="img" aria-labelledby="title description">
+<title id="title">Measure from the deadline to the promised delivery</title>
+<desc id="description">From 14:00 to 15:45 is one hour plus 45 minutes, or 1.75 hours.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="355" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="27" y="44" font-size="30" font-weight="700" fill="#122E50" text-anchor="start">How late is the delivery?</text>
+<text x="28" y="92" font-size="22" font-weight="600" fill="#405D78" text-anchor="start">Needed by</text>
+<text x="692" y="92" font-size="22" font-weight="600" fill="#405D78" text-anchor="end">Promised for</text>
+<text x="28" y="127" font-size="27" font-weight="700" fill="#244CB5" text-anchor="start">14:00</text>
+<text x="692" y="127" font-size="27" font-weight="700" fill="#006B61" text-anchor="end">15:45</text>
+<rect x="29" y="154" width="376" height="59" rx="9" fill="#244CB5" stroke="none"/>
+<rect x="411" y="154" width="280" height="59" rx="9" fill="#006B61" stroke="none"/>
+<text x="217" y="191" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">1 full hour</text>
+<text x="551" y="191" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">45 minutes</text>
+<path d="M408 140 L408 221" stroke="#153857" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="408" y="249" font-size="21" font-weight="600" fill="#405D78" text-anchor="middle">15:00</text>
+<rect x="23" y="271" width="674" height="64" rx="11" fill="#122E50" stroke="none"/>
+<text x="360" y="312" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">1 + (45 ÷ 60) = 1.75 hours</text>
+</g>
+</svg>
