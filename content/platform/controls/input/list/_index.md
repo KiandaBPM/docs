@@ -4,157 +4,107 @@ weight: 3
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**List fields** (controls) can be manually entered into a form or can be linked to from an external site like SharePoint. There are different display options - from drop-down lists to checklists - as well as other options (like the ability to make a list field mandatory for a user to complete). 
-
-For example, you could insert a list field in your form that will show a drop-down list of Types of Training that is maintained on SharePoint. The **advantage** of linking to an external data source like this is that your list will stay **up-to-date** with any changes made to the list on SharePoint.
+Use a **List** when people should choose from known options. In this example, a buyer sees a supplier name, while the form uses the selected record’s **Process ID** to look up payment terms. A separate **Purchase type** list shows how to pair short codes with readable labels.
 
 ## How to get started
 
-1. To add a **List field** to a form, first open the relevant process. 
+Open a test process in **Administration > Designer** with administrator or **Design business process** access. Select the form or panel where the field belongs. Choose **Controls > Input > List**. In the **New field** dialog, enter the **Title**, check **Name (Unique)** and choose a **List source**.
 
-2. Select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible). If you want to add the List field to a panel within your form, first select the panel by clicking on it and then add the **List field**.
+| Where are the options maintained? | List source |
+| --- | --- |
+| A few fixed choices you maintain in Designer | **Entered manually** |
+| A field on the form, such as a table of items | **Form data** |
+| A Kianda process or a connected list such as SharePoint | **Data source** |
 
-3. Click on **Controls** in the left-hand pane to expand the Controls menu.
+### Give each purchase type a code
 
-4. Select **Input** to view the range of Input controls and click on **List**. A **New field - List** dialog box will open with a range of options you can choose from for your new List field.
+1. Set **Title** to **Purchase type** and choose **Entered manually**.
+2. Replace the sample choices in **Display Field**. Enter one label per line.
+3. Select **Enable different value and text fields**. Enter one code per line in **Value Field**. Keep the two columns in the same order.
 
-  ![New list field dialog box](/images/list-field-dialog-box2.jpg)
+| Display Field | Value Field |
+| --- | --- |
+| Equipment | EQ |
+| Services | SV |
+| Software | SW |
 
-  
+4. Choose **Dropdown list**, enter `Choose a purchase type` in **Placeholder** and click **OK**.
 
-5. **Title** - You can change the name of the List field from the default title **List 1**. For example, if you are working on a Training Request form, you may want to insert a List field to contain the types of training and may choose to title this 'Type of Training'.
+Check all three pairs before using the field in a rule. For example, **Services** should supply `SV`. When you reorder labels, move their codes too. If you only need the labels, leave the separate value option off.
 
-6. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
+### Use a field on the form
 
-7. **Help text** - You can insert text to help the form user to complete the List field. If you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted. In this example, the list field is titled 'Type of Training' and has associated help text:
+Choose **Form data** and select the field under **Form field source**. For a table of proposed items, select the item description as **Display field** and the item code as **Value field**. Check the choices with two populated rows. If no choices appear, inspect the source rows and the two column selections first.
 
-   ![List field help text example](/images/list-field-help-text.jpg)
+### Show a supplier name and use its ID
 
-8. **Custom CSS class name** - You can type the name of a CSS class to allow the List to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
+For this example, you need a **Supplier Directory** process with a **Supplier details** form, a **Supplier name** field and two test records. Check that the intended requester can read the relevant records. For an external system, first configure the appropriate [data connector](/platform/connectors/).
 
-9. **List source** - You have three main options in terms of the source of the choices that will appear in your List field: 
+1. Add a List called **Supplier**. Choose **Data source**, then **Datasource > Kianda > Processes > Supplier Directory**. Confirm with **OK**.
+2. Set **Display field** to **Supplier details > Supplier name**. For **Value field**, select **Common fields > Process ID**.
+3. Set **Sort by** to **Supplier name** and **Direction** to **Ascending**.
+4. Keep **Query any process?** at **No** and **Query type** at **Default** for this example. Check **Edit conditions** for any filters that would exclude the test records.
+5. Choose **Dropdown list**, enter `Select a supplier` in **Placeholder**, set **Filter mode** to **Contains** and click **OK**.
 
-   a) **Entered manually** 
+![The dropdown shows Supplier name. It supplies the Process ID for a Find items filter that matches Process ID to Supplier.](/images/list-key.svg)
 
-   b) **Form data**
+*The name helps the buyer choose. The ID lets a rule find the selected record. If two names are identical, give buyers a way to tell them apart in the display field too.*
 
-   c) **Data source**
+### Clear old details before a lookup
 
-   We will look at each of these three list source options in turn.
+A **Find items** query with no matching rows leaves previously mapped fields untouched. Without a reset, the previous supplier’s email can appear alongside a new selection.
 
-   If you select the **Entered manually** checkbox, you must then manually type the choices you want to appear in your list into the **List source** box. Three default choices are shown - simply replace these with the choices you want to appear in your list (keeping the same format of one choice per line). You can insert more than three choices.
+Add [Text box](/platform/controls/input/textbox/) fields called **Supplier code**, **Payment terms** and **Contact email**. Clear **Enabled** on each if the directory supplies the values. Select the **Supplier** List. Choose **Add a rule** for each of the following rules and check their [execution order](/platform/rules/general/multiple-rules/).
 
-   ![Manually entered list](/images/list-source-manually.jpg)
+1. **Data > [Set form field](/platform/rules/data/set-form-field/)**. Target all three text boxes and leave their values blank. Run this reset on every change, including when the buyer clears the selection.
+2. **Data > [Find items](/platform/rules/data/find-items/)**. In **Edit conditions**, use **Supplier Not blank**. Select the same directory and set **Data source filter** to **Process ID Equals Supplier**. On the left choose the directory ID. On the right select the purchase form’s **Supplier** field.
 
-   If you select the **Form data** checkbox (so the source of your list options is a form field), then the box under **List source** will now show the instruction 'Select a form field...' and two further options will appear below this - **Display field** and **Value field**. 
+In **Find items**, set **Max rows** to `1` and **Map results to table** to **No**. Map each directory field to the text box of the same name. The filter selects the record. The row limit only caps the number returned.
 
-   ![List field list source form data](/images/list-source-form-data.jpg)      
+Try two test suppliers, Alder (`SUP-001`) and Birch (`SUP-002`), with different terms and email addresses. Select Alder, switch to Birch, then clear the field. Check all three outputs after each change. When you clear the field, all three should be blank. If a selected supplier returns no details, verify the record and access before using the values in a message.
 
-   Click into the **List source** box and select the form field you wish to use as your **List source** and then choose a **Display field** (the field used to display values) and **Value field** to specify how you want to map the values from your data source into your list field.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/list-switch-example.gif">
+  <img src="/images/list-switch-example-still.png" alt="Alder gives SUP-001, Birch gives SUP-002 and clearing Supplier clears the code after the reset rule runs." style="max-width:100%;height:auto">
+</picture>
 
-   Select the **Data source** checkbox if you want to use an external data source as the source for the choices to appear in your list:
+*Illustrated result with both rules configured. The supplier code is a mapped detail, separate from the Process ID.* [Replay the GIF](/images/list-switch-example.gif) · [View the still](/images/list-switch-example-still.png)
 
-   ![List field list source datasource](/images/list-source-datasource.jpg)
+### Choose how people select options
 
-   Then click on the **Datasource** button ![Data source button](/images/datasource.png) to open the **Select datasource** dialog box and choose the data source you want to connect to - for example, SharePoint. From there you can drill down into the datasource tree and select a specific data item to pull into the list. For more information on how to connect to data sources in Kianda, go to [Data connectors](/platform/connectors/).
+Use **Dropdown list** or **Radio list** for one choice. Use **Multi select** or **Checkbox list** for several. For radio buttons and checkboxes, check **List display position** for vertical or horizontal choices.
 
-   ![List field select data source dialog box](/images/list-select-data-source.jpg)
+![Dropdown list settings with Starts With and Contains filters and the mobile selector option.](/images/list-display-format.jpg)
 
-   Once you've selected a data source, click **OK** - a range of new options will now be shown below the **Datasource** button in the **New field - List** dialog box.
+*With **Starts With**, search from the beginning of a name. Choose **Contains** to find a word in the middle. Check **Enable native selector on mobile** on the target phone.*
 
-   ![List field Data source options example](/images/list-datasource-options.jpg)
+### Troubleshoot missing choices
 
-   Select the **Display field**, **Value field** and a field to **Sort by** (the 'Sort by' option appears once you've selected a data source). As the datasource chosen in the example is a Kianda process, the fields will appear as form fields. Once you've chosen a field to sort by, an additional option - **Direction** - appears, enabling you to choose to sort values in **Ascending** or **Descending** order. In the example shown here, Kianda has been chosen as the data source and a field titled 'Type of Training' from a form called 'Training Request' has been chosen as both the Display field and Value field.
+| Symptom | What to check |
+| --- | --- |
+| A requester sees fewer records | Compare their access, **Edit conditions** and **Query type**. Check whether **Created By** or **Assigned To** is selected. |
+| A known supplier is missing | Check the spelling, filter mode and sort order. The Kianda editor shows a default **List items limit** of 50. Test a record beyond the first 50. |
+| The list works online but is empty offline | Check whether **Enable offline cache** is available for this source. Test **Work offline** on the intended device. Verify both the choices and the lookup results before relying on them offline. |
 
-   Click on the **Edit conditions** button if you want to add a condition to your List field - for example, if you want to create a cascading list where the options available in a second list are dependent upon the option the user has chosen from a first list. To learn more about applying conditions, go to [**Conditions**](/platform/rules/general/add-conditions/) and to find out more about creating cascading lists, watch the video on [**How to create cascading dropdown lists**](/how-to/create-cascading-dropdown-lists/).
+An online query can return records while the offline dropdown remains empty. If that happens, return online and check the source and cache configuration. Keep the form online until the offline test passes.
 
-   If you choose Kianda as the data source for your list field, two additional options will be displayed - **Query any process** (checks all processes within Kianda for the field you have selected as the source for your list) and **Query type** (you can select anything created by or assigned to a particular user).
+<a id="how-to-edit-move-and-delete-file-upload-fields"></a>
 
-   
+### How to edit, move and delete List fields
 
-   Once you've selected your **List source** and the various options associated with it, complete the remaining options in the **New field - List** dialog box:
-
-10. **Enable offline cache** - You can choose this option to make list data available when offline (only available for lists with less than 500 options). This can be useful if you know you are going to be working in areas with poor connectivity such as remote environments with known dead zones.
-
-11. **Display format** - You can choose to have your list field appear as either a Drop-down list, a Radio list, Multi-select or a Checkbox list.
-
-    By default, the **Dropdown list** radio button is selected, along with two additional options - **Filter mode** (you can choose either 'Starts With' or 'Contains') and **Enable native selector on mobile** (so a user completing the list field on their mobile phone can use the default list selector on it).
-
-    ![Dropdown list display format](/images/list-display-format.jpg)
-
-    If you choose **Radio list** or **Checkbox list** you can choose a **List display position** of either Vertical or Horizontal.  
-
-
-
-12. Once you complete the **New field - List** dialog box and click **OK** button, a new **List field** is added to your form, with the name you inserted as the **Title** in the dialog box (by default, the title is **List 1** unless you change it).
-
-If we take the example of a Training Request form with a list field that contains the different types of training a user can request, the list field (which is titled 'Type of Training' and has a drop-down list format) could look like this when a user views it on their mobile phone:
-	
-![List field dropdown list example mobile phone](/images/list-example-mobile.jpg)
-
-
-
-To see how your form or field will look like on a mobile, view it in **Mobile preview** by clicking the **Preview** button ![Preview](/images/preview.png)(play icon) after first saving your changes.
-
-
-
-### How to edit, move and delete File upload fields
-
-To edit a **List field**:
-
-1. Select the field (by either clicking on the field title or on the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
-
-![Select file upload file to edit](/images/list-select-to-edit.jpg)
-
-The **Edit field - List** dialog box will open, enabling you to choose from the same range of options as appear in the **New field - List** dialog box (as already discussed in [How to get started](/platform/controls/input/list#how-to-get-started)).
-	
-![Edit date field dialog box](/images/list-edit-dialog-example2.jpg)
-	
-You can make any changes you wish in this dialog box and then click **OK** to confirm. 
-
-To move a **List field**, simply
-
-1. Select the field's **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png). 
-2. Drag and drop the field wherever you want to move it to within your form.
-
-![Date field drag handle](/images/list-move-draghandle.jpg)
-
-To delete a **List field** from your form:
-
-1. Select the field (by either clicking on the field's name or its **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png). 
-3. Click on **OK** to confirm.
-
+Select the field and click the pencil. Use **Help text** for guidance beside the title or **Custom CSS class name** for a style defined in [Global CSS](/low-code/global-css/). Click **OK** to apply changes. Drag the handle to move the field. Before using the bin and confirming **OK**, check for rules and conditions that depend on the selection.
 
 ### How to edit List field properties
 
-To view or edit the field properties associated with a **List field**, select the field (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
-
-![List properties](/images/list-field-properties.jpg)
-
-For example, the **Field Properties** associated with a **List field** titled 'Type of Training' are shown here and include:
-
-- **Field type** - The type of field, in this case a **List** field.
-- **Title** - The Title of the field, in this case 'Type of Training'.
-- **Show title** - If this is selected, the List field title will be shown in the form.
-- **Required** - If this is selected, the List field will be mandatory for the form user.
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-- **Visible** - If this is selected, the List field will be visible in the form.
-- **Layout** - The width of the blue bar can be adjusted to change the width of the List field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
-
-
+Select the List to open [Field properties](/platform/controls/properties/#field-properties). Check **Show title**, **Enabled** and **Visible**. Select **Required** if every request needs a choice. For a conditional requirement, see [Conditions](/platform/rules/general/conditions/). Expand **Layout** to check the mobile width.
 
 ### Saving changes and version history
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
 
-
+Select **Save** in Designer to keep the design changes. The version button at the top right opens **Design Version History**. See [Manage process versions](/how-to/manage-process-versions/). Use **Run** only in an isolated test process. Check the choices as a requester before publishing.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **List controls**, find out more about the other types of **Input fields** you can add to a Kianda process:
+Explore the other [Input controls](/platform/controls/input/).
 
 - [Date control](/platform/controls/input/date/)
 - [File upload control](/platform/controls/input/file-upload/)
