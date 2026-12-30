@@ -351,318 +351,304 @@
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>&lt;/li>
 &lt;/ul></description></item><item><title>Platform: Number control</title><link>https://docs.kianda.com/platform/controls/input/number/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/number/</guid><description>
-&lt;p>&lt;strong>Number controls&lt;/strong> (fields) can be inserted in a form if you want form users to insert a numerical value. Number fields can be formatted to be integers (whole numbers), currency or percentages.&lt;/p>
-&lt;p>For example, in a Purchase Order Request form, you may want to use Number fields to allow the user to insert the number, unit price and total cost of items being ordered and you may apply rules to some of those fields so that they perform calculations or pull values from other fields or forms. Go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder">Expression builder&lt;/a> for more information on how you make your forms dynamic.&lt;/p>
+&lt;p>Use &lt;strong>Number&lt;/strong> for values you calculate with, such as a quantity or a price. For a code such as &lt;code>0042&lt;/code>, use a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> to keep the leading zeros.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> as an &lt;strong>Administrator&lt;/strong> or a user with &lt;strong>Design business process&lt;/strong> access.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>Number field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>Number&lt;/strong>.&lt;/p>
-&lt;p>A number field will be added to your form with the default title of &amp;lsquo;&amp;rsquo;&lt;strong>Number 1&lt;/strong>&amp;rsquo;&amp;rsquo; and a pop-up message will say &amp;lsquo;Field added&amp;rsquo;.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-field-added.jpg" alt="Number field added">&lt;/p>
-&lt;p>By default, the new &lt;strong>Number field&lt;/strong> will have up and down arrow buttons &lt;img src="https://docs.kianda.com/images/up-down-arrows.jpg" alt="Up and down arrows"> at the right that users can click to increase or decrease the number in the field and will show any numbers entered to two decimal places. These settings can be amended by editing the field.&lt;/p>
-&lt;p>In the example shown here, a new Number field has been added to form called &amp;lsquo;Training Request&amp;rsquo;. This new Number field could be edited to rename it &amp;lsquo;Cost of Training Course&amp;rsquo; and could be formatted as currency (Euro) so that users could insert the cost of the training course they want to take.&lt;/p>
-&lt;/li>
+&lt;li>Select the form, panel or table where the number belongs. Choose &lt;strong>Controls &amp;gt; Input &amp;gt; Number&lt;/strong>.&lt;/li>
+&lt;li>Select the field and click the pencil. Enter &lt;strong>Unit price&lt;/strong> as the &lt;strong>Title&lt;/strong> and check &lt;strong>Name (Unique)&lt;/strong>. The purchase example uses &lt;code>unitPrice&lt;/code>.&lt;/li>
+&lt;li>Choose &lt;strong>Default&lt;/strong> under &lt;strong>Display format&lt;/strong> and set &lt;strong>Decimal places&lt;/strong> to &lt;code>2&lt;/code>. Click &lt;strong>OK&lt;/strong>. In &lt;strong>Field properties&lt;/strong>, select &lt;strong>Required&lt;/strong> if every item needs a price.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/number-unit-price.jpg" alt="The Number editor shows Default format, the up and down arrows enabled, native mobile input off and Decimal places set to 2.">&lt;/p>
+&lt;p>&lt;em>Set the precision explicitly. Enter a price such as 19.95 and check it again after leaving the field.&lt;/em>&lt;/p>
+&lt;h3 id="choose-a-display-format">Choose a display format&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Format&lt;/th>
+&lt;th>Example&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Default&lt;/strong>&lt;/td>
+&lt;td>Unit price of 19.95&lt;/td>
+&lt;td>Set &lt;strong>Decimal places&lt;/strong> to &lt;code>2&lt;/code>. Try a value with a third decimal place and check the value used in the calculation.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Integer&lt;/strong>&lt;/td>
+&lt;td>Qty of 3&lt;/td>
+&lt;td>Test a fractional entry. For purchases that require positive quantities, also check zero and negative values.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Currency&lt;/strong>&lt;/td>
+&lt;td>Estimated cost in euros&lt;/td>
+&lt;td>Select &lt;strong>Currency format&lt;/strong>. With &lt;strong>Euro&lt;/strong>, choose the &lt;strong>Country format&lt;/strong> used by the intended readers.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Percentage&lt;/strong>&lt;/td>
+&lt;td>Discount rate&lt;/td>
+&lt;td>Enter a known rate, reopen the request and verify the calculated discount before using it in a total.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/number-euro-options.jpg" alt="Currency selected with Euro and the Ireland country format. Other currency options include US Dollar, Australian Dollar, Japanese Yen, Pound Sterling and Canadian Dollar.">&lt;/p>
+&lt;p>&lt;em>For Euro, the editor offers &lt;strong>Ireland&lt;/strong>, &lt;strong>Portugal&lt;/strong> and &lt;strong>France&lt;/strong>. Check decimal and thousands separators with an amount such as ten thousand euros.&lt;/em>&lt;/p>
+&lt;h3 id="calculate-a-line-from-quantity-and-price">Calculate a line from quantity and price&lt;/h3>
+&lt;p>Use the &lt;a href="https://docs.kianda.com/platform/controls/input/table/#build-the-purchase-columns">Purchase lines table&lt;/a> with &lt;strong>Qty&lt;/strong> set to &lt;strong>Integer&lt;/strong>, &lt;strong>Unit price&lt;/strong> set to two decimal places and &lt;strong>Line total&lt;/strong> disabled for manual entry.&lt;/p>
+&lt;p>A field’s &lt;strong>Expression&lt;/strong> can supply an initial value. For a calculation that must refresh when the buyer edits either input, add a &lt;strong>Set form field&lt;/strong> rule to &lt;strong>Qty&lt;/strong> and another to &lt;strong>Unit price&lt;/strong>. Both write to the current row’s &lt;strong>Line total&lt;/strong>. Follow &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">Calculate the edited row&lt;/a> for the expression and targets.&lt;/p>
+&lt;p>Try &lt;code>3 × 19.95&lt;/code>. The result should be &lt;code>59.85&lt;/code>. Change only the price to &lt;code>20.00&lt;/code> and check for &lt;code>60.00&lt;/code>. If the quantity triggers a change but the price does not, inspect the rule on &lt;strong>Unit price&lt;/strong>.&lt;/p>
+&lt;h3 id="check-every-purchase-line">Check every purchase line&lt;/h3>
+&lt;p>A €900 item and two items priced at −€5 still give a positive total of €890. A check on the whole purchase would miss the negative price. This example requires a positive whole quantity and a price of at least €0.01. Adapt the limits if your process allows credits or free items.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/number-line-check-example.gif">
+&lt;img src="https://docs.kianda.com/images/number-line-check-example-still.png" alt="With a €900 first row, a second row of 2 times minus €5 or 0 times €0.01 needs one correction. Two items at €0.01 clear the correction." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. A positive request total can include a line that needs correction.&lt;/em> &lt;a href="https://docs.kianda.com/images/number-line-check-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/number-line-check-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>&lt;strong>Mark each row that needs attention&lt;/strong>&lt;/p>
+&lt;ol>
+&lt;li>In &lt;strong>Purchase lines&lt;/strong>, add a Number column called &lt;strong>Invalid line&lt;/strong> with the name &lt;code>invalidLine&lt;/code>. Choose &lt;strong>Integer&lt;/strong> and clear &lt;strong>Enabled&lt;/strong>. Leave it visible while testing.&lt;/li>
+&lt;li>In the field’s &lt;strong>Expression&lt;/strong>, use the ellipsis to open the &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> and enter the following check. Use the actual names of the two row fields.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;code>(Number([qty]) &amp;gt;= 1 &amp;amp;&amp;amp; Number.isInteger(Number([qty])) &amp;amp;&amp;amp; Number([unitPrice]) &amp;gt;= 0.01) ? 0 : 1&lt;/code>&lt;/p>
+&lt;ol start="3">
+&lt;li>Open the &lt;strong>Set form field&lt;/strong> rule on &lt;strong>Qty&lt;/strong>. Keep the &lt;strong>Line total&lt;/strong> mapping. Choose &lt;strong>Add mapping&lt;/strong>, target &lt;strong>row1 &amp;gt; Invalid line&lt;/strong> and use the same check in &lt;strong>Value or expression&lt;/strong>.&lt;/li>
+&lt;li>Repeat on &lt;strong>Unit price&lt;/strong>. Each invalid row contributes &lt;code>1&lt;/code>, even when both entries are wrong. A valid row contributes &lt;code>0&lt;/code>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-qty-mappings.jpg" alt="Field value mapping shows row1 Line total and row1 Invalid line as the two targets on Qty.">&lt;/p>
+&lt;p>&lt;em>Use both mappings on both inputs. The editor shows only the start of each expression. Open the ellipsis to check the full text.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Count corrections and block an invalid request&lt;/strong>&lt;/p>
+&lt;ol>
+&lt;li>Outside the table, add an &lt;strong>Integer&lt;/strong> Number called &lt;strong>Lines needing correction&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Purchase lines&lt;/strong>. Keep &lt;strong>Sum purchase lines&lt;/strong> for the cost. Add a separate &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">Aggregate table&lt;/a> rule called &lt;strong>Count invalid lines&lt;/strong>. Select &lt;strong>Purchase lines&lt;/strong>, choose &lt;strong>Sum&lt;/strong> for &lt;strong>Invalid line&lt;/strong>, set &lt;strong>Result field&lt;/strong> to &lt;strong>Lines needing correction&lt;/strong> and select &lt;strong>Auto update result?&lt;/strong>. Leave the row filter empty. Click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes">Copy the rule to the calculated column&lt;/a>. For this rule, copy &lt;strong>Count invalid lines&lt;/strong> to &lt;strong>row1 &amp;gt; Invalid line&lt;/strong>. Check &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/#check-where-each-rule-belongs">both rules and their destinations&lt;/a>.&lt;/li>
+&lt;li>Select &lt;strong>Submit&lt;/strong> and check &lt;strong>Perform validation&lt;/strong>. Choose &lt;strong>Add a rule &amp;gt; Form actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a>&lt;/strong>. Under &lt;strong>Edit conditions&lt;/strong>, set &lt;strong>Lines needing correction Greater than 0&lt;/strong>. Enter &lt;code>Check each line. Enter a quantity of at least 1 and a unit price of at least €0.01.&lt;/code> as the error message.&lt;/li>
+&lt;/ol>
+&lt;p>When that condition applies, validation stops execution before normal rules, saving or closing. Keep a &lt;a href="https://docs.kianda.com/platform/controls/input/table/#check-empty-tables-and-incomplete-rows">separate empty-table check&lt;/a>. A table with no rows has no row to flag.&lt;/p>
+&lt;h3 id="test-the-second-row">Test the second row&lt;/h3>
+&lt;p>Use an isolated test process with external actions disabled. To compare the totals below, first &lt;a href="https://docs.kianda.com/platform/controls/input/table/#add-the-request-total">add the request total&lt;/a>. Start with one item at €900. Fill in both descriptions and change only the second row.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Second row&lt;/th>
+&lt;th style="text-align:right">Request total&lt;/th>
+&lt;th style="text-align:right">Lines needing correction&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>2 × −€5&lt;/td>
+&lt;td style="text-align:right">€890.00&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>0 × €0&lt;/td>
+&lt;td style="text-align:right">€900.00&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>0 × €0.01&lt;/td>
+&lt;td style="text-align:right">€900.00&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>2 × €0.01&lt;/td>
+&lt;td style="text-align:right">€900.02&lt;/td>
+&lt;td style="text-align:right">0&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>With a zero quantity and a zero price, the same row fails two checks. It contributes just one correction. If you see two corrections even after fixing both values, check that you chose &lt;strong>Sum&lt;/strong> and left the row filter empty.&lt;/p>
+&lt;p>If the count stays unchanged, check both input mappings and the rule on &lt;strong>Invalid line&lt;/strong>. Once the tests pass, clear &lt;strong>Visible&lt;/strong> on &lt;strong>Invalid line&lt;/strong> to hide the helper column. Recheck the count with the column hidden. Submitting from &lt;strong>Run&lt;/strong> can create a real record.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-number-fields">How to edit, move and delete Number fields&lt;/h3>
-&lt;p>To edit a &lt;strong>Number field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-field-edit2.jpg" alt="Select number field to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field - Number&lt;/strong> dialog box will open, enabling you to choose from a range of options:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-edit-dialog2.jpg" alt="Edit number field dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - you can change the title of the Number field from the default &amp;lsquo;&lt;strong>Number 1&lt;/strong>&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - you can insert text to help the form user to complete the Number field. If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-help-text.jpg" alt="File upload help text example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the Number to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Display format&lt;/strong> - you can choose whether the number inserted by the user is formatted to be an integer (whole number), currency or a percentage.&lt;/p>
-&lt;p>If you select &lt;strong>Currency&lt;/strong> as the Display format, a new option will appear - &lt;strong>Currency format&lt;/strong> - where you can select the currency you want to use.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-currency.jpg" alt="Number field currency options">&lt;/p>
-&lt;p>If you select &lt;strong>Euro&lt;/strong> as the Currency format, a new format option called &lt;strong>Country format&lt;/strong> appears to the right. This is a drop-down list from which you can choose from three different ways that Euro amounts can be displayed:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-euro-format.jpg" alt="Euro format options">&lt;/p>
-&lt;p>If you choose &lt;strong>Ireland&lt;/strong> as the Country format, Euro amounts will be displayed like this:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-euro-Ireland.jpg" alt="Euro Ireland currency format">&lt;/p>
-&lt;p>If you choose &lt;strong>Portugal&lt;/strong> as the Country format, Euro amounts will be displayed like this:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-euro-portugal.jpg" alt="Euro Portugal currency format">&lt;/p>
-&lt;p>If you choose &lt;strong>France&lt;/strong> as the Country format, Euro amounts will be displayed like this:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-euro-france.jpg" alt="Euro France currency format">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show number up/down arrows&lt;/strong> - you can choose whether or not you want the Number field to have up/down arrow buttons &lt;img src="https://docs.kianda.com/images/up-down-arrows.jpg" alt="Up and down arrows"> that enable the user to increase or decrease the number in the field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable native number input on mobile&lt;/strong> - you can select this to enable native number input when a user is completing the Number field on their mobile phone.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Decimal places&lt;/strong> - you can insert the number of decimal places you want the figure in the Number field to have.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Placeholder&lt;/strong> - you can insert placeholder text to appear in the Number field to assist the user. For example, this Number field titled &amp;lsquo;Salary&amp;rsquo; has placeholder text:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-placeholder.jpg" alt="Number field with placeholder text">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Expression&lt;/strong> - you can add an expression to your Number field if, for example, you want the field to contain a calculation based on another field or want it to pull values from other fields. To add an expression, click on the expression button (ellipsis) &lt;img src="https://docs.kianda.com/images/ellipsis.png" alt="Expression button ellipsis"> to open the &lt;strong>Expression builder&lt;/strong> dialog box - here you can add expressions to perform math operations and various other actions.&lt;/p>
-&lt;p>For example, let&amp;rsquo;s say you have a Number field called &amp;lsquo;Salary&amp;rsquo; where the user inputs their salary and another Number field called &amp;lsquo;Bonus&amp;rsquo; which you want to be automatically populated with a figure that is 20% of the &amp;lsquo;Salary&amp;rsquo; figure. To do this, you add an Expression to the &amp;lsquo;Bonus&amp;rsquo; field:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-expression-example.jpg" alt="Expression builder">&lt;/p>
-&lt;p>Now when a user completes the &amp;lsquo;Salary&amp;rsquo; field, the Bonus field automatically populates with a figure that is 20% of their salary:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-expression-example2.jpg" alt="Number expression example">&lt;/p>
-&lt;p>To learn more about applying rules and expressions to Number fields, go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder">Expression builder&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Make whatever changes you want in this &lt;strong>Edit field - Number&lt;/strong> dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>To move a &lt;strong>Number field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it to within your form.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-move.jpg" alt="Date field drag handle">&lt;/p>
-&lt;p>To delete a &lt;strong>Number field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>Use the pencil to edit &lt;strong>Title&lt;/strong>, &lt;strong>Name (Unique)&lt;/strong> and the format. &lt;strong>Placeholder&lt;/strong> shows a hint in an empty field. &lt;strong>Help text&lt;/strong> appears through the question mark beside the title. Use &lt;strong>Custom CSS class name&lt;/strong> for a style defined in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>.&lt;/p>
+&lt;p>Set &lt;strong>Show number up / down arrows&lt;/strong> to suit the input. If you select &lt;strong>Enable native number input on mobile&lt;/strong>, check decimal entry on the intended device.&lt;/p>
+&lt;p>Drag the handle to reposition a field. In a table, use the column arrows. Before clicking the bin and confirming &lt;strong>OK&lt;/strong>, check for expressions and rules that refer to the number.&lt;/p>
 &lt;h3 id="how-to-edit-number-field-properties">How to edit Number field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>Number field&lt;/strong>, select the field (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/number-properties.jpg" alt="Field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>Number field&lt;/strong> titled &amp;lsquo;Salary&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Number&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Salary&amp;rsquo;.&lt;/li>
-&lt;li>&lt;strong>Show title&lt;/strong> - If this is selected, the Number field title will be shown in the form.&lt;/li>
-&lt;li>&lt;strong>Required&lt;/strong> - If this is selected, the Number field will be mandatory for the form user.&lt;/li>
-&lt;li>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/li>
-&lt;li>&lt;strong>Visible&lt;/strong> - If this is selected, the Number field will be visible in the form.&lt;/li>
-&lt;li>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the Number field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the field to see &lt;strong>Show title&lt;/strong>, &lt;strong>Required&lt;/strong>, &lt;strong>Enabled&lt;/strong>, &lt;strong>Visible&lt;/strong> and &lt;strong>Layout&lt;/strong>. Check the mobile width and the longest value you expect to display. See &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Choose &lt;strong>Save&lt;/strong> in Designer. Use the version button at the top right to open &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Number control&lt;/strong>, find out more about the other types of &lt;strong>Input fields&lt;/strong> you can add to a Kianda process:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/list/">List control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle control&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Table control</title><link>https://docs.kianda.com/platform/controls/input/table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/table/</guid><description>
-&lt;p>&lt;strong>Table controls&lt;/strong> (fields) can be inserted in a form if you want form users to complete a table, if you want display data pulled from external sources in a table, or if you want a table to be autofilled as part of a rule. Tables can include different types of fields, such as text boxes, date fields, number fields, and list fields.&lt;/p>
-&lt;p>For example, in a Purchase Order Request form, you may want to use a Table field to display certain information about items or suppliers and/or to capture details the user inputs about items being ordered. In addition, you could apply rules to some of the fields within the table to, for example, automatically calculate totals or percentages or to pull in data from external data sources.&lt;/p>
-&lt;p>For more information about applying rules to fields and forms go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and for more specific information about applying rules to &lt;strong>Table fields&lt;/strong> see &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>We will now go through:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-get-started">How to add a Table field to a form&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-edit-column-fields-in-a-table">How to edit column fields in a Table&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-change-the-title-of-a-table-column">How to change the title of a Table colulmn&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-delete-a-column-from-a-table">How to delete a column from a Table&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-change-the-field-type-of-an-existing-table-column">How to change the field type of an existing Table column&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-insert-new-columns-in-a-table">How to insert new columns in a Table&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-move-columns-in-a-table">How to move columns in a Table&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-edit-the-table-field">How to edit the Table field&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-move-table-fields">How to move Table fields&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-delete-table-fields">How to delete Table fields&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/table#how-to-edit-table-field-properties">How to edit Table field properties&lt;/a>&lt;/li>
-&lt;/ul>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">making Supplier required at €1,000&lt;/a>. Explore the other &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>, including &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date&lt;/a>, &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a>, &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a>, &lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a>.&lt;/p></description></item><item><title>Platform: Table control</title><link>https://docs.kianda.com/platform/controls/input/table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/table/</guid><description>
+&lt;p>Use a &lt;strong>Table&lt;/strong> when the same questions apply to each item on a form. In this example a buyer enters a description, quantity and unit price for each purchase. Changing either number recalculates that row. A separate rule adds the line totals together.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/table-purchase-example.gif">
+&lt;img src="https://docs.kianda.com/images/table-purchase-example-still.png" alt="Two lines total €74.35. Changing the first quantity from 3 to 4 raises the total to €94.30. Removing the second line leaves €79.80." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Check the line and the request total after an edit and after removing a row.&lt;/em> &lt;a href="https://docs.kianda.com/images/table-purchase-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/table-purchase-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Use an isolated copy with external actions and notifications disabled.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>Table field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>Table&lt;/strong>.&lt;/p>
-&lt;p>A Table field will be added to your form with the default title of &amp;lsquo;&amp;rsquo;&lt;strong>Table 1&lt;/strong>&amp;rsquo;&amp;rsquo; and a pop-up message will say &amp;lsquo;Field added&amp;rsquo;.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-added.jpg" alt="Table field added">&lt;/p>
-&lt;p>By default, the new &lt;strong>Table field&lt;/strong> will have one row with two columns of text fields, titled &lt;strong>Text 1&lt;/strong> and &lt;strong>Text 2&lt;/strong>. You can add rows, columns and various different types of fields to the table by editing the table field, as outlined in the next section. In the example shown here, a new table has been added to a form called &amp;lsquo;Training Request&amp;rsquo;.&lt;/p>
-&lt;/li>
+&lt;li>Select the &lt;strong>Purchase request&lt;/strong> form. Choose &lt;strong>Controls &amp;gt; Input &amp;gt; Table&lt;/strong>.&lt;/li>
+&lt;li>Select the table title or drag handle and click the pencil. Enter &lt;strong>Purchase lines&lt;/strong> for &lt;strong>Title&lt;/strong> and check that &lt;strong>Name (Unique)&lt;/strong> is &lt;code>purchaseLines&lt;/code>.&lt;/li>
+&lt;li>Set &lt;strong>Add row text&lt;/strong> to &lt;code>Add item&lt;/code>. Choose &lt;strong>Yes&lt;/strong> for &lt;strong>Enable adding rows&lt;/strong>, &lt;strong>Enable removing rows&lt;/strong> and &lt;strong>Add first row onload&lt;/strong>. Click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-row-options.jpg" alt="The table editor shows Add item, a page size of 10, adding and removing rows enabled, Show row count enabled and Add first row onload set to Yes.">&lt;/p>
+&lt;p>&lt;em>The first row gives the buyer somewhere to start. &lt;strong>Page size&lt;/strong> controls how many rows appear on a page.&lt;/em>&lt;/p>
+&lt;h3 id="build-the-purchase-columns">Build the purchase columns&lt;/h3>
+&lt;p>Start with the two text columns in the new table. Use the pencil to set each &lt;strong>Title&lt;/strong> and check &lt;strong>Name (Unique)&lt;/strong> before confirming with &lt;strong>OK&lt;/strong>. Select a &lt;strong>cell&lt;/strong> to work on its column. If the editor shows the table settings, close it and click inside the cell.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Column&lt;/th>
+&lt;th>Name&lt;/th>
+&lt;th>Set up the field&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Description&lt;/td>
+&lt;td>&lt;code>description&lt;/code>&lt;/td>
+&lt;td>Rename &lt;strong>Text 1&lt;/strong>. Keep it as a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> and select &lt;strong>Required&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Qty&lt;/td>
+&lt;td>&lt;code>qty&lt;/code>&lt;/td>
+&lt;td>Select &lt;strong>Text 2&lt;/strong>, choose &lt;strong>Change field &amp;gt; Number&lt;/strong> and confirm. Choose &lt;strong>Integer&lt;/strong> and select &lt;strong>Required&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Unit price&lt;/td>
+&lt;td>&lt;code>unitPrice&lt;/code>&lt;/td>
+&lt;td>Select the table, then &lt;strong>Controls &amp;gt; Input &amp;gt; Number&lt;/strong>. Choose &lt;strong>Default&lt;/strong>, set &lt;strong>Decimal places&lt;/strong> to &lt;code>2&lt;/code> and select &lt;strong>Required&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Line total&lt;/td>
+&lt;td>&lt;code>lineTotal&lt;/code>&lt;/td>
+&lt;td>Add another Number with two decimal places. Clear &lt;strong>Enabled&lt;/strong> so the buyer can read the calculated amount without editing it.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Select the &lt;strong>form&lt;/strong> again. Outside the table, add a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> called &lt;strong>Estimated cost (EUR)&lt;/strong> with two decimal places. Clear &lt;strong>Enabled&lt;/strong>. You need one total for the whole purchase.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-purchase-lines.jpg" alt="Designer showing Purchase lines with the four purchase columns and an optional fifth column, Invalid line. The column arrows sit beside each heading.">&lt;/p>
+&lt;p>&lt;em>The finished example also has an &lt;strong>Invalid line&lt;/strong> column for &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">checking each row&lt;/a>. You can build and test the four purchase columns first.&lt;/em>&lt;/p>
+&lt;h3 id="calculate-the-edited-row">Calculate the edited row&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-rule-positions.svg" alt="A change to Qty or Unit price runs Set form field for that row. Aggregate table sums the Line total column into Estimated cost outside the table.">&lt;/p>
+&lt;ol>
+&lt;li>Click inside a &lt;strong>Qty&lt;/strong> cell. Choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong>. Check that the dialog names &lt;strong>Qty (field)&lt;/strong>. Give the rule the title &lt;strong>Calculate line from quantity&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Field value mapping&lt;/strong>, choose &lt;strong>Purchase lines &amp;gt; row1 &amp;gt; Line total&lt;/strong> under &lt;strong>Form field to set&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Value or expression&lt;/strong>, open the &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> with the ellipsis. Use the row fields in the expression below. If you chose different names, insert your own field tokens.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;code>Math.round((Number([qty]) || 0) * (Number([unitPrice]) || 0) * 100) / 100&lt;/code>&lt;/p>
+&lt;ol start="4">
+&lt;li>Confirm the expression and the rule. Select a &lt;strong>Unit price&lt;/strong> cell and create &lt;strong>Calculate line from price&lt;/strong> with the same target and expression. Check that the second dialog names &lt;strong>Unit price (field)&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>In this example a blank operand contributes zero while the buyer types. The expression rounds each line to two decimal places. The two rules let either input update the line. In the two-row example, choosing &lt;strong>row1&lt;/strong> in the field picker targets the row being edited. Check this by editing the second line while watching the first.&lt;/p>
+&lt;h3 id="add-the-request-total">Add the request total&lt;/h3>
+&lt;p>Select &lt;strong>Purchase lines&lt;/strong> itself and open &lt;strong>Rules&lt;/strong>. If &lt;strong>Sum purchase lines&lt;/strong> is already there, open it to check the settings. Otherwise choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">Aggregate table&lt;/a>&lt;/strong> and name the rule &lt;strong>Sum purchase lines&lt;/strong>.&lt;/p>
+&lt;p>Select &lt;strong>Purchase lines&lt;/strong> as the table, &lt;strong>Sum&lt;/strong> as the operation, &lt;strong>Line total&lt;/strong> as the numeric column and &lt;strong>Estimated cost (EUR)&lt;/strong> as the result. Leave both sets of conditions empty so every row contributes. Select &lt;strong>Auto update result?&lt;/strong> and click &lt;strong>OK&lt;/strong>.&lt;/p>
+&lt;p>If users can revise existing requests, also &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/#update-the-total-when-a-saved-line-changes">copy the rule to Line total&lt;/a>. Test a saved request without adding or removing a row. A correct line beside an old request total is a sign to check where the aggregate runs.&lt;/p>
+&lt;h3 id="test-two-items">Test two items&lt;/h3>
+&lt;p>Save the design and choose &lt;strong>Run&lt;/strong>. Use fictional items. Stop before submitting unless you intend to create a record. Designer preview can create real records.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>Line totals in EUR&lt;/th>
+&lt;th style="text-align:right">Request total in EUR&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Enter 3 lamps at 19.95&lt;/td>
+&lt;td>59.85&lt;/td>
+&lt;td style="text-align:right">59.85&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Choose &lt;strong>Add item&lt;/strong> and enter 2 cables at 7.25&lt;/td>
+&lt;td>59.85 and 14.50&lt;/td>
+&lt;td style="text-align:right">74.35&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the lamp quantity to 4&lt;/td>
+&lt;td>79.80 and 14.50&lt;/td>
+&lt;td style="text-align:right">94.30&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove the cable row using the bin at the end of the row&lt;/td>
+&lt;td>79.80&lt;/td>
+&lt;td style="text-align:right">79.80&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove the last row&lt;/td>
+&lt;td>No rows&lt;/td>
+&lt;td style="text-align:right">0.00&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If a price change leaves the line unchanged, check the rule on &lt;strong>Unit price&lt;/strong>. If the amount changes on the wrong line, check the row fields and target. If removing a row leaves an old request total, check the table rule and &lt;strong>Auto update result?&lt;/strong>.&lt;/p>
+&lt;h3 id="check-empty-tables-and-incomplete-rows">Check empty tables and incomplete rows&lt;/h3>
+&lt;p>Use &lt;strong>Required&lt;/strong> on the table to ask for at least one row. Use &lt;strong>Required&lt;/strong> on individual columns to ask for a value in each row. Fill in the other required fields first, then check these cases separately.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Test&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Remove every row&lt;/td>
+&lt;td>The table requirement should block an empty request.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Enter one complete line, then add a blank row&lt;/td>
+&lt;td>The new row needs a description, quantity and unit price.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remove the blank row and keep the complete line&lt;/td>
+&lt;td>The remaining line should satisfy both the table and column requirements.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If a complete row still produces a table-level required message, check which field the message names. In an isolated copy, clear &lt;strong>Required&lt;/strong> on the table only, keep the column requirements and repeat all three tests. Record the design version and steps if the message persists. Check that empty requests are blocked before publishing.&lt;/p>
+&lt;p>For purchases that must have a positive total, add a separate &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> rule on &lt;strong>Submit&lt;/strong>. Keep &lt;strong>Perform validation&lt;/strong> enabled. Use &lt;strong>Estimated cost (EUR) Less or equal 0&lt;/strong> and the message &lt;code>Add at least one purchase line with a positive total.&lt;/code> This policy excludes zero-value requests. Add a &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">check on each line&lt;/a> if negative prices are forbidden.&lt;/p>
 &lt;h2 id="how-to-edit-move-and-delete-table-fields">How to edit, move and delete Table fields&lt;/h2>
-&lt;p>As we go through the options available for editing a Table, we will keep in mind the example of the table we added to the &amp;lsquo;Training Request&amp;rsquo; form above.&lt;/p>
 &lt;h3 id="how-to-edit-column-fields-in-a-table">How to edit column fields in a Table&lt;/h3>
-&lt;p>First, decide &lt;strong>how many columns&lt;/strong> you need in your table and &lt;strong>what type of input field&lt;/strong> you want to use for each column. To learn more about the eight different types of Input fields that you can use, go to &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p>
-&lt;p>In our example, we want to change the default table that was inserted - titled &lt;strong>Table 1&lt;/strong> with two columns of text box fields - into a table called &amp;lsquo;&lt;strong>Existing Qualifications&lt;/strong>&amp;rsquo; to capture the existing qualifications of the user who is requesting further training.&lt;/p>
-&lt;p>We want our table to have three columns: the first column will be a text box field titled &amp;lsquo;&lt;strong>Qualification Description&lt;/strong>&amp;rsquo; where the user will manually type in the name of a qualification, the second column will be a drop-down list titled &amp;lsquo;&lt;strong>Educational Institution&lt;/strong>&amp;rsquo; (which could link to an external data source) where the user will choose the relevant institution, and the third column will be a date field titled &amp;lsquo;&lt;strong>Date Qualification Obtained&lt;/strong>&amp;rsquo;, as shown here:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-training-example.jpg" alt="Table example training">&lt;/p>
+&lt;p>Click inside a cell and check &lt;strong>Field properties&lt;/strong> before editing. The selected column controls that field in every row.&lt;/p>
 &lt;h4 id="how-to-change-the-title-of-a-table-column">How to change the title of a Table column&lt;/h4>
-&lt;p>To change the default title of the first column texbox field from &lt;strong>Text 1&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Select that field by either clicking on the field title or by clicking into the blank text box so that the &lt;strong>Edit field&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button"> (Pen icon) displays.&lt;/li>
-&lt;li>Click the Edit field button.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-edit-field.jpg" alt="Table select field to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field - Text&lt;/strong> dialog box will open and you can change the title of the field here. There are also a number of other options available to you - see &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a> for more information on how you can edit text box fields.&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: The unique names of fields outside of a table do not conflict with the unique names of fields &lt;em>within&lt;/em> a table. Fields with duplicate unique names within the same table &lt;em>are not&lt;/em> allowed however.&lt;/p>
+&lt;p>Click the pencil, edit &lt;strong>Title&lt;/strong>, check &lt;strong>Name (Unique)&lt;/strong> and choose &lt;strong>OK&lt;/strong>. Give each column a distinct name within its row. A field outside the table can have the same name, so check the path when picking a field in a rule.&lt;/p>
 &lt;h5 id="how-to-delete-a-column-from-a-table">How to delete a column from a Table&lt;/h5>
-&lt;p>To delete a column from a Table field:&lt;/p>
-&lt;ol>
-&lt;li>Select the column field you want to delete (either by clicking on the title or clicking into the blank field below the title) so that the Edit field and &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">is shown.&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-delete-column.jpg" alt="Delete Table column">&lt;/p>
+&lt;p>Select the column field. Check calculations, rules and exports that use it, then use its bin and confirm &lt;strong>OK&lt;/strong>. The bin at the end of a row in a running form removes that row.&lt;/p>
 &lt;h4 id="how-to-change-the-field-type-of-an-existing-table-column">How to change the field type of an existing Table column&lt;/h4>
-&lt;p>In our example, we want the second column in our table to be a drop-down list. We can either delete the default second text box column and then insert a new list column or we can &lt;strong>change the field type of the existing column&lt;/strong> from text box to list.&lt;/p>
-&lt;p>To change the field type of an existing column:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the column field you want to change (by either clicking on the column Title or clicking into the blank box below it) so that the Edit field button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button"> (Pen icon) is shown.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Change field&lt;/strong> button in the right-hand pane:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-change-column-type.jpg" alt="Change Table column type">&lt;/p>
-&lt;p>A &lt;strong>Change&lt;/strong> dialog box will open up, allowing you to change the existing column field type to another type of input field - there are many options to choose from (only some of which are shown here):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-change-column-type-dialog.jpg" alt="Table change column type dialog box">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>In our example, if we want to change the &amp;lsquo;Text 2&amp;rsquo; text box column to be a List field, we would select the &lt;strong>List&lt;/strong> radio box and then click &lt;strong>OK&lt;/strong> to confirm. An &lt;strong>Edit field&lt;/strong> dialog box for the type of input field you have chosen will then open, allowing you to change the column field title (in our case, we will rename it as &amp;lsquo;Educational Institution&amp;rsquo;) and to choose from a range of options relevant to that field type.&lt;/p>
+&lt;p>Select a cell, choose &lt;strong>Change field&lt;/strong> in the right pane, select the new type and click &lt;strong>OK&lt;/strong>. Review its settings and any rules that depend on the old type. Test with representative values before publishing.&lt;/p>
 &lt;h4 id="how-to-insert-new-columns-in-a-table">How to insert new columns in a Table&lt;/h4>
-&lt;p>To &lt;strong>insert new columns into a Table&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Either select the Table field itself or select one of the individual columns.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Go to &lt;strong>Controls&amp;gt;Input&lt;/strong> in the menu in the left-hand pane and click on the &lt;strong>type of input field&lt;/strong> you want to insert.&lt;/p>
-&lt;p>The new column will be inserted to the right of the existing columns, or, if you selected one of the existing columns before inserting the new column, it will be inserted to that right of that column.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>In our example, we will insert a date field to be our third column (and can then rename it as &amp;lsquo;Date Qualification Obtained&amp;rsquo; by clicking on &lt;strong>Edit field&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button"> (Pen icon) and changing it in the &lt;strong>Edit field - Date&lt;/strong> dialog box):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-date-column-added.jpg" alt="Date field inserted in Table">&lt;/p>
+&lt;p>Select the table to append a column, or select a column to insert the new field to its right. Choose a field type under &lt;strong>Controls &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/input/">Input&lt;/a>&lt;/strong>.&lt;/p>
 &lt;h4 id="how-to-move-columns-in-a-table">How to move columns in a Table&lt;/h4>
-&lt;p>To re-order columns in a Table, simply&lt;/p>
-&lt;ol>
-&lt;li>Select the column field you want to move (by either clicking the column title or clicking into the blank box below the title) so the &lt;strong>Edit field&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button"> (Pen icon) displays.&lt;/li>
-&lt;li>Click on the left or right arrow buttons &lt;img src="https://docs.kianda.com/images/left-right-arrows.jpg" alt="Left or right arrow buttons"> to move that column to the left or right:&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-move-columns.jpg" alt="Move table columns">&lt;/p>
+&lt;p>Select the table and use the left or right arrows beside the column heading. Check that the quantity, price and result are still easy to compare on a narrow screen.&lt;/p>
 &lt;h2 id="how-to-edit-the-table-field">How to edit the Table field&lt;/h2>
-&lt;p>To edit the &lt;strong>Table field&lt;/strong> itself:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the Table (by either clicking on the Table title or on the table&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-edit.jpg" alt="Select table field to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field - Table&lt;/strong> dialog box will open, enabling you to choose from a range of options:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-edit-dialog2.jpg" alt="Edit table field dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - you can change the title of the Table from the default &amp;lsquo;&lt;strong>Table 1&lt;/strong>&amp;rsquo;. In our example, we could change the name of the table to &amp;lsquo;Existing Qualifications&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - you can insert text to help the form user to complete the Table. If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-helptext.jpg" alt="Table help text example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the Table to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add row text&lt;/strong> - you can insert the text you want to appear with the Add Row button &lt;img src="https://docs.kianda.com/images/table-add-row.jpg" alt="Table add row button">. By default, this will be &amp;lsquo;add row&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Page size&lt;/strong> - you can increase or decrease the number of row items you will see per page by clicking the up/down arrow buttons &lt;img src="https://docs.kianda.com/images/up-down-arrows.jpg" alt="Up and down arrows"> at the right of the field. By default, it is set to show 10 row items per page.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable adding rows&lt;/strong> - selecting &amp;lsquo;Yes&amp;rsquo; enables the user to add rows to the table when they are completing it and displays the &lt;strong>Add row&lt;/strong> button &lt;img src="https://docs.kianda.com/images/table-add-row.jpg" alt="Table add row button"> and selecting &amp;lsquo;No&amp;rsquo; removes this option. By default, this option is set to &amp;lsquo;Yes&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable removing rows&lt;/strong> - selecting &amp;lsquo;Yes&amp;rsquo; enables the user to remove rows from the table as they are completing it (by clicking on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon"> at the end of each table row) and selecting &amp;lsquo;No&amp;rsquo; removes this option. By default, this option is set to &amp;lsquo;Yes&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show row count&lt;/strong> - you can choose to display text showing the number of rows in the table. This text will appear below the &lt;strong>Add row&lt;/strong> button:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-row-count.jpg" alt="Number field with placeholder text">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable sorting&lt;/strong> - you can select &amp;lsquo;Yes&amp;rsquo; to enable the form user to sort the data in the table&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable search&lt;/strong> - you can select &amp;lsquo;Yes&amp;rsquo; to enable the form user to search the data in the table. If you choose this option, the form user will see a search field at the top of the table:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-search.jpg" alt="Table search field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add first row onload&lt;/strong> - by default, this is set to &amp;lsquo;Yes&amp;rsquo;, meaning that when the form is loaded the first row is automatically shown.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable export to csv&lt;/strong> - you can select &amp;lsquo;Yes&amp;rsquo; to enable the form user to export the table contents to a csv file. If you select &amp;lsquo;Yes&amp;rsquo;, some additional options appear in the &lt;strong>Edit field - Table&lt;/strong> dialog box:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-export-csv.jpg" alt="Table enable export to csv">&lt;/p>
-&lt;p>The &lt;strong>CSV Separator&lt;/strong> is set to be a comma by default (but you can change this) and you can insert text you want to appear on the &lt;strong>Export CSV&lt;/strong> button. For example, if you insert &amp;lsquo;Export to CSV&amp;rsquo; as the text to appear on the button, it will appear like this in the form to the user:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-export-csv-button.jpg" alt="Table export to CSV button">&lt;/p>
-&lt;p>The &lt;strong>Columns to export&lt;/strong> will automatically show the columns in your table&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Make whatever changes you want to make to the table in the &lt;strong>Edit field - Table&lt;/strong> dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
-&lt;p>If you want to make your table more dynamic - for example, so that calculations are made or information is autofilled into part of the table - you can add rules to it. To learn about applying rules to fields and forms go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and for more specific information about applying rules to &lt;strong>Table fields&lt;/strong> see &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Select the table title and click the pencil. Use &lt;strong>Help text&lt;/strong> for entry instructions and &lt;strong>Custom CSS class name&lt;/strong> for styles defined in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>To help people…&lt;/th>
+&lt;th>Check these settings&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Find and compare rows&lt;/td>
+&lt;td>&lt;strong>Enable search&lt;/strong>, &lt;strong>Enable sorting&lt;/strong>, &lt;strong>Show row count&lt;/strong> and &lt;strong>Page size&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Enter the right number of items&lt;/td>
+&lt;td>&lt;strong>Add first row onload&lt;/strong>, &lt;strong>Enable adding rows&lt;/strong>, &lt;strong>Add row text&lt;/strong> and &lt;strong>Enable removing rows&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Download a CSV file&lt;/td>
+&lt;td>&lt;strong>Enable export to csv&lt;/strong>, &lt;strong>CSV Separator&lt;/strong>, &lt;strong>Export CSV Button Text&lt;/strong> and &lt;strong>Columns to export&lt;/strong>. Check the exported columns before making this available.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Tables can also display values from a data source. See &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a> for populating and updating rows.&lt;/p>
 &lt;h3 id="how-to-move-table-fields">How to move Table fields&lt;/h3>
-&lt;p>To move a &lt;strong>Table field&lt;/strong> within your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it to.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-move.jpg" alt="Table field drag handle">&lt;/p>
+&lt;p>Drag the table by its handle to move it as a unit.&lt;/p>
 &lt;h3 id="how-to-delete-table-fields">How to delete Table fields&lt;/h3>
-&lt;p>To delete a &lt;strong>Table field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>Select the table itself. Check rules that read its columns or write to the total, then click the table’s bin and confirm &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-edit-table-field-properties">How to edit Table field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>Table field&lt;/strong>, select the table (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-field-properties.jpg" alt="Field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>Table field&lt;/strong> titled &amp;lsquo;Existing Qualifications&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Table&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Existing Qualifications&amp;rsquo;.&lt;/li>
-&lt;li>&lt;strong>Show title&lt;/strong> - If this is selected, the Table field title will be shown in the form.&lt;/li>
-&lt;li>&lt;strong>Required&lt;/strong> - If this is selected, the Table field will be mandatory for the form user.&lt;/li>
-&lt;li>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/li>
-&lt;li>&lt;strong>Visible&lt;/strong> - If this is selected, the Table field will be visible in the form.&lt;/li>
-&lt;li>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the Table field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/li>
-&lt;/ul>
-&lt;p>You can then check how the Table will appear to users on their PC or mobile phone by first saving your form and then clicking on the Preview button &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview button">. Our sample table, &lt;strong>Existing Qualifications&lt;/strong> could look like this when viewed on a PC:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/table-preview-example.jpg" alt="Sample table in preview">&lt;/p>
-&lt;p>You can also view and edit the &lt;strong>properties of the individual column fields&lt;/strong> within the Table by selecting the column field.&lt;/p>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the table for &lt;strong>Show title&lt;/strong>, &lt;strong>Required&lt;/strong>, &lt;strong>Enabled&lt;/strong>, &lt;strong>Visible&lt;/strong> and &lt;strong>Layout&lt;/strong>. Expand &lt;strong>Layout&lt;/strong> to check the mobile width. For an individual column, select a cell instead. See &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: Text box control</title><link>https://docs.kianda.com/platform/controls/input/textbox/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/textbox/</guid><description>
+&lt;p>Choose &lt;strong>Save&lt;/strong> in Designer. Use the version button at the top right to open &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>.&lt;/p></description></item><item><title>Platform: Text box control</title><link>https://docs.kianda.com/platform/controls/input/textbox/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/textbox/</guid><description>
 &lt;p>Add a &lt;strong>Text box&lt;/strong> for a short item name or a longer explanation. On a purchase request, &lt;strong>Purchase item&lt;/strong> answers “What do you need?” and &lt;strong>Business justification&lt;/strong> answers “Why do you need it?” Keeping them separate lets a reviewer see the item in a short summary and read the explanation on the form.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/text-entry.svg" alt="Use Single line of text for Purchase item, Multiple lines of text for Business justification and Rich text for formatted instructions.">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
@@ -764,123 +750,79 @@
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle control&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a>&lt;/li>
 &lt;/ul></description></item><item><title>Platform: Toggle control</title><link>https://docs.kianda.com/platform/controls/input/toggle/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/toggle/</guid><description>
-&lt;p>&lt;strong>Toggle fields&lt;/strong> (controls) can be used in a form to record a decision, confirm that an action has been taken or an item has been received, or to record a yes/no type answer. They can be used as either a toggle or as a checkbox - for example, Toggle fields could be used to create a series of checkboxes in an Onboarding Form to record whether a new employee has received required training, been assigned an employee number and so on.&lt;/p>
-&lt;p>Rules can be applied to &lt;strong>Toggle fields&lt;/strong> to make your form more dynamic. One such rule, the &lt;strong>Show, hide or disable rule&lt;/strong> can be applied to a Toggle field to have the effect of showing or hiding remaining options/sections in the form dependent on whether the toggle/checkbox is selected or not.&lt;/p>
-&lt;p>For example, in a Training Request form, a Toggle field could be used to record a manager&amp;rsquo;s decision to either approve or reject an employee&amp;rsquo;s training request - by applying the &lt;strong>Show, hide or disable&lt;/strong> rule to this field, a different last section of the form will display based on the manager&amp;rsquo;s decision. If the manager select&amp;rsquo;s to approve the training, a sign-off button then appears; if the manager reject&amp;rsquo;s the request, a &amp;lsquo;Reason&amp;rsquo; text box appears for them to insert their feedback. To learn more about applying rules to fields, see &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder">Expression builder&lt;/a>. To find out more about this specific rule, go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/hide-or-disable">Show, hide or disable&lt;/a>.&lt;/p>
+&lt;p>Use a &lt;strong>Toggle&lt;/strong> for an option with two states, such as &lt;strong>Delivery required&lt;/strong>. This example keeps the &lt;strong>Delivery address&lt;/strong> visible and makes it required when the buyer selects delivery. Clearing the checkbox makes the address optional again.&lt;/p>
+&lt;p>For a decision that needs an explicit answer, such as &lt;strong>Approved&lt;/strong> or &lt;strong>Rejected&lt;/strong>, use a required &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a> with no initial choice. An untouched checkbox can look the same as a deliberate “No”.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> as an &lt;strong>Administrator&lt;/strong> or a user with &lt;strong>Design business process&lt;/strong> access. Select the purchase form or the panel where you want the option.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To add a &lt;strong>Toggle field&lt;/strong> to a form, first open the relevant process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the form within that process that you want to add the field to (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form button"> is visible). If you want to add the Toggle field to a panel within your form, first select the panel by clicking on it and then add the &lt;strong>Toggle field&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Insert the new &lt;strong>Toggle field&lt;/strong> by clicking on &lt;strong>Controls&lt;/strong> in the left-hand pane to expand the Controls menu, then select &lt;strong>Input&lt;/strong> to view the range of Input controls and click on &lt;strong>Toggle&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-insert.jpg" alt="Insert toggle field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A &lt;strong>New field - Toggle&lt;/strong> dialog box will open with a range of options you can choose from for your new Toggle field.&lt;/p>
-&lt;/li>
+&lt;li>Choose &lt;strong>Controls &amp;gt; Input &amp;gt; Toggle&lt;/strong>. In the &lt;strong>New field - Toggle&lt;/strong> dialog, enter &lt;strong>Delivery required&lt;/strong> as the &lt;strong>Title&lt;/strong> and check &lt;strong>Name (Unique)&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Help text&lt;/strong>, enter &lt;code>Select this if the supplier must deliver the order.&lt;/code> The question mark beside the field title opens the hint.&lt;/li>
+&lt;li>Set &lt;strong>Value when enabled&lt;/strong> to &lt;code>Yes&lt;/code> and &lt;strong>Value when disabled&lt;/strong> to &lt;code>No&lt;/code>. These are the values for the selected and unselected states.&lt;/li>
+&lt;li>Under &lt;strong>Display mode&lt;/strong>, choose &lt;strong>Checkbox&lt;/strong>. Set &lt;strong>Label position&lt;/strong> to &lt;strong>Right&lt;/strong> and click &lt;strong>OK&lt;/strong>. Choose &lt;strong>Toggle button&lt;/strong> instead if you prefer a switch.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-dialog2.jpg" alt="New toggle field dialog box">&lt;/p>
-&lt;ol start="5">
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - You can change the name of the Toggle field from the default title &lt;strong>Toggle 1&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - This is a unique name for the field and inherits a camel case version of the entered Title.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Help text&lt;/strong> - You can insert text to explain to the form user what selecting the toggle/checkbox means. If you add help text, a question mark &lt;img src="https://docs.kianda.com/images/help-icon.jpg" alt="Help text icon"> icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted. In this example, the Toggle field is titled &amp;lsquo;Approve Training&amp;rsquo; and has associated help text:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-approve-training.jpg" alt="Toggle field help text icon">&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-helptext-example.jpg" alt="List field help text example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS class name&lt;/strong> - You can type the name of a CSS class to allow the Toggle to inherit specific styles defined in the &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS file&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Value when enabled&lt;/strong> - You can set the value for when the user selects the toggle/checkbox. For example, the value when it is selected could be &amp;lsquo;Yes&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Value when disabled&lt;/strong> - You can set the value for when the user does &lt;em>not&lt;/em> select the toggle/checkbox. For example, the value when it is not selected could be &amp;lsquo;No&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Display mode&lt;/strong> - You can choose to have the Toggle field display as either a &lt;strong>Toggle button&lt;/strong> &lt;img src="https://docs.kianda.com/images/toggle-icon.jpg" alt="Toggle button icon"> or &lt;strong>Checkbox&lt;/strong> &lt;img src="https://docs.kianda.com/images/toggle-checkbox-icon.jpg" alt="Checkbox icon">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once you complete the &lt;strong>New field - Toggle&lt;/strong> dialog box and click &lt;strong>OK&lt;/strong> button, a new &lt;strong>Toggle field&lt;/strong> is added to your form, with the name you inserted as the &lt;strong>Title&lt;/strong> in the dialog box (by default, the title is &lt;strong>Toggle 1&lt;/strong> unless you change it).&lt;/p>
-&lt;/li>
+&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-delivery-required.jpg" alt="Toggle settings with Yes and No as the two values, Checkbox selected and Label position set to Right.">&lt;/p>
+&lt;p>&lt;em>Choosing &lt;strong>Checkbox&lt;/strong> reveals &lt;strong>Label position&lt;/strong>. The &lt;strong>Enabled&lt;/strong> property in the right pane controls whether the buyer can change the field.&lt;/em>&lt;/p>
+&lt;h3 id="require-an-address-for-delivery">Require an address for delivery&lt;/h3>
+&lt;ol>
+&lt;li>On the same form, add a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> called &lt;strong>Delivery address&lt;/strong>. Choose &lt;strong>Multiple lines of text&lt;/strong>. Leave &lt;strong>Visible&lt;/strong> and &lt;strong>Enabled&lt;/strong> on and &lt;strong>Required&lt;/strong> off.&lt;/li>
+&lt;li>Select &lt;strong>Delivery required&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Workflow &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">Make required&lt;/a>&lt;/strong>. Name the rule &lt;strong>Require address for delivery&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>Add a conditions group&lt;/strong>. Choose &lt;strong>Delivery required&lt;/strong> and set the condition for the selected state. Check the summary against &lt;strong>Value when enabled&lt;/strong> (&lt;code>Yes&lt;/code> in this example), then confirm.&lt;/li>
+&lt;li>Under &lt;strong>Action&lt;/strong>, select &lt;strong>Delivery address&lt;/strong> and choose &lt;strong>Required&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Add otherwise action&lt;/strong>. If the section is empty, choose &lt;strong>Add&lt;/strong>. Target &lt;strong>Delivery address&lt;/strong> again and select &lt;strong>Not Required&lt;/strong>. Confirm with &lt;strong>OK&lt;/strong> and save the design. Reopen the rule on &lt;strong>Delivery required&lt;/strong> and check that both actions still target &lt;strong>Delivery address&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>If we take the example of the Training Request form we already discussed, with a Toggle field called &amp;lsquo;Approve Training Request&amp;rsquo; that is formatted to be a checkbox, the Toggle field could look like this when a user views it on their mobile phone:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-example-mobile.jpg" alt="Toggle field example on a mobile phone">&lt;/p>
-&lt;p>To check how your form or field will look like on a mobile, view it in &lt;strong>Mobile preview&lt;/strong> by clicking the &lt;strong>Preview&lt;/strong> button &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview">(play icon) after first saving your changes.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/toggle-delivery-example.gif">
+&lt;img src="https://docs.kianda.com/images/toggle-delivery-example-still.png" alt="Delivery address is optional when the box is clear, required when selected and optional again when cleared." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Watch the requirement on the address change in both directions.&lt;/em> &lt;a href="https://docs.kianda.com/images/toggle-delivery-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/toggle-delivery-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>Set both outcomes explicitly. &lt;strong>Toggle Required&lt;/strong> reverses the current setting each time the rule runs. A repeated check of the same delivery choice should leave the requirement unchanged.&lt;/p>
+&lt;h3 id="test-both-directions">Test both directions&lt;/h3>
+&lt;p>Use &lt;strong>Run&lt;/strong> in an isolated test process with notifications and external actions disabled. A preview submission can create a real record.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Check&lt;/th>
+&lt;th>Expected result for this setup&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Open a new request&lt;/td>
+&lt;td>Check the initial choice. If the box is clear, &lt;strong>Delivery address&lt;/strong> should be optional.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select &lt;strong>Delivery required&lt;/strong>&lt;/td>
+&lt;td>An asterisk should appear beside &lt;strong>Delivery address&lt;/strong>. With validation enabled, an empty required address should prevent submission.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Clear the checkbox&lt;/td>
+&lt;td>The address should remain visible and lose its asterisk.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select delivery again&lt;/td>
+&lt;td>The address should become required again.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Reopen a saved test request&lt;/td>
+&lt;td>Check that the requirement matches the saved choice before touching the checkbox.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If the asterisk never appears, check the rule is attached to &lt;strong>Delivery required&lt;/strong>, then compare its condition with &lt;strong>Value when enabled&lt;/strong>. If the asterisk remains after clearing, check the &lt;strong>Not Required&lt;/strong> action and any other rules that target the address.&lt;/p>
+&lt;p>If the saved choice and requirement differ on reopening, check your &lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">process load rules&lt;/a>. A change rule alone may leave the initial state unchecked.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-toggle-fields">How to edit, move and delete Toggle fields&lt;/h3>
-&lt;p>As we go through the options available for editing a Toggle field, we will keep in mind the example of the &amp;lsquo;Approve Training Request&amp;rsquo; Toggle field in our Training Request form.&lt;/p>
 &lt;h4 id="how-to-edit-a-toggle-field">How to edit a Toggle field&lt;/h4>
-&lt;p>To edit a &lt;strong>Toggle field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-edit.jpg" alt="Select toggle field to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field - Toggle&lt;/strong> dialog box will open, enabling you to choose from the same range of options as appear in the &lt;strong>New field - Toggle&lt;/strong> dialog box (as already discussed in &lt;a href="https://docs.kianda.com/platform/controls/input/toggle#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-example-dialog2.jpg" alt="Edit toggle field dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You can make any changes you wish in this dialog box and then click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>You can apply rules to a &lt;strong>Toggle field&lt;/strong> to make it more dynamic so that, for example, it generates information that is automatically inserted into another field.&lt;/p>
-&lt;p>For example, you could apply a &amp;lsquo;&lt;strong>Set date&lt;/strong>&amp;rsquo; rule to your &amp;lsquo;&amp;rsquo;&lt;strong>Order Received&lt;/strong>&amp;rsquo; toggle field so that it generates a date to be displayed in a &amp;lsquo;&lt;strong>Date received&lt;/strong>&amp;rsquo; field when &lt;strong>Order received&lt;/strong> is selected by the user - this will mean that when the user selects the Order Received toggle field, this automatically generates a date stamp for when the order was received:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-rule-date.jpg" alt="Toggle example date rule">&lt;/p>
-&lt;p>To learn more about applying rules to fields, see &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder">Expression builder&lt;/a>. To find out more about the specific rule added in our example - where a date is automatically populated in another field - go to &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field">Set form field&lt;/a>.&lt;/p>
+&lt;p>Select the field and click the pencil. Check the title, both values and the display mode. If you change a value, review &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a> that compare it. Use &lt;strong>Custom CSS class name&lt;/strong> for a style defined in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>. Click &lt;strong>OK&lt;/strong> to confirm.&lt;/p>
+&lt;p>To show or hide a delivery panel, use &lt;a href="https://docs.kianda.com/platform/rules/workflow/hide-or-disable/">Hide or disable&lt;/a> with &lt;strong>Show&lt;/strong> and &lt;strong>Hide&lt;/strong> actions. Decide separately whether the address must be completed and whether an existing address should be kept. Use &lt;strong>Hide and clear&lt;/strong> only if you intend to discard its contents.&lt;/p>
+&lt;p>To record a separate &lt;strong>Date received&lt;/strong>, add a &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date&lt;/a> field and configure a &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> rule. Decide whether selecting &lt;strong>Order received&lt;/strong> a second time should replace the original date. Test that case before relying on the date as a receipt record.&lt;/p>
 &lt;h4 id="how-to-move-a-toggle-field">How to move a Toggle field&lt;/h4>
-&lt;p>To move a &lt;strong>Toggle field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Simply select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it to within your form.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-move.jpg" alt="Toggle field drag handle">&lt;/p>
+&lt;p>Drag the handle to reposition the field. Keep the delivery choice beside the address it controls.&lt;/p>
 &lt;h4 id="how-to-delete-a-toggle-field">How to delete a Toggle field&lt;/h4>
-&lt;p>To delete a &lt;strong>Toggle field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
+&lt;p>Update rules and conditions that use the choice first. Select the field, click the bin and confirm &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-edit-toggle-field-properties">How to edit Toggle field properties&lt;/h3>
-&lt;p>To view or edit the field properties associated with a &lt;strong>Toggle field&lt;/strong>, select the field (by clicking on the field title or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/toggle-field-properties.jpg" alt="Toggle field properties">&lt;/p>
-&lt;p>For example, the &lt;strong>Field Properties&lt;/strong> associated with a &lt;strong>Toggle field&lt;/strong> titled &amp;lsquo;Approve Training Request&amp;rsquo; are shown here and include:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Toggle&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Approve Training Request&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show title&lt;/strong> - If this is selected, the Toggle field title will be shown in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Required&lt;/strong> - If this is selected, the Toggle field will be a mandatory field that users must complete (denoted by a red asterix next to the field title).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - If this is selected, the Toggle field will be visible in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the Toggle field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>To learn more about the different options within the Field properties menu, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;p>Select the Toggle to open &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>. Check &lt;strong>Show title&lt;/strong>, &lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong>. Leave &lt;strong>Required&lt;/strong> off on &lt;strong>Delivery required&lt;/strong> for this example so collection remains an option. Expand &lt;strong>Layout&lt;/strong> and check the label and address together on a phone.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: User picker control</title><link>https://docs.kianda.com/platform/controls/input/user-picker/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/user-picker/</guid><description>
+&lt;p>Choose &lt;strong>Save&lt;/strong> in Designer. Use the version button at the top right to open &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>.&lt;/p></description></item><item><title>Platform: User picker control</title><link>https://docs.kianda.com/platform/controls/input/user-picker/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/user-picker/</guid><description>
 &lt;p>Use a &lt;strong>User picker&lt;/strong> to record who should review a purchase. If the reviewer also needs to edit the next form, configure &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to use that selection.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/picker-purpose.svg" alt="Single selects one reviewer. Multiple with a maximum of two allows up to two reviewers. Default to current user suits a requester field.">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>

@@ -53,61 +53,77 @@
 &lt;p>Underneath the Field properties menu, you will see &lt;strong>Rules&lt;/strong> - go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> to find out more about the rules that can be applied to fields.&lt;/p>
 &lt;h2 id="saving-changes-and-version-history">Saving changes and version history&lt;/h2>
 &lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: Input controls</title><link>https://docs.kianda.com/platform/controls/input/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/</guid><description>
-&lt;p>&lt;strong>Input fields&lt;/strong> are one category of &lt;a href="../">controls&lt;/a> and include the most common data fields used to obtain user input - for example text boxes, lists and tables.&lt;/p>
+&lt;p>A purchase request has one delivery date, but it can have several items. Put &lt;strong>Needed by&lt;/strong> on the form. Put &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong> in a &lt;strong>Table&lt;/strong> so each item has its own values.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/input-purchase-layout.svg" alt="One supplier and one delivery date belong to the purchase. Each row has its own description, quantity and unit price.">&lt;/p>
 &lt;h2 id="getting-started-with-input-controls">Getting started with Input controls&lt;/h2>
-&lt;p>To start adding Input controls (fields) to your Kianda forms:&lt;/p>
-&lt;ol>
-&lt;li>First, either open an existing process or create a new process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> in the left side menu. See &lt;a href="https://docs.kianda.com/getting-started/create-first-process/">Create First Process&lt;/a> to learn how to create your first process.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/administration-designer-inputcont.jpg" alt="Opening Designer from left side menu by choosing Administration&amp;gt;Designer">&lt;/p>
-&lt;ol start="2">
-&lt;li>Once you have opened your process, select the form you want to work on (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen icon"> is shown).&lt;/li>
-&lt;li>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane so the Controls menu expands to show the four categories of Controls (fields): Input, Layout, Actions and Custom.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/open-controls-cat-trainingprocess.jpg" alt="Opening Controls menu to view four categories of Controls">&lt;/p>
-&lt;ol start="4">
-&lt;li>Select &lt;strong>Input&lt;/strong> to view the eight types of Input fields:&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/input-menu-controls.jpg" alt="Input fields">&lt;/p>
-&lt;p>The eight types of input fields are:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Text box&lt;/strong> - A text box field is a section in your form where users can enter text, for example, an Address field. See &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>List&lt;/strong> - A list field lists information, for example from a SharePoint data source. This is particularly useful for drop-down menus, when you want a user to fill out a form and choose an item from a list. See &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>Number&lt;/strong> - A number field provides an input box that only allows numeric input, such as currencies or percentages. See &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>Date&lt;/strong> - A date field provides a date and time picker that allows users to input both date and time. See &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>File&lt;/strong> - A file field allows users to upload multiple files. Uploaded files are stored within the configured data structures or folders. See &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>Table&lt;/strong> - A table field creates a table for input in a form. This table can be filled by the user, or autofilled as part of a rule. See &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>User picker&lt;/strong> - A user picker field allows users to choose from a list of users. This can be a preconfigured group (like HR Managers) or a list of users - see &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker control&lt;/a> for more information.&lt;/li>
-&lt;li>&lt;strong>Toggle&lt;/strong> - A toggle field can be used as a toggle or checkbox that allows users to turn on/off components of the form. See &lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle control&lt;/a> for more information.&lt;/li>
-&lt;/ul>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>&lt;/strong>. You need &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the form or &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">panel&lt;/a> that will contain the field, then open &lt;strong>Controls &amp;gt; Input&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/input-choices.jpg" alt="The Input menu under Controls lists Text box, List, Number, Date, File, Table, User picker and Toggle.">&lt;/p>
+&lt;p>&lt;em>Select the table itself to add a column. Select the form again before adding a field that belongs to the whole request.&lt;/em>&lt;/p>
+&lt;h3 id="choose-a-field-for-the-answer-you-need">Choose a field for the answer you need&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What should the requester do?&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;th>Purchase example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Type a name, code or explanation&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a>&lt;/td>
+&lt;td>Keep leading zeros in an item code such as &lt;code>0042&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Choose from known options&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a>&lt;/td>
+&lt;td>Display a supplier name and use the selected record’s ID for a lookup.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Enter a quantity or amount&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a>&lt;/td>
+&lt;td>Use a whole number for &lt;strong>Qty&lt;/strong> and two decimal places for &lt;strong>Unit price&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Pick a day or time&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date&lt;/a>&lt;/td>
+&lt;td>Choose &lt;strong>Date only&lt;/strong> for a delivery day.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Attach a document&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a>&lt;/td>
+&lt;td>Ask for a quotation. Check the allowed extensions and whether several files are permitted.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Enter a group of fields more than once&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a>&lt;/td>
+&lt;td>Give each purchase item its own row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Identify a person or group&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a>&lt;/td>
+&lt;td>Select a reviewer. Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to give them the task.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Turn an option on or off&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">Toggle&lt;/a>&lt;/td>
+&lt;td>Ask if delivery is required. Use a rule to make the address mandatory when selected.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="how-to-add-edit-move-and-delete-input-fields">How to add, edit, move and delete Input fields&lt;/h3>
-&lt;p>To insert an &lt;strong>Input field&lt;/strong> into your form click on the field type you want to add from the &lt;strong>Input&lt;/strong> menu.&lt;/p>
-&lt;p>For example, to add a new text box field, click on &lt;strong>Text box&lt;/strong> - a pop-up message will appear saying &amp;lsquo;Field added&amp;rsquo; and a new text box with the default name &lt;strong>Text box 1&lt;/strong> will be added to your form.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/insert-text-box-input.jpg" alt="Inserting a text box field">&lt;/p>
-&lt;p>To &lt;strong>edit&lt;/strong> whatever type of input field you have added to your form:&lt;/p>
 &lt;ol>
-&lt;li>Select the field (by either clicking on the field name or on the &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">)&lt;/li>
-&lt;li>Then click on the &lt;strong>Edit Field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/li>
-&lt;li>The &lt;strong>Edit Field&lt;/strong> dialog box will automatically open, providing you with a variety of options for editing the field - such as changing the Title of the field - depending on the type of Input field you are working with.&lt;/li>
+&lt;li>Select the purchase form, then &lt;strong>Controls &amp;gt; Input &amp;gt; Text box&lt;/strong>. If the editor opens immediately, enter the settings there. Otherwise, select the new field and click the blue pencil.&lt;/li>
+&lt;li>For a one-item request, enter &lt;strong>Purchase item&lt;/strong> as the &lt;strong>Title&lt;/strong>. Check &lt;strong>Name (Unique)&lt;/strong>. The title is the label people see. Rules and &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">expressions&lt;/a> can refer to the field by name.&lt;/li>
+&lt;li>Choose &lt;strong>Single line of text&lt;/strong>, enter &lt;code>Desk lamps&lt;/code> in &lt;strong>Placeholder&lt;/strong> and click &lt;strong>OK&lt;/strong>. In &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>, select &lt;strong>Required&lt;/strong> if every request needs an item.&lt;/li>
+&lt;li>Check the position. If the field repeats for each row, you added a column. If you intended one answer for the whole purchase, select the form before adding the field.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/select-text-box-edit.jpg" alt="Select field to edit">&lt;/p>
-&lt;p>To &lt;strong>move&lt;/strong> an Input field, simply&lt;/p>
-&lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it within your form. This example shows how you could move a Text box field in a form:&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/move-drag-handle.jpg" alt="Select field drag handle">&lt;/p>
-&lt;p>To &lt;strong>delete&lt;/strong> an Input field from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">)&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
-&lt;p>You can also view and edit an input field&amp;rsquo;s &lt;strong>Field Properties&lt;/strong> by selecting the field - for more details, see &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties/">Field Properties&lt;/a>.&lt;/p>
+&lt;p>To edit a field, select it and click the pencil. To move it within the form, drag its handle. Before you select the bin and confirm &lt;strong>OK&lt;/strong>, check for rules, conditions or calculations that use it.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Choose &lt;strong>Save&lt;/strong> in Designer. Use the version button at the top right to open &lt;strong>Design Version History&lt;/strong>. See &lt;a href="https://docs.kianda.com/how-to/manage-process-versions/">Manage process versions&lt;/a>.&lt;/p>
+&lt;p>Use &lt;strong>Run&lt;/strong> in an isolated test process with notifications and external actions disabled. Check that the placeholder disappears when you type. If you added a table and a delivery date, add another row and confirm that the date appears only once. Stop before submitting unless you intend to create a record. A submission from Designer preview can create a real process instance.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced each of the eight types of &lt;strong>Input controls&lt;/strong>. Now let&amp;rsquo;s look at each of these types of input fields in more detail:&lt;/p></description></item><item><title>Platform: Layout controls</title><link>https://docs.kianda.com/platform/controls/layout/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/layout/</guid><description>
+&lt;p>Build &lt;a href="https://docs.kianda.com/platform/controls/input/table/">purchase lines&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">total the rows&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">check each quantity and price&lt;/a>. For a conditional field, try &lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">requiring an address for delivery&lt;/a>.&lt;/p></description></item><item><title>Platform: Layout controls</title><link>https://docs.kianda.com/platform/controls/layout/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/layout/</guid><description>
 &lt;p>Layout fields are one category of &lt;a href="https://docs.kianda.com/platform/controls/">controls&lt;/a> (fields). They are fields that can be used to enhance the layout of your form - for example, responsive panels, dialog boxes and rich text fields.&lt;/p>
 &lt;h2 id="getting-started-with-layout-fields">Getting started with Layout fields&lt;/h2>
 &lt;ol>

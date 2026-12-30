@@ -694,77 +694,141 @@
 &lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Aggregate table</title><link>https://docs.kianda.com/platform/rules/tables/aggregate-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/aggregate-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Aggregate table&lt;/strong> rule loops through a table allowing you to aggregate a specific column and store the value in another field from within you process. There are three functions of the &lt;strong>Aggregate table&lt;/strong> rule which are &lt;strong>Sum&lt;/strong>, &lt;strong>Average&lt;/strong> and &lt;strong>Count&lt;/strong>. &lt;strong>Sum and Average&lt;/strong> only work on &lt;strong>number fields&lt;/strong> while &lt;strong>Count&lt;/strong> will &lt;strong>count the number of rows&lt;/strong> it looped through.&lt;/p>
+&lt;p>A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use &lt;strong>Aggregate table&lt;/strong> to add the two line totals and put &lt;strong>€94.30&lt;/strong> in &lt;strong>Estimated cost (EUR)&lt;/strong> on the form.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/aggregate-three-operations.svg" alt="For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows.">&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule to sum up all the values in a column or get the average. &lt;strong>Sum&lt;/strong> and &lt;strong>Average&lt;/strong> functions of the aggregate rule work only on number fields. The &lt;strong>Count&lt;/strong> function can be used to count the rows that the aggregate rule looped through.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Question&lt;/th>
+&lt;th>Operation&lt;/th>
+&lt;th>What to select&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>What is the total cost?&lt;/td>
+&lt;td>&lt;strong>Sum&lt;/strong>&lt;/td>
+&lt;td>The numeric &lt;strong>Line total&lt;/strong> column&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>What is the average cost per line?&lt;/td>
+&lt;td>&lt;strong>Average&lt;/strong>&lt;/td>
+&lt;td>The numeric &lt;strong>Line total&lt;/strong> column&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>How many lines qualify?&lt;/td>
+&lt;td>&lt;strong>Count&lt;/strong>&lt;/td>
+&lt;td>The table and any row filter&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>How many individual units are on order?&lt;/td>
+&lt;td>&lt;strong>Sum&lt;/strong>&lt;/td>
+&lt;td>The numeric &lt;strong>Qty&lt;/strong> column&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Four lamps and two cables make &lt;strong>six units&lt;/strong> on &lt;strong>two rows&lt;/strong>. To count only lines that need correction, you can &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">mark invalid lines with 1 and valid lines with 0&lt;/a>, then sum that column.&lt;/p>
+&lt;p>Attach the rule where the calculation needs to run. The purchase example uses field rules so the buyer can see changes while editing. A form rule runs on submission. A process rule runs on load.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work there are a couple of prerequisites needed inside of your process:&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access.&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>Table&lt;/strong> - needed to let the rule know which table will be used to aggregate columns together, for more detail on how to add a table go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box&lt;/strong> - needed as a container to hold the result from the aggregate. For more detail on how to add a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
+&lt;li>Set up a &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a> called &lt;strong>Purchase lines&lt;/strong> with a numeric &lt;strong>Line total&lt;/strong> column. To calculate each line, &lt;a href="https://docs.kianda.com/platform/controls/input/table/#calculate-the-edited-row">multiply quantity by unit price&lt;/a>.&lt;/li>
+&lt;li>Outside the table, add a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> called &lt;strong>Estimated cost (EUR)&lt;/strong>. Set &lt;strong>Decimal places&lt;/strong> to &lt;code>2&lt;/code>. Clear &lt;strong>Enabled&lt;/strong> so the buyer cannot overwrite the result. Reuse this field if you already created it in the Table guide.&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>If you followed &lt;a href="https://docs.kianda.com/platform/controls/input/table/#add-the-request-total">Add the request total&lt;/a>, you already have this rule. Select &lt;strong>Purchase lines&lt;/strong>, open &lt;strong>Rules&lt;/strong> and check &lt;strong>Sum purchase lines&lt;/strong> against the settings below. Add it only if it is missing.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Aggregate table&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Aggregate table&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/aggregate-table-edit-rule.jpg" alt="Edit rule - Aggregate table">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select a table field&lt;/strong> - select the table you wish target when aggregating values. This table needs to be pre-created before adding this rule. If no table is selected in this field, an error message will show.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Table aggregate conditions&lt;/strong> - allows you to add a condition that works like a filter. Adding a condition will allow you to target the specific row that the condition matches. For example, you want to aggregate all rows that the avarage score is more than 50%.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Operation&lt;/strong> - radio selection of the operation that you want performed on the aggregate rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Sum&lt;/strong> - counts all fields together and outputs the total(only works with numbers). Requires a &lt;strong>Number&lt;/strong> field within your table. To lean more on Number field, got to &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Average&lt;/strong> - gets the average from all the values provided in a column(only works with numbers). Requires a &lt;strong>Number&lt;/strong> field within your table. To lean more on Number field, got to &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Count&lt;/strong> - counts all row instances that the aggregate rule looped through.&lt;/li>
-&lt;li>&lt;strong>Select a number field to aggregate&lt;/strong> - allows you to select a number field within your table. It is only used with the &lt;strong>Sum&lt;/strong> and &lt;strong>Average&lt;/strong> operations.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Result field&lt;/strong> - select the field you want to store the value of the aggregation.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Auto update result&lt;/strong> - checkbox allowing you to enable or disable auto update. This will determine if the result field will be updated when more rows are added after the aggregation.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select the &lt;strong>Purchase lines&lt;/strong> table itself. Choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Aggregate table&lt;/strong>. Check that the dialog names &lt;strong>Purchase lines (field)&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;strong>Sum purchase lines&lt;/strong> as the &lt;strong>Title&lt;/strong>. Leave &lt;strong>Edit conditions&lt;/strong> empty for this exercise.&lt;/li>
+&lt;li>Under &lt;strong>Select a table field&lt;/strong>, choose &lt;strong>Purchase lines&lt;/strong>. Select &lt;strong>Sum&lt;/strong> and leave &lt;strong>Table aggregate conditions&lt;/strong> empty to include all lines.&lt;/li>
+&lt;li>Under &lt;strong>Select a number field to aggregate&lt;/strong>, choose &lt;strong>Line total&lt;/strong>. Under &lt;strong>Result field&lt;/strong>, select &lt;strong>Estimated cost (EUR)&lt;/strong> on the purchase form.&lt;/li>
+&lt;li>Check &lt;strong>Auto update result?&lt;/strong> and click &lt;strong>OK&lt;/strong>. Save the design. Add a row and remove it again to check that the amount updates.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/table-sum-purchase-lines.jpg" alt="Aggregate table with Purchase lines selected, Sum applied to Line total, Estimated cost (EUR) as the result and Auto update result checked.">&lt;/p>
+&lt;p>&lt;em>Read the rule from top to bottom. The table supplies the rows, the column supplies the amounts and the field outside the table receives the result.&lt;/em>&lt;/p>
+&lt;h3 id="choose-when-the-rule-runs-and-which-rows-it-uses">Choose when the rule runs and which rows it uses&lt;/h3>
+&lt;p>Use &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> to decide &lt;strong>when&lt;/strong> to run the rule. Use &lt;strong>Table aggregate conditions&lt;/strong> to decide &lt;strong>which rows&lt;/strong> contribute. For example, to sum only lines with a quantity of at least three, filter &lt;strong>Qty Greater or equal 3&lt;/strong>. In the example above, only the four lamps qualify, so the sum should be €79.80. Clear the filter before testing the full total.&lt;/p>
+&lt;h3 id="update-the-total-when-a-saved-line-changes">Update the total when a saved line changes&lt;/h3>
+&lt;p>On a returned purchase, a buyer can change a price without adding or removing a row. Check that both the line and the request total change. In the worked example, the table rule handled changes to the rows, but an existing line could change while the total stayed at its previous value.&lt;/p>
+&lt;p>Keep the table rule. Select a &lt;strong>Line total&lt;/strong> cell and check &lt;strong>Rules&lt;/strong>. If &lt;strong>Sum purchase lines&lt;/strong> is already there, skip to step 4. Otherwise, copy the rule from the table.&lt;/p>
+&lt;p>For the optional correction count, follow the same steps using &lt;strong>Count invalid lines&lt;/strong> as the rule, &lt;strong>Invalid line&lt;/strong> as the destination column and &lt;strong>Lines needing correction&lt;/strong> as the result.&lt;/p>
+&lt;ol>
+&lt;li>Select &lt;strong>Purchase lines&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Beside &lt;strong>Sum purchase lines&lt;/strong>, select the icon with two overlapping sheets.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/aggregate-rules.jpg" alt="The Rules panel shows the copy icon between the switch and the bin beside Sum purchase lines.">&lt;/p>
+&lt;p>&lt;em>Use the copy icon beside the rule name. &lt;strong>Clone&lt;/strong> in the field toolbar applies to the field. The second rule shown here is only needed for the optional &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">line checks&lt;/a>.&lt;/em>&lt;/p>
+&lt;ol start="2">
+&lt;li>In &lt;strong>Duplicate Rule&lt;/strong>, set &lt;strong>Clone Mode&lt;/strong> to &lt;strong>Copy To Another Field&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/aggregate-copy-target.jpg" alt="The Duplicate Rule dialog has Copy To Another Field selected and still shows the original Purchase lines table in the destination box.">&lt;/p>
+&lt;p>&lt;em>Check the destination before confirming. This example still points to the original table.&lt;/em>&lt;/p>
+&lt;ol start="3">
+&lt;li>Remove the preselected &lt;strong>Purchase lines&lt;/strong> token using its &lt;strong>×&lt;/strong>. In the field picker, select &lt;strong>Purchase lines &amp;gt; row1 &amp;gt; Line total&lt;/strong>. Confirm that the selection ends in &lt;strong>Line total&lt;/strong>, then click &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Select a &lt;strong>Line total&lt;/strong> cell and open &lt;strong>Rules&lt;/strong>. Confirm that the copy reads the same table and writes to &lt;strong>Estimated cost (EUR)&lt;/strong>. Keep the original on &lt;strong>Purchase lines&lt;/strong>. Save the design.&lt;/li>
+&lt;/ol>
+&lt;h3 id="check-where-each-rule-belongs">Check where each rule belongs&lt;/h3>
+&lt;p>Select the table and then each calculated column in turn. Each rule belongs on &lt;strong>Purchase lines&lt;/strong>, with one copy on the column it sums. Check that the original and its copy use &lt;strong>Sum&lt;/strong> and write to the same result field.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule on Purchase lines&lt;/th>
+&lt;th>Column for the copy&lt;/th>
+&lt;th>Result outside the table&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Sum purchase lines&lt;/td>
+&lt;td>Line total&lt;/td>
+&lt;td>Estimated cost (EUR)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Count invalid lines (optional)&lt;/td>
+&lt;td>Invalid line&lt;/td>
+&lt;td>Lines needing correction&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Despite its name, &lt;strong>Count invalid lines&lt;/strong> adds the &lt;code>1&lt;/code> or &lt;code>0&lt;/code> on each row. With one valid and one invalid line, &lt;strong>Sum&lt;/strong> gives one correction. An unfiltered &lt;strong>Count&lt;/strong> gives two rows.&lt;/p>
+&lt;h3 id="test-a-revised-purchase">Test a revised purchase&lt;/h3>
+&lt;p>In an isolated test process with notifications and external actions disabled, use two lines with a quantity of one each. Set their unit prices to €900 and €100.01. Save the test request and reopen it for editing. Keep the same two rows throughout. Submitting from Designer preview can create a real record.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/aggregate-revision-example.gif">
+&lt;img src="https://docs.kianda.com/images/aggregate-revision-example-still.png" alt="A €900 first line stays fixed. Changing the other line from €100.01 to minus €5 and then €95 changes the total from €1,000.01 to €895 and then €995." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Change an existing line without adding or removing a row.&lt;/em> &lt;a href="https://docs.kianda.com/images/aggregate-revision-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/aggregate-revision-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Change&lt;/th>
+&lt;th style="text-align:right">Expected total&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Start with €900 and €100.01&lt;/td>
+&lt;td style="text-align:right">€1,000.01&lt;/td>
+&lt;td>Both lines contribute.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the second price to −€5&lt;/td>
+&lt;td style="text-align:right">€895.00&lt;/td>
+&lt;td>The total changes. A &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">positive-price check&lt;/a> should flag that line if configured.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the second price to €95&lt;/td>
+&lt;td style="text-align:right">€995.00&lt;/td>
+&lt;td>The total reflects the correction. Recheck any &lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">supplier threshold&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If the line stays unchanged, inspect the rules on &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong>. If the line changes but the total stays the same, inspect the copy on &lt;strong>Line total&lt;/strong>, the selected column, the result field and both condition settings. If you also sum &lt;strong>Invalid line&lt;/strong>, copy that rule to &lt;strong>Invalid line&lt;/strong> and test the correction count separately.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the field, form or process that owns the rule. Under &lt;strong>Rules&lt;/strong>, click the rule name to edit it or use its switch to disable it. Use the copy icon and choose &lt;strong>Duplicate&lt;/strong> to make a copy on the same target. Before using the bin, check which calculations and decisions depend on the result.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Hide or Show table column</title><link>https://docs.kianda.com/platform/rules/tables/hide-show-column/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/hide-show-column/</guid><description>
+&lt;p>Explore &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a> or return to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Hide or Show table column</title><link>https://docs.kianda.com/platform/rules/tables/hide-show-column/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/hide-show-column/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>The &lt;strong>Hide / Show column&lt;/strong> rule allows you change the visibility of a selected column within a table in a process. You can either disable or enable the property, you can also toggle between both of the visible states.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
