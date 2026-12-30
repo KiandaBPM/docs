@@ -331,103 +331,116 @@
 &lt;p>To see how expressions are used in controls such as Number fields, go to &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>.&lt;/p>
 &lt;p>To learn more about how to use JavaScript expressions in expression builder go to &lt;a href="https://docs.kianda.com/low-code/javascript-expressions/">Javascript expressions&lt;/a> for more details.&lt;/p></description></item><item><title>Platform: Success/Error Mapping</title><link>https://docs.kianda.com/platform/rules/general/mappings/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/mappings/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Success and Error mapping is used to denote the success or failure of certain rules being executed where data is being transferred or a rule is connected to a data connector. As a user with an &lt;strong>administrator&lt;/strong> or &lt;strong>designer&lt;/strong> role, you can use Kianda &lt;strong>Designer&lt;/strong> to populate fields within the Kianda form, using the &lt;strong>Edit rule&lt;/strong> dialog box to set parameters for success and error mapping.&lt;/p>
+&lt;p>A buyer enters a new supplier code and the previous supplier&amp;rsquo;s name stays on the form. What went wrong? &lt;strong>Find items&lt;/strong> can finish without returning a row. In that case there is no new name to map, and the previous value can remain. Reset the result before each lookup and handle a reported error separately.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/mapping-supplier-example.gif">
+&lt;img src="https://docs.kianda.com/images/mapping-supplier-example-still.png" alt="A returned name replaces the reset text. No row leaves the reset text in place. A reported error can display a separate message." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustration of three outcomes. Lookup unavailable is example text you can configure for an error.&lt;/em> &lt;a href="https://docs.kianda.com/images/mapping-supplier-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/mapping-supplier-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Success and Error mapping should be with rule execution, displaying values that you want for rule execution success or failure.&lt;/p>
-&lt;p>&lt;strong>You can use mapping with the following rules:&lt;/strong>&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> Data rules &amp;gt; Find items&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> Data rules &amp;gt; Create item&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> Data rules &amp;gt; Update item&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> Data rules &amp;gt; Delete item&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> All SharePoint rules, except Get attachments and Create anonymous link&lt;/li>
-&lt;/ul>
+&lt;p>A mapping pairs a value with the field that should receive it. Read the arrow on the panel before selecting the fields.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mapping-value-direction.svg" alt="Input mapping sends a form value to the data source. Results and error mappings put returned values or a message into form fields.">&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Panel&lt;/th>
+&lt;th>What to choose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Input mapping&lt;/strong>&lt;/td>
+&lt;td>Choose the form value or text on the left and the data source field to receive it on the right.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Results mapping&lt;/strong> or &lt;strong>On success mapping&lt;/strong>&lt;/td>
+&lt;td>Choose the destination form field on the left and the returned value or text on the right.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>On error mapping&lt;/strong>&lt;/td>
+&lt;td>Choose the destination form field on the left and an error message or your own text on the right.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The panels depend on the rule and data source. For example, &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a> can send input and map a response. &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> uses a filter to select rows and &lt;strong>Results mapping&lt;/strong> to read them.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mapping-create-panels.jpg" alt="Create item shows Input mapping with a right arrow, On success mapping with a left arrow and On error mapping with a warning symbol.">&lt;/p>
+&lt;p>&lt;em>Use Create item as a reference for the panel labels. The exercise below only reads the supplier directory.&lt;/em>&lt;/p>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
+&lt;p>Open a test design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Work online. Use an account that can read the &lt;strong>Supplier Directory&lt;/strong> process and the test records below. Substitute your own field names and unique codes if needed. Leave &lt;code>SUP-MISSING&lt;/code> out of the directory.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Supplier code&lt;/th>
+&lt;th>Supplier name&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>SUP-001&lt;/code>&lt;/td>
+&lt;td>Alder Office Demo&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SUP-002&lt;/code>&lt;/td>
+&lt;td>Birch AV Demo&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;ol>
-&lt;li>
-&lt;p>Select the field that will have the rule attached, for example a button at the end of a form, or a field within a form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> in the left-hand pane and select one of the rules that uses mapping as shown in the &lt;a href="#when-to-use">When to use&lt;/a> list above, for example the &lt;strong>SharePoint rule&lt;/strong> called &lt;strong>Create list&lt;/strong>, used to create a list in SharePoint dynamically using Kianda form data.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-a-list-eg.jpg" alt="(Example of a rule with mapping)">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong>, click on the field &lt;strong>Select a SharePoint data source&lt;/strong> from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-a-list-filled.jpg" alt="Create a list example with details">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Fill out any additional fields as necessary, for example to create a list the following fields must be completed:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>List template&lt;/strong> - choose from a list of SharePoint list types&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>List name field&lt;/strong> - choose a form field that will be used the create a name for the list in SharePoint&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>List url field&lt;/strong> - choose a form field that will be used in the creation of a URL within SharePoint&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>List description field&lt;/strong> - choose a form field that describes what the list is about&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Quick Launch menu&lt;/strong> - options are &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. Choosing &lt;strong>Yes&lt;/strong> allows the created list to be displayed in the Quick Launch menu, containing a link to the list.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>To add success mapping, click on &lt;strong>On success mapping&lt;/strong> and click on the &lt;strong>Add mapping&lt;/strong> button. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-success-mapping">On Success Mapping&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>For &lt;strong>On error mapping&lt;/strong> and click on the &lt;strong>Add mapping&lt;/strong> button. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-error-mapping">On Error Mapping&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>you simply need to select the field within the form which will store the error message&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>On the test form, add two &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields, &lt;strong>Test supplier code&lt;/strong> and &lt;strong>Lookup result&lt;/strong>. Keep the result visible and turn off &lt;strong>Enabled&lt;/strong> on that field.&lt;/li>
+&lt;li>On &lt;strong>Test supplier code&lt;/strong>, &lt;a href="https://docs.kianda.com/platform/rules/general/#how-to-add-a-rule">add the reset rule&lt;/a> if you have not already done so. Use &lt;strong>Set form field&lt;/strong> to write &lt;code>No supplier matched&lt;/code> to &lt;strong>Lookup result&lt;/strong> on each change.&lt;/li>
+&lt;li>Select &lt;strong>Test supplier code&lt;/strong> again. Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Find items&lt;/strong>. Name the rule &lt;strong>Test supplier code match&lt;/strong>. Leave &lt;strong>Edit conditions&lt;/strong> empty for this exercise.&lt;/li>
+&lt;li>Choose &lt;strong>Select data source&lt;/strong> &amp;gt; &lt;strong>Kianda&lt;/strong> &amp;gt; &lt;strong>Processes&lt;/strong> &amp;gt; &lt;strong>Supplier Directory&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Data source filter&lt;/strong>, set &lt;strong>Supplier code&lt;/strong> &lt;strong>Equals&lt;/strong> &lt;strong>Test supplier code&lt;/strong>. On the right, pick the form field so Kianda compares the entered code. Typing the field name as text would search for those words.&lt;/li>
+&lt;li>Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong> and &lt;strong>Max rows&lt;/strong> to &lt;strong>1&lt;/strong>. Use unique codes so only one supplier can match.&lt;/li>
 &lt;/ol>
 &lt;h3 id="on-success-mapping">On Success Mapping&lt;/h3>
-&lt;p>Success mapping is a concept of &lt;strong>populating&lt;/strong> your form fields with &lt;strong>data&lt;/strong> that is &lt;strong>retrieved&lt;/strong> from a &lt;strong>datasource&lt;/strong> using a &lt;strong>data connector&lt;/strong>, to learn more about data connectors go to &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a>. This retrieved data from the datasource is known as a &lt;strong>response&lt;/strong>. Using this response data, you can populate a field within your form, for example you can retrieve a file which is stored in your SharePoint or Dropbox datasource and populate the retrieved file into a &lt;strong>File field&lt;/strong>. This will give you the ability to access the retrieved file in your process.&lt;/p>
-&lt;p>All data connectors within Kianda may have different response data that can be used to populate fields in a form. You can use the &lt;strong>Success mapping&lt;/strong> in the rules mentioned in the &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#when-to-use">When to use&lt;/a> section. Take one of the SharePoint rules &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-site/">&lt;strong>Create a site&lt;/strong>&lt;/a> as an example. When all information is filled out in the rule, in the &lt;strong>On success mapping&lt;/strong> section you can assess the &lt;strong>data object&lt;/strong> (response) called &lt;strong>Site properties&lt;/strong>. From the &lt;strong>Site properties&lt;/strong> data object you can access three different pieces of data; &lt;strong>Site Name&lt;/strong>, &lt;strong>Site Id&lt;/strong> and &lt;strong>Site URL&lt;/strong>. You can map (populate) those piece of data into fields in your form by selecting a field in the &lt;strong>Form field&lt;/strong> section:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/success-mapping.jpg" alt="Success mapping example">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Form field&lt;/strong> - this field allows you to select a field in your form to store the value from the datasource.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source field or text&lt;/strong> - this field allows you to select which piece of data your want to retrieve from the datasource, and store it in a form field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add mapping&lt;/strong> - Click on the &lt;strong>Add mapping&lt;/strong> to add more fields for mapping results from the datasource to form fields.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Bin/Trash&lt;/strong> &lt;strong>&lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">&lt;/strong> - Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button"> to delete a mapping.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>For this &lt;strong>Find items&lt;/strong> rule, open &lt;strong>Results mapping&lt;/strong>. Select &lt;strong>Add mapping&lt;/strong> if you need a row.&lt;/p>
+&lt;ol>
+&lt;li>In &lt;strong>Form field&lt;/strong> on the left, choose &lt;strong>Lookup result&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Data source field or text&lt;/strong> on the right, select &lt;strong>Supplier name&lt;/strong> from the directory.&lt;/li>
+&lt;li>Leave the rule open to add the error mapping below.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/mapping-lookup-result.jpg" alt="Find items maps Supplier name to Lookup result in Results mapping and Error message to Lookup result in On error mapping.">&lt;/p>
+&lt;p>&lt;em>Both rows use the same destination in this test. Only a returned name or a mapped error should replace the reset text.&lt;/em>&lt;/p>
+&lt;p>Use &lt;strong>Add mapping&lt;/strong> for each additional value. The bin beside a row removes that mapping. If you also return payment terms, reset that field before the lookup too. Otherwise the terms from the previous supplier may stay on screen.&lt;/p>
+&lt;p>For &lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a> or a &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rule&lt;/a>, check the outputs in the selected rule. For example, &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-site/">Create a site&lt;/a> can return &lt;strong>Site properties&lt;/strong> such as the site name, ID and URL. Select a form field that can hold the value you want to keep.&lt;/p>
 &lt;h3 id="on-error-mapping">On Error Mapping&lt;/h3>
-&lt;p>Error mapping is a concept of populating a form field in your Kianda process when using the rules from the &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#when-to-use">When to use&lt;/a> section. When using those rules, you get presented with the ability to map an &lt;strong>error&lt;/strong> when there is an &lt;strong>issue&lt;/strong> as the rule is executing, for example incorrectly filling out a parameter. It is useful to know the details of the error message that comes from the datasource your are connecting with. To see the error message, you need to create a &lt;strong>separate &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> field&lt;/strong> in your form and map the error to that field. Open the &lt;strong>On error mapping&lt;/strong> section and add a mapping by clicking on &lt;strong>Add mapping&lt;/strong> button:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/error-mapping.jpg" alt="Error mapping example">&lt;/p>
+&lt;ol>
+&lt;li>Open &lt;strong>On error mapping&lt;/strong>. Select &lt;strong>Add mapping&lt;/strong> if you need a row.&lt;/li>
+&lt;li>In &lt;strong>Form field&lt;/strong>, choose &lt;strong>Lookup result&lt;/strong> for this test.&lt;/li>
+&lt;li>In &lt;strong>Error message or text&lt;/strong>, select &lt;strong>Error message&lt;/strong> to inspect a reported error in a private test. For a user-facing form, enter a message such as &lt;code>Lookup unavailable&lt;/code> to avoid exposing technical details.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong>. In the &lt;strong>Rules&lt;/strong> pane, check that &lt;strong>Reset before supplier lookup&lt;/strong> comes before &lt;strong>Test supplier code match&lt;/strong>. Save the design and select &lt;strong>Run&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>If you need to keep a name and a message separately, map errors to a second text field. Reset both destinations before every attempt so a previous error cannot appear beside a new match.&lt;/p>
+&lt;h3 id="test-a-match-a-missing-code-and-a-second-match">Test a match, a missing code and a second match&lt;/h3>
+&lt;p>Stay in the same preview. Change &lt;strong>Test supplier code&lt;/strong> in this order, press &lt;strong>Tab&lt;/strong> each time and wait for both rules to finish. There is no need to submit the form.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Enter&lt;/th>
+&lt;th>Expected value in Lookup result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>SUP-001&lt;/code>&lt;/td>
+&lt;td>&lt;code>Alder Office Demo&lt;/code> replaces the reset text.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SUP-MISSING&lt;/code>&lt;/td>
+&lt;td>&lt;code>No supplier matched&lt;/code> stays in place. The previous name has gone.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SUP-002&lt;/code>&lt;/td>
+&lt;td>&lt;code>Birch AV Demo&lt;/code> replaces the reset text.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="if-the-result-is-unexpected">If the result is unexpected&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>In the &lt;strong>Form field&lt;/strong>, select a form field which will store the error message in your Kianda form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Error message or text&lt;/strong> field, enter an error message that you want to appear in the event of errors or click on the text box and select the &lt;strong>Error message&lt;/strong> option to use a system generated error indicating what has gone wrong when the rule executed.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add mapping&lt;/strong> button to add further mappings.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button"> to delete a mapping.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>The previous name remains.&lt;/strong> Check that the reset runs on the same field change and writes to the same destination as the lookup.&lt;/li>
+&lt;li>&lt;strong>The reset text remains for a known code.&lt;/strong> Check read access, the selected process and the filter. Use the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Rule debugger&lt;/a> to see whether the lookup ran and whether another rule overwrote the name.&lt;/li>
+&lt;li>&lt;strong>A missing code produces no error message.&lt;/strong> A search returning no rows does not by itself trigger error mapping. The fallback is text your first rule supplied. It cannot tell you why a name was unavailable.&lt;/li>
 &lt;/ul>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>To find out more about rule implementation, go to the main &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> page and then click on the links to the different rule categories.&lt;/p></description></item></channel></rss>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check the order of multiple rules&lt;/a> or &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">inspect a saved record&lt;/a>.&lt;/p></description></item></channel></rss>

@@ -41,101 +41,157 @@
 &lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">Custom widget debugging&lt;/a>&lt;/li>
 &lt;/ul></description></item><item><title>Troubleshooting: Rule debugger</title><link>https://docs.kianda.com/troubleshooting/rule-debugger/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/rule-debugger/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Rule debugger&lt;/strong> is a troubleshooting feature that allows you to visualise each rule being executed in your process design within the preview window. It provides an insight into the logical flow of a process and serves as an important troubleshooting feature if your process does not work as expected. As well as this, it states what rule is being executed and on what field it is acting upon, alongside any associated conditions.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-debugger-example.jpg" alt="Rule debugger in action example">&lt;/p>
-&lt;p>The &lt;strong>Rule Debugger&lt;/strong> can be turned on at any point, for example when starting a new process or using the Previewer. We look at the &lt;a href="https://docs.kianda.com/platform/application-designer/designer/previewer/">Previewer&lt;/a> in the steps below, however you can also access this feature via &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>.&lt;/p>
+&lt;p>You enter a valid supplier code and briefly see &lt;code>No supplier matched&lt;/code>. Is the lookup broken? Use the &lt;strong>Rule debugger&lt;/strong> in preview to pause before each rule. You can see which rule wrote the message and whether the lookup has had a chance to replace it.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/debug-lookup-example.gif">
+&lt;img src="https://docs.kianda.com/images/debug-lookup-example-still.png" alt="For SUP-001 the result starts empty, reads No supplier matched before Find items and changes to Alder Office Demo after the lookup." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Captured preview states with explanatory labels. The middle frame shows the value between two rules.&lt;/em> &lt;a href="https://docs.kianda.com/images/debug-lookup-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/debug-lookup-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>If the problem concerns a record that someone has already saved, start with &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>. The design you are previewing may differ from the version used for that record.&lt;/p>
 &lt;h2 id="prerequisites">Prerequisites&lt;/h2>
-&lt;p>Before getting started, you must open a process design of your choice that features rules that require debugging.&lt;/p>
-&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To access the rule debugger feature:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Navigate to the left-hand pane of the designer screen and click on the &lt;strong>Run and preview process&lt;/strong> button &lt;img src="https://docs.kianda.com/images/preview.png" alt="run and preview process button" style="zoom:150%;" />.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/preview-process-left-hand-pane.png" alt="Left hand pane clicking the preview button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the preview window, click on the &lt;strong>Enable / Disable Rule debugging&lt;/strong> button &lt;img src="https://docs.kianda.com/images/rule-debugger-btn.png" alt="rule debugger button"> in the top right corner of the window.&lt;/p>
-&lt;img src="https://docs.kianda.com/images/rule-debugger-preview2.png" alt="rule debugger in the preview window" style="zoom:80%;" />
-&lt;/li>
-&lt;li>
-&lt;p>Begin entering data into your process as expected until the rule debugger modal dialog appears in the bottom right of the preview window. This appears as soon as the first rule is encountered in the design&amp;rsquo;s logical workflow.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-debugger-modal.png" alt="Rule debugger dialog box">&lt;/p>
-&lt;p>The rule debugger dialog displays information such as the &lt;strong>Rule&lt;/strong> currently being executed, any &lt;strong>Conditions&lt;/strong> associated with the rule and the &lt;strong>Field&lt;/strong> the rule is being enacted upon. Three buttons are also displayed, allowing you to:&lt;/p>
+&lt;p>Open a test design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. To follow the example, use the &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/#how-to-use">two supplier rules&lt;/a> on &lt;strong>Test supplier code&lt;/strong> and an account that can read the sample directory.&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>Execute rule&lt;/strong> - executes the &lt;strong>currently displayed rule&lt;/strong> on the currently displayed field, along with any conditions specified where you have two or more rules attached to a field, form or process. Once all the rules are executed for that field, then the dialog box will disappear and the system awaits further data input into the form&amp;rsquo;s fields until the next rule or block of rules attached to a field are met.&lt;/li>
-&lt;li>&lt;strong>Resume&lt;/strong> - resumes the &lt;strong>execution of all rules in a block&lt;/strong> where there are two or more rules attached to a field, form or process. The rule debug dialog will only then reappear when new data is entered into another field in the process flow.&lt;/li>
-&lt;li>&lt;strong>Stop debug&lt;/strong> - &lt;strong>exits the debugging mode&lt;/strong> and the rule debug dialog box disappears. You will not receive messages about current rule execution, but will remain in the process preview window.&lt;/li>
+&lt;li>&lt;strong>Reset before supplier lookup&lt;/strong> writes &lt;code>No supplier matched&lt;/code> to &lt;strong>Lookup result&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Test supplier code match&lt;/strong> looks up the code and writes the returned supplier name to the same field.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>You can alter the conditions on the currently displayed rule (if any), by clicking on the &lt;strong>Conditions&lt;/strong> filter button &lt;img src="https://docs.kianda.com/images/conditions-filter-btn.png" alt="Conditions filter button image">. This will display another modal dialog box, which gives you the option to change the condition being applied to the rule, add further conditions, remove some conditions and more - allowing for the troubleshooting of different use cases within your process. To learn more about this, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-debugger-conditions.png" alt="Conditions dialog for rule debugger">&lt;/p>
-&lt;/li>
+&lt;p>&lt;strong>Check the actions before you preview.&lt;/strong> Rules can run as soon as the process loads. Use a test design with safe data and no live notifications, submissions or external writes. &lt;strong>Stop debug&lt;/strong> resumes execution, so it cannot be used to cancel a pending action.&lt;/p>
+&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="turn-on-debugging-in-preview">Turn on debugging in preview&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Run&lt;/strong> to &lt;a href="https://docs.kianda.com/platform/designer/#preview-a-process">preview the process&lt;/a>.&lt;/li>
+&lt;li>On the preview toolbar, select the bug icon labelled &lt;strong>Enable / Disable Rule debugging&lt;/strong>. It is just to the left of the desktop icon.&lt;/li>
+&lt;li>Watch the lower-right corner. An on-load rule can appear before you enter anything. For example, a design that caches the directory may pause at &lt;strong>Cache supplier directory&lt;/strong>. Check the rule name and use &lt;strong>Execute rule&lt;/strong> to step through any expected load actions first.&lt;/li>
 &lt;/ol>
-&lt;p>To exit the debugging process, you can click on the &lt;strong>Stop debug&lt;/strong> button &lt;img src="https://docs.kianda.com/images/stop-debug-btn.png" alt="stop debug button">, or alternatively click on the &lt;strong>Enable / Disable Rule debugging&lt;/strong> button &lt;img src="https://docs.kianda.com/images/rule-debugger-btn.png" alt="rule debugger button" style="zoom:80%;" />, or click on the &lt;strong>Exit preview mode&lt;/strong> button &lt;img src="https://docs.kianda.com/images/exit-preview-window-btn.png" alt="exit window preview button" style="zoom:80%;" />.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Rule debugger&lt;/strong>, find out more about other troubleshooting features:&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/debug-preview-controls.jpg" alt="The bug button is between the open-window button and the desktop preview button. The cross at the right exits preview.">&lt;/p>
+&lt;h3 id="step-through-a-known-match">Step through a known match&lt;/h3>
+&lt;ol>
+&lt;li>Enter &lt;code>SUP-001&lt;/code> in &lt;strong>Test supplier code&lt;/strong> and press &lt;strong>Tab&lt;/strong>. When the debugger pauses, read &lt;strong>Rule&lt;/strong> and &lt;strong>Field&lt;/strong>. The first rule should be &lt;strong>Reset before supplier lookup&lt;/strong> on &lt;strong>Test supplier code&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/debug-pause-reset.jpg" alt="The debugger pauses at Reset before supplier lookup on Test supplier code with zero conditions.">&lt;/p>
+&lt;ol start="2">
+&lt;li>Select &lt;strong>Execute rule&lt;/strong> once. The result should now read &lt;code>No supplier matched&lt;/code>. The next pause should show &lt;strong>Test supplier code match&lt;/strong>. The result on screen still belongs to the reset.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/debug-pause-find.jpg" alt="The next pause shows Test supplier code match on the same field. Execute rule, Resume and Stop debug are available.">&lt;/p>
+&lt;ol start="3">
+&lt;li>Select &lt;strong>Execute rule&lt;/strong> again. Wait for the lookup to finish. &lt;strong>Lookup result&lt;/strong> should change to &lt;code>Alder Office Demo&lt;/code>. When there are no more rules for this change, the debugger panel disappears.&lt;/li>
+&lt;li>In the same preview, change the code to &lt;code>SUP-MISSING&lt;/code>. Step through both rules again. This time the reset text should remain after the lookup. If the old name stays instead, check the reset rule&amp;rsquo;s destination and order.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Read the conditions separately from the filter.&lt;/strong> In this example, &lt;strong>Conditions (0)&lt;/strong> means there are no conditions on the rule. &lt;strong>Find items&lt;/strong> still uses its data source filter. Use the funnel beside &lt;strong>Conditions&lt;/strong> to inspect or adjust &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">rule conditions&lt;/a> for a test. Keep them unchanged for this example. Check the supplier code comparison in the rule&amp;rsquo;s &lt;strong>Data source filter&lt;/strong> in Designer.&lt;/p>
+&lt;h3 id="choose-how-to-continue">Choose how to continue&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/debug-resume-choices.svg" alt="Execute rule steps to the next rule. Resume continues with debugging enabled. Stop debug continues with debugging off.">&lt;/p>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">Custom widget debugging&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing">Version history and Auditing&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Troubleshooting: Rule diagnostics</title><link>https://docs.kianda.com/troubleshooting/rule-diagnostics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/rule-diagnostics/</guid><description>
+&lt;li>&lt;strong>Execute rule&lt;/strong> runs the current step and pauses at the next rule, if there is one. Use it to find the first unexpected value.&lt;/li>
+&lt;li>&lt;strong>Resume&lt;/strong> continues through the current group. Debugging stays on for a later event, such as another change to the code.&lt;/li>
+&lt;li>&lt;strong>Stop debug&lt;/strong> resumes execution and disables debugging. You stay in preview.&lt;/li>
+&lt;/ul>
+&lt;p>For example, enter &lt;code>SUP-002&lt;/code>, execute the reset and pause at &lt;strong>Test supplier code match&lt;/strong>. Choose &lt;strong>Stop debug&lt;/strong>. The panel closes and the lookup still returns &lt;code>Birch AV Demo&lt;/code>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/debug-lookup-birch.jpg" alt="After Stop debug, Test supplier code is SUP-002 and Lookup result is Birch AV Demo.">&lt;/p>
+&lt;h3 id="if-you-do-not-reach-the-expected-pause">If you do not reach the expected pause&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you see&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>No panel appears&lt;/td>
+&lt;td>Enable debugging before the event. Change the code, press &lt;strong>Tab&lt;/strong> and check that the rule is enabled on the input field.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A new field is missing&lt;/td>
+&lt;td>Check that the design was saved, reload Designer and select &lt;strong>Run&lt;/strong> again.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A different rule appears first&lt;/td>
+&lt;td>Read &lt;strong>Field&lt;/strong> and &lt;strong>Rule&lt;/strong>. Check for an on-load action or an earlier rule on that field.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A submit action stops before ordinary rules&lt;/td>
+&lt;td>Check validation. If a &lt;strong>Validate input&lt;/strong> rule applies, execution ends before the ordinary rules, saving or closing.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The name appears and then disappears&lt;/td>
+&lt;td>Step through later rules that write to the same destination. Put the reset before the lookup.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>When the test is complete, use &lt;strong>Exit preview mode&lt;/strong> (the cross on the right) to return to Designer. This exercise needs no submission. Make any design changes there, save and repeat the same test.&lt;/p>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Review rule order&lt;/a>, &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">check a saved instance&lt;/a> or &lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">debug a custom widget&lt;/a>.&lt;/p></description></item><item><title>Troubleshooting: Rule diagnostics</title><link>https://docs.kianda.com/troubleshooting/rule-diagnostics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/rule-diagnostics/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>&lt;strong>Rule diagnostics&lt;/strong> is a troubleshooting feature within Kianda that allows you to view a nested list of all forms, fields and rules - the purpose being that you can choose to &lt;strong>manually trigger&lt;/strong> these rules for diagnostic purposes, as well as &lt;strong>toggle field visibility&lt;/strong>, &lt;strong>re-assign forms&lt;/strong>, and more.&lt;/p>
-&lt;p>The rule diagnostics feature is available for troubleshooting specific &lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing/">Process instances&lt;/a> where as the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger">Rule debugger&lt;/a> feature focuses more so on troubleshooting a process design pre-publishing.&lt;/p>
+&lt;p>A purchase is waiting for approval. The buyer changed supplier, and you need to check whether the lookup ran and which payment terms were saved. Open the saved record and use two views. &lt;strong>Rule diagnostics&lt;/strong> shows the rule&amp;rsquo;s execution status. &lt;strong>Process history&lt;/strong> lets you compare the values saved in a particular version.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/diagnostics-two-views.svg" alt="Rule diagnostics shows Load selected supplier as executed. Process history shows the supplier code changing from SUP-001 to SUP-002.">&lt;/p>
+&lt;p>&lt;strong>Avoid the orange lightning bolts during inspection.&lt;/strong> Their tooltip is &lt;strong>Trigger rule manually&lt;/strong>. Triggering a rule on a saved record can send another email or repeat a data change. You can check the evidence below without running the rule again.&lt;/p>
 &lt;h2 id="prerequisites">Prerequisites&lt;/h2>
-&lt;p>Before getting started, you must open a process instance that you would like to perform rule diagnostics on.&lt;/p>
+&lt;p>Use an &lt;strong>Administrator&lt;/strong> account with access to the relevant process instance. Open the saved record, for example from its dashboard list. Confirm you have the right purchase before inspecting its history. If the history button or diagnostics tab is missing, ask your workspace administrator to check access.&lt;/p>
+&lt;p>For a new design or an unsaved change, use the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Rule debugger in preview&lt;/a> instead.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To access the rule diagnostics feature:&lt;/p>
+&lt;h3 id="find-the-rule-on-the-saved-record">Find the rule on the saved record&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>On your chosen process instance, click on the &lt;strong>Process history&lt;/strong> button &lt;img src="https://docs.kianda.com/images/process-history-button.jpg" alt="process history button" style="zoom:150%;" /> in the top right-hand corner of the screen. This will open the Process history modal dialog box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-history-btn2.png" alt="Process history">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>On the process history dialog, navigate to the &lt;strong>Rule diagnostics&lt;/strong> tab. From here, you can view a nested list of all forms, fields and rules. In the example below, you can view rules and fields across three different forms in the process, as well as expand the onload rules. You can search for a specific element in your process by utilising the search bar.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-history-modal1.png" alt="rule diagnostics tab">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>There are many possibilities for testing your process instance, however in this example we will try to troubleshoot the &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email rule&lt;/a> to ensure that the line manager receives the correctly formatted email during this process.&lt;/p>
-&lt;p>To do this, we will drill down into the following path: &lt;em>Asset request&lt;/em> form &amp;gt; &lt;em>Submit&lt;/em> button &amp;gt; &lt;em>Rules&lt;/em> &amp;gt; &lt;em>Email Line Manager&lt;/em>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expanding-process-instance.png" alt="Drill down into line manager">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Beside the &lt;em>Email Line Manager&lt;/em> rule, click on the orange &lt;strong>Trigger&lt;/strong> bolt button &lt;img src="https://docs.kianda.com/images/trigger-btn.png" alt="trigger bolt button" style="zoom:150%;" /> to &lt;strong>manually trigger&lt;/strong> the rule. This is a powerful feature as you do not need to fill out an entire process from start to finish to troubleshoot this. You will then see a &lt;em>Rule executed&lt;/em> alert at the top of the page, and the specific rule should perform as expected.&lt;/p>
-&lt;img src="https://docs.kianda.com/images/request-assets-email.png" alt="Request assets email sent to the line manager" style="zoom:67%;" />
-&lt;/li>
-&lt;li>
-&lt;p>There are other features you can troubleshoot in the &lt;strong>Rule diagnostics&lt;/strong> tab such as clicking:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Toggle form visibility&lt;/strong> button &lt;img src="https://docs.kianda.com/images/toggle-visibility-btn.png" alt="toggle visibility button"> - to hide or show the selected form&lt;/li>
-&lt;li>&lt;strong>Make editable&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editable-btn.png" alt="Editable button"> - make the current field/form editable&lt;/li>
-&lt;li>&lt;strong>Re-assign form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/re-assign-btn.png" alt="re-assign button"> - to assign the form to a different person&lt;/li>
-&lt;li>&lt;strong>Go to form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/go-to-form-btn.png" alt="go to form button"> - snaps to the selected form&lt;/li>
-&lt;li>&lt;strong>Toggle field enable&lt;/strong> button &lt;img src="https://docs.kianda.com/images/toggle-field-enable-btn.png" alt="toggle field enable"> - to enable/disable the selected field&lt;/li>
-&lt;/ul>
-&lt;p>As well as this, the &lt;strong>Rule executed status&lt;/strong> can be seen beside each rule - a green tick &lt;img src="https://docs.kianda.com/images/green-tick.png" alt="green tick"> for executed, and a grey tick &lt;img src="https://docs.kianda.com/images/grey-tick.png" alt="grey tick"> for not executed.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-diagnostics-other-btns.png" alt="Rule diagnostics other buttons">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To change the current form in your process instance, you can click on the &lt;strong>Change current active form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/change-current-active-form-btn.png" alt="change current active form button"> below the form list. This will allow you to troubleshoot different forms and how they behave when changed to the active form in the process.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/current-form-screen.png" alt="other debug features">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You can also choose to &lt;strong>Enable rule debugging&lt;/strong> by choosing the &lt;em>Yes&lt;/em> radio button, also below the nested list. This will enable the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger">Rule debugger&lt;/a> feature, however instead of executing within a process design preview window, it will enact upon your selected process instance. The rule debugger modal dialog will appear in the bottom right-hand corner of the screen.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rule-debugger-within-rule-diagnostics.png" alt="Rule debugger modal dialog within rule diagnostics">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When finished troubleshooting, click the &lt;strong>Close&lt;/strong> button to close the process history dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Process history&lt;/strong> &lt;img src="https://docs.kianda.com/images/process-history-button.jpg" alt="Circular arrow" style="zoom:150%;" /> at the top right of the record. Select the &lt;strong>Rule diagnostics&lt;/strong> tab.&lt;/li>
+&lt;li>Check &lt;strong>Current Form&lt;/strong>. In this example it is &lt;strong>Purchase approval&lt;/strong>. You can inspect the earlier &lt;strong>Purchase request&lt;/strong> form without changing the active form.&lt;/li>
+&lt;li>Use the &lt;strong>+&lt;/strong> beside the form and field to expand &lt;strong>Purchase request&lt;/strong> &amp;gt; &lt;strong>Supplier&lt;/strong> &amp;gt; &lt;strong>Rules&lt;/strong>. Look for &lt;strong>Load selected supplier&lt;/strong>. For a rule that runs when the process opens, check the on-load rules.&lt;/li>
+&lt;li>To narrow a long list, enter &lt;code>supplier&lt;/code> in the search box. Then use the full rule title, &lt;code>Load selected supplier&lt;/code>, to isolate the row. Clear the search to see the other rules again.&lt;/li>
 &lt;/ol>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Rule Diagnostics&lt;/strong>, find out more about other troubleshooting features:&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/diagnostics-filter-example.gif">
+&lt;img src="https://docs.kianda.com/images/diagnostics-filter-example-still.png" alt="In Rule diagnostics, searching for supplier narrows the tree. Searching for Load selected supplier isolates the rule under Purchase request and Supplier." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Captured search states. The search keeps the parent form and field visible so you can check which event owns the rule.&lt;/em> &lt;a href="https://docs.kianda.com/images/diagnostics-filter-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/diagnostics-filter-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="read-the-execution-status">Read the execution status&lt;/h3>
+&lt;p>Hover over the tick at the &lt;strong>far right&lt;/strong> of the rule row. A green tick means &lt;strong>Executed&lt;/strong>. Check the time shown when available. A grey tick means &lt;strong>Not executed&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/diagnostics-supplier-search.jpg" alt="Under Supplier, Load selected supplier and Show supplier details when selected have green ticks. Clear details when supplier is removed has a grey tick.">&lt;/p>
+&lt;p>In this purchase, &lt;strong>Load selected supplier&lt;/strong> and &lt;strong>Show supplier details when selected&lt;/strong> ran. &lt;strong>Clear details when supplier is removed&lt;/strong> did not. That combination is consistent with switching from one supplier to another. To check whether the buyer actually removed or replaced the supplier, compare the saved values.&lt;/p>
+&lt;p>An &lt;strong>Executed&lt;/strong> status alone cannot tell you which row matched, whether a later rule changed the field or whether an email reached its recipient.&lt;/p>
+&lt;h3 id="check-the-saved-values">Check the saved values&lt;/h3>
+&lt;ol>
+&lt;li>Switch to the &lt;strong>Process history&lt;/strong> tab in the same dialog. Find the version saved at the time of the reported change.&lt;/li>
+&lt;li>Select &lt;strong>View changes for version&lt;/strong>. In the change summary, check &lt;strong>Process status&lt;/strong> and &lt;strong>Forms modified&lt;/strong>. Find the relevant form and compare each value under &lt;strong>Fields modified&lt;/strong> with its &lt;strong>Old value&lt;/strong>.&lt;/li>
+&lt;li>Check &lt;strong>Rules executed&lt;/strong> for that version. Compare the entries with the rule you found in diagnostics.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/diagnostics-supplier-changes.jpg" alt="Fields modified shows the supplier changing from Alder Office Demo to Birch AV Demo, the code from SUP-001 to SUP-002 and payment terms from 30 days to 14 days.">&lt;/p>
+&lt;p>&lt;em>Read each pair from the bold field name down. The saved value appears first. The line marked Old value shows what it replaced.&lt;/em>&lt;/p>
+&lt;p>The buyer replaced &lt;strong>Alder Office Demo&lt;/strong> (&lt;code>SUP-001&lt;/code>) with &lt;strong>Birch AV Demo&lt;/strong> (&lt;code>SUP-002&lt;/code>). The saved payment terms changed from &lt;strong>30 days&lt;/strong> to &lt;strong>14 days&lt;/strong>. This confirms what the purchase contained at that point. To establish which rule wrote the terms, check the mapping and any later rules that target the same field.&lt;/p>
+&lt;p>Select &lt;strong>Back to version history&lt;/strong> to compare another version, or &lt;strong>Close&lt;/strong> to finish. You do not need to restore a version to read its changes.&lt;/p>
+&lt;h3 id="decide-what-to-investigate-next">Decide what to investigate next&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you find&lt;/th>
+&lt;th>Next check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The rule is missing&lt;/td>
+&lt;td>Clear the search. Check the parent field, button, form or on-load rules. The record may use a different design version from the current draft.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The rule did not run&lt;/td>
+&lt;td>Check the event and &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a>. Replacing a selection and clearing it are different actions.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The rule ran but the old name remained&lt;/td>
+&lt;td>Check the &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">lookup filter and mappings&lt;/a>. Reproduce the change in a safe preview and check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">rule order&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An email rule ran but the recipient has no message&lt;/td>
+&lt;td>Note the saved version, rule title and execution time. Check delivery with the mail administrator before considering a resend.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="recognise-controls-that-can-affect-the-record">Recognise controls that can affect the record&lt;/h3>
+&lt;p>Use the search, expansion controls and status indicators for inspection. Leave the following actions unchanged while gathering evidence.&lt;/p>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">Custom Widget Debugging&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Rule Debugger&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing">Version History and Auditing&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Troubleshooting: Custom widget debugging</title><link>https://docs.kianda.com/troubleshooting/custom-widget-debugging/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/custom-widget-debugging/</guid><description>
+&lt;li>&lt;strong>Trigger rule manually&lt;/strong> appears beside fields and rules. Use it only when you intend to run an action and have checked its effects.&lt;/li>
+&lt;li>&lt;strong>Toggle form visible&lt;/strong>, &lt;strong>Toggle field visible&lt;/strong>, &lt;strong>Toggle field enable&lt;/strong> and &lt;strong>Make editable&lt;/strong> can change what you see or can edit.&lt;/li>
+&lt;li>&lt;strong>Go to form&lt;/strong> navigates to a form. &lt;strong>Re-assign form&lt;/strong> and &lt;strong>Change Current Active Form&lt;/strong> affect responsibility or the active step.&lt;/li>
+&lt;li>&lt;strong>Enable rule debugging&lt;/strong> &amp;gt; &lt;strong>Yes&lt;/strong> operates on the selected instance. For this walkthrough, use a record with debugging set to &lt;strong>No&lt;/strong>. To experiment with different inputs, use a test design in preview.&lt;/li>
+&lt;/ul>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing/">Review version history and auditing&lt;/a>, &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">step through a rule in preview&lt;/a> or &lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">troubleshoot a custom widget&lt;/a>.&lt;/p></description></item><item><title>Troubleshooting: Custom widget debugging</title><link>https://docs.kianda.com/troubleshooting/custom-widget-debugging/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/custom-widget-debugging/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>Within your Kianda platform, you have the option to create your own &lt;strong>custom widgets&lt;/strong> if the many pre-configured fields, rules or dashboard elements do not suit. Naturally, you might want to troubleshoot your created code if it does not perform as expected. This page will outline and detail several important code &lt;strong>debugging practices&lt;/strong> you can implement in your custom widget to ensure correct operation. As well as this, some of these methods can be applied to troubleshoot your own &lt;strong>custom connectors&lt;/strong> within your platform.&lt;/p>
 &lt;h2 id="prerequisites">Prerequisites&lt;/h2>
