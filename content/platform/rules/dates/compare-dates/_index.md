@@ -71,7 +71,19 @@ Select **Is between dates**. This reveals **Compare from date** alongside **Comp
 
 Change the true and false labels to `Inside window` and `Outside window`. An early delivery can be outside the window even though it meets the deadline. Select **OK**, save the test design and run the check again.
 
-Check that 11:00 is inside and that 08:59 and 14:01 are outside. Also test 09:00 and 14:00 exactly before relying on a boundary.
+**Is between dates** includes both the start and the end. On 15 January, change **Promised for** and click **Check delivery** after each change.
+
+| Promised for | Delivery status |
+| --- | --- |
+| 08:59 | Outside window |
+| 09:00, 11:00 or 14:00 | Inside window |
+| 14:01 | Outside window |
+
+### Check the time on the end date
+
+A date entered without a time starts at **midnight (00:00)**. If all three fields use **Date only**, a range from 1 to 10 January includes both 1 and 10 January.
+
+If **Promised for** includes a time and **Needed by** is 10 January at 00:00, a delivery at **00:00** on 10 January falls inside the window. A delivery at **00:01** that morning falls outside. To accept deliveries until 17:00, choose **Date and time** for **Needed by** and set it to **10 January at 17:00**.
 
 ### Editing, deleting or duplicating rules
 
