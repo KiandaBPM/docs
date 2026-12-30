@@ -29,6 +29,14 @@ On a **Submit** button with **Perform validation** enabled, Kianda uses three qu
 
 Moving an email higher in the list cannot make it run before validation. **Execute in series** on [Start a process](/platform/rules/workflow/start-a-process/) or [Schedule a rule](/platform/rules/workflow/schedule-a-rule/) controls server-side execution. It does not rearrange the rules on your button.
 
+### Prevent infinite loops
+
+> **Warning.** Kianda runs rules in a cascade. When a rule changes a field, the rules attached to that field run too. **Kianda does not currently prevent infinite loops.** A cycle can make the browser unresponsive. Check the rules in Designer before running the form.
+
+For example, a rule on **Qty** calculates **Line total**. If a rule on **Line total** adds one to **Qty** every time the total changes, the two rules can keep triggering each other. With a unit price of €10, a quantity of 2 gives €20, which raises the quantity to 3, then the total to €30, and so on.
+
+Open **Rules** on each field the first rule changes. Follow each subsequent change and check whether it leads back to an earlier field. If it does, break the cycle. In this example, let **Qty** and **Unit price** determine **Line total** and remove the action that writes back to **Qty**. Moving that action down the list still leaves the cycle in place.
+
 ## Rule order example
 
 Open a test process in **Administration** > **Designer** with **Administrator** or **Design business process** access. Use a test account that can read a **Supplier Directory** process with **Supplier code** and **Supplier name** fields. Use unique codes and leave one code out of the directory.

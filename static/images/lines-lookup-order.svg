@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="406" viewBox="0 0 720 406" role="img" aria-labelledby="title description">
+<title id="title">Clear the old price before every lookup</title>
+<desc id="description">First clear Found unit price. Then look for the matching description. Cables returns €7.25. With no Chairs row, the reset value stays blank.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="404" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="24" y="42" font-size="26" font-weight="700" fill="#122E50" text-anchor="start">Clear the old price before every lookup</text>
+<rect x="24" y="62" width="672" height="66" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="42" y="103" font-size="22" font-weight="700" fill="#244CB5" text-anchor="start">1</text>
+<text x="83" y="103" font-size="22" font-weight="700" fill="#122E50" text-anchor="start">Clear found price</text>
+<path d="M305 95 L353 95" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M346 101 L353 95" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M346 89 L353 95" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="379" y="102" font-size="20" font-weight="400" fill="#405D78" text-anchor="start">Found unit price is blank</text>
+<path d="M360 129 L360 149" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M354 143 L360 149" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M366 143 L360 149" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<rect x="24" y="155" width="672" height="60" rx="10" fill="#122E50" stroke="none"/>
+<text x="42" y="193" font-size="22" font-weight="700" fill="#90E2D6" text-anchor="start">2</text>
+<text x="83" y="193" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">Read purchase price</text>
+<text x="671" y="193" font-size="20" font-weight="400" fill="#FFFFFF" text-anchor="end">Does the item match?</text>
+<path d="M187 215 L187 238" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M181 232 L187 238" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M193 232 L187 238" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<rect x="24" y="244" width="327" height="139" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<rect x="36" y="256" width="303" height="36" rx="7" fill="#DCF6F1" stroke="none"/>
+<text x="187" y="281" font-size="20" font-weight="700" fill="#006B61" text-anchor="middle">Cables · match</text>
+<text x="187" y="325" font-size="19" font-weight="middle" fill="#405D78" text-anchor="start">Read the unit price</text>
+<text x="187" y="361" font-size="24" font-weight="700" fill="#006B61" text-anchor="middle">€7.25</text>
+<path d="M532 215 L532 238" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M526 232 L532 238" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M538 232 L532 238" stroke="#405D78" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<rect x="369" y="244" width="327" height="139" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<rect x="381" y="256" width="303" height="36" rx="7" fill="#E7EEFF" stroke="none"/>
+<text x="532" y="281" font-size="20" font-weight="700" fill="#244CB5" text-anchor="middle">Chairs · no match</text>
+<text x="532" y="325" font-size="19" font-weight="middle" fill="#405D78" text-anchor="start">Nothing is written</text>
+<text x="532" y="361" font-size="24" font-weight="700" fill="#244CB5" text-anchor="middle">Stays blank</text>
+</g>
+</svg>
