@@ -485,29 +485,74 @@
 &lt;p>&lt;em>After sorting, 120.00 and 2 appear together at the top. All five rows remain.&lt;/em>&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a>, compare the two &lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">Remove table row&lt;/a> buttons, then try the same quantity test in &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear&lt;/a>.&lt;/p></description></item><item><title>Platform: Date rules</title><link>https://docs.kianda.com/platform/rules/dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/</guid><description>
-&lt;p>&lt;strong>Date&lt;/strong> rules is a category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> that allows for the calculation, manipulation and general formatting of times and dates. Date rules can be utilised to set the time of a scheduled task, determine which process user submitted an instance first, and format dates that are inputted in date fields. To learn more about dates, see &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>.&lt;/p>
-&lt;p>Below is an example of a date rule in operation; a &lt;strong>Compare date&lt;/strong> rule is applied to a date field input in a form. If the date entered is after a set deadline, the field &lt;strong>Status - After Deadline?&lt;/strong> in this process is set to Yes. You could use this to ensure that process instances must be completed before an upcoming deadline.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-compare-date-screen.jpg" alt="Date rules">&lt;/p>
+&lt;p>A supplier promises delivery at &lt;strong>15:45&lt;/strong> on Friday 15 January 2027. The buyer needs the order by &lt;strong>14:00&lt;/strong> that day. Choose a &lt;a href="https://docs.kianda.com/platform/rules/">rule&lt;/a> by what you want to put on the purchase request.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What the buyer needs&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;th>Result in this example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A follow-up date two working days after the deadline&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/">Add time to date&lt;/a>&lt;/td>
+&lt;td>Tuesday 19 January, skipping the weekend&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The difference between the two times&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Calculate time&lt;/a>&lt;/td>
+&lt;td>1.75 hours&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A status for the purchase request&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Compare dates&lt;/a>&lt;/td>
+&lt;td>Late&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The deadline written month first&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/dates/format-date/">Format date&lt;/a>&lt;/td>
+&lt;td>&lt;code>01/15/2027&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="getting-started-with-date-rules">Getting started with Date rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong>, the &lt;strong>Date&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Dates&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-all.jpg" alt="Date rules">&lt;/p>
-&lt;p>There are four types of &lt;strong>Date&lt;/strong> rules as follows:&lt;/p>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, select the button, field, form or process that should run the rule. Open &lt;strong>Add a rule &amp;gt; Dates&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-dates.jpg" alt="The Dates menu lists Add time to date, Calculate time, Compare dates and Format date.">&lt;/p>
+&lt;p>&lt;em>Each rule answers a different question. You can try any one of them on its own.&lt;/em>&lt;/p>
+&lt;h3 id="set-up-the-delivery-example">Set up the delivery example&lt;/h3>
+&lt;p>Open an isolated test process with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. On the &lt;strong>Purchase request&lt;/strong> form, choose &lt;strong>Controls &amp;gt; Actions &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/strong>. Name it &lt;strong>Check delivery&lt;/strong>. Use a button with no submission, save or notification rules.&lt;/p>
+&lt;p>Add the inputs you need under &lt;strong>Controls &amp;gt; Input &amp;gt; Date&lt;/strong>. Choose &lt;strong>Date and time&lt;/strong> as the &lt;strong>Display format&lt;/strong> and use the same time zone for both. See &lt;a href="https://docs.kianda.com/platform/controls/input/date/#set-up-a-timed-review">Date control&lt;/a> for the time settings.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field&lt;/th>
+&lt;th>Value to enter on the test form&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Needed by&lt;/strong>&lt;/td>
+&lt;td>15 January 2027 at 14:00&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Promised for&lt;/strong>&lt;/td>
+&lt;td>15 January 2027 at 15:45&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Add time to date&lt;/strong> and &lt;strong>Format date&lt;/strong> only need &lt;strong>Needed by&lt;/strong>. &lt;strong>Calculate time&lt;/strong> and &lt;strong>Compare dates&lt;/strong> use both inputs. Each guide shows which output field to add. If you try all four rules on one button, give each rule its own destination.&lt;/p>
+&lt;h3 id="decide-when-to-update-the-result">Decide when to update the result&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Add time to date&lt;/strong> - this rule allows the addition of time to a date which can be based on a chosen be parameter such as starting from now, today or another specified value. This can used in conjunction with the &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> rule to schedule reminders for certain process instances.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Calculate time&lt;/strong> - this rule calculates the number of time units between two dates, or between now/today and a given date.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Compare dates&lt;/strong> - this rule allows the comparison of date fields to know if one date is for example, between dates, before or after a given date. The rule could be used to ensure that process instances must be completed before an upcoming deadline.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Format date&lt;/strong> - this rule applies custom formatting to input date fields so you can choose the format of the date (for example, parsing the date format MM/DD/YY to DD/MM/YY).&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Button.&lt;/strong> Click &lt;strong>Check delivery&lt;/strong> after entering the dates. Click it again after changing either value.&lt;/li>
+&lt;li>&lt;strong>Field.&lt;/strong> To update as the buyer edits a date, attach the rule to the field that changes. For a comparison, consider both inputs and use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a> to wait until both have values.&lt;/li>
+&lt;li>&lt;strong>Form or process.&lt;/strong> Use a &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#what-runs-first">form rule for a calculation on submission&lt;/a> or a process rule to refresh on load. Check that the input dates are available when the rule runs.&lt;/li>
 &lt;/ul>
+&lt;p>Before testing, check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">rules on each destination&lt;/a>. A field change can trigger more rules. Kianda does not prevent an infinite loop if a later rule writes back to the original input. Break that cycle in Designer first.&lt;/p>
+&lt;p>To &lt;strong>block&lt;/strong> a late submission, use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> with a condition on the dates. Validation runs before ordinary button rules, so it cannot use a status that the same click has yet to calculate.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced the four types of Date rules. To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: Form action rules</title><link>https://docs.kianda.com/platform/rules/form-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/</guid><description>
+&lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Compare dates&lt;/a> to show the status or &lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Calculate time&lt;/a> to show the difference. To plan the follow-up, &lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/">calculate the date&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/dates/format-date/">format it for a message&lt;/a>.&lt;/p></description></item><item><title>Platform: Form action rules</title><link>https://docs.kianda.com/platform/rules/form-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/</guid><description>
 &lt;p>Rules within the &lt;strong>Form action&lt;/strong> rules category allow you to perform form specific actions on forms and processes such as saving a form / process, submitting a form, closing a form, deleting a process and validating form input.&lt;/p>
 &lt;h2 id="getting-started-with-form-action-rules">Getting started with Form action rules&lt;/h2>
 &lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong> the &lt;strong>Form action&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Form action&lt;/strong>.&lt;/p>

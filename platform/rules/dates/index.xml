@@ -1,375 +1,370 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Date rules</title><link>https://docs.kianda.com/platform/rules/dates/</link><description>Recent content in Date rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/dates/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Add time to date</title><link>https://docs.kianda.com/platform/rules/dates/add-time-to-date/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/add-time-to-date/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Add time to date&lt;/strong> rule allows you to add time to a date field in order to have a future date set within your form. This rule can remind users through set intervals to complete a process instance before a set time. An example of this rule would be entering a numeric value of &lt;strong>1&lt;/strong> into the &lt;strong>Time to add or a field&lt;/strong>, selecting &lt;strong>Days&lt;/strong> from the &lt;strong>Time unit&lt;/strong> drop-down list, and selecting &lt;strong>Today()&lt;/strong> from the &lt;strong>To date&lt;/strong> radio button options.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-add-time-to-date-screen.jpg" alt="Date rules add time to date screen">&lt;/p>
+&lt;p>A buyer follows up two working days after an order is due. With &lt;strong>Needed by&lt;/strong> set to Friday 15 January 2027, the follow-up falls on &lt;strong>Tuesday 19 January&lt;/strong>. If the warehouse is closed on Monday, it moves to &lt;strong>Wednesday 20 January&lt;/strong>.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/delivery-follow-up.gif">
+&lt;img src="https://docs.kianda.com/images/delivery-follow-up-still.png" alt="Starting on Friday 15 January, the second day is Sunday if all days count, Tuesday if weekends are skipped and Wednesday if Monday is also excluded." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Friday is the starting date. Each row counts the next two eligible days.&lt;/em> &lt;a href="https://docs.kianda.com/images/delivery-follow-up.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/delivery-follow-up-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>The Add time to date rule should be used when a user wishes to add time to a date. For example, sending a reminder email after a set interval of time.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Add time to date&lt;/strong> when the result should be another date. To send a reminder at that time, configure &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> separately. For a number of days between two dates, use &lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Calculate time&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using this rule, you need to have &lt;strong>created one or more forms, complete with control fields&lt;/strong>. For example, you must have a created field in your form that the Add time to date rule can be applied to. See &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a> for more information on using date fields.&lt;/p>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, &lt;a href="https://docs.kianda.com/platform/rules/dates/#set-up-the-delivery-example">prepare the test button and Needed by field&lt;/a>. On &lt;strong>Purchase request&lt;/strong>, add a separate &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date&lt;/a> field called &lt;strong>Follow up on&lt;/strong>. Choose &lt;strong>Date and time&lt;/strong> for both fields. Leave &lt;strong>Default date&lt;/strong> set to &lt;strong>No&lt;/strong> on the result.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="add-two-days-to-the-deadline">Add two days to the deadline&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Dates&lt;/strong> &amp;gt; &lt;strong>Add time to date&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-selected.jpg" alt="Date rules selected">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Add time to date&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-add-time-to-date-screen-conditions.jpg" alt="Date rules edit conditions">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong> create one or more actions for the rule by filling out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Time to add or a field&lt;/strong> - click on the field and select a numerical value, or another field in your Kianda form. This will be the interval quantity.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Time unit&lt;/strong> - choose an option from the drop-down list to serve as your interval unit:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Minutes&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Hours&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Days&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Weeks&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Months&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Years&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>To date&lt;/strong> - choose from the radio buttons:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Now() - adding time to date immediately&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Today() - adding time to date from midnight today&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Date field - adding time to date from the date specified in another field&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-add-time-to-date-select-time.jpg" alt="Date rules select time">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Destination date field&lt;/strong> - choose the date field within your form which this new date is to be stored. If the &lt;strong>Use business hours?&lt;/strong> checkbox is ticked, you will be prompted to enter the start and end time of your business&amp;rsquo; working day, using the time picker list. It should be noted that this checkbox only appears when the time unit chosen is minutes or hours.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-add-time-to-date-destination.jpg" alt="Date rules destination date field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Date calculation settings&lt;/strong> - you can select whether the time added to your chosen date field:&lt;/p>
-&lt;ul>
-&lt;li>Includes weekends&lt;/li>
-&lt;li>Excludes weekends&lt;/li>
-&lt;li>Excludes weekends and special dates&lt;/li>
-&lt;li>Excludes special dates&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Special dates&lt;/strong> - you can also define custom special dates and save them accordingly. Click on Add special date to add in a date. Enter a label for this special date in the left field and a date in the right field. By choosing a title for a new special date, and entering the date into the date field, the date can be saved using the &lt;strong>Save special dates for reuse&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save-special-date-btn.jpg" alt="Date rules save special date button">. To load previously saved dates, click on the &lt;strong>Load special dates&lt;/strong> button &lt;img src="https://docs.kianda.com/images/load-special-date-btn.jpg" alt="Date rules load special date button">. You can delete a saved Special date by clicking on the &lt;strong>Bin/Trash&lt;/strong> button&lt;img src="https://docs.kianda.com/images/binicon.png" alt="bin icon">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-add-time-to-date-calculations.jpg" alt="Date rules special dates">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Finally, clicking on the &lt;strong>OK&lt;/strong> &lt;img src="https://docs.kianda.com/images/ok.png" alt="OK button"> button will save the new rule you have just created and apply it to the chosen field.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Check delivery&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Dates &amp;gt; Add time to date&lt;/strong>. Enter &lt;code>Set the follow-up date&lt;/code> in &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;code>2&lt;/code> in &lt;strong>Time to add or a field&lt;/strong> and select &lt;strong>Days&lt;/strong> in &lt;strong>Time unit&lt;/strong>. For a variable interval, choose a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> field instead of entering a fixed value.&lt;/li>
+&lt;li>Under &lt;strong>To date&lt;/strong>, choose &lt;strong>Date field&lt;/strong>. Under &lt;strong>Select form field&lt;/strong>, select &lt;strong>Purchase request &amp;gt; Needed by&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-add-start.jpg" alt="Time to add or a field contains 2. Days and Date field are selected with Needed by as the starting date.">&lt;/p>
+&lt;p>&lt;em>To date is the starting point for this rule. The result goes in the next field.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>Under &lt;strong>Destination date field&lt;/strong>, select &lt;strong>Follow up on&lt;/strong>. Keep &lt;strong>Needed by&lt;/strong> unchanged so another click starts from the same deadline.&lt;/li>
+&lt;li>Under &lt;strong>Date calculation settings&lt;/strong>, select &lt;strong>Exclude Weekends&lt;/strong>. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for the example. Select &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;li>In a fresh test form, enter &lt;strong>15 January 2027 at 14:00&lt;/strong> in &lt;strong>Needed by&lt;/strong>. Click &lt;strong>Check delivery&lt;/strong>. Check that &lt;strong>Follow up on&lt;/strong> shows &lt;strong>19 January&lt;/strong>. Click again and check that the date stays the same.&lt;/li>
+&lt;/ol>
+&lt;h3 id="allow-for-a-warehouse-closure">Allow for a warehouse closure&lt;/h3>
+&lt;p>Select &lt;strong>Check delivery&lt;/strong> and click &lt;strong>Set the follow-up date&lt;/strong> under &lt;strong>Rules&lt;/strong>. Select &lt;strong>Exclude Weekends and Special dates&lt;/strong>, then click &lt;strong>Add special date&lt;/strong>. Enter &lt;code>Warehouse closed&lt;/code> on the left and choose &lt;strong>18 January 2027&lt;/strong> on the right.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-add-calendar.jpg" alt="Exclude Weekends and Special dates is selected. Warehouse closed is entered beside 01/18/2027. The save and load icons appear on the right.">&lt;/p>
+&lt;p>&lt;em>The picker shown here displays the month first. The warehouse closes on Monday 18 January.&lt;/em>&lt;/p>
+&lt;p>Select &lt;strong>OK&lt;/strong>, save the test design and repeat the same test. Compare the results below. Each row starts on Friday 15 January and adds two days.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Date calculation settings&lt;/th>
+&lt;th>First day counted&lt;/th>
+&lt;th>Follow up on&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Include Weekends&lt;/strong>&lt;/td>
+&lt;td>Sat 16 Jan&lt;/td>
+&lt;td>Sun 17 Jan&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Exclude Weekends&lt;/strong>&lt;/td>
+&lt;td>Mon 18 Jan&lt;/td>
+&lt;td>Tue 19 Jan&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Exclude Weekends and Special dates&lt;/strong> with Monday closed&lt;/td>
+&lt;td>Tue 19 Jan&lt;/td>
+&lt;td>Wed 20 Jan&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Exclude Special Dates&lt;/strong> with only Monday closed&lt;/td>
+&lt;td>Sat 16 Jan&lt;/td>
+&lt;td>Sun 17 Jan&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Add one row per closure. Use &lt;strong>Save special dates for reuse&lt;/strong> to keep the list and &lt;strong>Load special dates&lt;/strong> to bring it into another calculation. Check the year of each entry. The bin beside a date removes that row.&lt;/p>
+&lt;h3 id="choose-a-different-starting-point-or-unit">Choose a different starting point or unit&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Now()&lt;/strong> starts at the time the rule runs. At 14:00, adding two hours gives 16:00 with no restrictions.&lt;/li>
+&lt;li>&lt;strong>Today()&lt;/strong> starts at midnight. The same two hours give 02:00.&lt;/li>
+&lt;li>&lt;strong>Date field&lt;/strong> starts from a value on the form, such as &lt;strong>Needed by&lt;/strong>.&lt;/li>
+&lt;/ul>
+&lt;p>The units are &lt;strong>Minutes&lt;/strong>, &lt;strong>Hours&lt;/strong>, &lt;strong>Days&lt;/strong>, &lt;strong>Weeks&lt;/strong>, &lt;strong>Months&lt;/strong> and &lt;strong>Years&lt;/strong>. For &lt;strong>Minutes&lt;/strong> or &lt;strong>Hours&lt;/strong>, select &lt;strong>Use business hours?&lt;/strong> to enter a working day start and end, such as 09:00 and 17:00. Check that the destination displays the time.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Check delivery&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the destination and the list of excluded dates.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Multiple &lt;strong>Special dates&lt;/strong> can be loaded at once to allow you to select a number of specific dates to exclude from the rule.&lt;/p>
-&lt;p>The Add time to date rule is commonly used with the &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> rule to apply the specified time to a rule on a button, for example. This can be used like a clock to countdown to an event such as sending a reminder email.&lt;/p>
+&lt;p>If the result is Tuesday when you expected Wednesday, check both the selected calendar option and the closure date. &lt;strong>Exclude Weekends&lt;/strong> alone still counts Monday.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other date rules go to &lt;a href="https://docs.kianda.com/platform/rules/dates/">Dates&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Calculate time</title><link>https://docs.kianda.com/platform/rules/dates/calculate-time/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/calculate-time/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Measure the delivery delay&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/">choose another Date rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Calculate time</title><link>https://docs.kianda.com/platform/rules/dates/calculate-time/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/calculate-time/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Calculate time&lt;/strong> rule allows you to calculate the difference in time units between one date field and another, or from the current date and a chosen date field. The resulting number is then stored within a separate field within a Kianda form. An example of this rule would be entering a date under &lt;strong>From date&lt;/strong>, selecting the &lt;strong>Now()&lt;/strong> radio button, and entering a field under &lt;strong>destination field&lt;/strong>. This will display the amount of days that are between the entered date field, and now.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-calculate-time-screen.jpg" alt="Calculate Time Screen">&lt;/p>
-&lt;p>For example, the resulting number could be utilised as a countdown feature to communicate to the user that an important date is approaching, and that a task needs to be completed (as seen below). In this instance, there are 20 days before a deadline. To learn more about dates, see &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-time-calculate-result.jpg" alt="Calculate Time Results">&lt;/p>
+&lt;p>The buyer needs an order by 14:00. The supplier promises it for 15:45 on the same day. &lt;strong>Calculate time&lt;/strong> can put the difference, &lt;strong>1.75 hours&lt;/strong>, in a Number field. The 45 minutes are three quarters of an hour.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-duration.svg" alt="From Needed by at 14:00 to Promised for at 15:45 is one full hour plus 45 minutes, or 1.75 hours.">&lt;/p>
+&lt;p>&lt;em>Illustrated calculation. The decimal part of an hour is a fraction of 60 minutes.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>The &lt;strong>Calculate time&lt;/strong> rule should be used when a user wishes to calculate the time difference between a date field and another date/time. For example, creating a countdown function that returns the amount of time units between two set dates.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use this rule to measure an interval. Choose &lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Compare dates&lt;/a> for a status such as &lt;strong>Late&lt;/strong>, or &lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/">Add time to date&lt;/a> to set a future date.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using this rule, you need to have &lt;strong>created one or more forms, complete with control fields&lt;/strong>. For example, you must have a created field in your form that the &lt;strong>Calculate time&lt;/strong> rule can be applied to. See &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a> for more information on using date fields.&lt;/p>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, &lt;a href="https://docs.kianda.com/platform/rules/dates/#set-up-the-delivery-example">prepare Check delivery and the two Date fields&lt;/a>. Use &lt;strong>Date and time&lt;/strong> on both. Add a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> field called &lt;strong>Hours from deadline&lt;/strong> and set &lt;strong>Decimal places&lt;/strong> to &lt;code>2&lt;/code>.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="choose-the-start-and-end">Choose the start and end&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Dates&lt;/strong> &amp;gt; &lt;strong>Calculate time&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-select-calculate-time.jpg" alt="Selecting Calculate Time">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Calculate time&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-calculate-time-screen-conditions.jpg" alt="Selecting Calculate Time">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action &amp;gt; Calculate time between dates&lt;/strong>, create one or more actions for the rule by filling out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Time unit&lt;/strong> - choose an option from the drop-down list to serve as your calculation unit:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Minutes&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Hours&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Days&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Weeks&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Months&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Years&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>From date&lt;/strong> - click on the field and select another field from the drop-down list. This will be the date the calculation will start counting from.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>To date&lt;/strong> - choose from the radio buttons:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Now() - calculating the number of time units between the From date to now.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Today() - calculating the number of time units between the From date to today at midnight.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Date field - calculating the number of time units between the From date to the date specified in another field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-calculate-time-select-date.jpg" alt="Calculate time select date">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Destination date field&lt;/strong> - choose the date field within your form which this new date is to be stored. If the &lt;strong>Use business hours?&lt;/strong> checkbox is ticked, you will be prompted to enter the start and end time of your business&amp;rsquo; working day, using the time picker list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-add-time-to-date-destination.jpg" alt="Date rules destination date field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Date calculation settings&lt;/strong> - you can select whether the time calculated:&lt;/p>
-&lt;ul>
-&lt;li>Includes weekends&lt;/li>
-&lt;li>Excludes weekends&lt;/li>
-&lt;li>Excludes weekends and special dates&lt;/li>
-&lt;li>Excludes special dates&lt;/li>
-&lt;/ul>
-&lt;p>Beside the &lt;strong>Count only full hours?&lt;/strong> label (or time unit chosen), if the No radio button is selected, the &lt;strong>Round result hours?&lt;/strong> (or time unit chosen) label will appear to the right. You will be prompted to select either a Yes or No radio button, allowing you to neatly round the chosen time unit to the nearest whole number (if Yes is selected).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Special dates&lt;/strong> - you can also define custom special dates and save them accordingly. Click on &lt;strong>Add special date&lt;/strong> to add in a date. Enter a label for this special date in the left field and a date in the right field. By choosing a title for a new special date, and entering the date into the date field, the date can be saved using the &lt;strong>Save special dates for reuse&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save-special-date-btn.jpg" alt="Date rules save special date button">. To load previously saved dates, click on the &lt;strong>Load special dates&lt;/strong> button &lt;img src="https://docs.kianda.com/images/load-special-date-btn.jpg" alt="Date rules load special date button">. You can delete a saved Special date by clicking on the &lt;strong>Bin/Trash&lt;/strong> button&lt;img src="https://docs.kianda.com/images/binicon.png" alt="bin icon">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-calculate-time-calculations.jpg" alt="Calculate time calculations">&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;li>Select &lt;strong>Check delivery&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Dates &amp;gt; Calculate time&lt;/strong>. Enter &lt;code>Measure the delivery difference&lt;/code> in &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Calculate time between dates&lt;/strong>, set &lt;strong>Time unit&lt;/strong> to &lt;strong>Hours&lt;/strong>. Choose &lt;strong>Purchase request &amp;gt; Needed by&lt;/strong> for &lt;strong>From date&lt;/strong>.&lt;/li>
+&lt;li>For &lt;strong>To date&lt;/strong>, choose &lt;strong>Date field&lt;/strong>. The &lt;strong>Select form field&lt;/strong> box appears.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-calculate-from.jpg" alt="Calculate time shows Hours and From date set to Needed by. Date field is selected and the second field picker is empty.">&lt;/p>
+&lt;p>&lt;em>Complete the empty box on the right with Promised for. Here To date means the end of the interval.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>Select &lt;strong>Promised for&lt;/strong> under &lt;strong>Select form field&lt;/strong>. Under &lt;strong>Destination field&lt;/strong>, select &lt;strong>Hours from deadline&lt;/strong>.&lt;/li>
+&lt;li>Leave &lt;strong>Use business hours?&lt;/strong> clear. Select &lt;strong>Include Weekends&lt;/strong>. Choose &lt;strong>No&lt;/strong> for &lt;strong>Count only full hours?&lt;/strong>, then &lt;strong>No&lt;/strong> for &lt;strong>Round result hours?&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-calculate-options.jpg" alt="Include Weekends is selected. Count only full hours and Round result hours are both set to No.">&lt;/p>
+&lt;p>&lt;em>Choose No on the left to reveal the rounding question on the right.&lt;/em>&lt;/p>
 &lt;ol start="6">
-&lt;li>Finally, clicking on the &lt;strong>OK&lt;/strong> &lt;img src="https://docs.kianda.com/images/ok.png" alt="OK button"> button will save the new rule you have just created and apply it to the chosen field.&lt;/li>
+&lt;li>Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this test. Click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;li>Enter &lt;strong>15 January 2027&lt;/strong> in both fields on the test form. Set &lt;strong>Needed by&lt;/strong> to &lt;strong>14:00&lt;/strong> and &lt;strong>Promised for&lt;/strong> to &lt;strong>15:45&lt;/strong>. Click &lt;strong>Check delivery&lt;/strong> and look for &lt;strong>1.75&lt;/strong> in &lt;strong>Hours from deadline&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;/li>
-&lt;/ol>
+&lt;h3 id="choose-how-to-handle-part-of-an-hour">Choose how to handle part of an hour&lt;/h3>
+&lt;p>Try the same times with each setting. The rounding question appears only when you choose &lt;strong>No&lt;/strong> for full units.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Count only full hours?&lt;/th>
+&lt;th>Round result hours?&lt;/th>
+&lt;th style="text-align:right">Expected hours&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Yes&lt;/td>
+&lt;td>Hidden&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>No&lt;/td>
+&lt;td>Yes&lt;/td>
+&lt;td style="text-align:right">2&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>No&lt;/td>
+&lt;td>No&lt;/td>
+&lt;td style="text-align:right">1.75&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For the same example, change &lt;strong>Time unit&lt;/strong> to &lt;strong>Minutes&lt;/strong> and check for &lt;strong>105&lt;/strong>. Rename the destination to show the new unit. You can also choose &lt;strong>Days&lt;/strong>, &lt;strong>Weeks&lt;/strong>, &lt;strong>Months&lt;/strong> or &lt;strong>Years&lt;/strong>.&lt;/p>
+&lt;h3 id="check-the-direction-of-the-calculation">Check the direction of the calculation&lt;/h3>
+&lt;p>The interval runs from &lt;strong>From date&lt;/strong> to &lt;strong>To date&lt;/strong>. With both fields set to 14:00 on the same date, expect zero. If the result has an unexpected minus sign, check which date comes first.&lt;/p>
+&lt;p>For a changing reference point, choose &lt;strong>Now()&lt;/strong> for the time the rule runs or &lt;strong>Today()&lt;/strong> for midnight at the start of that day. With a future deadline in &lt;strong>From date&lt;/strong> and &lt;strong>Now()&lt;/strong> as the end, the result can be negative. A button calculates a value when clicked. Click again to refresh it.&lt;/p>
+&lt;h3 id="count-only-the-time-you-need">Count only the time you need&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Date calculation settings&lt;/th>
+&lt;th>Time to count&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Include Weekends&lt;/strong>&lt;/td>
+&lt;td>All days&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Exclude Weekends&lt;/strong>&lt;/td>
+&lt;td>Weekdays&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Exclude Weekends and Special dates&lt;/strong>&lt;/td>
+&lt;td>Weekdays except listed closures&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Weekends only&lt;/strong>&lt;/td>
+&lt;td>Only the weekend portion of the interval&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>To omit a closure, choose &lt;strong>Exclude Weekends and Special dates&lt;/strong> and use &lt;strong>Add special date&lt;/strong>. Enter the label and date or use &lt;strong>Load special dates&lt;/strong> to reuse a list. See the &lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/#allow-for-a-warehouse-closure">warehouse closure example&lt;/a> for the controls.&lt;/p>
+&lt;p>For working hours, select &lt;strong>Use business hours?&lt;/strong> and enter the start and end of the working day. Test a known interval within that window, then one that extends beyond it.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Check delivery&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the field order, unit and rounding settings.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Multiple &lt;strong>Special dates&lt;/strong> can be loaded at once to allow you to select a number of specific dates to exclude from the rule.&lt;/p>
+&lt;p>If the result is 1 or 2 when you expect 1.75, check both rule settings and the Number field’s decimal places. If you see zero, check that the two Date fields include times.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other date rules go to &lt;a href="https://docs.kianda.com/platform/rules/dates/">Dates&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Compare dates</title><link>https://docs.kianda.com/platform/rules/dates/compare-dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/compare-dates/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Flag late deliveries&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/">choose another Date rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Compare dates</title><link>https://docs.kianda.com/platform/rules/dates/compare-dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/compare-dates/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Compare dates&lt;/strong> rule is utilised to compare two date fields. Depending on the selected comparison function, the result of this rule will be saved as a boolean value (true/false) in another Kianda form field.&lt;/p>
-&lt;p>In the below example, the Compare dates rule is applied to a date field input in a form. If the date entered is after a set deadline, the field &lt;strong>Status - After Deadline?&lt;/strong> in this process is set to Yes. You could use this to ensure that process instances must be completed before an upcoming deadline.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-compare-date-screen.jpg" alt="Date rules">&lt;/p>
+&lt;p>A delivery is late only if the supplier promises it &lt;strong>after&lt;/strong> the deadline. Use &lt;strong>Compare dates&lt;/strong> to write &lt;strong>Late&lt;/strong> or &lt;strong>On time&lt;/strong> into a field. For a 14:00 deadline, a promise of 14:00 is on time. A promise of 14:01 is late.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/delivery-deadline.gif">
+&lt;img src="https://docs.kianda.com/images/delivery-deadline-still.png" alt="Is after date returns false for 13:59 and 14:00 against a 14:00 deadline. It returns true for 14:01." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated test. The question is whether the supplier’s time is later than the buyer’s deadline.&lt;/em> &lt;a href="https://docs.kianda.com/images/delivery-deadline.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/delivery-deadline-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>The Compare dates rule should be used when a user wishes to compare two different dates. For example, creating a submission deadline function that disallows form submissions after a specified date.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Compare dates&lt;/strong> for a status that the buyer can see or a later rule can use in a &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">condition&lt;/a>. Use &lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Calculate time&lt;/a> to show how many hours separate the dates.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>A status alone cannot stop submission.&lt;/strong> To block a late delivery, enable &lt;strong>Perform validation&lt;/strong> on the submission button and use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/#how-validation-affects-rule-execution">Validate input&lt;/a> to check the dates directly. Validation runs before ordinary rules. A comparison on that same button would update the status too late for the check.&lt;/p>
+&lt;/blockquote>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using this rule, you need to have &lt;strong>created one or more forms, complete with control fields&lt;/strong>. For example, you must have a created field in your form that the Compare dates rule can be applied to. See &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a> for more information on using date fields.&lt;/p>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, &lt;a href="https://docs.kianda.com/platform/rules/dates/#set-up-the-delivery-example">prepare Check delivery, Needed by and Promised for&lt;/a>. Use &lt;strong>Date and time&lt;/strong> on both dates. Add a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> named &lt;strong>Delivery status&lt;/strong>. Leave it empty so the first result is easy to spot.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="flag-a-late-delivery">Flag a late delivery&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Dates&lt;/strong> &amp;gt; &lt;strong>Compare dates&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-select-compare-dates.jpg" alt="Selecting Compare dates">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Compare dates&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-compare-dates-screen-conditions.jpg" alt="Compare dates screen conditions">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action &amp;gt; Compare dates&lt;/strong>, create one or more actions for the rule by filling out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Date to compare&lt;/strong> - choose a date field from the drop-down list to serve as the date you would like to compare. This date will be placed &lt;em>before&lt;/em> the comparison function.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Compare to date&lt;/strong> - choose a date field from the drop-down list to serve as the date you would like to compare to the initially selected date (Date to compare). This date will be placed &lt;em>after&lt;/em> the comparison function.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Compare function&lt;/strong> - Choose from the radio buttons:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Is between dates - checking this button displays a new field &lt;strong>Compare from date&lt;/strong>, where you must select a start date field from the drop-down list, as well as choosing a Compare to date from the other drop-down list (end date). This function returns true or false if the Date to compare falls within the start and end dates selected.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-compare-date-between.jpg" alt="Between dates function">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Is before date - checking this button determines if the selected date for the Date to compare field falls &lt;em>before&lt;/em> the selected date for the Compare to date field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Is after date - checking this button determines if the selected date for the Date to compare field falls &lt;em>after&lt;/em> the selected date for the Compare to date field.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action &amp;gt; Result&lt;/strong>:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Destination field&lt;/strong> - choose the field within your Kianda form where you would like to store the resulting boolean value of the comparison function. As can be seen in the below example, you can utilise the result as a status checker using a destination text field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Value when true&lt;/strong> - if the result of the comparison function is &lt;em>true&lt;/em>, enter what string of text you would like to return to your form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Value when false&lt;/strong> - if the result of the comparison function is &lt;em>false&lt;/em>, enter what string of text you would like to return to your form.&lt;/p>
-&lt;p>The resulting value can be used in a Kianda &lt;strong>Condition&lt;/strong> to control other parameters. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-compare-date-result.jpg" alt="Compare dates result">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Finally, clicking on the &lt;strong>OK&lt;/strong> &lt;img src="https://docs.kianda.com/images/ok.png" alt="OK button"> button will save the new rule you have just created and apply it to the chosen field.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Check delivery&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Dates &amp;gt; Compare dates&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Check the delivery promise&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Date to compare&lt;/strong>, select &lt;strong>Promised for&lt;/strong>. Under &lt;strong>Compare function&lt;/strong>, select &lt;strong>Is after date&lt;/strong>. Set &lt;strong>Compare to date&lt;/strong> to &lt;strong>Needed by&lt;/strong>.&lt;/li>
+&lt;li>Read the test aloud. &lt;strong>Is Promised for after Needed by?&lt;/strong> If the question is backwards, swap the fields.&lt;/li>
+&lt;li>Under &lt;strong>Result&lt;/strong>, select &lt;strong>Delivery status&lt;/strong> as the &lt;strong>Destination field&lt;/strong>. Replace the initial &lt;strong>Yes&lt;/strong> and &lt;strong>No&lt;/strong> with &lt;code>Late&lt;/code> for &lt;strong>Value when true&lt;/strong> and &lt;code>On time&lt;/code> for &lt;strong>Value when false&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-compare-labels.jpg" alt="Value when true contains Late and Value when false contains On time.">&lt;/p>
+&lt;p>&lt;em>The comparison is true or false. The text box receives the label you entered for that outcome.&lt;/em>&lt;/p>
+&lt;ol start="5">
+&lt;li>Leave &lt;strong>Edit conditions&lt;/strong> empty for this test. Click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;/ol>
+&lt;h3 id="test-the-deadline">Test the deadline&lt;/h3>
+&lt;p>On the test form, enter &lt;strong>15 January 2027 at 14:00&lt;/strong> for &lt;strong>Needed by&lt;/strong>. Set &lt;strong>Promised for&lt;/strong> to the same date. Try each time below on the same form, clicking &lt;strong>Check delivery&lt;/strong> after each change.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Promised for&lt;/th>
+&lt;th>Is after date&lt;/th>
+&lt;th>Delivery status&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>15:45&lt;/td>
+&lt;td>True&lt;/td>
+&lt;td>Late&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>14:00&lt;/td>
+&lt;td>False&lt;/td>
+&lt;td>On time&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>13:59&lt;/td>
+&lt;td>False&lt;/td>
+&lt;td>On time&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>14:01&lt;/td>
+&lt;td>True&lt;/td>
+&lt;td>Late&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>A later rule checking &lt;strong>Delivery status&lt;/strong> should test for the text &lt;code>Late&lt;/code>. Put that rule &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#what-runs-first">after the comparison&lt;/a>. If the result stays the same, check that both dates include the time and that the comparison ran again.&lt;/p>
+&lt;h3 id="check-a-delivery-window">Check a delivery window&lt;/h3>
+&lt;p>Choose &lt;strong>Is before date&lt;/strong> if you only need to detect a promise earlier than a single cutoff. To check a window, use a separate test or change the same rule. Add a third Date field called &lt;strong>Window opens&lt;/strong>. Choose &lt;strong>Date and time&lt;/strong>.&lt;/p>
+&lt;p>Select &lt;strong>Is between dates&lt;/strong>. This reveals &lt;strong>Compare from date&lt;/strong> alongside &lt;strong>Compare to date&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-compare-range.jpg" alt="Is between dates is selected. Compare from date appears to the left of Compare to date, which holds Needed by.">&lt;/p>
+&lt;p>&lt;em>Keep Needed by as the end. Fill the two empty pickers with the promised delivery and the opening time.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Field&lt;/th>
+&lt;th>Test value on 15 January 2027&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Date to compare&lt;/strong>&lt;/td>
+&lt;td>Promised for&lt;/td>
+&lt;td>11:00&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Compare from date&lt;/strong>&lt;/td>
+&lt;td>Window opens&lt;/td>
+&lt;td>09:00&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Compare to date&lt;/strong>&lt;/td>
+&lt;td>Needed by&lt;/td>
+&lt;td>14:00&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Change the true and false labels to &lt;code>Inside window&lt;/code> and &lt;code>Outside window&lt;/code>. An early delivery can be outside the window even though it meets the deadline. Select &lt;strong>OK&lt;/strong>, save the test design and run the check again.&lt;/p>
+&lt;p>&lt;strong>Is between dates&lt;/strong> includes both the start and the end. On 15 January, change &lt;strong>Promised for&lt;/strong> and click &lt;strong>Check delivery&lt;/strong> after each change.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Promised for&lt;/th>
+&lt;th>Delivery status&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>08:59&lt;/td>
+&lt;td>Outside window&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>09:00, 11:00 or 14:00&lt;/td>
+&lt;td>Inside window&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>14:01&lt;/td>
+&lt;td>Outside window&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="check-the-time-on-the-end-date">Check the time on the end date&lt;/h3>
+&lt;p>A date entered without a time starts at &lt;strong>midnight (00:00)&lt;/strong>. If all three fields use &lt;strong>Date only&lt;/strong>, a range from 1 to 10 January includes both 1 and 10 January.&lt;/p>
+&lt;p>If &lt;strong>Promised for&lt;/strong> includes a time and &lt;strong>Needed by&lt;/strong> is 10 January at 00:00, a delivery at &lt;strong>00:00&lt;/strong> on 10 January falls inside the window. A delivery at &lt;strong>00:01&lt;/strong> that morning falls outside. To accept deliveries until 17:00, choose &lt;strong>Date and time&lt;/strong> for &lt;strong>Needed by&lt;/strong> and set it to &lt;strong>10 January at 17:00&lt;/strong>.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Check delivery&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the comparison and both result labels.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>Selecting the &lt;strong>Compare to date&lt;/strong> function displays an additional field where you can select two different dates, and determine if your Date to compare is within.&lt;/p>
-&lt;p>The resulting boolean value can be used within other Kianda &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
+&lt;p>Use &lt;strong>Edit conditions&lt;/strong> to check that the inputs are populated before assigning a status. If users can clear a date, decide how to clear any earlier status so an incomplete request cannot appear to be on time.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other date rules go to &lt;a href="https://docs.kianda.com/platform/rules/dates/">Dates&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Format date</title><link>https://docs.kianda.com/platform/rules/dates/format-date/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/format-date/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/dates/format-date/">Format the deadline for the supplier&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/">choose another Date rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Format date</title><link>https://docs.kianda.com/platform/rules/dates/format-date/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/format-date/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Format date&lt;/strong> rule is used to reformat a selected date field within your Kianda form, and send it to a destination field. You can choose from a range of date formats where month or day leads, and time is also included, see step 5 in &lt;a href="#how-to-get-started">How to get started&lt;/a>.&lt;/p>
-&lt;p>In the below example, the Format date rule is applied to a selected field from the drop-down list and is formatted to the &lt;em>MM/DD/YYYY&lt;/em> format. The resulting formatted date is then displayed in the &lt;strong>Formatted Date&lt;/strong> field that is selected under &lt;strong>Select a destination field for the formatted date&lt;/strong>. You can utilise this rule to format the entered date so that it matches various national date formatting standards. The default formatting for Kianda dates are &lt;em>DD/MM/YYYY&lt;/em>, so in the below example an entered date of &lt;em>23/08/2022&lt;/em> would become &lt;em>08/23/2022&lt;/em>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-format-date-screen.jpg" alt="Format date screen">&lt;/p>
+&lt;p>A buyer needs the order on &lt;strong>15 January 2027&lt;/strong>. The supplier expects &lt;strong>01/15/2027&lt;/strong> on the purchase document. Use &lt;strong>Format date&lt;/strong> to write that text to a separate field. Keep the original Date field for comparisons and calculations.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-patterns.svg" alt="15 January 2027 written as 15/01/2027 with DD first and 01/15/2027 with MM first. The year stays last.">&lt;/p>
+&lt;p>&lt;em>Illustrated example. Choosing a day above 12 makes it easy to see which number is the month.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>The format date rule should be used when you wish to amend the formatting of a date field within Kianda. For example, you receive a date from a data source in one format and wish to present it in the form in another format.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Format date&lt;/strong> for a label in a message, document or report. To let the buyer enter a time alongside the date, change &lt;strong>Display format&lt;/strong> on the &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a> itself. If a data source gives you text, check how the source maps to a Date field before formatting it.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using this rule, you need to have &lt;strong>created one or more forms, complete with control fields&lt;/strong>. For example, you must have a created field in your form that the Format date rule can be applied to. See &lt;a href="https://docs.kianda.com/platform/controls/input/date/">Date control&lt;/a> for more information on using date fields.&lt;/p>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, &lt;a href="https://docs.kianda.com/platform/rules/dates/#set-up-the-delivery-example">prepare Check delivery and Needed by&lt;/a>. On &lt;strong>Purchase request&lt;/strong>, add a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> called &lt;strong>Delivery label&lt;/strong>. You only need one source date.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="write-the-date-month-first">Write the date month first&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Dates&lt;/strong> &amp;gt; &lt;strong>Format date&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-select-format-date.jpg" alt="Select format date">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Format date&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-format-date-screen-conditions.jpg" alt="Format date screen conditions">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong>, create one or more actions for the rule by filling out the following:&lt;/p>
+&lt;li>Select &lt;strong>Check delivery&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Dates &amp;gt; Format date&lt;/strong>. Enter &lt;code>Create the supplier date label&lt;/code> in &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Select a date field&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Needed by&lt;/strong>.&lt;/li>
+&lt;li>Open the arrow beside &lt;strong>Define a format or select a predefined value&lt;/strong>. Choose &lt;code>MM/DD/YYYY&lt;/code>. You can also type a pattern in the box.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-format-source.jpg" alt="Needed by is the selected source. The format box to its right contains MM/DD/YYYY.">&lt;/p>
+&lt;p>&lt;em>Check the pattern in the box before selecting the destination below it.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>Choose &lt;strong>Delivery label&lt;/strong> as the destination for the formatted date. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this test. Click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;li>On the test form, enter &lt;strong>15 January 2027 at 14:00&lt;/strong> in &lt;strong>Needed by&lt;/strong> and click &lt;strong>Check delivery&lt;/strong>. Expect &lt;code>01/15/2027&lt;/code> in &lt;strong>Delivery label&lt;/strong>. The original &lt;strong>Needed by&lt;/strong> field should still contain the time.&lt;/li>
+&lt;/ol>
+&lt;h3 id="choose-a-preset">Choose a preset&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/delivery-format-presets.jpg" alt="The format picker lists six day-first patterns, three with a time, and one month-first pattern.">&lt;/p>
+&lt;p>&lt;em>All seven examples use the same deadline. The seconds are zero.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Pattern&lt;/th>
+&lt;th>Delivery label&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>DD/MM/YYYY&lt;/code>&lt;/td>
+&lt;td>&lt;code>15/01/2027&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DD-MM-YYYY&lt;/code>&lt;/td>
+&lt;td>&lt;code>15-01-2027&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DD.MM.YYYY&lt;/code>&lt;/td>
+&lt;td>&lt;code>15.01.2027&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DD/MM/YYYY HH:mm:ss&lt;/code>&lt;/td>
+&lt;td>&lt;code>15/01/2027 14:00:00&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DD-MM-YYYY HH:mm:ss&lt;/code>&lt;/td>
+&lt;td>&lt;code>15-01-2027 14:00:00&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DD.MM.YYYY HH:mm:ss&lt;/code>&lt;/td>
+&lt;td>&lt;code>15.01.2027 14:00:00&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>MM/DD/YYYY&lt;/code>&lt;/td>
+&lt;td>&lt;code>01/15/2027&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="check-a-label-that-includes-the-time">Check a label that includes the time&lt;/h3>
+&lt;p>Use &lt;code>DD/MM/YYYY HH:mm:ss&lt;/code> and try &lt;strong>15 January 2027 at 14:35&lt;/strong>. The expected label is &lt;code>15/01/2027 14:35:00&lt;/code>. Uppercase &lt;code>MM&lt;/code> gives the month, &lt;code>01&lt;/code>. Lowercase &lt;code>mm&lt;/code> gives the minutes, &lt;code>35&lt;/code>.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select a date field&lt;/strong> - choose a date field from the drop-down list you would like to be formatted. The help button &lt;img src="https://docs.kianda.com/images/help.png" alt="help button">provides you with additional support.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Define a format or select a predefined value&lt;/strong> - choose from the drop-down list the type of date formatting you would like to change your date to:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-rules-different-date-formats.jpg" alt="date formats">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Select a destination field for the formatted date&lt;/strong> - choose a date field from the drop-down list where you would like to store the new formatted date.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>The label is out of date.&lt;/strong> Run the rule again after changing the source. If a document uses the label, &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#what-runs-first">run Format date before the document rule&lt;/a>.&lt;/li>
+&lt;li>&lt;strong>The time is missing.&lt;/strong> Check that the source uses &lt;strong>Date and time&lt;/strong> and the pattern includes the time.&lt;/li>
+&lt;li>&lt;strong>The day changed.&lt;/strong> Check the source date, time and &lt;a href="https://docs.kianda.com/platform/controls/input/date/#set-up-a-timed-review">time zone settings&lt;/a> before changing the pattern.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Finally, clicking on the &lt;strong>OK&lt;/strong> &lt;img src="https://docs.kianda.com/images/ok.png" alt="OK button"> button will save the new rule you have just created and apply it to the chosen field.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Check delivery&lt;/strong> and open &lt;strong>Rules&lt;/strong>. Select the rule name to edit it, use the switch to disable it, the copy icon to duplicate it or the bin to delete it. If you need a second format, give the copy its own destination.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>This rule can be utilised to format a date to various national date formatting standards.&lt;/p>
+&lt;p>Try a second value such as 5 April 2027. With the month-first pattern, check for &lt;code>04/05/2027&lt;/code>. Ask the recipient which date they read. A day and month below 13 can be read in either order.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other date rules go to &lt;a href="https://docs.kianda.com/platform/rules/dates/">Dates&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>Use the original &lt;strong>Needed by&lt;/strong> field to &lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">compare delivery dates&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/">set a follow-up date&lt;/a>.&lt;/p></description></item></channel></rss>

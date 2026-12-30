@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Date rules | Kianda low-code platform for business process automation</title><meta name=description content="Date rules is a category of rules that allows for the calculation, manipulation and general formatting of times and dates. Date rules can be utilised …">
+<title>Date rules | Kianda low-code platform for business process automation</title><meta name=description content="A supplier promises delivery at 15:45 on Friday 15 January 2027. The buyer needs the order by 14:00 that day. Choose a rule by what you want to put on …">
 <meta property="og:title" content="Date rules">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4b1bb6fd9f77810b5696c36fbd650b85.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.465465be9d46a85f760435165165458b.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4b1bb6fd9f77810b5696c36fbd650b85.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.465465be9d46a85f760435165165458b.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -715,7 +715,7 @@
 <ul>
 <li><a href=#getting-started-with-date-rules>Getting started with Date rules</a>
 <ul>
-<li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#set-up-the-delivery-example>Set up the delivery example</a></li><li><a href=#decide-when-to-update-the-result>Decide when to update the result</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -726,12 +726,22 @@
 <a href=https://docs.kianda.com/platform/rules/dates/>Date rules</a>
 </li></ol></nav><div class=td-content>
 <h1>Date rules</h1><header class=article-meta>
-</header><p><strong>Date</strong> rules is a category of <a href=/platform/rules/>rules</a> that allows for the calculation, manipulation and general formatting of times and dates. Date rules can be utilised to set the time of a scheduled task, determine which process user submitted an instance first, and format dates that are inputted in date fields. To learn more about dates, see <a href=/platform/controls/input/date/>Date control</a>.</p><p>Below is an example of a date rule in operation; a <strong>Compare date</strong> rule is applied to a date field input in a form. If the date entered is after a set deadline, the field <strong>Status - After Deadline?</strong> in this process is set to Yes. You could use this to ensure that process instances must be completed before an upcoming deadline.</p><p><img src=/images/date-rules-compare-date-screen.jpg alt="Date rules"></p><h2 id=getting-started-with-date-rules>Getting started with Date rules</h2><p>If you go to <strong>Administration</strong> > <strong>Designer</strong> and click on a process or create a new process, then click on <strong>Add a rule</strong>, the <strong>Date</strong> rules are found in the left-hand pane when you click on <strong>Dates</strong>.</p><p><img src=/images/date-rules-all.jpg alt="Date rules"></p><p>There are four types of <strong>Date</strong> rules as follows:</p><ul>
-<li>
-<p><strong>Add time to date</strong> - this rule allows the addition of time to a date which can be based on a chosen be parameter such as starting from now, today or another specified value. This can used in conjunction with the <a href=/platform/rules/workflow/schedule-a-rule/>Schedule a rule</a> rule to schedule reminders for certain process instances.</p></li><li>
-<p><strong>Calculate time</strong> - this rule calculates the number of time units between two dates, or between now/today and a given date.</p></li><li>
-<p><strong>Compare dates</strong> - this rule allows the comparison of date fields to know if one date is for example, between dates, before or after a given date. The rule could be used to ensure that process instances must be completed before an upcoming deadline.</p></li><li>
-<p><strong>Format date</strong> - this rule applies custom formatting to input date fields so you can choose the format of the date (for example, parsing the date format MM/DD/YY to DD/MM/YY).</p></li></ul><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>We have briefly introduced the four types of Date rules. To read more about each of the rule types go to the links below:</p><div class=section-index>
+</header><p>A supplier promises delivery at <strong>15:45</strong> on Friday 15 January 2027. The buyer needs the order by <strong>14:00</strong> that day. Choose a <a href=/platform/rules/>rule</a> by what you want to put on the purchase request.</p><table>
+<thead>
+<tr>
+<th>What the buyer needs</th><th>Choose</th><th>Result in this example</th></tr></thead><tbody>
+<tr>
+<td>A follow-up date two working days after the deadline</td><td><a href=/platform/rules/dates/add-time-to-date/>Add time to date</a></td><td>Tuesday 19 January, skipping the weekend</td></tr><tr>
+<td>The difference between the two times</td><td><a href=/platform/rules/dates/calculate-time/>Calculate time</a></td><td>1.75 hours</td></tr><tr>
+<td>A status for the purchase request</td><td><a href=/platform/rules/dates/compare-dates/>Compare dates</a></td><td>Late</td></tr><tr>
+<td>The deadline written month first</td><td><a href=/platform/rules/dates/format-date/>Format date</a></td><td><code>01/15/2027</code></td></tr></tbody></table><h2 id=getting-started-with-date-rules>Getting started with Date rules</h2><p>In <strong>Administration > Designer</strong>, select the button, field, form or process that should run the rule. Open <strong>Add a rule > Dates</strong>.</p><p><img src=/images/delivery-dates.jpg alt="The Dates menu lists Add time to date, Calculate time, Compare dates and Format date."></p><p><em>Each rule answers a different question. You can try any one of them on its own.</em></p><h3 id=set-up-the-delivery-example>Set up the delivery example</h3><p>Open an isolated test process with <strong>Administrator</strong> or <strong>Design business process</strong> access. On the <strong>Purchase request</strong> form, choose <strong>Controls > Actions > <a href=/platform/controls/actions/button/>Button</a></strong>. Name it <strong>Check delivery</strong>. Use a button with no submission, save or notification rules.</p><p>Add the inputs you need under <strong>Controls > Input > Date</strong>. Choose <strong>Date and time</strong> as the <strong>Display format</strong> and use the same time zone for both. See <a href=/platform/controls/input/date/#set-up-a-timed-review>Date control</a> for the time settings.</p><table>
+<thead>
+<tr>
+<th>Field</th><th>Value to enter on the test form</th></tr></thead><tbody>
+<tr>
+<td><strong>Needed by</strong></td><td>15 January 2027 at 14:00</td></tr><tr>
+<td><strong>Promised for</strong></td><td>15 January 2027 at 15:45</td></tr></tbody></table><p><strong>Add time to date</strong> and <strong>Format date</strong> only need <strong>Needed by</strong>. <strong>Calculate time</strong> and <strong>Compare dates</strong> use both inputs. Each guide shows which output field to add. If you try all four rules on one button, give each rule its own destination.</p><h3 id=decide-when-to-update-the-result>Decide when to update the result</h3><ul>
+<li><strong>Button.</strong> Click <strong>Check delivery</strong> after entering the dates. Click it again after changing either value.</li><li><strong>Field.</strong> To update as the buyer edits a date, attach the rule to the field that changes. For a comparison, consider both inputs and use <a href=/platform/rules/general/conditions/>conditions</a> to wait until both have values.</li><li><strong>Form or process.</strong> Use a <a href=/platform/rules/general/multiple-rules/#what-runs-first>form rule for a calculation on submission</a> or a process rule to refresh on load. Check that the input dates are available when the rule runs.</li></ul><p>Before testing, check the <a href=/platform/rules/general/multiple-rules/#prevent-infinite-loops>rules on each destination</a>. A field change can trigger more rules. Kianda does not prevent an infinite loop if a later rule writes back to the original input. Break that cycle in Designer first.</p><p>To <strong>block</strong> a late submission, use <a href=/platform/rules/form-actions/validate-input/>Validate input</a> with a condition on the dates. Validation runs before ordinary button rules, so it cannot use a status that the same click has yet to calculate.</p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Start with <a href=/platform/rules/dates/compare-dates/>Compare dates</a> to show the status or <a href=/platform/rules/dates/calculate-time/>Calculate time</a> to show the difference. To plan the follow-up, <a href=/platform/rules/dates/add-time-to-date/>calculate the date</a> and <a href=/platform/rules/dates/format-date/>format it for a message</a>.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>
