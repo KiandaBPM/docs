@@ -1,45 +1,78 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Troubleshooting</title><link>https://docs.kianda.com/troubleshooting/</link><description>Recent content in Troubleshooting on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/troubleshooting/index.xml" rel="self" type="application/rss+xml"/><item><title>Troubleshooting: Version history and auditing</title><link>https://docs.kianda.com/troubleshooting/version-history-and-auditing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/version-history-and-auditing/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>As an &lt;strong>administrator&lt;/strong> you can test &lt;strong>process designs&lt;/strong> using the &lt;a href="https://docs.kianda.com/platform/application-designer/designer/previewer/">Previewer&lt;/a> and &lt;strong>roll-back to earlier versions&lt;/strong> using the steps in &lt;a href="https://docs.kianda.com/platform/application-designer/designer/version-history/">Version history&lt;/a> page. In addition to managing process design version history, as an administrator you can manage process instance history using the &lt;strong>Process history&lt;/strong> feature. This will allow administrators to view when data has been saved for a particular record, who has saved the data and the changes made going from one version of the record to another.&lt;/p>
+&lt;p>A buyer asks why a purchase now shows &lt;strong>14 days&lt;/strong> for payment when the original quote said &lt;strong>30 days&lt;/strong>. Start with &lt;strong>Process history&lt;/strong> on the saved request. It shows who saved each version and which values changed. If the question is when a designer added the payment terms field, open the design’s &lt;strong>Version history&lt;/strong> instead.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/audit-design-or-request.svg" alt="Designer version history shows fields added to a design. Process history shows fields modified on one saved request.">&lt;/p>
 &lt;h2 id="prerequisites">Prerequisites&lt;/h2>
-&lt;p>Before getting started, consider a particular process that requires investigation, using the name of the process design found in the &lt;a href="https://docs.kianda.com/platform/application-designer/">Process designer&lt;/a> page, for example Asset Request is a chosen process design as shown in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-design-example.jpg" alt="Process design example">&lt;/p>
-&lt;p>Then check the records or instances of the process design by going to or creating a dashboard page and viewing a &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a> widget that is linked to that process design. For example in the image below there are six process instances for the Asset Request design. We can investigate one of these in the steps below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-of-instances-example.jpg" alt="List of process instances for Asset Request process design">&lt;/p>
+&lt;p>For a record investigation, use an &lt;strong>Administrator&lt;/strong> account with access to the relevant dashboard, list and record. Have the process name, record ID and approximate time of the change to hand. If the record is missing, check the &lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a> filters and &lt;a href="https://docs.kianda.com/security/process-level-security/#dashboard-security">dashboard security&lt;/a>.&lt;/p>
+&lt;p>For a design change, you need access to the process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. The design and its records have independent version numbers.&lt;/p>
+&lt;h3 id="check-a-design-change">Check a design change&lt;/h3>
+&lt;p>Open the process in &lt;strong>Designer&lt;/strong> and select its version number (&lt;strong>View design version history&lt;/strong>). Open the relevant version and read its change summary. Check whether you are looking at a draft or a published version before drawing conclusions about what users saw.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/audit-design-changes.jpg" alt="The design change summary for version 11.6 lists Review preview under Fields added.">&lt;/p>
+&lt;p>&lt;em>Design version 11.6 added Review preview. This tells you when the control appeared in the design. To check a value entered on a particular request, open the record.&lt;/em>&lt;/p>
+&lt;p>For details of drafts and publication, see &lt;a href="https://docs.kianda.com/platform/designer/#version-history">Designer version history&lt;/a>.&lt;/p>
 &lt;h2 id="process-instance-version-history">Process instance version history&lt;/h2>
-&lt;p>&lt;strong>Process instances&lt;/strong> can be accessed from a &lt;strong>list widget&lt;/strong> in a dashboard page linked to the process design. Access to the dashboard and list widget can be set using security settings, see &lt;a href="https://docs.kianda.com/security/process-level-security/#dashboard-security">Dashboard security&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/chosen-instance-example.jpg" alt="Example of a chosen process instance">&lt;/p>
-&lt;p>For example by clicking on a process ID like &amp;lsquo;asset-request-3&amp;rsquo; as seen in the list widget above, we can then see the actual record/process instance held in the system. In the Asset Request example below, all forms have had data submitted, including the last form in the process, the Order form.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/accessing-process-history.jpg" alt="Accessing process history within a record">&lt;/p>
-&lt;p>&lt;strong>Administrators&lt;/strong> have access to the process instance history feature highlighted above, to manage process instance versions. By clicking on the &lt;strong>process history&lt;/strong> button, the &lt;strong>Process history and Rule diagnostics view&lt;/strong> opens. Manage the history of the record/instance by following the steps below:&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>Process history&lt;/strong> tab.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-history-tab.jpg" alt="Process history view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>View all versions of the process instance in the Process history view. Here you can see the number of the version, the date the version was created, who modified the version and you can restore to that version by clicking on the &lt;strong>Restore&lt;/strong> button &lt;img src="https://docs.kianda.com/images/restore.png" alt="Restore button">. To see the details of a version click on the hyperlinked &lt;strong>Modified date&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-version-eg.jpg" alt="Process history version example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Within the Version page you can see which &lt;strong>forms and fields&lt;/strong> were &lt;strong>modified&lt;/strong>/updated and which &lt;strong>rules were executed&lt;/strong>.&lt;/p>
-&lt;p>For example in the version below, you can see &lt;strong>system generated anonymous links&lt;/strong> such as that stored in in the field &amp;lsquo;Anonymous Order form Link&amp;rsquo; which can be useful to retrieve and test.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-history-details.jpg" alt="Process instance history details">&lt;/p>
-&lt;p>You can also see &lt;strong>changes&lt;/strong> in values, for example by default the Approval Status field in Kianda Designer is set to &amp;lsquo;False&amp;rsquo;, but when a user choose a Management Decision value of &amp;lsquo;Yes&amp;rsquo;, a Set form field rule will execute a rule to set a value in the field to &amp;lsquo;True&amp;rsquo;. This rule can be seen when the process design is viewed.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/set-form-field-eg.jpg" alt="Set form field rule example">&lt;/p>
-&lt;p>A good knowledge of the process design as seen in Kianda &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a> is necessary to support troubleshooting changes in process instances.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Back&lt;/strong> button &lt;img src="https://docs.kianda.com/images/back-process-history.jpg" alt="Back button"> or &lt;strong>Close&lt;/strong> to return to the list of process instance versions.&lt;/p>
-&lt;/li>
+&lt;li>On the dashboard, open the process list. Select the &lt;strong>record ID&lt;/strong> and check it against the request you are investigating.&lt;/li>
+&lt;li>Select &lt;strong>Process history&lt;/strong> &lt;img src="https://docs.kianda.com/images/process-history-button.jpg" alt="Process history icon"> near the top right of the record. Select the &lt;strong>Process history&lt;/strong> tab beside &lt;strong>Rule diagnostics&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;strong>Modified&lt;/strong> and &lt;strong>Modified by&lt;/strong> to narrow down when the change was saved and by whom. If two versions have the same displayed time, check both.&lt;/li>
+&lt;li>Select the number in the &lt;strong>Version&lt;/strong> column, for example &lt;strong>3.0&lt;/strong>, to open &lt;strong>View changes for version 3.0&lt;/strong>. Leave &lt;strong>Restore&lt;/strong> alone while investigating.&lt;/li>
+&lt;li>Read the change summary. Choose &lt;strong>Back to version history&lt;/strong> to inspect another version. Select &lt;strong>Close&lt;/strong> when finished.&lt;/li>
 &lt;/ol>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Version history and auditing&lt;/strong>, find out more about other troubleshooting features:&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/audit-select-version.jpg" alt="Version buttons 3.0, 2.0 and 1.0 appear to the left of the Modified dates. Versions 2.0 and 1.0 share the same displayed minute.">&lt;/p>
+&lt;p>&lt;em>Open the version number. The date helps you find the right row.&lt;/em>&lt;/p>
+&lt;h3 id="trace-a-returned-purchase">Trace a returned purchase&lt;/h3>
+&lt;p>This example uses one saved purchase that went back for a revised quote. Start with the latest version and work backwards until you find the first change.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Record version&lt;/th>
+&lt;th style="text-align:left">What happened&lt;/th>
+&lt;th style="text-align:left">Where the request went&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>1.0&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">The requester submitted EUR 975.00 for Alder Office Demo.&lt;/td>
+&lt;td style="text-align:left">Purchase approval for Procurement&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>2.0&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">The reviewer chose &lt;strong>Changes requested&lt;/strong>.&lt;/td>
+&lt;td style="text-align:left">Back to Purchase request&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>3.0&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">The requester selected Birch AV Demo and resubmitted for EUR 1,025.00.&lt;/td>
+&lt;td style="text-align:left">Purchase approval for Finance&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/audit-versions-example.gif">
+&lt;img src="https://docs.kianda.com/images/audit-versions-example-still.png" alt="The saved purchase moves to Purchase approval, returns to Purchase request, then goes back to Purchase approval." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Captured status changes for the three saved versions. The amounts and routing belong to this example.&lt;/em> &lt;a href="https://docs.kianda.com/images/audit-versions-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/audit-versions-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="read-the-change-summary">Read the change summary&lt;/h3>
+&lt;p>&lt;strong>Process status&lt;/strong> shows the current value for the selected version and the old value. In version 3.0, the request moved from &lt;strong>Purchase request&lt;/strong> to &lt;strong>Purchase approval&lt;/strong>. &lt;strong>Forms modified&lt;/strong> shows that the first form completed and the approval form started.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/audit-status-change.jpg" alt="Version 3.0 has Purchase approval as the current status and Purchase request as the old status. Forms modified shows completion and start times.">&lt;/p>
+&lt;p>&lt;strong>Fields modified&lt;/strong> shows the new value first and &lt;strong>Old value&lt;/strong> underneath. Read the related fields together.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/diagnostics-supplier-changes.jpg" alt="The supplier changes from Alder to Birch, the cost from 975 to 1,025, the code from SUP-001 to SUP-002 and the terms from 30 days to 14 days.">&lt;/p>
+&lt;p>&lt;em>The change from 30 to 14 days was saved in version 3.0 alongside the supplier change. A user can select the supplier while a rule fills in the terms.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Rules executed&lt;/strong> helps you decide what to inspect next. In this example, look at &lt;strong>Load selected supplier&lt;/strong> in Designer to see which fields it updates. To investigate the change of reviewer, inspect &lt;strong>Finance from EUR 1000&lt;/strong> and its conditions.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/audit-executed-rules.jpg" alt="Rules executed for the revised purchase include Load selected supplier, Finance from EUR 1000, Submit process and Save process.">&lt;/p>
+&lt;p>&lt;em>Rule titles help you locate the configuration. For a lookup result, use &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>. For an email or file, check the receiving inbox or destination file separately.&lt;/em>&lt;/p>
+&lt;h3 id="if-the-evidence-is-incomplete">If the evidence is incomplete&lt;/h3>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger">Rule debugger&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">Custom widget debugging&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Troubleshooting: Rule debugger</title><link>https://docs.kianda.com/troubleshooting/rule-debugger/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/rule-debugger/</guid><description>
+&lt;li>&lt;strong>No new version.&lt;/strong> Confirm the record ID and check whether the change was saved. An unsaved preview cannot establish what changed on the record.&lt;/li>
+&lt;li>&lt;strong>The field is missing from this summary.&lt;/strong> Check the preceding and following versions. The summary lists only what changed in that version.&lt;/li>
+&lt;li>&lt;strong>The current design differs.&lt;/strong> Check the published design in use at the time. A later draft may contain different rules or conditions.&lt;/li>
+&lt;li>&lt;strong>You need to share the result.&lt;/strong> Record the version, time and relevant old and new values. Redact personal data and anonymous access links before sharing evidence.&lt;/li>
+&lt;/ul>
+&lt;h3 id="before-using-restore">Before using Restore&lt;/h3>
+&lt;p>&lt;strong>Restore&lt;/strong> is a separate action that can change the record. Use the version number for read-only inspection. If a correction is needed, confirm the record, target version, affected values and authorisation with the process owner first. Restoring a record cannot recall a message already delivered to a recipient.&lt;/p>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>Use &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a> to investigate a saved run or the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Rule debugger&lt;/a> to step through a test. For a custom component, see &lt;a href="https://docs.kianda.com/troubleshooting/custom-widget-debugging/">Custom widget debugging&lt;/a>.&lt;/p></description></item><item><title>Troubleshooting: Rule debugger</title><link>https://docs.kianda.com/troubleshooting/rule-debugger/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/troubleshooting/rule-debugger/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>You enter a valid supplier code and briefly see &lt;code>No supplier matched&lt;/code>. Is the lookup broken? Use the &lt;strong>Rule debugger&lt;/strong> in preview to pause before each rule. You can see which rule wrote the message and whether the lookup has had a chance to replace it.&lt;/p>
 &lt;picture>

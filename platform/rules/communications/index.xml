@@ -1,218 +1,149 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Communication rules</title><link>https://docs.kianda.com/platform/rules/communications/</link><description>Recent content in Communication rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/communications/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Send email</title><link>https://docs.kianda.com/platform/rules/communications/send-email/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/send-email/</guid><description>
-&lt;p>This rule sends an email according to a predefined template. Each element of the email is configurable. The body of the email can include text, images and attachments. Data stored in fields in the current form can be copied in dynamically.&lt;/p>
+&lt;p>Send a reviewer the details of a purchase and the completed review document. The reviewer owns &lt;strong>Purchase approval&lt;/strong>. The supplier’s contact address belongs in the message body. Putting it in &lt;strong>To&lt;/strong> would send the review to the supplier.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/email-recipient-and-content.svg" alt="The Purchase approval owner is the recipient. The supplier contact goes in the body and Review document supplies the attachment.">&lt;/p>
 &lt;h2 id="when-to-use-the-send-email-rule">When to use the Send email rule&lt;/h2>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>An Email field holds an address. To send a message, add &lt;strong>Send email&lt;/strong> to the event that should trigger it.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Trigger&lt;/th>
+&lt;th style="text-align:left">What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">A button click&lt;/td>
+&lt;td style="text-align:left">A second click could send a second message. Use a separate button for a controlled test.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">A form submission&lt;/td>
+&lt;td style="text-align:left">Check whether &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">assigning the form&lt;/a> already notifies the reviewer. Decide whether a resubmission needs another message.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">A field change or process load&lt;/td>
+&lt;td style="text-align:left">Editing a field or reopening a request can repeat the event. Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">conditions&lt;/a> to limit when the message is needed.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Check the order.&lt;/strong> On a button with &lt;strong>Perform validation&lt;/strong> enabled, a matching &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> rule stops execution before ordinary rules, saving and closing. When validation passes, put the email after the actions that prepare its recipient, values and file. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using this rule, you need to have &lt;strong>created one or more forms, complete with control fields&lt;/strong>. For example a text box control with an employee&amp;rsquo;s &amp;lsquo;Name&amp;rsquo; may be part of a form &amp;lsquo;Annual Leave Request&amp;rsquo;. Then this &amp;lsquo;Name&amp;rsquo; field can be used as an &lt;strong>expression&lt;/strong> in the email to send personalised emails, so these aspects must be set up in advance.&lt;/p>
-&lt;ol>
-&lt;li>Decide how the rule will be implemented, for example will an email be sent once a form is saved or submitted. In the example of form submit, then click on that form in the process &amp;gt; &lt;strong>Submit&lt;/strong> button &amp;gt; &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Send email&lt;/strong>.&lt;/li>
-&lt;li>Decide who the automated email will be sent from, for example a no-reply type email. If you leave the From field empty, the email will be sent from &lt;a href="mailto:noreply@kianda.com">noreply@kianda.com&lt;/a>. If you want your email to come from a different sender, then go to &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#email-connector">Email connector&lt;/a> for more details on how to set that up.&lt;/li>
-&lt;li>Any email addresses to send To, From, CC or BCC must be set up in advance. This could be a textbox in a form called &amp;lsquo;Email address&amp;rsquo; with a unique Name like &amp;rsquo;emailAddress&amp;rsquo;, or it could be a user picker field associated with particular users, groups or partners.&lt;/li>
-&lt;li>If you want to track the emails, then you must set up a field in your form to store email tracking.&lt;/li>
-&lt;li>If you want to attach any files to an email, files must first be stored in a File field in one of the forms.&lt;/li>
-&lt;/ol>
+&lt;ul>
+&lt;li>Use an isolated test draft in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with administrator or &lt;strong>Design business process&lt;/strong> access. Preview can run real actions. Keep the email rule off until you have checked all recipients and are ready for a delivery test.&lt;/li>
+&lt;li>Choose an approved test inbox you can inspect. Leave &lt;strong>CC&lt;/strong> and &lt;strong>BCC&lt;/strong> empty for the test. Check the &lt;a href="#email-connector">sender settings&lt;/a> with the workspace administrator.&lt;/li>
+&lt;li>For the purchase example, prepare the request fields and a &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">generated review copy&lt;/a>. If the file is optional, you can practise with a text-only message first.&lt;/li>
+&lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">. For example selecting the &lt;strong>Submit&lt;/strong> as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-page-select-submit.jpg" alt="Form and button edit mode">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the left-hand side pane, click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Communications&lt;/strong> &amp;gt; &lt;strong>Send email&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Choose from the edit options:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - of the email for example &amp;lsquo;Send email to Training Managers&amp;rsquo;&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Edit conditions&lt;/strong> - click on &lt;strong>Edit conditions&lt;/strong> &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to set conditions for sending an email, for example while a process has a &amp;lsquo;status&amp;rsquo; of &amp;lsquo;open&amp;rsquo;, send reminder emails. To learn more about conditions go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>From&lt;/strong> - who the email is from, click on &lt;strong>Person&lt;/strong> button &lt;img src="https://docs.kianda.com/images/person.png" alt="Person button"> and choose from the appropriate &lt;strong>Selection mode&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#selection-mode">Selection mode&lt;/a> below.&lt;/p>
-&lt;p>&lt;strong>Warning&lt;/strong>&lt;/p>
-&lt;p>&lt;em>If you add an email address to the &lt;strong>From&lt;/strong> field, you must specify an Email connector, see &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#email-connector">Email connector&lt;/a>. If a connector is not specified, the emails will come from &lt;a href="mailto:noreply@kianda.com">noreply@kianda.com&lt;/a>. If a Global SMTP connector is configured, all emails will be sent from the global connector.&lt;/em>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>To&lt;/strong> - who the email is to, click on &lt;strong>Person&lt;/strong> button &lt;img src="https://docs.kianda.com/images/person.png" alt="Person button"> and choose from the appropriate Selection mode, see &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#selection-mode">Selection mode&lt;/a> below.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>CC&lt;/strong> - who will be copied on the email, as with &lt;strong>To&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>BCC&lt;/strong> - who will be blind copied on the email, as with &lt;strong>To&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Subject&lt;/strong> - type in your email subject and click on the &lt;strong>Ellipsis&lt;/strong> button &lt;img src="https://docs.kianda.com/images/ellipsis.png" alt="Ellipsis button"> to add an expression, go to &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> for more information. The &lt;strong>Subject&lt;/strong> cannot be left empty.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Body&lt;/strong> - choose from an array of styles and formats to create your email including &lt;strong>Style,&lt;/strong> &lt;strong>Colour&lt;/strong>, &lt;strong>Font size&lt;/strong>, &lt;strong>Remove font style&lt;/strong>, &lt;strong>Font family&lt;/strong>, &lt;strong>Unordered list&lt;/strong>, &lt;strong>Ordered list&lt;/strong>, &lt;strong>Paragraph&lt;/strong>, &lt;strong>Table&lt;/strong>, &lt;strong>Link&lt;/strong>, &lt;strong>Picture&lt;/strong>, &lt;strong>Attach a File&lt;/strong> and &lt;strong>Code view&lt;/strong>. For example if you click on &lt;strong>Code view&lt;/strong> button &lt;img src="https://docs.kianda.com/images/code.png" alt="Code view button"> you can copy HTML code directly into the body text.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-edit-box.jpg" alt="Send email">&lt;/p>
-&lt;p>If you click on the &lt;strong>Picture&lt;/strong> button &lt;img src="https://docs.kianda.com/images/picture-button.jpg" alt="Picture button">you will be redirected to the &lt;strong>File storage&lt;/strong> area where you can search for existing images stored in the Kianda file system, create a folder, or upload a file.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/storage-files-upload.jpg" alt="Storage files management area">&lt;/p>
-&lt;p>To find out more about how to attach a file, see &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#attachments">Attachments&lt;/a> for more details.&lt;/p>
-&lt;p>To add a message to your email, click on the &lt;strong>Body&lt;/strong> text box. You can personalise automated emails using fields from the process by clicking on the &lt;strong>Ellipsis&lt;/strong> button &lt;img src="https://docs.kianda.com/images/ellipsis.png" alt="Ellipsis button"> to add an expression, see &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Send via connector&lt;/strong> - options are a) &lt;strong>No&lt;/strong> or b) &lt;strong>Yes&lt;/strong>&lt;/p>
-&lt;p>If you choose &lt;strong>Yes&lt;/strong> then you must choose an &lt;strong>Email connector&lt;/strong> and decide if you want to &lt;strong>Save Sent Items&lt;/strong> (Yes or No) which means sent emails are saved in a sent items folder in your email account. For more information go to &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#email-connector">Email connector&lt;/a>
-&lt;img src="https://docs.kianda.com/images/send-email-connector-yes.jpg" alt="Email connector options">&lt;/p>
-&lt;p>Note that if &lt;strong>Global SMTP Mail connector&lt;/strong> has been configured, all emails sent will use the Global connector settings instead, including &lt;a href="mailto:no-reply@kianda.como">no-reply@kianda.como&lt;/a> find out more, go to &lt;a href="https://docs.kianda.com/platform/connectors/email/#setting-up-a-global-smtp-mail-connector">Setting up a Global SMTP mail connector&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable tracking&lt;/strong> - options are a) &lt;strong>No&lt;/strong> or b) &lt;strong>Yes&lt;/strong>&lt;/p>
-&lt;/li>
+&lt;li>Select the intended button on the form, then &lt;strong>Add a rule &amp;gt; Communications &amp;gt; Send email&lt;/strong>. Check the rule dialog identifies the button. Selecting the process instead creates an on-load rule.&lt;/li>
+&lt;li>Enter &lt;strong>Purchase review email&lt;/strong> in &lt;strong>Title&lt;/strong>. Use &lt;strong>Edit conditions&lt;/strong> to limit the rule to requests ready for review.&lt;/li>
+&lt;li>Select the &lt;strong>person&lt;/strong> icon beside &lt;strong>To&lt;/strong>. For a delivery test choose &lt;strong>Email address in a field&lt;/strong> and enter the approved test address under &lt;strong>Type the address or select from a field&lt;/strong>. Select &lt;strong>OK&lt;/strong>. &lt;strong>To&lt;/strong> is required.&lt;/li>
+&lt;li>Fill in &lt;strong>Subject&lt;/strong> and &lt;strong>Body&lt;/strong> using the &lt;a href="#expression-builder">example below&lt;/a>. Add the &lt;a href="#attachments">attachment&lt;/a> if required. Check &lt;strong>From&lt;/strong>, &lt;strong>Send via connector&lt;/strong> and tracking.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong>. Under &lt;strong>Rules&lt;/strong>, switch &lt;strong>Purchase review email&lt;/strong> off before running the design. Save the draft, reload it and reopen the rule. Check the switch and saved settings, including any choices you tried in a picker.&lt;/li>
 &lt;/ol>
-&lt;ul>
-&lt;li>
-&lt;p>Note that this option is only available if &lt;strong>Send via connector&lt;/strong> is set to &lt;strong>No&lt;/strong> and the email is being sent from &lt;a href="mailto:noreply@kianda.com">noreply@kianda.com&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you choose &lt;strong>Yes&lt;/strong> then you must click into the field under &lt;strong>Field to store tracking event (Open, Click, Bounce, Spam)&lt;/strong> and choose a field from a form to store the event.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-tracking.jpg" alt="Enable tracking">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;ul>
-&lt;li>This option allows you to track the email after it is sent. All of these events, Open, Click, Bounce and Spam will be tracked.&lt;/li>
-&lt;/ul>
-&lt;ol start="11">
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> button when you are finished editing to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Note when your rule is complete you may want to change the order of rules for the particular field or form that it has been applied to. Drag the new Send email rule to where you want, so the order of execution of rules is correct.&lt;/p>
-&lt;p>For example for a Submit button on a form I may want my &lt;strong>Send email rule&lt;/strong> to be executed first before any other rule is executed. To do this click on the &lt;strong>Submit&lt;/strong> button to make sure you are in &lt;strong>Edit&lt;/strong> mode, and under &lt;strong>Rules&lt;/strong> in the right-hand pane, drag the &lt;strong>Send email&lt;/strong> rule to the top of the list by clicking on the rule and dragging it.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/ruleorder.png" alt="Rule order">&lt;/p>
-&lt;p>For more information on rule order, see &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple Rules&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="email-connector">Email connector&lt;/h3>
-&lt;p>The &lt;strong>Email connector&lt;/strong> is a mailing tool that allows you to send emails with a specified email account, for example support@ or info@. An email connector must be set up in advance, to learn how to set up an &lt;strong>Email connector&lt;/strong> go to &lt;a href="https://docs.kianda.com/platform/connectors/email/">Email connector&lt;/a>.&lt;/p>
-&lt;p>If you leave the &lt;strong>From&lt;/strong> field empty, the email will be sent from &lt;a href="mailto:noreply@kianda.com">noreply@kianda.com&lt;/a>. If you want your email to come from a different sender, follow these steps when you are editing the Send email rule:&lt;/p>
-&lt;ol>
-&lt;li>Set &lt;strong>Send via connector&lt;/strong> to &lt;strong>Yes&lt;/strong>.&lt;/li>
-&lt;li>Click into the field under &lt;strong>Email connector&lt;/strong> and select a connector.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> button when you are finished editing to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/li>
-&lt;/ol>
-&lt;p>Note that if &lt;strong>Global SMTP Mail connector&lt;/strong> has been configured, all emails sent will use the Global connector settings instead of what is specified in the &lt;strong>send email&lt;/strong> rule. Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Subscription&lt;/strong> &amp;gt; &lt;strong>Subscription Details&lt;/strong> to check for a global setting or to find out more, go to &lt;a href="https://docs.kianda.com/platform/connectors/email/#setting-up-a-global-smtp-mail-connector">Setting up a Global SMTP mail connector&lt;/a>.&lt;/p>
 &lt;h3 id="selection-mode">Selection mode&lt;/h3>
-&lt;p>When you are filling out the &lt;strong>To&lt;/strong>, &lt;strong>From&lt;/strong>, &lt;strong>CC&lt;/strong> or &lt;strong>BCC&lt;/strong> fields and click on the &lt;strong>Person&lt;/strong> button &lt;img src="https://docs.kianda.com/images/person.png" alt="Person button">you have the following selection mode options to choose from:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> &lt;strong>Any user or partner&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> &lt;strong>User(s) defined in a user field&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> &lt;strong>Form owner(s)&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> &lt;strong>Email address in a field&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;blockquote>
-&lt;p>&lt;strong>Note&lt;/strong>; You can reset user/ field you selected by clicking &lt;strong>Clear&lt;/strong>&lt;img src="https://docs.kianda.com/images/clearx.png" alt="Clear field"> on the dropdown field in the &lt;strong>Select email users&lt;/strong> dialog box.&lt;/p>
-&lt;/blockquote>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-selection-mode.jpg" alt="Select email users dialog box">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Any user or partner&lt;/strong> - With this &lt;strong>Selection mode&lt;/strong> selected. On the right-hand side of the &lt;strong>Select users&lt;/strong> dropdown list, you can choose to select from &lt;strong>Users, Groups&lt;/strong> and &lt;strong>Partners&lt;/strong>. This allows you to distinguish which users are picked for this field. For example a single user, or a group of users.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>User(s) defined in a user field&lt;/strong> - if you choose this option, it means the user name is already defined in a form. By clicking into the &lt;strong>Select a user field&lt;/strong>, you can select a field from the process you are working in.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Click on the desired &lt;strong>User&lt;/strong> field in your process to add to the &lt;strong>Select a user field&lt;/strong> box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-select-user.jpg" alt="Select user">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;img src="https://docs.kianda.com/images/userpicker.png" alt="User picker button"> to add more selection fields.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-add-user-field.jpg" alt="Add user field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Remove a field clicking on the &lt;strong>Bin/Trash&lt;/strong> button&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-remove-user-field.jpg" alt="User defined field">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Form owner(s)&lt;/strong> - With this option selected, by clicking into the field under &lt;strong>Form owner of selected form&lt;/strong> and choose from the forms within that process. This automatically uses the form owner(s) email address. To learn more about forms and form owners go to &lt;a href="https://docs.kianda.com/platform/application-designer/forms/">Form basics&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-form-owner.jpg" alt="Form owner of selected form">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Email address in a field&lt;/strong> - With this option selected, by clicking into the field under &lt;strong>Type the address or select from a field&lt;/strong>, you can either type in an email address or choose from a field within the process you are working in.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-email-address.jpg" alt="select email users">&lt;/p>
-&lt;p>In all cases when you have made your selection, click on &lt;strong>OK&lt;/strong> button to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
+&lt;p>Use the person icon beside an address field to open &lt;strong>Select email users&lt;/strong>. Choose the source of the address and check the selection that appears. Clear an unwanted entry with &lt;strong>×&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">Selection mode&lt;/th>
+&lt;th style="text-align:left">Choose this when&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Any user or partner&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">You know the recipients. Choose from &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> or &lt;strong>Partners&lt;/strong>. Check who belongs to a group before using it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>User(s) defined in a user field&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">A user picker on the request holds the intended reviewer. Select it under &lt;strong>Select a user field&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Form owner(s)&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">The message should go to whoever owns a particular form. Under &lt;strong>Form owner of selected form&lt;/strong>, choose &lt;strong>Purchase approval&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>Email address in a field&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">Enter a specific address or select a field containing the intended email address. Check the value before the trigger runs.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/email-approval-owner.jpg" alt="Select email users with Form owner(s) and Purchase approval selected.">&lt;/p>
+&lt;p>&lt;em>This is the operational recipient setting. Keep the approved inbox selected for the first delivery test.&lt;/em>&lt;/p>
+&lt;p>A requester might select &lt;strong>Generate review copy&lt;/strong> before &lt;strong>Purchase approval&lt;/strong> has an &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">owner&lt;/a>. Keep generation separate in that case. Trigger the notification once the owner is assigned and the file is ready. Check each approval route with test accounts.&lt;/p>
 &lt;h3 id="expression-builder">Expression builder&lt;/h3>
-&lt;p>The expression builder is a useful and efficient way to use existing form fields as part of automated emails that you want to send out.&lt;/p>
-&lt;p>For example if you have a form Annual Leave request that contains a text box field &amp;lsquo;Employee Name&amp;rsquo; you can use this field in an automated email to let a manager know that an employee has submitted a request.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Before you begin have your message inserted into the &lt;strong>Body&lt;/strong> of the email and position your cursor where you want to add an expression, for example an Employee Name after &amp;lsquo;Your employee&amp;rsquo; as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/bodytext.png" alt="Body text">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Ellipsis&lt;/strong> button &lt;img src="https://docs.kianda.com/images/ellipsis.png" alt="Ellipsis button">on the right-hand side of the email &lt;strong>Body&lt;/strong>. An &lt;strong>Expression&lt;/strong> &lt;strong>builder&lt;/strong> dialog box opens.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click into the field under &lt;strong>Add field to expression&lt;/strong>. Forms and fields that are part of your process appear where you can expand elements to drill down to find the field that you want, for example &amp;lsquo;Employee Name&amp;rsquo;. Click on the field to add field to the expression.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expressionaddfield.png" alt="Expression builder">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add to expression&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addtoexpression.png" alt="Add to expression">to add the field as an expression. Note that the expression is the &lt;strong>Name(unique)&lt;/strong> of that field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expressionadded.png" alt="Expression added">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> button when you are finished editing to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The result is the expression is now part of the automated email.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expressionin.png" alt="Text box expression added">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To add more expressions, firstly position your cursor in your body text where you want to add the expression, then click on the &lt;strong>Ellipsis&lt;/strong> button and under &lt;strong>Add field to expression&lt;/strong> clear any existing fields by clicking on the &lt;strong>Clear&lt;/strong> button. This appears when you hover over the Add field box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/clearexpression.png" alt="Clear field">&lt;/p>
-&lt;p>Then search for other fields, for example lists or links, and use the Expression reference functions, see step 7.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Reference&lt;/strong> &lt;img src="https://docs.kianda.com/images/reference.png" alt="Expression reference"> to find out how to use particular functions in your email. For example &lt;strong>ProcessLink()&lt;/strong> returns the html link to the current process. Copy this function into the Expression box and click on &lt;strong>OK&lt;/strong> to add the function. Then in the &lt;strong>Body&lt;/strong> type in the text you want associated with this link for example &amp;ldquo;click here&amp;rdquo; into the brackets of the function:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/clickhere.png" alt="Click here text">&lt;/p>
-&lt;p>In this way you can build personalised automated emails that provide a link back to a process instance, for example that a manager can view, update or approve. For more information on References and Expressions see &lt;a href="https://docs.kianda.com/getting-started/create-first-process/plan-your-process/expressions/">Expressions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;strong>Subject&lt;/strong> is required. Position the cursor in &lt;strong>Subject&lt;/strong> or &lt;strong>Body&lt;/strong>, select its &lt;strong>ellipsis (…)&lt;/strong>, then pick a field under &lt;strong>Add field to expression&lt;/strong>. Choose &lt;strong>Add to expression&lt;/strong>, check the token and select &lt;strong>OK&lt;/strong>. Repeat with the names used in your process.&lt;/p>
+&lt;p>&lt;strong>Subject&lt;/strong>&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;code>Review requested for [itemOrService] · [supplierCode]&lt;/code>&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;strong>Body&lt;/strong>&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;code>[requestedBy] has requested [itemOrService] for EUR [estimatedCostEUR].&lt;/code>&lt;/p>
+&lt;p>&lt;code>Supplier code [supplierCode]&lt;/code>&lt;br>
+&lt;code>Payment terms [paymentTerms]&lt;/code>&lt;br>
+&lt;code>Supplier contact [contactEmail]&lt;/code>&lt;/p>
+&lt;p>&lt;code>Please check the attached review copy against the purchase request before recording your decision in Kianda.&lt;/code>&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://docs.kianda.com/images/email-review-text.jpg" alt="Subject and Body have separate ellipsis buttons. The message includes fields for the item, cost and supplier details.">&lt;/p>
+&lt;p>&lt;em>The body toolbar includes formatting, links, Picture, File and Code view. Use Picture for an inline image and File for an attachment.&lt;/em>&lt;/p>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/#test-the-text-without-sending-an-email">Richtext preview&lt;/a> to check the six fields before delivery. To link to a saved request, use &lt;code>ProcessLink(&amp;quot;Review purchase&amp;quot;)&lt;/code> in the body and check the intended reviewer can open it.&lt;/p>
 &lt;h3 id="attachments">Attachments&lt;/h3>
-&lt;p>To attach a file into the &lt;strong>Send email&lt;/strong> rule, you must first contain a file field in your process. To learn more about file control go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To attach a file to an email, click on the &lt;strong>Attach a file&lt;/strong> button &lt;img src="https://docs.kianda.com/images/attachfile.png" alt="Attach a file button">. The &lt;strong>Attach file to email&lt;/strong> dialog box opens.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select a &lt;strong>File&lt;/strong> field from your process to attach the file, for example an &lt;strong>Image&lt;/strong> filed as shown in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-attach-file.jpg" alt="Attach file dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click in the &lt;strong>File&lt;/strong> field, find and select the desired field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Insert attachment&lt;/strong>. There is an option to attach a link to the file rather than the file itself.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Review document&lt;/strong> on the test request and inspect the file. &lt;strong>Review template&lt;/strong> holds the blank source.&lt;/li>
+&lt;li>In the rule’s &lt;strong>Body&lt;/strong> toolbar, select &lt;strong>File&lt;/strong> (&lt;strong>Attach a file to email&lt;/strong>).&lt;/li>
+&lt;li>Under &lt;strong>File field&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Review document&lt;/strong>, then select &lt;strong>Insert attachment&lt;/strong>.&lt;/li>
+&lt;li>Check the &lt;strong>Attachments&lt;/strong> row. If you selected the template, use the bin beside that entry and insert the correct field.&lt;/li>
 &lt;/ol>
-&lt;p>In the &lt;strong>Attachments&lt;/strong> section of the &lt;strong>Send email&lt;/strong> dialog box, the name of the &lt;strong>File&lt;/strong> field will appear indicating that attachments will come from the specified field. You can delete the specified File field by clicking the red bin/trash icon.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-email-attachment.jpg" alt="Send email dialog box - attachment section">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/email-review-attachment.jpg" alt="Attach file to email with Review document selected in File field and the Insert attachment button.">&lt;/p>
+&lt;p>&lt;em>The rule saves a field selection. Check the actual file on the request that triggers the message.&lt;/em>&lt;/p>
+&lt;h3 id="email-connector">Email connector&lt;/h3>
+&lt;p>Check with your administrator whether the subscription uses a &lt;a href="https://docs.kianda.com/platform/connectors/email/#setting-up-a-global-smtp-mail-connector">Global SMTP mail connector&lt;/a> under &lt;strong>Administration &amp;gt; Subscription &amp;gt; Subscription Details &amp;gt; General settings&lt;/strong>. A global connector takes precedence over the sender settings in the rule.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Send via connector — Yes.&lt;/strong> Select an existing &lt;strong>Email connector&lt;/strong> and choose whether to &lt;strong>Save Sent Items&lt;/strong> in that account. For a specific &lt;strong>From&lt;/strong> address, use a connector authorised to send from it. Typing an address alone is insufficient.&lt;/li>
+&lt;li>&lt;strong>Send via connector — No.&lt;/strong> Check the workspace’s sender configuration and confirm the actual sender in the test inbox.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;img src="https://docs.kianda.com/images/email-review-connector.jpg" alt="With Send via connector set to Yes, Email connector and Save Sent Items appear.">&lt;/p>
+&lt;p>&lt;em>No connector is selected in this example. Select a configured account before using this option.&lt;/em>&lt;/p>
+&lt;p>When &lt;strong>Enable tracking&lt;/strong> is available, set it to &lt;strong>Yes&lt;/strong> only if you need tracking. Select a prepared form field under &lt;strong>Field to store tracking event (Open, Click, Bounce, Spam)&lt;/strong>. Check the inbox separately to confirm receipt.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/email-tracking-events.jpg" alt="With Send via connector set to No and tracking set to Yes, the tracking field selector appears below the Review document attachment.">&lt;/p>
+&lt;p>&lt;em>The attachment row confirms which field is selected. The tracking field still needs a destination in this example.&lt;/em>&lt;/p>
+&lt;h3 id="verify-the-message-before-rollout">Verify the message before rollout&lt;/h3>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/email-check-example.gif">
+&lt;img src="https://docs.kianda.com/images/email-check-example-still.png" alt="Check the Purchase approval owner in To, supplier details in the body and Review document in Attachments." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Captured rule settings for the owner-based example. These checks cover configuration only.&lt;/em> &lt;a href="https://docs.kianda.com/images/email-check-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/email-check-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>For a delivery test, confirm that &lt;strong>To&lt;/strong> still contains only the approved inbox, then enable the rule in the isolated copy. Trigger it once. Look for one message with the expected sender, &lt;strong>Review requested for Conference microphones · SUP-002&lt;/strong> as the subject, EUR 250.00 and 14-day terms in the body, and a completed attachment you can open.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:left">If you find&lt;/th>
+&lt;th style="text-align:left">Check before trying again&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:left">&lt;strong>To field cannot be empty&lt;/strong>&lt;/td>
+&lt;td style="text-align:left">Use the person icon and confirm a selection. Check the user field or assigned owner when using a dynamic recipient.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">No message&lt;/td>
+&lt;td style="text-align:left">Check the switch, event, validation, conditions and &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">Rule diagnostics&lt;/a>. Check the sender account and spam folder before retrying.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Missing or incorrect file&lt;/td>
+&lt;td style="text-align:left">Inspect the file on the triggering record, the attachment field and the order of generation and sending.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:left">Duplicate messages&lt;/td>
+&lt;td style="text-align:left">Check repeat clicks, resubmissions, on-load rules and automatic assignment notifications.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Disable the test action when finished. Before publishing, replace the test address with the intended recipient selection and review &lt;strong>To&lt;/strong>, &lt;strong>CC&lt;/strong>, &lt;strong>BCC&lt;/strong> and any conditions again.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other communication rules go to &lt;a href="https://docs.kianda.com/platform/rules/communications/">Communication rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Meeting request</title><link>https://docs.kianda.com/platform/rules/communications/meeting-request/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/meeting-request/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/email/">Configure an Email connector&lt;/a> or &lt;a href="https://docs.kianda.com/troubleshooting/version-history-and-auditing/">review a saved request’s history&lt;/a>.&lt;/p></description></item><item><title>Platform: Meeting request</title><link>https://docs.kianda.com/platform/rules/communications/meeting-request/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/meeting-request/</guid><description>
 &lt;p>The &lt;strong>Meeting request&lt;/strong> rule sends an email according to a predefined template. It works exactly like the &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email&lt;/a> rule with three additional fields to which are used to set up the date and time of the meeting. The three additional fields are as follow:&lt;/p>
 &lt;ul>
 &lt;li>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="272" viewBox="0 0 860 272" role="img" aria-labelledby="title description">
+<title id="title">From field label to request text</title>
+<desc id="description">Choose Item or service. The builder inserts [itemOrService]. The preview displays Conference microphones in the sentence.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="858" height="270" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="41" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >How a field becomes part of a sentence</text>
+<g transform="translate(24 64) scale(1)">
+<rect x="0" y="0" width="227" height="114" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<text x="17" y="29" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">FIELD LABEL</text>
+<text x="17" y="64" font-size="21" fill="#153554" font-weight="700" text-anchor="start" >Item or service</text>
+<text x="17" y="93" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Choose this field.</text>
+</g>
+<path d="M259 121h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(287 121) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(297 64) scale(1)">
+<rect x="0" y="0" width="224" height="114" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<text x="17" y="29" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">EXPRESSION</text>
+<text x="17" y="64" font-size="21" fill="#153554" font-weight="700" text-anchor="start" >[itemOrService]</text>
+<text x="17" y="93" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Keep the brackets.</text>
+</g>
+<path d="M530 121h28" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(558 121) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(568 64) scale(1)">
+<rect x="0" y="0" width="268" height="114" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<text x="17" y="29" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">VALUE IN THIS REQUEST</text>
+<text x="17" y="64" font-size="18" fill="#153554" font-weight="700" text-anchor="start" >Conference microphones</text>
+<text x="17" y="93" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Check the preview.</text>
+</g>
+<rect x="24" y="198" width="812" height="54" rx="10" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="42" y="232" font-size="20" fill="#153554" font-weight="500" text-anchor="start" >Demo requester requested <tspan fill="#00786E" font-weight="700">Conference microphones</tspan> for EUR 250.00.</text>
+</g>
+</svg>
