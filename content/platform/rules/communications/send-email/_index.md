@@ -88,7 +88,7 @@ Use a [Richtext preview](/platform/rules/general/expression-builder/#test-the-te
 
 ### Email connector
 
-Check with your administrator whether the subscription uses a [Global SMTP mail connector](/platform/connectors/email/#setting-up-a-global-smtp-mail-connector) under **Administration > Subscription > Subscription Details > General settings**. A global connector takes precedence over the sender settings in the rule.
+Check with your administrator whether the subscription uses a [Global SMTP mail connector](/platform/connectors/email/#setting-up-a-global-smtp-mail-connector) under **Administration > Settings > General Settings > Platform preferences**. Look for **Use a custom email connector**. A global connector takes precedence over the sender settings in the rule.
 
 - **Send via connector — Yes.** Select an existing **Email connector** and choose whether to **Save Sent Items** in that account. For a specific **From** address, use a connector authorised to send from it. Typing an address alone is insufficient.
 - **Send via connector — No.** Check the workspace’s sender configuration and confirm the actual sender in the test inbox.

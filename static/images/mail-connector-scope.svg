@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title description">
+<title id="title">Which settings to check first</title>
+<desc id="description">With the global connector off, check Send via connector on the rule. With it on, the platform connector takes precedence.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="308" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="34" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">PLATFORM PREFERENCES</text>
+<text x="24" y="73" font-size="27" fill="#122E50" font-weight="700" text-anchor="start" >Which connector sends the email?</text>
+<g transform="translate(23 94) scale(1)">
+<rect x="0" y="0" width="674" height="90" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<g transform="translate(43 45) scale(1)">
+<rect x="-20" y="-14" width="40" height="28" rx="4" fill="#EAF1FF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-18 -10L0 3L18 -10 M-18 12L-5 0 M18 12L5 0" stroke="#244CB5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="81" y="35" font-size="18" fill="#425F7C" font-weight="500" text-anchor="start" >Custom connector</text>
+<text x="81" y="65" font-size="21" fill="#244CB5" font-weight="700" text-anchor="start" >Off</text>
+<path d="M261 45h37" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(298 45) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="325" y="35" font-size="21" fill="#244CB5" font-weight="700" text-anchor="start" >Rule settings</text>
+<text x="325" y="63" font-size="18" fill="#153554" font-weight="500" text-anchor="start" >Check Send via connector.</text>
+</g>
+<g transform="translate(23 195) scale(1)">
+<rect x="0" y="0" width="674" height="90" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<g transform="translate(43 45) scale(1)">
+<rect x="-20" y="-14" width="40" height="28" rx="4" fill="#E2F7F1" stroke="#00786E" stroke-width="2"/>
+<path d="M-18 -10L0 3L18 -10 M-18 12L-5 0 M18 12L5 0" stroke="#00786E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="81" y="35" font-size="18" fill="#425F7C" font-weight="500" text-anchor="start" >Custom connector</text>
+<text x="81" y="65" font-size="21" fill="#00786E" font-weight="700" text-anchor="start" >On</text>
+<path d="M261 45h37" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(298 45) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="325" y="35" font-size="21" fill="#00786E" font-weight="700" text-anchor="start" >Platform connector</text>
+<text x="325" y="63" font-size="18" fill="#153554" font-weight="500" text-anchor="start" >Check the global SMTP selection.</text>
+</g>
+</g>
+</svg>
