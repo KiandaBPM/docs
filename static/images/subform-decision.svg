@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="title description">
+<title id="title">Gate verification on the approval decision</title>
+<desc id="description">If Decision equals Approved, use Set subform field on the linked certificates. If changes are requested, the rule does not change either record.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="412" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="24" y="44" font-size="31" font-weight="700" fill="#122E50" text-anchor="start">Should the certificates change?</text>
+<rect x="23" y="66" width="674" height="70" rx="10" fill="#153857" stroke="none"/>
+<text x="360" y="110" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">PQQ approval step</text>
+<path d="M360 136 L360 158" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M185 158 L535 158" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M185 158 L185 182" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="22" y="182" width="326" height="160" rx="12" fill="#DCF6F1" stroke="#D6E3F2"/>
+<text x="185" y="221" font-size="26" font-weight="700" fill="#006B61" text-anchor="middle">Approved</text>
+<path d="M44 240 L326 240" stroke="#A8D8CF" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="185" y="277" font-size="23" font-weight="600" fill="#122E50" text-anchor="middle">Set subform field</text>
+<text x="185" y="313" font-size="23" font-weight="600" fill="#122E50" text-anchor="middle">Verify both records</text>
+<path d="M535 158 L535 182" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="372" y="182" width="326" height="160" rx="12" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="535" y="221" font-size="26" font-weight="700" fill="#405D78" text-anchor="middle">Changes requested</text>
+<path d="M394 240 L676 240" stroke="#D6E3F2" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="535" y="277" font-size="23" font-weight="600" fill="#122E50" text-anchor="middle">Skip this rule</text>
+<text x="535" y="313" font-size="23" font-weight="600" fill="#122E50" text-anchor="middle">Keep existing values</text>
+<text x="25" y="387" font-size="22" font-weight="600" fill="#405D78" text-anchor="start">Condition on Submit</text>
+<text x="693" y="387" font-size="23" font-weight="700" fill="#244CB5" text-anchor="end">Decision Equals Approved</text>
+</g>
+</svg>
