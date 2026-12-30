@@ -246,185 +246,256 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Compare &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a> for filtered deletion, &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a> for new lines or &lt;a href="https://docs.kianda.com/platform/rules/tables/">all Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Import CSV or Excel into Table</title><link>https://docs.kianda.com/platform/rules/tables/import-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/import-csv/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Import CSV&lt;/strong> rule allows you import a Comma-Separated Values (CSV) file and populate a specified table within your process. Using this rule automates and speeds up the process of populating a table when a lot of data is present. CSV files may look different depending on what program you will open it with, here is an example of a CSV file opened with &lt;strong>Excel&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/csv-file-excel.jpg" alt="CSV file - excel">&lt;/p>
-&lt;p>Here is the same file opened using &lt;strong>Notepad&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/csv-file-notepad.jpg" alt="CSV file - notepad">&lt;/p>
-&lt;p>As shown in the two images above, the format changes depending on what &lt;strong>program&lt;/strong> you &lt;strong>open&lt;/strong> the file with. Using the &lt;strong>Notepad&lt;/strong>, each column is &lt;strong>separated&lt;/strong> with a &lt;strong>comma&lt;/strong> and &lt;strong>each new line is a row&lt;/strong>. &lt;strong>Excel&lt;/strong> formats commas and new lines automatically and creates &lt;strong>numbers for rows&lt;/strong> and &lt;strong>letters for columns&lt;/strong>. The CSV file can be separated using &lt;strong>different separators&lt;/strong> other than comma. For example you can use &lt;code>;&lt;/code> as a separator, keep in mind that &lt;strong>Excel&lt;/strong> does &lt;strong>not format non-comma separated values correctly&lt;/strong> and the file will look as follows when opened using &lt;strong>Excel&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-semicolon.jpg" alt="CSV file - excel">&lt;/p>
-&lt;p>Here is the same file opened using &lt;strong>Notepad&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/csv-file-notepad-semicolon.jpg" alt="CSV file - excel">&lt;/p>
+&lt;p>A supplier sends three purchase lines as a CSV file or an Excel workbook. Use &lt;strong>Import CSV&lt;/strong> for either format to load &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong> into a table. For an &lt;code>.xlsx&lt;/code> file, Kianda reads the &lt;strong>first worksheet&lt;/strong>.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Check Existing rows behaviour first.&lt;/strong> The default, &lt;strong>Override&lt;/strong>, replaces the existing rows. Choose &lt;strong>Append&lt;/strong> to keep them and add the incoming rows at the end. Repeating an append can add the same items again.&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://docs.kianda.com/images/purchase-import-rows.svg" alt="The table starts with Pens. Override leaves Lamps, Cables and Stands. Append keeps Pens first, followed by those three items.">&lt;/p>
+&lt;p>&lt;em>Illustrated example. Both choices use the same file. The difference is whether the existing Pens row stays.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule to populate a table when there is a lot of data present in a CSV file. Apply this rule to a process so that your table is populated &lt;strong>automatically&lt;/strong> when a process has been loaded.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use a button when the buyer should choose the file and decide when to load it. You can also attach a rule to a field, a form or a process. A process rule runs on load, so use it only if the file is already available and the import should run each time the process loads.&lt;/p>
+&lt;p>To save the rows to a file instead, use &lt;a href="https://docs.kianda.com/platform/rules/tables/export-csv/">Export CSV&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work there are a couple of prerequisites needed inside of your process:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Table&lt;/strong> - needed to let the rule know which table will be populated using the csv file, for more detail on how to add a table go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>File&lt;/strong> - needed as a container to hold your csv file. Using a file control, you can upload a csv file and use that csv file to populate a table. For more detail on how to add a file go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
-&lt;/ul>
-&lt;p>Keep in mind that in order to populate a table within your process correctly, you need to have the &lt;strong>same amount of columns&lt;/strong> in the table as inside of the CSV file. For example a table looking as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-table.jpg" alt="Import CSV rule - Sample table">&lt;/p>
-&lt;p>This indicates that the CSV file that we want to import should have three columns:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-file.jpg" alt="CSV file">&lt;/p>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. Use a disposable file and a test table. Check access to the file’s save location.&lt;/p>
+&lt;h3 id="prepare-a-sample-file">Prepare a sample file&lt;/h3>
+&lt;p>Download &lt;a href="https://docs.kianda.com/downloads/table-rules/purchase-lines.xlsx">purchase-lines.xlsx&lt;/a> or &lt;a href="https://docs.kianda.com/downloads/table-rules/purchase-lines.csv">purchase-lines.csv&lt;/a>. Both files contain the same three items and a header row. You can also save the following lines as a plain text file with a &lt;code>.csv&lt;/code> extension.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>Description,Qty,Unit price
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>Lamps,3,19.95
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>Cables,2,7.25
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>Stands,1,30.00
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="put-the-purchase-lines-on-the-first-worksheet">Put the purchase lines on the first worksheet&lt;/h3>
+&lt;p>You can upload an &lt;code>.xlsx&lt;/code> workbook directly. If a cover or summary sheet comes first, make a copy of the workbook. In the copy, drag the &lt;strong>Purchase lines&lt;/strong> tab to the first position and save the workbook. Simply opening the tab leaves the worksheet order unchanged.&lt;/p>
+&lt;p>For this example, put &lt;strong>Description&lt;/strong> in A1, &lt;strong>Qty&lt;/strong> in B1 and &lt;strong>Unit price&lt;/strong> in C1. Start the items in row 2 with Lamps. Leave out any title rows above the headings.&lt;/p>
+&lt;h3 id="prepare-the-form">Prepare the form&lt;/h3>
+&lt;p>On the &lt;strong>Purchase request&lt;/strong> form, add the following controls.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Control&lt;/th>
+&lt;th>What to set up&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/table/#build-the-purchase-columns">Table&lt;/a>&lt;/td>
+&lt;td>Create &lt;strong>Purchase lines&lt;/strong> with a text &lt;strong>Description&lt;/strong>, an integer &lt;strong>Qty&lt;/strong> and a numeric &lt;strong>Unit price&lt;/strong> with two decimal places. For an empty start, set &lt;strong>Add first row onload&lt;/strong> to &lt;strong>No&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a>&lt;/td>
+&lt;td>Outside the table, choose &lt;strong>Controls &amp;gt; Input &amp;gt; File&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Purchase file&lt;/code>. Choose a test &lt;strong>Destination&lt;/strong>. Set &lt;strong>File extension&lt;/strong> to &lt;code>.xlsx&lt;/code> for the workbook or &lt;code>.csv&lt;/code> for the CSV examples. Set &lt;strong>Allow uploading multiple files&lt;/strong> to &lt;strong>No&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/td>
+&lt;td>Outside the table, choose &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Import purchase lines&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/#prevent-infinite-loops">rules on the destination fields&lt;/a> before testing. If a calculation writes back to its own input, break the cycle first.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="match-the-file-settings">Match the file settings&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Import CSV&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Import CSV&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-edit-rule.jpg" alt="Edit rule - Import CSV">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select the CSV file field&lt;/strong> - select a file field containing a csv file. This file field needs to be &lt;strong>pre-created&lt;/strong> as it is a required field when using this rule. the csv file attached to this field will be used to populate the table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>CSV separator&lt;/strong> - the default separator is a comma ( &lt;strong>,&lt;/strong> ) but you can set it to any character, number or symbol you want. Keep in mind that the separator fields separates each column of a row. For example you can have a file that looks as follows:&lt;/p>
-&lt;p>&lt;em>This image represents how a table looks like applying the Import CSV rule with a sample file and when the CSV separator is set to a comma ( &lt;strong>,&lt;/strong> ) see below:&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-comma.jpg" alt="Comma separated CSV file">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Num cols. in CSV&lt;/strong> - this field represents the number of columns in your CSV file. From the example and image above, this field is set to three.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Skip first line&lt;/strong> - radio button asking whether to skip the first line or add the first line of the CSV file. If the first line of your CSV file represents the title of the column, you can select &lt;strong>Yes&lt;/strong> and the line will not be included in your table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Destination table&lt;/strong> - field that allows you to select the table you want to target when populating data from the CSV file. New mapping options are presented when selecting a table.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-mapping.jpg" alt="Import CSV mapping options">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Table row field&lt;/strong> - select the row you want to target when setting a value.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>CSV field or text&lt;/strong> - you can select a field/column within your CSV file or type in text manually to represent the value you want your field to contain.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Add mapping&lt;/strong> - you can choose to assign values to multiple fields in your row by clicking on &lt;strong>Add mapping&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/p>
-&lt;p>Going back to the CSV separator example image, to achieve the correct mapping, we need to add three fields as shown below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/import-csv-mapping-fields.jpg" alt="Import CSV mapping options">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Existing rows behavior&lt;/strong> - you have two options when populating data into your selected table:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Override&lt;/strong> - will override all existing rows of your table with the new data from your CSV file.&lt;/li>
-&lt;li>&lt;strong>Append&lt;/strong> - will ignore the existing rows inside of your table and simply append all the new rows from your CSV file to the end of the table.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>CSV Date format&lt;/strong> - type in manually the data format that you have set in your CSV file. This applies to a column when it is of type &lt;strong>Date&lt;/strong>. The formatting of the date specified in tis field must be the same as in your CSV file. For example when your date format in the CSV file is DD/MM/YYYY and &lt;strong>CSV Date format&lt;/strong> option is set to YYYY/DD/MM, you can encounter date bugs in your table.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Import purchase lines&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Import CSV&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Load supplier lines&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Select the CSV file field&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase file&lt;/strong>. This points to the File field. The buyer will choose the actual file on the running form.&lt;/li>
+&lt;li>Set &lt;strong>Num cols. in CSV&lt;/strong> to &lt;code>3&lt;/code> for the three source columns. Leave &lt;strong>CSV separator&lt;/strong> at the default comma (&lt;code>,&lt;/code>) for either sample above. For other CSV files, check the separator in a text editor.&lt;/li>
+&lt;li>Choose &lt;strong>Yes&lt;/strong> for &lt;strong>Skip first line?&lt;/strong> because both samples have headings. If the first row contains the Lamps order itself, choose &lt;strong>No&lt;/strong> to keep that item.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/purchase-import-header.jpg" alt="CSV separator contains a comma, Num cols. in CSV is 3 and Skip first line is set to Yes.">&lt;/p>
+&lt;p>&lt;em>Use the separator in the file. For the &lt;a href="https://docs.kianda.com/downloads/table-rules/purchase-lines-semicolon.csv">semicolon sample&lt;/a>, enter &lt;code>;&lt;/code> and keep the other two settings.&lt;/em>&lt;/p>
+&lt;h3 id="choose-what-happens-to-existing-rows">Choose what happens to existing rows&lt;/h3>
+&lt;p>Select &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong> under &lt;strong>Destination table&lt;/strong>. For the first test, choose &lt;strong>Override&lt;/strong> on an empty test table. If the table already holds rows that you must keep, choose &lt;strong>Append&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/purchase-import-append.jpg" alt="Existing rows behaviour is set to Append. CSV Date format shows the DD/MM/YYYY HH:mm hint.">&lt;/p>
+&lt;p>&lt;em>This is the setting for keeping a row such as Pens. The purchase file has no dates, so leave CSV Date format empty.&lt;/em>&lt;/p>
+&lt;p>If a source column contains dates, set &lt;strong>CSV Date format&lt;/strong> to match the text in the file. For example, use &lt;code>DD/MM/YYYY&lt;/code> for &lt;code>23/04/2027&lt;/code>. Check a date with a day above 12 so a day and month mix-up is easier to spot.&lt;/p>
+&lt;h3 id="map-the-file-columns">Map the file columns&lt;/h3>
+&lt;p>Under &lt;strong>Table CSV mapping&lt;/strong>, choose the destination on the left and the file column on the right. Complete the first pair and click &lt;strong>Add mapping&lt;/strong> twice for the other two.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Table row field&lt;/th>
+&lt;th>CSV field or text&lt;/th>
+&lt;th>Check the Cables row&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>row1 &amp;gt; Description&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Column 1&lt;/strong>&lt;/td>
+&lt;td>Cables&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>row1 &amp;gt; Qty&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Column 2&lt;/strong>&lt;/td>
+&lt;td>2&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>row1 &amp;gt; Unit price&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Column 3&lt;/strong>&lt;/td>
+&lt;td>7.25&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/purchase-import-columns.jpg" alt="Description maps to Column 1, Qty to Column 2 and Unit price to Column 3 under Table CSV mapping.">&lt;/p>
+&lt;p>&lt;em>Select the numbered entries in the picker. Typing fixed text supplies that same text on every row. If the supplier changes the column order, update the pairs.&lt;/em>&lt;/p>
+&lt;p>Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this exercise. Before clicking &lt;strong>OK&lt;/strong>, check all three pairs and the choice of &lt;strong>Override&lt;/strong> or &lt;strong>Append&lt;/strong>. Save the test design.&lt;/p>
+&lt;h3 id="check-the-imported-rows">Check the imported rows&lt;/h3>
+&lt;ol>
+&lt;li>Open a fresh test form. Under &lt;strong>Purchase file&lt;/strong>, use &lt;strong>Browse&lt;/strong> to choose the sample that matches the File field’s extension. Wait for the upload to finish.&lt;/li>
+&lt;li>Click &lt;strong>Import purchase lines&lt;/strong> once. Check for &lt;strong>Lamps&lt;/strong>, &lt;strong>Cables&lt;/strong> and &lt;strong>Stands&lt;/strong> in that order. The three lines contain &lt;strong>six units&lt;/strong> in all. Check that Cables has a quantity of &lt;strong>2&lt;/strong> at &lt;strong>7.25&lt;/strong> each.&lt;/li>
+&lt;li>To compare the two behaviours, start each test with just one &lt;strong>Pens&lt;/strong> row. Use a quantity of &lt;strong>1&lt;/strong> and a unit price of &lt;strong>2.50&lt;/strong> for Pens. &lt;strong>Override&lt;/strong> should leave three rows and &lt;strong>Append&lt;/strong> should leave four. Inspect the result without submitting the form.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What went wrong?&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>An Excel import shows notes or summary figures&lt;/td>
+&lt;td>Move the data sheet to the first position in a copy of the workbook, save it and upload the copy.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The first item is missing or headings appear as data&lt;/td>
+&lt;td>Check whether the first row contains headings and adjust &lt;strong>Skip first line?&lt;/strong> accordingly.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Each line appears as one value&lt;/td>
+&lt;td>Match &lt;strong>CSV separator&lt;/strong> to the character between the values. Check &lt;strong>Num cols. in CSV&lt;/strong> again.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A quantity or price appears in the wrong field&lt;/td>
+&lt;td>Check the source column positions and the two numeric mappings.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An extra row appears&lt;/td>
+&lt;td>Check &lt;strong>Add first row onload&lt;/strong>, whether the table already had rows and how often the button ran with &lt;strong>Append&lt;/strong> selected.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Use the rule name to edit, the switch to disable or the copy icon to duplicate. Check the source, destination and existing row setting on a copy. The bin beside a mapping removes one pair. The bin beside the rule deletes the rule.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Export table as CSV</title><link>https://docs.kianda.com/platform/rules/tables/export-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/export-csv/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/tables/export-csv/">Export the three columns&lt;/a> and compare the file with the original, or explore the other &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Export table as CSV</title><link>https://docs.kianda.com/platform/rules/tables/export-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/export-csv/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Export CSV&lt;/strong> rule allows you export a specified table from within your process into a CSV (Comma Separated Values) file. In the edit rule dialog box you can format how each value is separated and which columns to include and exclude when exporting. Keep in mind when exporting a table into a CSV format, it will export data for the following field types:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Text box&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Number&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Date&lt;/strong>&lt;/li>
-&lt;/ul>
-&lt;p>Any other field types will be ignored, for example all control types from within &lt;strong>Layout&lt;/strong> and &lt;strong>Actions&lt;/strong> will be ignored.&lt;/p>
+&lt;p>A buyer needs the item, quantity and unit price for each purchase line. The table also contains a calculated total and an internal check. Use &lt;strong>Export CSV&lt;/strong> to put just the three requested columns in a file on the form.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can use this rule when you want to open the table with a notepad or excel. This rule is also useful when you want to share a table with other users, you can do that by exporting the table into a &lt;strong>File&lt;/strong> field and attaching the file into an email using the &lt;strong>Send email&lt;/strong> rule. To learn more about attaching a file into an email go to &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#attachments">Attachments&lt;/a>.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What does the buyer need?&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A CSV file in a &lt;strong>File&lt;/strong> field for review or a later rule&lt;/td>
+&lt;td>&lt;strong>Export CSV&lt;/strong>, as shown below&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A download button on the table itself&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/table/#how-to-edit-the-table-field">Table settings&lt;/a> &amp;gt; &lt;strong>Enable export to csv&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An Excel workbook with a template and formatting&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate Excel workbook&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Choose the trigger to suit the task. This example uses a button so the buyer can check the rows first. A form rule runs on submission and a process rule runs on load. If the rows come from another rule, make sure the table is ready before exporting it.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>For this rule to work there are a couple of prerequisites needed inside of your process:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Table&lt;/strong> - needed to let the rule know which table will be used to export into the CSV file, for more detail on how to add a table go to &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>File&lt;/strong> - needed as a container to hold your exported CSV file. When the table is exported into this file field, you can downloaded by clicking on the file name. For more detail on how to add a file field go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Disable notifications and external actions. On the &lt;strong>Purchase request&lt;/strong> form, prepare these controls.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Control&lt;/th>
+&lt;th>Set up&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/table/#build-the-purchase-columns">Table&lt;/a>&lt;/td>
+&lt;td>Name the table &lt;strong>Purchase lines&lt;/strong>. Use &lt;strong>Description&lt;/strong> for text and &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong> for numbers. The example also shows &lt;strong>Line total&lt;/strong> and &lt;strong>Invalid line&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a>&lt;/td>
+&lt;td>Outside the table, add an empty field titled &lt;strong>Review document&lt;/strong>. Choose a test &lt;strong>Destination&lt;/strong> the user can write to and read from. Set &lt;strong>Open file behaviour&lt;/strong> to &lt;strong>Download&lt;/strong>. Keep the original import file in a separate field.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/td>
+&lt;td>Outside the table, choose &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Export purchase lines&lt;/code> and click &lt;strong>OK&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;h3 id="select-the-columns">Select the columns&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Table&lt;/strong> &amp;gt; &lt;strong>Export CSV&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Export CSV&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/export-csv-edit-rule.jpg" alt="Edit rule - Export CSV">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details. It is a good idea to add condition to this rule to prevent exporting incomplete tables.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
+&lt;li>Select &lt;strong>Export purchase lines&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Tables &amp;gt; Export CSV&lt;/strong>. Give the rule the &lt;strong>Title&lt;/strong> &lt;code>Create purchase CSV&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Origin table&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Purchase lines&lt;/strong>. This reveals the column checklist and the remaining settings.&lt;/li>
+&lt;li>Under &lt;strong>Columns to export&lt;/strong>, select &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong>. Leave &lt;strong>CSV separator&lt;/strong> as a comma (&lt;code>,&lt;/code>) and set &lt;strong>Include header row&lt;/strong> to &lt;strong>Yes&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/purchase-export-options.jpg" alt="Purchase lines is the origin. Description, Qty and Unit price are selected. The separator is a comma and Include header row is Yes.">&lt;/p>
+&lt;p>&lt;em>Check the scrollbar beside the list. Only three of the five selected columns fit in this view.&lt;/em>&lt;/p>
+&lt;ol start="4">
+&lt;li>Scroll &lt;strong>inside the checklist&lt;/strong>. Clear &lt;strong>Line total&lt;/strong> and &lt;strong>Invalid line&lt;/strong> if present. Review every other entry and clear any column the recipient should not receive.&lt;/li>
+&lt;li>Under &lt;strong>Destination file field&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Review document&lt;/strong>. Leave &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>&lt;/strong> empty for this exercise. Click &lt;strong>OK&lt;/strong> and save the test design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/purchase-export-file.jpg" alt="The scrolled checklist shows Unit price selected, Line total and Invalid line cleared, and Review document selected as the destination.">&lt;/p>
+&lt;p>&lt;em>Unit price is still selected. Clearing the other two checkboxes excludes those values from the file and leaves them in the table.&lt;/em>&lt;/p>
+&lt;p>Use &lt;strong>Text box&lt;/strong>, &lt;strong>Number&lt;/strong> and &lt;strong>Date&lt;/strong> fields for exported values. Layout controls and action buttons do not supply data columns. &lt;a href="https://docs.kianda.com/platform/rules/tables/hide-show-column/">Hiding a column&lt;/a> changes the view on the form. Check the export selection separately.&lt;/p>
+&lt;h3 id="check-the-file-before-sharing-it">Check the file before sharing it&lt;/h3>
+&lt;p>Enter the &lt;a href="https://docs.kianda.com/platform/rules/tables/#try-the-same-purchase-in-each-guide">three purchase lines&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/tables/import-csv/">import the sample file&lt;/a>. In the test form, click &lt;strong>Export purchase lines&lt;/strong> once. Under &lt;strong>Review document&lt;/strong>, select the new file name to download it. Open the file in a text editor and compare it with the &lt;a href="https://docs.kianda.com/downloads/table-rules/purchase-lines.csv">sample CSV&lt;/a>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Description&lt;/th>
+&lt;th style="text-align:right">Qty&lt;/th>
+&lt;th style="text-align:right">Unit price&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Lamps&lt;/td>
+&lt;td style="text-align:right">3&lt;/td>
+&lt;td style="text-align:right">19.95&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Cables&lt;/td>
+&lt;td style="text-align:right">2&lt;/td>
+&lt;td style="text-align:right">7.25&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Stands&lt;/td>
+&lt;td style="text-align:right">1&lt;/td>
+&lt;td style="text-align:right">30.00&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Check for one header row and three data rows. The Cables row should contain &lt;strong>2&lt;/strong> and &lt;strong>7.25&lt;/strong>, the price of one cable. The line total &lt;strong>14.50&lt;/strong> and the internal check should be absent. Compare values even if the number of trailing zeros differs.&lt;/p>
+&lt;p>If the receiving system expects data from the first line, set &lt;strong>Include header row&lt;/strong> to &lt;strong>No&lt;/strong>. When &lt;a href="https://docs.kianda.com/platform/rules/tables/import-csv/#match-the-file-settings">importing that file&lt;/a>, set &lt;strong>Skip first line?&lt;/strong> to &lt;strong>No&lt;/strong> too. Otherwise the first item will be lost on import.&lt;/p>
+&lt;h3 id="if-excel-shows-one-column">If Excel shows one column&lt;/h3>
+&lt;p>A CSV file can use a semicolon (&lt;code>;&lt;/code>) between values. If Excel expects a different separator, a whole line such as &lt;code>Cables;2;7.25&lt;/code> can appear in one cell. Check the separator in a text editor first.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/purchase-export-separator.gif">
+&lt;img src="https://docs.kianda.com/images/purchase-export-separator-still.png" alt="Selecting Semicolon splits Cables, 2 and 7.25 into the Description, Qty and Unit price columns." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Changing the delimiter in the preview separates the values without changing the file.&lt;/em> &lt;a href="https://docs.kianda.com/images/purchase-export-separator.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/purchase-export-separator-still.png">View the still&lt;/a>&lt;/p>
+&lt;ol>
+&lt;li>Download the &lt;a href="https://docs.kianda.com/downloads/table-rules/purchase-lines-semicolon.csv">semicolon example&lt;/a>. In Excel for Windows, choose &lt;strong>Data &amp;gt; From Text/CSV&lt;/strong>, select the file and click &lt;strong>Import&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Delimiter&lt;/strong> to &lt;strong>Semicolon&lt;/strong>. Check for three columns in the preview. For the original comma file, select &lt;strong>Comma&lt;/strong>.&lt;/li>
+&lt;li>Check that the price of Cables is &lt;strong>7.25&lt;/strong> before choosing &lt;strong>Load&lt;/strong>. If the columns are correct but the amounts are wrong, check how the spreadsheet reads decimal points. See &lt;a href="https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files">Microsoft’s text and CSV import instructions&lt;/a>.&lt;/li>
+&lt;/ol>
+&lt;h3 id="use-the-file-in-a-later-rule">Use the file in a later rule&lt;/h3>
+&lt;p>To allow export only after approval, use &lt;strong>Edit conditions&lt;/strong> to check a status field on the form. This controls whether the whole rule runs. Use &lt;strong>Columns to export&lt;/strong> to control which fields appear in the file.&lt;/p>
+&lt;p>For an email attachment, place &lt;strong>Export CSV&lt;/strong> before &lt;strong>&lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#attachments">Send email&lt;/a>&lt;/strong>. Choose &lt;strong>Review document&lt;/strong> as the attachment. Keep delivery disabled while checking the file and &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">rule order&lt;/a>.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Origin table&lt;/strong> - field that allows you to select the table you want to target when exporting into a CSV file. When selecting a table, new options appear:&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Columns to export&lt;/strong> - this is a checklist allowing you to select or deselect columns from a table that you want to keep or dismiss from exporting into the CSV file. These fields will correspond to field names given in your table, see below image for an example.&lt;/p>
-&lt;p>&lt;em>Table with three columns will correspond to &lt;strong>Columns to export&lt;/strong> option in the export CSV edit rule dialog box.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/export-csv-columns.jpg" alt="Export to export checklist">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>CSV separator&lt;/strong> - the default separator is a comma &lt;code> ,&lt;/code> but you can set it to any character, number or symbol you want. Keep in mind that the separator fields separates each column of a row. For example you can have a file that looks as follows when setting this field with a semi-colon &lt;code>;&lt;/code>as shown with Notepad below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/export-csv-semicolon.jpg" alt="Semicolon separated csv file">&lt;/p>
-&lt;p>Keep in mind when exporting a table using a separator other than a comma &lt;code>,&lt;/code> and open it in Excel, the data will not be formatted correctly within Excel as it recognises columns when only separated by commas &lt;code>,&lt;/code> for example the above file is opened with Notepad while the image below shows the same exported file opened with Excel:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/export-csv-semicolon-excel.jpg" alt="Semicolon separated csv file">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Include header row&lt;/strong> - radio button asking whether to include the header row meaning that the column title will be included or not.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Destination file field&lt;/strong> - field specifying the container which hold the csv file of the exported table. When the CSV file is present in the file field, the name of the file will be the same as the title of the table specified to export. For example if the title of a table is &lt;strong>Countries&lt;/strong>, the file will be called &lt;strong>Countrie.csv&lt;/strong>. You can download the file by clicking on the file name.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>No file appears.&lt;/strong> Check that the button rule is enabled, its conditions are met and the destination is the intended File field. Check the user’s access to its save location.&lt;/li>
+&lt;li>&lt;strong>Unexpected columns appear.&lt;/strong> Check the &lt;strong>Origin table&lt;/strong> selection and scroll through the entire checklist. Generate a fresh test file and inspect the headings again.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select the button and open &lt;strong>Rules&lt;/strong>. Use the rule name to edit, the switch to disable, the copy icon to duplicate or the bin to delete the rule. On a copy, check both the column selection and the destination.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Table rules go to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Copy table rows</title><link>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</guid><description>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/import-csv/">Import CSV&lt;/a> on an empty test table or compare the other &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Copy table rows</title><link>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>A buyer wants a second team to review lines with fewer than three units. Use &lt;strong>Copy table rows&lt;/strong> to send &lt;strong>Description&lt;/strong> and &lt;strong>Qty&lt;/strong> to &lt;strong>Review lines&lt;/strong>. Keep all three original rows and their unit prices in &lt;strong>Purchase lines&lt;/strong>.&lt;/p>
 &lt;picture>
