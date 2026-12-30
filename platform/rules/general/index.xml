@@ -1,86 +1,208 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – General rule concepts</title><link>https://docs.kianda.com/platform/rules/general/</link><description>Recent content in General rule concepts on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/general/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Adding Conditions</title><link>https://docs.kianda.com/platform/rules/general/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/conditions/</guid><description>
-&lt;p>Conditions are a key component of Kianda &lt;strong>rules&lt;/strong>. They are the &lt;strong>triggers&lt;/strong> that result in fully dynamic forms. Conditions enable you to create natural language conditions when rules should be triggered.&lt;/p>
-&lt;p>The &lt;strong>Conditions&lt;/strong> button &lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/condition.png" alt="img"> is found within all &lt;strong>rules&lt;/strong> as well as &lt;a href="https://docs.kianda.com/platform/pages/">dashboard widgets&lt;/a>. Conditions can also be set when setting data source security levels for &lt;a href="https://docs.kianda.com/platform/b2b-portals/data-access/">B2B portals&lt;/a>.&lt;/p>
-&lt;p>Conditions add an important level of interactivity, creating dynamic pathways within a process. These pathways could result from user interaction or from other events that happen.&lt;/p>
-&lt;p>Conditions work on the ‘if…then’ principle: ‘if’ the condition exists ‘then’ an action happens, and where applicable, if the condition does not exist, then another action can happen. You can use these principles as steps to implementing conditions:&lt;/p>
-&lt;ol>
-&lt;li>Create the &lt;strong>condition(s)&lt;/strong>&lt;/li>
-&lt;li>Create the &lt;strong>action(s)&lt;/strong> that will be applied as a result of the first condition being in place.&lt;/li>
-&lt;li>Where applicable, create the &lt;strong>otherwise action(s)&lt;/strong> based on other conditions being in place.&lt;/li>
-&lt;/ol>
+&lt;p>A buyer can leave &lt;strong>Supplier&lt;/strong> blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error message, write the condition for the case that should &lt;strong>stop&lt;/strong> submission.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/conditions-example.gif">
+&lt;img src="https://docs.kianda.com/images/conditions-example-still.png" alt="With Supplier blank, €999.98 passes this check and €1,000 triggers the message. Choosing a supplier at €1,000 clears the cause of the error." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated validation check. Both tests must be true at the same time for the message to appear.&lt;/em> &lt;a href="https://docs.kianda.com/images/conditions-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/conditions-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Part of the rule&lt;/th>
+&lt;th>In this example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Event&lt;/strong>&lt;/td>
+&lt;td>The buyer clicks &lt;strong>Submit&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Condition&lt;/strong>&lt;/td>
+&lt;td>The cost is at least €1,000 &lt;strong>And&lt;/strong> the supplier is blank.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Action&lt;/strong>&lt;/td>
+&lt;td>Show a message and stop submission.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>An event tells Kianda &lt;strong>when to check&lt;/strong>. The condition decides &lt;strong>whether the action applies&lt;/strong>. Changing the amount alone does not click &lt;strong>Submit&lt;/strong>. If the buyer needs to see a required marker as the amount changes, use &lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">Make required&lt;/a> on the amount field instead.&lt;/p>
 &lt;h2 id="create-the-condition">Create the condition&lt;/h2>
+&lt;p>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>, open a test process with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. On &lt;strong>Purchase request&lt;/strong>, add a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> field called &lt;strong>Estimated cost (EUR)&lt;/strong> and a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a> called &lt;strong>Supplier&lt;/strong> with at least one choice. Leave &lt;strong>Required&lt;/strong> off for &lt;strong>Supplier&lt;/strong>. Use a copy without another rule enforcing the same requirement.&lt;/p>
+&lt;h3 id="build-both-tests-in-one-group">Build both tests in one group&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>To create &lt;strong>conditions&lt;/strong>, first choose the &lt;strong>process element&lt;/strong> you want the condition to apply to – such as a form, set of forms, a field/control or set of fields. This could also be a set of common fields associated with all process instances, such as &lt;strong>Process ID&lt;/strong>, &lt;strong>Status&lt;/strong> or &lt;strong>Modified by&lt;/strong>, see image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/common-fields-in-condition.jpg" alt="Common fields used in the process element part of a condition">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Next, depending on whether the rule is applied to &lt;strong>text-based fields, date fields or user picker fields&lt;/strong>, choose from 13 text operators, 25 date operators and one additional user picker operator, as shown in the image below.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then choose a &lt;strong>value&lt;/strong>, this could be typed in text, number(s), date(s), form(s) or field(s).&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Submit&lt;/strong>. Under &lt;strong>Field properties&lt;/strong>, check that &lt;strong>Perform validation&lt;/strong> is enabled.&lt;/li>
+&lt;li>Select &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a>. In &lt;strong>Title&lt;/strong>, enter &lt;strong>Check supplier for purchases of EUR 1000 or more&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Edit conditions&lt;/strong> &amp;gt; &lt;strong>Add a conditions group&lt;/strong>. In the first row, select &lt;strong>Purchase request&lt;/strong> &amp;gt; &lt;strong>Estimated cost (EUR)&lt;/strong>. Wait for the field name to appear in the selection box.&lt;/li>
+&lt;li>Choose &lt;strong>Greater or equal&lt;/strong>, type &lt;code>1000&lt;/code> and click outside the value box. &lt;strong>Greater than&lt;/strong> would allow a request for exactly €1,000 through without a supplier.&lt;/li>
+&lt;li>Select &lt;strong>Add condition&lt;/strong> inside the same group. Choose &lt;strong>Purchase request&lt;/strong> &amp;gt; &lt;strong>Supplier&lt;/strong> and &lt;strong>Is blank&lt;/strong>. This test needs no comparison value.&lt;/li>
+&lt;li>In the dropdown at the end of the &lt;strong>first row&lt;/strong>, choose &lt;strong>And&lt;/strong>. Select &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;em>&lt;strong>Condition elements&lt;/strong>&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/condition-operators.jpg" alt="Condition elements">&lt;/p>
-&lt;p>In the case of &lt;strong>multiple conditions&lt;/strong>, you can use &lt;strong>And&lt;/strong> or &lt;strong>Or&lt;/strong> to create a group of compound conditions:&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/03/editconditions-1.gif" alt="img">&lt;/p>
-&lt;p>The result is a flexible process workflow that will result in desired actions based on any number of conditions.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/conditions-supplier-group.jpg" alt="Edit conditions with Estimated cost (EUR) Greater or equal 1000 joined by And to Supplier Is blank in the same group.">&lt;/p>
+&lt;p>&lt;em>The dropdown on the first row joins the two tests. The And and Or buttons below the group join separate groups.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-summary-and-set-the-message">Check the summary and set the message&lt;/h3>
+&lt;ol>
+&lt;li>Read the summary under &lt;strong>Edit conditions&lt;/strong>. It should include &lt;strong>Estimated cost (EUR) Greater or equal 1000&lt;/strong> and &lt;strong>Supplier Is blank&lt;/strong>, joined by &lt;strong>And&lt;/strong>. If only one test appears, reopen the editor and complete the missing row before continuing.&lt;/li>
+&lt;li>In &lt;strong>Error message to display when rule conditions above apply&lt;/strong>, enter &lt;code>Select a supplier for purchases of €1,000 or more.&lt;/code>&lt;/li>
+&lt;li>Leave &lt;strong>Trigger rules if validation condition apply&lt;/strong> empty for this example. Select &lt;strong>OK&lt;/strong> and save the test design. Reopen the rule and check both tests are still there.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/conditions-supplier-warning.jpg" alt="Validate input on Submit shows both conditions in the summary, the supplier message and an empty trigger selector.">&lt;/p>
+&lt;p>When both tests apply, validation stops execution. Ordinary rules, saving and closing are skipped. When either test is false, this rule raises no error. Other validation checks can still stop submission.&lt;/p>
+&lt;h3 id="test-the-boundary-and-the-correction">Test the boundary and the correction&lt;/h3>
+&lt;p>In an isolated test process, check the actions on &lt;strong>Submit&lt;/strong> before testing. A successful submission can save a record or send an email. Use a fresh test request after each successful submission.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Estimated cost&lt;/th>
+&lt;th>Supplier&lt;/th>
+&lt;th>Expected result for this rule&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>€999.98&lt;/td>
+&lt;td>Blank&lt;/td>
+&lt;td>No message.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>€999.98&lt;/td>
+&lt;td>Selected&lt;/td>
+&lt;td>No message.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>€1,000.00&lt;/td>
+&lt;td>Blank&lt;/td>
+&lt;td>The message appears and the form stays open.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>€1,000.00&lt;/td>
+&lt;td>Selected&lt;/td>
+&lt;td>On the same request, choose a supplier and submit again. The rule no longer blocks submission.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/conditions-and-or.svg" alt="And gives one error, at €1,000 with no supplier. Or also blocks €999.98 with no supplier and €1,000 with a supplier.">&lt;/p>
+&lt;p>&lt;em>Illustration of the same four requests. Or would reject two valid purchases because either test alone would be enough.&lt;/em>&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>The message appears below €1,000.&lt;/strong> Check the first row for &lt;strong>Or&lt;/strong> and confirm the amount test is present.&lt;/li>
+&lt;li>&lt;strong>Choosing a supplier makes no difference.&lt;/strong> Check that the summary includes &lt;strong>Supplier Is blank&lt;/strong>, and that it refers to the same list the buyer uses.&lt;/li>
+&lt;li>&lt;strong>Nothing happens until submission.&lt;/strong> This rule is on &lt;strong>Submit&lt;/strong>. Use a field rule for an immediate response to a change.&lt;/li>
+&lt;/ul>
+&lt;h3 id="choose-fields-operators-and-groups">Choose fields, operators and groups&lt;/h3>
+&lt;p>The available operators depend on the field type. Pick the field first, then the comparison. A number can use a typed threshold, a date can use &lt;strong>Is Today&lt;/strong>, and a &lt;a href="https://docs.kianda.com/platform/designer/#instance-common-fields">common field&lt;/a> such as &lt;strong>Status&lt;/strong> can use &lt;strong>Equals&lt;/strong> with a value from your process. For a changing value, select the field that holds it.&lt;/p>
+&lt;p>Use &lt;strong>Add a conditions group&lt;/strong> when a second set of tests should be evaluated together. For example, to flag either a missing supplier on a high-value purchase &lt;strong>or&lt;/strong> a missing cost, keep the first two rows joined by &lt;strong>And&lt;/strong>. In a second group, test &lt;strong>Estimated cost (EUR) Is blank&lt;/strong>. Select &lt;strong>Or&lt;/strong> between groups. Use a separate validation rule if a missing cost needs its own message.&lt;/p>
 &lt;h3 id="rule-actions--example-hide-or-disable-rule">Rule action(s) – example Hide or Disable rule&lt;/h3>
-&lt;p>To create &lt;strong>actions&lt;/strong> and where applicable, &lt;strong>otherwise actions&lt;/strong>, the &lt;strong>action will depend on the rule&lt;/strong> that is chosen. All Kianda rules use a natural language structure to make it is easy to apply actions. For example, for the &lt;strong>Workflow rule&lt;/strong>, &lt;strong>Hide or Disable&lt;/strong>, you can choose forms and fields from your process and then apply seven possible actions (as shown below).&lt;/p>
-&lt;p>&lt;strong>Action elements for Hide or Disable&lt;/strong>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/hideoptions-1024x477.gif" alt="7 actions for Hide or Disable">&lt;/p>
-&lt;p>The actions within &lt;strong>Hide or disable&lt;/strong> are:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Hide&lt;/strong> will hide a process element (forms or fields) from view.&lt;/li>
-&lt;li>&lt;strong>Show&lt;/strong> will show the element.&lt;/li>
-&lt;li>&lt;strong>Disable&lt;/strong> blocks a user from editing an element.&lt;/li>
-&lt;li>&lt;strong>Enable&lt;/strong> allows a user to add a value to an element.&lt;/li>
-&lt;li>&lt;strong>Toggle visible&lt;/strong> will toggle between showing an element or not, based on subsequent clicks of a field that the rule is applied to.&lt;/li>
-&lt;li>&lt;strong>Toggle enable&lt;/strong> will toggle between allowing an element to be edited or not, based on subsequent clicks of a field that the rule is applied to.&lt;/li>
-&lt;li>&lt;strong>Hide and clear&lt;/strong> will allow you to hide a process element and clear the details. For example, if a toggle button has this rule applied, with an &lt;strong>otherwise action&lt;/strong> of &lt;strong>show&lt;/strong> on a textbox, then if one value is chosen on the toggle button, the user is allowed enter details into the textbox. The otherwise action is that the field is hidden and cleared of data, so that no data can be retrieved. This might be useful, for example, when sensitive information is used, like a social security number on a form.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>Note&lt;/strong>: You can use rules to create &lt;strong>actions&lt;/strong> &lt;strong>without conditions&lt;/strong> too. In this case the rule will simply execute, for example when a form or field is clicked on.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Depending on how the rule is applied, for example to a &lt;strong>Submit&lt;/strong> button, the rule order is important to consider, see &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about rule implementation, go to the main &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> page and then click on the links to the different rule categories.&lt;/p></description></item><item><title>Platform: Multiple rules</title><link>https://docs.kianda.com/platform/rules/general/multiple-rules/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/multiple-rules/</guid><description>
-&lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>When working with rules in forms, a key principle to consider is &lt;strong>rule order&lt;/strong>. Rule order is important if there are &lt;strong>multiple rules&lt;/strong> attached to an item like a button or form field to determine the sequence of rule execution. As a form designer, you can change the order of execution to suit your specific process design.&lt;/p>
-&lt;p>Remember you can assign rules at:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Process level&lt;/strong> - onload rules that execute when a new process instance is initiated.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-level-rule-example.jpg" alt="Process level rule example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Form level&lt;/strong> - onload rules that execute when a form is submitted.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/form-level-rule.jpg" alt="Form level rules">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Button/field level&lt;/strong> - rules attached to buttons or fields within forms, or at the end of a form, for example a Submit button. An example of rule order is given at this level in the section below &lt;a href="#rule-order-example">Rule order example&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>Rules are typically synchronously executed in Kianda, so for example when using a &lt;a href="https://docs.kianda.com/platform/rules/workflow/start-a-process/">Start a process&lt;/a> rule, when the rule is executed first any mappings from a secondary/target process are mapped into a primary process, and from there if there are any rules to trigger on the secondary/target process those are executed, but a rule will only execute when the previous rule has completed. This is different to asynchronous execution where the system will execute rules without waiting for the previous rule execution to finish. Within time defined rules, like &lt;a href="https://docs.kianda.com/platform/rules/workflow/start-a-process/">Start a process&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> there is an option to choose between synchronous/in-series or asynchronous/in-parallel where the latter may be useful for rules without dependency.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/execute-in-series.jpg" alt="Execute in series option on rules">&lt;/p>
-&lt;h2 id="rule-order-example">Rule order example&lt;/h2>
-&lt;p>For example, you may want a process to send automated emails to a safety manager, where the email includes submitted form data. In this case a &lt;strong>Send email rule&lt;/strong> could be attached to a form &lt;strong>Submit&lt;/strong> button so an email is sent once the button is clicked. This will result in an automated email to a designated person. To generate a report of the completed form, you can use the &lt;strong>Generate word&lt;/strong> &lt;strong>document&lt;/strong> &lt;strong>rule&lt;/strong> triggered again when the &lt;strong>Submit&lt;/strong> button is clicked. In this example the &lt;strong>Generate word document rule&lt;/strong> has to be executed &lt;u>before&lt;/u> the &lt;strong>Send email rule&lt;/strong>, so that the Word document can be generated and then attached to the email.&lt;/p>
-&lt;p>The rule order consideration is therefore particularly important when rules are &lt;strong>dependent&lt;/strong> on each other - where the output of one rule is the input of another rule.&lt;/p>
-&lt;h2 id="changing-the-rule-order-of-multiple-rules">Changing the rule order of multiple rules&lt;/h2>
-&lt;p>In the example below we will look at changing the rule order of a Send email rule attached to a Submit button. The &lt;strong>Submit&lt;/strong>, &lt;strong>Save&lt;/strong> and &lt;strong>Close&lt;/strong> buttons by default already have &lt;strong>Submit&lt;/strong>, &lt;strong>Save&lt;/strong> and &lt;strong>Close&lt;/strong> process rules attached, in order to allow form shutdown.&lt;/p>
-&lt;p>To change rule order, when the rule is created:&lt;/p>
+&lt;p>For a visibility change, attach &lt;a href="https://docs.kianda.com/platform/rules/workflow/hide-or-disable/">Hide or disable&lt;/a> to &lt;strong>Supplier&lt;/strong>. Start with a hidden &lt;strong>Supplier details&lt;/strong> panel.&lt;/p>
 &lt;ol>
-&lt;li>Click on the item that has multiple rules attached, for example a &lt;strong>Submit&lt;/strong> button. Remember by default Submit buttons in forms will have &amp;lsquo;form shutdown&amp;rsquo; rules, namely &lt;strong>Submit&lt;/strong>, &lt;strong>Save&lt;/strong> and &lt;strong>Close&lt;/strong>.&lt;/li>
-&lt;li>Click on &lt;strong>Rules&lt;/strong> in the right-hand pane, drag the &lt;strong>Send email&lt;/strong> rule to the top of the list by clicking on the rule and drag it to the top of the list, before &lt;strong>Submit&lt;/strong>, &lt;strong>Save&lt;/strong> and &lt;strong>Close&lt;/strong> rules.&lt;/li>
+&lt;li>In &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>Supplier&lt;/strong> and &lt;strong>Not blank&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Action&lt;/strong>, select &lt;strong>Supplier details&lt;/strong> and &lt;strong>Show&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Add otherwise action&lt;/strong> and choose &lt;strong>Hide&lt;/strong> for the same panel. Select &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/03/ruleorder_frame.png" alt="img">&lt;/p>
-&lt;p>The video below shows an example of a &lt;strong>Send email rule&lt;/strong> being created and saved. The rule is attached to the &lt;strong>Submit&lt;/strong> button. Once the rule is created, by default the new rule goes to the bottom of the list of rules. To move the rule, simply click on it and drag it to where you wish to place it. In this example we want the email sent &lt;u>before&lt;/u> any of the shutdown processes like Submit or Save, but after a &lt;strong>Generate Inspection&lt;/strong> rule, so the output from that rule can be used in the Send email rule.&lt;/p>
-&lt;video width="100%" style="width:100%" controls>
-&lt;source src="https://docs.kianda.com/videos/short-rule-order.mp4">
-Your browser does not support the video tag.
-&lt;/source>
-&lt;/video>
+&lt;p>Choose one supplier, switch to another, then clear the list. The panel should stay visible for both selections and hide when the list is empty. A toggle could hide it on the second selection.&lt;/p>
+&lt;p>Use &lt;strong>Hide and clear&lt;/strong> only when you intend to discard the field value. Hiding or clearing a field does not establish who can read the record or prove that previously saved data has been erased. Review &lt;a href="https://docs.kianda.com/security/process-level-security/">process and field security&lt;/a> separately.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about rule implementation, go to the main &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> page and then click on the links to the different rule categories.&lt;/p></description></item><item><title>Platform: Expression builder</title><link>https://docs.kianda.com/platform/rules/general/expression-builder/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/expression-builder/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check rule order&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/conditions/">filter a dashboard widget&lt;/a> or review &lt;a href="https://docs.kianda.com/platform/portals/data-access/">portal data access&lt;/a>.&lt;/p></description></item><item><title>Platform: Multiple rules</title><link>https://docs.kianda.com/platform/rules/general/multiple-rules/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/multiple-rules/</guid><description>
+&lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>A buyer looks up a supplier, then mistypes the next code. The previous supplier&amp;rsquo;s name is still on the form. To prevent that, put two rules on the code field. &lt;strong>Reset the result first&lt;/strong>, then &lt;strong>look up the new code&lt;/strong>. Only a match should replace the reset value.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rules-example.gif">
+&lt;img src="https://docs.kianda.com/images/rules-example-still.png" alt="The same form shows Alder Office Demo for SUP-001, No supplier matched for SUP-MISSING, then Birch AV Demo for SUP-002." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Captured preview states. Watch Lookup result as the code changes from a match to a missing code and back to a match.&lt;/em> &lt;a href="https://docs.kianda.com/images/rules-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/rules-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="what-runs-first">What runs first&lt;/h3>
+&lt;p>Start with the event. A process rule runs on load, a form rule on submission, a field rule when the field changes and a button rule when the button is clicked. Reordering the rules on one field only changes the order on that field.&lt;/p>
+&lt;p>On a &lt;strong>Submit&lt;/strong> button with &lt;strong>Perform validation&lt;/strong> enabled, Kianda uses three queues.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rule-execution-queues.svg" alt="Validation runs first. Failure ends execution. If validation passes, ordinary rules run before saving and closing.">&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Validation.&lt;/strong> If the conditions on a &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> rule apply, execution stops. No ordinary rules run and the form is neither saved nor closed.&lt;/li>
+&lt;li>&lt;strong>Rules.&lt;/strong> When validation passes, order ordinary actions so each result exists before the next action needs it.&lt;/li>
+&lt;li>&lt;strong>Saving and closing.&lt;/strong> The configured save and close actions run last.&lt;/li>
+&lt;/ol>
+&lt;p>Moving an email higher in the list cannot make it run before validation. &lt;strong>Execute in series&lt;/strong> on &lt;a href="https://docs.kianda.com/platform/rules/workflow/start-a-process/">Start a process&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> controls server-side execution. It does not rearrange the rules on your button.&lt;/p>
+&lt;h2 id="rule-order-example">Rule order example&lt;/h2>
+&lt;p>Open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Use a test account that can read a &lt;strong>Supplier Directory&lt;/strong> process with &lt;strong>Supplier code&lt;/strong> and &lt;strong>Supplier name&lt;/strong> fields. Use unique codes and leave one code out of the directory.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Supplier code&lt;/th>
+&lt;th>Supplier name&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>SUP-001&lt;/code>&lt;/td>
+&lt;td>Alder Office Demo&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SUP-002&lt;/code>&lt;/td>
+&lt;td>Birch AV Demo&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>On your test form, add two &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields called &lt;strong>Test supplier code&lt;/strong> and &lt;strong>Lookup result&lt;/strong>. Leave &lt;strong>Lookup result&lt;/strong> visible and turn off &lt;strong>Enabled&lt;/strong> so a tester cannot type over the result. Attach both rules to &lt;strong>Test supplier code&lt;/strong> and leave &lt;strong>Edit conditions&lt;/strong> empty on each so they run on the same change.&lt;/p>
+&lt;h3 id="1-reset-the-old-result">1. Reset the old result&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Test supplier code&lt;/strong> and choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>.&lt;/li>
+&lt;li>Enter &lt;strong>Reset before supplier lookup&lt;/strong> in &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Field value mapping&lt;/strong>, set &lt;strong>Form field to set&lt;/strong> to &lt;strong>Lookup result&lt;/strong>. In &lt;strong>Value or expression&lt;/strong>, type &lt;code>No supplier matched&lt;/code> as text. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rules-reset-result.jpg" alt="Set form field maps the text No supplier matched to Lookup result.">&lt;/p>
+&lt;h3 id="2-replace-the-result-when-a-supplier-matches">2. Replace the result when a supplier matches&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Test supplier code&lt;/strong> again. Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> and enter &lt;strong>Test supplier code match&lt;/strong> in &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Select data source&lt;/strong> and locate &lt;strong>Supplier Directory&lt;/strong> under &lt;strong>Kianda&lt;/strong> &amp;gt; &lt;strong>Processes&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Data source filter&lt;/strong>. Set &lt;strong>Supplier code&lt;/strong> &lt;strong>Equals&lt;/strong> &lt;strong>Test supplier code&lt;/strong>. Pick the form field on the right so the filter uses the code the buyer entered. Typing the field name would compare every record with that text.&lt;/li>
+&lt;li>Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong> and &lt;strong>Max rows&lt;/strong> to &lt;strong>1&lt;/strong> for this single-result example.&lt;/li>
+&lt;li>Under &lt;strong>Results mapping&lt;/strong>, select &lt;strong>Lookup result&lt;/strong> on the left and &lt;strong>Supplier name&lt;/strong> on the right. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rules-supplier-filter.jpg" alt="Find items filters Supplier code by the Test supplier code field and maps Supplier name into Lookup result.">&lt;/p>
+&lt;p>&lt;em>The data source filter selects rows. A condition on the rule would decide whether the lookup runs at all.&lt;/em>&lt;/p>
+&lt;h2 id="changing-the-rule-order-of-multiple-rules">Changing the rule order of multiple rules&lt;/h2>
+&lt;ol>
+&lt;li>Select &lt;strong>Test supplier code&lt;/strong> and open &lt;strong>Rules&lt;/strong> in the right-hand pane.&lt;/li>
+&lt;li>Find &lt;strong>Reset before supplier lookup&lt;/strong> and &lt;strong>Test supplier code match&lt;/strong>. If the lookup is first, drag the reset rule by its title and drop it above the lookup. Wait for the list to settle.&lt;/li>
+&lt;li>Check that both rules are enabled, save the design and reopen the field to confirm the order.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/rules-supplier-order.jpg" alt="The Rules pane shows two enabled rules, with the reset above the supplier lookup.">&lt;/p>
+&lt;p>&lt;em>If the pane shortens a title, select it to check the full name and mapping.&lt;/em>&lt;/p>
+&lt;h3 id="test-all-three-changes-on-one-form">Test all three changes on one form&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/designer/#preview-a-process">Preview the process&lt;/a>. Change &lt;strong>Test supplier code&lt;/strong>, press &lt;strong>Tab&lt;/strong> and wait for each result before entering the next code. Keep the form open throughout. Starting a fresh form would hide the stale-value problem.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Enter in order&lt;/th>
+&lt;th>Expected Lookup result&lt;/th>
+&lt;th>What this checks&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>SUP-001&lt;/code>&lt;/td>
+&lt;td>Alder Office Demo&lt;/td>
+&lt;td>A match replaces the reset text.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SUP-MISSING&lt;/code>&lt;/td>
+&lt;td>No supplier matched&lt;/td>
+&lt;td>A lookup with no matching row leaves the reset text in place.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SUP-002&lt;/code>&lt;/td>
+&lt;td>Birch AV Demo&lt;/td>
+&lt;td>The next match replaces the reset text again.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ul>
+&lt;li>&lt;strong>The previous name remains.&lt;/strong> Check that the reset runs on every change and writes to the same field as the lookup. A search returning no rows can leave a previous value untouched. An error mapping alone does not handle this case.&lt;/li>
+&lt;li>&lt;strong>Even a known code shows the reset text.&lt;/strong> Check that the reset runs first, the code exists, the filter uses the field and the test account can read the directory. The reset text alone cannot tell you whether the search succeeded. On a business form, use a message such as &lt;code>Supplier could not be verified&lt;/code>.&lt;/li>
+&lt;li>&lt;strong>The order is unclear.&lt;/strong> Select &lt;strong>Run&lt;/strong> and open the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">rule debugger&lt;/a> with &lt;strong>Enable / Disable Rule debugging&lt;/strong>. Use &lt;strong>Resume&lt;/strong> to finish any load rules, then change the code. Use &lt;strong>Execute rule&lt;/strong> to inspect the reset followed by the lookup. Select &lt;strong>Stop debug&lt;/strong> when finished.&lt;/li>
+&lt;/ul>
+&lt;h3 id="apply-the-same-principle-to-email-attachments">Apply the same principle to email attachments&lt;/h3>
+&lt;p>If a purchase review needs an attachment, put &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate Word document&lt;/a> before &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email&lt;/a> on the same button. Save the generated file to &lt;strong>Review document&lt;/strong>. On the email body toolbar, choose &lt;strong>Attach a file to email&lt;/strong> &amp;gt; &lt;strong>Review document&lt;/strong> &amp;gt; &lt;strong>Insert attachment&lt;/strong>. Check &lt;strong>Attachments&lt;/strong> for the generated document. Selecting the template would attach the unfilled source. Check the generated file contains the current request details before testing delivery to an approved test mailbox.&lt;/p>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Add conditions&lt;/a> to control when a rule applies, &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">schedule a reminder&lt;/a> or explore other &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Expression builder</title><link>https://docs.kianda.com/platform/rules/general/expression-builder/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/expression-builder/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>Expressions allow you to put together form &lt;strong>identifiers&lt;/strong> (form field IDs) and &lt;strong>constants&lt;/strong> with &lt;strong>operators&lt;/strong> and &lt;strong>functions&lt;/strong> to return a &lt;strong>dynamic value&lt;/strong> that can be used in various places – for example, in a form or field rule to automate processes.&lt;/p>
 &lt;p>&lt;em>&lt;strong>Expressions&lt;/strong>&lt;/em>&lt;/p>

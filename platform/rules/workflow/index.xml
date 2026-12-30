@@ -617,94 +617,95 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/workflow/hide-or-disable/">Show the supplier panel only when a supplier is selected&lt;/a> or explore other &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Schedule a rule</title><link>https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>&lt;strong>Schedule a rule&lt;/strong> allows you to schedule a rule or a field to be triggered &lt;strong>immediately&lt;/strong>, at some &lt;strong>point in the future&lt;/strong> or &lt;strong>recurring&lt;/strong>. If a form field has &lt;strong>multiple&lt;/strong> rules attached to it, that include the &lt;strong>Schedule a rule&lt;/strong> rule, rules can execute sequentially and you can change the order of the rule execution, see &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> for details. You can also select a specific rule to execute. For example in the image below, the text box field &lt;strong>First Name&lt;/strong> is expanded to show two rules. You can select all or just one rule to be triggered. You can select all rules by selecting the &lt;strong>First Name&lt;/strong> text box itself or to select just one rule you can expand the field and selecting the desired rule you want to schedule:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-rule-single-rule.jpg" alt="Selecting one rule to be triggered">&lt;/p>
+&lt;p>A buyer wants to remind a reviewer every other Monday at 10:00 and stop after two reminders. Use &lt;strong>Schedule a rule&lt;/strong> on &lt;strong>Submit&lt;/strong> to set up the task. Select the reminder email as its target so the task runs just that rule.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/schedule-example.gif">
+&lt;img src="https://docs.kianda.com/images/schedule-example-still.png" alt="Starting with the first scheduled Monday, send one reminder, skip the next Monday and send the second reminder two weeks after the first." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated schedule. Every sets the interval between runs. After limits how many times the task runs.&lt;/em> &lt;a href="https://docs.kianda.com/images/schedule-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/schedule-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use a schedule for a later action or a recurring task. If you only need one action to follow another on the same click, see &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a>.&lt;/p>
+&lt;p>Decide &lt;strong>what creates the task&lt;/strong> and &lt;strong>what the task runs&lt;/strong> separately. A button click, a field change, a form submission or a process load can run the scheduling rule. If you attach it to the process, consider what should happen when someone opens the same record again.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-target-choice.svg" alt="Selecting Review actions targets both Build purchase review and Send review reminder. Selecting the child rule targets the reminder alone.">&lt;/p>
+&lt;p>&lt;em>Illustration of the target picker. Expand the field and open Rules to select one action.&lt;/em>&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>The following step illustrates a scenario to schedule a reminder email using the &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email rule&lt;/a> when a form is submitted:&lt;/p>
+&lt;p>Open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Use an approved test mailbox for every recipient. A scheduled email can reach real people.&lt;/p>
+&lt;h3 id="choose-the-reminder-rule">Choose the reminder rule&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Schedule a rule&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Schedule a rule&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-rule-details.jpg" alt="Go to form rule">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Action&lt;/strong> fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select the field or rule to trigger on schedule&lt;/strong> - allows you to select a field or rule you want to trigger. If a field has multiple rules, they will be triggered sequentially and you can change the order of the rule execution, see &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> for details. You can also select a specific rule from a field with multiple rules by drilling down and selecting the desired rule. In this example we want to select a rule called &lt;strong>Send email&lt;/strong> which is attached to the &lt;strong>Submit&lt;/strong> button.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-rule-send-email.jpg" alt="Schedule a send email rule">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Schedule&lt;/strong> - allows you to choose a time of schedule. For this example we will select to send the email &lt;strong>Weekly&lt;/strong> at 10 am every 2 weeks.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-rule-weekly.jpg" alt="Schedule a send email rule">&lt;/p>
-&lt;p>You can select a different type of schedule that is suited to your rule, here are the options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>One time&lt;/strong> - Select &lt;strong>Time mode&lt;/strong> as &lt;strong>Absolute&lt;/strong> or &lt;strong>Relative&lt;/strong> from now. If &lt;strong>Absolute&lt;/strong>, you can select the time using the clock icon and the date using the calendar icon or you can select a form field (where the date is stored) by clicking on the icon with black discs &lt;img src="https://docs.kianda.com/images/icon-blackdisks.jpg" alt="Disks">. If &lt;strong>Relative&lt;/strong> from now, enter the days, hours and minutes directly.&lt;/li>
-&lt;li>&lt;strong>Minutes&lt;/strong> - select the number of minutes you want the scheduled rule to reoccur.&lt;/li>
-&lt;li>&lt;strong>Hourly&lt;/strong> - select the number of minutes and hours you want the scheduled rule to reoccur.&lt;/li>
-&lt;li>&lt;strong>Daily&lt;/strong> - select the time of day and the number of days you want the scheduled rule to reoccur. You can select that the rule will trigger only on week days by enabling the &lt;strong>Week days only&lt;/strong> checkbox.&lt;/li>
-&lt;li>&lt;strong>Weekly&lt;/strong> - select a day of the week, time of the day and the number of weeks that you want the scheduled rule to reoccur.&lt;/li>
-&lt;li>&lt;strong>Monthly&lt;/strong> - select the date of the month or &lt;strong>First, Second, Third, Fourth, Last&lt;/strong> weekday of the month. You can also select a specific time that you want the scheduled rule to reoccur.&lt;/li>
-&lt;li>&lt;strong>Immediately&lt;/strong> - the rule will trigger immediately.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Expire&lt;/strong> - It is possible to set the schedule rule to expire by enabling &lt;strong>Expire&lt;/strong> checkbox. For this example we will use the &lt;strong>When&lt;/strong> option and apply a condition. The goal of the reminder is to send it every two weeks until the status of the process is completed. In the &lt;strong>condition&lt;/strong> of the &lt;strong>When&lt;/strong> option, select &lt;strong>Status&lt;/strong> from the &lt;a href="https://docs.kianda.com/platform/application-designer/process/common-fields/">Common fields&lt;/a> and make it &lt;strong>equals&lt;/strong> to &lt;strong>completed&lt;/strong> as shown in the image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-rule-status.jpg" alt="Schedule a send email rule">&lt;/p>
-&lt;p>There are three options when to expire the scheduled rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>By&lt;/strong> - the rule will expire by the date and time given. Either select the time using the clock icon and the date using the calendar icon OR select a form field (where the date is stored) by clicking on the icon with black discs.&lt;/li>
-&lt;li>&lt;strong>After&lt;/strong> - the rule will expire after a set number of occurrences. Select the number of occurrences in the blank field or click on the icon with black discs to choose a field where the number of occurrences is stored.&lt;/li>
-&lt;li>&lt;strong>When&lt;/strong> - add a condition which will cause the rule to expire when it is true.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;p>You are also presented with &lt;strong>two more options&lt;/strong> when selecting any of the &lt;strong>Schedule&lt;/strong> options except &lt;strong>Immediately&lt;/strong>, the options are:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-rule-extra-options.jpg" alt="Extra options for the schedule a rule">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Make task unique&lt;/strong> - enable this option to prevent a second identical task being created for this instance of the process&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Execute in series&lt;/strong> - select &lt;strong>Yes&lt;/strong> if you want the server-side execution to be in series rather than in parallel.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>On &lt;strong>Purchase request&lt;/strong>, prepare a separate button called &lt;strong>Review actions&lt;/strong>. Add a &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email&lt;/a> rule called &lt;strong>Send review reminder&lt;/strong> to it. Set the test recipient, subject and message. Keep this email off &lt;strong>Submit&lt;/strong> so it cannot also run as an ordinary rule on the original click. Clicking &lt;strong>Review actions&lt;/strong> directly can also send the email. Leave the button alone during the test.&lt;/li>
+&lt;li>Select &lt;strong>Submit&lt;/strong> and choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Schedule a rule&lt;/strong>. Enter &lt;strong>Remind the purchase reviewer&lt;/strong> in &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>If only some requests need reminders, use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to decide when to create the task. Leave the conditions empty for this exercise.&lt;/li>
+&lt;li>Under &lt;strong>Select the field or rule to trigger on schedule&lt;/strong>, expand &lt;strong>Review actions&lt;/strong> &amp;gt; &lt;strong>Rules&lt;/strong> and choose &lt;strong>Send review reminder&lt;/strong>. Check that the selected path ends with the email rule. Selecting the button targets all its rules. Selecting &lt;strong>Submit&lt;/strong> could include the scheduling rule itself.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-review-target.jpg" alt="The selected path reads Generate review copy, Rules, Purchase review email – disabled test.">&lt;/p>
+&lt;p>&lt;em>Designer example with a disabled test email. The path ends in a rule name. In your example, look for Review actions &amp;gt; Rules &amp;gt; Send review reminder.&lt;/em>&lt;/p>
+&lt;h3 id="set-the-interval-and-the-limit">Set the interval and the limit&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Weekly&lt;/strong>. Set &lt;strong>Week day&lt;/strong> to &lt;strong>Monday&lt;/strong>, &lt;strong>At&lt;/strong> to &lt;strong>10:00&lt;/strong> and &lt;strong>Every&lt;/strong> to &lt;strong>2&lt;/strong>.&lt;/li>
+&lt;li>Tick &lt;strong>Expire&lt;/strong>, choose &lt;strong>After&lt;/strong> and enter &lt;strong>2&lt;/strong> occurrences. The first run counts as one.&lt;/li>
+&lt;li>Tick &lt;strong>Make task unique&lt;/strong>. Kianda matches the task title and instance name. Use distinct titles for different reminders on the same request.&lt;/li>
+&lt;li>Leave &lt;strong>Execute in series&lt;/strong> at &lt;strong>No&lt;/strong> for this single target. Choose &lt;strong>Yes&lt;/strong> when you need sequential server-side execution. To change the order of ordinary rules on a button, edit its &lt;strong>Rules&lt;/strong> list.&lt;/li>
+&lt;li>Check the target and select &lt;strong>OK&lt;/strong> to keep the rule, or &lt;strong>Close&lt;/strong> to discard your changes. Save the test design before trying it.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-weekly-limit.jpg" alt="Weekly on Monday at 10:00 every two weeks, expiring after two occurrences, with Make task unique selected and Execute in series set to No.">&lt;/p>
+&lt;h3 id="stop-when-the-request-is-complete">Stop when the request is complete&lt;/h3>
+&lt;p>A two-run limit alone can still send a reminder after approval. If reminders should continue only until the request reaches a particular status, use &lt;strong>When&lt;/strong> in place of &lt;strong>After&lt;/strong>.&lt;/p>
+&lt;ol>
+&lt;li>Check the value your process uses for completion in &lt;a href="https://docs.kianda.com/platform/designer/#instance-common-fields">Common fields&lt;/a>.&lt;/li>
+&lt;li>Under &lt;strong>Expire&lt;/strong>, select &lt;strong>When&lt;/strong>, open &lt;strong>Conditions apply&lt;/strong> and choose &lt;strong>Add a conditions group&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Common fields&lt;/strong> &amp;gt; &lt;strong>Status&lt;/strong>, choose &lt;strong>Equals&lt;/strong> and enter the completion value. Select &lt;strong>OK&lt;/strong> and check the summary. Use &lt;strong>Completed&lt;/strong> only if it matches your process.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-expire-status.jpg" alt="Expire is set to When and the condition summary reads Status Equals Completed.">&lt;/p>
+&lt;p>&lt;em>Use Edit conditions to control when the scheduling rule runs. Use Expire to control when the recurring task ends.&lt;/em>&lt;/p>
+&lt;p>Choose &lt;strong>By&lt;/strong> for a deadline. Enter a date and time or select a field containing the deadline. &lt;strong>After&lt;/strong> also accepts a field containing the number of occurrences.&lt;/p>
+&lt;h3 id="choose-another-schedule">Choose another schedule&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Schedule&lt;/th>
+&lt;th>What to set&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>One time&lt;/strong>&lt;/td>
+&lt;td>Use &lt;strong>Absolute&lt;/strong> for a specific date and time or a date field. Use &lt;strong>Relative from now&lt;/strong> for a delay in days, hours and minutes.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Minutes&lt;/strong>&lt;/td>
+&lt;td>Enter the interval in minutes in &lt;strong>Every&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Hourly&lt;/strong>&lt;/td>
+&lt;td>Set &lt;strong>Minutes of hour&lt;/strong> and the number of hours in &lt;strong>Every&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Daily&lt;/strong>&lt;/td>
+&lt;td>Set &lt;strong>At&lt;/strong> and &lt;strong>Every&lt;/strong>. Select &lt;strong>Week days only&lt;/strong> to exclude weekends.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Weekly&lt;/strong>&lt;/td>
+&lt;td>Choose the weekday, time and number of weeks between runs.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Monthly&lt;/strong>&lt;/td>
+&lt;td>Choose &lt;strong>Day&lt;/strong> for a date or &lt;strong>The&lt;/strong> for a weekday such as the last Friday. Set the time.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Immediately&lt;/strong>&lt;/td>
+&lt;td>Trigger the target straight away.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="check-the-task">Check the task&lt;/h3>
+&lt;p>In an isolated test process, check every action on &lt;strong>Submit&lt;/strong> before using it. After a successful test submission, ask an administrator to open &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/">Administration &amp;gt; Scheduled tasks&lt;/a> and select &lt;strong>Show All&lt;/strong> to include tasks created by process rules.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>No task appears.&lt;/strong> Check the process and instance, whether validation stopped submission and whether the scheduling rule&amp;rsquo;s conditions were met.&lt;/li>
+&lt;li>&lt;strong>The next run looks wrong.&lt;/strong> Compare the displayed next run with the intended first Monday and time. Check &lt;strong>Every&lt;/strong> before changing &lt;strong>After&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>An email arrives on submission.&lt;/strong> Look for a separate email rule on &lt;strong>Submit&lt;/strong>. Check the scheduled target as well.&lt;/li>
+&lt;li>&lt;strong>A reminder is missing.&lt;/strong> Check the last run, status and &lt;strong>Show task history&lt;/strong>. Check the recipient and mailbox separately. &lt;strong>Trigger task manually&lt;/strong> can run the action again.&lt;/li>
+&lt;/ul>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>To &lt;strong>disable&lt;/strong> a rule, click the slider across beside the rule name.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Submit&lt;/strong> and find the scheduling rule under &lt;strong>Rules&lt;/strong>. Select the title to edit it, use the slider to disable it, or use &lt;strong>Duplicate&lt;/strong> or the bin icon to copy or delete it. Check existing tasks separately in &lt;strong>Scheduled tasks&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/#working-with-rules">Working with rules&lt;/a>.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Set up an email&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">check the order of actions&lt;/a> or explore other &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow rules&lt;/a>.&lt;/p></description></item></channel></rss>
