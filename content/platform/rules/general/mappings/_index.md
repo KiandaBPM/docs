@@ -5,92 +5,91 @@ weight: 3
 ---
 
 ## Introduction
-Success and Error mapping is used to denote the success or failure of certain rules being executed where data is being transferred or a rule is connected to a data connector. As a user with an **administrator** or **designer** role, you can use Kianda **Designer** to populate fields within the Kianda form, using the **Edit rule** dialog box to set parameters for success and error mapping.
 
+A buyer enters a new supplier code and the previous supplier's name stays on the form. What went wrong? **Find items** can finish without returning a row. In that case there is no new name to map, and the previous value can remain. Reset the result before each lookup and handle a reported error separately.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/mapping-supplier-example.gif">
+  <img src="/images/mapping-supplier-example-still.png" alt="A returned name replaces the reset text. No row leaves the reset text in place. A reported error can display a separate message." style="max-width:100%;height:auto">
+</picture>
+
+*Illustration of three outcomes. Lookup unavailable is example text you can configure for an error.* [Replay the GIF](/images/mapping-supplier-example.gif) · [View the still](/images/mapping-supplier-example-still.png)
 
 ## When to use
-Success and Error mapping should be with rule execution, displaying values that you want for rule execution success or failure.
 
-**You can use mapping with the following rules:**
+A mapping pairs a value with the field that should receive it. Read the arrow on the panel before selecting the fields.
 
-- [x] Data rules > Find items
-- [x] Data rules > Create item
-- [x] Data rules > Update item
-- [x] Data rules > Delete item
-- [x] All SharePoint rules, except Get attachments and Create anonymous link
+![Input mapping sends a form value to the data source. Results and error mappings put returned values or a message into form fields.](/images/mapping-value-direction.svg)
+
+| Panel | What to choose |
+| --- | --- |
+| **Input mapping** | Choose the form value or text on the left and the data source field to receive it on the right. |
+| **Results mapping** or **On success mapping** | Choose the destination form field on the left and the returned value or text on the right. |
+| **On error mapping** | Choose the destination form field on the left and an error message or your own text on the right. |
+
+The panels depend on the rule and data source. For example, [Create item](/platform/rules/data/create-item/) can send input and map a response. [Find items](/platform/rules/data/find-items/) uses a filter to select rows and **Results mapping** to read them.
+
+![Create item shows Input mapping with a right arrow, On success mapping with a left arrow and On error mapping with a warning symbol.](/images/mapping-create-panels.jpg)
+
+*Use Create item as a reference for the panel labels. The exercise below only reads the supplier directory.*
 
 ## How to use
 
-1. Select the field that will have the rule attached, for example a button at the end of a form, or a field within a form.
+Open a test design in **Administration** > **Designer** with **Administrator** or **Design business process** access. Work online. Use an account that can read the **Supplier Directory** process and the test records below. Substitute your own field names and unique codes if needed. Leave `SUP-MISSING` out of the directory.
 
-2. Click on **Add a rule** in the left-hand pane and select one of the rules that uses mapping as shown in the [When to use](#when-to-use) list above, for example the **SharePoint rule** called **Create list**, used to create a list in SharePoint dynamically using Kianda form data.
+| Supplier code | Supplier name |
+| --- | --- |
+| `SUP-001` | Alder Office Demo |
+| `SUP-002` | Birch AV Demo |
 
-   ![(Example of a rule with mapping)](/images/create-a-list-eg.jpg)
-
-3. In the **Edit rule** dialog box, give the rule a **Title**.
-
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
-
-5. Under **Action**, click on the field **Select a SharePoint data source** from the drop-down list.
-
-   ![Create a list example with details](/images/create-a-list-filled.jpg)
-
-6. Fill out any additional fields as necessary, for example to create a list the following fields must be completed:
-
-   - **List template** - choose from a list of SharePoint list types
-
-   - **List name field** - choose a form field that will be used the create a name for the list in SharePoint
-
-   - **List url field** - choose a form field that will be used in the creation of a URL within SharePoint
-
-   - **List description field** - choose a form field that describes what the list is about
-
-   - **Quick Launch menu** -  options are **Yes** or **No**. Choosing **Yes** allows the created list to be displayed in the Quick Launch menu, containing a link to the list.
-
-7. To add success mapping, click on **On success mapping** and click on the **Add mapping** button. See [On Success Mapping](/platform/rules/general/success-error-mapping/#on-success-mapping) for more details.
-
-8. For **On error mapping** and click on the **Add mapping** button. See [On Error Mapping](/platform/rules/general/success-error-mapping/#on-error-mapping) for more details.
-
-9. you simply need to select the field within the form which will store the error message
-
-10. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box. 
-
-    
+1. On the test form, add two [Text box](/platform/controls/input/textbox/) fields, **Test supplier code** and **Lookup result**. Keep the result visible and turn off **Enabled** on that field.
+2. On **Test supplier code**, [add the reset rule](/platform/rules/general/#how-to-add-a-rule) if you have not already done so. Use **Set form field** to write `No supplier matched` to **Lookup result** on each change.
+3. Select **Test supplier code** again. Choose **Add a rule** > **Data** > **Find items**. Name the rule **Test supplier code match**. Leave **Edit conditions** empty for this exercise.
+4. Choose **Select data source** > **Kianda** > **Processes** > **Supplier Directory**.
+5. In **Data source filter**, set **Supplier code** **Equals** **Test supplier code**. On the right, pick the form field so Kianda compares the entered code. Typing the field name as text would search for those words.
+6. Set **Map results to table** to **No** and **Max rows** to **1**. Use unique codes so only one supplier can match.
 
 ### On Success Mapping
 
-Success mapping is a concept of **populating** your form fields with **data** that is **retrieved** from a **datasource** using a **data connector**, to learn more about data connectors go to [Data connectors](/platform/connectors/). This retrieved data from the datasource is known as a **response**. Using this response data, you can populate a field within your form, for example you can retrieve a file which is stored in your SharePoint or Dropbox datasource and populate the retrieved file into a **File field**. This will give you the ability to access the retrieved file in your process. 
+For this **Find items** rule, open **Results mapping**. Select **Add mapping** if you need a row.
 
-All data connectors within Kianda may have different response data that can be used to populate fields in a form. You can use the **Success mapping** in the rules mentioned in the [When to use](/platform/rules/general/success-error-mapping/#when-to-use) section. Take one of the SharePoint rules [**Create a site**](/platform/rules/sharepoint/create-a-site/) as an example. When all information is filled out in the rule, in the **On success mapping** section you can assess the **data object** (response) called **Site properties**. From the **Site properties** data object you can access three different pieces of data; **Site Name**, **Site Id** and **Site URL**. You can map (populate) those piece of data into fields in your form by selecting a field in the **Form field** section: 
+1. In **Form field** on the left, choose **Lookup result**.
+2. In **Data source field or text** on the right, select **Supplier name** from the directory.
+3. Leave the rule open to add the error mapping below.
 
-![Success mapping example](/images/success-mapping.jpg)
+![Find items maps Supplier name to Lookup result in Results mapping and Error message to Lookup result in On error mapping.](/images/mapping-lookup-result.jpg)
 
-- **Form field** - this field allows you to select a field in your form to store the value from the datasource.
+*Both rows use the same destination in this test. Only a returned name or a mapped error should replace the reset text.*
 
-- **Data source field or text** - this field allows you to select which piece of data your want to retrieve from the datasource, and store it in a form field.
+Use **Add mapping** for each additional value. The bin beside a row removes that mapping. If you also return payment terms, reset that field before the lookup too. Otherwise the terms from the previous supplier may stay on screen.
 
-- **Add mapping** - Click on the **Add mapping** to add more fields for mapping results from the datasource to form fields.
-
-- **Bin/Trash** **![Bin/Trash button](/images/bin.png)** - Click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png) to delete a mapping.
-
-  
+For [Update item](/platform/rules/data/update-item/), [Delete item](/platform/rules/data/delete-item/) or a [SharePoint rule](/platform/rules/sharepoint/), check the outputs in the selected rule. For example, [Create a site](/platform/rules/sharepoint/create-a-site/) can return **Site properties** such as the site name, ID and URL. Select a form field that can hold the value you want to keep.
 
 ### On Error Mapping
 
-Error mapping is a concept of populating a form field in your Kianda process when using the rules from the [When to use](/platform/rules/general/success-error-mapping/#when-to-use) section. When using those rules, you get presented with the ability to map an **error** when there is an **issue** as the rule is executing, for example incorrectly filling out a parameter. It is useful to know the details of the error message that comes from the datasource your are connecting with. To see the error message, you need to create a **separate [Text box](/platform/controls/input/textbox/) field** in your form and map the error to that field. Open the **On error mapping** section and add a mapping by clicking on **Add mapping** button:
+1. Open **On error mapping**. Select **Add mapping** if you need a row.
+2. In **Form field**, choose **Lookup result** for this test.
+3. In **Error message or text**, select **Error message** to inspect a reported error in a private test. For a user-facing form, enter a message such as `Lookup unavailable` to avoid exposing technical details.
+4. Select **OK**. In the **Rules** pane, check that **Reset before supplier lookup** comes before **Test supplier code match**. Save the design and select **Run**.
 
-![Error mapping example](/images/error-mapping.jpg)
+If you need to keep a name and a message separately, map errors to a second text field. Reset both destinations before every attempt so a previous error cannot appear beside a new match.
 
-- In the **Form field**, select a form field which will store the error message in your Kianda form.
+### Test a match, a missing code and a second match
 
-- In the **Error message or text** field, enter an error message that you want to appear in the event of errors or click on the text box and select the **Error message** option to use a system generated error indicating what has gone wrong when the rule executed.
+Stay in the same preview. Change **Test supplier code** in this order, press **Tab** each time and wait for both rules to finish. There is no need to submit the form.
 
-- Click on the **Add mapping** button to add further mappings.
+| Enter | Expected value in Lookup result |
+| --- | --- |
+| `SUP-001` | `Alder Office Demo` replaces the reset text. |
+| `SUP-MISSING` | `No supplier matched` stays in place. The previous name has gone. |
+| `SUP-002` | `Birch AV Demo` replaces the reset text. |
 
-- Click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png) to delete a mapping.
+### If the result is unexpected
 
-  
+- **The previous name remains.** Check that the reset runs on the same field change and writes to the same destination as the lookup.
+- **The reset text remains for a known code.** Check read access, the selected process and the filter. Use the [Rule debugger](/troubleshooting/rule-debugger/) to see whether the lookup ran and whether another rule overwrote the name.
+- **A missing code produces no error message.** A search returning no rows does not by itself trigger error mapping. The fallback is text your first rule supplied. It cannot tell you why a name was unavailable.
 
 ## What's next  ![Idea icon](/images/18.png)
 
-To find out more about rule implementation, go to the main [Rules](/platform/rules/) page and then click on the links to the different rule categories.
+[Check the order of multiple rules](/platform/rules/general/multiple-rules/) or [inspect a saved record](/troubleshooting/rule-diagnostics/).

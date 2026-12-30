@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="267" viewBox="0 0 720 267" role="img" aria-labelledby="title description">
+<title id="title">When validation stops an action</title>
+<desc id="description">If a validation rule applies, execution ends. Otherwise normal rules can run before saving and closing as configured.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="265" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="25" y="36" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">01   VALIDATION</text>
+<text x="315" y="36" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">02   RULES</text>
+<text x="498" y="36" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">03   SAVE AND CLOSE</text>
+<rect x="24" y="56" width="208" height="99" rx="13" fill="#FFFFFF" stroke="#244CB5" stroke-width="1.7"/>
+<text x="42" y="91" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >Does a validation</text>
+<text x="42" y="119" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >rule apply?</text>
+<g transform="translate(232 106) scale(1)">
+<path d="M0 0h72" stroke="#00786E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(72 0) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<text x="267" y="93" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >No</text>
+<rect x="315" y="56" width="136" height="99" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.6"/>
+<text x="383" y="91" font-size="19" fill="#122E50" font-weight="600" text-anchor="middle" >Run the</text>
+<text x="383" y="119" font-size="19" fill="#122E50" font-weight="600" text-anchor="middle" >rules</text>
+<g transform="translate(451 106) scale(1)">
+<path d="M0 0h34" stroke="#00786E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(34 0) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<rect x="496" y="56" width="200" height="99" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.6"/>
+<text x="596" y="91" font-size="19" fill="#122E50" font-weight="600" text-anchor="middle" >Save or close</text>
+<text x="596" y="119" font-size="19" fill="#122E50" font-weight="600" text-anchor="middle" >as configured</text>
+<path d="M128 155V202Q128 214 140 214H228" stroke="#B94421" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(228 214) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#B94421" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="143" y="191" font-size="18" fill="#B94421" font-weight="700" text-anchor="start" >Yes</text>
+<rect x="240" y="185" width="456" height="58" rx="12" fill="#FFF0E8" stroke="none" stroke-width="1"/>
+<g transform="translate(267 214) scale(1)">
+<circle cx="0" cy="0" r="12" fill="#B94421" stroke="none" stroke-width="1"/>
+<path d="M0 -6V1" stroke="#FFFFFF" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="6" r="1.65" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+</g>
+<text x="289" y="221" font-size="20" fill="#B94421" font-weight="700" text-anchor="start" >Stop before rules, saving or closing.</text>
+</g>
+</svg>
