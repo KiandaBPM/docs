@@ -4,63 +4,87 @@ typora-root-url: ..\..\..\..\..\static
 weight: 1
 ---
 
-Conditions are a key component of Kianda **rules**. They are the **triggers** that result in fully dynamic forms. Conditions enable you to create natural language conditions when rules should be triggered.
+A buyer can leave **Supplier** blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error message, write the condition for the case that should **stop** submission.
 
-The **Conditions** button ![img](https://academy.kianda.com/wp-content/uploads/2022/02/condition.png) is found within all **rules** as well as [dashboard widgets](/platform/pages/). Conditions can also be set when setting data source security levels for [B2B portals](/platform/b2b-portals/data-access/).
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/conditions-example.gif">
+  <img src="/images/conditions-example-still.png" alt="With Supplier blank, €999.98 passes this check and €1,000 triggers the message. Choosing a supplier at €1,000 clears the cause of the error." style="max-width:100%;height:auto">
+</picture>
 
-Conditions add an important level of interactivity, creating dynamic pathways within a process. These pathways could result from user interaction or from other events that happen.
+*Illustrated validation check. Both tests must be true at the same time for the message to appear.* [Replay the GIF](/images/conditions-example.gif) · [View the still](/images/conditions-example-still.png)
 
-Conditions work on the ‘if…then’ principle: ‘if’ the condition exists ‘then’ an action happens, and where applicable, if the condition does not exist, then another action can happen. You can use these principles as steps to implementing conditions:
+| Part of the rule | In this example |
+| --- | --- |
+| **Event** | The buyer clicks **Submit**. |
+| **Condition** | The cost is at least €1,000 **And** the supplier is blank. |
+| **Action** | Show a message and stop submission. |
 
-1. Create the **condition(s)**
-2. Create the **action(s)** that will be applied as a result of the first condition being in place.
-3. Where applicable, create the **otherwise action(s)** based on other conditions being in place.
+An event tells Kianda **when to check**. The condition decides **whether the action applies**. Changing the amount alone does not click **Submit**. If the buyer needs to see a required marker as the amount changes, use [Make required](/platform/rules/workflow/make-required/) on the amount field instead.
 
 ## Create the condition
 
-1. To create **conditions**, first choose the **process element** you want the condition to apply to – such as a form, set of forms, a field/control or set of fields. This could also be a set of common fields associated with all process instances, such as **Process ID**, **Status** or **Modified by**, see image below.
+In **Administration** > **Designer**, open a test process with **Administrator** or **Design business process** access. On **Purchase request**, add a [Number](/platform/controls/input/number/) field called **Estimated cost (EUR)** and a [List](/platform/controls/input/list/) called **Supplier** with at least one choice. Leave **Required** off for **Supplier**. Use a copy without another rule enforcing the same requirement.
 
-   ![Common fields used in the process element part of a condition](/images/common-fields-in-condition.jpg)
+### Build both tests in one group
 
-2. Next, depending on whether the rule is applied to **text-based fields, date fields or user picker fields**, choose from 13 text operators, 25 date operators and one additional user picker operator, as shown in the image below.
+1. Select **Submit**. Under **Field properties**, check that **Perform validation** is enabled.
+2. Select **Add a rule** > **Form actions** > [Validate input](/platform/rules/form-actions/validate-input/). In **Title**, enter **Check supplier for purchases of EUR 1000 or more**.
+3. Choose **Edit conditions** > **Add a conditions group**. In the first row, select **Purchase request** > **Estimated cost (EUR)**. Wait for the field name to appear in the selection box.
+4. Choose **Greater or equal**, type `1000` and click outside the value box. **Greater than** would allow a request for exactly €1,000 through without a supplier.
+5. Select **Add condition** inside the same group. Choose **Purchase request** > **Supplier** and **Is blank**. This test needs no comparison value.
+6. In the dropdown at the end of the **first row**, choose **And**. Select **OK**.
 
-3. Then choose a **value**, this could be typed in text, number(s), date(s), form(s) or field(s).
+![Edit conditions with Estimated cost (EUR) Greater or equal 1000 joined by And to Supplier Is blank in the same group.](/images/conditions-supplier-group.jpg)
 
-***Condition elements***
+*The dropdown on the first row joins the two tests. The And and Or buttons below the group join separate groups.*
 
-![Condition elements](/images/condition-operators.jpg)
+### Check the summary and set the message
 
-In the case of **multiple conditions**, you can use **And** or **Or** to create a group of compound conditions:
+1. Read the summary under **Edit conditions**. It should include **Estimated cost (EUR) Greater or equal 1000** and **Supplier Is blank**, joined by **And**. If only one test appears, reopen the editor and complete the missing row before continuing.
+2. In **Error message to display when rule conditions above apply**, enter `Select a supplier for purchases of €1,000 or more.`
+3. Leave **Trigger rules if validation condition apply** empty for this example. Select **OK** and save the test design. Reopen the rule and check both tests are still there.
 
-![img](https://academy.kianda.com/wp-content/uploads/2022/03/editconditions-1.gif)
+![Validate input on Submit shows both conditions in the summary, the supplier message and an empty trigger selector.](/images/conditions-supplier-warning.jpg)
 
-The result is a flexible process workflow that will result in desired actions based on any number of conditions.
+When both tests apply, validation stops execution. Ordinary rules, saving and closing are skipped. When either test is false, this rule raises no error. Other validation checks can still stop submission.
+
+### Test the boundary and the correction
+
+In an isolated test process, check the actions on **Submit** before testing. A successful submission can save a record or send an email. Use a fresh test request after each successful submission.
+
+| Estimated cost | Supplier | Expected result for this rule |
+| --- | --- | --- |
+| €999.98 | Blank | No message. |
+| €999.98 | Selected | No message. |
+| €1,000.00 | Blank | The message appears and the form stays open. |
+| €1,000.00 | Selected | On the same request, choose a supplier and submit again. The rule no longer blocks submission. |
+
+![And gives one error, at €1,000 with no supplier. Or also blocks €999.98 with no supplier and €1,000 with a supplier.](/images/conditions-and-or.svg)
+
+*Illustration of the same four requests. Or would reject two valid purchases because either test alone would be enough.*
+
+- **The message appears below €1,000.** Check the first row for **Or** and confirm the amount test is present.
+- **Choosing a supplier makes no difference.** Check that the summary includes **Supplier Is blank**, and that it refers to the same list the buyer uses.
+- **Nothing happens until submission.** This rule is on **Submit**. Use a field rule for an immediate response to a change.
+
+### Choose fields, operators and groups
+
+The available operators depend on the field type. Pick the field first, then the comparison. A number can use a typed threshold, a date can use **Is Today**, and a [common field](/platform/designer/#instance-common-fields) such as **Status** can use **Equals** with a value from your process. For a changing value, select the field that holds it.
+
+Use **Add a conditions group** when a second set of tests should be evaluated together. For example, to flag either a missing supplier on a high-value purchase **or** a missing cost, keep the first two rows joined by **And**. In a second group, test **Estimated cost (EUR) Is blank**. Select **Or** between groups. Use a separate validation rule if a missing cost needs its own message.
 
 ### Rule action(s) – example Hide or Disable rule
 
-To create **actions** and where applicable, **otherwise actions**, the **action will depend on the rule** that is chosen. All Kianda rules use a natural language structure to make it is easy to apply actions. For example, for the **Workflow rule**, **Hide or Disable**, you can choose forms and fields from your process and then apply seven possible actions (as shown below).
+For a visibility change, attach [Hide or disable](/platform/rules/workflow/hide-or-disable/) to **Supplier**. Start with a hidden **Supplier details** panel.
 
-**Action elements for Hide or Disable**
+1. In **Edit conditions**, select **Supplier** and **Not blank**.
+2. Under **Action**, select **Supplier details** and **Show**.
+3. Select **Add otherwise action** and choose **Hide** for the same panel. Select **OK**.
 
-![7 actions for Hide or Disable](https://academy.kianda.com/wp-content/uploads/2022/02/hideoptions-1024x477.gif)
+Choose one supplier, switch to another, then clear the list. The panel should stay visible for both selections and hide when the list is empty. A toggle could hide it on the second selection.
 
-The actions within **Hide or disable** are:
-
-- **Hide** will hide a process element (forms or fields) from view.
-- **Show** will show the element.
-- **Disable** blocks a user from editing an element.
-- **Enable** allows a user to add a value to an element.
-- **Toggle visible** will toggle between showing an element or not, based on subsequent clicks of a field that the rule is applied to.
-- **Toggle enable** will toggle between allowing an element to be edited or not, based on subsequent clicks of a field that the rule is applied to.
-- **Hide and clear** will allow you to hide a process element and clear the details. For example, if a toggle button has this rule applied, with an **otherwise action** of **show** on a textbox, then if one value is chosen on the toggle button, the user is allowed enter details into the textbox. The otherwise action is that the field is hidden and cleared of data, so that no data can be retrieved. This might be useful, for example, when sensitive information is used, like a social security number on a form.
-
-**Note**: You can use rules to create **actions** **without conditions** too. In this case the rule will simply execute, for example when a form or field is clicked on.
-
-
+Use **Hide and clear** only when you intend to discard the field value. Hiding or clearing a field does not establish who can read the record or prove that previously saved data has been erased. Review [process and field security](/security/process-level-security/) separately.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Depending on how the rule is applied, for example to a **Submit** button, the rule order is important to consider, see [Multiple rules](/platform/rules/general/multiple-rules/).
-
-To find out more about rule implementation, go to the main [Rules](/platform/rules/) page and then click on the links to the different rule categories.
-
+[Check rule order](/platform/rules/general/multiple-rules/), [filter a dashboard widget](/platform/pages/conditions/) or review [portal data access](/platform/portals/data-access/).
