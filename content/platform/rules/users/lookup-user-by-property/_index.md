@@ -34,9 +34,17 @@ Open a test process in **Administration > Designer** with permission to edit it.
 
 ### Check the account before using it
 
-Try a known address, an address with no account, then a different known address **on the same form**. Check the picker after each search. If the email is blank, the condition skips the search. Skipping the rule does not clear a previous selection.
+**If an email matches no account, the lookup clears the Single User picker.** Try these searches in order on the same form. Use test accounts you control in place of the fictional addresses.
 
-Before routing a request, verify the selected person's email matches the current input. If you cannot verify a unique match, stop and ask the buyer to choose the reviewer manually. Never route a request solely because the picker contains a name.
+| Reviewer email | Expected result in Reviewer |
+| --- | --- |
+| `reviewer@example.org` | Casey Example is selected. |
+| `missing@example.org` | The picker is empty. Casey is removed. |
+| `second@example.org` | Robin Example is selected. |
+
+**What if the buyer deletes the email?** The condition in step 5 skips the lookup when the input is blank. The rule never runs, so it cannot clear Robin's selection. Handle blank input separately and require a verified account before assigning the request.
+
+If the picker is empty, check the address and the test account's eligibility. If you also copied the reviewer's name into a Text box, check that field separately before printing a document.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/user-rule-reviewer.gif">
@@ -49,7 +57,14 @@ Before routing a request, verify the selected person's email matches the current
 
 Check **User property to locate user by** for choices such as **Display Name**, **Phone number**, **UserId** or **Partner main contact email**. An administrator can also define [profile attributes](/platform/users-groups/#modify-profile-attributes).
 
-For a training request, a [List](/platform/controls/input/list/) might supply a location. If several trainers work in Cork, location alone cannot identify the intended trainer. Use a unique value or let the requester select the trainer.
+For a training request, a [List](/platform/controls/input/list/) supplies **Cork**. Choose the **Location** profile attribute and select the list under **Field value or text**. Suppose two trainers match and Kianda returns Casey Example first, then Robin Example.
+
+| Trainer picker selection mode | What the picker displays |
+| --- | --- |
+| **Single** | Only the first match, Casey Example |
+| **Multiple** | Both matches, Casey Example and Robin Example |
+
+**Single** limits what you see. It does not mean only one trainer matched. If one specific person must run the course, search by a unique value or let the requester select the trainer. If you need the team, use **Multiple** and check the [selection limit](/platform/controls/input/user-picker/#allow-up-to-two-reviewers).
 
 ### Editing, deleting or duplicating rules
 

@@ -32,7 +32,7 @@ Choose [when the rule runs](/platform/rules/general/multiple-rules/#what-runs-fi
 ### Find a reviewer for a purchase
 
 1. Add a **Reviewer email** Text box and a **Reviewer** [User picker](/platform/controls/input/user-picker/) set to **Single**. Use **Lookup user by property** to find one person by **Email**.
-2. Check the account in **Reviewer**. If the purchase document needs a name, use **Get user property** with that picker as the source. Copy **Display Name** into a separate **Reviewer name** Text box.
+2. Check the account in **Reviewer**. If the email matches no account, the lookup clears the picker. Once you have a match, use **Get user property** with that picker as the source. Copy **Display Name** into a separate **Reviewer name** Text box.
 3. To give that person the next form, configure [Assign form](/platform/rules/workflow/assign-form/) with the picker. A name in a Text box cannot assign the form.
 
 > **Prevent infinite loops.** Changing a field can run rules attached to it. Keep the lookup input separate from the results. If a rule on the result writes back to the input, the two rules can keep triggering each other. Kianda does not prevent this automatically. Check the [rule chain](/platform/rules/general/multiple-rules/#prevent-infinite-loops) before testing.
