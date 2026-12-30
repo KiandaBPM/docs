@@ -6,77 +6,56 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Update user property** rule allows you to **change/update** a profile property of a user within your subscription. When updating a property of a user, you can choose to select between the **current user** of the form or a user that can be selected from a **user picker** field. To learn more about a user picker field go to [User picker control](/platform/controls/input/user-picker/). You can update the following properties of a user:
+**Update user property** writes a value to a user's profile. Use it when someone deliberately changes their contact details, for example their phone number. If you only want a phone number on a purchase request, use [Get user property](/platform/rules/users/get-user-property/) instead.
 
-- **Phone number**
-- **Partner language**
-- **Partner region**
-- **Custom profile attributes**, to learn more about profile attributes go to [Profile attributes](/platform/administration/users/#modify-profile-attributes).
+## When to use
 
-## When to use 
-
-Use this rule when you need to update a profile **property** or a profile **attribute** of a user. Select the **current user** option to update a property of the user that is **currently** filling out a form, or create a **user picker** field to have more **flexibility** with user selection. 
-
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+A requester may supply a temporary number for one delivery or change the number colleagues should use in future. Store a temporary number on the request. Offer a separate **Update my phone** action for a profile change.
 
 ## Before getting started
 
-In advance of using the **Update user property** rule, in your process you need to have created at least one or more forms. The update user property rule also requires you to select a **user profile source**, the source can be the **Current user** or a **User picker** field. When selecting the **current user** option, you will target the **property** of the user that is **currently** using the form. When you pick the **user picker field**, you need to create a **User picker** field which is used to specify a user when updating a property. For best practices you can create a text box field which will represent the new value of the property you want to update.
+Open a test process in **Administration > Designer** with permission to edit it. Use a dedicated test account that you are authorised to update. Record its original phone number so you can restore it. Confirm who may run the action and which profiles they may change before enabling it for others.
 
-- **User picker (required)** - field used to select a user for which you want to update a property. To learn more about user picker field go to [User picker control](/platform/controls/input/user-picker/).
-- **Text box (optional)** - field representing the **new value** of the property you want to update. To learn more about text box field go to [Text box control](/platform/controls/input/textbox/).
+Add a [Text box](/platform/controls/input/textbox/) called **New phone** and a [Button](/platform/controls/actions/button/) called **Update my phone**. Use **Current user** for this example. You only need a User picker to choose another account.
+
+> **Check the target before testing.** A profile change can affect other processes that read the same property. Use a dedicated button. Avoid attaching the action to the process or to fields that may change repeatedly.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Update my phone** and choose **Add a rule > Users > Update user property**. Set **Title** to **Change my profile phone**.
+2. Choose **Current user** under **User profile source**.
+3. In **Field or text**, select **New phone**. Under **User property to update**, select **Phone number**.
+4. Use [Edit conditions](/platform/rules/general/conditions/) to require a non-empty **New phone**. Check any other rules on the button before enabling it.
+5. Select **OK** to keep the rule or **Close** to discard it.
 
-2. Click on **Add a rule** > **Users** > **Update user property**.
+![Current user and Phone number selected with a fixed demonstration number in Field or text.](/images/user-rule-update.jpg)
 
-3. In the **Edit rule - Update user property** dialog box, give the rule a title in the **Title** field.
+*Designer also accepts fixed text. A fixed number would be reused each time the action runs. Select the New phone field so each user supplies their own number.*
 
-   ![Update user property - edit rule dialog box](/images/update-property-edit-rule.jpg)
+### Check the result independently
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+In an authorised test, enter a different test number, confirm the account and use **Update my phone** once. Read **Phone number** back into a separate **Saved phone** field with [Get user property](/platform/rules/users/get-user-property/) on another button. Check it matches the intended number, then restore and verify the original value.
 
-5. Under the **Action** section fill out the following:
+If the saved number is unchanged, check the condition, source, property and account permissions before trying again. Seeing the number in **New phone** only proves it was entered on the form.
 
-   - **User profile source** - select which type of source you want to use as the user to update the property for, choose from:
+### Target an account in a picker
 
-     - **Current user** - selecting this option will result in targeting the user that is currently using the form.
+For an authorised action on another profile, choose **User picker field**. Under **Pick a user field**, select a [User picker](/platform/controls/input/user-picker/) set to **Single**. Require a selection and have the operator confirm the person's identity and new value before updating.
 
-     - **User picker field** - selecting this option will result in a **Pick a user field** option appearing allowing you to select a user picker field from your process. This will then specify which user you are targeting when wanting to update a property. See image below:
+![User picker field selected, revealing Pick a user field for the account to update.](/images/user-rule-update-source.jpg)
 
-       ![Selecting the user picker field option](/images/update-propert-user-picker.jpg)
+*The picker selects whose profile changes. Field or text supplies the replacement value.*
 
-   - **Field or text** - you can select a field within your form or type in text manually to represent the value of the property you want to update.
-
-   - **User property to update** - list of profile properties and profile attributes that you want the update. Note that you can create your own profile attributes which also appear in the list, to learn more about profile attributes go to [Profile attributes](/platform/administration/users/#modify-profile-attributes).
-
-6. You can choose to update more than one property of a user, to do so click on the ![Selecting the user picker field option](/images/update-propert-plus.jpg) This will result in adding more **Field or text** and **User property to update** fields. You can also delete unwanted property selectors by clicking on the red **Bin/Trash** icon.
-
-   ![Add/delete property selector](/images/update-property-add-delete.jpg)
-
-7. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+Use **+** for another property and give it a separate source field. The bin beside a row removes the mapping. Check the choices in **User property to update** for your workspace. A property available to Get may be absent from Update.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. Keep copies disabled until you have checked the target account, property and conditions.
 
 ### User tip ![Target icon](/images/05.png)
 
-When updating multiple properties at once, create a text box field for each property you want to update. This way you have more control of the value you want to assign to each property. To learn more about text box field go to [Text box control](/platform/controls/input/user-picker/).
+If two [profile attributes](/platform/users-groups/#modify-profile-attributes) have similar names, confirm the correct one with the administrator. Check one mapping at a time before combining them.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other User rules go to [User rules](/platform/rules/users/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+Review [how to prevent infinite loops](/platform/rules/general/multiple-rules/#prevent-infinite-loops) before adding any rule that writes back to **New phone**. See [User rules](/platform/rules/users/) for the other actions.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title description">
+<title id="title">Which value will change?</title>
+<desc id="description">Get copies Display Name into Requested by on the form. Update writes New phone to Phone number on the profile.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="358" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="25" y="44" font-size="30" font-weight="700" fill="#122E50" text-anchor="start">Which value will change?</text>
+<text x="25" y="83" font-size="24" font-weight="700" fill="#006B61" text-anchor="start">Get user property</text>
+<rect x="23" y="99" width="302" height="89" rx="10" fill="#DCF6F1" stroke="none"/>
+<text x="41" y="132" font-size="21" font-weight="600" fill="#006B61" text-anchor="start">On the profile</text>
+<text x="41" y="166" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">Display Name</text>
+<path d="M338 144 L381 144" stroke="#006B61" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M374 150 L381 144" stroke="#006B61" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M374 138 L381 144" stroke="#006B61" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="395" y="99" width="302" height="89" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="413" y="132" font-size="21" font-weight="600" fill="#006B61" text-anchor="start">On the form</text>
+<text x="413" y="166" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">Requested by</text>
+<text x="25" y="231" font-size="24" font-weight="700" fill="#244CB5" text-anchor="start">Update user property</text>
+<rect x="23" y="247" width="302" height="89" rx="10" fill="#E7EEFF" stroke="none"/>
+<text x="41" y="280" font-size="21" font-weight="600" fill="#244CB5" text-anchor="start">On the form</text>
+<text x="41" y="314" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">New phone</text>
+<path d="M338 292 L381 292" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M374 298 L381 292" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M374 286 L381 292" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="395" y="247" width="302" height="89" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="413" y="280" font-size="21" font-weight="600" fill="#244CB5" text-anchor="start">On the profile</text>
+<text x="413" y="314" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">Phone number</text>
+</g>
+</svg>

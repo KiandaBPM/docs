@@ -6,42 +6,37 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-**User rules** is one of the category of [rules](/platform/rules/) available in Kianda, that enables user-based operations associated with user **properties**, for example **updating** a user property, **retrieving** a user property and **finding** a user based on a property. The user rules also allow you to **invite partners** and **share** a particular process with them. These rules are very useful when you want to do any property actions on a user like find a user or update a property of a specific user.
+A buyer knows a reviewer's email address. The purchase request needs a **User picker** to identify the reviewer and a **Text box** to print their name. Use **Lookup user by property** to find the account, then **Get user property** to copy its display name.
 
-Take an example of a **Look up user by property** rule. Implementing this rule will allow you to store a user in a **User picker** field by providing a property of a user, for example user role or email address. See image below when a location is being chosen, a trainer is found that is assigned to the location:
+| What do you need to do? | Choose under **Users** | Where does the result go? |
+| --- | --- | --- |
+| Find an account from an email address | [Lookup user by property](/platform/rules/users/lookup-user-by-property/) | A User picker on the form |
+| Show a profile value for someone you already know | [Get user property](/platform/rules/users/get-user-property/) | A form field, such as **Requested by** |
+| Change a phone number on an account | [Update user property](/platform/rules/users/update-user-property/) | The selected user's profile |
+| Invite a supplier to a shared process | [Invite partner](/platform/rules/users/invite-partner/) | An invitation email or a link stored in a field |
 
-![User rules](/images/lookup-user-location.jpg)
+![Get copies Display Name from a profile to Requested by on the form. Update writes New phone from the form to Phone number on a profile.](/images/user-rule-direction.svg)
 
-In this example the **Location of training** is a **List** control is connected to a **SQL Server connector**. The Display field, Value field and Sort by  of the List control is set to **Location**. With the list control set up that way, we are provided with a list based on our Location column in the database. For more information on how to create a List control and set its datasource go to [List control](/platform/controls/input/list/). See image below to see how the **Location of training** field is set up:
-
-![User rules](/images/users-list-control-example.jpg)
-
-With all of our users, we have set up a **Location property** and each user is assigned a different locations based on where they operate and provide training. The **lookup user by property** is set to **Location** which we provide to the rule by selecting our **Location of training**  field. The outcome of this combination will set our **Trainer** field with the user that the **Location property** matches the value specified in the **Location of training** field. To learn more about how to create your own user properties and attributes go to [Modifying profile attributes](/platform/administration/users/#modify-profile-attributes). See image below of the Lookup user by property rule:
-
-![User rules](/images/users-lookup.jpg)
-
-For example when a user selects **Galway** from the **Location of training**, the lookup rule will search for a user that has the location property set to Galway and the result is **Mark Lycette**. See image below to see the SQL database and that Mark Lycette matches with the Galway location.
-
-![User rules](/images/lookup-user-db.jpg)
+*Illustration of the two directions. If you only need a name on a document, choose Get.*
 
 ## Getting started with User rules
 
-If you go to **Administration** > **Designer** and click on a process or create a new process, then click on **Add a rule** the User rules are found in the left-hand pane when you click on **Users**.
+Open a test process in **Administration > Designer** as an administrator or a user with **Design business process** access. Select the form, field or process that should trigger the action. For the examples, select a [Button](/platform/controls/actions/button/) on the form and open **Add a rule > Users**.
 
-![User rules](/images/user-rules-intro.jpg)
+![Users menu showing Get user property, Lookup user by property, Invite partner and Update user property.](/images/user-rule-menu.jpg)
 
-There are four types of User rules as follows:
+*Designer lists the read action as Get user property.*
 
-- **Get user property** - this rule allows you to retrieve user profile properties like email, department and so on for a current user, or a user defined via a user picker field, and map these properties for use in form logic.
+Choose [when the rule runs](/platform/rules/general/multiple-rules/#what-runs-first). A process rule runs on load, a form rule on submission, a field rule when its value changes and a button rule when clicked. Use a separate button for a profile change or invitation so someone can check the details first.
 
-- **Lookup user by property** - this rule allows you to find users, groups or partner accounts based on input filters.
+### Find a reviewer for a purchase
 
-- **Invite partner** - this rule sends an invitation to a contact in a partner organization for them to access a shared process. 
+1. Add a **Reviewer email** Text box and a **Reviewer** [User picker](/platform/controls/input/user-picker/) set to **Single**. Use **Lookup user by property** to find one person by **Email**.
+2. Check the account in **Reviewer**. If the purchase document needs a name, use **Get user property** with that picker as the source. Copy **Display Name** into a separate **Reviewer name** Text box.
+3. To give that person the next form, configure [Assign form](/platform/rules/workflow/assign-form/) with the picker. A name in a Text box cannot assign the form.
 
-- **Update user property** - this rule allows you to update user profile properties, for example if a user moves department, where the update happens in a dynamic way.
-
-  
+> **Prevent infinite loops.** Changing a field can run rules attached to it. Keep the lookup input separate from the results. If a rule on the result writes back to the input, the two rules can keep triggering each other. Kianda does not prevent this automatically. Check the [rule chain](/platform/rules/general/multiple-rules/#prevent-infinite-loops) before testing.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To read more about each of the rule types go to the links below:
+Start with [Lookup user by property](/platform/rules/users/lookup-user-by-property/) if you have an email address. Go straight to [Get user property](/platform/rules/users/get-user-property/) if the reviewer is already selected.

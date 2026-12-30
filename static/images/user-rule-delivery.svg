@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="393" viewBox="0 0 720 393" role="img" aria-labelledby="title description">
+<title id="title">Check the share before delivery</title>
+<desc id="description">Use the exact shared title Supplier review - Birch. Yes sends an invitation by email. No requires a field for the invitation link.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="391" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="25" y="44" font-size="30" font-weight="700" fill="#122E50" text-anchor="start">Check the share before delivery</text>
+<rect x="23" y="65" width="674" height="84" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="44" y="100" font-size="21" font-weight="600" fill="#405D78" text-anchor="start">Shared process name</text>
+<text x="44" y="132" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">Supplier review - Birch</text>
+<text x="360" y="191" font-size="25" font-weight="700" fill="#122E50" text-anchor="middle">Send invite email?</text>
+<path d="M360 203 L360 219" stroke="#405D78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M185 219 L535 219" stroke="#405D78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M185 219 L185 238" stroke="#405D78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M535 219 L535 238" stroke="#405D78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="23" y="238" width="324" height="133" rx="10" fill="#E7EEFF" stroke="none"/>
+<rect x="373" y="238" width="324" height="133" rx="10" fill="#DCF6F1" stroke="none"/>
+<text x="43" y="275" font-size="26" font-weight="700" fill="#244CB5" text-anchor="start">Yes</text>
+<text x="43" y="309" font-size="22" font-weight="400" fill="#122E50" text-anchor="start">Send the invitation to</text>
+<text x="43" y="341" font-size="23" font-weight="700" fill="#122E50" text-anchor="start">Contact email</text>
+<text x="393" y="275" font-size="26" font-weight="700" fill="#006B61" text-anchor="start">No</text>
+<text x="393" y="309" font-size="22" font-weight="400" fill="#122E50" text-anchor="start">Choose a destination</text>
+<text x="393" y="341" font-size="21" font-weight="700" fill="#122E50" text-anchor="start">Field to store invite link</text>
+</g>
+</svg>

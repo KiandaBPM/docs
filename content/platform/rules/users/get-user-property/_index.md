@@ -6,79 +6,59 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Get user property** rule allows you to retrieve a **property** of a user that has been selected. You can select a user by defining one in a **user picker** field or selecting the **current user**, meaning that the user currently filling out the form will be selected when retrieving a profile property of a profile attribute. For example you can retrieve properties such as **First Name**, **Last Name**, **Email** or **Phone number** of a current user, those property values can be used fill in fields associated with a user.
+Use **Get user property** to copy a value from a profile into a form. For example, the person raising a purchase request can fill **Requested by** with their display name. The profile stays unchanged.
 
-## When to use 
+## When to use
 
-Use this rule when you need to retrieve a profile property or a profile attribute from a current user or a user defined in a user picker field. 
+| Whose details do you need? | **User profile source** | What else do you need? |
+| --- | --- | --- |
+| The person using the form now | **Current user** | A destination field |
+| A reviewer already selected on the form | **Defined in a user picker field** | A User picker for the source and a separate destination field |
 
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+If all you have is an email address, [look up the account](/platform/rules/users/lookup-user-by-property/) first. To change the profile itself, see [Update user property](/platform/rules/users/update-user-property/).
 
 ## Before getting started
 
-In advance of using the **Get user property** rule, in your process you need to have created at least one or more forms. The rule also requires you to select a **user profile source**, the source can be the **current user** of the form or a user chosen within a **User picker** field. When selecting the **current user** option, you will target the **property** of the user that is **currently** using the form. When you pick the **user picker field**, you need to create a **User picker** field which is used to select a user to target when **retrieving** a property.  The rule also requires a **text box** field which is used as a **container** to store the **retrieved value** of the property.
-
-- **User picker (required)** - field used to select a user for which you want to update a property. To learn more about user picker field go to [User picker control](/platform/controls/input/user-picker/).
-- **Text box (required)** - field used as a container to store the value of the property. To learn more about text box field go to [Text box control](/platform/controls/input/textbox/).
+Open a test process in **Administration > Designer** with permission to edit it. Add a [Text box](/platform/controls/input/textbox/) called **Requested by** and a [Button](/platform/controls/actions/button/) called **Use my name**. For **Current user**, you can leave the User picker out.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Use my name**. Choose **Add a rule > Users > Get user property**. Set **Title** to **Fill requester name**.
+2. Under **User profile source**, choose **Current user**.
+3. In **Field to store user profile property**, select **Requested by**. In **User profile property**, select **Display Name**.
+4. If the requester's name should stay in place once filled, use [Edit conditions](/platform/rules/general/conditions/) to run the rule only when **Requested by** is empty.
+5. Select **OK** to keep the rule or **Close** to discard it.
 
-2. Click on **Add a rule** > **Users** > **Update user property**.
+![Current user selected, with Requested by as the destination and Display Name as the property.](/images/user-rule-get-name.jpg)
 
-3. In the **Edit rule - Update user property** dialog box, give the rule a title in the **Title** field.
+*The destination appears on the left. The value comes from the profile property on the right.*
 
-   ![Get user property - edit rule dialog box](/images/get-property-edit-rule.jpg)
+In an isolated test, select **Use my name** with **Requested by** empty. Check that the value matches the signed-in test user's display name. A later approver is a different current user. Avoid refilling the original requester on every load.
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+### Read a selected reviewer's name
 
-5. Under the **Action** section fill out the following:
+Add a **Reviewer** [User picker](/platform/controls/input/user-picker/) set to **Single** and a **Reviewer name** Text box. On a separate **Read reviewer** button, add **Get user property**.
 
-   - **User profile source** - select which type of source you want to use as the user to update the property for, choose from:
+1. Choose **Defined in a user picker field**. Under **Pick a user field**, select **Reviewer**.
+2. Map **Display Name** to **Reviewer name**. Add a condition that **Reviewer** has a value, then select **OK**.
+3. Choose a test reviewer different from the signed-in user. Select **Read reviewer** and check that **Reviewer name** shows the selected person. If your own name appears, recheck **User profile source**.
 
-     - **Current user** - selecting this option will result in targeting the user that is currently using the form.
+![Defined in a user picker field selected, revealing Pick a user field.](/images/user-rule-get-source.jpg)
 
-     - **Defined in a user picker field** - selecting this option will result in a **Pick a user field** option to appear allowing you to select a user picker field from your process. This will then specify which user you are targeting when wanting to retrieve a property, see image below:
+*Choose the picker that holds the account here. The destination for the name is a separate field.*
 
-       ![Selecting the user picker field option](/images/get-property-user-picker.jpg)
+### Read more than one property
 
-   - **Field to store user profile property** - you can select a field within your process to store the value of the retrieved property.
-
-   - **User profile property** - list of profile properties and profile attributes that you can retrieve. Note that you can create your own profile attributes which also appear in the list, to learn more about profile attributes go to [Profile attributes](/platform/administration/users/#modify-profile-attributes).
-
-6. You can choose to retrieve more than one property of a user, to do so click on the ![Selecting the user picker field option](/images/update-propert-plus.jpg) button. This will result in adding more **Field to store user profile property** and **User profile property** fields. You can also delete unwanted fields by clicking on the red **Bin/trash** icon.
-
-   ![Add/delete property selector](/images/get-property-add-delete.jpg)
-
-7. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
-
+Use **+** for another mapping, for example **Email** into **Reviewer contact**. The bin beside a row removes that mapping. If a value is missing, check the selected profile has a value and confirm the exact [profile attribute](/platform/users-groups/#modify-profile-attributes) with an administrator.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the user source and give each property its own destination.
 
 ### User tip ![Target icon](/images/05.png)
 
-- Use this rule to **automate** processes when a form **requires** information from a **users profile**. For example when a form contains field such as name, phone number or email address, you can use this rule to automatically set those fields by **retrieving** the users name, phone number and email address **properties**.
+Keep the lookup email and the email returned from the profile in separate fields. Writing a result back into the search field can [trigger the lookup again](/platform/rules/general/multiple-rules/#prevent-infinite-loops).
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other User rules go to [User rules](/platform/rules/users/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
-
-
-
-
+Use the account in **Reviewer** to [assign the next form](/platform/rules/workflow/assign-form/). Return to [User rules](/platform/rules/users/) to compare the four actions.
