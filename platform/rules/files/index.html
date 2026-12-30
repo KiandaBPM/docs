@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>File management rules | Kianda low-code platform for business process automation</title><meta name=description content="File management rules is one category of rules to enable operations such as the generation of Word documents, conversion to PDF format and merging PDF …">
+<title>File management rules | Kianda low-code platform for business process automation</title><meta name=description content="Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can …">
 <meta property="og:title" content="File management rules">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.6ffba9bc7f5ed57b18b327c6b00ad490.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.5e6cf174544c60331741086cb095789e.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.6ffba9bc7f5ed57b18b327c6b00ad490.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.5e6cf174544c60331741086cb095789e.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -715,7 +715,7 @@
 <ul>
 <li><a href=#getting-started-with-file-management-rules>Getting started with File management rules</a>
 <ul>
-<li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#choose-the-rule>Choose the rule</a></li><li><a href=#build-a-purchase-review-pack>Build a purchase review pack</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -726,15 +726,24 @@
 <a href=https://docs.kianda.com/platform/rules/files/>File management rules</a>
 </li></ol></nav><div class=td-content>
 <h1>File management rules</h1><header class=article-meta>
-</header><p><strong>File management</strong> rules is one category of <a href=/platform/rules/>rules</a> to enable operations such as the generation of Word documents, conversion to PDF format and merging PDF files together. These operations are useful when creating Word/Excel where the structure of those documents is the same for every instance but values are different. You can also use the <strong>File management</strong> rules for creating anonymous links which give access to files without permissions.</p><p>Take an example of a <strong>Create a file anonymous link</strong> rule. Implementing this rule will result in a <strong>randomly generated link</strong> which will lead to a file that you want to share. This link can be opened in <strong>any browser</strong> and can be <strong>accessible</strong> by anyone and there is <strong>no need for authentication</strong> when opening the link. You can also set the expiry time of the created link which will cause the link not to exist after the specified time. See images below for an example of the <strong>Create a file anonymous link</strong> rule:</p><p><img src=/images/file-managemt-rules-example.jpg alt="File management rules"></p><h2 id=getting-started-with-file-management-rules>Getting started with File management rules</h2><p>If you go to <strong>Administration</strong> > <strong>Designer</strong> and click on a process or create a new process, then click on <strong>Add a rule</strong> the <strong>File management</strong> rules are found in the left-hand pane when you click on <strong>File management</strong>.</p><p><img src=/images/file-managemt-rules.jpg alt="File management rules"></p><p>There are seven types of <strong>File management</strong> rules as follows:</p><ul>
-<li>
-<p><strong>Copy file</strong> - allows copying files between datasources. Use this file together with two file fields to move files between two different file locations. For example to copy files between an on premises folder and a SharePoint folder.</p></li><li>
-<p><strong>Convert to PDF</strong> - this rule allows the conversation of DOCX and DOC files into PDF format.</p></li><li>
-<p><strong>Generate word document</strong> - this rule generates a Word document from data associated with a process instance using a user-designed template.</p></li><li>
-<p><strong>Generate excel document</strong> - this rule generates an Excel workbook from data associated with a process instance using a user-designed template.</p></li><li>
-<p><strong>Set existing file</strong> - this rule is used to make an existing file accessible by a link, available within a configured file field. For example when you have access to a file through a link, you can use this link to store the file in a file field within your process.</p></li><li>
-<p><strong>Merge PDF</strong> - this rule allows you to merge two or more PDF files into a single PDF file. It also allows you to merge image file such as PNG or JPG to an existing PDF file.</p></li><li>
-<p><strong>Create a file anonymous link</strong> - this rule generates file links that can be shared anonymously with external users. No authentication is required when opening the anonymous link to a file.</p></li></ul><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>To read more about each of the rule types go to the links below:</p><div class=section-index>
+</header><p>Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether <strong>anyone who receives the link</strong> may see it.</p><p><img src=/images/file-rule-selection.svg alt="A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link."></p><p><em>Choose the rule by the result you need. Only the last example creates a link for use without signing in.</em></p><h2 id=getting-started-with-file-management-rules>Getting started with File management rules</h2><p>Open a test process in <strong>Administration > Designer</strong>. You need administrator or <strong>Design business process</strong> access to edit it. Check who can read the original and who can write to the destination before working with live documents.</p><ol>
+<li>Select the field or form that should run the rule. For a first test, use a separate <a href=/platform/controls/actions/button/>Button</a> without submission or email actions.</li><li>Select <strong>Add a rule > File management</strong>. Choose an action from the table below.</li><li>Give the rule a <strong>Title</strong> that describes its purpose. Choose the fields required by that rule. Select <strong>OK</strong>, save the design and test it with a sample record.</li></ol><p><img src=/images/file-actions-menu.jpg alt="The File management menu in Designer with all seven actions, from Copy file to Create a file anonymous link."></p><p><em>Use the menu in Designer to add the rule. Use the File field’s settings to <a href=/platform/controls/input/file-upload/#choose-where-to-store-the-file>choose its storage location</a>.</em></p><h3 id=choose-the-rule>Choose the rule</h3><table>
+<thead>
+<tr>
+<th>What you have</th><th>What you need</th><th>Rule</th></tr></thead><tbody>
+<tr>
+<td>A file in a File field</td><td>A copy in another field, possibly using different storage</td><td><a href=/platform/rules/files/copy-file/>Copy file</a></td></tr><tr>
+<td>A Word file (<code>.doc</code> or <code>.docx</code>)</td><td>A PDF in a separate field</td><td><a href=/platform/rules/files/convert-to-pdf/>Convert to PDF</a></td></tr><tr>
+<td>A mapped Word template and a record</td><td>A completed document or PDF</td><td><a href=/platform/rules/files/generate-word-document/>Generate word document</a></td></tr><tr>
+<td>A mapped Excel template and a record</td><td>A workbook with values and repeating rows</td><td><a href=/platform/rules/files/generate-excel-document/>Generate excel workbook</a></td></tr><tr>
+<td>A file already in the configured storage location</td><td>The file available in a field on the form</td><td><a href=/platform/rules/files/set-file-field/>Set existing file</a></td></tr><tr>
+<td>Two PDFs, or a PDF followed by receipt images</td><td>A single PDF pack</td><td><a href=/platform/rules/files/merge-pdf/>Merge PDF</a></td></tr><tr>
+<td>A file approved for anonymous sharing</td><td>A time-limited link in a Text box</td><td><a href=/platform/rules/files/create-a-file-anonymous/>Create a file anonymous link</a></td></tr></tbody></table><picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset=/images/file-route-example.gif>
+<img src=/images/file-route-example-still.png alt="Examples of Copy file for a second field, Set existing file for a stored file and Create a file anonymous link for temporary access." style=max-width:100%;height:auto>
+</picture>
+<p><em>Three ways to use an existing document, with the corresponding Kianda menu entries.</em> <a href=/images/file-route-example.gif>Replay the GIF</a> · <a href=/images/file-route-example-still.png>View the still</a></p><h3 id=build-a-purchase-review-pack>Build a purchase review pack</h3><p>A buyer needs the purchase review and the supplier quote in <strong>one PDF</strong>. Copying both files into a field would still leave two documents.</p><ol>
+<li>Start with the completed review in <strong>Review document</strong> and the quote in <strong>Supplier quote</strong>. If the quote is already attached, use that field directly.</li><li>If the review is a Word file, run <strong>Convert to PDF</strong> and open the result in <strong>Review PDF</strong>. If it is already a PDF, skip that step.</li><li>In <strong>Merge PDF</strong>, select the review PDF first, then the quote. Choose a separate <strong>Review pack</strong> field for the result.</li><li>Open <strong>Review pack</strong>. Check both pages and the supplier before adding any sharing action. If one rule depends on another, check the <a href=/platform/rules/general/multiple-rules/>order of execution</a>.</li></ol><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Try <a href=/platform/rules/files/merge-pdf/#prepare-three-file-fields>the two-page merge exercise</a> with fictional PDFs. To let someone fill in a form, see <a href=/platform/rules/communications/anonymous-form-link/>Anonymous form link</a>. For a SharePoint sharing link, see <a href=/platform/rules/sharepoint/create-anonymous-link/>Create an anonymous link</a>.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>

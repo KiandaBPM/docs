@@ -262,38 +262,80 @@
 &lt;/ul>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: File management rules</title><link>https://docs.kianda.com/platform/rules/files/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/</guid><description>
-&lt;p>&lt;strong>File management&lt;/strong> rules is one category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> to enable operations such as the generation of Word documents, conversion to PDF format and merging PDF files together. These operations are useful when creating Word/Excel where the structure of those documents is the same for every instance but values are different. You can also use the &lt;strong>File management&lt;/strong> rules for creating anonymous links which give access to files without permissions.&lt;/p>
-&lt;p>Take an example of a &lt;strong>Create a file anonymous link&lt;/strong> rule. Implementing this rule will result in a &lt;strong>randomly generated link&lt;/strong> which will lead to a file that you want to share. This link can be opened in &lt;strong>any browser&lt;/strong> and can be &lt;strong>accessible&lt;/strong> by anyone and there is &lt;strong>no need for authentication&lt;/strong> when opening the link. You can also set the expiry time of the created link which will cause the link not to exist after the specified time. See images below for an example of the &lt;strong>Create a file anonymous link&lt;/strong> rule:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-managemt-rules-example.jpg" alt="File management rules">&lt;/p>
+&lt;p>Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether &lt;strong>anyone who receives the link&lt;/strong> may see it.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/file-rule-selection.svg" alt="A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link.">&lt;/p>
+&lt;p>&lt;em>Choose the rule by the result you need. Only the last example creates a link for use without signing in.&lt;/em>&lt;/p>
 &lt;h2 id="getting-started-with-file-management-rules">Getting started with File management rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong> the &lt;strong>File management&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>File management&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-managemt-rules.jpg" alt="File management rules">&lt;/p>
-&lt;p>There are seven types of &lt;strong>File management&lt;/strong> rules as follows:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Copy file&lt;/strong> - allows copying files between datasources. Use this file together with two file fields to move files between two different file locations. For example to copy files between an on premises folder and a SharePoint folder.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Convert to PDF&lt;/strong> - this rule allows the conversation of DOCX and DOC files into PDF format.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Generate word document&lt;/strong> - this rule generates a Word document from data associated with a process instance using a user-designed template.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Generate excel document&lt;/strong> - this rule generates an Excel workbook from data associated with a process instance using a user-designed template.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Set existing file&lt;/strong> - this rule is used to make an existing file accessible by a link, available within a configured file field. For example when you have access to a file through a link, you can use this link to store the file in a file field within your process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Merge PDF&lt;/strong> - this rule allows you to merge two or more PDF files into a single PDF file. It also allows you to merge image file such as PNG or JPG to an existing PDF file.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Create a file anonymous link&lt;/strong> - this rule generates file links that can be shared anonymously with external users. No authentication is required when opening the anonymous link to a file.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>Open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access to edit it. Check who can read the original and who can write to the destination before working with live documents.&lt;/p>
+&lt;ol>
+&lt;li>Select the field or form that should run the rule. For a first test, use a separate &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> without submission or email actions.&lt;/li>
+&lt;li>Select &lt;strong>Add a rule &amp;gt; File management&lt;/strong>. Choose an action from the table below.&lt;/li>
+&lt;li>Give the rule a &lt;strong>Title&lt;/strong> that describes its purpose. Choose the fields required by that rule. Select &lt;strong>OK&lt;/strong>, save the design and test it with a sample record.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/file-actions-menu.jpg" alt="The File management menu in Designer with all seven actions, from Copy file to Create a file anonymous link.">&lt;/p>
+&lt;p>&lt;em>Use the menu in Designer to add the rule. Use the File field’s settings to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/#choose-where-to-store-the-file">choose its storage location&lt;/a>.&lt;/em>&lt;/p>
+&lt;h3 id="choose-the-rule">Choose the rule&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you have&lt;/th>
+&lt;th>What you need&lt;/th>
+&lt;th>Rule&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A file in a File field&lt;/td>
+&lt;td>A copy in another field, possibly using different storage&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/copy-file/">Copy file&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A Word file (&lt;code>.doc&lt;/code> or &lt;code>.docx&lt;/code>)&lt;/td>
+&lt;td>A PDF in a separate field&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/convert-to-pdf/">Convert to PDF&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A mapped Word template and a record&lt;/td>
+&lt;td>A completed document or PDF&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate word document&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A mapped Excel template and a record&lt;/td>
+&lt;td>A workbook with values and repeating rows&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate excel workbook&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A file already in the configured storage location&lt;/td>
+&lt;td>The file available in a field on the form&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/set-file-field/">Set existing file&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Two PDFs, or a PDF followed by receipt images&lt;/td>
+&lt;td>A single PDF pack&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/">Merge PDF&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A file approved for anonymous sharing&lt;/td>
+&lt;td>A time-limited link in a Text box&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/files/create-a-file-anonymous/">Create a file anonymous link&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/file-route-example.gif">
+&lt;img src="https://docs.kianda.com/images/file-route-example-still.png" alt="Examples of Copy file for a second field, Set existing file for a stored file and Create a file anonymous link for temporary access." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Three ways to use an existing document, with the corresponding Kianda menu entries.&lt;/em> &lt;a href="https://docs.kianda.com/images/file-route-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/file-route-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="build-a-purchase-review-pack">Build a purchase review pack&lt;/h3>
+&lt;p>A buyer needs the purchase review and the supplier quote in &lt;strong>one PDF&lt;/strong>. Copying both files into a field would still leave two documents.&lt;/p>
+&lt;ol>
+&lt;li>Start with the completed review in &lt;strong>Review document&lt;/strong> and the quote in &lt;strong>Supplier quote&lt;/strong>. If the quote is already attached, use that field directly.&lt;/li>
+&lt;li>If the review is a Word file, run &lt;strong>Convert to PDF&lt;/strong> and open the result in &lt;strong>Review PDF&lt;/strong>. If it is already a PDF, skip that step.&lt;/li>
+&lt;li>In &lt;strong>Merge PDF&lt;/strong>, select the review PDF first, then the quote. Choose a separate &lt;strong>Review pack&lt;/strong> field for the result.&lt;/li>
+&lt;li>Open &lt;strong>Review pack&lt;/strong>. Check both pages and the supplier before adding any sharing action. If one rule depends on another, check the &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">order of execution&lt;/a>.&lt;/li>
+&lt;/ol>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: Table rules</title><link>https://docs.kianda.com/platform/rules/tables/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/</guid><description>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/#prepare-three-file-fields">the two-page merge exercise&lt;/a> with fictional PDFs. To let someone fill in a form, see &lt;a href="https://docs.kianda.com/platform/rules/communications/anonymous-form-link/">Anonymous form link&lt;/a>. For a SharePoint sharing link, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/">Create an anonymous link&lt;/a>.&lt;/p></description></item><item><title>Platform: Table rules</title><link>https://docs.kianda.com/platform/rules/tables/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/</guid><description>
 &lt;p>&lt;strong>Table&lt;/strong> rules is one category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> to enable table operations such as sorting, copying table rows to another table, exporting and importing table data as .csv files and adding and removing table rows. These operations are useful to implement in external data sources, automating actions using Kianda processes.&lt;/p>
 &lt;p>Take an example of a &lt;strong>Sort table&lt;/strong> rule. Implementing this rule will result in a table being sorted in an &lt;strong>ascending&lt;/strong> or &lt;strong>descending&lt;/strong> manner depending on what column of the table you want to sort by. For an example, take the image below as your table.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/table-rules-table-example.jpg" alt="Example table">&lt;/p>

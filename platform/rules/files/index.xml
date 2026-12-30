@@ -1,84 +1,98 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – File management rules</title><link>https://docs.kianda.com/platform/rules/files/</link><description>Recent content in File management rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/files/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Copy file</title><link>https://docs.kianda.com/platform/rules/files/copy-file/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/copy-file/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Copy file&lt;/strong> rule allows you to &lt;strong>copy a file&lt;/strong> from one field in your form into another field in a different form. You can use this rule to copy files from &lt;strong>one datasource&lt;/strong> into &lt;strong>another&lt;/strong>, by using &lt;strong>different&lt;/strong> file fields for where you are copying &lt;strong>to&lt;/strong> and &lt;strong>from&lt;/strong>. For example if you want to copy a file from your &lt;strong>local file system&lt;/strong> to a &lt;strong>SharePoint&lt;/strong> location, set file fields for these locations, see gif below:&lt;/p>
-&lt;img src="https://docs.kianda.com/videos/gifs/common/copy-file.gif"/>
+&lt;p>Use &lt;strong>Copy file&lt;/strong> to copy a document from one File field to another. Before you set the rule, check what the second field already contains. &lt;strong>Override&lt;/strong> replaces the file there. &lt;strong>Append&lt;/strong> keeps the existing file and adds the copy.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/copy-file-comparison.svg" alt="With purchase review A in the source and supplier quote B in the destination, Override leaves A in the destination. Append keeps both B and A.">&lt;/p>
+&lt;p>&lt;em>The examples start from the same two files on separate test records.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule when you need to copy files from one form to another or to transfer files from one datasource into a different one.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
+&lt;p>Copy a review template into a working document field or give another form a copy of a completed review. The fields can use different data sources, such as a configured &lt;a href="https://docs.kianda.com/platform/connectors/file-system/">File System connector&lt;/a> and SharePoint.&lt;/p>
 &lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
+&lt;li>If you have a path to an existing document instead of a source File field, see &lt;a href="https://docs.kianda.com/platform/rules/files/set-file-field/">Set existing file&lt;/a>.&lt;/li>
+&lt;li>If the reader needs &lt;strong>one PDF&lt;/strong> containing both documents, use &lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/">Merge PDF&lt;/a>. Append leaves the files separate.&lt;/li>
 &lt;/ul>
+&lt;p>You can attach the rule to a field, to a form on submission or to a process on load. For this test use a button so you can inspect both fields before the copy runs.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Copy file&lt;/strong> rule, in your process you need to have created at least one or more forms. The rule also requires two file fields in order to select the original file and the other is used to store the copied version. To learn how to add a file go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>File field&lt;/strong> &lt;strong>(Original version)&lt;/strong> - used to hold the file that you want to copy.&lt;/li>
-&lt;li>&lt;strong>File field&lt;/strong> &lt;strong>(Copied version)&lt;/strong> - used to store the copied version of the original file.&lt;/li>
-&lt;/ul>
+&lt;p>Use an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access to edit it, read access to the source and permission to write to the destination.&lt;/p>
+&lt;ol>
+&lt;li>In &lt;strong>Purchase request&lt;/strong>, add two &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File fields&lt;/a> from &lt;strong>Controls &amp;gt; Input &amp;gt; File&lt;/strong>. Name them &lt;strong>Review template&lt;/strong> and &lt;strong>Review document&lt;/strong>. Keep both visible and allow &lt;code>.pdf&lt;/code> files.&lt;/li>
+&lt;li>Edit each field and check &lt;strong>Save location &amp;gt; Destination&lt;/strong>. Use test folders. If you want to copy between storage locations, configure the second location on &lt;strong>Review document&lt;/strong>.&lt;/li>
+&lt;li>For the Append exercise, set &lt;strong>Allow uploading multiple files&lt;/strong> to &lt;strong>Yes&lt;/strong> on &lt;strong>Review document&lt;/strong>. This lets you work with more than one file. Choose &lt;strong>Copy mode&lt;/strong> in the rule separately.&lt;/li>
+&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> from &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong>. Name it &lt;strong>Copy review&lt;/strong>. Leave email and submission actions off this button.&lt;/li>
+&lt;/ol>
+&lt;h3 id="get-the-practice-files">Get the practice files&lt;/h3>
+&lt;p>Download the two one-page PDFs. The letters printed on them let you check the result even if your storage settings change the filenames.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field&lt;/th>
+&lt;th>Starting file&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Review template&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/downloads/document-generation/purchase-review.pdf">purchase-review.pdf&lt;/a>, marked &lt;strong>A&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Review document&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/downloads/document-generation/supplier-quote.pdf">supplier-quote.pdf&lt;/a>, marked &lt;strong>B&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>File management&lt;/strong> &amp;gt; &lt;strong>Copy file&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Copy file&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-file-edit-rule.jpg" alt="Edit rule - copy file">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Copy from&lt;/strong> - select a file field which holds the file that you want to copy.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Copy to&lt;/strong> - select a file field which will store the copied version of the original file.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Copy mode&lt;/strong> - you have two options when copying a file from one field into another:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Override&lt;/strong> - when a file already exists in the &lt;strong>Copy to&lt;/strong> file filed and the copy rule is triggered again, the &lt;strong>Copy to&lt;/strong> file filed will get overridden by the new file from &lt;strong>Copy from&lt;/strong>. See example below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-file-override.jpg" alt="Override example">&lt;/p>
-&lt;p>When the &lt;strong>Copy file&lt;/strong> rule is triggered, the file &lt;strong>README.md&lt;/strong> in the &lt;strong>SharePoint datasource&lt;/strong> field will be &lt;strong>overridden&lt;/strong> by the &lt;strong>access_frame.png&lt;/strong> file in the &lt;strong>Local file system&lt;/strong> field. See below to see the result when &lt;strong>Copy file&lt;/strong> rule is triggered again:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-file-override-result.jpg" alt="Override example - result">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Append&lt;/strong> - when a file already exists in the &lt;strong>Copy to&lt;/strong> file filed and the copy rule is triggered again, the &lt;strong>Copy to&lt;/strong> file filed will be appended resulting in &lt;strong>multiple files&lt;/strong> in the &lt;strong>Copy to&lt;/strong> filed. See example below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-file-override.jpg" alt="Override example">&lt;/p>
-&lt;p>When the &lt;strong>Copy file&lt;/strong> rule is triggered, the file &lt;strong>access_frame.png&lt;/strong> in the &lt;strong>Local file system&lt;/strong> field will be &lt;strong>appended&lt;/strong> to the already existing &lt;strong>README.md&lt;/strong> file in the &lt;strong>SharePoint datasource&lt;/strong> field. See below to see the result when &lt;strong>Copy file&lt;/strong> rule is triggered again:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/copy-file-append-result.jpg" alt="Override example - result">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Copy review&lt;/strong> in Designer. Choose &lt;strong>Add a rule &amp;gt; File management &amp;gt; Copy file&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;strong>Copy the review PDF&lt;/strong> as the &lt;strong>Title&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> if only certain requests should run the rule.&lt;/li>
+&lt;li>Under &lt;strong>Copy from&lt;/strong>, expand &lt;strong>Purchase request&lt;/strong> and choose &lt;strong>Review template&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Copy to&lt;/strong>, choose &lt;strong>Purchase request &amp;gt; Review document&lt;/strong>. Check the names from left to right before you choose a mode.&lt;/li>
+&lt;li>For the first test select &lt;strong>Append&lt;/strong> under &lt;strong>Copy mode&lt;/strong>. Select &lt;strong>OK&lt;/strong>, save the design and reopen the rule to confirm the settings. Use &lt;strong>Close&lt;/strong> to exit the dialog.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/copy-source-picker.jpg" alt="Copy from lists Review template and Review document under Purchase request.">&lt;/p>
+&lt;p>&lt;em>Choose the existing field. The + Add option creates a field.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/copy-mode-append.jpg" alt="Copy from is Review template, Copy to is Review document and Append is selected.">&lt;/p>
+&lt;p>&lt;em>Choose Append when the quote must stay alongside the review.&lt;/em>&lt;/p>
+&lt;h3 id="compare-the-two-modes">Compare the two modes&lt;/h3>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>On a new test record, use &lt;strong>Browse&lt;/strong> to attach &lt;strong>A&lt;/strong> to &lt;strong>Review template&lt;/strong> and &lt;strong>B&lt;/strong> to &lt;strong>Review document&lt;/strong>. Save and reopen the record. Check both files.&lt;/li>
+&lt;li>Select &lt;strong>Copy review&lt;/strong> once. With &lt;strong>Append&lt;/strong>, open both files in &lt;strong>Review document&lt;/strong>. You should find the quote &lt;strong>B&lt;/strong> and the review &lt;strong>A&lt;/strong>.&lt;/li>
+&lt;li>To try &lt;strong>Override&lt;/strong>, edit the same rule in the test design, change the mode and save. Use a fresh test record with the same starting files. Only use a destination file you can replace.&lt;/li>
+&lt;li>Select &lt;strong>Copy review&lt;/strong> once. Open &lt;strong>Review document&lt;/strong>. This time you should see &lt;strong>A&lt;/strong> alone. Check the source field separately.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/copy-mode-override.jpg" alt="The same source and destination with Override selected in Copy mode.">&lt;/p>
+&lt;p>&lt;em>Override affects the destination. Check that you can replace its contents before running the rule.&lt;/em>&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/copy-choice-example.gif">
+&lt;img src="https://docs.kianda.com/images/copy-choice-example-still.png" alt="Two separate examples start with B in the destination. Override leaves A alone and Append leaves both B and A." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Kianda settings with illustrated results for the two practice files.&lt;/em> &lt;a href="https://docs.kianda.com/images/copy-choice-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/copy-choice-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="if-the-result-is-unexpected">If the result is unexpected&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>Check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>No copy appears&lt;/td>
+&lt;td>Open the source file. Check the rule is enabled on the correct button, its conditions match and the destination accepts PDF files. Check write access to its folder.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The previous file is missing&lt;/td>
+&lt;td>Check &lt;strong>Copy mode&lt;/strong> before running the rule again. If the original is important, stop and check its storage location with the administrator.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A second file appears unexpectedly&lt;/td>
+&lt;td>Check for &lt;strong>Append&lt;/strong> and duplicate rules on the same action. Start with two different filenames when testing.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>Select &lt;strong>Copy review&lt;/strong> and find the title under &lt;strong>Rules&lt;/strong>. Select it to edit, use the switch to disable it or choose &lt;strong>Duplicate&lt;/strong> to copy it. Check the destination and mode of the duplicate. The bin beside the rule removes it.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;ul>
-&lt;li>You can use this rule to copy files &lt;strong>from one datasource into another&lt;/strong>. In the file field options of the &lt;strong>Copy to&lt;/strong> field, set the &lt;strong>destination&lt;/strong> to a datasource you want to copy a file into. To learn how to &lt;strong>change the destination&lt;/strong> option in a file field go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>The &lt;strong>Copy to&lt;/strong> field determines where to look for the file. Check its &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/#choose-where-to-store-the-file">folder structure and naming options&lt;/a> if you see the copy on the form but cannot find it in storage.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other File management rules go to &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p>
-&lt;p>​&lt;/p></description></item><item><title>Platform: Convert to PDF</title><link>https://docs.kianda.com/platform/rules/files/convert-to-pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/convert-to-pdf/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/files/#choose-the-rule">Compare the file management rules&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/">combine two PDFs into a review pack&lt;/a>.&lt;/p></description></item><item><title>Platform: Convert to PDF</title><link>https://docs.kianda.com/platform/rules/files/convert-to-pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/convert-to-pdf/</guid><description>
 &lt;p>Use &lt;strong>Convert to PDF&lt;/strong> to turn an existing Word file (&lt;code>.doc&lt;/code> or &lt;code>.docx&lt;/code>) into a PDF in a separate File field. Start by opening the Word file. If it still contains blank labels or template tags, finish generating the document first.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>&lt;img src="https://docs.kianda.com/images/pdf-two-routes.svg" alt="If you have a finished Word file, convert Review document into Review PDF. If you have a template, use Generate Word document with its PDF option and put the result in Review document.">&lt;/p>
@@ -367,66 +381,99 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Check &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">rule order&lt;/a> before using the workbook in another action. See &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a> for other ways to work with files.&lt;/p></description></item><item><title>Platform: Set existing file</title><link>https://docs.kianda.com/platform/rules/files/set-file-field/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/set-file-field/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Set existing file&lt;/strong> rule allows a user to &lt;strong>create&lt;/strong> a file and &lt;strong>assign&lt;/strong> it into a &lt;strong>file field&lt;/strong> based on a provided file &lt;strong>URL path&lt;/strong>. For example if you have access to a file &lt;strong>stored&lt;/strong> in the &lt;strong>cloud&lt;/strong> and have the URL, you can use this URL to &lt;strong>download&lt;/strong> the file from the internet and place it in a file field with a name. The &lt;strong>name&lt;/strong> you give to the &lt;strong>downloaded&lt;/strong> file must &lt;strong>contain the extension&lt;/strong>, for example if the file stored in the cloud is a PDF file and you want the name of the file to be &amp;ldquo;Workbook&amp;rdquo;, then you need to set the name of the file to &lt;code>Workbook.pdf&lt;/code>. You must provide the &lt;strong>correct extension&lt;/strong> for the file otherwise the created file will &lt;strong>not be downloadable.&lt;/strong>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/set-file-extension2.jpg" alt="Correct file extension">&lt;/p>
+&lt;p>Use &lt;strong>Set existing file&lt;/strong> to make a document already in storage available in a &lt;strong>File&lt;/strong> field. For example, a buyer has saved a quote in the &lt;strong>Quotes&lt;/strong> folder. You want the reviewer to open that quote from &lt;strong>Review document&lt;/strong> on the purchase request.&lt;/p>
+&lt;p>Start with the &lt;strong>Destination&lt;/strong> of the File field. The help for &lt;strong>File URL field or text&lt;/strong> describes a path relative to that destination. The filename includes the extension.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/existing-file-location.svg" alt="The destination is Purchases. The relative path is Quotes/supplier-quote.pdf and the filename is supplier-quote.pdf.">&lt;/p>
+&lt;p>&lt;em>The folder you start from determines how much of the path to enter.&lt;/em>&lt;/p>
 &lt;h3 id="when-to-use">When to use&lt;/h3>
-&lt;p>Use this rule when your process requires you to bring an existing file that you have a link to but not the file itself. For example if you have a &lt;strong>link&lt;/strong> that &lt;strong>leads&lt;/strong> to a file that is &lt;strong>stored&lt;/strong> in a &lt;strong>SharePoint&lt;/strong> datasource, you can bring this file into your process by using this rule and storing it in a file field.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
 &lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
+&lt;li>&lt;strong>You know where the file is stored.&lt;/strong> Use this rule to make it available on a form.&lt;/li>
+&lt;li>&lt;strong>The document is already attached and you need a second copy.&lt;/strong> Use &lt;a href="https://docs.kianda.com/platform/rules/files/copy-file/">Copy file&lt;/a>.&lt;/li>
+&lt;li>&lt;strong>The user will choose a file from their device.&lt;/strong> Use a &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
 &lt;/ul>
+&lt;p>You can attach the rule to a field, to a form on submission or to a process on load. Use a button for the first test so you can check the field before and after the rule runs.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Set existing file&lt;/strong> rule, in your process you need to have created at least one or more forms. The rule also requires &lt;strong>one file field&lt;/strong> in order to &lt;strong>store&lt;/strong> the file which is created from the given URL.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>File field&lt;/strong> &lt;strong>(required)&lt;/strong> - used to store the created file from the given URL. To learn more on &lt;strong>File&lt;/strong> fields go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Use an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access to edit it. Check that the configured connection can read the sample file and that the reviewer should have access to it.&lt;/p>
+&lt;ol>
+&lt;li>Download &lt;a href="https://docs.kianda.com/downloads/document-generation/supplier-quote.pdf">supplier-quote.pdf&lt;/a>. Open it and look for the &lt;strong>B&lt;/strong> marker. In a storage location you can use for testing, place it in a folder named &lt;strong>Quotes&lt;/strong> under &lt;strong>Purchases&lt;/strong>.&lt;/li>
+&lt;li>On the &lt;strong>Purchase request&lt;/strong> form, choose &lt;strong>Controls &amp;gt; Input &amp;gt; File&lt;/strong>. Name the field &lt;strong>Review document&lt;/strong>. Check that it accepts &lt;code>.pdf&lt;/code> files.&lt;/li>
+&lt;li>Edit the field and under &lt;strong>Save location &amp;gt; Destination&lt;/strong> choose your &lt;strong>Purchases&lt;/strong> location. For this example set &lt;strong>Folder structure&lt;/strong> to &lt;strong>None&lt;/strong>. Keep the field visible.&lt;/li>
+&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> from &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong> named &lt;strong>Find quote&lt;/strong>. Leave email and submission actions off this button.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/upload-folder-options.jpg" alt="Save location in a File field with the Destination button and None selected for Folder structure.">&lt;/p>
+&lt;p>&lt;em>Use Destination to check where the field starts. This screenshot shows Kianda Files. Your test location will depend on the storage you configured.&lt;/em>&lt;/p>
+&lt;h3 id="work-out-the-relative-path">Work out the relative path&lt;/h3>
+&lt;p>The same file can have different relative paths. For a file stored at &lt;code>Purchases/Quotes/supplier-quote.pdf&lt;/code>, compare these two configurations.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>File field destination&lt;/th>
+&lt;th>File URL field or text&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>Purchases&lt;/code>&lt;/td>
+&lt;td>&lt;code>Quotes/supplier-quote.pdf&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Purchases/Quotes&lt;/code>&lt;/td>
+&lt;td>&lt;code>supplier-quote.pdf&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/existing-path-example.gif">
+&lt;img src="https://docs.kianda.com/images/existing-path-example-still.png" alt="Start at Purchases, enter Quotes/supplier-quote.pdf for the path and supplier-quote.pdf for the filename." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example for a field whose destination is Purchases.&lt;/em> &lt;a href="https://docs.kianda.com/images/existing-path-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/existing-path-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>File management&lt;/strong> &amp;gt; &lt;strong>Set existing file&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Set existing file&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/set-file-edit-rule.jpg" alt="Edit rule - set existing file">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>f you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Set File&lt;/strong> - file field used as a container to &lt;strong>store&lt;/strong> the created file using the given URL.&lt;/li>
-&lt;li>&lt;strong>FileName field or text&lt;/strong> - you can select a field within your form or type in text manually to &lt;strong>represent&lt;/strong> the &lt;strong>name&lt;/strong> you want your created file to have.&lt;/li>
-&lt;li>&lt;strong>File URL field or text&lt;/strong> - you can select a field within your form or type in text manually to &lt;strong>represent&lt;/strong> the &lt;strong>URL&lt;/strong> used to create the file.&lt;/li>
-&lt;/ul>
-&lt;p>Using a field for the &lt;strong>name&lt;/strong> and a field for the &lt;strong>URL&lt;/strong> will allow you to create a &lt;strong>different files&lt;/strong> with a &lt;strong>different names&lt;/strong> every time you use this rule, see the image below and note how the &lt;strong>File name&lt;/strong> field corresponds to the created file in the &lt;strong>File&lt;/strong> field:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/set-file-result.jpg" alt="created file ussing fields">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Find quote&lt;/strong> in Designer. Choose &lt;strong>Add a rule &amp;gt; File management &amp;gt; Set existing file&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;strong>Show supplier quote&lt;/strong> as the &lt;strong>Title&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> if only certain requests have a quote.&lt;/li>
+&lt;li>Under &lt;strong>Set File&lt;/strong>, expand &lt;strong>Purchase request&lt;/strong> and select &lt;strong>Review document&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>FileName field or text&lt;/strong>, enter &lt;code>supplier-quote.pdf&lt;/code>. Include the extension even if your computer hides it.&lt;/li>
+&lt;li>In &lt;strong>File URL field or text&lt;/strong>, enter &lt;code>Quotes/supplier-quote.pdf&lt;/code> for the first row of the table. Use the &lt;strong>?&lt;/strong> beside the setting to check how the path is interpreted.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong>, save the design and reopen the rule to check all three entries. Use &lt;strong>Close&lt;/strong> to exit the dialog.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/existing-file-path.jpg" alt="Set File points to Review document. FileName contains supplier-quote.pdf and File URL contains Quotes/supplier-quote.pdf.">&lt;/p>
+&lt;p>&lt;em>The first setting selects the field on the form. The last two specify the filename and where to find it.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/existing-file-url-help.jpg" alt="Kianda help beside File URL says the URL is relative to the configured destination of the file control.">&lt;/p>
+&lt;p>&lt;em>Check the starting folder before pasting a path. A browser sharing page may take you to a sign-in screen or a viewer.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-document">Check the document&lt;/h3>
+&lt;p>Open a test request with an empty &lt;strong>Review document&lt;/strong> field. Select &lt;strong>Find quote&lt;/strong> once. Open the file from &lt;strong>Review document&lt;/strong> and check for &lt;strong>B&lt;/strong>, supplier code &lt;code>SUP-002&lt;/code> and a total of EUR 250. Save and reopen the request to check that the reviewer can still open the expected file.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>Check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The field stays empty&lt;/td>
+&lt;td>Confirm the rule is enabled on the correct button, any conditions match and the connection can access the folder.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The filename appears but the file will not open&lt;/td>
+&lt;td>Verify the extension, spelling and folder names against the stored file. Check whether the destination already includes &lt;strong>Quotes&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The wrong quote opens&lt;/td>
+&lt;td>Check the full location of the original. Files with the same name can be in different folders.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The rule works for one person only&lt;/td>
+&lt;td>Compare access to the record and to the underlying file with your administrator. Keep the original permissions in place while investigating.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Find quote&lt;/strong> and locate &lt;strong>Show supplier quote&lt;/strong> under &lt;strong>Rules&lt;/strong>. Select the title to edit it, use the switch to disable it or choose &lt;strong>Duplicate&lt;/strong> to copy it. Check the destination on the copy. The bin beside the rule removes it.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;ul>
-&lt;li>Create a &lt;strong>Text box field&lt;/strong> that can be used to change the URL every time you want to create a file. This will make the rule dynamic and versatile. To laern more about text box field and how to create one, got to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;li>Create another &lt;strong>Text box field&lt;/strong> that can be used to change the name of the file every time you want to create it from a URL.&lt;/li>
-&lt;/ul>
+&lt;p>Once the fixed example works, you can select &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box fields&lt;/a> for the name and path. For example, use &lt;strong>Quote filename&lt;/strong> and &lt;strong>Quote path&lt;/strong>. Populate them from a trusted source and check both values on a second request before using the rule with live files.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other File management rules go to &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Merge PDF</title><link>https://docs.kianda.com/platform/rules/files/merge-pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/merge-pdf/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/">Combine the quote with a review PDF&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/files/">compare the other file management rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Merge PDF</title><link>https://docs.kianda.com/platform/rules/files/merge-pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/merge-pdf/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>Use &lt;strong>Merge PDF&lt;/strong> to combine two or more files into one PDF. This exercise joins a purchase review and a supplier quote. You will know it worked when &lt;strong>Review pack&lt;/strong> contains a two-page PDF with &lt;strong>A&lt;/strong> on the first page and &lt;strong>B&lt;/strong> on the second.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/merge-review-pack.svg" alt="The Review document and Supplier quote fields hold practice PDFs marked A and B. The Review pack should contain both pages in that order.">&lt;/p>
@@ -525,73 +572,111 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>If the pack will be emailed, choose &lt;strong>Review pack&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#attachments">Attachments&lt;/a>. Check the file and recipients before sending. See &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a> for related actions.&lt;/p></description></item><item><title>Platform: Create a file anonymous link</title><link>https://docs.kianda.com/platform/rules/files/create-a-file-anonymous/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/create-a-file-anonymous/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>The &lt;strong>Create a file anonymous link&lt;/strong> rule enables you to create a link to a file from your process. The link is &lt;strong>fully anonymous&lt;/strong> which means anybody can &lt;strong>access&lt;/strong> the file if they have the link. You can set an expiry time of the link (in hours), the count down will start from the time the link was created. It is possible to create anonymous link for multiple files as long as your file field supports it, see image below for an example:&lt;/p>
-&lt;p>&lt;em>Multiple files uploaded to a file field.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/anonymous-file-multiple-files.jpg" alt="Multiple files in a file field">&lt;/p>
-&lt;p>&lt;em>File field settings to allow multiple files to be uploaded.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/anonymous-file-settings.jpg" alt="Multiple files in a file field">&lt;/p>
+&lt;p>Use &lt;strong>Create a file anonymous link&lt;/strong> to give someone temporary access to a file without signing in to Kianda. The rule takes a &lt;strong>File&lt;/strong> field as its source and writes the result to a &lt;strong>Text box&lt;/strong>.&lt;/p>
+&lt;p>&lt;strong>Anyone with a valid link can open the file&lt;/strong>, including someone who receives a forwarded message. If access must be limited to named people, use an authenticated way to share the document.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/file-link-access.svg" alt="An anonymous link to a review PDF can be used by the intended recipient and anyone they forward it to.">&lt;/p>
+&lt;p>&lt;em>Check the contents of the file before you create the link. An expiry time limits how long the link works. It cannot recall copies already downloaded.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule when your process or application requires sharing anonymously a file stored in one of the supported file connectors. For example when sharing a file link to a report stored behind an authenticated file system.&lt;/p>
-&lt;p>Add this rule to any form element.&lt;/p>
+&lt;p>Use this rule for a document approved for anonymous access, such as a sample review PDF stored through a supported file connector.&lt;/p>
 &lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
+&lt;li>If someone needs to &lt;strong>fill in a form&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/rules/communications/anonymous-form-link/">Anonymous form link&lt;/a>.&lt;/li>
+&lt;li>For the &lt;strong>SharePoint&lt;/strong> sharing rule, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/">Create an anonymous link&lt;/a>.&lt;/li>
 &lt;/ul>
+&lt;p>You can add the rule to a field, a form on submission or the process on load. Use a dedicated button for the first test. This lets you check the document before you create a link.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Anonymous form link&lt;/strong>, in your process you need to have created at least one or more forms. The create a file anonymous link rule also requires two control fields in order to store a file which you want to share and a text box control for storing the link. You can also create another text box or a number field to store the link duration, this field is optional but can be a good idea if you want to customise the duration of the link dynamically.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>File field&lt;/strong> - used to store the file which you want to create a link to. To learn how to create a file filed go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box field&lt;/strong> - used to store the generated anonymous link which can be shared with other users. To learn how to create a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box or Number field (optional)&lt;/strong> - allows you to determine the duration of the link in hours. To learn hot to create a number field go to &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Open an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access to edit it. Check that the storage connection supports the action and that your organisation permits anonymous sharing of the chosen document.&lt;/p>
+&lt;p>Add the following controls to &lt;strong>Purchase request&lt;/strong>. Keep the test fields visible and leave email and submission actions off the button.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Name&lt;/th>
+&lt;th>Control&lt;/th>
+&lt;th>Purpose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Review document&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a>&lt;/td>
+&lt;td>Holds the PDF you intend to share. Start with one file.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Review link&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a>&lt;/td>
+&lt;td>Receives the result. Use a dedicated, empty field so you can recognise a new value.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Create review link&lt;/strong>&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/td>
+&lt;td>Runs the rule when selected.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Hours valid&lt;/strong> (optional)&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> or Text box&lt;/td>
+&lt;td>Supplies a duration in hours if it varies by request. Start with a fixed value for this test.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;strong>Controls &amp;gt; Input&lt;/strong> for the fields and &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong> for the button. Download the fictional &lt;a href="https://docs.kianda.com/downloads/document-generation/purchase-review.pdf">purchase-review.pdf&lt;/a> for testing. It has a large &lt;strong>A&lt;/strong> on the page.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>File management&lt;/strong> &amp;gt; &lt;strong>Create a file anonymous link&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Create a file anonymous link&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/anonymous-file-edit-rule.jpg" alt="Edit rule -Create a file anonymous link">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the &lt;strong>Action&lt;/strong> section fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Select a file field to create anonymous link(s) for&lt;/strong> - select the field that contain the file that you want to create the link for.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Link duration in hours (Default is 6 hours)&lt;/strong> - an optional field indicating the link expiry in hours.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Select a filed to store resulting anonymous link(s)&lt;/strong> - field to store the generated link. When there are multiple files uploaded to create the links for, the resulted links will be displayed between square brackets&lt;code>[]&lt;/code> and separated by a &lt;code>,&lt;/code> see below image:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/anonymous-file-links.jpg" alt="Multiple links result">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Create review link&lt;/strong> in Designer. Choose &lt;strong>Add a rule &amp;gt; File management &amp;gt; Create a file anonymous link&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;strong>Share review for two hours&lt;/strong> as the &lt;strong>Title&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> if the rule should run only after an approval.&lt;/li>
+&lt;li>Under &lt;strong>Select a file field to create anonymous link(s) for&lt;/strong>, expand &lt;strong>Purchase request&lt;/strong> and select &lt;strong>Review document&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Link duration in hours&lt;/strong>, enter &lt;code>2&lt;/code>. The dialog shows a default of &lt;strong>6 hours&lt;/strong> if you leave this setting blank. To vary the duration, select &lt;strong>Hours valid&lt;/strong> and check its value before running the rule.&lt;/li>
+&lt;li>Under &lt;strong>Select a field to store resulting anonymous link(s)&lt;/strong>, select &lt;strong>Purchase request &amp;gt; Review link&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong>, save the design and reopen the rule. Check the source, duration and output. Use &lt;strong>Close&lt;/strong> to exit the dialog.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/file-link-picker.jpg" alt="The source picker offers Review template and Review document in the Purchase request form.">&lt;/p>
+&lt;p>&lt;em>Select the finished document. Open it first if the template and completed file have similar names.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/file-link-duration.jpg" alt="Review document is selected, the duration is 2 hours and the lower selector is empty.">&lt;/p>
+&lt;p>&lt;em>One step remains in this screenshot. Choose Review link in the bottom selector to store the result.&lt;/em>&lt;/p>
+&lt;h3 id="check-access-and-expiry">Check access and expiry&lt;/h3>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>On a fresh test request, attach &lt;code>purchase-review.pdf&lt;/code> to &lt;strong>Review document&lt;/strong> and check the &lt;strong>A&lt;/strong> marker. Save and reopen the request. Confirm that &lt;strong>Review link&lt;/strong> is empty.&lt;/li>
+&lt;li>Select &lt;strong>Create review link&lt;/strong> once. Note the time and check that &lt;strong>Review link&lt;/strong> contains a value. Keep the test link private.&lt;/li>
+&lt;li>Open the link in a private browser window where you are signed out of Kianda. Check that the expected review opens. Close the window.&lt;/li>
+&lt;li>After the duration has elapsed, open the same link in a fresh private window. The link should no longer give access. Test the link itself, since a previously downloaded PDF can still open.&lt;/li>
 &lt;/ol>
+&lt;p>The clock starts when the link is &lt;strong>created&lt;/strong>. A two-hour link created at 09:00 expires at 11:00, even if the recipient first reads the email at 10:30.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/link-window-example.gif">
+&lt;img src="https://docs.kianda.com/images/link-window-example-still.png" alt="A two-hour link created at 09:00 has 30 minutes remaining at 10:30 and reaches expiry at 11:00." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustration of the access window for a two-hour link.&lt;/em> &lt;a href="https://docs.kianda.com/images/link-window-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/link-window-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="when-the-field-contains-several-files">When the field contains several files&lt;/h3>
+&lt;p>If the field allows &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/#control-replacement-and-removal">multiple uploads&lt;/a>, check &lt;strong>every file&lt;/strong> in it. The result can contain several links separated by commas inside square brackets. For example, &lt;code>[link A,link B]&lt;/code> represents two links. Open each address separately to confirm which document it gives access to.&lt;/p>
+&lt;p>If only one document should be shared, put it in a dedicated File field and generate a link for that field.&lt;/p>
+&lt;h3 id="if-the-link-is-missing-or-incorrect">If the link is missing or incorrect&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>Check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Review link&lt;/strong> stays empty&lt;/td>
+&lt;td>Open the source PDF, confirm the destination Text box and check the rule switch and conditions. Check connector support with your administrator.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The link opens a form or asks for sign-in&lt;/td>
+&lt;td>Verify the rule type and use the newly generated value in &lt;strong>Review link&lt;/strong>. Check that you copied one complete address.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The recipient reports an expired link&lt;/td>
+&lt;td>Compare the time the rule ran with the duration in hours. Recheck approval and the document before creating another link.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A different document opens&lt;/td>
+&lt;td>Stop sharing. Check all source attachments and the selected field. If a link was sent in error, contact your administrator promptly.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>Select &lt;strong>Create review link&lt;/strong> and find the title under &lt;strong>Rules&lt;/strong>. Select it to edit, use the switch to disable it or choose &lt;strong>Duplicate&lt;/strong> to copy it. The bin beside the rule removes it. Do not rely on editing the rule or clearing the Text box to revoke a link already shared.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;ul>
-&lt;li>When sharing an anonymous link with someone, use the send email rule and attach the link in the body of the email. Make sure to generate the link before sending the email.&lt;/li>
-&lt;li>To make the rule versatile with setting the duration time, create a text box or a number field and select it in the &lt;strong>Link duration in hours&lt;/strong> field. This way you can set the expiry of the link every time you create one.&lt;/li>
-&lt;/ul>
+&lt;p>If you add &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/#expression-builder">Send email&lt;/a>, run the file link rule &lt;strong>before&lt;/strong> the email rule. Insert &lt;strong>Review link&lt;/strong> in &lt;strong>Body&lt;/strong> using the expression builder. Check the recipients, the resulting value and how much time remains before sending. Keep the email rule disabled while testing link creation.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other File management rules go to &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check rule order&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/files/">compare the file management rules&lt;/a>.&lt;/p></description></item></channel></rss>
