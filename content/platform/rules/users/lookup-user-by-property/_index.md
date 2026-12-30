@@ -6,76 +6,74 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-The **Lookup user by property** rule allows you to look up a user from your **subscription** using one of the **properties** in their **profile** for example first name, last name, email or department. Using this rule you can also look up **groups** or **partners** by specifying one of the properties available. When looking up a user, group or a partner you can use the following properties:
+Use **Lookup user by property** to turn a value such as a reviewer's email address into a selection in a **User picker**. For a purchase request, the buyer enters an address in **Reviewer email** and checks the account returned in **Reviewer**.
 
-- **First Name**
-- **Last name** 
-- **Display name**
-- **Email**
-- **Phone number**
-- **Partner company name**
-- **Partner main contact email**
-- **Partner language**
-- **Partner region**
-- **UserId**
-- **Custom** **profile attributes**, to learn more about profile attributes go to [Profile attributes](/platform/administration/users/#modify-profile-attributes).
+## When to use
 
-## When to use 
-
-Use this rule when your process requires to **filter** a **user** using a profile property, for example, when a user fills out his email address, a user picker field is assigned with the user that **matches** the entered email address. This rule is used to **automate** a **user picker** field when property input is provided.
-
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Choose **Person** for an individual, **Group** for a group or **Partner** for an existing partner. Choose a property that identifies the intended match and make sure the destination picker accepts that type. If you already have the person selected, [Get user property](/platform/rules/users/get-user-property/) reads their details.
 
 ## Before getting started
 
-In advance of using the **Lookup user by property** rule, in your process you need to have created at least one or more forms. The lookup user by property rule also requires a **User picker** field which is used to store the user that matches the property you have entered. For best practice, you can also create a **text box** field which holds the **value** of the property that you want to look by, for example the email address of a user. 
+Open a test process in **Administration > Designer** with permission to edit it. Choose one eligible test account with a unique email address. Keep assignment, notification and profile update rules disabled while checking the result.
 
-- **User picker (required)** - field to store the user when the look up is performed. To learn more about user picker field, go to [User picker control](/platform/controls/input/user-picker/).
-- **Text box (optional)** - value of the property you want to look by. To learn more about text box field, go to [Text box control](/platform/controls/input/textbox/).
+- Add a [Text box](/platform/controls/input/textbox/) called **Reviewer email**.
+- Add a [User picker](/platform/controls/input/user-picker/) called **Reviewer**. Choose **Users**, set **Selection mode** to **Single** and **Default to current user** to **No**. If you restrict selection to a group, check that the group includes the test account.
+- Add a [Button](/platform/controls/actions/button/) called **Find reviewer**.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Find reviewer** and choose **Add a rule > Users > Lookup user by property**. Set **Title** to **Find reviewer by email**.
+2. Set **Type of user** to **Person** and **User property to locate user by** to **Email**.
+3. In **Field value or text**, select **Reviewer email**. A fixed address is useful for a one-off check. Choose the field for a search that changes with the request.
+4. In **User field to store lookup result**, select **Reviewer**.
+5. Use [Edit conditions](/platform/rules/general/conditions/) to run the lookup only when **Reviewer email** has a value. Select **OK** to keep the rule or **Close** to discard it.
 
-2. Click on **Add a rule** > **Users** > **Lookup user by property**.
+![Lookup editor with Person and Email selected, reviewer@example.org as fixed text and the result picker still to select.](/images/user-rule-lookup.jpg)
 
-3. In the **Edit rule - Lookup user by property** dialog box, give the rule a title in the **Title** field.
+*Designer shows a fixed example address. For the purchase request, replace it with the Reviewer email field and select Reviewer on the right.*
 
-   ![Lookup user by property - edit rule dialog box](/images/lookup-user-edit-rule.jpg)
+### Check the account before using it
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+**If an email matches no account, the lookup clears the Single User picker.** Try these searches in order on the same form. Use test accounts you control in place of the fictional addresses.
 
-5. Under the **Action** section fill out the following:
+| Reviewer email | Expected result in Reviewer |
+| --- | --- |
+| `reviewer@example.org` | Casey Example is selected. |
+| `missing@example.org` | The picker is empty. Casey is removed. |
+| `second@example.org` | Robin Example is selected. |
 
-   - **Type of user** - select the type of user you want to look for, the choices are:
-     - **Person** - individual user from your subscription.
-     - **Group** - user group that you have created in your subscription.
-     - **Partner** - user that is part of your subscription with partner rights.
-   - **User property to locate user by** - list of profile properties and profile attributes that you want the user to be looked up by. Note that you can create your own profile attributes which also appear in the list, to learn more about profile attributes go to [Profile attributes](/platform/administration/users/#modify-profile-attributes).
-   - **Field value or text** - you can select a field within your form or type in text manually to represent the value of the property you want to look up by.
-   - **User field to store lookup result** - field to store the user that the property you searched by matches.
+**What if the buyer deletes the email?** The condition in step 5 skips the lookup when the input is blank. The rule never runs, so it cannot clear Robin's selection. Handle blank input separately and require a verified account before assigning the request.
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+If the picker is empty, check the address and the test account's eligibility. If you also copied the reviewer's name into a Text box, check that field separately before printing a document.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/user-rule-reviewer.gif">
+  <img src="/images/user-rule-reviewer-still.png" alt="The sample email identifies Casey Example in the Reviewer picker. A separate Get user property rule copies Display Name to the Reviewer name text field." style="max-width:100%;height:auto">
+</picture>
+
+*Illustrated example with a unique match. Lookup fills the picker. A separate Get rule supplies the name for a document.* [Replay the GIF](/images/user-rule-reviewer.gif) · [View the still](/images/user-rule-reviewer-still.png)
+
+### Search by another property
+
+Check **User property to locate user by** for choices such as **Display Name**, **Phone number**, **UserId** or **Partner main contact email**. An administrator can also define [profile attributes](/platform/users-groups/#modify-profile-attributes).
+
+For a training request, a [List](/platform/controls/input/list/) supplies **Cork**. Choose the **Location** profile attribute and select the list under **Field value or text**. Suppose two trainers match and Kianda returns Casey Example first, then Robin Example.
+
+| Trainer picker selection mode | What the picker displays |
+| --- | --- |
+| **Single** | Only the first match, Casey Example |
+| **Multiple** | Both matches, Casey Example and Robin Example |
+
+**Single** limits what you see. It does not mean only one trainer matched. If one specific person must run the course, search by a unique value or let the requester select the trainer. If you need the team, use **Multiple** and check the [selection limit](/platform/controls/input/user-picker/#allow-up-to-two-reviewers).
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. On a copy, check the search property and the destination picker.
 
 ### User tip ![Target icon](/images/05.png)
 
-Create a **datasource** with all users and their **properties**, you can create a **list** field and set the field to the created datasource. You can set the display of the list field to the property value of the data source. With that you will have a **selection** of **user properties** which you can use as a search mechanism for users. For example search users that are based in a specific location. To learn more about list field go to [List control](/platform/controls/input/list/).
+If the buyer starts with an employee code, follow the [directory example](/platform/controls/input/user-picker/#example-of-user-picker-use-with-find-items-and-lookup-user-rules) to retrieve the email first. Check that intermediate email before troubleshooting the picker.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other User rules go to [User rules](/platform/rules/users/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+Use [Get user property](/platform/rules/users/get-user-property/#read-a-selected-reviewers-name) to copy the selected reviewer's name. Configure [Assign form](/platform/rules/workflow/assign-form/) separately if the reviewer needs to take action.
