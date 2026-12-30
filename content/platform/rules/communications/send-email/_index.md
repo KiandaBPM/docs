@@ -4,233 +4,125 @@ typora-root-url: ..\..\..\..\..\static
 weight: 1
 ---
 
-This rule sends an email according to a predefined template.  Each element of the email is configurable.  The body of the email can include text, images and attachments.  Data stored in fields in the current form can be copied in dynamically. 
+Send a reviewer the details of a purchase and the completed review document. The reviewer owns **Purchase approval**. The supplier’s contact address belongs in the message body. Putting it in **To** would send the review to the supplier.
 
-
+![The Purchase approval owner is the recipient. The supplier contact goes in the body and Review document supplies the attachment.](/images/email-recipient-and-content.svg)
 
 ## When to use the Send email rule
 
-You can add this rule:
+An Email field holds an address. To send a message, add **Send email** to the event that should trigger it.
 
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+| Trigger | What to check |
+| :--- | :--- |
+| A button click | A second click could send a second message. Use a separate button for a controlled test. |
+| A form submission | Check whether [assigning the form](/platform/rules/workflow/assign-form/) already notifies the reviewer. Decide whether a resubmission needs another message. |
+| A field change or process load | Editing a field or reopening a request can repeat the event. Use [conditions](/platform/rules/general/conditions/) to limit when the message is needed. |
 
-
+**Check the order.** On a button with **Perform validation** enabled, a matching [Validate input](/platform/rules/form-actions/validate-input/) rule stops execution before ordinary rules, saving and closing. When validation passes, put the email after the actions that prepare its recipient, values and file. See [Multiple rules](/platform/rules/general/multiple-rules/).
 
 ## Before you get started
 
-In advance of using this rule, you need to have **created one or more forms, complete with control fields**. For example a text box control with an employee's 'Name' may be part of a form 'Annual Leave Request'. Then this 'Name' field can be used as an **expression** in the email to send personalised emails, so these aspects must be set up in advance.
-
-1. Decide how the rule will be implemented, for example will an email be sent once a form is saved or submitted. In the example of form submit, then click on that form in the process > **Submit** button > **Add a rule** > **Send email**.
-2. Decide who the automated email will be sent from, for example a no-reply type email. If you leave the From field empty, the email will be sent from noreply@kianda.com. If you want your email to come from a different sender, then go to [Email connector](/platform/rules/communications/send-email/#email-connector) for more details on how to set that up. 
-3. Any email addresses to send To, From, CC or BCC must be set up in advance. This could be a textbox in a form called 'Email address' with a unique Name like 'emailAddress', or it could be a user picker field associated with particular users, groups or partners.
-4. If you want to track the emails, then you must set up a field in your form to store email tracking. 
-5. If you want to attach any files to an email, files must first be stored in a File field in one of the forms. 
-
-
+- Use an isolated test draft in **Administration > Designer** with administrator or **Design business process** access. Preview can run real actions. Keep the email rule off until you have checked all recipients and are ready for a delivery test.
+- Choose an approved test inbox you can inspect. Leave **CC** and **BCC** empty for the test. Check the [sender settings](#email-connector) with the workspace administrator.
+- For the purchase example, prepare the request fields and a [generated review copy](/platform/rules/files/generate-word-document/). If the file is optional, you can practise with a text-only message first.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](https://docs.kianda.com/images/penicon.png). For example selecting the **Submit** as shown below.
-
-   ![Form and button edit mode](/images/send-email-page-select-submit.jpg)
-
-2. In the left-hand side pane, click on **Add a rule** > **Communications** > **Send email**. 
-
-3. Choose from the edit options:
-
-   1. **Title** - of the email for example 'Send email to Training Managers'
-
-   2. **Edit conditions** - click on **Edit conditions** ![Edit conditions button](/images/editconditions.png) to set conditions for sending an email, for example while a process has a 'status' of 'open', send reminder emails. To learn more about conditions go to [Conditions](/platform/rules/general/add-conditions/).
-
-   3. **From** - who the email is from, click on **Person** button ![Person button](/images/person.png) and choose from the appropriate **Selection mode**, see [Selection mode](/platform/rules/communications/send-email/#selection-mode) below.
-
-      **Warning** 
-   
-      *If you add an email address to the **From** field, you must specify an Email connector, see [Email connector](/platform/rules/communications/send-email/#email-connector). If a connector is not specified, the emails will come from noreply@kianda.com. If a Global SMTP connector is configured, all emails will be sent from the global connector.*
-   
-   4. **To** - who the email is to, click on **Person** button ![Person button](/images/person.png) and choose from the appropriate Selection mode, see [Selection mode](/platform/rules/communications/send-email/#selection-mode) below.
-
-   5. **CC** - who will be copied on the email, as with **To** field.
-
-   6. **BCC** - who will be blind copied on the email, as with **To** field.
-
-   7. **Subject** - type in your email subject and click on the **Ellipsis** button ![Ellipsis button](/images/ellipsis.png) to add an expression, go to [Expression builder](/platform/rules/general/expression-builder/) for more information. The **Subject** cannot be left empty.
-
-   8. **Body** - choose from an array of styles and formats to create your email including **Style,** **Colour**, **Font  size**, **Remove font style**, **Font family**, **Unordered list**, **Ordered list**, **Paragraph**, **Table**, **Link**, **Picture**, **Attach a File** and **Code view**. For example if you click on **Code view** button ![Code view button](/images/code.png) you can copy HTML code directly into the body text.
-
-      ![Send email](/images/send-email-edit-box.jpg)
-
-      
-
-      If you click on the **Picture** button ![Picture button](/images/picture-button.jpg)you will be redirected to the **File storage** area where you can search for existing images stored in the Kianda file system, create a folder, or upload a file. 
-
-      ![Storage files management area](/images/storage-files-upload.jpg)
-
-      To find out more about how to attach a file, see [Attachments](/platform/rules/communications/send-email/#attachments) for more details.
-
-      To add a message to your email, click on the **Body** text box. You can personalise automated emails using fields from the process by clicking on the **Ellipsis** button ![Ellipsis button](/images/ellipsis.png) to add an expression, see [Expression builder](/platform/rules/general/expression-builder/) for more details. 
-   
-   9. **Send via connector** - options are a) **No** or b) **Yes** 
-   
-      If you choose **Yes** then you must choose an **Email connector** and decide if you want to **Save Sent Items** (Yes or No) which means sent emails are saved in a sent items folder in your email account. For more information go to [Email connector](/platform/rules/communications/send-email/#email-connector)
-      ![Email connector options](/images/send-email-connector-yes.jpg)
-   
-      Note that if **Global SMTP Mail connector** has been configured, all emails sent will use the Global connector settings instead, including no-reply@kianda.como find out more, go to [Setting up a Global SMTP mail connector](/platform/connectors/email/#setting-up-a-global-smtp-mail-connector). 
-   
-   10. **Enable tracking** - options are a) **No** or b) **Yes** 
-   
-      - Note that this option is only available if **Send via connector** is set to **No** and the email is being sent from noreply@kianda.com. 
-   
-      - If you choose **Yes** then you must click into the field under **Field to store tracking event (Open, Click, Bounce, Spam)** and choose a field from a form to store the event.
-   
-        ![Enable tracking](/images/send-email-tracking.jpg)
-   
-      * This option allows you to track the email after it is sent. All of these events, Open, Click, Bounce and Spam will be tracked.
-   
-   11. Click on **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-   
-   12. Note when your rule is complete you may want to change the order of rules for the particular field or form that it has been applied to. Drag the new Send email rule to where you want, so the order of execution of rules is correct. 
-   
-       For example for a Submit button on a form I may want my **Send email rule** to be executed first before any other rule is executed. To do this click on the **Submit** button to make sure you are in **Edit** mode, and under **Rules** in the right-hand pane,  drag the **Send email** rule to the top of the list by clicking on the rule and dragging it.
-       
-       ![Rule order](/images/ruleorder.png)
-       
-       For more information on rule order, see [Multiple Rules](/platform/rules/general/multiple-rules/).
-
-
-### Email connector
-
-The **Email connector** is a mailing tool that allows you to send emails with a specified email account, for example support@ or info@. An email connector must be set up in advance, to learn how to set up an **Email connector** go to [Email connector](/platform/connectors/email/).
-
-If you leave the **From** field empty, the email will be sent from noreply@kianda.com.  If you want your email to come from a different sender, follow these steps when you are editing the Send email rule:
-
-1. Set **Send via connector** to **Yes**.  
-2. Click into the field under **Email connector** and select a connector. 
-3. Click on **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-Note that if **Global SMTP Mail connector** has been configured, all emails sent will use the Global connector settings instead of what is specified in the **send email** rule. Go to **Administration** > **Subscription** > **Subscription Details** to check for a global setting or to find out more, go to [Setting up a Global SMTP mail connector](/platform/connectors/email/#setting-up-a-global-smtp-mail-connector).
-
-
+1. Select the intended button on the form, then **Add a rule > Communications > Send email**. Check the rule dialog identifies the button. Selecting the process instead creates an on-load rule.
+2. Enter **Purchase review email** in **Title**. Use **Edit conditions** to limit the rule to requests ready for review.
+3. Select the **person** icon beside **To**. For a delivery test choose **Email address in a field** and enter the approved test address under **Type the address or select from a field**. Select **OK**. **To** is required.
+4. Fill in **Subject** and **Body** using the [example below](#expression-builder). Add the [attachment](#attachments) if required. Check **From**, **Send via connector** and tracking.
+5. Select **OK**. Under **Rules**, switch **Purchase review email** off before running the design. Save the draft, reload it and reopen the rule. Check the switch and saved settings, including any choices you tried in a picker.
 
 ### Selection mode
 
-When you are filling out the **To**, **From**, **CC** or **BCC** fields and click on the **Person** button ![Person button](/images/person.png)you have the following selection mode options to choose from:
+Use the person icon beside an address field to open **Select email users**. Choose the source of the address and check the selection that appears. Clear an unwanted entry with **×**.
 
-- [x] **Any user or partner** 
+| Selection mode | Choose this when |
+| :--- | :--- |
+| **Any user or partner** | You know the recipients. Choose from **Users**, **Groups** or **Partners**. Check who belongs to a group before using it. |
+| **User(s) defined in a user field** | A user picker on the request holds the intended reviewer. Select it under **Select a user field**. |
+| **Form owner(s)** | The message should go to whoever owns a particular form. Under **Form owner of selected form**, choose **Purchase approval**. |
+| **Email address in a field** | Enter a specific address or select a field containing the intended email address. Check the value before the trigger runs. |
 
-- [x] **User(s) defined in a user field**
+![Select email users with Form owner(s) and Purchase approval selected.](/images/email-approval-owner.jpg)
 
-- [x] **Form owner(s)**
+*This is the operational recipient setting. Keep the approved inbox selected for the first delivery test.*
 
-- [x] **Email address in a field**. 
-
-
-
-> **Note**; You can reset user/ field you selected by clicking **Clear**![Clear field](/images/clearx.png) on the dropdown field in the **Select email users** dialog box.
-
-
-
-![Select email users dialog box](/images/send-email-selection-mode.jpg)
-
-- **Any user or partner** - With this **Selection mode** selected. On the right-hand side of the **Select users** dropdown list, you can choose to select from **Users, Groups** and **Partners**. This allows you to distinguish which users are picked for this field. For example a single user, or a group of users.
-
-- **User(s) defined in a user field** - if you choose this option, it means the user name is already defined in a form. By clicking into the **Select a user field**, you can select a field from the process you are working in. 
-
-  - Click on the desired **User** field in your process to add to the **Select a user field** box.
-
-    ![Select user](/images/send-email-select-user.jpg)
-
-  - Click on  ![User picker button](/images/userpicker.png) to add more selection fields.
-
-    ![Add user field](/images/send-email-add-user-field.jpg)
-
-  - Remove a field clicking on the **Bin/Trash** button
-
-    ![User defined field](/images/send-email-remove-user-field.jpg)
-
-
-
-
-- **Form owner(s)** - With this option selected, by clicking into the field under **Form owner of selected form** and choose from the forms within that process. This automatically uses the form owner(s) email address. To learn more about forms and form owners go to [Form basics](/platform/application-designer/forms/).
-
-  ![Form owner of selected form](/images/send-email-form-owner.jpg)
-
-- **Email address in a field** - With this option selected, by clicking into the field under **Type the address or select from a field**, you can either type in an email address or choose from a field within the process you are working in.
-
-
-![select email users](/images/send-email-email-address.jpg)
-
-In all cases when you have made your selection, click on **OK** button to save your changes or click on **Close** to exit the dialog box without saving.
-
-
+A requester might select **Generate review copy** before **Purchase approval** has an [owner](/platform/designer/forms/owners/). Keep generation separate in that case. Trigger the notification once the owner is assigned and the file is ready. Check each approval route with test accounts.
 
 ### Expression builder
 
-The expression builder is a useful and efficient way to use existing form fields as part of automated emails that you want to send out.
+**Subject** is required. Position the cursor in **Subject** or **Body**, select its **ellipsis (…)**, then pick a field under **Add field to expression**. Choose **Add to expression**, check the token and select **OK**. Repeat with the names used in your process.
 
-For example if you have a form Annual Leave request that contains a text box field 'Employee Name' you can use this field in an automated email to let a manager know that an employee has submitted a request. 
+**Subject**
 
-1. Before you begin have your message inserted into the **Body** of the email and position your cursor where you want to add an expression, for example an Employee Name after 'Your employee' as shown below.
+> `Review requested for [itemOrService] · [supplierCode]`
 
-   ![Body text](/images/bodytext.png)
+**Body**
 
-2. Click on the **Ellipsis** button ![Ellipsis button](/images/ellipsis.png)on the right-hand side of the email **Body**. An **Expression** **builder** dialog box opens.
+> `[requestedBy] has requested [itemOrService] for EUR [estimatedCostEUR].`
+>
+> `Supplier code  [supplierCode]`\
+> `Payment terms  [paymentTerms]`\
+> `Supplier contact  [contactEmail]`
+>
+> `Please check the attached review copy against the purchase request before recording your decision in Kianda.`
 
-3. Click into the field under **Add field to expression**. Forms and fields that are part of your process appear where you can expand elements to drill down to find the field that you want, for example 'Employee Name'. Click on the field to add field to the expression.
+![Subject and Body have separate ellipsis buttons. The message includes fields for the item, cost and supplier details.](/images/email-review-text.jpg)
 
-   ![Expression builder](/images/expressionaddfield.png)
+*The body toolbar includes formatting, links, Picture, File and Code view. Use Picture for an inline image and File for an attachment.*
 
-3. Click on the **Add to expression** button ![Add to expression](/images/addtoexpression.png)to add the field as an expression. Note that the expression is the **Name(unique)** of that field.
-
-   ![Expression added](/images/expressionadded.png)
-
-   
-
-5. Click on **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-6. The result is the expression is now part of the automated email. 
-
-   ![Text box expression added](/images/expressionin.png)
-
-6. To add more expressions, firstly position your cursor in your body text where you want to add the expression, then click on the **Ellipsis** button and under **Add field to expression** clear any existing fields by clicking on the **Clear** button. This appears when you hover over the Add field box.
-
-   ![Clear field](/images/clearexpression.png)
-
-   Then search for other fields, for example lists or links, and use the Expression reference functions, see step 7.
-
-7. Click on **Reference** ![Expression reference](/images/reference.png) to find out how to use particular functions in your email. For example **ProcessLink()** returns the html link to the current process. Copy this function into the Expression box and click on **OK** to add the function. Then in the **Body** type in the text you want associated with this link for example "click here" into the brackets of the function:
-
-   ![Click here text](/images/clickhere.png)
-
-   In this way you can build personalised automated emails that provide a link back to a process instance, for example that a manager can view, update or approve. For more information on References and Expressions see [Expressions](/getting-started/create-first-process/plan-your-process/expressions/) for more information.
-
-
+Use a [Richtext preview](/platform/rules/general/expression-builder/#test-the-text-without-sending-an-email) to check the six fields before delivery. To link to a saved request, use `ProcessLink("Review purchase")` in the body and check the intended reviewer can open it.
 
 ### Attachments
 
-To attach a file into the **Send email** rule, you must first contain a file field in your process. To learn more about file control go to [File upload control](/platform/controls/input/file-upload/). 
+1. Open **Review document** on the test request and inspect the file. **Review template** holds the blank source.
+2. In the rule’s **Body** toolbar, select **File** (**Attach a file to email**).
+3. Under **File field**, choose **Purchase request > Review document**, then select **Insert attachment**.
+4. Check the **Attachments** row. If you selected the template, use the bin beside that entry and insert the correct field.
 
-1. To attach a file to an email, click on the **Attach a file** button ![Attach a file button](/images/attachfile.png). The **Attach file to email** dialog box opens. 
+![Attach file to email with Review document selected in File field and the Insert attachment button.](/images/email-review-attachment.jpg)
 
-2. Select a **File** field from your process to attach the file, for example an **Image** filed as shown in the image below.
+*The rule saves a field selection. Check the actual file on the request that triggers the message.*
 
-   ![Attach file dialog box](/images/send-email-attach-file.jpg)
+### Email connector
 
-3. Click in the **File** field, find and select the desired field.
+Check with your administrator whether the subscription uses a [Global SMTP mail connector](/platform/connectors/email/#setting-up-a-global-smtp-mail-connector) under **Administration > Subscription > Subscription Details > General settings**. A global connector takes precedence over the sender settings in the rule.
 
-4. Click on **Insert attachment**. There is an option to attach a link to the file rather than the file itself.
+- **Send via connector — Yes.** Select an existing **Email connector** and choose whether to **Save Sent Items** in that account. For a specific **From** address, use a connector authorised to send from it. Typing an address alone is insufficient.
+- **Send via connector — No.** Check the workspace’s sender configuration and confirm the actual sender in the test inbox.
 
-In the **Attachments** section of the **Send email** dialog box, the name of the **File** field will appear indicating that attachments will come from the specified field. You can delete the specified File field by clicking the red bin/trash icon.
+![With Send via connector set to Yes, Email connector and Save Sent Items appear.](/images/email-review-connector.jpg)
 
-![Send email dialog box - attachment section](/images/send-email-attachment.jpg)
+*No connector is selected in this example. Select a configured account before using this option.*
 
+When **Enable tracking** is available, set it to **Yes** only if you need tracking. Select a prepared form field under **Field to store tracking event (Open, Click, Bounce, Spam)**. Check the inbox separately to confirm receipt.
 
+![With Send via connector set to No and tracking set to Yes, the tracking field selector appears below the Review document attachment.](/images/email-tracking-events.jpg)
+
+*The attachment row confirms which field is selected. The tracking field still needs a destination in this example.*
+
+### Verify the message before rollout
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/email-check-example.gif">
+  <img src="/images/email-check-example-still.png" alt="Check the Purchase approval owner in To, supplier details in the body and Review document in Attachments." style="max-width:100%;height:auto">
+</picture>
+
+*Captured rule settings for the owner-based example. These checks cover configuration only.* [Replay the GIF](/images/email-check-example.gif) · [View the still](/images/email-check-example-still.png)
+
+For a delivery test, confirm that **To** still contains only the approved inbox, then enable the rule in the isolated copy. Trigger it once. Look for one message with the expected sender, **Review requested for Conference microphones · SUP-002** as the subject, EUR 250.00 and 14-day terms in the body, and a completed attachment you can open.
+
+| If you find | Check before trying again |
+| :--- | :--- |
+| **To field cannot be empty** | Use the person icon and confirm a selection. Check the user field or assigned owner when using a dynamic recipient. |
+| No message | Check the switch, event, validation, conditions and [Rule diagnostics](/troubleshooting/rule-diagnostics/). Check the sender account and spam folder before retrying. |
+| Missing or incorrect file | Inspect the file on the triggering record, the attachment field and the order of generation and sending. |
+| Duplicate messages | Check repeat clicks, resubmissions, on-load rules and automatic assignment notifications. |
+
+Disable the test action when finished. Before publishing, replace the test address with the intended recipient selection and review **To**, **CC**, **BCC** and any conditions again.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other communication rules go to [Communication rules](/platform/rules/communications/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
-
+[Configure an Email connector](/platform/connectors/email/) or [review a saved request’s history](/troubleshooting/version-history-and-auditing/).

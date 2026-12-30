@@ -5,60 +5,85 @@ typora-root-url: ..\..\..\static
 ---
 
 ## Introduction
-As an **administrator** you can test **process designs** using the [Previewer](/platform/application-designer/designer/previewer/) and **roll-back to earlier versions** using the steps in [Version history](/platform/application-designer/designer/version-history/) page. In addition to managing process design version history, as an administrator you can manage process instance history using the **Process history** feature. This will allow administrators to view when data has been saved for a particular record, who has saved the data and the changes made going from one version of the record to another. 
+
+A buyer asks why a purchase now shows **14 days** for payment when the original quote said **30 days**. Start with **Process history** on the saved request. It shows who saved each version and which values changed. If the question is when a designer added the payment terms field, open the design’s **Version history** instead.
+
+![Designer version history shows fields added to a design. Process history shows fields modified on one saved request.](/images/audit-design-or-request.svg)
 
 ## Prerequisites
 
-Before getting started, consider a particular process that requires investigation, using the name of the process design found in the [Process designer](/platform/application-designer/) page, for example Asset Request is a chosen process design as shown in the image below.
+For a record investigation, use an **Administrator** account with access to the relevant dashboard, list and record. Have the process name, record ID and approximate time of the change to hand. If the record is missing, check the [List widget](/platform/pages/list/) filters and [dashboard security](/security/process-level-security/#dashboard-security).
 
-![Process design example](/images/process-design-example.jpg)
+For a design change, you need access to the process in **Administration > Designer**. The design and its records have independent version numbers.
 
-Then check the records or instances of the process design by going to or creating a dashboard page and viewing a [List](/platform/pages/list/) widget that is linked to that process design. For example in the image below there are six process instances for the Asset Request design. We can investigate one of these in the steps below.
+### Check a design change
 
-![List of process instances for Asset Request process design](/images/list-of-instances-example.jpg)
+Open the process in **Designer** and select its version number (**View design version history**). Open the relevant version and read its change summary. Check whether you are looking at a draft or a published version before drawing conclusions about what users saw.
 
+![The design change summary for version 11.6 lists Review preview under Fields added.](/images/audit-design-changes.jpg)
 
+*Design version 11.6 added Review preview. This tells you when the control appeared in the design. To check a value entered on a particular request, open the record.*
+
+For details of drafts and publication, see [Designer version history](/platform/designer/#version-history).
 
 ## Process instance version history
 
-**Process instances** can be accessed from a **list widget** in a dashboard page linked to the process design. Access to the dashboard and list widget can be set using security settings, see [Dashboard security](/security/process-level-security/#dashboard-security).
+1. On the dashboard, open the process list. Select the **record ID** and check it against the request you are investigating.
+2. Select **Process history** ![Process history icon](/images/process-history-button.jpg) near the top right of the record. Select the **Process history** tab beside **Rule diagnostics**.
+3. Use **Modified** and **Modified by** to narrow down when the change was saved and by whom. If two versions have the same displayed time, check both.
+4. Select the number in the **Version** column, for example **3.0**, to open **View changes for version 3.0**. Leave **Restore** alone while investigating.
+5. Read the change summary. Choose **Back to version history** to inspect another version. Select **Close** when finished.
 
-![Example of a chosen process instance](/images/chosen-instance-example.jpg)
+![Version buttons 3.0, 2.0 and 1.0 appear to the left of the Modified dates. Versions 2.0 and 1.0 share the same displayed minute.](/images/audit-select-version.jpg)
 
-For example by clicking on a process ID like 'asset-request-3' as seen in the list widget above, we can then see the actual record/process instance held in the system. In the Asset Request example below, all forms have had data submitted, including the last form in the process, the Order form.
+*Open the version number. The date helps you find the right row.*
 
-![Accessing process history within a record](/images/accessing-process-history.jpg)
+### Trace a returned purchase
 
-**Administrators** have access to the process instance history feature highlighted above, to manage process instance versions. By clicking on the **process history** button, the **Process history and Rule diagnostics view** opens. Manage the history of the record/instance by following the steps below:
+This example uses one saved purchase that went back for a revised quote. Start with the latest version and work backwards until you find the first change.
 
-1. Click on the **Process history** tab. 
+| Record version | What happened | Where the request went |
+| :--- | :--- | :--- |
+| **1.0** | The requester submitted EUR 975.00 for Alder Office Demo. | Purchase approval for Procurement |
+| **2.0** | The reviewer chose **Changes requested**. | Back to Purchase request |
+| **3.0** | The requester selected Birch AV Demo and resubmitted for EUR 1,025.00. | Purchase approval for Finance |
 
-   ![Process history view](/images/process-history-tab.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/audit-versions-example.gif">
+  <img src="/images/audit-versions-example-still.png" alt="The saved purchase moves to Purchase approval, returns to Purchase request, then goes back to Purchase approval." style="max-width:100%;height:auto">
+</picture>
 
-2. View all versions of the process instance in the Process history view. Here you can see the number of the version, the date the version was created, who modified the version and you can restore to that version by clicking on the **Restore** button ![Restore button](/images/restore.png). To see the details of a version click on the hyperlinked **Modified date**.
+*Captured status changes for the three saved versions. The amounts and routing belong to this example.* [Replay the GIF](/images/audit-versions-example.gif) · [View the still](/images/audit-versions-example-still.png)
 
-   ![Process history version example](/images/process-version-eg.jpg)
+### Read the change summary
 
-3. Within the Version page you can see which **forms and fields** were **modified**/updated and which **rules were executed**. 
+**Process status** shows the current value for the selected version and the old value. In version 3.0, the request moved from **Purchase request** to **Purchase approval**. **Forms modified** shows that the first form completed and the approval form started.
 
-   For example in the version below, you can see **system generated anonymous links** such as that stored in in the field 'Anonymous Order form Link' which can be useful to retrieve and test. 
+![Version 3.0 has Purchase approval as the current status and Purchase request as the old status. Forms modified shows completion and start times.](/images/audit-status-change.jpg)
 
-   ![Process instance history details](/images/process-history-details.jpg)
+**Fields modified** shows the new value first and **Old value** underneath. Read the related fields together.
 
-   You can also see **changes** in values, for example by default the Approval Status field in Kianda Designer is set to 'False', but when a user choose a Management Decision value of 'Yes', a Set form field rule will execute a rule to set a value in the field to 'True'. This rule can be seen when the process design is viewed.
+![The supplier changes from Alder to Birch, the cost from 975 to 1,025, the code from SUP-001 to SUP-002 and the terms from 30 days to 14 days.](/images/diagnostics-supplier-changes.jpg)
 
-   ![Set form field rule example](/images/set-form-field-eg.jpg)
+*The change from 30 to 14 days was saved in version 3.0 alongside the supplier change. A user can select the supplier while a rule fills in the terms.*
 
-   A good knowledge of the process design as seen in Kianda [Designer](/platform/application-designer/designer/) is necessary to support troubleshooting changes in process instances. 
+**Rules executed** helps you decide what to inspect next. In this example, look at **Load selected supplier** in Designer to see which fields it updates. To investigate the change of reviewer, inspect **Finance from EUR 1000** and its conditions.
 
-4. Click on the **Back** button ![Back button](/images/back-process-history.jpg) or **Close** to return to the list of process instance versions. 
+![Rules executed for the revised purchase include Load selected supplier, Finance from EUR 1000, Submit process and Save process.](/images/audit-executed-rules.jpg)
 
+*Rule titles help you locate the configuration. For a lookup result, use [Rule diagnostics](/troubleshooting/rule-diagnostics/). For an email or file, check the receiving inbox or destination file separately.*
 
+### If the evidence is incomplete
+
+- **No new version.** Confirm the record ID and check whether the change was saved. An unsaved preview cannot establish what changed on the record.
+- **The field is missing from this summary.** Check the preceding and following versions. The summary lists only what changed in that version.
+- **The current design differs.** Check the published design in use at the time. A later draft may contain different rules or conditions.
+- **You need to share the result.** Record the version, time and relevant old and new values. Redact personal data and anonymous access links before sharing evidence.
+
+### Before using Restore
+
+**Restore** is a separate action that can change the record. Use the version number for read-only inspection. If a correction is needed, confirm the record, target version, affected values and authorisation with the process owner first. Restoring a record cannot recall a message already delivered to a recipient.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Version history and auditing**, find out more about other troubleshooting features:
-
-- [Rule debugger](/troubleshooting/rule-debugger)
-- [Rule diagnostics](/troubleshooting/rule-diagnostics/)
-- [Custom widget debugging](/troubleshooting/custom-widget-debugging/)
+Use [Rule diagnostics](/troubleshooting/rule-diagnostics/) to investigate a saved run or the [Rule debugger](/troubleshooting/rule-debugger/) to step through a test. For a custom component, see [Custom widget debugging](/troubleshooting/custom-widget-debugging/).

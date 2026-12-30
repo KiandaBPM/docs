@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="313" viewBox="0 0 860 313" role="img" aria-labelledby="title description">
+<title id="title">Recipient, message and attachment</title>
+<desc id="description">The Purchase approval owner receives the message. The supplier contact appears in the body. The attachment comes from Review document.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="858" height="311" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="42" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >Who gets the purchase review?</text>
+<rect x="24" y="61" width="812" height="231" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<path d="M48 138H813 M48 215H813" stroke="#C7D7EB" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(67 100) scale(1)">
+<circle cx="0" cy="0" r="23" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-12 11 C-11 -1 11 -1 12 11Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(67 177) scale(1)">
+<rect x="-20" y="-14" width="40" height="28" rx="4" fill="#EAF1FF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-18 -10L0 3L18 -10 M-18 12L-5 0 M18 12L5 0" stroke="#244CB5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(66 252) scale(0.95)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#E2F7F1" stroke="#00786E" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#00786E" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#00786E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#00786E" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="111" y="106" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">TO</text>
+<text x="272" y="106" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >Purchase approval owner</text>
+<text x="551" y="106" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Check assignment first.</text>
+<text x="111" y="183" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">BODY</text>
+<text x="272" y="183" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >[contactEmail]</text>
+<text x="551" y="183" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Supplier contact for reference.</text>
+<text x="111" y="260" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">ATTACHMENT</text>
+<text x="272" y="260" font-size="20" fill="#122E50" font-weight="700" text-anchor="start" >Review document</text>
+<text x="551" y="260" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >Open the completed file.</text>
+</g>
+</svg>
