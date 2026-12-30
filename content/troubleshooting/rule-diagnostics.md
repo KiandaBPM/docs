@@ -6,70 +6,76 @@ typora-root-url: ..\..\..\static
 
 ## Introduction
 
-**Rule diagnostics** is a troubleshooting feature within Kianda that allows you to view a nested list of all forms, fields and rules - the purpose being that you can choose to **manually trigger** these rules for diagnostic purposes, as well as **toggle field visibility**, **re-assign forms**, and more.
+A purchase is waiting for approval. The buyer changed supplier, and you need to check whether the lookup ran and which payment terms were saved. Open the saved record and use two views. **Rule diagnostics** shows the rule's execution status. **Process history** lets you compare the values saved in a particular version.
 
-The rule diagnostics feature is available for troubleshooting specific [Process instances](/troubleshooting/version-history-and-auditing/) where as the [Rule debugger](/troubleshooting/rule-debugger) feature focuses more so on troubleshooting a process design pre-publishing.
+![Rule diagnostics shows Load selected supplier as executed. Process history shows the supplier code changing from SUP-001 to SUP-002.](/images/diagnostics-two-views.svg)
 
-
+**Avoid the orange lightning bolts during inspection.** Their tooltip is **Trigger rule manually**. Triggering a rule on a saved record can send another email or repeat a data change. You can check the evidence below without running the rule again.
 
 ## Prerequisites
 
-Before getting started, you must open a process instance that you would like to perform rule diagnostics on.
+Use an **Administrator** account with access to the relevant process instance. Open the saved record, for example from its dashboard list. Confirm you have the right purchase before inspecting its history. If the history button or diagnostics tab is missing, ask your workspace administrator to check access.
 
-
+For a new design or an unsaved change, use the [Rule debugger in preview](/troubleshooting/rule-debugger/) instead.
 
 ## How to get started
 
-To access the rule diagnostics feature:
+### Find the rule on the saved record
 
-1. On your chosen process instance, click on the **Process history** button <img src="/images/process-history-button.jpg" alt="process history button" style="zoom:150%;" /> in the top right-hand corner of the screen. This will open the Process history modal dialog box.
+1. Select **Process history** <img src="/images/process-history-button.jpg" alt="Circular arrow" style="zoom:150%;" /> at the top right of the record. Select the **Rule diagnostics** tab.
+2. Check **Current Form**. In this example it is **Purchase approval**. You can inspect the earlier **Purchase request** form without changing the active form.
+3. Use the **+** beside the form and field to expand **Purchase request** > **Supplier** > **Rules**. Look for **Load selected supplier**. For a rule that runs when the process opens, check the on-load rules.
+4. To narrow a long list, enter `supplier` in the search box. Then use the full rule title, `Load selected supplier`, to isolate the row. Clear the search to see the other rules again.
 
-   ![Process history](/images/process-history-btn2.png)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/diagnostics-filter-example.gif">
+  <img src="/images/diagnostics-filter-example-still.png" alt="In Rule diagnostics, searching for supplier narrows the tree. Searching for Load selected supplier isolates the rule under Purchase request and Supplier." style="max-width:100%;height:auto">
+</picture>
 
-2. On the process history dialog, navigate to the **Rule diagnostics** tab. From here, you can view a nested list of all forms, fields and rules. In the example below, you can view rules and fields across three different forms in the process, as well as expand the onload rules. You can search for a specific element in your process by utilising the search bar.
+*Captured search states. The search keeps the parent form and field visible so you can check which event owns the rule.* [Replay the GIF](/images/diagnostics-filter-example.gif) · [View the still](/images/diagnostics-filter-example-still.png)
 
-   ![rule diagnostics tab](/images/process-history-modal1.png)
+### Read the execution status
 
-3. There are many possibilities for testing your process instance, however in this example we will try to troubleshoot the [Send email rule](/platform/rules/communications/send-email/) to ensure that the line manager receives the correctly formatted email during this process. 
+Hover over the tick at the **far right** of the rule row. A green tick means **Executed**. Check the time shown when available. A grey tick means **Not executed**.
 
-   To do this, we will drill down into the following path: *Asset request* form > *Submit* button > *Rules* > *Email Line Manager*. 
+![Under Supplier, Load selected supplier and Show supplier details when selected have green ticks. Clear details when supplier is removed has a grey tick.](/images/diagnostics-supplier-search.jpg)
 
-   ![Drill down into line manager](/images/expanding-process-instance.png)
+In this purchase, **Load selected supplier** and **Show supplier details when selected** ran. **Clear details when supplier is removed** did not. That combination is consistent with switching from one supplier to another. To check whether the buyer actually removed or replaced the supplier, compare the saved values.
 
-4. Beside the *Email Line Manager* rule, click on the orange **Trigger** bolt button <img src="/images/trigger-btn.png" alt="trigger bolt button" style="zoom:150%;" /> to **manually trigger** the rule. This is a powerful feature as you do not need to fill out an entire process from start to finish to troubleshoot this. You will then see a *Rule executed* alert at the top of the page, and the specific rule should perform as expected.
+An **Executed** status alone cannot tell you which row matched, whether a later rule changed the field or whether an email reached its recipient.
 
-   <img src="/images/request-assets-email.png" alt="Request assets email sent to the line manager" style="zoom:67%;" />
+### Check the saved values
 
-5. There are other features you can troubleshoot in the **Rule diagnostics** tab such as clicking:
+1. Switch to the **Process history** tab in the same dialog. Find the version saved at the time of the reported change.
+2. Select **View changes for version**. In the change summary, check **Process status** and **Forms modified**. Find the relevant form and compare each value under **Fields modified** with its **Old value**.
+3. Check **Rules executed** for that version. Compare the entries with the rule you found in diagnostics.
 
-   * **Toggle form visibility** button ![toggle visibility button](/images/toggle-visibility-btn.png) - to hide or show the selected form
-   * **Make editable** button ![Editable button](/images/editable-btn.png) - make the current field/form editable
-   * **Re-assign form** button ![re-assign button](/images/re-assign-btn.png) - to assign the form to a different person
-   * **Go to form** button ![go to form button](/images/go-to-form-btn.png) - snaps to the selected form
-   * **Toggle field enable** button ![toggle field enable](/images/toggle-field-enable-btn.png) - to enable/disable the selected field
+![Fields modified shows the supplier changing from Alder Office Demo to Birch AV Demo, the code from SUP-001 to SUP-002 and payment terms from 30 days to 14 days.](/images/diagnostics-supplier-changes.jpg)
 
-   As well as this, the **Rule executed status** can be seen beside each rule - a green tick ![green tick](/images/green-tick.png) for executed, and a grey tick ![grey tick](/images/grey-tick.png) for not executed.
+*Read each pair from the bold field name down. The saved value appears first. The line marked Old value shows what it replaced.*
 
-   ![Rule diagnostics other buttons](/images/rule-diagnostics-other-btns.png)
+The buyer replaced **Alder Office Demo** (`SUP-001`) with **Birch AV Demo** (`SUP-002`). The saved payment terms changed from **30 days** to **14 days**. This confirms what the purchase contained at that point. To establish which rule wrote the terms, check the mapping and any later rules that target the same field.
 
-6. To change the current form in your process instance, you can click on the **Change current active form** button ![change current active form button](/images/change-current-active-form-btn.png) below the form list. This will allow you to troubleshoot different forms and how they behave when changed to the active form in the process.
+Select **Back to version history** to compare another version, or **Close** to finish. You do not need to restore a version to read its changes.
 
-   ![other debug features](/images/current-form-screen.png)
+### Decide what to investigate next
 
-7. You can also choose to **Enable rule debugging** by choosing the *Yes* radio button, also below the nested list. This will enable the [Rule debugger](/troubleshooting/rule-debugger) feature, however instead of executing within a process design preview window, it will enact upon your selected process instance. The rule debugger modal dialog will appear in the bottom right-hand corner of the screen.
+| What you find | Next check |
+| --- | --- |
+| The rule is missing | Clear the search. Check the parent field, button, form or on-load rules. The record may use a different design version from the current draft. |
+| The rule did not run | Check the event and [conditions](/platform/rules/general/conditions/). Replacing a selection and clearing it are different actions. |
+| The rule ran but the old name remained | Check the [lookup filter and mappings](/platform/rules/general/mappings/). Reproduce the change in a safe preview and check the [rule order](/platform/rules/general/multiple-rules/). |
+| An email rule ran but the recipient has no message | Note the saved version, rule title and execution time. Check delivery with the mail administrator before considering a resend. |
 
-   ![Rule debugger modal dialog within rule diagnostics](/images/rule-debugger-within-rule-diagnostics.png)
+### Recognise controls that can affect the record
 
-8. When finished troubleshooting, click the **Close** button to close the process history dialog box.
+Use the search, expansion controls and status indicators for inspection. Leave the following actions unchanged while gathering evidence.
 
-   
-
-   
+- **Trigger rule manually** appears beside fields and rules. Use it only when you intend to run an action and have checked its effects.
+- **Toggle form visible**, **Toggle field visible**, **Toggle field enable** and **Make editable** can change what you see or can edit.
+- **Go to form** navigates to a form. **Re-assign form** and **Change Current Active Form** affect responsibility or the active step.
+- **Enable rule debugging** > **Yes** operates on the selected instance. For this walkthrough, use a record with debugging set to **No**. To experiment with different inputs, use a test design in preview.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **Rule Diagnostics**, find out more about other troubleshooting features:
-
-- [Custom Widget Debugging](/troubleshooting/custom-widget-debugging/)
-- [Rule Debugger](/troubleshooting/rule-debugger/)
-- [Version History and Auditing](/troubleshooting/version-history-and-auditing)
+[Review version history and auditing](/troubleshooting/version-history-and-auditing/), [step through a rule in preview](/troubleshooting/rule-debugger/) or [troubleshoot a custom widget](/troubleshooting/custom-widget-debugging/).
