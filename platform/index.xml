@@ -532,67 +532,77 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate a review document&lt;/a> or prepare a spreadsheet with the &lt;a href="https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/">Excel workbook add-in&lt;/a>.&lt;/p></description></item><item><title>Platform: Excel workbook add-in</title><link>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>You can &lt;strong>generate excel workbooks&lt;/strong> within Kianda processes and &lt;strong>populate&lt;/strong> the workbooks with &lt;strong>data captured&lt;/strong> within each process instance. This could be useful, for example, when working with a lot of table data within Kianda. The add-in will &lt;strong>automatically&lt;/strong> populate excel cells with the data from a table within your process. Each time value changes inside of a table, those values will be reflected in the Excel workbook every time you generate a new workbook.&lt;/p>
+&lt;p>Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The &lt;strong>Kianda add-in&lt;/strong> inserts smart tags into the template. The &lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate excel workbook rule&lt;/a> fills a new workbook with values from a particular request.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/excel-purchase-layout.svg" alt="Worksheet plan with Supplier code in A2, a smart tag in B2, headings in row 6 and table tags starting in A7.">&lt;/p>
+&lt;p>&lt;em>Plan the positions first. The bracketed names show where the add-in will insert tags.&lt;/em>&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of creating a template, you need to install Kianda add-in for word. Go to &lt;a href="https://docs.kianda.com/platform/document-generation/#installing-kianda-add-in-to-word-or-excel">Installing Kianda add-in for Word or Excel&lt;/a> and follow the steps of installation. You also need to create a template outline before starting, to learn more about what a template outline is, go to &lt;a href="https://docs.kianda.com/platform/document-generation/#heading">template outline&lt;/a>.&lt;/p>
+&lt;ul>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/document-generation/#installing-kianda-add-in-to-word-or-excel">Install the Kianda add-in in Excel&lt;/a>. Open a blank workbook.&lt;/li>
+&lt;li>Choose a process you can access. This example uses &lt;strong>Purchase Request Approval&lt;/strong> and the &lt;strong>Purchase request&lt;/strong> form. Use the equivalent names in your process.&lt;/li>
+&lt;li>Identify a single field such as &lt;strong>Supplier code&lt;/strong> and a &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a> such as &lt;strong>Purchase lines&lt;/strong>. For the first test use two different items so that a missing row is easy to spot.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;img src="https://docs.kianda.com/images/excel-purchase-lines.jpg" alt="Purchase lines table in Kianda with Description, Qty, Unit price, Line total and Invalid line columns.">&lt;/p>
+&lt;p>&lt;em>The exercise follows the first four columns. Your table may also include fields such as Invalid line. Check all the columns in the finished copy before sharing it.&lt;/em>&lt;/p>
 &lt;h3 id="using-the-kianda-add-in-for-excel">Using the Kianda Add-in for Excel&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>On the right-hand side of the Home tab, click on the &lt;strong>Kianda Add-in&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-show-pane.jpg" alt="Kianda button in word">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the Kianda pane, log in using your Kianda username and password, select your subscription and press &lt;strong>Continue&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the process link button &lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/process-link-button.gif" alt="Process link button"> to get a drop-down list of Kianda processes that you have access to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select a relevant process and a relevant form that you want to create a template for.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select a &lt;strong>cell&lt;/strong> in the Excel workbook that you want to use to &lt;strong>store&lt;/strong> the data from your process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the Kianda form field you would like to add to the Excel template. For example &lt;strong>Population table&lt;/strong> field in the &lt;strong>Generate Excel&lt;/strong> form as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-field-select.jpg" alt="Field select in Kianda add-in">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;img src="https://docs.kianda.com/images/insert-kianda-add-in.jpg" alt="insert button"> at the bottom of Kianda task pane to add the form field into the template. Note that when you select a &lt;strong>Table&lt;/strong> into the template, only the &lt;strong>Title&lt;/strong> columns appear. This is because the add-in will look for all rows with the specific column name and insert the values into the excel workbook. See below for an example:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-table-example.jpg" alt="Table example - excel template">&lt;/p>
-&lt;p>When you add in the above table into Excel as a template &lt;strong>smart tag&lt;/strong>, it will look as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-table-template.jpg" alt="excel table smart tag">&lt;/p>
-&lt;p>The resulting excel workbook of the above table and template is shown below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-table-result.jpg" alt="excel table smart tag">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Repeat steps 9 - 11 for as many form fields as needed and format the workbook as necessary.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Save the template. You can then add in the template as a &lt;strong>File&lt;/strong> field within the process in Kianda.&lt;/p>
-&lt;/li>
+&lt;li>On the &lt;strong>Home&lt;/strong> tab, choose &lt;strong>Show Kianda Taskpane&lt;/strong>. Sign in, choose the subscription that contains your process and select &lt;strong>Continue&lt;/strong>.&lt;/li>
+&lt;li>Select the &lt;strong>process link&lt;/strong> button in the pane (two arrows pointing in opposite directions). Choose &lt;strong>Purchase Request Approval&lt;/strong> and expand &lt;strong>Purchase request&lt;/strong>.&lt;/li>
+&lt;li>Type the label &lt;strong>Supplier code&lt;/strong> in &lt;strong>A2&lt;/strong>. Select &lt;strong>B2&lt;/strong>, choose the &lt;strong>Supplier code&lt;/strong> field in the pane and select &lt;strong>Insert&lt;/strong> at the bottom. Check that the tag is in B2.&lt;/li>
+&lt;li>Type &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong>, &lt;strong>Unit price&lt;/strong> and &lt;strong>Line total&lt;/strong> in &lt;strong>A6&lt;/strong> to &lt;strong>D6&lt;/strong>. Match the order of the columns in your process.&lt;/li>
+&lt;li>Select &lt;strong>A7&lt;/strong>. In the pane, choose the &lt;strong>Purchase lines&lt;/strong> table and select &lt;strong>Insert&lt;/strong> once. Check that the column tags appear across the row. Leave space below for the items.&lt;/li>
+&lt;li>To add another single value, select its empty cell, choose the field and select &lt;strong>Insert&lt;/strong>. Adjust column widths and save the workbook as &lt;code>PurchaseLines.xlsx&lt;/code>.&lt;/li>
 &lt;/ol>
-&lt;h3 id="list-of-field-types-accessible-by-excel-add-in">List of field types accessible by Excel add-in&lt;/h3>
-&lt;p>You can use different types of input controls when creating your template for an Excel workbook, the images below represents the value pulled from the form into an Excel workbook for each of the input controls that are available in Kianda:&lt;/p>
-&lt;p>&lt;em>Example form with all input controls in Kianda.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-add-in-inputs.jpg" alt="Example form representing all input controls of Kianda">&lt;/p>
-&lt;p>&lt;em>Excel template used to represent all values from the above form.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-add-in-template.jpg" alt="Excel template">&lt;/p>
-&lt;p>&lt;em>Excel workbook result for the example values from the above form.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/excel-add-in-result.jpg" alt="Excel workbook result from a process instance">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/excel-show-pane.jpg" alt="Show Kianda Taskpane on the Excel Home ribbon.">&lt;/p>
+&lt;p>&lt;em>Open the pane from Excel to choose the process and form.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/excel-field-select.jpg" alt="The Excel add-in shows Population table selected and the Insert button at the bottom of the pane.">&lt;/p>
+&lt;p>&lt;em>In this smaller example the table is called Population table. Select the table itself.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/excel-table-template.jpg" alt="Row 7 of the example template contains City and Population smart tags in adjacent cells.">&lt;/p>
+&lt;p>&lt;em>One row of tags is enough for the table. The individual cities appear when you generate a workbook.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-first-workbook">Check the first workbook&lt;/h3>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/#how-to-get-started">Generate excel workbook&lt;/a> to upload the saved template and generate a copy. For a request with supplier code &lt;code>SUP-002&lt;/code>, one microphone at EUR 200 and one stand at EUR 50, check B2 and the two rows starting at A7.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/excel-row-example.gif">
+&lt;img src="https://docs.kianda.com/images/excel-row-example-still.png" alt="Headings in row 6 stay in place. The Purchase lines table starts in A7 and produces two example rows for a microphone and a stand." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustration of the template and expected output for a two-item request.&lt;/em> &lt;a href="https://docs.kianda.com/images/excel-row-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/excel-row-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>Text box control&lt;/strong> - retrieves the value from the text box into the cell that the smart tag was inserted.&lt;/li>
-&lt;li>&lt;strong>List control&lt;/strong> - retrieves the value from the list field into the cell that the smart tag was inserted.&lt;/li>
-&lt;li>&lt;strong>Number control&lt;/strong> - retrieves the value from the number field into the cell that the smart tag was inserted.&lt;/li>
-&lt;li>&lt;strong>Date control&lt;/strong> - retrieves the value from the date field into the cell that the smart tag was inserted.&lt;/li>
-&lt;li>&lt;strong>Table control&lt;/strong> - retrieves the values for each row inside of the table. Note that when the smart tag is inserted, only the &lt;strong>column&lt;/strong> name is presented.&lt;/li>
-&lt;li>&lt;strong>File control&lt;/strong> - retrieves the &lt;strong>name&lt;/strong> of the file that is stored in the file field, &lt;strong>not the actual file&lt;/strong> therefore you &lt;strong>cannot&lt;/strong> view any files that are retrieved from file fields.&lt;/li>
-&lt;li>&lt;strong>User picker control&lt;/strong> - retrieves the &lt;strong>name&lt;/strong> of the user as a value.&lt;/li>
-&lt;li>&lt;strong>Toggle control&lt;/strong> - retrieves a &lt;strong>No&lt;/strong> value when the toggle is turned &lt;strong>off&lt;/strong>, and a &lt;strong>Yes&lt;/strong> value when the toggle is turned &lt;strong>on&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Only the column names appear.&lt;/strong> Check that you opened the generated file. The template shows the tags. If the copy is also missing rows, check the request has items and reinsert the table at A7 using the add-in.&lt;/li>
+&lt;li>&lt;strong>A value is out of date.&lt;/strong> Generate a fresh copy from the updated record. Compare it with the saved request.&lt;/li>
+&lt;li>&lt;strong>A tag is in the wrong cell.&lt;/strong> Correct the template, save it and check which version the rule uses before testing again.&lt;/li>
 &lt;/ul>
+&lt;h3 id="list-of-field-types-accessible-by-excel-add-in">List of field types accessible by Excel add-in&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Kianda control&lt;/th>
+&lt;th>What to check in Excel&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Text box, List, Number or Date&lt;/td>
+&lt;td>The field value appears in the tagged cell. Check the formatting of dates and numbers.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Table&lt;/td>
+&lt;td>The template shows column tags. The generated workbook contains values for each row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>File&lt;/td>
+&lt;td>The cell contains the filename. Open the original File field in Kianda to access the attachment.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>User picker&lt;/td>
+&lt;td>The cell contains the user’s name.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Toggle&lt;/td>
+&lt;td>The value is &lt;strong>Yes&lt;/strong> when on and &lt;strong>No&lt;/strong> when off.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>With Kianda Excel add-in you can create templates which can be then used to generate dynamic Excel workbooks, to learn more on how to generate a Excel workbooks go to &lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate excel workbooks&lt;/a>.&lt;/p>
-&lt;p>There is a Kianda Add-in for Word that is added in the same way as the Kianda Add-in for Excel. Usage is very similar allowing you to connect a Word document to Kianda processes to create a templates that can pull data from specific process instances. To learn more about adding Kianda to excel go to &lt;a href="https://docs.kianda.com/platform/document-generation/word-document-add-in/">Word document add-in&lt;/a>.&lt;/p></description></item><item><title>Platform: Partner profile</title><link>https://docs.kianda.com/platform/portals/partner-profile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/partner-profile/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Set up the two File fields and the workbook rule&lt;/a>. For a formatted report, see &lt;a href="https://docs.kianda.com/platform/document-generation/word-document-add-in/">Word document add-in&lt;/a>.&lt;/p></description></item><item><title>Platform: Partner profile</title><link>https://docs.kianda.com/platform/portals/partner-profile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/partner-profile/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>Within the &lt;strong>B2B Portal&lt;/strong> your client’s administrator will be able to create as many &lt;strong>Partner Profiles&lt;/strong> (&lt;strong>users&lt;/strong>) as they wish. By creating these &lt;strong>users&lt;/strong>, they will have the ability to access the &lt;strong>B2B Portal&lt;/strong> and interact with the &lt;strong>Dashboards&lt;/strong> and &lt;strong>Processes&lt;/strong> shared with them. For more information on how &lt;strong>B2B Portal&lt;/strong> users access shared data go to &lt;a href="https://docs.kianda.com/platform/b2b-portals/data-access/">Data access&lt;/a>, &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/">Shared processes&lt;/a> for information on processes, as well as &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/#shared-dashboards">Shared dashboards&lt;/a> for information on dashboards.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>

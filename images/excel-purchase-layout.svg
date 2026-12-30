@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="363" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+<title id="title">Cell plan for a purchase workbook</title>
+<desc id="description">B2 contains the Supplier code smart tag. Row 6 holds column headings and row 7 holds four smart tags from the Purchase lines table.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="361" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="28" y="37" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">PURCHASE REQUEST   /   TEMPLATE</text>
+<text x="28" y="75" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >One value above the line items</text>
+<g transform="translate(28 97) scale(1)">
+<g transform="translate(0 0) scale(1)">
+<rect x="0" y="0" width="49" height="41" rx="0" fill="#F6F9FE" stroke="#C7D7EB" stroke-width="1"/>
+<text x="24.5" y="27" font-size="17" fill="#425F7C" font-weight="700" text-anchor="middle" >
+</text>
+</g>
+<g transform="translate(49 0) scale(1)">
+<rect x="0" y="0" width="201" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="100.5" y="27" font-size="17" fill="#425F7C" font-weight="700" text-anchor="middle" >A</text>
+</g>
+<g transform="translate(250 0) scale(1)">
+<rect x="0" y="0" width="112" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="56" y="27" font-size="17" fill="#425F7C" font-weight="700" text-anchor="middle" >B</text>
+</g>
+<g transform="translate(362 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="17" fill="#425F7C" font-weight="700" text-anchor="middle" >C</text>
+</g>
+<g transform="translate(513 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="17" fill="#425F7C" font-weight="700" text-anchor="middle" >D</text>
+</g>
+</g>
+<g transform="translate(28 138) scale(1)">
+<g transform="translate(0 0) scale(1)">
+<rect x="0" y="0" width="49" height="41" rx="0" fill="#F6F9FE" stroke="#C7D7EB" stroke-width="1"/>
+<text x="24.5" y="27" font-size="17" fill="#425F7C" font-weight="600" text-anchor="middle" >2</text>
+</g>
+<g transform="translate(49 0) scale(1)">
+<rect x="0" y="0" width="201" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="100.5" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >Supplier code</text>
+</g>
+<g transform="translate(250 0) scale(1)">
+<rect x="0" y="0" width="112" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="56" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >
+</text>
+</g>
+<g transform="translate(362 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >
+</text>
+</g>
+<g transform="translate(513 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >
+</text>
+</g>
+</g>
+<rect x="278" y="138" width="112" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="334" y="164" font-size="13" fill="#244CB5" font-weight="700" text-anchor="middle" >[Supplier code]</text>
+<text x="28" y="212" font-size="13" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">PURCHASE LINES</text>
+<g transform="translate(28 229) scale(1)">
+<g transform="translate(0 0) scale(1)">
+<rect x="0" y="0" width="49" height="41" rx="0" fill="#F6F9FE" stroke="#C7D7EB" stroke-width="1"/>
+<text x="24.5" y="27" font-size="17" fill="#425F7C" font-weight="600" text-anchor="middle" >6</text>
+</g>
+<g transform="translate(49 0) scale(1)">
+<rect x="0" y="0" width="201" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="100.5" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >Description</text>
+</g>
+<g transform="translate(250 0) scale(1)">
+<rect x="0" y="0" width="112" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="56" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >Qty</text>
+</g>
+<g transform="translate(362 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >Unit price</text>
+</g>
+<g transform="translate(513 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="17" fill="#122E50" font-weight="600" text-anchor="middle" >Line total</text>
+</g>
+</g>
+<g transform="translate(28 270) scale(1)">
+<g transform="translate(0 0) scale(1)">
+<rect x="0" y="0" width="49" height="41" rx="0" fill="#F6F9FE" stroke="#C7D7EB" stroke-width="1"/>
+<text x="24.5" y="27" font-size="16" fill="#425F7C" font-weight="700" text-anchor="middle" >7</text>
+</g>
+<g transform="translate(49 0) scale(1)">
+<rect x="0" y="0" width="201" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="100.5" y="27" font-size="16" fill="#244CB5" font-weight="700" text-anchor="middle" >[Description]</text>
+</g>
+<g transform="translate(250 0) scale(1)">
+<rect x="0" y="0" width="112" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="56" y="27" font-size="16" fill="#244CB5" font-weight="700" text-anchor="middle" >[Qty]</text>
+</g>
+<g transform="translate(362 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="16" fill="#244CB5" font-weight="700" text-anchor="middle" >[Unit price]</text>
+</g>
+<g transform="translate(513 0) scale(1)">
+<rect x="0" y="0" width="151" height="41" rx="0" fill="#EAF1FF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="75.5" y="27" font-size="16" fill="#244CB5" font-weight="700" text-anchor="middle" >[Line total]</text>
+</g>
+</g>
+<circle cx="34" cy="339" r="10" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M29 339l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="344" font-size="17" fill="#153554" font-weight="600" text-anchor="start" >Insert the Purchase lines table once, starting in A7.</text>
+</g>
+</svg>

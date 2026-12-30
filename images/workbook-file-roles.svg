@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="325" viewBox="0 0 720 325" role="img" aria-labelledby="title description">
+<title id="title">Two File fields for one workbook rule</title>
+<desc id="description">Select Workbook template as the source, upload PurchaseLines.xlsx and choose Purchase workbook as the destination.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="323" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="28" y="39" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">GENERATE EXCEL WORKBOOK</text>
+<text x="28" y="78" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >Keep the template in its own File field</text>
+<g transform="translate(28 101) scale(1)">
+<rect x="0" y="0" width="309" height="155" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<text x="20" y="33" font-size="14" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">SOURCE</text>
+<text x="20" y="72" font-size="22" fill="#122E50" font-weight="700" text-anchor="start" >Workbook template</text>
+<rect x="19" y="96" width="270" height="42" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="154" y="123" font-size="17" fill="#244CB5" font-weight="700" text-anchor="middle" >PurchaseLines.xlsx</text>
+</g>
+<g transform="translate(383 101) scale(1)">
+<rect x="0" y="0" width="309" height="155" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.4"/>
+<text x="20" y="33" font-size="14" fill="#00786E" font-weight="700" text-anchor="start" letter-spacing="1.25">DESTINATION</text>
+<text x="20" y="72" font-size="22" fill="#122E50" font-weight="700" text-anchor="start" >Purchase workbook</text>
+<rect x="19" y="96" width="270" height="42" rx="7" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="154" y="123" font-size="17" fill="#00786E" font-weight="700" text-anchor="middle" >Copy with record values</text>
+</g>
+<path d="M345 180h29" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(374 180) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="34" cy="293" r="10" fill="#00786E" stroke="none" stroke-width="1"/>
+<path d="M29 293l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="298" font-size="17" fill="#153554" font-weight="600" text-anchor="start" >Open the destination file to check the supplier and both rows.</text>
+</g>
+</svg>
