@@ -18,6 +18,10 @@ Open a test process in **Administration > Designer** with administrator or **Des
 4. In **Placeholder**, enter `Conference microphones`. For a longer instruction, enter `Name the item without the price or quantity.` in **Help text**. The user can open the help from the question mark beside the title.
 5. Click **OK**. In **Field properties**, select **Required** if every purchase must have an item.
 
+![Single line of text with Max length set to 40, Control type set to Text and Conference microphones in Placeholder.](/images/text-purchase-item.jpg)
+
+*Enter the example in **Placeholder**. Use **Max length** to limit the answer the requester types.*
+
 ### Check the hint and the character limit
 
 In an isolated test process, choose **Run**. The placeholder is an example. The field is still empty until someone enters a value or the process supplies one.

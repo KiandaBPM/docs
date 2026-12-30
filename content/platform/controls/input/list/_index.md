@@ -30,7 +30,11 @@ Open a test process in **Administration > Designer** with administrator or **Des
 
 4. Choose **Dropdown list**, enter `Choose a purchase type` in **Placeholder** and click **OK**.
 
-Check all three pairs before using the field in a rule. For example, **Services** should supply `SV`. When you reorder labels, move their codes too. If you only need the labels, leave the separate value option off.
+![Entered manually pairs Equipment, Services and Software with EQ, SV and SW in the same row order.](/images/list-purchase-types.jpg)
+
+*Check across each row. When the buyer chooses **Services** on the second line, the field should supply `SV`.*
+
+If you reorder labels, move their codes too. If you only need the labels, leave the separate value option off.
 
 ### Use a field on the form
 
@@ -38,30 +42,73 @@ Choose **Form data** and select the field under **Form field source**. For a tab
 
 ### Show a supplier name and use its ID
 
-For this example, you need a **Supplier Directory** process with a **Supplier details** form, a **Supplier name** field and two test records. Check that the intended requester can read the relevant records. For an external system, first configure the appropriate [data connector](/platform/connectors/).
+Use two processes for this example. **Supplier Directory** holds one record per supplier. The **Supplier** dropdown on the purchase form reads those records. For an external system, first configure the appropriate [data connector](/platform/connectors/).
 
-1. Add a List called **Supplier**. Choose **Data source**, then **Datasource > Kianda > Processes > Supplier Directory**. Confirm with **OK**.
-2. Set **Display field** to **Supplier details > Supplier name**. For **Value field**, select **Common fields > Process ID**.
-3. Set **Sort by** to **Supplier name** and **Direction** to **Ascending**.
+**Prepare the directory**
+
+1. In an isolated test workspace, choose **Administration > Designer > Add new**. Create **Supplier Directory** and name the first form **Supplier record**. If you already have this test directory, check the following fields before adding anything.
+2. On that form, choose **Controls > Layout > [Panel](/platform/controls/layout/panel/)**. Set the title to **Supplier details** and select **Show title**.
+3. Select the panel. Add four required [Text box](/platform/controls/input/textbox/) fields using the names below.
+
+![Supplier details panel with required fields for Supplier name, Supplier code, Contact email and Payment terms.](/images/list-supplier-record.jpg)
+
+*In the directory, each supplier needs a name for the dropdown and three details to copy to the purchase.*
+
+| Directory field | First record | Second record |
+| --- | --- | --- |
+| Supplier name | Alder Office Demo | Birch AV Demo |
+| Supplier code | `SUP-001` | `SUP-002` |
+| Contact email | `orders@alder.example` | `sales@birch.example` |
+| Payment terms | 30 days | 14 days |
+
+If you created the directory, save and publish the test design with the appropriate permissions. Enter the two fictional records as separate requests, or reuse existing test records. Check that the intended requester can read both. Keep notifications disabled during the test.
+
+**Configure the purchase form**
+
+1. Open the purchase process in Designer. Add a List called **Supplier** to the purchase form. Choose **Data source**, then **Datasource > Kianda > Processes > Supplier Directory**. Confirm with **OK**.
+2. Set **Display field** to **Supplier record > Supplier details > Supplier name**. For **Value field**, select **Common fields > Process ID**.
+3. Set **Sort by** to the same **Supplier name** field and **Direction** to **Ascending**.
 4. Keep **Query any process?** at **No** and **Query type** at **Default** for this example. Check **Edit conditions** for any filters that would exclude the test records.
 5. Choose **Dropdown list**, enter `Select a supplier` in **Placeholder**, set **Filter mode** to **Contains** and click **OK**.
 
+![Supplier name selected for Display field and Sort by, Process ID selected for Value field, and Query type set to Default.](/images/list-supplier-key.jpg)
+
+*The editor shows the field inside its panel as **Supplier details > Supplier name**. Under **Common fields**, **Process ID** identifies one supplier record. Keep the directory’s design ID and the supplier’s business code out of **Value field**.*
+
 ![The dropdown shows Supplier name. It supplies the Process ID for a Find items filter that matches Process ID to Supplier.](/images/list-key.svg)
 
-*The name helps the buyer choose. The ID lets a rule find the selected record. If two names are identical, give buyers a way to tell them apart in the display field too.*
+*The buyer chooses a name and the lookup uses the ID. If two names are identical, give buyers a way to tell them apart in the display field too.*
 
 ### Clear old details before a lookup
 
 A **Find items** query with no matching rows leaves previously mapped fields untouched. Without a reset, the previous supplier’s email can appear alongside a new selection.
 
-Add [Text box](/platform/controls/input/textbox/) fields called **Supplier code**, **Payment terms** and **Contact email**. Clear **Enabled** on each if the directory supplies the values. Select the **Supplier** List. Choose **Add a rule** for each of the following rules and check their [execution order](/platform/rules/general/multiple-rules/).
+On the **purchase form**, add a separate **Supplier details** panel. Leave it visible for this test. Add three text boxes inside it called **Supplier code**, **Payment terms** and **Contact email**. Clear **Enabled** on each so the buyer can read the copied values without editing them.
 
-1. **Data > [Set form field](/platform/rules/data/set-form-field/)**. Target all three text boxes and leave their values blank. Run this reset on every change, including when the buyer clears the selection.
-2. **Data > [Find items](/platform/rules/data/find-items/)**. In **Edit conditions**, use **Supplier Not blank**. Select the same directory and set **Data source filter** to **Process ID Equals Supplier**. On the left choose the directory ID. On the right select the purchase form’s **Supplier** field.
+Select the **Supplier** List on the purchase form. Choose **Add a rule** for each of the two rules below and check their [execution order](/platform/rules/general/multiple-rules/). The reset must run before the lookup.
 
-In **Find items**, set **Max rows** to `1` and **Map results to table** to **No**. Map each directory field to the text box of the same name. The filter selects the record. The row limit only caps the number returned.
+**1. Clear the three purchase fields on every change**
 
-Try two test suppliers, Alder (`SUP-001`) and Birch (`SUP-002`), with different terms and email addresses. Select Alder, switch to Birch, then clear the field. Check all three outputs after each change. When you clear the field, all three should be blank. If a selected supplier returns no details, verify the record and access before using the values in a message.
+Choose **Data > [Set form field](/platform/rules/data/set-form-field/)**. Under **Field value mapping**, use **Add mapping** for each text box. Choose the purchase field under **Form field to set** and leave **Value or expression** empty. Leave **Edit conditions** empty so the reset runs even when the buyer clears **Supplier**. Confirm the rule.
+
+![Three reset mappings target Supplier code, Payment terms and Contact email. All three value boxes are empty.](/images/list-reset-supplier-details.jpg)
+
+*Reset the copied details only. The lookup still needs the buyer’s selection in **Supplier**.*
+
+**2. Load the selected supplier**
+
+Choose **Data > [Find items](/platform/rules/data/find-items/)** on the same List.
+
+1. In **Edit conditions**, set **Supplier Not blank**. This controls when the lookup runs.
+2. Under **Select data source**, choose **Supplier Directory**. Set **Data source filter** to **Process ID Equals Supplier**. Choose the directory’s **Process ID** on the left and the purchase form’s **Supplier** List on the right. This selects the record.
+3. Set **Max rows** to `1` and **Map results to table** to **No**. The row limit alone cannot identify the supplier.
+4. Under **Results mapping**, select a purchase text box under **Form field** on the left. Under **Data source field or text** on the right, choose the directory field with the same name. Repeat for all three fields, then confirm the rule.
+
+![Find items matches Process ID to Supplier. Results mapping copies the directory code, payment terms and email on the right to purchase fields on the left.](/images/list-supplier-results.jpg)
+
+*The two columns look alike because both panels use the same labels. Read each row from right to left, from the directory to the purchase.*
+
+**Check the result.** Run the isolated purchase test with notifications disabled. Select Alder and compare all three values with the first record above. Switch to Birch and check that all three now match the second record. Clear **Supplier** and check that all three are blank. If a selection returns no details, check the requester’s access, the stored ID and the filter before using the values in a message.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/list-switch-example.gif">
