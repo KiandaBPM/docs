@@ -176,33 +176,60 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>We have briefly introduced each of the six types of &lt;strong>Workflow rules&lt;/strong>. Now let&amp;rsquo;s look at each of these types of rules in more detail:&lt;/p></description></item><item><title>Platform: Communication rules</title><link>https://docs.kianda.com/platform/rules/communications/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>&lt;strong>Communication&lt;/strong> rules is one category of &lt;a href="https://docs.kianda.com/platform/rules/">rules&lt;/a> to enable automated communications with process users, for example sending meeting requests or even user push notifications.&lt;/p>
-&lt;p>Take an example of a &lt;strong>User alert&lt;/strong> rule. Implementing this rule will result in a new item in the &lt;strong>user notification&lt;/strong> in the &lt;a href="https://docs.kianda.com/platform/general/quickaction/">&lt;strong>Quick action menu&lt;/strong>&lt;/a>, for example a rule that alerts a user to complete a form. The user notification icon will look like this when the alert comes in, indicating there is one new notification: &lt;img src="https://docs.kianda.com/images/user-notification-new-item.jpg" alt="New user notification">&lt;/p>
-&lt;p>Clicking on the notification icon, opens up a pop-up box with the notification, for example:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-alert-example.jpg" alt="User alert example to complete a form">&lt;/p>
-&lt;p>Clicking on the Reminder itself will bring the user to that form within the process instance, for the user to complete.&lt;/p>
-&lt;p>Depending on how you configure the alert, you can create an alert message which appears as a warning in a user&amp;rsquo;s workspace as shown in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-alert-warning2.jpg" alt="user alert warning">&lt;/p>
+&lt;p>A buyer needs a supplier to confirm a quote, then an internal reviewer to check it. Which rule should run? Start with what each person needs to receive.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/communication-outcomes.svg" alt="Use Send email for an inbox message, Meeting request for an invitation, User alert for a Kianda notification and Anonymous form link for access to a form without signing in.">&lt;/p>
+&lt;h2 id="choose-a-rule">Choose a rule&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you want to do&lt;/th>
+&lt;th>Rule and first check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Email the quote to a reviewer&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email&lt;/a>. Check &lt;strong>To&lt;/strong> and open the attachment on the record before sending.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Reserve time to discuss the quote&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/communications/meeting-request/">Meeting request&lt;/a>. Prepare two date and time fields and a location.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Let the supplier respond without a Kianda account&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/communications/anonymous-form-link/">Anonymous form link&lt;/a>. Store the generated link in a field. To email it, add &lt;strong>Send email&lt;/strong> afterwards.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Remind the reviewer in Kianda&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/communications/user-alert/">User alert&lt;/a>. Check the recipient and which record opens from the notification bell.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>A link to a file serves a different purpose. To share just the quote, see &lt;a href="https://docs.kianda.com/platform/rules/files/create-a-file-anonymous/">Create a file anonymous link&lt;/a>.&lt;/p>
 &lt;h2 id="getting-started-with-communication-rules">Getting started with Communication rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong> the &lt;strong>Communication&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>Communications&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/communication-rules-all.jpg" alt="Communication rules">&lt;/p>
-&lt;p>There are four types of &lt;strong>Communication&lt;/strong> rules as follows:&lt;/p>
+&lt;ol>
+&lt;li>Open a test copy of the process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access.&lt;/li>
+&lt;li>Select the item that should trigger the rule. For a first test, use a separate &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>. A process rule runs on load, so reopening a request could repeat the action.&lt;/li>
+&lt;li>Choose &lt;strong>Add a rule &amp;gt; Communications&lt;/strong> and select the rule from the table. Give it a title that identifies the recipient and purpose, such as &lt;strong>Invite reviewer&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to limit when the action runs. Complete the settings in the linked guide and select &lt;strong>OK&lt;/strong>. Review the order under &lt;strong>Rules&lt;/strong> before testing.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/communications-choices.jpg" alt="Designer shows Send email, Meeting request, Anonymous form link and User alert under Communications.">&lt;/p>
+&lt;h3 id="example--ask-a-supplier-to-respond">Example — ask a supplier to respond&lt;/h3>
+&lt;p>Create the link for &lt;strong>Supplier response&lt;/strong> first. Store it in &lt;strong>Response link&lt;/strong>, then insert that field into the email body. Putting the email first could send a blank or outdated link.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/communications-route-example.gif">
+&lt;img src="https://docs.kianda.com/images/communications-route-example-still.png" alt="Create an anonymous form link, store it in Response link and insert that field in Send email." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated rule order for a supplier email.&lt;/em> &lt;a href="https://docs.kianda.com/images/communications-route-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/communications-route-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;h3 id="check-before-sending">Check before sending&lt;/h3>
+&lt;p>Use fictional details and an approved test account. Preview can run real actions. Keep delivery rules disabled until you have checked all recipients, including recipients supplied by fields and form owners.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Send email&lt;/strong> - This rule allows you to send automated emails that contain images, text, process and other links and attachments. Email templates are defined within the rule, allowing you to style emails the way you want and use &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expressions&lt;/a> to automate the process. You can map fields and content from within the process, for example using a userpicker field so that user input in a form determines who an email is sent to. Emails can be sent out using a predefined SMTP connector, see &lt;a href="https://docs.kianda.com/platform/connectors/email/#setting-up-a-global-smtp-mail-connector">Setting up a Global SMTP mail Connector&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Meeting request&lt;/strong> - This rule is similar to the &lt;strong>Send email&lt;/strong> rule and allows you to send automated specially formatted emails that contain a meeting request.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Anonymous form link&lt;/strong> - This rule creates an anonymous link to a form which can be sent to external users who do not need Kianda login details or accounts to access the form(s), for example contractors or third party providers. The receivers of the link can then simply click on the link and submit data back to a process instance in Kianda.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>User alert&lt;/strong> - This rule sends an alert to a user which appears in the user notifications in the top right-hand quick actions menu bar. See &lt;a href="https://docs.kianda.com/platform/general/quickaction/">Quick action menu&lt;/a> for an introduction to the shortcuts available to users including notifications. You can configure the alert to appear the way you want for example to allow warning messages to appear as shown in the image in the &lt;a href="#introduction">Introduction&lt;/a> or to link to a form for a user to complete.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Nothing arrives.&lt;/strong> On a button with &lt;strong>Perform validation&lt;/strong> enabled, a matching &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> rule stops execution before ordinary rules, saving and closing. Correct the input, then check the rule switch and conditions.&lt;/li>
+&lt;li>&lt;strong>Two notifications arrive.&lt;/strong> Check whether &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> already notifies the reviewer. Look for another rule on the button, form or process that sends the same message.&lt;/li>
+&lt;li>&lt;strong>The wrong person receives the message.&lt;/strong> Disable the rule and check the values on the triggering record. The supplier’s contact address and the internal reviewer can both appear on the same form.&lt;/li>
 &lt;/ul>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about each of the rule types go to the links below:&lt;/p></description></item><item><title>Platform: Data rules</title><link>https://docs.kianda.com/platform/rules/data/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check the order of multiple rules&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/email/">configure an email connector&lt;/a>.&lt;/p></description></item><item><title>Platform: Data rules</title><link>https://docs.kianda.com/platform/rules/data/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/</guid><description>
 &lt;p>&lt;strong>Data&lt;/strong> rules is the category of rules that enables the flow of data between data connectors and form elements, for example reading or writing data from a database table or performing data manipulation.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/data-rules-all.jpg" alt="Data rules">&lt;/p>
 &lt;p>Take an example of one of the rules in the Data rules category, the &lt;strong>Find items&lt;/strong> rule. This rule can be used to extract data from a data source and use this information in a Kianda form. Take an example of an Employee Onboarding or New hire process, where a user chooses a country for a &amp;lsquo;Country&amp;rsquo; field from a drop-down list.&lt;/p>

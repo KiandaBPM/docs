@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="297" viewBox="0 0 720 297" role="img" aria-labelledby="title description">
+<title id="title">Build the path from the data source</title>
+<desc id="description">The SharePoint data source connects to the root site. Include the docs library and filename.pdf in File URL.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="295" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="24" y="41" font-size="23" fill="#122E50" font-weight="700" text-anchor="start" >SharePoint   /   Root site connection</text>
+<g transform="translate(52 96) scale(1)">
+<path d="M-21 -10 V-13 Q-21 -16 -18 -16 H-6 L-1 -11 H16 Q19 -11 19 -8 V13 Q19 16 16 16H-18 Q-21 16 -21 13Z" stroke="#244CB5" stroke-width="2" fill="#EAF1FF" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-16" y="-7" width="31" height="20" rx="2" fill="#FFFFFF" stroke="#244CB5" stroke-width="1.5"/>
+<path d="M-21 12V-1 Q-21 -3 -18 -3H19 Q22 -3 22 0 L20 13 Q20 16 17 16H-18 Q-21 16 -21 12Z" stroke="#244CB5" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-5 5H5" stroke="#244CB5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="89" y="101" font-size="20" fill="#153554" font-weight="700" text-anchor="start" >Root site</text>
+<path d="M189 95h36" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(225 95) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(264 96) scale(1)">
+<path d="M-21 -10 V-13 Q-21 -16 -18 -16 H-6 L-1 -11 H16 Q19 -11 19 -8 V13 Q19 16 16 16H-18 Q-21 16 -21 13Z" stroke="#00786E" stroke-width="2" fill="#E2F7F1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-16" y="-7" width="31" height="20" rx="2" fill="#FFFFFF" stroke="#00786E" stroke-width="1.5"/>
+<path d="M-21 12V-1 Q-21 -3 -18 -3H19 Q22 -3 22 0 L20 13 Q20 16 17 16H-18 Q-21 16 -21 12Z" stroke="#00786E" stroke-width="2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-5 5H5" stroke="#00786E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="302" y="101" font-size="21" fill="#00786E" font-weight="700" text-anchor="start" >docs</text>
+<path d="M375 95h34" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(409 95) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(448 93) scale(1)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#EAF1FF" stroke="#244CB5" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#244CB5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#244CB5" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="488" y="101" font-size="21" fill="#244CB5" font-weight="700" text-anchor="start" >filename.pdf</text>
+<text x="30" y="147" font-size="13" fill="#425F7C" font-weight="700" text-anchor="start" letter-spacing="1.25">DATA SOURCE</text>
+<text x="245" y="147" font-size="13" fill="#425F7C" font-weight="700" text-anchor="start" letter-spacing="1.25">LIBRARY</text>
+<text x="427" y="147" font-size="13" fill="#425F7C" font-weight="700" text-anchor="start" letter-spacing="1.25">FILE</text>
+<rect x="19" y="174" width="682" height="99" rx="13" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1"/>
+<text x="40" y="212" font-size="18" fill="#425F7C" font-weight="600" text-anchor="start" >FileName</text>
+<text x="240" y="212" font-size="21" fill="#244CB5" font-weight="700" text-anchor="start" >filename.pdf</text>
+<text x="40" y="250" font-size="18" fill="#425F7C" font-weight="600" text-anchor="start" >File URL</text>
+<text x="240" y="250" font-size="22" fill="#00786E" font-weight="700" text-anchor="start" >/docs/filename.pdf</text>
+</g>
+</svg>

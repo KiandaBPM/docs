@@ -381,10 +381,8 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Check &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">rule order&lt;/a> before using the workbook in another action. See &lt;a href="https://docs.kianda.com/platform/rules/files/">File management rules&lt;/a> for other ways to work with files.&lt;/p></description></item><item><title>Platform: Set existing file</title><link>https://docs.kianda.com/platform/rules/files/set-file-field/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/set-file-field/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Use &lt;strong>Set existing file&lt;/strong> to make a document already in storage available in a &lt;strong>File&lt;/strong> field. For example, a buyer has saved a quote in the &lt;strong>Quotes&lt;/strong> folder. You want the reviewer to open that quote from &lt;strong>Review document&lt;/strong> on the purchase request.&lt;/p>
-&lt;p>Start with the &lt;strong>Destination&lt;/strong> of the File field. The help for &lt;strong>File URL field or text&lt;/strong> describes a path relative to that destination. The filename includes the extension.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/existing-file-location.svg" alt="The destination is Purchases. The relative path is Quotes/supplier-quote.pdf and the filename is supplier-quote.pdf.">&lt;/p>
-&lt;p>&lt;em>The folder you start from determines how much of the path to enter.&lt;/em>&lt;/p>
+&lt;p>Use &lt;strong>Set existing file&lt;/strong> to make a stored document available in a &lt;strong>File&lt;/strong> field. Always enter the file path &lt;strong>relative to the data source&lt;/strong>. For a SharePoint connection to the root site and a document library named &lt;code>docs&lt;/code>, enter &lt;code>/docs/filename.pdf&lt;/code> in &lt;strong>File URL field or text&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/existing-sharepoint-location.svg" alt="The SharePoint data source connects to the root site. The docs library contains filename.pdf. FileName is filename.pdf and File URL is /docs/filename.pdf.">&lt;/p>
 &lt;h3 id="when-to-use">When to use&lt;/h3>
 &lt;ul>
 &lt;li>&lt;strong>You know where the file is stored.&lt;/strong> Use this rule to make it available on a form.&lt;/li>
@@ -395,51 +393,49 @@
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
 &lt;p>Use an isolated test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. You need administrator or &lt;strong>Design business process&lt;/strong> access to edit it. Check that the configured connection can read the sample file and that the reviewer should have access to it.&lt;/p>
 &lt;ol>
-&lt;li>Download &lt;a href="https://docs.kianda.com/downloads/document-generation/supplier-quote.pdf">supplier-quote.pdf&lt;/a>. Open it and look for the &lt;strong>B&lt;/strong> marker. In a storage location you can use for testing, place it in a folder named &lt;strong>Quotes&lt;/strong> under &lt;strong>Purchases&lt;/strong>.&lt;/li>
-&lt;li>On the &lt;strong>Purchase request&lt;/strong> form, choose &lt;strong>Controls &amp;gt; Input &amp;gt; File&lt;/strong>. Name the field &lt;strong>Review document&lt;/strong>. Check that it accepts &lt;code>.pdf&lt;/code> files.&lt;/li>
-&lt;li>Edit the field and under &lt;strong>Save location &amp;gt; Destination&lt;/strong> choose your &lt;strong>Purchases&lt;/strong> location. For this example set &lt;strong>Folder structure&lt;/strong> to &lt;strong>None&lt;/strong>. Keep the field visible.&lt;/li>
-&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> from &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong> named &lt;strong>Find quote&lt;/strong>. Leave email and submission actions off this button.&lt;/li>
+&lt;li>Check that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint data source&lt;/a> connects to the root site. Use a test document library named &lt;code>docs&lt;/code> for this example.&lt;/li>
+&lt;li>Download &lt;a href="https://docs.kianda.com/downloads/document-generation/supplier-quote.pdf">supplier-quote.pdf&lt;/a> and check the &lt;strong>B&lt;/strong> marker. Rename the downloaded copy to &lt;code>filename.pdf&lt;/code> and place it directly in &lt;code>docs&lt;/code>. Use an empty test location to avoid replacing an existing file.&lt;/li>
+&lt;li>On &lt;strong>Purchase request&lt;/strong>, add a &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File field&lt;/a> named &lt;strong>Review document&lt;/strong>. Under &lt;strong>Save location &amp;gt; Destination&lt;/strong>, select the SharePoint location for this example. Check that the field is visible and accepts PDF files.&lt;/li>
+&lt;li>Add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> named &lt;strong>Find quote&lt;/strong>. Leave email and submission actions off this button.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/upload-folder-options.jpg" alt="Save location in a File field with the Destination button and None selected for Folder structure.">&lt;/p>
-&lt;p>&lt;em>Use Destination to check where the field starts. This screenshot shows Kianda Files. Your test location will depend on the storage you configured.&lt;/em>&lt;/p>
 &lt;h3 id="work-out-the-relative-path">Work out the relative path&lt;/h3>
-&lt;p>The same file can have different relative paths. For a file stored at &lt;code>Purchases/Quotes/supplier-quote.pdf&lt;/code>, compare these two configurations.&lt;/p>
+&lt;p>Start at the site the data source connects to. In this example the library is one level below that site, so keep &lt;code>/docs/&lt;/code> in the path even when you have already selected the library in the File field settings. Omit the site address and any sharing link parameters.&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
-&lt;th>File field destination&lt;/th>
+&lt;th>Where the file is stored&lt;/th>
+&lt;th>FileName field or text&lt;/th>
 &lt;th>File URL field or text&lt;/th>
 &lt;/tr>
 &lt;/thead>
 &lt;tbody>
 &lt;tr>
-&lt;td>&lt;code>Purchases&lt;/code>&lt;/td>
-&lt;td>&lt;code>Quotes/supplier-quote.pdf&lt;/code>&lt;/td>
+&lt;td>Directly in the &lt;code>docs&lt;/code> library&lt;/td>
+&lt;td>&lt;code>filename.pdf&lt;/code>&lt;/td>
+&lt;td>&lt;code>/docs/filename.pdf&lt;/code>&lt;/td>
 &lt;/tr>
 &lt;tr>
-&lt;td>&lt;code>Purchases/Quotes&lt;/code>&lt;/td>
-&lt;td>&lt;code>supplier-quote.pdf&lt;/code>&lt;/td>
+&lt;td>In the &lt;code>Quotes&lt;/code> folder inside &lt;code>docs&lt;/code>&lt;/td>
+&lt;td>&lt;code>filename.pdf&lt;/code>&lt;/td>
+&lt;td>&lt;code>/docs/Quotes/filename.pdf&lt;/code>&lt;/td>
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
 &lt;picture>
-&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/existing-path-example.gif">
-&lt;img src="https://docs.kianda.com/images/existing-path-example-still.png" alt="Start at Purchases, enter Quotes/supplier-quote.pdf for the path and supplier-quote.pdf for the filename." style="max-width:100%;height:auto">
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/existing-sharepoint-example.gif">
+&lt;img src="https://docs.kianda.com/images/existing-sharepoint-example-still.png" alt="For the root site connection, combine the docs library and filename.pdf to make /docs/filename.pdf." style="max-width:100%;height:auto">
 &lt;/picture>
-&lt;p>&lt;em>Illustrated example for a field whose destination is Purchases.&lt;/em> &lt;a href="https://docs.kianda.com/images/existing-path-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/existing-path-example-still.png">View the still&lt;/a>&lt;/p>
+&lt;p>&lt;em>Illustrated path for a file directly in the library.&lt;/em> &lt;a href="https://docs.kianda.com/images/existing-sharepoint-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/existing-sharepoint-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
 &lt;li>Select &lt;strong>Find quote&lt;/strong> in Designer. Choose &lt;strong>Add a rule &amp;gt; File management &amp;gt; Set existing file&lt;/strong>.&lt;/li>
 &lt;li>Enter &lt;strong>Show supplier quote&lt;/strong> as the &lt;strong>Title&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> if only certain requests have a quote.&lt;/li>
 &lt;li>Under &lt;strong>Set File&lt;/strong>, expand &lt;strong>Purchase request&lt;/strong> and select &lt;strong>Review document&lt;/strong>.&lt;/li>
-&lt;li>In &lt;strong>FileName field or text&lt;/strong>, enter &lt;code>supplier-quote.pdf&lt;/code>. Include the extension even if your computer hides it.&lt;/li>
-&lt;li>In &lt;strong>File URL field or text&lt;/strong>, enter &lt;code>Quotes/supplier-quote.pdf&lt;/code> for the first row of the table. Use the &lt;strong>?&lt;/strong> beside the setting to check how the path is interpreted.&lt;/li>
+&lt;li>In &lt;strong>FileName field or text&lt;/strong>, enter &lt;code>filename.pdf&lt;/code>. Include the extension.&lt;/li>
+&lt;li>In &lt;strong>File URL field or text&lt;/strong>, enter &lt;code>/docs/filename.pdf&lt;/code>. If a picker opens while you type, click a blank area of the dialog and check the text.&lt;/li>
 &lt;li>Select &lt;strong>OK&lt;/strong>, save the design and reopen the rule to check all three entries. Use &lt;strong>Close&lt;/strong> to exit the dialog.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/existing-file-path.jpg" alt="Set File points to Review document. FileName contains supplier-quote.pdf and File URL contains Quotes/supplier-quote.pdf.">&lt;/p>
-&lt;p>&lt;em>The first setting selects the field on the form. The last two specify the filename and where to find it.&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/existing-file-url-help.jpg" alt="Kianda help beside File URL says the URL is relative to the configured destination of the file control.">&lt;/p>
-&lt;p>&lt;em>Check the starting folder before pasting a path. A browser sharing page may take you to a sign-in screen or a viewer.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/existing-sharepoint-path.jpg" alt="Set File points to Review document. FileName contains filename.pdf and File URL contains /docs/filename.pdf.">&lt;/p>
 &lt;h3 id="check-the-document">Check the document&lt;/h3>
 &lt;p>Open a test request with an empty &lt;strong>Review document&lt;/strong> field. Select &lt;strong>Find quote&lt;/strong> once. Open the file from &lt;strong>Review document&lt;/strong> and check for &lt;strong>B&lt;/strong>, supplier code &lt;code>SUP-002&lt;/code> and a total of EUR 250. Save and reopen the request to check that the reviewer can still open the expected file.&lt;/p>
 &lt;table>
@@ -456,7 +452,7 @@
 &lt;/tr>
 &lt;tr>
 &lt;td>The filename appears but the file will not open&lt;/td>
-&lt;td>Verify the extension, spelling and folder names against the stored file. Check whether the destination already includes &lt;strong>Quotes&lt;/strong>.&lt;/td>
+&lt;td>Verify the extension, spelling and folder names against the stored file. Check the data source’s starting site. For this root site example, include &lt;code>/docs/&lt;/code> once and keep the leading slash.&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>The wrong quote opens&lt;/td>
@@ -469,7 +465,7 @@
 &lt;/tbody>
 &lt;/table>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>Select &lt;strong>Find quote&lt;/strong> and locate &lt;strong>Show supplier quote&lt;/strong> under &lt;strong>Rules&lt;/strong>. Select the title to edit it, use the switch to disable it or choose &lt;strong>Duplicate&lt;/strong> to copy it. Check the destination on the copy. The bin beside the rule removes it.&lt;/p>
+&lt;p>Select &lt;strong>Find quote&lt;/strong> and locate &lt;strong>Show supplier quote&lt;/strong> under &lt;strong>Rules&lt;/strong>. Select the title to edit it, use the switch to disable it or choose &lt;strong>Duplicate&lt;/strong> to copy it. Check the data source and path on the copy. The bin beside the rule removes it.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
 &lt;p>Once the fixed example works, you can select &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box fields&lt;/a> for the name and path. For example, use &lt;strong>Quote filename&lt;/strong> and &lt;strong>Quote path&lt;/strong>. Populate them from a trusted source and check both values on a second request before using the rule with live files.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
