@@ -6,79 +6,91 @@ weight: 5
 
 ## Introduction
 
-The **Export CSV** rule allows you export a specified table from within your process into a CSV (Comma Separated Values) file. In the edit rule dialog box you can format how each value is separated and which columns to include and exclude when exporting. Keep in mind when exporting a table into a CSV format, it will export data for the following field types:
+A buyer needs the item, quantity and unit price for each purchase line. The table also contains a calculated total and an internal check. Use **Export CSV** to put just the three requested columns in a file on the form.
 
-- **Text box**
-- **Number**
-- **Date**
+## When to use
 
-Any other field types will be ignored, for example all control types from within **Layout** and **Actions** will be ignored.
+| What does the buyer need? | Choose |
+| --- | --- |
+| A CSV file in a **File** field for review or a later rule | **Export CSV**, as shown below |
+| A download button on the table itself | [Table settings](/platform/controls/input/table/#how-to-edit-the-table-field) > **Enable export to csv** |
+| An Excel workbook with a template and formatting | [Generate Excel workbook](/platform/rules/files/generate-excel-document/) |
 
-## When to use 
-
-You can use this rule when you want to open the table with a notepad or excel. This rule is also useful when you want to share a table with other users, you can do that by exporting the table into a **File** field and attaching the file into an email using the **Send email** rule. To learn more about attaching a file into an email go to [Attachments](/platform/rules/communications/send-email/#attachments).
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Choose the trigger to suit the task. This example uses a button so the buyer can check the rows first. A form rule runs on submission and a process rule runs on load. If the rows come from another rule, make sure the table is ready before exporting it.
 
 ## Before you get started
 
-For this rule to work there are a couple of prerequisites needed inside of your process:
+Open an isolated test process in **Administration > Designer** with **Administrator** or **Design business process** access. Disable notifications and external actions. On the **Purchase request** form, prepare these controls.
 
-- **Table** - needed to let the rule know which table will be used to export into the CSV file, for more detail on how to add a table go to [Table control](/platform/controls/input/table/).
-- **File** - needed as a container to hold your exported CSV file. When the table is exported into this file field, you can downloaded by clicking on the file name.  For more detail on how to add a file field go to [File upload control](/platform/controls/input/file-upload/).
+| Control | Set up |
+| --- | --- |
+| [Table](/platform/controls/input/table/#build-the-purchase-columns) | Name the table **Purchase lines**. Use **Description** for text and **Qty** and **Unit price** for numbers. The example also shows **Line total** and **Invalid line**. |
+| [File](/platform/controls/input/file-upload/) | Outside the table, add an empty field titled **Review document**. Choose a test **Destination** the user can write to and read from. Set **Open file behaviour** to **Download**. Keep the original import file in a separate field. |
+| [Button](/platform/controls/actions/button/) | Outside the table, choose **Controls > Actions > Button**. Set **Title** to `Export purchase lines` and click **OK**. |
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+### Select the columns
 
-2. Click on **Add a rule** > **Table** > **Export CSV**.
+1. Select **Export purchase lines** and choose **Add a rule > Tables > Export CSV**. Give the rule the **Title** `Create purchase CSV`.
+2. Under **Origin table**, choose **Purchase request > Purchase lines**. This reveals the column checklist and the remaining settings.
+3. Under **Columns to export**, select **Description**, **Qty** and **Unit price**. Leave **CSV separator** as a comma (`,`) and set **Include header row** to **Yes**.
 
-3. In the **Edit rule - Export CSV** dialog box, give the rule a title in the **Title** field.
+![Purchase lines is the origin. Description, Qty and Unit price are selected. The separator is a comma and Include header row is Yes.](/images/purchase-export-options.jpg)
 
-   ![Edit rule - Export CSV](/images/export-csv-edit-rule.jpg)
+*Check the scrollbar beside the list. Only three of the five selected columns fit in this view.*
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details. It is a good idea to add condition to this rule to prevent exporting incomplete tables.
+4. Scroll **inside the checklist**. Clear **Line total** and **Invalid line** if present. Review every other entry and clear any column the recipient should not receive.
+5. Under **Destination file field**, choose **Purchase request > Review document**. Leave **[Edit conditions](/platform/rules/general/conditions/)** empty for this exercise. Click **OK** and save the test design.
 
-5. Under the **Action** section fill out the following:
+![The scrolled checklist shows Unit price selected, Line total and Invalid line cleared, and Review document selected as the destination.](/images/purchase-export-file.jpg)
 
-   - **Origin table** - field that allows you to select the table you want to target when exporting into a CSV file. When selecting a table, new options appear:
+*Unit price is still selected. Clearing the other two checkboxes excludes those values from the file and leaves them in the table.*
 
-   - **Columns to export** - this is a checklist allowing you to select or deselect columns from a table that you want to keep or dismiss from exporting into the CSV file. These fields will correspond to field names given in your table, see below image for an example.
+Use **Text box**, **Number** and **Date** fields for exported values. Layout controls and action buttons do not supply data columns. [Hiding a column](/platform/rules/tables/hide-show-column/) changes the view on the form. Check the export selection separately.
 
-     *Table with three columns will correspond to **Columns to export** option in the export CSV edit rule dialog box.* 
+### Check the file before sharing it
 
-     ![Export to export checklist](/images/export-csv-columns.jpg)
+Enter the [three purchase lines](/platform/rules/tables/#try-the-same-purchase-in-each-guide) or [import the sample file](/platform/rules/tables/import-csv/). In the test form, click **Export purchase lines** once. Under **Review document**, select the new file name to download it. Open the file in a text editor and compare it with the [sample CSV](/downloads/table-rules/purchase-lines.csv).
 
-   - **CSV separator** - the default separator is a comma ` ,` but you can set it to any character, number or symbol you want. Keep in mind that the separator fields separates each column of a row. For example you can have a file that looks as follows when setting this field with a semi-colon `;`as shown with Notepad below:
+| Description | Qty | Unit price |
+| --- | ---: | ---: |
+| Lamps | 3 | 19.95 |
+| Cables | 2 | 7.25 |
+| Stands | 1 | 30.00 |
 
-     ![Semicolon separated csv file](/images/export-csv-semicolon.jpg)
+Check for one header row and three data rows. The Cables row should contain **2** and **7.25**, the price of one cable. The line total **14.50** and the internal check should be absent. Compare values even if the number of trailing zeros differs.
 
-     Keep in mind when exporting a table using a separator other than a comma `,` and open it in Excel, the data will not be formatted correctly within Excel as it recognises columns when only separated by commas `,` for example the above file is opened with Notepad while the image below shows the same exported file opened with Excel:
+If the receiving system expects data from the first line, set **Include header row** to **No**. When [importing that file](/platform/rules/tables/import-csv/#match-the-file-settings), set **Skip first line?** to **No** too. Otherwise the first item will be lost on import.
 
-     ![Semicolon separated csv file](/images/export-csv-semicolon-excel.jpg)
+### If Excel shows one column
 
-   - **Include header row** - radio button asking whether to include the header row meaning that the column title will be included or not.
+A CSV file can use a semicolon (`;`) between values. If Excel expects a different separator, a whole line such as `Cables;2;7.25` can appear in one cell. Check the separator in a text editor first.
 
-   - **Destination file field** - field specifying the container which hold the csv file of the exported table. When the CSV file is present in the file field, the name of the file will be the same as the title of the table specified to export. For example if the title of a table is **Countries**, the file will be called **Countrie.csv**. You can download the file by clicking on the file name.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/purchase-export-separator.gif">
+  <img src="/images/purchase-export-separator-still.png" alt="Selecting Semicolon splits Cables, 2 and 7.25 into the Description, Qty and Unit price columns." style="max-width:100%;height:auto">
+</picture>
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+*Illustrated example. Changing the delimiter in the preview separates the values without changing the file.* [Replay the GIF](/images/purchase-export-separator.gif) · [View the still](/images/purchase-export-separator-still.png)
 
+1. Download the [semicolon example](/downloads/table-rules/purchase-lines-semicolon.csv). In Excel for Windows, choose **Data > From Text/CSV**, select the file and click **Import**.
+2. Set **Delimiter** to **Semicolon**. Check for three columns in the preview. For the original comma file, select **Comma**.
+3. Check that the price of Cables is **7.25** before choosing **Load**. If the columns are correct but the amounts are wrong, check how the spreadsheet reads decimal points. See [Microsoft’s text and CSV import instructions](https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files).
+
+### Use the file in a later rule
+
+To allow export only after approval, use **Edit conditions** to check a status field on the form. This controls whether the whole rule runs. Use **Columns to export** to control which fields appear in the file.
+
+For an email attachment, place **Export CSV** before **[Send email](/platform/rules/communications/send-email/#attachments)**. Choose **Review document** as the attachment. Keep delivery disabled while checking the file and [rule order](/platform/rules/general/multiple-rules/).
+
+- **No file appears.** Check that the button rule is enabled, its conditions are met and the destination is the intended File field. Check the user’s access to its save location.
+- **Unexpected columns appear.** Check the **Origin table** selection and scroll through the entire checklist. Generate a fresh test file and inspect the headings again.
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select the button and open **Rules**. Use the rule name to edit, the switch to disable, the copy icon to duplicate or the bin to delete the rule. On a copy, check both the column selection and the destination.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Table rules go to [Table rules](/platform/rules/tables/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+Try [Import CSV](/platform/rules/tables/import-csv/) on an empty test table or compare the other [Table rules](/platform/rules/tables/).
