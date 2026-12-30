@@ -53,7 +53,9 @@
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
-&lt;p>For &lt;strong>Relative from now&lt;/strong>, enter the offset in &lt;strong>Days&lt;/strong>, &lt;strong>Hours&lt;/strong> and &lt;strong>Minutes&lt;/strong>. The example assumes no clock change.&lt;/p>
+&lt;p>Select &lt;strong>Relative from now&lt;/strong> to display the three offset boxes.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/date-relative-settings.jpg" alt="Date and time with Default date set to Yes and Relative from now selected. Days, Hours and Minutes are ready for input.">&lt;/p>
+&lt;p>&lt;em>For the example above, enter &lt;code>1&lt;/code> in &lt;strong>Days&lt;/strong>, &lt;code>2&lt;/code> in &lt;strong>Hours&lt;/strong> and &lt;code>0&lt;/code> in &lt;strong>Minutes&lt;/strong>. The example assumes no clock change.&lt;/em>&lt;/p>
 &lt;p>Leave &lt;strong>Always set default date&lt;/strong> clear to keep an existing value. Select it only if you intend to reapply the default when the form opens, even when the field already has a value. If a date changes on reopening, check this setting and any rules that write to the field.&lt;/p>
 &lt;h3 id="set-up-a-timed-review">Set up a timed review&lt;/h3>
 &lt;ol>
@@ -220,29 +222,84 @@
 &lt;ol start="4">
 &lt;li>Choose &lt;strong>Dropdown list&lt;/strong>, enter &lt;code>Choose a purchase type&lt;/code> in &lt;strong>Placeholder&lt;/strong> and click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>Check all three pairs before using the field in a rule. For example, &lt;strong>Services&lt;/strong> should supply &lt;code>SV&lt;/code>. When you reorder labels, move their codes too. If you only need the labels, leave the separate value option off.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-purchase-types.jpg" alt="Entered manually pairs Equipment, Services and Software with EQ, SV and SW in the same row order.">&lt;/p>
+&lt;p>&lt;em>Check across each row. When the buyer chooses &lt;strong>Services&lt;/strong> on the second line, the field should supply &lt;code>SV&lt;/code>.&lt;/em>&lt;/p>
+&lt;p>If you reorder labels, move their codes too. If you only need the labels, leave the separate value option off.&lt;/p>
 &lt;h3 id="use-a-field-on-the-form">Use a field on the form&lt;/h3>
 &lt;p>Choose &lt;strong>Form data&lt;/strong> and select the field under &lt;strong>Form field source&lt;/strong>. For a table of proposed items, select the item description as &lt;strong>Display field&lt;/strong> and the item code as &lt;strong>Value field&lt;/strong>. Check the choices with two populated rows. If no choices appear, inspect the source rows and the two column selections first.&lt;/p>
 &lt;h3 id="show-a-supplier-name-and-use-its-id">Show a supplier name and use its ID&lt;/h3>
-&lt;p>For this example, you need a &lt;strong>Supplier Directory&lt;/strong> process with a &lt;strong>Supplier details&lt;/strong> form, a &lt;strong>Supplier name&lt;/strong> field and two test records. Check that the intended requester can read the relevant records. For an external system, first configure the appropriate &lt;a href="https://docs.kianda.com/platform/connectors/">data connector&lt;/a>.&lt;/p>
+&lt;p>Use two processes for this example. &lt;strong>Supplier Directory&lt;/strong> holds one record per supplier. The &lt;strong>Supplier&lt;/strong> dropdown on the purchase form reads those records. For an external system, first configure the appropriate &lt;a href="https://docs.kianda.com/platform/connectors/">data connector&lt;/a>.&lt;/p>
+&lt;p>&lt;strong>Prepare the directory&lt;/strong>&lt;/p>
 &lt;ol>
-&lt;li>Add a List called &lt;strong>Supplier&lt;/strong>. Choose &lt;strong>Data source&lt;/strong>, then &lt;strong>Datasource &amp;gt; Kianda &amp;gt; Processes &amp;gt; Supplier Directory&lt;/strong>. Confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
-&lt;li>Set &lt;strong>Display field&lt;/strong> to &lt;strong>Supplier details &amp;gt; Supplier name&lt;/strong>. For &lt;strong>Value field&lt;/strong>, select &lt;strong>Common fields &amp;gt; Process ID&lt;/strong>.&lt;/li>
-&lt;li>Set &lt;strong>Sort by&lt;/strong> to &lt;strong>Supplier name&lt;/strong> and &lt;strong>Direction&lt;/strong> to &lt;strong>Ascending&lt;/strong>.&lt;/li>
+&lt;li>In an isolated test workspace, choose &lt;strong>Administration &amp;gt; Designer &amp;gt; Add new&lt;/strong>. Create &lt;strong>Supplier Directory&lt;/strong> and name the first form &lt;strong>Supplier record&lt;/strong>. If you already have this test directory, check the following fields before adding anything.&lt;/li>
+&lt;li>On that form, choose &lt;strong>Controls &amp;gt; Layout &amp;gt; &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">Panel&lt;/a>&lt;/strong>. Set the title to &lt;strong>Supplier details&lt;/strong> and select &lt;strong>Show title&lt;/strong>.&lt;/li>
+&lt;li>Select the panel. Add four required &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields using the names below.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-supplier-record.jpg" alt="Supplier details panel with required fields for Supplier name, Supplier code, Contact email and Payment terms.">&lt;/p>
+&lt;p>&lt;em>In the directory, each supplier needs a name for the dropdown and three details to copy to the purchase.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Directory field&lt;/th>
+&lt;th>First record&lt;/th>
+&lt;th>Second record&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Supplier name&lt;/td>
+&lt;td>Alder Office Demo&lt;/td>
+&lt;td>Birch AV Demo&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Supplier code&lt;/td>
+&lt;td>&lt;code>SUP-001&lt;/code>&lt;/td>
+&lt;td>&lt;code>SUP-002&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Contact email&lt;/td>
+&lt;td>&lt;code>orders@alder.example&lt;/code>&lt;/td>
+&lt;td>&lt;code>sales@birch.example&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Payment terms&lt;/td>
+&lt;td>30 days&lt;/td>
+&lt;td>14 days&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If you created the directory, save and publish the test design with the appropriate permissions. Enter the two fictional records as separate requests, or reuse existing test records. Check that the intended requester can read both. Keep notifications disabled during the test.&lt;/p>
+&lt;p>&lt;strong>Configure the purchase form&lt;/strong>&lt;/p>
+&lt;ol>
+&lt;li>Open the purchase process in Designer. Add a List called &lt;strong>Supplier&lt;/strong> to the purchase form. Choose &lt;strong>Data source&lt;/strong>, then &lt;strong>Datasource &amp;gt; Kianda &amp;gt; Processes &amp;gt; Supplier Directory&lt;/strong>. Confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Display field&lt;/strong> to &lt;strong>Supplier record &amp;gt; Supplier details &amp;gt; Supplier name&lt;/strong>. For &lt;strong>Value field&lt;/strong>, select &lt;strong>Common fields &amp;gt; Process ID&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Sort by&lt;/strong> to the same &lt;strong>Supplier name&lt;/strong> field and &lt;strong>Direction&lt;/strong> to &lt;strong>Ascending&lt;/strong>.&lt;/li>
 &lt;li>Keep &lt;strong>Query any process?&lt;/strong> at &lt;strong>No&lt;/strong> and &lt;strong>Query type&lt;/strong> at &lt;strong>Default&lt;/strong> for this example. Check &lt;strong>Edit conditions&lt;/strong> for any filters that would exclude the test records.&lt;/li>
 &lt;li>Choose &lt;strong>Dropdown list&lt;/strong>, enter &lt;code>Select a supplier&lt;/code> in &lt;strong>Placeholder&lt;/strong>, set &lt;strong>Filter mode&lt;/strong> to &lt;strong>Contains&lt;/strong> and click &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-supplier-key.jpg" alt="Supplier name selected for Display field and Sort by, Process ID selected for Value field, and Query type set to Default.">&lt;/p>
+&lt;p>&lt;em>The editor shows the field inside its panel as &lt;strong>Supplier details &amp;gt; Supplier name&lt;/strong>. Under &lt;strong>Common fields&lt;/strong>, &lt;strong>Process ID&lt;/strong> identifies one supplier record. Keep the directory’s design ID and the supplier’s business code out of &lt;strong>Value field&lt;/strong>.&lt;/em>&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/list-key.svg" alt="The dropdown shows Supplier name. It supplies the Process ID for a Find items filter that matches Process ID to Supplier.">&lt;/p>
-&lt;p>&lt;em>The name helps the buyer choose. The ID lets a rule find the selected record. If two names are identical, give buyers a way to tell them apart in the display field too.&lt;/em>&lt;/p>
+&lt;p>&lt;em>The buyer chooses a name and the lookup uses the ID. If two names are identical, give buyers a way to tell them apart in the display field too.&lt;/em>&lt;/p>
 &lt;h3 id="clear-old-details-before-a-lookup">Clear old details before a lookup&lt;/h3>
 &lt;p>A &lt;strong>Find items&lt;/strong> query with no matching rows leaves previously mapped fields untouched. Without a reset, the previous supplier’s email can appear alongside a new selection.&lt;/p>
-&lt;p>Add &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields called &lt;strong>Supplier code&lt;/strong>, &lt;strong>Payment terms&lt;/strong> and &lt;strong>Contact email&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong> on each if the directory supplies the values. Select the &lt;strong>Supplier&lt;/strong> List. Choose &lt;strong>Add a rule&lt;/strong> for each of the following rules and check their &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">execution order&lt;/a>.&lt;/p>
+&lt;p>On the &lt;strong>purchase form&lt;/strong>, add a separate &lt;strong>Supplier details&lt;/strong> panel. Leave it visible for this test. Add three text boxes inside it called &lt;strong>Supplier code&lt;/strong>, &lt;strong>Payment terms&lt;/strong> and &lt;strong>Contact email&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong> on each so the buyer can read the copied values without editing them.&lt;/p>
+&lt;p>Select the &lt;strong>Supplier&lt;/strong> List on the purchase form. Choose &lt;strong>Add a rule&lt;/strong> for each of the two rules below and check their &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">execution order&lt;/a>. The reset must run before the lookup.&lt;/p>
+&lt;p>&lt;strong>1. Clear the three purchase fields on every change&lt;/strong>&lt;/p>
+&lt;p>Choose &lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong>. Under &lt;strong>Field value mapping&lt;/strong>, use &lt;strong>Add mapping&lt;/strong> for each text box. Choose the purchase field under &lt;strong>Form field to set&lt;/strong> and leave &lt;strong>Value or expression&lt;/strong> empty. Leave &lt;strong>Edit conditions&lt;/strong> empty so the reset runs even when the buyer clears &lt;strong>Supplier&lt;/strong>. Confirm the rule.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-reset-supplier-details.jpg" alt="Three reset mappings target Supplier code, Payment terms and Contact email. All three value boxes are empty.">&lt;/p>
+&lt;p>&lt;em>Reset the copied details only. The lookup still needs the buyer’s selection in &lt;strong>Supplier&lt;/strong>.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>2. Load the selected supplier&lt;/strong>&lt;/p>
+&lt;p>Choose &lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>&lt;/strong> on the same List.&lt;/p>
 &lt;ol>
-&lt;li>&lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>&lt;/strong>. Target all three text boxes and leave their values blank. Run this reset on every change, including when the buyer clears the selection.&lt;/li>
-&lt;li>&lt;strong>Data &amp;gt; &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>&lt;/strong>. In &lt;strong>Edit conditions&lt;/strong>, use &lt;strong>Supplier Not blank&lt;/strong>. Select the same directory and set &lt;strong>Data source filter&lt;/strong> to &lt;strong>Process ID Equals Supplier&lt;/strong>. On the left choose the directory ID. On the right select the purchase form’s &lt;strong>Supplier&lt;/strong> field.&lt;/li>
+&lt;li>In &lt;strong>Edit conditions&lt;/strong>, set &lt;strong>Supplier Not blank&lt;/strong>. This controls when the lookup runs.&lt;/li>
+&lt;li>Under &lt;strong>Select data source&lt;/strong>, choose &lt;strong>Supplier Directory&lt;/strong>. Set &lt;strong>Data source filter&lt;/strong> to &lt;strong>Process ID Equals Supplier&lt;/strong>. Choose the directory’s &lt;strong>Process ID&lt;/strong> on the left and the purchase form’s &lt;strong>Supplier&lt;/strong> List on the right. This selects the record.&lt;/li>
+&lt;li>Set &lt;strong>Max rows&lt;/strong> to &lt;code>1&lt;/code> and &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. The row limit alone cannot identify the supplier.&lt;/li>
+&lt;li>Under &lt;strong>Results mapping&lt;/strong>, select a purchase text box under &lt;strong>Form field&lt;/strong> on the left. Under &lt;strong>Data source field or text&lt;/strong> on the right, choose the directory field with the same name. Repeat for all three fields, then confirm the rule.&lt;/li>
 &lt;/ol>
-&lt;p>In &lt;strong>Find items&lt;/strong>, set &lt;strong>Max rows&lt;/strong> to &lt;code>1&lt;/code> and &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. Map each directory field to the text box of the same name. The filter selects the record. The row limit only caps the number returned.&lt;/p>
-&lt;p>Try two test suppliers, Alder (&lt;code>SUP-001&lt;/code>) and Birch (&lt;code>SUP-002&lt;/code>), with different terms and email addresses. Select Alder, switch to Birch, then clear the field. Check all three outputs after each change. When you clear the field, all three should be blank. If a selected supplier returns no details, verify the record and access before using the values in a message.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/list-supplier-results.jpg" alt="Find items matches Process ID to Supplier. Results mapping copies the directory code, payment terms and email on the right to purchase fields on the left.">&lt;/p>
+&lt;p>&lt;em>The two columns look alike because both panels use the same labels. Read each row from right to left, from the directory to the purchase.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Check the result.&lt;/strong> Run the isolated purchase test with notifications disabled. Select Alder and compare all three values with the first record above. Switch to Birch and check that all three now match the second record. Clear &lt;strong>Supplier&lt;/strong> and check that all three are blank. If a selection returns no details, check the requester’s access, the stored ID and the filter before using the values in a message.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/list-switch-example.gif">
 &lt;img src="https://docs.kianda.com/images/list-switch-example-still.png" alt="Alder gives SUP-001, Birch gives SUP-002 and clearing Supplier clears the code after the reset rule runs." style="max-width:100%;height:auto">
@@ -617,6 +674,8 @@
 &lt;li>In &lt;strong>Placeholder&lt;/strong>, enter &lt;code>Conference microphones&lt;/code>. For a longer instruction, enter &lt;code>Name the item without the price or quantity.&lt;/code> in &lt;strong>Help text&lt;/strong>. The user can open the help from the question mark beside the title.&lt;/li>
 &lt;li>Click &lt;strong>OK&lt;/strong>. In &lt;strong>Field properties&lt;/strong>, select &lt;strong>Required&lt;/strong> if every purchase must have an item.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/text-purchase-item.jpg" alt="Single line of text with Max length set to 40, Control type set to Text and Conference microphones in Placeholder.">&lt;/p>
+&lt;p>&lt;em>Enter the example in &lt;strong>Placeholder&lt;/strong>. Use &lt;strong>Max length&lt;/strong> to limit the answer the requester types.&lt;/em>&lt;/p>
 &lt;h3 id="check-the-hint-and-the-character-limit">Check the hint and the character limit&lt;/h3>
 &lt;p>In an isolated test process, choose &lt;strong>Run&lt;/strong>. The placeholder is an example. The field is still empty until someone enters a value or the process supplies one.&lt;/p>
 &lt;picture>
@@ -866,9 +925,9 @@
 &lt;p>&lt;em>This example offers all three categories. For one named reviewer, keep only Users enabled.&lt;/em>&lt;/p>
 &lt;p>If a person is missing, check the selected category and their group membership before changing access. If the person is selected but cannot open the request, check &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">form owners&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">Process security&lt;/a>.&lt;/p>
 &lt;h3 id="allow-up-to-two-reviewers">Allow up to two reviewers&lt;/h3>
-&lt;p>Change &lt;strong>Selection mode&lt;/strong> to &lt;strong>Multiple&lt;/strong>. Enter &lt;code>2&lt;/code> under &lt;strong>Max users to select&lt;/strong>. A maximum of two still allows one reviewer. If your policy requires exactly two, test the one-person case before relying on the field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-picker-multiple.jpg" alt="Choosing Multiple reveals Max users to select below the selection mode.">&lt;/p>
-&lt;p>&lt;em>Enter the limit in the box below Multiple.&lt;/em>&lt;/p>
+&lt;p>Keep &lt;strong>Reviewer&lt;/strong> set to &lt;strong>Single&lt;/strong> for the lookup example below. To try the two-person option, add a separate User picker called &lt;strong>Reviewers&lt;/strong> with the same group restriction and &lt;strong>Users&lt;/strong> as the only selection option. Set &lt;strong>Selection mode&lt;/strong> to &lt;strong>Multiple&lt;/strong>, enter &lt;code>2&lt;/code> under &lt;strong>Max users to select&lt;/strong> and click &lt;strong>OK&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/picker-two-reviewers.jpg" alt="Selection mode set to Multiple and Max users to select set to 2.">&lt;/p>
+&lt;p>&lt;em>Two is the maximum. One reviewer still fits the limit. If your policy requires exactly two, test the one-person case before relying on the field.&lt;/em>&lt;/p>
 &lt;p>Select two people, try to add a third, then remove one and choose a replacement. Check the names that remain in the field.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/picker-limit-example.gif">
