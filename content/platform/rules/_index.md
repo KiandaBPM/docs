@@ -5,102 +5,109 @@ typora-root-url: ..\..\..\..\static
 description: "Introduction to business rules"
 ---
 
-Business rules are what makes Kianda forms come alive. They represent the actual actions users intend to perform when they interact with form components. There are 60 rules you can apply to forms, see [Rules list](#rules-list).
-
-There are two key principles to consider when working with forms:
-
-1. [Rule design](#rule-design) - you can decide what type of rule you are going to apply and where, as a rule can be applied at field/control level, form level and process level. For the latter the rule will execute 'onload' that is when the process instance is initiated. 
-
-2. [Rule order](#rule-order) - if there are several rules attached to an item like a button, then the order of execution is important and can be modified to suit your needs.
-
-These principles are explained in more in the next section on [How to get started](#how-to-get-started).
-
-   
+A rule tells Kianda what to do when something happens. On a purchase request, choosing a supplier can fill in payment terms. Clicking **Submit** can check the total and send the request to the right approver. Start with the event, then choose an action from the [rules list](#rules-list).
 
 ## How to get started
 
-If you have the role **Administrator** or **Design business process**, go to **Administration** > **Designer** and click on a process or create a new process, the predefined rules are found in the left-hand pane under **Add a rule**.
+With **Administrator** or **Design business process** access, open a test process in **Administration** > **Designer**. Save any new forms and fields before you refer to them in a rule.
 
-![Rules](/images/rulesgeneral.png) 
+Try showing a panel only when a buyer selects a supplier. You need a **Supplier** list with two test choices and a **Supplier details** panel. Add a text box for **Payment terms** inside the panel. Turn off **Visible** on the panel so it starts hidden. Save the design. Keep the list outside the panel so the buyer can always change the selection.
 
-There are 10 categories of rules:
+1. Select **Supplier** on the canvas. Look for the pen icon ![Pen button](/images/penicon.png) on the list.
+2. In the left-hand pane, choose **Add a rule** > **Workflow** > [Hide or disable](/platform/rules/workflow/hide-or-disable/).
+3. Give the rule the **Title** `Show supplier details when selected`. Under **Edit conditions**, choose **Add a conditions group** and set **Supplier** to **Not blank**.
+4. Choose **Show** for **Supplier details**. Use **Add otherwise action** to **Hide** the same panel when the selection is empty.
+5. Click **OK** and save the design. In a test workspace, select a supplier and then clear the selection. The panel should appear and then disappear. If the list disappears too, move it outside the panel.
 
-1. **Workflow** - rules that represent the actions a user intends to perform when they interact with form components. These rules enable you to execute actions that can change the flow of information within a process. There are 7 workflow rules, see [Workflow](/platform/rules/workflow/) for more information.
-2. **Communications** - rules associated with user communication for example sending an email, meeting request or triggering a user alert. There are 4 communication rules, see [Communications](/platform/rules/communications/) for more information. 
-3. **Data** - rules associated with database operations such as Create, Read, Update and Delete (CRUD) allowing these actions to occur on configured data sources. There are 5 data rules, see [Data](/platform/rules/data/) for more information.
-4. **Users** - rules associated with user properties, allowing user lookup based on a user attribute or retrieve a user property. There are 4 user rules, see [Users](/platform/rules/users/) for more information. 
-5. **File management** - rules concerned with generating documents such as Word, Excel or converting to PDF. There are 7 file management rules, see [File Management](/platform/rules/files/) for more information. 
-6. **Tables** - rules associated with table operations such as sorting, copying table rows to another table, adding and removing table rows. There are 12 table rules, see [Tables](/platform/rules/tables/) for more information. 
-7. **Dates** - date rules to calculate time and format dates with advanced filter options like omitting weekends or special dates. There are 4 date rules, see [Dates](/platform/rules/dates/) for more information. 
-8. **Form actions** - rules linked to actions that are part of forms, for example submit, close or save. There are 6 form rules, see [Form actions](/platform/rules/form-actions/) for more information. 
-9. **SharePoint** - SharePoint associated rules such as adding, finding or removing users, defining permissions and check-in/checkout of an item. There are 10 SharePoint rules, see [SharePoint](/platform/rules/sharepoint/) for more information. 
-10. **Kianda AI** - there is 1 Kianda AI rule related to text analysis, see [Kianda AI](/platform/rules/kianda-ai/) for more information. 
+![The ten categories under Add a rule in Designer, with Workflow at the top](/images/rule-guide-categories.jpg)
 
-
+*Select the field first, then open a category under Add a rule.*
 
 ## Rule design
 
-You can apply rules at button, field, and form level. At form level, rule(s) execute 'on load', that is when a process instance is initiated or kicked off for example as a result of a user creating a new instance from a [dashboard](/platform/pages/), or automated through a [scheduled task](/platform/administration/scheduledtasks/), then the rules are triggered into action when the form(s) within that process becomes the active form(s). 
-
-To get started with rule design:
-
-1. Click on an existing process or create a new process by going to **Administration** in the left-hand side menu and then click on **Designer**.
-
-2. For existing processes and forms, decide which **process**, **form** or **field** you will apply the rule to by clicking on that item so that it is in **edit mode** so you can see the Pen button,  **Pen** button ![Pen button](/images/penicon.png) for example a form Training Approval or Submit button. For new processes, add in forms and fields and select an element to add a rule to.
-
-   ![Edit mode for forms and fields](/images/formvsbutton.png) 
-
-3. Click on **Add a rule** in the left-hand pane and click on a category of choice, such as **Communications** and then a rule, for example **User alert**.
-
-   ![Rule design example](/images/rule-design-example.jpg)
-
-4. When you have chosen your rule, an **Edit rule** dialog box opens allowing you to configure the rule to execute a particular action, which can be according to [conditions](/platform/rules/general/add-conditions/) if you wish.
-
-The links at the end of this page will bring you to the different rule categories and from there you can navigate to rule pages to learn what each parameter is in the **Edit rule** dialog box for each rule. The next section highlights where rules can be applied.
-
 ### Where to apply rules
-As introduced in the section above, rules can be added at **process**, **form** and **control/field** level, and are typically used as follows, bearing in mind that [Conditions](/platform/rules/general/add-conditions/) can be applied to rules to control how the rules are executed:
 
-- A rule applied at **process level** executes 'onload' meaning that when a new process instance is initiated, the rule will automatically execute, for example when someone opens a form, a 'Send email' rule could be used to send an email to someone notifying them that a form has been opened.
+Choose the item that starts the action. In the example above, **Supplier** starts the action and **Supplier details** is the target.
 
-- A rule applied at **form level** executes when the form is submitted. 
+| Select in Designer | When the rule runs | Example |
+| --- | --- | --- |
+| Process · **On load rules** | When the process instance loads | Set the initial visibility of a panel on an existing request. |
+| Form · **Form submit rules** | When the form is submitted | Set a field when the buyer submits the form. |
+| Field · **Rules** | When its value changes, including changes made by another rule | Refresh payment terms when **Supplier** changes. |
+| Button · **Rules** | When someone clicks the button | Check the total before sending a request for approval. |
 
-- A rule applied at **control level** executes when the chosen field is clicked on, or involved in user or system interaction.
-
-  As with all rules, [Conditions](/platform/rules/general/add-conditions/) within the rule determine how the rule is triggered, for example a rule applied to a control like a date field, may be executed only if a certain value is input into another field within a form.
+A [condition](/platform/rules/general/conditions/) determines whether to carry out an action at that point. Adding a condition on **Supplier** to a button rule still requires a button click. To respond as soon as the buyer chooses a supplier, attach the rule to **Supplier**.
 
 #### Edit rule dialog box
 
-Whenever a rule is added, the **Edit rule dialog box** will remind you where and at what level the rule is being applied, for example in the image below a **Send email** rule is being added to a button/control called **Submit**.
+Open a rule in the right-hand pane. Read the heading to check where it is attached and which action it uses. **Title** is the name you give it in the list.
 
-![Where a rule is applied notice in an Edit rule dialog box](/images/rule-applied-dialog-box.jpg)
+![Edit rule attached to Supplier (field) shows Find items with the title Load selected supplier](/images/rule-guide-heading.jpg)
 
-**Note:** Make sure that you save the process after adding forms and/or controls and before adding rules so that the names of the processes, forms or controls are committed to the Kianda database. Then the dialog box above can then retrieve the name(s) for use as shown above.
+*Here the field is Supplier, the rule type is Find items and the title is Load selected supplier.*
 
-
+If you see **Form submit rules** when you expected the button's rules, select the button itself. Check each rule's **Edit conditions** and action before changing the order.
 
 ## Rule order
 
-If there is more than one rule for an item like a field or process, then the order of execution must be considered. 
+For a **Submit** button with **Perform validation** enabled, Kianda works through three queues.
 
-For example for a **Submit** button on a form, you may want a **Send email rule** to be executed first before any other rule is executed, that is an automated email will be sent before anything else. To ensure this happens, click on the **Submit** button to make sure you are in **Edit** mode, and under **Rules** in the right-hand pane,  drag the **Send email** rule to the top of the list by clicking on the rule and dragging it to the top of the list of rules.
+1. **Validation** runs first. If a [Validate input](/platform/rules/form-actions/validate-input/) condition matches, Kianda shows the error and stops. No ordinary rules run and the request stays open without saving.
+2. **Rules** run after validation passes. Put actions that provide a value before actions that use it.
+3. **Saving and closing** happen last when those actions are configured.
 
-<img src="/images/ruleorder.png" alt="Rule order" style="zoom:70%;" />
+![A non-positive total stops submission. If all checks pass, the button assigns an approver, submits, saves and closes.](/images/rule-guide-order.svg)
 
+*Example of a Submit button that checks the purchase total before assigning an approver.*
 
+To change the order on one item, select it and drag the rules in the right-hand **Rules** list. For example, [clear the supplier fields before a lookup](/platform/rules/data/#load-details-for-one-supplier). Moving **Send email** to the top still leaves validation first.
 
-Go to [Multiple rules](/platform/rules/general/multiple-rules/) to read more about using multiple rules on a field or other item.
-
-
+> **Warning.** Kianda runs rules in a cascade. A rule that changes a field also triggers the rules on that field. Kianda does not currently prevent infinite loops. Before testing, follow each field change in Designer. If **Qty** sets **Line total**, remove any action that continually changes **Qty** in response. A loop can make the browser unresponsive.
 
 ## Rules list
 
-A full list of rules is available in the table below.
+Use your browser's Find command to search for a rule by name. The 61 actions below follow the **Add a rule** menu. Select one of the ten categories for an overview or a rule for its settings.
 
-![Rules list](/images/rules-list.jpg)
+**[Workflow](/platform/rules/workflow/)**
 
+[Hide or disable](/platform/rules/workflow/hide-or-disable/) · [Make required](/platform/rules/workflow/make-required/) · [Go to form](/platform/rules/workflow/go-to-form/) · [Assign form](/platform/rules/workflow/assign-form/) · [Process security](/platform/rules/workflow/process-security/) · [Start a process](/platform/rules/workflow/start-a-process/) · [Schedule a rule](/platform/rules/workflow/schedule-a-rule/)
 
+**[Communications](/platform/rules/communications/)**
+
+[Send email](/platform/rules/communications/send-email/) · [Meeting request](/platform/rules/communications/meeting-request/) · [Anonymous form link](/platform/rules/communications/anonymous-form-link/) · [User alert](/platform/rules/communications/user-alert/)
+
+**[Data](/platform/rules/data/)**
+
+[Set form field](/platform/rules/data/set-form-field/) · [Set subform field](/platform/rules/data/#set-subform-field) · [Find items](/platform/rules/data/find-items/) · [Create item](/platform/rules/data/create-item/) · [Update item](/platform/rules/data/update-item/) · [Delete item](/platform/rules/data/delete-item/)
+
+**[Users](/platform/rules/users/)**
+
+[Get user property](/platform/rules/users/get-user-property/) · [Lookup user by property](/platform/rules/users/lookup-user-by-property/) · [Invite partner](/platform/rules/users/invite-partner/) · [Update user property](/platform/rules/users/update-user-property/)
+
+**[File management](/platform/rules/files/)**
+
+[Copy file](/platform/rules/files/copy-file/) · [Convert to PDF](/platform/rules/files/convert-to-pdf/) · [Generate word document](/platform/rules/files/generate-word-document/) · [Generate excel workbook](/platform/rules/files/generate-excel-document/) · [Set existing file](/platform/rules/files/set-file-field/) · [Merge PDF](/platform/rules/files/merge-pdf/) · [Create a file anonymous link](/platform/rules/files/create-a-file-anonymous/)
+
+**[Tables](/platform/rules/tables/)**
+
+[Loop table](/platform/rules/tables/loop-table/) · [Add table row](/platform/rules/tables/add-table-row/) · [Remove table row](/platform/rules/tables/remove-table-row/) · [Import CSV](/platform/rules/tables/import-csv/) · [Export CSV](/platform/rules/tables/export-csv/) · [Copy table rows](/platform/rules/tables/copy-table-rows/) · [Clear table rows](/platform/rules/tables/clear-table-rows/) · [Lookup value from table](/platform/rules/tables/lookup-value-from-table/) · [Update table values](/platform/rules/tables/update-table-values/) · [Sort table](/platform/rules/tables/sort-table/) · [Aggregate table](/platform/rules/tables/aggregate-table/) · [Hide / Show column](/platform/rules/tables/hide-show-column/)
+
+**[Dates](/platform/rules/dates/)**
+
+[Add time to date](/platform/rules/dates/add-time-to-date/) · [Calculate time](/platform/rules/dates/calculate-time/) · [Compare dates](/platform/rules/dates/compare-dates/) · [Format date](/platform/rules/dates/format-date/)
+
+**[Form actions](/platform/rules/form-actions/)**
+
+[Validate input](/platform/rules/form-actions/validate-input/) · [Field display mode](/platform/rules/form-actions/field-display-mode/) · [Submit form](/platform/rules/form-actions/submit-form/) · [Save form](/platform/rules/form-actions/save-form/) · [Close form](/platform/rules/form-actions/close-form/) · [Delete form](/platform/rules/form-actions/delete-form/)
+
+**[SharePoint](/platform/rules/sharepoint/)**
+
+[Create a list](/platform/rules/sharepoint/create-a-list/) · [Create a site](/platform/rules/sharepoint/create-a-site/) · [Create a group](/platform/rules/sharepoint/create-a-group/) · [Find a user](/platform/rules/sharepoint/find-a-user/) · [Add a user to a group](/platform/rules/sharepoint/add-a-user-to-a-group/) · [Remove a user from a group](/platform/rules/sharepoint/remove-a-user-from-a-group/) · [Reset an item permissions](/platform/rules/sharepoint/reset-an-item-permissions/) · [Check in / out an item](/platform/rules/sharepoint/check-in-out-an-item/) · [Get attachments](/platform/rules/sharepoint/get-attachments/) · [Create anonymous link](/platform/rules/sharepoint/create-anonymous-link/)
+
+**[Kianda AI](/platform/rules/kianda-ai/)**
+
+[Text analysis](/platform/rules/kianda-ai/text-analysis/)
 
 ### What's next  ![Idea icon](/images/18.png)
 
-We have briefly introduced the concept of **Rules**. To read more about rules including each category of rules, click on the links below:
+Use [Conditions](/platform/rules/general/conditions/) to decide when to run an action, [Mappings](/platform/rules/general/mappings/) to choose where values go and [Multiple rules](/platform/rules/general/multiple-rules/) to check the sequence.

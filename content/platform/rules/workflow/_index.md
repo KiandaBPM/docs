@@ -4,58 +4,69 @@ weight: 1
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**Workflow** rules is one category of [rules](/platform/rules/) that relates to user interactions with form components. Using Workflow rules will allow you to change the flow of information within a process. For example in a simple Training Process that is made up of three forms by default, the **first form** in a process is the **current form**. 
-
-   ![Three form process example](/images/3-form-example.jpg)
-
-In the example above, the workflow for this process would be completion of the forms in this order: **Training Request** > **Training Approval** > **Training Attendance**, however using Workflow rules, you could use **Go to form** to force the **Training Attendance** form to be the current form after the Training Request form has been completed. 
-
-You could also use the **Assign form** rule to assign editing rights to particular users so they can edit forms. See more about Go to form and Assign form below.
-
-Using rules in this way changes the flow of the process, and additional levels of security and user interaction can be added using **Process security** and **Hide or disable** see below.
-
-
+A purchase request needs approval. **Assign form** decides who owns the approval. **Go to form** can send the request back for changes. **Process security** controls who can open the record. Choose the rule that matches the decision you need to make.
 
 ## Getting started with Workflow rules
 
-If you have the role **Administrator** or **Design business process**, go to **Administration** in the left-hand side menu and then **Designer** and click on an existing process or create a new process. Then decide on a form or field to add the rule to by clicking on that item and click on **Add a rule**. 
+With **Administrator** or **Design business process** access, open a test process in **Administration** > **Designer**. Select the field or button that should start the action, then choose **Add a rule** > **Workflow**. Check [where to apply rules](/platform/rules/#where-to-apply-rules) when the action should happen on load or submission.
 
-The **Workflow** rules are found in the left-hand pane when you click on **Workflow**.
+![Workflow menu showing Hide or disable, Make required, Go to form, Assign form, Process security, Start a process and Schedule a rule](/images/rule-guide-workflow.jpg)
 
-![Workflow rules](/images/workflow-rules.jpg)
+*The seven Workflow rules in Designer.*
 
-There are seven types of **Workflow** rules as follows:
+The examples use a **Purchase request** form followed by **Purchase approval**. The requester chooses a **Supplier** and enters an **Estimated cost (EUR)**. The approver can accept the request or ask for changes.
 
-1. ### Hide or disable 
+### Hide or disable
 
-   This rule is used to hide, disable, **show or enable one or more fields, one or more sections or entire forms**. This rule has special meaning in terms of workflow allowing the application to direct user action and flow by hiding or showing entire sections of the application.
+Use [Hide or disable](/platform/rules/workflow/hide-or-disable/) to show, hide, enable or disable a field, panel or form. On **Supplier**, show **Supplier details** when the selection is **Not blank** and hide the panel otherwise. Keep the list outside that panel. To restrict access to the record, check [Process security](#process-security).
 
-2. ### Make required
+### Make required
 
-   Use this rule to make individual **fields required or entire forms**. Unlike the field property 'Required', this rule will dynamically allocate a mandatory status on chosen forms or fields, that users must complete and submit.
+Use [Make required](/platform/rules/workflow/make-required/) when the requirement changes. On **Estimated cost (EUR)**, make **Supplier** **Required** when the cost is **Greater or equal** to `1000`. Under **Add otherwise action**, set **Supplier** to **Not Required**. Lower the cost again and check that the requirement clears.
 
-3. ### Go to form 
+### Go to form
 
-   **Go to form** rule **navigates** the user from the current form to the destination form. This rule could also set the destination form's display mode.
+Use [Go to form](/platform/rules/workflow/go-to-form/) to take the user to another form in the same record.
 
-4. ### Assign form 
+- For a **View request** button, select **Purchase request** and set **Set as current form** to **No**. The approval stays current. Leave the record open so the approver can read the request.
+- To return a request when **Decision** **Equals** **Changes requested**, choose **Yes**. Put **Go to form** after **Submit form** and before **Save form** on the approval button. Check that the requester can reopen and edit **Purchase request**.
 
-   This rule **enables dynamic form ownership** and form security assignment of a form owner by assigning a user or a group to a form. You could also choose to override or append the form owner. By default only form owners can see the form in edit 
+### Assign form
 
-5. ### Process security 
+Use [Assign form](/platform/rules/workflow/assign-form/) to choose the next owner. Prepare two test groups, **Procurement approver** and **Finance approver**. On the **Submit** button of **Purchase request**, add two assignments before **Submit form**.
 
-   This rule **defines the security of the entire process instance** (record). Using this rule, you could add any user or group with the right permissions to view/update any instances.
+| Estimated cost (EUR) | Owner of Purchase approval |
+| --- | --- |
+| **Less than** `1000` | Procurement approver |
+| **Greater or equal** `1000` | Finance approver |
 
-6. ### Start a (sub) process
+In each rule, choose **Purchase approval** under **Select form**. Set **Assign to** to **Any user**, switch **Users** to **Groups** and choose only the matching group. Under **Existing user(s)** choose **Override** to replace the previous owners. **Append** keeps the existing owners and adds the selection.
 
-   **Start a process** rule helps you **create a new instance of the same process or a different process**. You could also map the inputs from the current instance to a new instance.
+![Purchase approval assigned to the Finance approver group using Any user and Override](/images/rule-guide-finance.jpg)
 
-7. ### Schedule a rule 
+*The Finance rule includes exactly €1,000. Check that only Finance approver is selected in this rule.*
 
-   This rule helps you **schedule a rule/rules to be triggered** one time, with a recurring schedule or immediately. For example, this rule could be used to schedule a daily reminder email to a user if the task is not complete.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/rule-guide-route.gif">
+  <img src="/images/rule-guide-route-still.png" alt="At €999.99 Procurement owns the approval. On resubmission at €1,000 Finance takes over. At €980 Procurement takes over again." style="max-width:100%;height:auto">
+</picture>
 
+*Illustrated example. Each time the requester resubmits after a change, Override replaces the previous group.* [Replay the GIF](/images/rule-guide-route.gif) · [View the still](/images/rule-guide-route-still.png)
 
+Save the design. In a test workspace, use a supplier and positive totals so validation can pass. Check **Assign to** in the process list for €999.99 and €1,000. Return the €1,000 request for changes, revise it to €980 and resubmit. Only **Procurement approver** should own the approval. If both groups remain, check **Override** and the selected groups on both rules.
+
+### Process security
+
+Use [Process security](/platform/rules/workflow/process-security/) to change access to this instance. If an approver owns the form but cannot open the record, check the security users for the instance. Test with an approver account and an account outside the intended group. Check access to the record separately from the ability to edit the current form.
+
+### Start a (sub) process
+
+Use [Start a process](/platform/rules/workflow/start-a-process/) to work with the same process design or another one. To read an existing supplier's payment terms, set **Lookup existing process?** to **Yes**, identify the supplier by **Process ID** and map the result back. Choose **No** to create a new supplier. Use a deliberate action for creation so changing a selection does not create duplicates.
+
+### Schedule a rule
+
+Use [Schedule a rule](/platform/rules/workflow/schedule-a-rule/) for a one-time, recurring or immediate action. For an approval reminder, choose the email rule as the target and set a stop condition for completed requests. Selecting the whole button can run other actions on it, including the scheduling rule itself. Check the target before testing and use a test mailbox.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-We have briefly introduced each of the six types of **Workflow rules**. Now let's look at each of these types of rules in more detail:
+Use [Form actions](/platform/rules/form-actions/) to complete and save a stage. See [Multiple rules](/platform/rules/general/multiple-rules/) to check how validation, assignment and saving fit together.

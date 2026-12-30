@@ -4,41 +4,72 @@ weight: 3
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**Data** rules is the category of rules that enables the flow of data between data connectors and form elements, for example reading or writing data from a database table or performing data manipulation. 
+A buyer selects a supplier and sees its payment terms. Use **Find items** to read the terms into the purchase request. If the buyer needs to change the supplier's terms in the directory, that is a separate **Update item** action.
 
-![Data rules](/images/data-rules-all.jpg)
+![Find items copies terms from the directory into the request. Update item can write terms from the request back to the directory.](/images/rule-guide-direction.svg)
 
-Take an example of one of the rules in the Data rules category, the **Find items** rule. This rule can be used to extract data from a data source and use this information in a Kianda form. Take an example of an Employee Onboarding or New hire process, where a user chooses a country for a 'Country' field from a drop-down list.
-
-![Drop-down list Find items example](/images/find-items-example.jpg)
-
-The drop-down list is populated using a SharePoint list in this example, and the 'Country' field in turn uses a **Find item** rule to populate the table below it in the form.
-
-![Find items rule populating a table](/images/find-items-populate.jpg)
-
-The section below introduces each of the Data rules.
-
-
+*The arrow points to the destination of the mapped value.*
 
 ## Getting started with Data rules
 
-If you go to **Administration** > **Designer** and click on a process or create a new process, then click on **Add a rule** the **Data** rules are found in the left-hand pane when you click on **Data**.
+Open a test process in **Administration** > **Designer** with **Administrator** or **Design business process** access. Select the field, button, form or process that should trigger the action. Choose **Add a rule** > **Data**.
 
-There are five types of **Data** rules as follows:
+| What do you want to do? | Choose |
+| --- | --- |
+| Clear a field, copy a value or calculate one with an [expression](/platform/rules/general/expression-builder/) | [Set form field](/platform/rules/data/set-form-field/) |
+| Select a subform as the target | [Set subform field](#set-subform-field) |
+| Read one record into fields or many records into a table | [Find items](/platform/rules/data/find-items/) |
+| Add a record to a connected source | [Create item](/platform/rules/data/create-item/) |
+| Change mapped values on an existing record | [Update item](/platform/rules/data/update-item/) |
+| Remove an item from a connected source | [Delete item](/platform/rules/data/delete-item/) |
 
-- **Create item** - The create item rule is used to create an item on your data connection. This is a straightforward rule which allows you to connect to your data source and map inputs. You can also map a data source field or text back to Kianda on success or store an error message on failure.
+![Data menu with Set form field and Set subform field above Find items, Create item, Update item and Delete item](/images/rule-guide-data.jpg)
 
-- **Delete item** - To delete an item from your data connection, you could use a data source filter and map data source field or text from a data connection to Kianda form field.
+*The first two actions have similar names. Check which field you want to set.*
 
-- **Update item** -  This rule works in the same way as the Delete item rule. At any point, if you would like to update any item on your data connection, use this rule. To find an item to update, you could use a data source filter and map the input fields or text.
+### Load details for one supplier
 
-- **Find items** - Use this rule together with a datasource to perform a query and return data for use with the form. To find an item, you could use a data source filter which acts as a conditional bridge between Kianda and data-connections. If the condition is true, you could map the data source field or text to the Kianda form field.
+Use a **Supplier** list that displays the supplier name and stores the directory record's **Process ID**. The account running the lookup needs read access to **Supplier Directory**. Add three text boxes to the request for **Supplier code**, **Payment terms** and **Contact email**. Save the design before adding rules.
 
-- **Set form field** - This rule is used to update the value of fields in a form. The field value could be simple text or based on a custom expression with the ability to define JavaScript expressions. Use this rule to copy content between fields or to apply a custom expression to set the value of a given field. 
+1. Select **Supplier** and add **Data** > **Set form field**. Name it `Reset supplier details before lookup`. Under **Field value mapping**, select each text box on the left and leave its **Value or expression** empty. Leave the rule unconditional so it also runs when someone clears the list.
+2. On the same field, add **Data** > **Find items**. Name it `Load selected supplier`. Under **Edit conditions**, choose **Supplier** > **Not blank**.
+3. Choose **Supplier Directory** under **Select data source**. In **Data source filter**, match the directory's **Process ID** to the request's **Supplier** using **Equals**. Set **Map results to table** to **No**. This example uses **Max rows** of `1`.
+4. Under **Results mapping**, select each receiving **Form field** on the left and its matching **Data source field or text** on the right. Click **OK**. In **Rules** on **Supplier**, put the reset before the lookup, then save the design.
 
-  
+![Set form field maps Supplier code, Payment terms and Contact email to empty values](/images/rule-guide-reset.jpg)
+
+*The reset runs on every selection change. It leaves the Supplier list itself alone.*
+
+![Supplier Directory selected with Process ID Equals Supplier and Map results to table set to No](/images/rule-guide-filter.jpg)
+
+*The condition decides whether to search. The filter identifies the directory record.*
+
+![Results mapping copies Supplier code, Payment terms and Contact email from the directory on the right to the request on the left](/images/rule-guide-mapping.jpg)
+
+*Read each mapping from right to left. The two sides can have the same field names.*
+
+### Check a change and a missing result
+
+Select a test supplier with **30 days** payment terms. Switch to one with **14 days**, then clear the selection. Check that the terms change to **14 days** and then clear along with the code and email.
+
+**Find items** can return no matching record without clearing a previous value. If old details remain, check that the reset runs first and has no condition. If all three fields stay blank for a known supplier, check the stored ID, read access and the direction of each mapping. A blank result alone cannot tell you why the lookup failed.
+
+For several matches, try a list of cities in SharePoint. Filter by the selected **Country**, set **Map results to table** to **Yes** and map the city name to a table column. Selecting **Portugal** should return the matching cities. Set the row limit to accommodate the results.
+
+### Set subform field
+
+Choose **Add a rule** > **Data** > **Set subform field**. Under **Select a sub-form field**, choose the subform on your form. For a text box such as **Payment terms** on the request itself, use [Set form field](/platform/rules/data/set-form-field/) instead.
+
+![Set subform field dialog with the Select a sub-form field picker under Action](/images/rule-guide-subform.jpg)
+
+*Select the subform in the Action section.*
+
+### Before writing to a data source
+
+Check which operations the connection and account allow. For an update or deletion, first check the filter with **Find items** on test records. Match a unique ID and check the returned record before using that filter to write. A supplier name can match more than one record.
+
+For **Create item**, use **On success mapping** to keep an ID if the source returns one. Use **On error mapping** to capture an error. If a create fails, check whether a record exists before trying again.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-We have briefly introduced each of the five types of **Data rules**. Click on the links below to find out more about each rule in detail. 
-
+See [Mappings](/platform/rules/general/mappings/) for field pairs and [Multiple rules](/platform/rules/general/multiple-rules/) for a worked example with a missing supplier code.
