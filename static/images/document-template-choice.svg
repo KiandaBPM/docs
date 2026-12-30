@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title description">
+<title id="title">Choose a template and rule</title>
+<desc id="description">Use the Word add-in for a review report or the Excel add-in for a worksheet. Run the corresponding rule in Kianda.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="320" rx="20" fill="#F6F9FE" stroke="#D6E3F2" stroke-width="1.5"/>
+<text x="30" y="40" font-size="13" fill="#244CB5" font-weight="700" text-anchor="start" letter-spacing="1.25">CHOOSE YOUR TEMPLATE</text>
+<text x="30" y="77" font-size="26" fill="#122E50" font-weight="700" text-anchor="start" >What should the reader receive?</text>
+<g transform="translate(28 101) scale(1)">
+<rect x="0" y="0" width="664" height="89" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.3"/>
+<g transform="translate(39 44) scale(1)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#EAF1FF" stroke="#244CB5" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#244CB5" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#244CB5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#244CB5" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="78" y="36" font-size="21" fill="#153554" font-weight="700" text-anchor="start" >Purchase review</text>
+<text x="78" y="64" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >A formatted report</text>
+<path d="M292 45h33" stroke="#244CB5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(325 45) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#244CB5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="349" y="36" font-size="20" fill="#244CB5" font-weight="700" text-anchor="start" >Word add-in</text>
+<text x="349" y="64" font-size="17" fill="#153554" font-weight="500" text-anchor="start" >Generate Word document</text>
+<rect x="575" y="23" width="71" height="42" rx="7" fill="#EAF1FF" stroke="none" stroke-width="1"/>
+<text x="610" y="51" font-size="18" fill="#244CB5" font-weight="700" text-anchor="middle" >.docx</text>
+</g>
+<g transform="translate(28 201) scale(1)">
+<rect x="0" y="0" width="664" height="89" rx="12" fill="#FFFFFF" stroke="#C7D7EB" stroke-width="1.3"/>
+<g transform="translate(39 44) scale(1)">
+<rect x="-15" y="-18" width="28" height="35" rx="3" fill="#E2F7F1" stroke="#00786E" stroke-width="1.8"/>
+<rect x="-10" y="-13" width="28" height="35" rx="3" fill="#FFFFFF" stroke="#00786E" stroke-width="2"/>
+<path d="M-3 -5H11 M-3 1H11 M-3 7H5" stroke="#00786E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="17" r="8" fill="#00786E" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M9 17l3.5 3.5 6.5-7.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="78" y="36" font-size="21" fill="#153554" font-weight="700" text-anchor="start" >Purchase lines</text>
+<text x="78" y="64" font-size="17" fill="#425F7C" font-weight="500" text-anchor="start" >A worksheet with rows</text>
+<path d="M292 45h33" stroke="#00786E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(325 45) scale(1)">
+<path d="M-8 -7 L0 0 L-8 7" stroke="#00786E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="349" y="36" font-size="20" fill="#00786E" font-weight="700" text-anchor="start" >Excel add-in</text>
+<text x="349" y="64" font-size="17" fill="#153554" font-weight="500" text-anchor="start" >Generate excel workbook</text>
+<rect x="575" y="23" width="71" height="42" rx="7" fill="#E2F7F1" stroke="none" stroke-width="1"/>
+<text x="610" y="51" font-size="18" fill="#00786E" font-weight="700" text-anchor="middle" >.xlsx</text>
+</g>
+</g>
+</svg>

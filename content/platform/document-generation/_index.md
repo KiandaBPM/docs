@@ -4,53 +4,57 @@ weight: 9
 typora-root-url: ..\..\..\..\static
 ---
 
-**Document generation** refers to the use of Kianda Add-ins for Word, and also Excel, that you can use to **generate reports** within Kianda processes and **populate** the reports with **data captured** within each process instance. This could be useful, for example, for inspection reports where a report template can be used to show the information the engineer input to a **Kianda form** during his inspection. Each time an inspection is performed, a report is generated based on a Word template and the report shows the relevant information that was captured during that particular inspection.
+Use **document generation** to turn a Kianda record into a report or workbook. You design the template in Word or Excel. A rule in Kianda fills a copy with values from the record that runs the rule.
 
-*Microsoft Word template with Kianda form fields*
+For example, the person approving a purchase may want a short review to sign off, while the buyer needs a worksheet with one row per item. Both can use data from the same **Purchase request** form.
 
-![MS Word template containing Kianda form fields](/images/word-template.jpg)
+![Use the Word add-in and Generate Word document for a report, or the Excel add-in and Generate excel workbook for line items.](/images/document-template-choice.svg)
 
-In the example above, a report will generate data pulled from a Kianda process instance (record) that contains the date, company and location data within an ‘Inspection Form’ and a ‘Request Form’. To create this kind of template, you can use a **Kianda Add-in** in Word to link your document to your Kianda process.
+*Choose the format of the finished copy before you build the template.*
+
+| I need to… | Prepare the template | Configure the process |
+| --- | --- | --- |
+| Share a formatted review | [Word document add-in](/platform/document-generation/word-document-add-in/) | [Generate Word document](/platform/rules/files/generate-word-document/) |
+| Analyse line items | [Excel workbook add-in](/platform/document-generation/excel-workbook-add-in/) | [Generate excel workbook](/platform/rules/files/generate-excel-document/) |
+
+If you already have the files, you can [convert a supported file to PDF](/platform/rules/files/convert-to-pdf/) or [combine PDFs into a review pack](/platform/rules/files/merge-pdf/).
 
 ## Installing Kianda Add-in to Word or Excel
 
-The example below steps through how to install the Kianda Add-in for Word, however the same steps apply to get started with the Kianda Add-in for Excel.
+You need a Kianda subscription, access to the process you want to use and permission to use Office add-ins. Install the [Kianda add-in](https://marketplace.microsoft.com/en-us/product/wa104381285?tab=overview) in the application where you will create the template.
 
-1. Create a template outline in Microsoft Word.
+1. Open a blank document in Word or a blank workbook in Excel. Select **Home > Add-ins** or **File > Get Add-ins**, depending on your version. Some ribbons show **Insert > Get Add-ins**.
+2. Check **My Add-ins** first. If Kianda is missing, choose **More Add-ins**, open the **Store** if needed and search for **Kianda**.
+3. Choose **Add** and review the prompt. Select **Continue** if prompted and your organisation allows the installation.
+4. On **Home**, select **Show Kianda Taskpane**. Sign in to Kianda, choose the subscription that contains your process and select **Continue**.
 
-2. Click on the **Insert** tab > **Get Add-ins**
+![Show Kianda Taskpane at the right of the Home ribbon in Word.](/images/word-kianda-add-in-button.jpg)
 
-   ![Get add-ins](/images/word-get-add-in.jpg)
+*Word shows the task pane button on Home. The [Excel walkthrough](/platform/document-generation/excel-workbook-add-in/) shows the equivalent button in Excel.*
 
-3. Search for **Kianda**.
-
-4. Click on **Add**, then **Continue** and click on the **Home** tab. The **Show Kianda Taskpane** should be added to your ribbon.
-
-5. On the right-hand side of the Home tab, click on the **Kianda Add-in**.
-
-   ![Kianda button in word](/images/word-kianda-add-in-button.jpg)
-
-6. In the Kianda pane log in using your Kianda **username** and **password**.
-
-   ![Kianda add-in login](/images/kianda-add-in-login.jpg)
-
-7. From the drop-down list under **Login to Kianda**, select your Kianda subscription and press **Continue**. Note that all of your subscriptions will be available in the drop-down. Make sure to select the correct one when creating you template.
-
-   ![Kianda add-in subscription selection](/images/kianda-add-in-select.jpg)
+**Cannot find Kianda?** Check [Microsoft’s add-in instructions](https://support.microsoft.com/en-gb/office/add-ins/view-manage-and-install-add-ins-for-excel-powerpoint-and-word) for your version. If the Store is unavailable, ask your Microsoft 365 administrator how your organisation provides add-ins. If the pane opens but your process is missing, check the selected subscription and your access to that process.
 
 ## Before you begin using the Kianda add-in for Word or Excel
 
-When you want to use Kianda add-in for both a Word or Excel template, you need to have created a process with one or more forms. The forms need to have different types of fields within them, for example a text box field or a table field. Those fields are used to create **smart tags** using the Kianda add-in within a Word or Excel template. Smart tags are created when a field is selected from a process using the Kianda add-in task pane, and then inserted into the document. See the image below for a presentation of a smart tag in Excel:
+Choose a test process with a form and at least one populated field. You will need a designer who can add a rule to the process and two [File fields](/platform/controls/input/file-upload/) to hold the template and the generated copy.
 
-![Smart tag explanation](/images/excel-add-in-smart-tag.jpg)
+<span id="heading"></span>
 
-Before you get started, you also need to have the outline of a template ready so that you can import data from your process by using the smart tags. For each instance of a process the smart tags will pull values from that a specific process instance, but the outline of the template will stay the same. For example, if you create a Health & Safety checklist process, the outline of the checklist is always the same but the values may differ for each time the checklist is filled out. A template outline represents the generic outline of what data will be needed in the final generated document, for example, you need the date, the company, location and relevant checks that need to be performed. See image below for an example of a template outline:
+### Plan a template outline
 
-###### 
+Type the fixed parts of the document, such as a heading, the label **Supplier code** and column headings. Leave a space or cell beside each label for the value that changes.
 
-![Template outline](/images/doc-gen-template-outline.jpg)
+Use the process link button in the Kianda pane to choose a process. Expand the form, position the cursor or select a cell, choose the field and select **Insert**. The add-in creates a **smart tag** that connects that position to the field. Typing a label or copying bracketed text does not make that connection.
 
-We have briefly introduced the concept of document generation in Kianda. Now let’s look at the following areas in more detail:
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/template-value-example.gif">
+  <img src="/images/template-value-example-still.png" alt="The Supplier code smart tag in the Excel template becomes SUP-002 in the copy generated for this request." style="max-width:100%;height:auto">
+</picture>
+
+*Illustration of one field in the template, the record and the finished workbook.* [Replay the GIF](/images/template-value-example.gif) · [View the still](/images/template-value-example-still.png)
+
+Save the template, then use the corresponding rule above to generate a copy from your test record. Open the **destination** file and compare the value with the form. If the tag is still visible, check which file you opened and how the tag was inserted.
 
 ### What’s next ![Idea icon](/images/18.png)
 
+Try [building a workbook with repeating purchase lines](/platform/document-generation/excel-workbook-add-in/#using-the-kianda-add-in-for-excel), or [create a purchase review in Word](/platform/document-generation/word-document-add-in/).

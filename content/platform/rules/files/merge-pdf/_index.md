@@ -6,68 +6,92 @@ weight: 6
 
 ## Introduction
 
-The **Merge PDF** rule allows you to **combine** two or more `.pdf` files together. It is also possible to **combine** image files to the PDF file, for example `.png` or `jpg`. This rule can be useful when creating one large PDF document from smaller files. The generated file name will be the same as the first file used to merge, see image below for an example:
+Use **Merge PDF** to combine two or more files into one PDF. This exercise joins a purchase review and a supplier quote. You will know it worked when **Review pack** contains a two-page PDF with **A** on the first page and **B** on the second.
 
-![Generated PDF file name](/images/merge-pdf-name.jpg)
+![The Review document and Supplier quote fields hold practice PDFs marked A and B. The Review pack should contain both pages in that order.](/images/merge-review-pack.svg)
 
-## When to use 
-Use this rule when your process requires you to merge **dynamically** two or more PDF files. For example **automatically** merge expense receipts submitted by users into a single PDF files containing all images or PDF receipts.
+*Use one file in each source field and a separate field for the result.*
 
-You can add this rule:
+## When to use
 
-- [x] to a field
-- [x] to a form
-- [x] to a process (the rule will run on load)
+Use this rule to assemble a review pack or to add receipt images to a PDF. For a mixture of PDFs and images, put a **PDF first**, followed by the images (`.png` or `.jpg`).
+
+If the purchase review is still a Word document, [convert it to PDF](/platform/rules/files/convert-to-pdf/) first. Use the field containing the finished PDF as the source for this rule. For example, choose **Review PDF** if **Review document** still holds the `.docx` file.
+
+You can attach the rule to a field, to a form on submission or to the process on load. Use a button for this exercise so that both files are in place before you start.
 
 ## Before you get started
 
-In advance of using the **Merge PDF** rule, in your process you need to have created at least one or more forms. The rule also requires at least 3 file fields, which are used to select files that you want to merge and a file field to store the **merged PDF**. To learn how to add a file go to [File upload control](/platform/controls/input/file-upload/).
+Use an isolated process in **Administration > Designer**. You need administrator or **Design business process** access to edit it, permission to read the source files and permission to write to the destination.
 
-- **File field** **(To be merged file #1)** - used to hold the first file that you want to merge.
-- **File field** **(To be merged file #2)** - used to hold the second file that you want to merge.
-- **File field** **(Merged PDF file)** - used to store the merged PDF version of the two files.
+### Prepare three File fields
+
+On the **Purchase request** form, use **Controls > Input > File** to add three [File fields](/platform/controls/input/file-upload/). Keep them visible and check that each accepts `.pdf` files. Download both fictional, one-page practice files below.
+
+| File field | What to put in it |
+| --- | --- |
+| **Review document** | [Download purchase-review.pdf](/downloads/document-generation/purchase-review.pdf) with marker **A**. |
+| **Supplier quote** | [Download supplier-quote.pdf](/downloads/document-generation/supplier-quote.pdf) with marker **B**. |
+| **Review pack** | Leave this field empty for the merged PDF. |
+
+Add a [Button](/platform/controls/actions/button/) from **Controls > Actions > Button**. Name it **Build review pack**. For this test keep email and submission actions off the button.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. Select **Build review pack**. Choose **Add a rule > File management > Merge PDF**. Enter **Assemble review pack** as the **Title**.
+2. If the rule should run only for particular requests, use [Edit conditions](/platform/rules/general/conditions/).
+3. Under **Files to be merged (PDF or Image)**, select **Add more files** once. You now have two source rows.
+4. In the first row choose **Purchase request > Review document**. In the second choose **Purchase request > Supplier quote**. If you added an extra row, use the bin beside that row to remove it.
+5. Under **Merged PDF file**, select **Purchase request > Review pack**. This field is the destination. Keep it out of the source rows.
+6. Select **OK**, save the draft and reopen the rule. Check the two sources and the destination. Use **Close** to exit the dialog.
 
-2. Click on **Add a rule** > **File management** > **Merge PDF**.
+![The new Merge PDF rule shows one source row, Add more files and a separate Merged PDF file selector.](/images/merge-pack-start.jpg)
 
-3. In the **Edit rule - Merge PDF** dialog box, give the rule a title in the **Title** field.
+*Start with one source row. The bottom selector is reserved for the result.*
 
-   ![Edit rule - copy file](/images/merge-pdf-edit-rule.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="/images/merge-sources-example.gif">
+  <img src="/images/merge-sources-example-still.png" alt="Add more files creates the second source row. Review document goes in the first row and Supplier quote in the second." style="max-width:100%;height:auto">
+</picture>
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) see [Conditions](/platform/rules/general/add-conditions/) for more details.
+*Kianda dialog showing the extra row and the first selection.* [Replay the GIF](/images/merge-sources-example.gif) · [View the still](/images/merge-sources-example-still.png)
 
-5. Under the **Action** section fill out the following:
+![Review document is selected in the first row and the second source row is ready for Supplier quote.](/images/merge-pack-first.jpg)
 
-   - **Files to be merged (PDF OR Images)** - select a file field which contains a PDF file or an image. Note that in order to merge PDF and image files, your first merging file must be a `.pdf` file followed by other image files, see image below:
+*For two inputs, fill the blank row with Supplier quote.*
 
-     ![PDF files merged with images](/images/merge-pdf-images.jpg)
+![The Merged PDF file selector shows the Purchase request form and a separate Add option.](/images/merge-pack-options.jpg)
 
-   - **+Add more files** - you can choose to merge multiple PDF or image files together by clicking on **Add more files** button. You can also remove file fields by clicking on the **Bin/Trash** icon ![Bin/Trash button](/images/bin.png). Adding more file fields will allow you to attach more PDF or images files that you want to merge, see below image as an example:
+*Expand Purchase request to choose Review pack. The + Add option inside the picker creates a field. Use Add more files above to add a source row.*
 
-     ![Multiple files to be merged](/images/merge-pdf-mulitiple-files.jpg)
+### Check both pages
 
-   - **Merged PDF file** - select a file field from your process that you want use to store your merged PDF file.
+1. Open a fresh test request. Use **Browse** in **Review document** to attach `purchase-review.pdf` and in **Supplier quote** to attach `supplier-quote.pdf`. Save and reopen the request.
+2. Open each source to confirm **A** and **B** are in the intended fields. Check that **Review pack** is empty.
+3. Select **Build review pack** once. Download the result from **Review pack** and open it. Look for exactly two pages, **A · Purchase review** followed by **B · Supplier quote**. Check both show supplier code `SUP-002`.
+4. If the pages are missing, repeated or reversed, compare the source selections with the actual attachments. Correct the test setup and repeat on a fresh request before using the pack elsewhere.
 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+### If the result is unclear
+
+| What you see | What to check |
+| --- | --- |
+| Only one source selector | Choose **Add more files** above **Merged PDF file**. |
+| The output has the same name as the first input | Open the file from **Review pack** and check both pages. The name alone cannot tell you whether the merge worked. |
+| The destination stays empty | Open both sources. Check file types, the rule switch, conditions and destination permissions. If a previous rule creates the PDF, check [rule order](/platform/rules/general/multiple-rules/) and verify its output first. |
+| An image is missing | First test with the two practice PDFs. Then try a PDF followed by one image, checking that the image field allows the chosen extension. |
+
+![A merge example shows Order List.pdf as the first source and the same filename in Generated PDF.](/images/merge-pdf-name.jpg)
+
+*In this example the first source and the result share a filename. Check the contents of the destination.*
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
+Select **Build review pack** and find **Assemble review pack** under **Rules**. Select the title to edit it, use the switch to disable it or choose **Duplicate** to copy it. Check each source and the destination on the copy. The bin beside the rule removes the whole rule.
 
 ### User tip ![Target icon](/images/05.png)
 
-- When merging file with this rule, you need to place the `.pdf` file first followed by the image files.
+For a receipt pack, start with a PDF cover sheet. Add a source row for each receipt field, then open the result and check that every receipt is readable and the right way up.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other File management rules go to [File management rules](/platform/rules/files/).
-
-To find out more about other rules go to [Rules](/platform/rules/).
+If the pack will be emailed, choose **Review pack** in [Attachments](/platform/rules/communications/send-email/#attachments). Check the file and recipients before sending. See [File management rules](/platform/rules/files/) for related actions.
