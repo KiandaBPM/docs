@@ -1,562 +1,146 @@
 ---
-title: "Implementing Process logic with rules"
-linkTitle: "3. Process logic with rules"
-description: "Define dynamic logic with rules and conditions to automates tasks, integrate with various data sources and external systems"
+title: "Process logic with rules"
+linkTitle: "3. Check the request"
+description: "Stop a purchase of €1,000 or more when the supplier is missing. Test the boundary and correct the form."
 weight: 3
 typora-root-url: ..\..\..\static
 ---
 
-1. [Forms and controls](../form-controls-layout/)
-2. [Connect to data sources](../connect-your-data/)
-3. **Process logic with rules**
-4. [Publish a process with pages](../publish-your-process/)
+[Quick start](/quick-start/) · **Step 3 of 4** · Back to [Supplier choices](/quick-start/connect-your-data/)
 
-## 1. Introduction
+<a id="1-introduction"></a>
 
-In Kianda, rules form the backbone of dynamic and robust process applications. They enable you to define logic that responds to user inputs, automates tasks, and integrates with various data sources and external systems. 
+A buyer should be able to submit €999.99 without a supplier. At exactly €1,000 the same blank field should stop them. Add one rule to **Submit** so the buyer can correct the request without retyping the item or cost.
 
-By leveraging more than 60 built-in rules, along with the ability to create custom rules using JavaScript, Handlebars, and HTML, you can design process apps that are both flexible and powerful.
+<a id="2-understanding-rules-in-kianda"></a>
+<a id="planning-process-logic"></a>
 
-This guide will introduce you to the concept of process logic within Kianda, emphasizing the critical role rules play in creating responsive and efficient workflows. You'll learn how to use rules to control the behavior of forms and fields, automate communications, manage data, and integrate with user and file management systems. 
+## Decide when to stop
 
-Whether you are hiding a field based on user input, sending automated emails, or updating a database, rules provide the necessary logic to make these actions possible.
+A rule connects an **event** to an **action**. A **condition** limits when that action applies. [Validate input](/platform/rules/form-actions/validate-input/) displays an error when its condition is **true**. Describe the request you want to stop.
 
-Before diving into the specifics, ensure that you have a basic understanding of Kianda's interface and permissions, as well as familiarity with the types of [data sources](../connect-your-data/) and systems you plan to integrate. 
+| Part | In this process |
+| --- | --- |
+| Event | The buyer selects **Submit**. Changing the amount alone does not run this button rule. |
+| Condition | The cost is at least €1,000 **and** the supplier is blank. |
+| Action | Display a message, keep the form open and skip the submission. |
 
-This foundation will help you navigate the various rule configurations and make the most of Kianda's process automation capabilities. 
+<a id="3-creating-and-managing-rules"></a>
+<a id="adding-rules-to-controls"></a>
 
-By the end of this guide, you will be well-equipped to implement dynamic process logic that meets your business needs efficiently and effectively.
+## Attach the check to Submit
 
-## 2. Understanding Rules in Kianda
+1. Open your draft in **Administration** > **Designer**. On **Purchase request**, check that **Item or service** and **Estimated cost (EUR)** are required. **Supplier** must be optional.
+2. Select the **Submit** button on the canvas. Check for **Field properties** and enable **Perform validation**. If the pane says **Form submit rules**, select the button itself.
+3. Expand **Rules**. Keep the existing submission, save and close rules. Their titles can differ from their rule types. For example, **Submit process** can be a **Submit form** rule.
+4. Choose **Add a rule** > **Form actions** > **Validate input**. Check the dialog names **Submit** and enter `Check supplier for purchases of EUR 1000 or more` as the rule **Title**.
 
-Rules in Kianda are essential components that drive the behavior and logic of process applications. They provide the dynamic capabilities needed to respond to user actions, automate processes, and interact with external systems and data sources. 
+<a id="4-rule-conditions"></a>
+<a id="overview-of-rule-conditions"></a>
+<a id="condition-groups-and-conditions"></a>
+<a id="configuring-rule-conditions"></a>
 
-Understanding the different types of rules and how they can be utilized is crucial for building effective and robust process applications.
+## Put both tests in one group
 
-#### Types of Rules
+1. Select **Edit conditions** > **Add a conditions group**. In the first row choose **Purchase request** > **Estimated cost (EUR)**. Wait for the field name to appear.
+2. Select **Greater or equal**. Enter `1000` without a currency symbol or thousands separator. Tab out of the box.
+3. Select **Add condition** inside this group. In the second row, select **Purchase request** > **Supplier** and **Is blank**. Leave the comparison value empty.
+4. In the dropdown at the end of the **first row**, choose **And**. Check there is one group with two rows, then select **OK**.
 
-Kianda offers a wide range of built-in rules that cater to various needs, grouped into categories such as Workflow, Communications, Data, Users, File Management, Tables, Dates, Actions, and SharePoint Integration. Each category encompasses rules designed for specific functionalities. For example:
+![Edit conditions showing cost Greater or equal 1000 and Supplier Is blank in one group. The first row ends with And.](/images/conditions-supplier-group.jpg)
 
-- **Workflow Rules**: Manage the flow of your process by showing or hiding fields, making fields required, navigating between forms, and starting or scheduling processes.
-- **Communications Rules**: Automate sending emails, meeting requests, and user alerts and push notifications.
-- **Data Rules**: Handle CRUD operations (Create, Read, Update, Delete) on data sources, enabling dynamic data management within your forms.
-- **User Management Rules**: Manage user properties, look up users, and invite partners to processes.
-- **File Management Rules**: Perform operations on files, such as copying, converting to PDF, generating documents, and creating anonymous links.
-- **Table Management Rules**: Manipulate table data by adding, removing, sorting, and aggregating rows.
-- **Date Rules**: Manage date-related operations, such as adding time, calculating intervals, and comparing dates.
-- **Action Rules**: Perform actions such as validating input, submitting forms, and saving or closing forms.
-- **SharePoint Integration Rules**: Integrate with SharePoint to manage lists, sites, groups, and permissions.
+*Use the first row to join tests within a group. The controls below the group join different groups.*
 
-#### Custom Rules
+5. Read the summary under **Edit conditions**. If either test is missing, reopen the editor and complete the row.
+6. In **Error message to display when rule conditions above apply**, enter `Select a supplier for purchases of €1,000 or more.` Leave **Trigger rules if validation condition apply** empty. Select **OK** and save in Designer.
 
-In addition to the default rules, Kianda allows developers to create custom rules using JavaScript, Handlebars, and HTML. This feature provides the flexibility to implement bespoke logic and functionalities tailored to your specific business requirements. 
+![Validate input attached to Submit with both tests, the supplier message and an empty trigger selector.](/images/conditions-supplier-warning.jpg)
 
-Custom rules can be used to extend the capabilities of your process applications, offering advanced control over how your processes operate.
+<a id="example-of-rule-conditions"></a>
+<a id="testing-and-debugging-rules"></a>
 
-#### Rule Categories and Their Uses
+## Prove the rule works
 
-Each rule category in Kianda serves a specific purpose and is designed to address particular aspects of process automation:
+**Predict first.** Which one of these three requests should stay open? Change one value at a time in the [practice simulation](/quick-start/#try-it-here) to check your answer without creating records.
 
-- **Workflow Rules**: Ensure that the right actions are taken at the right time within your process, maintaining control over the flow and state of forms and fields.
-- **Communications Rules**: Facilitate automated communication with users, keeping them informed and engaged throughout the process.
-- **Data Rules**: Enable seamless interaction with data sources, ensuring that your forms are always up-to-date and can perform complex data operations.
-- **User Management Rules**: Allow for dynamic user interactions, making it easy to manage user-related information and permissions.
-- **File Management Rules**: Provide robust file handling capabilities, essential for processes that involve document management.
-- **Table Management Rules**: Offer powerful tools for managing tabular data, which is often crucial for business applications.
-- **Date Rules**: Simplify date manipulations, making it easier to work with time-sensitive data.
-- **Action Rules**: Automate common actions, improving the efficiency and responsiveness of your forms.
-- **SharePoint Integration Rules**: Seamlessly connect with SharePoint, leveraging its capabilities for document and user management.
+| Estimated cost | Supplier | Expected result for this check |
+| --- | --- | --- |
+| €999.99 | Blank | Pass. The amount is below the limit. |
+| €1,000 | Blank | Stop. Both tests are true. |
+| €1,000 | Birch Audio | Pass. The supplier is present. |
 
-By understanding these categories and the specific rules within them, you can effectively plan and implement dynamic process logic in Kianda. This foundational knowledge will enable you to create process applications that are not only functional but also highly adaptable to your business needs.
+**Before you test Submit**, open **Settings** beside the design version. Under [**Enable process security**](/platform/designer/#security) set **Process security users** to your test account and choose **Security users only can create, view and update**. Disable assignment notifications for this exercise. Check for outbound email, integration or assignment rules and save your design.
 
-<video class="inline-video-player" loading="lazy" muted loop playsinline autoplay poster>
-    <source src="/videos/Overview-of-Rules.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+A misconfigured rule can allow submission and create a real record even in preview. If you cannot isolate the test, use the simulation above and check the setup with your administrator.
 
+1. Select **Run**. Enter `Conference microphones` and `1000`. Leave **Supplier** blank. Select **Submit** once.
+2. Look for your exact message. Both answers should remain on the form. A generic required-field warning means you are testing a different check.
+3. Exit with the red **X**. Save the successful test for the published page, where you will be able to find the record.
 
+<a id="available-condition-operators"></a>
 
-## 3. Creating and Managing Rules
+**If the result surprises you**
 
-Creating and managing rules in Kianda is a straightforward process that allows you to implement complex logic and dynamic behaviors in your process applications. This section will guide you through the steps of adding rules to controls, managing form submission rules, and configuring process load rules.
+- **Exactly €1,000 goes through.** Check **Greater or equal** versus **Greater than**, the field selected and **Perform validation**. Check for an existing practice record before trying again.
+- **Both valid cases stop.** With **Or**, either test alone is enough. Select **And** on the first row. If small requests still need a supplier, clear the field's permanent **Required** setting.
+- **Nothing happens while typing.** That is expected for a button rule. For an immediate required marker, explore [Make required](/platform/rules/workflow/make-required/) on the cost field with an otherwise action that reverses it.
 
-#### Adding Rules to Controls
+<a id="quick-start"></a>
 
-Adding rules to controls is a fundamental aspect of creating dynamic forms in Kianda. Controls, such as text boxes, dropdown lists, and buttons, can have rules attached to them to define their behavior based on user interactions. Here’s how you can add rules to controls:
+**Checkpoint** · Your own message appears at the boundary and the buyer can correct the request. [Next, publish and reopen a completed request →](/quick-start/publish-your-process/)
 
-1. **Select the Control**: Navigate to the form designer and select the control you want to add a rule to.
-2. **Add the rule**: In the left panel,  find the and click on "Add a rule" to expand the section.
-3. **Choose the Rule Type**: Select the type of rule you want to add from the list of available rules. For example, you might choose a "Hide or Disable" rule to conditionally hide a control based on user input.
-4. **Define Rule Conditions**: Set the conditions that trigger the rule. Conditions can be based on field values, user properties, dates, and more. You can add multiple conditions and condition groups to create complex logic.
-5. **Configure the Rule Action**: Specify the action that should occur when the conditions are met. For example, if the rule is to hide a control, you will specify which control to hide.
-6. **Save the Rule**: Once you’ve configured the rule, click ok to apply the logic to the control.
+<a id="11-best-practices-for-using-rules"></a>
+<a id="types-of-rules"></a>
+<a id="combining-rules-for-robust-processes"></a>
 
+## Choose the right trigger for the next change
 
+- <span id="process-onload-rules"></span>Use an **on-load rule** to initialise an opening form. Check the [execution mode](/platform/designer/#general-settings) so reopening a saved record does not overwrite its answers.
+- Use a **field rule** to respond to a changed selection, such as looking up a supplier. A button is also a field and its event is a click.
+- <span id="form-submission-rules"></span>Use a **form submit rule** for behaviour tied to completing that stage. Inspect the existing button and form rules before adding an action twice.
 
-#### Form Submission Rules
+When validation blocks this button, Kianda skips ordinary rules and the save and close actions. [Trace the execution order](/platform/rules/general/multiple-rules/) before adding other actions. <span id="documentation-and-maintenance"></span>Record the threshold and test cases in your version comments so the next designer can repeat your checks.
 
-Form submission rules are executed when a form is submitted and marked as completed using the "Submit Form" rule. These rules are crucial for performing final validations, calculations, or data operations before the form is finalized. To add submission rules:
+<a id="rule-categories-and-their-uses"></a>
 
-1. **Access Form Rules**: In the form designer, click on the form tab on the top to reveal the "Form submit rules" section under the properties panel.
-2. **Add a Form Submission Rule**: On the left panel click on "Add a rule" to expand the rules section. Rules added here should be executed upon form submission. For example, you might add a "Send Email" rule to notify a supervisor that the form has been completed.
-3. **Define Rule Conditions**: Similar to control rules, define any conditions that need to be met for these rules to execute. This ensures that the rules are only triggered under the appropriate circumstances.
-4. **Save and Test**: Save the rules and test the form submission to ensure that all logic is executed as expected.
+## Find a rule by task
 
-The "Submit Form Rule" rules can be added to a submit button to initiate the submit form event.
+Use the [full rule directory](/platform/rules/#rules-list) to explore more categories, including user and date rules.
 
-#### Process OnLoad Rules
+<a id="5-workflow-rules"></a>
 
-Process load rules are executed when a process is loaded. These rules are useful for pre-loading data, initializing form fields, or performing any setup operations required when the users opens the process. Here’s how to configure process load rules:
+**Control the next step.** Change the current form or give the next task to a reviewer.
 
-1. **Open On Load Rules**: In the process designer, click the title of the process on the top bar above the save button". This will reveal the "On load rules" on the properties panel on the right.
-2. **Add Onload Rules**: Select "Add a rule" under left panel to expand the rules section. Choose the type of rule you want to execute when the process loads, such as "Find Items" to pre-load data into the form.
-3. **Define Conditions and Actions**: Set the conditions that trigger the rule and specify the actions to be performed. For example, you might set a condition to check if certain data is available before populating the form fields.
-4. **Test the Process Load**: Save the rules and load the process to verify that the onload rules execute correctly and the form is initialized as intended.
+<span id="hide-or-disable"></span>[Hide or disable](/platform/rules/workflow/hide-or-disable/) · <span id="make-required"></span>[Make required](/platform/rules/workflow/make-required/) · <span id="go-to-form"></span>[Go to form](/platform/rules/workflow/go-to-form/) · <span id="assign-form"></span>[Assign form](/platform/rules/workflow/assign-form/) · <span id="process-security"></span>[Process security](/platform/rules/workflow/process-security/) · <span id="start-a-process"></span>[Start a process](/platform/rules/workflow/start-a-process/) · <span id="schedule-a-rule"></span>[Schedule a rule](/platform/rules/workflow/schedule-a-rule/)
 
-By mastering the creation and management of rules in Kianda, you can build highly dynamic and responsive process applications. These rules allow you to automate tasks, enforce business logic, and create user-friendly forms that adapt to various inputs and conditions, ultimately enhancing the efficiency and effectiveness of your workflows.
+<a id="6-communication-rules"></a>
 
-<video class="inline-video-player" loading="lazy" muted loop playsinline autoplay poster>
-    <source src="/videos/Add-a-rule.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+**Contact someone.** Check recipients and permissions before enabling messages or sharing a link.
 
+<span id="send-email"></span>[Send email](/platform/rules/communications/send-email/) · <span id="meeting-request"></span>[Meeting request](/platform/rules/communications/meeting-request/) · <span id="anonymous-form-link"></span>[Anonymous form link](/platform/rules/communications/anonymous-form-link/) · <span id="user-alert"></span>[User alert](/platform/rules/communications/user-alert/)
 
+<a id="7-data-rules"></a>
 
-## 4. Rule Conditions
+**Read or update data.** Start with a lookup. Check the key and number of matches before a write.
 
-Rule conditions in Kianda provide the logical framework that determines when a rule will execute. These conditions are essential for implementing dynamic behaviors in your process applications, ensuring that actions are only taken when specific criteria are met. Understanding how to configure and use rule conditions is crucial for building robust and responsive process apps.
+<span id="set-form-field"></span>[Set form field](/platform/rules/data/set-form-field/) · <span id="find-items"></span>[Find items](/platform/rules/data/find-items/) · <span id="create-item"></span>[Create item](/platform/rules/data/create-item/) · <span id="update-item"></span>[Update item](/platform/rules/data/update-item/) · <span id="delete-item"></span>[Delete item](/platform/rules/data/delete-item/)
 
-#### Overview of Rule Conditions
+<a id="8-file-management-rules"></a>
 
-Rule conditions are the building blocks of logic within Kianda rules. They define the "if-then" scenarios that control the execution of actions in your process apps. Each rule can have an unlimited number of conditions, allowing you to create complex and nuanced logic. Conditions can be based on various factors, such as field values, dates, user properties, and more.
+**Work with documents.** After approval, generate a purchase document and verify its destination.
 
-#### Condition Groups and Conditions
+<span id="copy-file"></span>[Copy file](/platform/rules/files/copy-file/) · <span id="convert-to-pdf"></span>[Convert to PDF](/platform/rules/files/convert-to-pdf/) · <span id="generate-word-document"></span>[Generate Word document](/platform/rules/files/generate-word-document/) · <span id="generate-excel-workbook"></span>[Generate Excel workbook](/platform/rules/files/generate-excel-document/) · <span id="set-existing-file"></span>[Set existing file](/platform/rules/files/set-file-field/) · <span id="merge-pdf"></span>[Merge PDF](/platform/rules/files/merge-pdf/) · <span id="create-file-anonymous-link"></span>[Create file anonymous link](/platform/rules/files/create-a-file-anonymous/)
 
-Rule conditions are composed of condition groups and individual conditions:
+<a id="9-table-management-rules"></a>
 
-- **Condition Groups**: These act like parentheses in logical expressions, grouping multiple conditions together. You can define whether all conditions within a group must be met (AND logic) or if meeting any one condition is sufficient (OR logic).
-- **Individual Conditions**: Each condition represents a specific logical test, such as checking if a field equals a certain value or if a date falls within a specified range. These conditions form the criteria that must be evaluated to determine whether a rule should execute.
+**Work with line items.** Use a row rule for one line and an aggregate for the whole purchase.
 
-The **conditions visual editor** provides a visual editor in the process designer that enables developers easily author conditions for use in many logical scenarios.
+<span id="loop-table"></span>[Loop table](/platform/rules/tables/loop-table/) · <span id="add-table-row"></span>[Add table row](/platform/rules/tables/add-table-row/) · <span id="remove-table-row"></span>[Remove table row](/platform/rules/tables/remove-table-row/) · <span id="import-csv"></span>[Import CSV](/platform/rules/tables/import-csv/) · <span id="export-csv"></span>[Export CSV](/platform/rules/tables/export-csv/) · <span id="copy-table-rows"></span>[Copy table rows](/platform/rules/tables/copy-table-rows/) · <span id="clear-table-rows"></span>[Clear table rows](/platform/rules/tables/clear-table-rows/) · <span id="lookup-value-from-table"></span>[Lookup value from table](/platform/rules/tables/lookup-value-from-table/) · <span id="update-table-values"></span>[Update table values](/platform/rules/tables/update-table-values/) · <span id="sort-table"></span>[Sort table](/platform/rules/tables/sort-table/) · <span id="aggregate-table"></span>[Aggregate table](/platform/rules/tables/aggregate-table/) · <span id="hide--show-column"></span>[Hide / show column](/platform/rules/tables/hide-show-column/)
 
-![Conditions editor](/images/editconditions.gif)
+<a id="10-action-rules"></a>
 
-Here is an example JSON representation of rule conditions:
+**Handle form actions.** Saving keeps a draft in progress. Submitting completes the current stage.
 
-```json
-"condition-groups": [{
-  "group": "and",
-  "conditions": [{
-    "operator": "eq",
-    "arg1": {
-      type: "field",
-      name: "field1"
-    },
-    "arg2": {
-      type: "text",
-      value: "text"
-    }
-  }]
-}]
-```
+<span id="validate-input"></span>[Validate input](/platform/rules/form-actions/validate-input/) · <span id="field-display-mode"></span>[Field display mode](/platform/rules/form-actions/field-display-mode/) · <span id="submit-form"></span>[Submit form](/platform/rules/form-actions/submit-form/) · <span id="save-form"></span>[Save form](/platform/rules/form-actions/save-form/) · <span id="close-form"></span>[Close form](/platform/rules/form-actions/close-form/) · <span id="delete-form"></span>[Delete form](/platform/rules/form-actions/delete-form/)
 
-The above is only for illustration, developers use the visual conditions editor above to achieve the desired conditional logic.
-
-#### Example of Rule Conditions
-
-Consider a rule designed to hide a specific form field based on user input. The rule might include conditions that check if a text box contains a certain value. If the condition is met, the field will be hidden. This is an example of a hide/show rule with conditions:
-
-#### Available Condition Operators
-
-Kianda provides a wide range of condition operators to support various logical tests. These operators can be used to compare values, evaluate dates, check for patterns, and more. Here are some of the available condition operators:
-
-- **Date Operators**:
-  - Is Today
-  - Is Before Today
-  - Is After Today
-  - Is This Week
-  - Is Previous Week
-  - Is Next Week
-  - Is This Month
-  - Is Previous Month
-  - Is Next Month
-  - Is This Year
-  - Is Previous Year
-  - Is Next Year
-  - Is Between Dates
-- **General Operators**:
-  - Equals (eq)
-  - Not Equals (neq)
-  - Contains (contains)
-  - Greater Than (gt)
-  - Greater or Equal (gte)
-  - Less Than (lt)
-  - Less or Equal (lte)
-  - Is Blank (isblank)
-  - Not Blank (notblank)
-  - Matches Pattern (match)
-  - Does Not Match Pattern (nomatch)
-  - Is Visible (isvisible)
-  - Is Enabled (isenabled)
-  - Is Current User or Member (IsUserOrMember)
-
-#### Configuring Rule Conditions
-
-To configure rule conditions in Kianda:
-
-1. **Select the Rule**: Navigate to the rule you want to configure within the form or process designer.
-2. **Edit Conditions**: Click on "Edit conditions" to open the conditions editor.
-3. **Add Condition Groups**: Define your condition groups and specify whether they should use AND or OR logic.
-4. **Add Conditions**: Within each group, add individual conditions using the available operators. Specify the field, value, or property to be tested.
-5. **Save and Test**: Save your conditions and test the rule to ensure it behaves as expected under the defined criteria.
-
-By leveraging rule conditions, you can create highly dynamic and responsive process applications in Kianda. These conditions allow you to implement precise control over when and how rules are executed, ensuring that your business logic is applied correctly and efficiently.
-
-
-
-## 5. Workflow Rules
-
-Workflow rules in Kianda are designed to manage the flow and state of forms and fields within your process applications. These rules help control visibility, required status, navigation between forms, assignment of forms, and more. Understanding and utilizing these rules effectively can significantly enhance the functionality and user experience of your process apps.
-
-#### Hide or Disable
-
-The "Hide or Disable" rule is used to control the visibility and interactivity of forms and fields based on specific conditions. This rule can hide, show or disable, enable elements dynamically, ensuring that users only see and interact with relevant parts of the form.
-
-- **Use Case**: Hide a section of the form unless a checkbox is checked.
-
-#### Make Required
-
-The "Make Required" rule forces a field to be mandatory based on certain conditions. This ensures that users provide necessary information before proceeding.
-
-- **Use Case**: Make an email field required if a "Contact Me" checkbox is checked.
-
-#### Go to Form
-
-The "Go to Form" rule sets a specific form as the current form within a multi-form process. This rule helps navigate users through different steps or stages of a process.
-
-- **Use Case**: Direct users to a summary form after they complete the initial input form.
-
-#### Assign Form
-
-The "Assign Form" rule assigns a form to one or more users, enabling dynamic assignment based on certain criteria. This is useful for workflows that require different users to complete different parts of the process.
-
-- **Use Case**: Assign a review form to a manager if the total expense exceeds a certain amount.
-
-#### Process Security
-
-The "Process Security" rule allows you to enable or disable process security dynamically. This rule helps in managing access and permissions based on specific conditions.
-
-- **Use Case**: Enable additional security for sensitive forms.
-
-#### Start a Process
-
-The "Start a Process" rule initiates a new process based on certain conditions. This rule can automate the initiation of related processes, ensuring seamless workflow integration.
-
-- **Use Case**: Start an approval process when a new request is submitted.
-
-#### Schedule a Rule
-
-The "Schedule a Rule" allows you to automate actions at specific times or intervals. This rule is useful for recurring tasks or timed actions within your process.
-
-- **Use Case**: Send a reminder email every Monday morning.
-
-By effectively utilizing workflow rules in Kianda, you can create dynamic and responsive processes that adapt to user inputs and automate essential tasks. These rules ensure that your forms and processes are intuitive, efficient, and aligned with your business requirements.
-
-
-
-## 6. Communication Rules
-
-Communications rules in Kianda are essential for automating interactions and keeping stakeholders informed throughout your process applications. These rules enable you to send emails, meeting requests, alerts, and create anonymous form links, ensuring seamless communication and collaboration. Understanding how to configure and use these rules will enhance the responsiveness and efficiency of your processes.
-
-#### Send Email
-
-The "Send Email" rule allows you to automatically send emails based on specific triggers or conditions. This rule is useful for notifying users about important events, updates, or actions required.
-
-- **Use Case**: Send a confirmation email to a user after they submit a form.
-
-#### Meeting Request
-
-The "Meeting Request" rule automates the creation and sending of meeting invitations. This is particularly useful for scheduling meetings directly from a process without manual intervention.
-
-- **Use Case**: Schedule a project kickoff meeting when a new project is approved.
-
-#### Anonymous Form Link
-
-The "Anonymous Form Link" rule generates a link to a form that can be accessed without requiring user authentication. This is useful for collecting information from external users or stakeholders who do not have access to the Kianda platform.
-
-- **Use Case**: Create an anonymous feedback form link for external partners.
-
-#### User Alert
-
-The "User Alert" rule sends an alert or "push notification" to a specific user or group of users. This rule is useful for urgent notifications or reminders that require immediate attention.
-
-- **Use Case**: Send an alert to a manager when a critical issue is reported.
-
-By leveraging communications rules in Kianda, you can automate critical interactions and ensure that all relevant parties are kept informed and engaged. These rules help maintain clear and timely communication, which is essential for the smooth operation of your processes and the overall success of your projects.
-
-
-
-## 7. Data Rules
-
-Data rules in Kianda are crucial for managing and manipulating data within your process applications. These rules enable you to perform CRUD operations (Create, Read, Update, Delete) on various data sources, ensuring your forms are dynamic and data-driven. Understanding how to configure and use these rules will allow you to build powerful, data-centric process apps.
-
-#### Set Form Field
-
-The "Set Form Field" rule allows you to dynamically set the value of a form field based on specific conditions or calculations. This rule is useful for auto-populating fields, performing calculations, or dynamically updating form content.
-
-- **Use Case**: Auto-fill the current date in a date field when the form is loaded.
-
-#### Find Items
-
-The "Find Items" rule queries a data source to retrieve and display data in your form. This rule is essential for populating tables, and other controls with external data based on specific criteria.
-
-- **Use Case**: Retrieve and display a list of active projects in a table field.
-
-#### Create Item
-
-The "Create Item" rule inserts a new record into a data source based on user input from the form. This rule is transformed into an INSERT statement when working with databases, allowing you to add new data entries dynamically.
-
-- **Use Case**: Add a new customer record to the CRM database when a form is submitted.
-
-#### Update Item
-
-The "Update Item" rule modifies existing records in a data source. This rule can update multiple items in one operation and includes a flag to ignore blank values, ensuring that only specified fields are updated.
-
-- **Use Case**: Update the status of a project in the database when a form field is changed.
-
-#### Delete Item
-
-The "Delete Item" rule removes records from a data source based on specific conditions. This rule is equivalent to a DELETE statement in database terms, allowing you to dynamically manage data cleanup.
-
-- **Use Case**: Delete a user record from the database if the user is marked as inactive.
-
-By effectively utilizing data rules in Kianda, you can create process applications that are highly interactive and data-driven. These rules allow you to automate data management tasks, ensuring your forms are always up-to-date and reflecting the latest information from your data sources.
-
-
-
-## 8. File Management Rules
-
-File management rules in Kianda enable you to handle files and documents within your process applications. These rules allow you to perform various file operations such as copying, converting, generating documents, and creating anonymous links. Understanding how to configure and use these rules will help you build process apps that effectively manage and automate file-related tasks.
-
-#### Copy File
-
-The "Copy File" rule allows you to copy files from one field to another within a form or process. This rule is useful for duplicating files, maintaining backups, or distributing files across different parts of a process.
-
-- **Use Case**: Copy an uploaded document to a review section when a form is submitted.
-
-#### Convert to PDF
-
-The "Convert to PDF" rule converts documents to PDF format. This rule is useful for standardizing document formats, ensuring compatibility, and preparing files for distribution or archiving.
-
-- **Use Case**: Convert an uploaded Word document to PDF when a form is approved.
-
-#### Generate Word Document
-
-The "Generate Word Document" rule creates a Word document from process data. This rule is useful for generating reports, letters, and other documents dynamically based on form inputs.
-
-- **Use Case**: Generate a contract document from form data when a form is submitted.
-
-#### Generate Excel Workbook
-
-The "Generate Excel Workbook" rule creates an Excel workbook from process data. This rule is useful for generating spreadsheets, reports, and data analysis files dynamically based on form inputs.
-
-- **Use Case**: Generate a financial report in Excel format from form data when a form is submitted.
-
-#### Set Existing File
-
-The "Set Existing File" rule allows you to set an existing file into a file field within a form. This rule is useful for pre-populating file fields with documents that are already available in the system.
-
-- **Use Case**: Attach a template document to a form when it is loaded.
-
-#### Merge PDF
-
-The "Merge PDF" rule combines two or more PDF or image files into a single document. This rule is useful for consolidating related documents into a single file for easier management and distribution.
-
-- **Use Case**: Merge multiple PDF reports into a single document when a form is submitted.
-
-#### Create File Anonymous Link
-
-The "Create File Anonymous Link" rule generates a link to a file that can be accessed without requiring user authentication. This is useful for sharing files with external users or stakeholders who do not have access to the Kianda platform.
-
-- **Use Case**: Create an anonymous download link for a report when it is generated.
-
-By leveraging file management rules in Kianda, you can automate and streamline various file-related tasks within your process applications. These rules ensure that your files are handled efficiently and securely, enhancing the overall functionality and user experience of your forms.
-
-## 9. Table Management Rules
-
-Table management rules in Kianda enable you to manipulate and manage tabular data within your process applications. These rules allow you to perform operations such as adding, removing, and sorting table rows, importing and exporting data, and aggregating values. Understanding how to configure and use these rules will help you build process apps that effectively manage and automate tasks involving tabular data.
-
-#### Loop Table
-
-The "Loop Table" rule iterates through each row in a table, allowing you to perform actions on each row individually. This rule is useful for processing data row by row, such as performing calculations or updating records.
-
-- **Use Case**: Calculate the total cost for each item in an order form.
-
-#### Add Table Row
-
-The "Add Table Row" rule adds a new row to a table dynamically based on specific conditions. This rule is useful for expanding tables as new data is entered or specific criteria are met.
-
-- **Use Case**: Add a new row to the tasks table when a new task is created.
-
-#### Remove Table Row
-
-The "Remove Table Row" rule removes a specific row from a table based on certain conditions. This rule is useful for cleaning up data and ensuring that only relevant rows are displayed.
-
-- **Use Case**: Remove a row from the expense report table if the expense is marked as invalid.
-
-#### Import CSV
-
-The "Import CSV" rule allows you to import data from a CSV file into a table. This rule is useful for bulk data entry, where data from external sources can be imported directly into the process application.
-
-- **Use Case**: Import employee details from a CSV file into an employee records table.
-
-#### Export CSV
-
-The "Export CSV" rule exports the data from a table into a CSV file. This rule is useful for generating reports and exporting data for use in other applications.
-
-- **Use Case**: Export a list of registered participants from an event registration table.
-
-#### Copy Table Rows
-
-The "Copy Table Rows" rule copies rows from one table to another within the same form or process. This rule is useful for duplicating data or transferring information between tables.
-
-- **Use Case**: Copy selected rows from a draft table to a final approval table.
-
-#### Clear Table Rows
-
-The "Clear Table Rows" rule removes rows from a table based on specific criteria. This rule is useful for clearing outdated or irrelevant data from tables.
-
-- **Use Case**: Clear all rows from a temporary data table after processing.
-
-#### Lookup Value from Table
-
-The "Lookup Value from Table" rule searches for a value in a table based on specified criteria and returns the matching row. This rule is useful for finding and displaying specific data within a table.
-
-- **Use Case**: Lookup and display the details of an order based on the order ID.
-
-#### Update Table Values
-
-The "Update Table Values" rule updates the values of specific columns in a table based on certain conditions. This rule is useful for modifying table data dynamically as form inputs change.
-
-- **Use Case**: Update the status of all tasks in a project tasks table when the project status changes.
-
-#### Sort Table
-
-The "Sort Table" rule sorts the rows of a table based on one or more columns. This rule is useful for organizing data in a specific order to improve readability and usability.
-
-- **Use Case**: Sort the items in an inventory table by item name and quantity.
-
-#### Aggregate Table
-
-The "Aggregate Table" rule performs calculations on table data, such as summing up values or calculating averages. This rule is useful for generating summary statistics and insights from tabular data.
-
-- **Use Case**: Calculate the total cost of items in a purchase order table.
-
-#### Hide / Show Column
-
-The "Hide / Show Column" rule allows you to dynamically control the visibility of table columns based on specific conditions. This rule is useful for customizing the display of table data.
-
-- **Use Case**: Hide the cost column in a budget table for non-admin users.
-
-By utilizing table management rules in Kianda, you can efficiently handle and automate tasks involving tabular data. These rules provide powerful tools to manipulate table data, ensuring your process applications are dynamic, interactive, and data-driven.
-
-
-
-## 10. Action Rules
-
-Action rules in Kianda are designed to automate various tasks and interactions within your process applications. These rules enable you to perform actions such as validating inputs, submitting forms, saving changes, and closing forms. Understanding how to configure and use these action rules will help you build responsive and efficient process apps that enhance user experience and ensure data integrity.
-
-#### Validate Input
-
-The "Validate Input" rule ensures that form inputs meet specified criteria before allowing the user to proceed. This rule is crucial for maintaining data quality and preventing errors.
-
-- **Use Case**: Ensure that an email field contains a valid email address format before submission.
-
-#### Field Display Mode
-
-The "Field Display Mode" rule temporarily changes the display mode of a field or form. This rule is useful for customizing the user interface based on specific conditions or actions.
-
-- **Use Case**: Change a text field to read-only mode after it is filled out.
-
-#### Submit Form
-
-The "Submit Form" rule marks a form as completed and triggers any associated submission logic. This rule is essential for finalizing forms and moving to the next step in a process. Additionally, it allows defining the process status upon submission.
-
-- **Use Case**: Submit a leave request form after all required fields are filled.
-
-#### Save Form
-
-The "Save Form" rule saves or commits the current state of the form without marking it as completed. This rule is useful for allowing users to save their progress and return to the form later.
-
-- **Use Case**: Save the progress of a long survey form so users can complete it later.
-
-#### Close Form
-
-The "Close Form" rule allows the user to exit the form and navigate to another location. This rule is useful for managing form navigation and user flow. There are several options for configuring the navigation behavior:
-
-- **Auto**: Attempts to navigate the user to the previous page or screen before entering the form.
-- **Return to a Dashboard**: Returns the user to a specific dashboard page, useful for allowing the user to return to the process landing page.
-- **Return to a URL**: Redirects the user to another URL within or outside of the same workspace.
-- **Go to a Process**: Redirects the user to another process record or new form, useful for scenarios where you want to navigate to related records or processes.
-- **Use Case**: Close a feedback form and return the user to the main dashboard.
-
-#### Delete Form
-
-The "Delete Form" rule deletes the current form or process. This rule is useful for removing forms that are no longer needed or for cleanup operations.
-
-- **Use Case**: Delete a temporary form used for data collection after processing the data.
-
-By utilizing action rules in Kianda, you can automate a wide range of tasks within your process applications, ensuring that your forms are responsive and efficient. These rules help streamline workflows, maintain data integrity, and enhance the overall user experience, making your process apps more robust and effective.
-
-
-
-## 11. Best Practices for Using Rules
-
-Implementing rules effectively in Kianda is crucial for creating dynamic, efficient, and robust process applications. Following best practices ensures that your rules are not only functional but also maintainable and scalable. Here are some key recommendations to follow when working with rules in Kianda:
-
-#### Planning Process Logic
-
-Before you start adding rules to your forms and processes, it's essential to plan your logic carefully. Understand the business requirements and define the desired outcomes. Mapping out the process flow and identifying where and when each rule should be applied will save you time and prevent potential issues.
-
-- **Define Objectives**: Clearly outline what each rule is supposed to achieve. For example, ensure that a required field is always filled or that a particular action is triggered under specific conditions.
-- **Visualize the Flow**: Create flowcharts or diagrams to visualize the process logic. This helps in understanding the sequence of actions and identifying any potential gaps or conflicts.
-- **Prioritize Rules**: Determine which rules are critical and should be implemented first. Focus on core functionalities before adding more complex or conditional rules.
-
-#### Combining Rules for Robust Processes
-
-Combining multiple rules can create powerful and flexible process applications. However, it's essential to ensure that these rules work together seamlessly and do not conflict with each other.
-
-- **Layer Rules Strategically**: Start with basic validation and action rules, then layer more complex conditions and actions. This approach helps in building a solid foundation and ensures that simpler rules are not overshadowed by more complex ones.
-- **Use Condition Groups**: Utilize condition groups to manage complex logic effectively. Grouping conditions allows you to apply AND/OR logic, making it easier to handle multiple criteria.
-- **Test Incrementally**: After adding or modifying a rule, test the form or process to ensure that it behaves as expected. Incremental testing helps in identifying issues early and prevents cascading errors.
-
-#### Testing and Debugging Rules
-
-Thorough testing and debugging are crucial to ensure that your rules perform correctly under various scenarios. This step helps in maintaining the reliability and integrity of your process applications.
-
-- **Simulate Different Scenarios**: Test your rules with various inputs and conditions to ensure they handle all possible cases. Consider edge cases and unlikely scenarios to ensure robustness.
-- **Use Debugging Tools**: Kianda provides tools for debugging and monitoring rules. Utilize these tools to trace rule execution, identify issues, and understand the flow of actions.
-- **Review Logs and Reports**: Regularly review logs and reports generated by Kianda to identify any errors or unexpected behaviors. Logs provide valuable insights into rule execution and help in pinpointing issues.
-- **Involve Stakeholders**: Include end-users and stakeholders in the testing process. Their feedback can provide valuable insights into how the rules perform in real-world scenarios and help identify any usability issues.
-
-#### Documentation and Maintenance
-
-Maintaining clear documentation and regular updates is essential for managing rules over time. Well-documented rules make it easier for team members to understand and modify process logic as needed.
-
-- **Document Rule Logic**: Keep detailed documentation of each rule, including its purpose, conditions, and actions. This documentation serves as a reference for current and future team members.
-- **Version Control**: Use version control to track changes to rules and processes. This practice helps in managing updates and allows you to revert to previous versions if needed.
-- **Regular Audits**: Periodically review and audit your rules to ensure they are still relevant and performing as expected. Remove or update outdated rules to maintain the efficiency and accuracy of your processes.
-
-By adhering to these best practices, you can ensure that your rules in Kianda are well-designed, maintainable, and effective. These practices help in creating dynamic and responsive process applications that meet your business needs and provide a positive user experience.
-
-
-
-#### Quick Start 
-
-1. [Forms and controls](../form-controls-layout/)
-2. [Connect to data sources](../connect-your-data/)
-3. **Process logic with rules**
-4. [Publish a process with pages](../publish-your-process/)
-
+<span id="custom-rules"></span>Explore [custom rule widgets](/low-code/rule-widget/) when built-in rules cannot express the behaviour. For more complex tests, see [condition groups and operators](/platform/rules/general/conditions/) and the [Rule debugger](/troubleshooting/rule-debugger/).

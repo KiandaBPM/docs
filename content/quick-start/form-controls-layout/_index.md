@@ -1,211 +1,88 @@
 ---
 title: "Forms and controls"
-linkTitle: "1. Forms and controls"
-description: "Learn how to build form and process apps layouts with the form designer"
+linkTitle: "1. Build the form"
+description: "Create a purchase request in Designer. Add a text box and a number, then test the layout on desktop and mobile."
 weight: 1
 typora-root-url: ..\..\..\static
 ---
 
-1. **Forms and controls**
-2. [Connect to data sources](../connect-your-data/)
-3. [Process logic with rules](../plan-your-process/)
-4. [Publish a process with pages](../publish-your-process/)
+[Quick start](/quick-start/) · **Step 1 of 4** · Next [Supplier choices](/quick-start/connect-your-data/)
 
-This guide aims to provide you with a clear understanding of how to use Kianda's forms and controls features to build the process layout for user input capture and to automate tasks.
+<a id="1-introduction"></a>
 
-## 1. Introduction
+Build the first screen of a purchase request. A buyer should be able to describe an item, enter a cost and read both answers on a phone. You will see this working in **Run** before you publish anything.
 
-Using Kianda's form builder, you can quickly design dynamic forms and controls to streamline various business processes. 
+A **process** defines the work. A **form** is one stage of that work. A **control** is something on the form, such as a text box or a button. Each time a buyer saves a new request, Kianda creates a separate **record** from the same design.
 
-In this section, we will cover the basics of Kianda forms and controls. You will learn how to navigate the platform, access the form builder, and create new process designs. 
+<a id="2-accessing-the-form-builder"></a>
 
-We will also discuss the different types of controls available, such as input controls, layout controls, actions, and custom controls, and how they can be used to build interactive and responsive forms. By the end of this section, you will be ready to start creating forms that meet your specific business requirements.
+## Create a practice design
 
-Before we begin, ensure you have the necessary admin rights within your Kianda workspace and a basic understanding of HTML, CSS, and JavaScript, especially for creating custom controls. This guide will provide step-by-step instructions and visual aids to help you get started quickly. Whether you are building a simple form or a multi-step process application, Kianda's form builder and versatile controls will help you achieve your goals with minimal coding effort.
+1. In a practice workspace, open **Administration** (the cog) > **Designer** > **Add new process**. If Designer is missing, check for **Administrator** or **Design business process** access.
+2. Enter `Practice purchase request` as the **Process title**. Check **Process ID (unique)**. If someone has used the suggested ID, give your copy a distinct title and ID. Use that copy throughout.
+3. Enter `Check the supplier before submitting a purchase.` as the **Description**. Select **Save**.
 
-{{% alert title="Tip" %}} If you did not do so already, you can sign-up for for a free [developer workspace here](https://portal.kianda.com/public/signup). {{% /alert %}}
+![Add new process with the practice title, suggested ID practice-purchase-request and description.](/images/quick-start-add.jpg)
 
+**Check the first form.** Select **form 1**. In **Form properties**, change **Title** to `Purchase request`. Open the pencil on the tab. For this exercise keep only your own test account under **Default owner(s)**, leave **Activate with** blank and use **Only this form** for **Submit mode**. Confirm with **OK**.
 
+The [form owner](/platform/designer/forms/owners/) works on an active form. The administrators of a design manage the design itself. One test account can do both jobs here.
 
-## 2. Accessing the Form Builder
+<a id="3-understanding-controls"></a>
+<a id="4-adding-controls-to-a-form"></a>
 
-To access the form builder in Kianda, ensure you have admin rights within your workspace. Once logged in, navigate to the top right corner of the screen and click the cog icon to open the admin menu. 
+## Add the item and cost
 
-From there, select the "Designer" menu to open the designer page where all process designs are listed. You can either click on an existing design or create a new one by filling out the necessary details in the dialog box. 
+Select the **Purchase request** tab. Expand **Controls** > **Input**. Select a control to add it. Then select the new field on the canvas to see **Field properties**. Use the pencil for settings that are not in the properties pane.
 
-Watch the video below for a visual guide on accessing the designer and selecting a process form design to start building your forms.
+![Designer toolbar and Input menu showing Text box, List and Number.](/images/quick-start-inputs.jpg)
 
-<video class="inline-video-player" loading="lazy" muted loop playsinline autoplay poster>
-    <source src="/videos/Accessing-The-Form-Designer.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+1. Add a **Text box**. Set **Title** to `Item or service`, keep **Single line of text** and select **Required**. This gives the buyer room for a short description.
+2. Select the form again and add a **Number**. Set **Title** to `Estimated cost (EUR)`. Open the pencil and use `estimatedCostEUR` for **Name (Unique)**. Set **Display format** to **Default** and **Decimal places** to `2`. Confirm with **OK** and select **Required**.
 
-## 3. Understanding Controls
+![Number settings with Default display format and two decimal places.](/images/number-unit-price.jpg)
 
-In Kianda, controls are the building blocks of your forms. They allow you to capture user inputs, organize the layout, perform actions, and even create custom functionality. 
+A number lets you compare the cost with a threshold later. Use a text box for an identifier such as `0042`, where the leading zeros matter.
 
-Controls are grouped into four main categories: Input, Layout, Actions, and Custom. Each category serves a distinct purpose, helping you create interactive and responsive forms tailored to your business needs. The table below lists the controls available under each category.
+**Check the canvas.** The tab should still say **Purchase request**. If it says **Item or service**, you renamed the form. Restore the tab title, select the text box itself and check the heading says **Field properties**.
 
-| Input | Layout | Actions | Custom |
-| --- | --- | --- | --- |
-| Text box | Panel | Button | Controls created with HTML, Handlebars and JavaScript |
-| List (dropdown, radio buttons, multi-select or checkboxes) | Dialog | Link | |
-| Number | Richtext | Image | |
-| Date | Field group | Signature | |
-| File | [Sub-Form](/platform/controls/layout/subform/) | | |
-| Table | | | |
-| User picker | | | |
-| Toggle | | | |
+<a id="5-making-forms-mobile-responsive"></a>
 
-For example, use a **Table** for repeated purchase lines. If each entry needs to be a separate record, such as a certificate that a reviewer can verify, see the [Sub-Form example](/platform/controls/layout/subform/).
+## Fit both fields on a phone
 
-## 4. Adding Controls to a Form
+Kianda divides the available row into 12 columns. Select each input in turn. Set **Layout** to **6**, expand the arrow and set **Mobile Layout** to **12**. The inputs share a row on desktop and each takes a full row on mobile.
 
-Adding controls to a form in Kianda is a straightforward process. Once you have accessed the form builder, you can drag and drop the desired controls from the control panel onto your form canvas. 
+![Layout diagram. Item and cost each occupy six columns on desktop and a full row of twelve on mobile.](/images/quick-start-widths.svg)
 
-Each control can be customized through its properties, which are displayed on the right side of the screen. You can configure settings such as visibility, required fields, responsiveness, and more. This intuitive interface allows you to quickly build and modify forms to suit your specific needs, ensuring an efficient and user-friendly experience for end-users.
+<a id="7-testing-your-form"></a>
 
-<video class="inline-video-player" loading="lazy" muted loop playsinline autoplay poster>
-    <source src="/videos/Add-Controls.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+1. Use **Save** in the **Designer toolbar**. If prompted, describe the change and select **Save comments**. Select **Run**.
+2. Enter `Conference microphones` and `999.99`. Use your workspace's decimal separator. Move out of the cost field and check the amount still has two decimal places.
+3. Switch between **Desktop**, **Tablet** and **Mobile**. On Mobile, can you read the entire item and reach the buttons without scrolling sideways?
+4. Use the red **X** on the preview toolbar to return to Designer. Discard practice entries if asked.
 
-## 5. Making Forms Mobile Responsive
+![Preview toolbar with Mobile selected and the red exit button on the right.](/images/designer-guide-preview.jpg)
 
-Ensuring that your forms are mobile responsive is essential for providing a seamless user experience across different devices. Kianda's form builder allows you to design forms that automatically adjust to various screen sizes, from desktops to tablets and smartphones. Using the responsive layout options available in the form builder, you can define how each control should behave on different devices. This ensures that your forms remain accessible and user-friendly, regardless of the screen size.
+**Keep the design, discard the answers.** The toolbar **Save** stores your design. The **Save** and **Submit** buttons inside a running form can create a record, even in preview. Leave them alone for this step.
 
-To make a form mobile responsive, start by configuring the layout settings of each control. In the properties panel, you can specify the number of columns a control should span on different screen sizes, following the Bootstrap grid system. 
+**If the fields still sit side by side**, check **Mobile Layout** on both inputs and reopen the saved preview. [Control properties](/platform/controls/properties/#put-two-fields-side-by-side-on-desktop) explains how a parent panel changes the available width.
 
-For example, you might set a text box to take up half the width of the screen on a desktop (6 columns) but adjust it to full width (12 columns) on a mobile device. This flexibility allows you to optimize the layout for better readability and ease of use on smaller screens.
+<a id="quick-start"></a>
 
-Additionally, you can group controls using layout elements like panels and field groups to maintain a clean and organized structure. These grouping elements can also be configured for responsiveness, ensuring that related controls stay together and display cohesively on all devices. By leveraging Kianda's responsive design features, you can create forms that provide a consistent and efficient user experience, enhancing usability and satisfaction for both desktop and mobile users.
+**Checkpoint** · One form, two required fields and a mobile layout. [Next, give the buyer two suppliers to choose from →](/quick-start/connect-your-data/)
 
-## 6. Advanced Control Configuration
+<a id="6-advanced-control-configuration"></a>
 
-Advanced Control Configuration in the form builder allows you to tailor each control to meet specific requirements. Each control type has a unique set of advanced options that can be configured to optimize functionality and user experience. Here are the detailed configurations for some of the common control types:
+## When your form needs more
 
-#### Textbox Control
+Use **Input** to collect answers, **Layout** to group them and **Actions** to let people do something. Explore [Custom controls](/platform/controls/custom/) when the built-in options cannot provide the interaction you need.
 
-- **Mode**: Single line of text, Multiple lines of text, Rich text - Sets the type of text input allowed.
-- **Text style**: Normal, Capitalize, Uppercase, Lowercase - Adjusts the text appearance.
-- **Control type**: Text, Password - Determines the kind of data the control will handle.
-- **Auto fill**: Default, Off - Enables or disables automatic suggestions.
-- **Placeholder**: Text displayed inside the textbox as a hint.
-- **Expression**: An expression in JavaScript that can add references to other fields - Allows dynamic value calculation.
+- <span id="textbox-control"></span>[Text box](/platform/controls/input/textbox/) supports longer answers such as a business justification. <span id="number-control"></span>[Number](/platform/controls/input/number/) supports precision and currency display.
+- <span id="list-control"></span>[List](/platform/controls/input/list/) offers known choices. <span id="toggle-control"></span>[Toggle](/platform/controls/input/toggle/) suits a yes or no answer. <span id="user-picker-control"></span>[User picker](/platform/controls/input/user-picker/) selects a person or group.
+- <span id="date-control"></span>[Date](/platform/controls/input/date/) gives a needed-by date. <span id="file-control"></span>[File](/platform/controls/input/file-upload/) lets someone attach a quotation.
+- <span id="table-control"></span>Use a [Table](/platform/controls/input/table/) for multiple purchase lines on one request. Use a [Sub-Form](/platform/controls/layout/subform/) for a separate, linked record with its own lifecycle.
+- <span id="dialog-control"></span>A [Dialog](/platform/controls/layout/dialog/) can hold an occasional task. <span id="button-control"></span>A [Button](/platform/controls/actions/button/) can launch it or run a rule.
 
-#### Number Control
+<a id="panel-control"></a>
 
-- **Display format**: Default, Integer, Currency, Percentage - Specifies how the number is formatted.
-- **Show number up-down arrow**: Yes / No - Displays arrows for incrementing/decrementing the number.
-- **Enable native number input on mobile**: Yes / No - Allows native mobile number input.
-- **Decimal places**: Sets the number of decimal places allowed.
-- **Placeholder**: Text displayed as a hint inside the number input.
-- **Expression**: Same as the textbox - Allows dynamic value calculation.
-
-#### List Control
-
-The list control is a versatile control that can bind directly to data sources such as databases or other process data.
-
-- **List source**: Entered manually, Form data, Data source - Determines where the list data comes from.
-- **Display format**: Dropdown list, Radio list, Multi select, Checkbox list - Sets how the list items are displayed.
-- **Filter mode**: Starts with, Contains - Controls the filtering behavior of the list.
-- **Enable native selector on mobile**: Yes / No - Allows native mobile list selection.
-
-#### Date Control
-
-- **Display format**: Date, Date and time - Sets the type of date input allowed.
-- **Allow manual entry of date format?**: Yes / No - Allows manual date input in a specified format.
-- **Adjust to user timezone?**: Checkbox - Adjusts the date/time according to the user's timezone.
-- **Set default date onload?**: Yes / No - Sets a default date when the form loads.
-- **Enable native picker on mobile**: Yes / No - Allows native mobile date selection.
-
-#### File Control
-
-- **Save location**: Selector of the data source where files are uploaded to - Specifies where the files are stored.
-- **Open file behavior**: Download, Open in browser - Determines how the file is accessed after upload.
-- **Folder structure**: None, Process(ID), Process/Form, Custom - Organizes files within specific folders.
-- **Allow file override**: Yes / No - Permits or restricts file overwriting.
-- **Allow remove file**: Yes / No - Allows files to be deleted.
-- **Allow uploading multiple files**: Yes / No - Permits multiple file uploads.
-- **File name options**: Original file name, Auto generated, From form field - Sets the naming convention for uploaded files.
-- **File extension**: Specifies allowed file types.
-- **Enable media capture**: Yes / No - Enables capturing media directly through the form.
-- **Button text**: Customizes the upload button text.
-- **Button icon**: Sets an icon for the upload button.
-- **Enable background upload**: Allows files to be uploaded in the background.
-- **Enable chunked upload**: Allows large files to be uploaded in chunks.
-
-#### User picker Control
-
-- **Selection mode**: Single, multiple - Specifies if multiple users can be selected.
-- **Member of group**: Limits the selection of users from single group.
-- **Selection options**: Users, Groups, Partners (External users) - Defines what type of principals can be selected.
-- **Default to current user**: Yes / No - Auto select the current user in the picker control.
-
-#### Toggle Control
-
-Toggle control allows the capture of Boolean type of content using (Yes / No by default)
-
-- **Value when enabled**:  Specifies specifies the value when the toggle or checkbox is selected.
-- **Value when disabled**: Specifies specifies the value when the toggle or checkbox is un-selected.
-- **Display mode**: Toggle, Checkbox - Defines what type of control will be used (Checkbox or a toggle control).
-
-#### Table Control
-
-Allows the capture of tabular or repeating data. Table control can include panel as the single column that in itself can contain other controls. This makes the table controls a flexible control for both tabular format data as well as for repeating data structures.
-
-- **Add row text**: The button text for the add new row button of the table - Customizes the text for the add row button.
-- **Page size**: Table paging size - Sets the number of rows per page.
-- **Enable adding rows**: Yes / No - Allows users to add rows.
-- **Enable removing rows**: Yes / No - Allows users to remove rows.
-- **Show row count**: Yes / No - Displays the number of rows.
-- **Enable sorting**: Allows table columns to be sorted.
-- **Enable search**: Enables search functionality within the table.
-- **Add first row on load**: Automatically adds the first row when the form loads.
-- **Enable export to CSV**: Allows exporting table data to a CSV file.
-
-#### Panel Control
-
-- **Enable panel security**: Enables settings to apply dynamic security to a panel - Secures panel content based on conditions.
-- **Color scheme**: Options to choose color for the panel - Customizes the panel color.
-
-#### Dialog Control
-
-- **Dialog size**: Default, Large - Defines the size of the modal dialog.
-- **Hide Ok, Hide Close**: Options to choose hide the default modal dialog buttons.
-
-#### Button Control
-
-- **Enable button security**: Same as panel security - Secures button actions based on conditions.
-- **Button size**: XL, L, M, S, XS, Default - Sets the size of the button.
-- **Block button**: Yes / No - Makes the button span the full width of its container.
-- **Align button**: Left, Center, Right, Default - Aligns the button within its container.
-- **Color scheme**: Various color options - Customizes the button color.
-- **Icon**: Sets an icon for the button.
-- **Show in form body**: Yes / No - Controls whether the button is displayed within the form.
-
-These configurations ensure that each form control can be finely tuned to provide the best user experience and functionality, making your forms not only more powerful but also more adaptable to specific needs.
-
-## 7. Testing Your Form
-The Previewer allows true iterative development, by providing a testing mechanism to give insights that lead to further developments. Each process version can be saved as a **draft**, with options to restore to earlier versions if needed.
-
-![Form preview](/images/form-preview.png)
-
-- **Testing Form Functionality**
-
-  While in preview mode the user can test in detail and using multiple screen sizes the form they are working on. Rules and other form level configuration will behave just like it would for end users.
-
-- **Debugging Common Issues**
-
-  To debug and step through the form the user might click the debug button 
-  
-  
-
-#### Quick Start 
-
-1. **Forms and controls**
-2. [Connect to data sources](../connect-your-data/)
-3. [Process logic with rules](../plan-your-process/)
-4. [Publish a process with pages](../publish-your-process/)
+**Optional design challenge.** For a longer form, place a [Richtext](/platform/controls/layout/richtext/) heading above a [Panel](/platform/controls/layout/panel/#build-two-sections-on-one-form). Give the heading the `section-title` class and a dark blue colour scheme. Give the panel `panel-card`, a white background and 12 columns. Keep **Card design?** at **No**. Put the related controls inside the panel. Repeat for the next section of the same task. Add a separate form when another person needs to act.

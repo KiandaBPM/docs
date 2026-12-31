@@ -1,192 +1,123 @@
 ---
-title: "Publish your process with pages"
-linkTitle: "4. Publish your process"
-description: "Build interfaces for end-users to access process applications"
-weight: 3
+title: "Publish your process and create a page"
+linkTitle: "4. Publish and reopen"
+description: "Publish a test process, create a dashboard with a List widget and reopen a completed purchase by its ID."
+weight: 4
 typora-root-url: ..\..\..\static
 ---
 
-1. [Forms and controls](../form-controls-layout/)
-2. [Connect to data sources](../connect-your-data/)
-3. [Process logic with rules](../plan-your-process/)
-4. **Publish a process with pages**
+[Quick start](/quick-start/) · **Step 4 of 4** · Back to [The supplier rule](/quick-start/plan-your-process/)
 
-## 1. Introduction
+<a id="1-introduction"></a>
 
-In Kianda, pages serve as the essential interface for delivering process applications to end-users. They act as dashboards, landing pages, and reporting tools, allowing users to interact with and manage business processes efficiently. By leveraging pages, you can create intuitive and dynamic interfaces that facilitate user interaction with your process apps.
+Give the buyer one place to **start a request** and **find it again**. First publish the process in Designer. Then create a dashboard page with a List widget. Your last test is to close the form, refresh the page and open the correct request by ID.
 
-Pages are constructed using a variety of specialized widgets, which are components designed to display data, charts, lists, links, and more. These widgets follow a responsive layout system based on Bootstrap, ensuring that your pages look great and function well across different devices and screen sizes. This flexibility allows you to build customized dashboards that can handle millions of records and present data in a meaningful way.
+A **List on the form** holds the supplier choices. A **List widget on the dashboard** shows records. The same word describes two different jobs.
 
-Creating and configuring pages in Kianda is straightforward and user-friendly. With just a few clicks, you can add and arrange widgets, set up data connections, and define the layout to match your requirements. 
+## Publish the process in Designer
 
-This guide will walk you through the process of creating a new page, adding and configuring widgets, and publishing your pages to make your process apps accessible to users. By the end of this guide, you will have the knowledge needed to design and deploy powerful and interactive pages in Kianda.
+Continue with the same **Practice purchase request** draft from step 3. Use a test account allowed to publish and create pages. Stop before publishing if you cannot restrict the exercise to the intended audience. You can still [try the outcome](/quick-start/#try-it-here) without creating a record.
 
-## 2. Creating a New Page
+1. In **Administration** > **Designer**, open **Practice purchase request**. Check the form owner is your test account. Keep this exercise to one form with no outbound messages or external actions.
+2. Under **Settings**, confirm that [process security](/platform/designer/#security) still restricts creation, viewing and updating to your test account. Keep assignment notifications off.
+3. On the form, inspect the existing **Submit** button. Keep **Perform validation** enabled, the supplier check from step 3 and the usual [Submit form](/platform/rules/form-actions/submit-form/) → [Save form](/platform/rules/form-actions/save-form/) → [Close form](/platform/rules/form-actions/close-form/) actions. Use **Auto (Current form title)** for the status on **Submit form**.
+4. **Save** the design. Select **Publish** in Designer. If asked, enter a publication comment and leave bulk updates to existing records at **No**. Confirm and check **Version history** for the first published version, **1.0**.
 
-Creating a new page in Kianda is a simple process that enables you to design customized interfaces for your users. These pages can be tailored to serve as dashboards, landing pages, or detailed reporting tools, providing users with a seamless way to interact with your process applications. Follow the steps below to create a new page in Kianda.
+**Why did my last change disappear?** Saving a change after version 1.0 creates a draft such as 1.1. New requests continue using the published version. Check the [design version](/platform/designer/#version-history) before changing the dashboard.
 
-<video class="inline-video-player" loading="lazy" muted loop playsinline autoplay poster>
-    <source src="/videos/Creating-a-page.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+<a id="2-creating-a-new-page"></a>
 
-## 3. Understanding Page Widgets
+## Create a page for your test account
 
-Page widgets are the fundamental building blocks in Kianda that allow you to create dynamic and interactive pages. Each widget serves a specific purpose, enabling you to display data, provide navigation, or offer interactive elements to users. Understanding the different types of widgets and how to configure them is essential for designing effective pages in Kianda. Below, we explore the various widgets available and their functionalities.
+1. From **Home** or a dashboard, select **Create a new page** (the plus in the top toolbar).
+2. Enter `Practice purchases` as the **Title**. Check the generated **Name**. It forms part of the address and must be unique. Use a distinct name if necessary.
+3. Under **Visible to**, select your test account. Leaving it blank adds no page audience restriction. Select **OK** to enter the page editor.
 
-#### Rich Text Widget
+![Create dashboard page with the title Practice purchases and the generated name practice-purchases. Visible to awaits a selection.](/images/quick-start-page.jpg)
 
-The Rich Text widget allows you to insert and format text or HTML content on your page. This widget is useful for adding descriptive content, instructions, or any custom HTML elements you need to include.
+*Select the audience before confirming. The page audience controls who can open the page. Process security controls access to the records.*
 
-- **Text Content**: Enter and format your text or HTML content.
+<a id="3-understanding-page-widgets"></a>
+<a id="list-widget"></a>
 
-#### Tile Widget
+## Build the purchase register
 
-The Tile widget displays data expressions based on a query. It is typically used to show aggregated data such as counts, sums, or averages. Tiles are great for providing at-a-glance information and key metrics.
+Select **List** on the widget toolbar. Set **Title** to `Purchase requests`, use **12** layout columns and keep **Show header** on. Select **OK**. If the widget is already on the page, its pencil opens **Update configuration**. Its cog changes the widget settings.
 
-- **Data Expression**: Choose between count, sum, or average.
-- **Data Source**: Select the process or data source for the query.
-- **Icon**: Select an icon to represent the data visually.
-- **Conditional Formatting**: Change the color or text of the tile based on specific conditions.
+![Page editor toolbar with List between Tile and Chart.](/images/page-guide-toolbar.jpg)
 
-#### List Widget
+In the List configuration, make these choices.
 
-The List widget displays tabular data based on a query. It supports data from processes or data sources and allows for various processes to be combined into a single view. The List widget is highly flexible and can include sorting, filtering, and search functionalities.
+| Setting | Choose | Reason |
+| --- | --- | --- |
+| **Data from** | **Process** | Read Kianda records. |
+| **Business process** | **Practice purchase request** | Use the design you published. |
+| **Show processes** | **Matching condition and created by current user** | Keep the buyer's own requests visible after completion. Leave additional filters empty. |
+| **Show 'Add process' button?** | **Yes** | Let the buyer start a request from the list. |
+| **'Add process' button text** | `New purchase request` | Describe what the button starts. |
+| **Add … by default?** | **Yes** for your practice process | Open the correct design. |
 
-- **Data Source**: Select the data source or process.
-- **Columns**: Define which fields to display as columns.
-- **Sorting and Filtering**: Enable or disable sorting and filtering options.
-- **Pagination**: Set the number of items per page.
+Leave the delete button and data export off. These settings control the interface. Keep the underlying record permissions in place.
 
-#### Chart Widget
+1. Under **List view fields**, use **Common fields** to include **ID**, **Status** and **Modified**. Keep any already present.
+2. Under **Design fields**, expand **Purchase request** and add **Item or service**, **Estimated cost (EUR)** and **Supplier**.
+3. Expand **List fields** to check the selected columns. Put **ID** and **Item or service** first. Confirm the widget with **OK**.
+4. Select **Save** in the **page toolbar**. Look for **Page saved successfully**. Return to **View mode** and refresh the results. An empty list is normal before your first record.
 
-The Chart widget allows you to visualize data using various chart types, including pie, bar, line, radar, doughnut, and polar area charts. This widget is ideal for presenting data trends, distributions, and comparisons.
+![The New purchase request button and refresh control in a List widget header.](/images/quick-start-launch.jpg)
 
-- **Chart Type**: Select the type of chart.
-- **Data Source**: Choose the data source or process.
-- **Labels and Data**: Define the labels and data points for the chart.
-- **Appearance**: Customize the colors, legend, and other visual settings.
+## Submit once and open the same ID
 
-#### Filter Widget
+This exercise deliberately creates a test record. Use fictional answers.
 
-The Filter widget enables dynamic filtering of data displayed in other widgets on the page. It can connect to various data sources, including process data, and supports cascading filters by linking multiple filters together.
+1. Select **New purchase request**. Enter `Conference microphones` and `1000`. Leave **Supplier** blank and select **Submit**. Expect the message from step 3. If the form closes, check the register before starting another request.
+2. On that same open form, choose **Birch Audio** and select **Submit**. Wait for the form to close. Return to **Practice purchases** and refresh the list before trying another submission.
+3. Find the row by item and supplier. Note its **ID**. With the single form and automatic status, expect **completed**.
+4. Reload the page. Select that **ID**, then check the item, cost and supplier. The completed form should be read-only. Your ID will depend on the process settings.
 
-- **Filter Type**: Choose between dropdown list, radio list, date range, free text, or current user.
-- **Filter Options**: Set manual entries or bind to a data source.
-- **Default Value**: Define a default filter value.
-- **Widget Connections**: Link the filter to other widgets on the page.
+**You have built a working process.** Someone can start a purchase, fix a missing detail and find the completed request. Selecting **New purchase request** again starts another record. Selecting an **ID** opens the one you already have.
 
-#### Link Widget
+### If the request is missing
 
-The Link widget allows you to create responsive link buttons for navigation. This widget can be used to guide users to different processes, pages, or external URLs.
+| Symptom | First check |
+| --- | --- |
+| The process is missing from the picker | Confirm publication and process access for the editor. |
+| The button is missing | Check View mode, the List header, **Show 'Add process' button?** and the saved page. |
+| The request disappeared after submission | Check **created by** versus **assigned to**. Completed requests may leave an assignment queue. Clear filters, refresh, then check process access. |
+| A column is empty | Open the ID. If the value is there, compare the selected design field with the field on the form. Otherwise check the saved answers and design version. |
 
-- **Links**: Define the text, icon, and destination for each link.
-- **Visibility**: Set visibility rules based on user roles or conditions.
-- **Styling**: Customize the appearance of the links.
+<a id="quick-start"></a>
 
-#### Walk-through Widget
+## Your next build
 
-The Walk-through widget enables administrators to record and display walkthrough steps, guiding users on how to use processes and features within Kianda. This is especially useful for onboarding new users or introducing new features.
+**Change the purchasing policy.** Suppose the threshold rises to €1,500. Before opening the [conditions editor](/platform/rules/general/conditions/), write down what should happen at €1,499.99 and €1,500. Which two parts of the supplier rule need editing?
 
-- **Steps**: Define the steps of the walkthrough.
-- **Target Elements**: Specify the UI elements to highlight in each step.
-- **Instructions**: Provide detailed instructions and tips for each step.
+<details><summary>Check your answer</summary>
+<p>Change the comparison value to 1500 and update the amount in the error message. With Supplier blank, the lower amount passes and exactly €1,500 stops. At €1,500 with Birch Audio selected, the check passes. Test these cases on a practice copy.</p>
+</details>
 
+**Add a reviewer.** In a new draft, use [Add form](/platform/designer/forms/#new-form-creation) to create **Review** after **Purchase request**. Keep your test account as the owner of both stages, leave **Activate with** blank and use **Only this form**. Add a required **Decision** List with `Approved` and `Rejected`. Add an initially optional **Reviewer comments** text box.
 
+Try [Make required](/platform/rules/workflow/make-required/) on **Decision**. Target **Reviewer comments**. Choose **Required** when **Decision** equals **Rejected**, then use **Add otherwise action** to set **Not Required** on the same field. Test a change from Rejected to Approved. Publish only to your test audience for new records. On a fresh request, check that the first submission moves the **same ID** to Review and the second completes it.
 
-General Page Widget Settings
+[A designer's guide to forms](/platform/designer/forms/) · [Choose who owns a stage](/platform/designer/forms/owners/) · [Return to Quick start](/quick-start/)
 
-![Widget General settings](images/widget-general-settings.png)
+<a id="4-customizing-layout-with-bootstrap-grid-system"></a>
+<a id="example-layouts"></a>
 
-### 4. Customizing Layout with Bootstrap Grid System
+## Adapt the dashboard to the audience
 
-In addition to the individual widgets, Kianda supports custom layouts using a grid system (Bootstrap). This allows you to create responsive layouts that adapt to different screen sizes and devices.
+Keep the register at 12 columns while it is the main task. Later, try two six-column widgets above it. Check the page at tablet and phone widths before sharing.
 
-- **Creating Layout Containers**: Use layout containers to structure your page.
-- **Defining Columns**: Specify column spans to control the width of each widget.
-- **Responsive Design**: Ensure your layout adjusts appropriately for various devices.
+- <span id="tile-widget"></span>Use a [Tile](/platform/pages/tile/) for a count and a <span id="chart-widget"></span>[Chart](/platform/pages/chart/) for a trend. Check both against the same set of records.
+- <span id="filter-widget"></span>Use a [Filter](/platform/pages/filter/) when a person needs to narrow the results. <span id="link-widget"></span>Use a [Link](/platform/pages/link/) for a separate launcher if several processes share the page.
+- <span id="rich-text-widget"></span>Add [Rich Text](/platform/pages/richtext/) for short instructions or a <span id="walk-through-widget"></span>[Walk-through](/platform/pages/walkthrough/) to guide a first visit.
 
-By understanding and utilizing these page widgets, you can design comprehensive and user-friendly pages in Kianda that cater to your specific needs. Each widget provides unique functionalities that, when combined, create powerful and interactive interfaces for end-users.
+<a id="5-best-practices-for-designing-pages"></a>
 
-#### Example Layouts
+**Before sharing a team page**
 
-Here are some examples of common layouts you can create using the Bootstrap grid system in Kianda:
-
-1. **Dashboard Layout**:
-   - **Header**: A full-width row with a title or navigation bar.
-   - **Main Content**: Two rows, each containing three columns (4 units each) to display tiles or charts.
-   - **Footer**: A full-width row with footer information or links.
-2. **Landing Page Layout**:
-   - **Hero Section**: A full-width row with a large image or text banner.
-   - **Features Section**: A row with three columns (4 units each) highlighting key features.
-   - **Call-to-Action Section**: A full-width row with a call-to-action button or form.
-3. **Reporting Page Layout**:
-   - **Filters Row**: A row with multiple columns (e.g., 3 units each) for filter widgets.
-   - **Charts Row**: A row with two columns (6 units each) for different charts.
-   - **Data Table**: A full-width row for displaying a list widget with tabular data.
-
-
-
-## 5. Best Practices for Designing Pages
-
-Designing effective and user-friendly pages in Kianda requires a thoughtful approach to layout, content, and functionality. By following best practices, you can ensure that your pages are intuitive, visually appealing, and optimized for performance. Here are some key recommendations to keep in mind when designing pages in Kianda.
-
-#### User-Centric Design
-
-Designing with the end-user in mind is essential for creating pages that are easy to navigate and use. Consider the needs and expectations of your users at every step of the design process.
-
-- **Understand Your Audience**: Know who your users are and what they need from the page. Tailor the content and layout to meet their specific requirements.
-- **Simplify Navigation**: Make it easy for users to find what they are looking for. Use clear headings, logical grouping of content, and intuitive navigation elements.
-- **Consistent Design**: Maintain a consistent design throughout your pages to provide a cohesive user experience. Use consistent colors, fonts, and styles.
-
-#### Performance Optimization
-
-Optimizing page performance ensures that your pages load quickly and run smoothly, providing a better experience for your users.
-
-- **Efficient Data Queries**: Optimize data queries to minimize load times. Use pagination in list widgets to handle large datasets efficiently.
-- **Minimalist Design**: Avoid cluttering your page with too many elements. Focus on essential content and functionality to reduce load times and improve user focus.
-- **Responsive Design**: Ensure your pages are responsive and adapt well to different screen sizes. Use the Bootstrap grid system to create flexible layouts.
-
-#### Effective Use of Widgets
-
-Widgets are the building blocks of your pages. Using them effectively can enhance the functionality and interactivity of your pages.
-
-- **Choose the Right Widgets**: Select widgets that best meet your needs. For example, use chart widgets for visual data representation and list widgets for tabular data.
-- **Widget Configuration**: Configure widgets properly to display the correct data and provide the desired functionality. Customize widget settings to align with your design goals.
-- **Dynamic Filters**: Implement filter widgets to allow users to refine data displayed on the page. Cascading filters can provide a more interactive and personalized experience.
-
-#### Consistent Styling
-
-Applying consistent styling across your pages helps create a professional and cohesive look, enhancing the overall user experience.
-
-- **Use Themes and Templates**: Utilize Kianda’s theming and templating features to apply consistent styles across all your pages. This saves time and ensures uniformity.
-- **Custom CSS**: If needed, apply custom CSS to fine-tune the appearance of your widgets and layouts. This allows for greater control over the visual design.
-- **Visual Hierarchy**: Establish a clear visual hierarchy using font sizes, colors, and spacing to guide users' attention to the most important elements on the page.
-
-#### Accessibility Considerations
-
-Making your pages accessible ensures that all users, including those with disabilities, can use your applications effectively.
-
-- **Text Alternatives**: Provide text alternatives for non-text content, such as images and icons, to ensure screen readers can interpret them.
-- **Keyboard Navigation**: Ensure that all interactive elements can be accessed and used with a keyboard.
-- **Colour Contrast**: Use sufficient color contrast to make text and other elements easily readable for users with visual impairments.
-
-#### Regular Maintenance and Updates
-
-Keeping your pages up-to-date and well-maintained is crucial for long-term success. Regularly review and update your pages to ensure they remain relevant and functional.
-
-- **Monitor Performance**: Regularly check page performance and make necessary optimizations. Use analytics to understand user behavior and identify areas for improvement.
-- **User Feedback**: Collect and analyze user feedback to identify pain points and areas for enhancement. Continuous improvement based on user feedback ensures your pages meet user needs.
-- **Documentation**: Maintain clear and detailed documentation of your pages, including design decisions, configurations, and updates. This helps in managing changes and onboarding new team members.
-
-By following these best practices, you can design pages in Kianda that are user-friendly, performant, and visually appealing. These practices help ensure that your pages provide a positive experience for your users and effectively support your business processes.
-
-
-
-#### Quick Start 
-
-1. [Forms and controls](../form-controls-layout/)
-2. [Connect to data sources](../connect-your-data/)
-3. [Process logic with rules](../plan-your-process/)
-4. **Publish a process with pages**
+- <span id="user-centric-design"></span><span id="effective-use-of-widgets"></span>Watch a test user start a request and find an old one without help. Check [page and widget visibility](/platform/pages/#who-can-use-the-page) separately from process access.
+- <span id="performance-optimization"></span>Use pagination and a small set of useful columns. Test with enough records to reach a second page.
+- <span id="consistent-styling"></span><span id="accessibility-considerations"></span>Use consistent labels, readable contrast and descriptive button text. Check that the launcher and record links are reachable with the keyboard.
+- <span id="regular-maintenance-and-updates"></span>After changing a design, reopen a new and an older record. Check both against the [List configuration](/platform/pages/list/).

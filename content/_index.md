@@ -22,8 +22,8 @@ Use these guides to build applications in the visual designer, develop custom co
     <div class="card h-100">
       <div class="card-body d-flex flex-column">
         <h3 class="h4 mt-0">Build your first app</h3>
-        <p>Create forms, arrange controls, connect data and add workflow rules. Follow the quick-start guide to build a process app and give users access through Pages.</p>
-        <p class="mt-auto mb-0"><a href="/quick-start/">Start the quick-start guide</a></p>
+        <p>Try a purchase request here in the docs. Then build it in Designer, catch a missing supplier and reopen the completed request from a dashboard.</p>
+        <p class="mt-auto mb-0"><a href="/quick-start/">Try the purchase request</a></p>
       </div>
     </div>
   </div>
