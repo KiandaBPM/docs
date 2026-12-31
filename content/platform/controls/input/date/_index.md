@@ -4,7 +4,11 @@ weight: 1
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Use **Date** to ask when a purchase is needed. A delivery deadline may need only a day. A review meeting needs both a start time and an end time. Decide which question the field should answer before you set a default.
+Use a **Date** control to capture a calendar date, with a time if the task needs one. **Display format** determines what users see. **Manual date entry** governs whether they may type a value as well as use the picker. A default supplies a starting value. Check what happens when an existing record is reopened before applying one.
+
+**Example — choose the precision of a deadline**
+
+A delivery deadline might need only a day. For a meeting, use separate start and end fields with times so that a rule can tell how long it lasts.
 
 ![Needed by uses Date only. Review starts and Review ends each use Date and time.](/images/date-choice.svg)
 

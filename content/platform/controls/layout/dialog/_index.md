@@ -3,6 +3,12 @@ title: "Modal dialog control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+A **Modal dialog** displays content over a form while the user stays in the same task. Use one for short instructions, reminders or warnings that need attention at a particular moment. Put essential instructions directly on the form if people need to refer to them while typing.
+
+The **Dialog** holds the content. A rule controls when it opens. Choose a trigger that suits the task, such as a button for optional help or a change to a field for a reminder.
+
+**Example — help someone find an asset code**
+
 Someone entering an **Asset code** may need help finding the number on the equipment. Give them a **View instructions** button. It opens a **Dialog** with an example and a **Close** button so they can return to the same request.
 
 ![The Where to find the code dialog explains where to look for the tag and gives P-104 as an example. Close is the only footer button.](/images/layout-guide-instructions.jpg)

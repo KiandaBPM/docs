@@ -6,7 +6,13 @@ typora-root-url: ..\..\..\..\static
 
 ## Introduction
 
-Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The **Kianda add-in** inserts smart tags into the template. The [Generate excel workbook rule](/platform/rules/files/generate-excel-document/) fills a new workbook with values from a particular request.
+The **Kianda add-in for Excel** lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.
+
+The [Generate excel workbook rule](/platform/rules/files/generate-excel-document/) uses the template to create the output workbook for a record.
+
+**Example — put purchase lines in a workbook**
+
+Put a supplier code in one cell and the purchase lines in a table. Each request can use the same template, even if the number of items changes.
 
 ![Worksheet plan with Supplier code in A2, a smart tag in B2, headings in row 6 and table tags starting in A7.](/images/excel-purchase-layout.svg)
 

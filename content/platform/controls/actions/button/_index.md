@@ -4,6 +4,12 @@ linkTitle: "Button control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+A **Button** gives someone a deliberate way to start one or more rules. The title tells the user what to expect. The attached rules determine what actually happens when the user clicks it.
+
+Before adding a new button, inspect the existing buttons and their rules. Decide whether this action needs validation, whether it should advance the workflow and whether the form should stay open.
+
+**Example — save a draft and keep working**
+
 An inspector wants to save a half-written note and carry on working. A **Save** button that also closes the form interrupts them. Add a **Save and continue** button with a single **Save form** rule. Keep the final handover on **Submit**.
 
 ## How to get started

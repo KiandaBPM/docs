@@ -3,6 +3,10 @@ title: "Field group control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+A **Field group** displays a selection of existing fields from another form in the same process. Use it when two stages need the same answers. A Panel organises controls on the current form. A Sub-Form brings in a separate record.
+
+**Example — review existing answers**
+
 A reviewer needs the **Asset code** and **Location** entered on **Request**. Add a **Field group** to **Review** to show both answers without asking anyone to type them again.
 
 **A Field group references the original fields.** In an editable group, changing an answer can change it on the first form too. If the reviewer needs to record a different code while preserving the original, add a separate **Verified asset code** input.

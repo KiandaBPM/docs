@@ -4,7 +4,13 @@ weight: 6
 typora-root-url: ..\..\..\..\static
 ---
 
-To send a purchase approval from a shared address, first check whether your workspace already uses a [global SMTP connector](#setting-up-a-global-smtp-mail-connector). If the process only needs to send messages, choose **SMTP only**. You can set up sending without configuring an incoming mailbox.
+An **Email connector** gives Kianda a connection to a mail service. The connector determines which account and connection settings are available. A **Send email** rule determines when to send a message, who receives it and what it says.
+
+Use **SMTP** for sending mail. Configure **IMAP** only when the connection also needs to read a mailbox.
+
+**Example — send from a shared address**
+
+To send a purchase approval from a shared address, check for an approved [global SMTP connector](#setting-up-a-global-smtp-mail-connector) first. If you need a separate connection for sending alone, choose **SMTP only**.
 
 ## How to get started
 

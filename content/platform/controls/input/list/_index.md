@@ -4,7 +4,13 @@ weight: 3
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Use a **List** when people should choose from known options. In this example, a buyer sees a supplier name, while the form uses the selected record’s **Process ID** to look up payment terms. A separate **Purchase type** list shows how to pair short codes with readable labels.
+A **List** presents a set of choices. Enter the options in Designer for a short, stable set, or use a connected source when the options are maintained elsewhere. Decide whether the user can choose one item or several, which label they should see and which value the process should store.
+
+For a **cascading list**, filter the options of a second list using the first selection. Use **Edit conditions** on the dependent list and check the available choices when the first value changes or is cleared.
+
+**Example — show supplier names and store IDs**
+
+A buyer sees a supplier name, while the form uses the selected record’s **Process ID** to look up payment terms. A separate **Purchase type** list pairs short codes with readable labels.
 
 ## How to get started
 

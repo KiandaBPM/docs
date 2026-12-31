@@ -4,7 +4,13 @@ weight: 2
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Use **Layout** to organise a form. On an equipment request, group the asset code and location under **Equipment details**. Give the person arranging the visit a separate **Site access** section.
+**Layout** controls organise what people see and how they move through a form. A **Panel** holds related controls. **Richtext** provides instructions or headings. A **Field group** displays existing fields from another form in the same process, while a **Sub-Form** displays a linked record.
+
+Choose a separate form when a task needs its own owner or submission. A new section alone keeps the work on the current form.
+
+**Example — organise an equipment request**
+
+On an equipment request, group the asset code and location under **Equipment details**. Give the person arranging the visit a separate **Site access** section.
 
 ## Getting started with Layout fields
 

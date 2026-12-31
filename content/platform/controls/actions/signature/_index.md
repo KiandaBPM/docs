@@ -4,6 +4,10 @@ linkTitle: "Signature control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+A **Signature** control captures a signature on a form. Choose the signing options that suit the people completing the form, then decide when they should sign and how the record will be saved. If signing is part of an approval, configure the approval action and its rules separately.
+
+**Example — sign twice during an inspection**
+
 An inspector signs the inspection after reviewing the notes and photo. When the same person signs a second field, Kianda can offer the drawing they used last time. **Auto save signature** remembers that drawing. The signing dialog still opens, and the inspector decides whether to use it.
 
 ## How to get started

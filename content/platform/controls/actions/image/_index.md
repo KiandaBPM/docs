@@ -4,7 +4,11 @@ linkTitle: "Image control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-To show everyone the same pump diagram, give an **Image** control a URL. To let each inspector photograph a joint and mark it for the reviewer, collect the photo in a **File** field and display it in an **Image** field.
+An **Image** control displays a picture on a form. Choose a URL for a fixed image shared across records, or a **File** field for a picture that can vary with each record. The File field holds the upload. The Image control displays it and can offer annotation tools.
+
+**Example — compare a diagram with a site photo**
+
+For the same pump diagram on every inspection, use a URL. For a photograph that each inspector can mark up, use the inspection's File field.
 
 ## How to get started
 

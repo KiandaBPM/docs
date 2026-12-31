@@ -5,9 +5,13 @@ description: "Display a child record on a form or link a Sub-Form to a table so 
 typora-root-url: ..\..\..\..\..\static
 ---
 
-A subcontractor supplies two insurance certificates with a pre-qualification questionnaire (PQQ). The approver needs to see both in the questionnaire, and the team needs to track each certificate's expiry date separately. Use **Layout** > **Sub-Form** to display the certificate records inside the PQQ.
+A **Sub-Form** displays a record from another process inside the form you are designing. The containing record is the **parent**. The linked record is the **child**. Use this control when an item needs its own record as well as a place in the parent form.
 
-Each questionnaire is a **parent record**. Each certificate is a **child record** in a separate process. The fields you display still belong to the certificate. Changing the certificate's verification status changes the child record.
+For repeating answers that only belong to the parent, consider a Table. For a separate record per row, link a Sub-Form to the Table.
+
+**Example — keep separate certificate records**
+
+A subcontractor supplies two insurance certificates with a pre-qualification questionnaire (PQQ). Each certificate needs its own expiry date and verification status. Display both child records inside the questionnaire. Changing a displayed certificate's status changes that certificate.
 
 ## Choose a layout
 
