@@ -3,155 +3,83 @@ title: "Richtext control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**Richtext fields** can be used to create custom rich text content in forms, such as an attractive banner. They provide optimum formatting options, such as bold and italics, or the option to insert images or links.
-
-For example, we may want to insert some colourful headings into a Training Approval form within an Education Request process (where employees can request training in a Training Request form and their manager then either approves or rejects this request in a Training Approval form).
-
- 
+Use **Richtext** to show a heading, instructions or a message that includes a value from the form. If the person filling in the form needs to **write** a formatted answer, use a [Text box](/platform/controls/input/textbox/) in **Rich text** mode.
 
 ## How to get started
 
-1. To add a **Richtext field** to a form, first open the relevant process - in our case, we will open the Education Request process. Go to [Create First Process](/getting-started/create-first-process/) to learn how to create your first process.
+Open a test process you can edit in **Administration** > [Designer](/platform/designer/). You need **Administrator** or **Design business process** access. On the **Request** form, add a blue **Equipment details** heading above the fields it introduces.
 
-2. Then select the form within that process to which you want to add the **Richtext field** (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible). We will select the 'Training Approval' form: 
+### Add a blue section heading
 
-   ![Select form to insert Richtext field](/images/richtext-example-select-form.jpg)
+1. Select the **form**. Choose **Controls** > **Layout** > **Richtext**.
+2. Enter `Equipment heading` in **Title** and check **Name (Unique)**. This title helps you find the control in Designer.
+3. Enter `section-title` in **Custom CSS class name**, without a leading dot. Type `Equipment details` in the **Richtext** editor.
+4. Under **Colour scheme**, select the dark blue swatch at the left. Choose **OK**. In **Field properties**, leave **Show title** clear and set **Layout** to **12**.
 
-   The Training Approval form contains two panels (as indicated above), neither of which currently has a heading. For the first panel, we will insert a Richtext heading titled 'Training Details' and, for the second panel, we will insert a Richtext heading titled 'Approval Decision'. 
+![The Richtext editor shows the section-title class, Equipment details in the body and the first dark blue colour swatch selected.](/images/layout-guide-heading.jpg)
 
-3. To insert a **Richtext field** into the first panel in the form:
+*The class styles the heading. **Colour scheme** sets the background of the strip. The toolbar colour tool formats selected text.*
 
-   - Select that panel by clicking on the drag handle button ![Drag handle button](/images/draghandlewhite-frame.png).
+### Add the panel and repeat the section
 
-   - Then click on **Controls** in the left-hand pane to expand the Controls menu and select **Layout** to view the range of Layout controls.
+1. Select the **form** again and add a [Panel](/platform/controls/layout/panel/#build-two-sections-on-one-form) below the heading. Use `panel-card` on the panel, keep its white background and leave **Show title** clear.
+2. Select the panel to add **Asset code** and **Location**. Return to the form to add the next heading, **Site access**, followed by its own panel for **Access notes**.
 
-   - Click on **Richtext**.
+![Two blue headings on the same form. Each heading sits above its own white panel.](/images/layout-guide-sections.jpg)
 
-   ![Insert Richtext field](/images/richtext-insert.jpg)
+*The two headings use the same class and colour. Give each control its own name so you can select the right one in a rule.*
 
-4. A **New field - Richtext** dialog box will open with a range of options you can choose from for your new Richtext field:
+### Include a value from the form
 
-  ![Richtext dialog box](/images/richtext-dialog2.jpg)
+An instruction under **Asset code** can repeat the code as the user types. This time, select the **Equipment details panel** so the prompt sits inside the card.
 
-  
+1. Select the **Asset code** text box and check **Name (Unique)** in its pencil editor. In this example the name is `assetCode`. Close the editor.
+2. Select the panel and add another **Richtext** control. Give it the title `Equipment summary`. Leave **Show title** off and use the plain background.
+3. Type `Check the asset tag` followed by a space in the editor. Insert the field reference using the ellipsis and [Expression builder](/platform/rules/general/expression-builder/). Select **Asset code** under **Request**. For this field name, the complete line is `Check the asset tag [assetCode]`.
 
-5. **Title** - You can change the title of the Richtext field from the default title of '**Richtext 1**'.
+![The Richtext editor contains the words Check the asset tag followed by the field reference in square brackets.](/images/layout-guide-token.jpg)
 
-6. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
+Confirm with **OK**, save the design and select **Run**. Start with **Asset code** blank. Enter `P-104`, then replace it with `P-105` and leave the box.
 
-7. **Help text** - You can insert text to help the form user - if you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
+![Asset code contains P-105 and the text below it reads Check the asset tag P-105.](/images/layout-guide-prompt.jpg)
 
-8. **Custom CSS class name** - You can type the name of a CSS class to allow the Richtext to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
+*With an empty box, the prompt still reads “Check the asset tag”. Choose wording that makes sense before anyone has entered a value.*
 
-9. **Richtext** - Here you can insert the text you want to appear and can choose from an wide array of styles and formats, including **Style,** **Colour**, **Bold**, **Underline**, **Remove font style**, **Font size**, **Font family**, **Unordered list**, **Ordered list**, **Paragraph**, and **Table**. You can also choose to insert a **Link** or **Picture**, if you click on the **Picture** button ![Picture button](/images/picture-button.jpg)you will be redirected to the **File storage** area where you can search for existing images stored in the Kianda file system. Here you can create a folder, upload a file and delete files. 
+### Format longer instructions
 
-   ![Storage files management area](/images/storage-files-upload.jpg)
+Use the editor toolbar to choose a style, emphasise a phrase, insert a list or table, or add a link. **Select a picture** opens file storage. Choose an image the intended readers can access. **Code View** lets you inspect the HTML. **Help** lists keyboard shortcuts.
 
-   You can also switch to **Code view**. For example, if you click on **Code view** button ![Code view button](/images/code.png)you can copy HTML code directly into the text. 
-
-   Type in the text you want to use into the body of the Richtext box - in our example, we will insert the text 'Training Details' (the title we want to use for the first panel in our form), bold it, choose font size 14 and a blue colour scheme:
-
-   ![Example of Richtext body text](/images/richtext-example-body-text.jpg)
-
-   You can click on the **Help** button ![Help button](/images/help.png) to get a list of over 20 keyboard shortcuts that you can use to style your text.
-
-   ![Richtext help](/images/richtext-help-shortcuts.jpg)
-
-   Click on the **Ellipsis** button ![Ellipsis button](/images/ellipsis-16401854043731.png) if you want to add an expression - see [Expression builder](/platform/rules/general/expression-builder/) for more details.
-
-10. **Colour scheme** - You can choose from Navy, Green, Blue, Amber, Red or White Colours for your rich text background.
-
-11. Once you have completed the **New field - Richtext** dialog box, click **OK** ![OK button](/images/ok.png) and the new **Richtext field** will be added to your form.
-
-In our example, it is inserted at the bottom of the panel we added it to. The same steps can be repeated in order to insert a Richtext heading in the second panel, titled 'Approval Decision'.
-
-![Richtext field inserted](/images/richtext-inserted.jpg)
-
-By default, the Richtext **Title** will not be shown (unless you choose to display it, by selecting the **Show title** checkbox in the Field properties menu to the right).
-
-
+For instructions that only some people need, put the Richtext inside a [Dialog](/platform/controls/layout/dialog/) opened by a button. Keep instructions everyone needs beside the relevant field.
 
 ### How to edit, move and delete Richtext fields
 
-To edit a **Richtext field**:
+Select the field's handle, then the pencil. Change the **Richtext** body to update what readers see. Choose **OK** to apply your changes or **Close** to leave the editor.
 
-1. Select the field (by either clicking on the field title or on the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
+If the heading is inside the white card, select the heading and choose **Move** > **Move Before**. Choose the **panel** as the destination and select **OK**. Choosing the first input places the heading inside the panel. You can also drag the heading by its handle.
 
-![Select Richtext field to edit](/images/richtext-select-to-edit.jpg)
+![Move field for Equipment heading with Move Before selected and the Equipment details panel on Request as the destination.](/images/layout-guide-move.jpg)
 
-The **Edit field - Richtext** dialog box will open, enabling you to choose from the same range of options as appear in the **New field - Richtext** dialog box (as already discussed in [How to get started](/platform/controls/layout/richtext#how-to-get-started)).
-
-![Richtext field edit dialog box](/images/richtext-edit-dialog2.jpg)
-
-
-
-To move a **Richtext field**:
-
-1. Select the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png). 
-2. Drag and drop the field wherever you want to move it to within your form. 
-
-In our example, we can move the new Richtext heading to the top of the first panel in the Training Approval form:
-
-![Move a Richtext field](/images/richtext-move.jpg)
-
-
-
-To delete a **Richtext field** from your form:
-
-1. Select the field (by clicking on the **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png). 
-
-3. Click on **OK** to confirm. Click on **Cancel** if you wish to cancel the deletion.
-
-   
-
+To remove the heading, select its bin and confirm with **OK** or choose **Cancel**. Check any rules that refer to the heading. A separate panel remains in place.
 
 ### How to preview your Richtext field
 
-To see how your Richtext field or fields will look to a user on a PC or mobile phone:
+Save the design and choose **Run**. Compare **Desktop preview**, **Tablet preview** and **Mobile preview**. Each heading should appear once, immediately above the right card. Check the contrast and try a longer value in the prompt.
 
-1. Save your changes.
-2. Click on the **Preview** button ![Preview](/images/preview.png).
-3. Click on **Desktop preview** button ![Desktop preview button](/images/desktop.png) to see how the form will look when viewed on a PC or click on the **Mobile preview** button ![Mobile preview button](/images/mobile.png) to see how it will look on a mobile phone.
-
-From our example, the new Richtext headings - 'Training Details' and 'Approval Decision' - could look like this when a user views the form on their mobile phone: 
-
-![Richtext previewed on a mobile phone](/images/richtext-preview-mobile.jpg)
-
-
+| What you see | What to check |
+| --- | --- |
+| A blank strip or only the Designer title | Put the words in the **Richtext** body. |
+| Two labels above the same inputs | Clear **Show title** on both the Richtext and the Panel. Keep the text in the editor. |
+| A heading with no blue background | Choose the blue **Colour scheme** below the editor. Check `section-title` in **Custom CSS class name** and any workspace [CSS overrides](/low-code/global-css/). |
+| The prompt shows the wrong value | Check the field name and select the source again in the expression builder. |
 
 ## How to edit Richtext field properties
 
-To view or edit the field properties associated with a **Richtext field**, select the field (by clicking on the title or drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
-
-![Richtext field properties](/images/richtext-field-properties.jpg)
-
-In the example shown here, the **Field properties** associated with the 'Training Details' Richtext field include:
-
-- **Field type** - Richtext
-- **Title** - the title of the Richtext field (default name '**Richtext 1**' unless you change this)
-- **Show title** - this is not selected, which means that the Richtext title will not be shown in the form
-- **Required** - this is not selected, so the Richtext field is not a mandatory field for the user to complete
-- **Enabled** - the field is enabled so the user can edit it (not relevant for a richtext heading which the user will not interact with)
-- **Visible** - this is selected, so the Richtext field will be visible to users
-- **Layout** - the width of the blue bar can be adjusted to change the width of the Richtext field on PC or mobile. To view the mobile width, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right of the Layout option.
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
-
-
+Select the heading to open [Field properties](/platform/controls/properties/#field-properties). **Visible** controls the whole Richtext field. **Show title** controls its extra label. Keep the heading and the panel the same width. If a rule hides the section, include both controls in the rule.
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
-
-
+Choose **Save** in Designer. Use [Version History](/platform/designer/#version-history) to review earlier designs.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **Richtext control**, find out more about the other types of **Layout fields** you can add to a Kianda process:
-
-- [Field group control](/platform/controls/layout/field-group/)
-- [Modal dialog control](/platform/controls/layout/dialog/)
-- [Panel layout control](/platform/controls/layout/panel/)
+[Show the same asset code on a review form](/platform/controls/layout/field-group/) and see what happens if the reviewer changes it.

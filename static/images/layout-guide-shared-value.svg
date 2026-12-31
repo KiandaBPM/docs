@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="316" viewBox="0 0 520 316" role="img" aria-labelledby="title description">
+  <title id="title">Two ways to show an asset code on Review</title>
+  <desc id="description">The Asset code on Request and a mirror in the Field group on Review share P-105. A new Verified asset code box on Review holds a separate answer.</desc>
+  <rect x="1" y="1" width="518" height="314" rx="14" fill="#f6f8fc" stroke="#d7dfec"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#162d49">
+    <g font-size="20" font-weight="bold">
+      <text x="20" y="35">Request</text>
+      <text x="274" y="35">Review</text>
+    </g>
+    <g fill="#fff" stroke="#9eacd4" stroke-width="1.5">
+      <rect x="20" y="49" width="226" height="76" rx="8"/>
+      <rect x="274" y="49" width="226" height="76" rx="8"/>
+    </g>
+    <text x="36" y="78" fill="#40538b">Original text box</text>
+    <text x="36" y="105" font-weight="bold">Asset code</text>
+    <text x="290" y="78" fill="#40538b">Field group</text>
+    <text x="290" y="105" font-weight="bold">Asset code</text>
+    <path d="M133 125v31H387v-31M260 156v18" fill="none" stroke="#4054b4" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#4054b4">
+      <circle cx="133" cy="125" r="4"/>
+      <circle cx="387" cy="125" r="4"/>
+      <rect x="95" y="171" width="330" height="51" rx="9"/>
+    </g>
+    <text x="260" y="204" font-weight="bold" font-size="20" text-anchor="middle" fill="#fff">One shared value · P-105</text>
+    <rect x="20" y="239" width="480" height="59" rx="9" fill="#e1f3ee" stroke="#87b8ac"/>
+    <text x="36" y="263" fill="#10594c" font-weight="bold">Separate answer on Review</text>
+    <text x="36" y="286" fill="#10594c">Add a new box for Verified asset code.</text>
+  </g>
+</svg>

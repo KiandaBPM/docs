@@ -4,7 +4,7 @@ weight: 2
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Use **Layout** to group fields, show instructions or bring a separate record into a form. For example, use **Panel** to group the subcontractor's contact details and **Sub-Form** to display a certificate with its own record.
+Use **Layout** to organise a form. On an equipment request, group the asset code and location under **Equipment details**. Give the person arranging the visit a separate **Site access** section.
 
 ## Getting started with Layout fields
 
@@ -26,7 +26,15 @@ In **Administration** > [Designer](/platform/designer/), open a test process you
 
 #### How to add Layout fields
 
-Choose the control from **Layout**. For a **Panel**, select the new panel, give it a **Title** and turn on **Show title** if the heading should be visible. Select the panel before adding the fields that belong together.
+To [build two sections](/platform/controls/layout/panel/#build-two-sections-on-one-form), repeat these steps for each part of the form.
+
+1. Select the **form** and add **Richtext**. Type the heading in the editor, enter `section-title` in **Custom CSS class name** and choose the dark blue **Colour scheme**.
+2. Select the **form** again and add a **Panel** directly below the heading. Use `panel-card` in the panel's **Custom CSS class name** and keep the white background.
+3. Select the **panel** and add its inputs. Return to the **form** before you start the next heading.
+
+![Equipment details above a white card with Asset code and Location, then Site access above a second card with Access notes.](/images/layout-guide-sections.jpg)
+
+*Each blue heading sits outside its card. The first card also has a [prompt that uses the asset code](/platform/controls/layout/richtext/#include-a-value-from-the-form) and a [help button](/platform/controls/layout/dialog/#open-the-dialog-from-a-button).*
 
 For a **Sub-Form**, create the child process first. In the new field dialog, choose **Select a process design** and select the fields to display. See [Sub-Form](/platform/controls/layout/subform/) for a worked example.
 
@@ -36,7 +44,7 @@ Select the field title or drag handle ![Drag handle](/images/draghandlewhite-fra
 
 #### How to move Layout fields
 
-Drag the field by its handle ![Drag handle](/images/draghandlewhite-frame.png) to the new position. If you move a panel, the fields inside it move together. Check the result on a narrow screen.
+Drag the field by its handle ![Drag handle](/images/draghandlewhite-frame.png) to the new position. The fields inside a panel move with it. Move a separate Richtext heading as well. Check the result on a narrow screen.
 
 #### How to delete Layout fields
 
@@ -46,7 +54,7 @@ Deleting a parent record is a separate operation. Check [Cascade delete child re
 
 ### How to edit Layout field properties
 
-Select a control to see **Field properties** on the right. Check **Field type** and **Title** to confirm the selection. **Show title** controls the heading. **Visible** controls whether the field is shown and **Enabled** controls interaction. Where available, **Required** marks a value as mandatory.
+Select a control to see **Field properties** on the right. Check **Field type** and **Title** to confirm the selection. **Show title** controls the field label. In the two-section example, leave it off for both Richtext and Panel so that only the heading in the Richtext editor appears. **Visible** controls whether the field is shown and **Enabled** controls interaction. Where available, **Required** marks a value as mandatory.
 
 Use the blue **Layout** bar to set the width. Expand the layout options to check **Mobile Layout**. For example, two fields that share a row on desktop can each use the full width on a phone. See [Field properties](/platform/controls/properties/#field-properties).
 

@@ -3,133 +3,71 @@ title: "Field group control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-A **Field group** control is a convenient way to mirror a group of fields that are in another form within your process and reference those fields in your new form, making process design sleeker and more efficient. 
+A reviewer needs the **Asset code** and **Location** entered on **Request**. Add a **Field group** to **Review** to show both answers without asking anyone to type them again.
 
-For example, in an Education Request Process - where employees can request training in a 'Training Request' form and their manager can either approve or reject that request in a 'Training Approval' form - we may want to mirror some of the fields from the first form in the process, 'Training Request', into the second form 'Training Approval'. We will keep this example in mind as we learn more about using the **Field group control**.
+**A Field group references the original fields.** In an editable group, changing an answer can change it on the first form too. If the reviewer needs to record a different code while preserving the original, add a separate **Verified asset code** input.
 
+![The Review form shows Equipment to review with Asset code P-104 and Location Pump room.](/images/layout-guide-mirror.jpg)
+
+| What the reviewer needs | Control to use |
+| --- | --- |
+| The current answers from another form in this process | **Field group** |
+| A place to record a new decision or correction | New inputs in a [Panel](/platform/controls/layout/panel/) |
+| A sentence that includes a value, such as “Check the asset tag P-104” | [Richtext with a field reference](/platform/controls/layout/richtext/#include-a-value-from-the-form) |
+| Another process's record, such as an equipment certificate | [Sub-Form](/platform/controls/layout/subform/) |
 
 ## How to get started
 
-1. To add a **Field group** to a form, first open the relevant process - in our case, we will open the Education Request Process. 
+Open a test design in **Administration** > [Designer](/platform/designer/) with **Administrator** or **Design business process** access. Use two forms in the same process, **Request** and **Review**. To follow the exercise without submitting a record, make both forms available in **Run**. In a practice process, you can set [Activate with](/platform/designer/forms/#new-form-creation) on **Review** to **Request** so both are active together.
 
-2. Then select the form within that process that you want to add the field to (so that the **Edit Form** button ![Edit form button](/images/penicon.png) is visible) - we will select the 'Training Approval' form. Go to [Create First Process](/getting-started/create-first-process/) to learn how to create your first process.
+1. On **Request**, check that **Equipment details** contains the **Asset code** and **Location** text boxes. If you need to create them, follow [Build two sections on one form](/platform/controls/layout/panel/#build-two-sections-on-one-form).
+2. Select the destination form, **Review**, then choose **Controls** > **Layout** > **Field group**. Give the group the **Title** `Equipment to review` and check **Name (Unique)**.
+3. Under **Select fields to group or mirror**, expand **Request** and then **Equipment details** using the plus signs on the left. Select the **Asset code** and **Location** rows by name. The **Add** shortcut on the right creates a field.
+4. Expand **Grouped fields**. Check that the list contains exactly those two inputs, with **Asset code** first. Drag a row by its handle to change the order. The bin beside a row removes that reference from the group.
+5. Select **OK**. Select the group on **Review** and turn on **Show title** to display **Equipment to review**. If the form already has a separate blue Richtext heading, leave **Show title** clear.
 
-   ![Select form to insert Field group control](/images/field-group-example1.jpg)
+![Under Request, the two selected text boxes are highlighted. Grouped fields lists Asset code first and Location second, with a handle, pencil and bin on each row.](/images/layout-guide-group.jpg)
 
-   Our **Training Approval** form contains two Panels - the first Panel currently only contains the Richtext field titled 'Training Details', the second Panel contains fields related to the approval decision. Panels are sections within your form - to learn more, go to [Panel control](/platform/controls/layout/panel/). We will use the **Field group control** to add fields from the 'Training Request' form to the first panel.
+*Select the two inputs individually. The heading, instruction text and help button stay on Request.*
 
-3. Insert the **Field group** by clicking on **Controls** in the left-hand pane to expand the Controls menu, then select **Layout** to view the range of Layout controls and click on **Field group**. 
+### Check what an edit changes
 
-   ![Insert field group](/images/field-group-insert.jpg)
+![The original Asset code on Request and its mirror on Review share one value. A new Verified asset code text box keeps a separate answer.](/images/layout-guide-shared-value.svg)
 
-4. A **New field - Field group** dialog box will open with a range of options you can choose from for your new Field group: 
+*Illustration of the relationship between the two forms. A new box lets the reviewer record a different answer.*
 
-   ![New field group dialog box](/images/field-group-dialog2.jpg)
+Use fictional values in a test design. Save the design and choose **Run**. For this test both forms and the mirrored fields must be editable.
 
-   
+| Try this | Check the result |
+| --- | --- |
+| On **Request**, enter `P-104` and `Pump room`. | Both answers are visible on **Request**. |
+| Open **Review**. | The group shows `P-104` and `Pump room`. |
+| In the group, change `P-104` to `P-105`. Leave the field and return to **Request**. | **Asset code** now shows `P-105`. **Location** is still `Pump room`. |
 
-5. **Title** - You can change the title of the Field group from the default title of '**Field group 1**'.
+![On Request, Asset code and the optional Richtext prompt both show P-105 after the change on Review.](/images/layout-guide-prompt.jpg)
 
-6. **Name** - This is a unique name for the field and inherits a camel case version of the entered Title.
+*This checks the shared value in the open form. You can close the preview without saving or submitting a record.*
 
-7. **Help text** - You can insert text to help the form user to complete the Field group - if you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
-
-8. **Custom CSS class name** - You can type the name of a CSS class to allow the Field group to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
-
-9. **Select fields to group or mirror** - You can choose one or more fields from the current process to group or mirror by clicking on the field or fields to select them. You can expand forms (listed with a plus sign beside them) to view all of the fields within them by clicking on the form title in the list. Select as many fields as you want.
-
-   In our example, we will select three fields in the 'Training Request' form that we want to be shown on the 'Training Approval' form - Employee Name, Type of Training and Reason:
-
-   ![Select fields to mirror in Field group](/images/field-group-select-fields-mirror.jpg)
-
-10. **Grouped fields** - The field(s) you select will automatically be grouped together in the **Grouped fields** section at the bottom of the dialog box - click on Grouped fields so that it expands to show the list of fields you have chosen:
-
-    ![Field group grouped fields](/images/field-group-grouped-fields.jpg)
-
-    The fields you have chosen being 'grouped' together will mean that you will be able to edit them and move them around your form as a group (rather than as individual fields). 
-    	
-    If there is a field or fields you do not want to be grouped, simply click on the **Bin/Trash icon** ![Grouped fields blue bin icon](/images/field-group-blue-bin.jpg) to the right and that field will no longer be grouped with the others. 
-    	
-    You can also change the order of the fields within the Field group by simply clicking on the field's **drag handle** button and dragging and dropping the field where you want it to be.
-
-    ![Move field within Field group](/images/field-group-grouped-move.jpg)
-    	
-    Note that selected fields grouped under the current field group are not copied only referenced.		
-
-11. Once you have completed the **New field - Field group** dialog box, click **OK** and the new **Field group** will be added to your form. 
-
-  By default, the **Title** of the new Field group will not be shown (unless you choose to display it, by selecting the **Show title** checkbox in the Field properties menu to the right). 
-
-  In our example, our new Field group contains the three fields we chose:
-
-  ![Move field group](/images/field-group-move.jpg)
-
-
+If **Review** is unavailable, check the form's visibility, workflow stage and ownership. If an answer is blank, reopen the group and check the source form, panel and field. A new text box with the same label has its own value.
 
 ### How to edit, move and delete Field groups
 
-To edit a **Field group**:
+Select the group's outer handle and choose the pencil. Expand **Grouped fields** to change the selection or order. The pencil beside an individual row opens **Mirror field**. Use **Mirror Label** for alternative wording such as `Requested asset code`. The label still refers to the same answer.
 
-1. Select the field (by either clicking on the field title or on the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)). 
-2. Click on the **Edit field** button (Pen icon) ![Edit field button](/images/penicon.png).
+![Mirror field Asset code offers a Mirror Label override.](/images/layout-guide-label.jpg)
 
-![Select field group to edit](/images/field-group-select-to-edit.jpg)
-
-3. The **Edit field - Field group** dialog box will open, enabling you to choose from the same range of options as appear in the **New field - Field group** dialog box (as already discussed in [How to get started](/platform/controls/layout/field-group#how-to-get-started)).
-
-![Field group edit dialog box](/images/field-group-edit-dialog2.jpg)
-
-
-
-To move a **Field group**:
-
-1. Select the field's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png). 
-2. Drag and drop the field wherever you want to move it to within your form. Note that the grouped fields are available to move and edit as a group within the form.
-
-To delete a **Field group** from your form:
-
-1. Select the group by clicking on the group's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png). 
-3. Click on **OK** to confirm (or click on **Cancel** if you wish to cancel the deletion).
-
-
+Drag the **group's** handle on the form to move the whole group. To remove one item, use the bin on its row inside **Grouped fields**. To remove the whole group from **Review**, select its outer handle and choose the bin. Check the selection before confirming with **OK**, or choose **Cancel**.
 
 ## How to edit Field group properties
 
-To view or edit the field properties associated with a **Field group**, select the field (by clicking on the field title or field drag handle button ![Drag handle button](/images/draghandlewhite-frame.png)) - the **Field properties** menu will appear in the right-hand pane.
+Select the group. In [Field properties](/platform/controls/properties/#field-properties), check **Field type** is **Field group**. Use **Show title** for the group label, **Visible** to display the group and **Layout** and **Mobile Layout** to set its width.
 
-![Field group Field properties](/images/field-group-field-properties.jpg)
-
-For example, the **Field Properties** associated with a **Field group** field titled 'Field group 1' are shown here and include:
-
-- **Field type** - The type of field, in this case a **Field group**.
-
-- **Title** - The Title of the field, in this case 'Field group 1'.
-
-- **Show title** - If this is selected, the Field group title will be shown in the form. In this case, the 'Show title' checkbox has *not* been selected, so it won't be shown in the form.
-
-- **Required** - If this is selected, the field will be mandatory for form users to complete.
-
-- **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-
-- **Visible** - If this is selected, the Field group will be visible in the form.
-
-- **Layout** - The width of the blue bar can be adjusted to change the width of the Field group as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-To learn more about the different options within the Field properties menu, go to [Field Properties](/platform/controls/properties#field-properties).
-
-
+For a read-only review, clear **Enabled** and test with the intended reviewer. Check that the answers display and cannot be changed through the group. Check the source form separately. For mandatory answers, test the actual submit action and its validation settings. A group label alone cannot tell you which source values are complete.
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
-
-
+Choose **Save** in Designer to keep the design. Review earlier versions in [Version History](/platform/designer/#version-history).
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **Field group control**, find out more about the other types of **Layout fields** you can add to a Kianda process:
-
-- [Modal dialog control](/platform/controls/layout/dialog/)
-- [Panel layout control](/platform/controls/layout/panel/)
-- [Richtext control](/platform/controls/layout/richtext/)
+[Add a separate help dialog](/platform/controls/layout/dialog/) or [set the field widths for smaller screens](/platform/controls/properties/#field-properties).
