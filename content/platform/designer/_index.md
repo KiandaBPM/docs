@@ -18,13 +18,21 @@ The **design** is reusable. When someone first saves or submits a new case, Kian
 
 Start by asking who provides the information and who acts on it. If one person completes everything in one sitting, one form with several sections may be enough. If someone else needs to make a decision, give that decision its own form. The forms can become active in sequence or together.
 
-### Practice process
+In **Administration** > **Designer**, you can start a design, edit a draft or reuse work from another process. Choose **Add new process** for an independent design. Use [Import](#import-forms) to reuse forms or fields in the current design. Use [Clone](#editing-forms) when you need another copy of a form in the same design.
 
-In this guide, a requester enters an asset code on **Request**. A reviewer checks the code and adds notes on **Review**. Both forms belong to one equipment request. You will build a draft and check when each form becomes available.
+### How to work in Designer
+
+The selected item determines what you can change. Select the process title for settings that affect the whole design, a form tab for one stage, or a control for a particular input or button. Check the [Properties pane](#properties-pane) before you add a rule. A rule attached to a button and a rule attached to form submission can run at different times.
+
+**Save** keeps a draft for further design work. **Run** opens a preview so you can test it. **Publish** makes a version available to end users. See [Version History](#version-history) if you need to check which version someone is using.
 
 Use a practice workspace where you have **Administrator** or **Design business process** access. Use fictional details and your own test account throughout. To work on someone else’s draft, check that you have [access to that design](/security/workspace-security/).
 
-> **Before you run a process**, check its rules. Opening a preview can run on-load rules. Buttons can send messages, update data or create real records. In this exercise, use **Save** in the Designer toolbar to save the design. Leave **Save** and **Submit** inside the running form alone.
+> **Before you run a process**, check its rules. Opening a preview can run on-load rules. Buttons can send messages, update data or create real records.
+
+### Practice process
+
+**Worked example — equipment request.** A requester enters an asset code on **Request**. A reviewer checks the code and adds notes on **Review**. Both forms belong to one equipment request. You can try this with one test account. Save the design in the Designer toolbar and leave the running form's **Save** and **Submit** buttons alone.
 
 ### Creating your first process
 
@@ -40,6 +48,10 @@ Select **form 1**. In **Form properties**, change **Title** to `Request`. Under 
 Check the tab and the field label. If the tab now says **Asset code**, you changed the form title. Change it back to **Request**, then select the text box itself.
 
 ## Add new forms
+
+Use **Add form** when another task needs its own fields or submission. Each form has a title, a unique name, owners and settings for when it becomes active. For the [choice between sections and forms](/platform/designer/forms/#one-form-or-several), consider who completes each task and when.
+
+**Example — add a review stage.**
 
 1. Select **Add form** beside the form tabs. Enter `Review` as the **Title** and check **Name (Unique)**.
 2. For this test, check that your test account owns both forms. Leave **Activate with** blank and keep **Submit mode** set to **Only this form**. Select **OK**.

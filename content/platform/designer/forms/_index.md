@@ -16,29 +16,44 @@ Think about who will use each form. A colleague might sign in to the workspace, 
 
 ### One form or several?
 
-Use **sections** to group related information that someone completes as one task. Use **separate forms** when parts of the work need their own owners, timing or submission.
+Use **sections** for related information that someone completes as one task. A separate form is useful when the work needs a different owner, starts at a different time or needs its own submission. You can also use separate forms as tabs when one person needs to move between substantial parts of a long record.
 
-For an equipment request, the requester can provide **Equipment details** and **Site access** together. [Build two sections on one form](/platform/controls/layout/panel/#build-two-sections-on-one-form). Put each title in a blue **Richtext** heading with `section-title`, followed by a **Panel** with `panel-card` containing that section's fields.
-
-The person checking the equipment has a different task. Give that person a **Review** form alongside **Request**. The reviewer can add notes to the same record without having to start another request.
+For a section within a form, [place a Richtext heading above a Panel](/platform/controls/layout/panel/#build-two-sections-on-one-form). One useful layout is a blue heading with `section-title` followed by a white Panel with `panel-card`. Place the section's fields inside the Panel and repeat the pair for the next section. A Panel groups fields visually. It shares the form's workflow.
 
 ### When can each person work?
 
-The **current form** is the stage the process has reached. The first form is normally current when work begins. If the reviewer must wait for the requester to submit, keep the forms in sequence. If both tasks can start together, use **Activate with** to make a group of forms active at the same time.
+The **current form** is the stage the process has reached. The first form is normally current when work begins. In a simple sequence, submitting the current form completes it and makes the next form active. A **form group** allows several forms to become active together.
 
-A **form owner** is responsible for a form on that record. By default, an owner with record access can edit an active, unfinished form. Someone who can read the form may still be unable to change it. **Submit mode** determines which forms finish together.
+A **form owner** is responsible for a form on a record. By default, an owner with record access can edit an active, unfinished form. Another person may be able to read the values without being able to change them.
 
-In both cases below, one test user owns both forms and submits them separately. Compare when that person can start **Review**.
+### New form considerations
+
+With **Administrator** or **Design business process** access, open the design in **Administration** > **Designer**. Select **Add form**, or select an existing form and its pencil to open **Edit form**. Use these settings to describe the task.
+
+| Setting | What to decide |
+| --- | --- |
+| **Title** and **Name (Unique)** | Give the tab a recognisable title. Check the unique name that identifies the form in the design. |
+| [Default owner(s)](/platform/designer/forms/owners/#creating-form-owners) | Choose who normally handles this form. A rule can change the assignment for an individual record. |
+| **Activate with** | Leave it blank for a separate stage. To start alongside another form, select that form here. The owners of each form still apply. |
+| **Submit mode** | The default, **Only this form**, completes the form being submitted. **All forms in edit mode** submits the editable forms together. A visible tab may be read-only. |
+| **Form icon** and **Form theme** | Help people recognise each stage when they move between tabs. |
+| [Enable quick actions](/platform/designer/forms/quick-actions/) | Offer selected users shortcuts for reassignment, corrections or an action you configure. |
+
+Select **OK** and save the design. Check [process security](/platform/designer/#security) for who can open the record and [display mode](/platform/designer/forms/display-mode/) for what each person can change. A separate tab alone gives no protection for sensitive answers.
+
+**Activation and submission are independent.** Forms can start together and still finish separately. Choose the combination that matches the work.
+
+### Examples of form structure
+
+- **One task with several sections.** An employee supplies equipment details and site access instructions in one sitting. Place both sections on **Request**.
+- **A handover.** A reviewer checks the submitted request. Add a **Review** form and leave **Activate with** blank so the review waits.
+- **Several forms at the same stage.** A subcontractor can fill in company, safety, financial and insurance details in any order. Activate the other three forms with the company details form. If the contractor should finish them together, check that all four are editable for that person before choosing **All forms in edit mode** on the form they submit.
+
+## Worked example — equipment request
+
+The comparison below keeps the owner and **Submit mode** the same. Only **Activate with** changes. Check whether **Review** is available before anyone submits **Request**.
 
 ![Two ways to start the same request. With separate stages only Request is active. When Review activates with Request both are active. Both examples keep Only this form.](/images/designer-guide-activation.svg)
-
-| Decision | Where to set it |
-| --- | --- |
-| Who can open the record? | Check [process security](/platform/designer/#security) and any security rules. |
-| Who handles each stage? | Set [Default owner(s)](/platform/designer/forms/owners/#creating-form-owners) on each form. A rule can change the assignment for a record. |
-| When does the work start? | By default the first form is current. **Activate with** lets another form become active alongside it. |
-| Can this person change a value? | Check the active forms, ownership and [display mode](/platform/designer/forms/display-mode/). |
-| Which forms finish together? | Check **Submit mode** on the form the user submits. |
 
 ### New form creation
 
@@ -51,17 +66,6 @@ Start with the **Request** form and **Asset code** field from [Process Designer]
 5. On **Review**, add a **Text box**, select it and set its **Title** to `Review notes`. Save the draft using the Designer toolbar.
 
 ![New form named Review with Procurement approver as an example group, Activate with blank and Only this form selected](/images/designer-guide-review.jpg)
-
-### New form considerations
-
-**For separate stages**, keep **Activate with** blank. In a simple sequence, submitting **Request** completes that form and makes **Review** current. A third form could record the handover of the equipment after review. Keep a separate approval stage if the reviewer must wait for the requester.
-
-**For a group of forms**, set **Activate with** on the form that should join another. Each form still has its own owners. Choose the submission behaviour separately.
-
-- **Only this form** submits the form where the user takes the action. Use it when each form needs its own submission.
-- **All forms in edit mode** submits the forms in edit mode together. Check which forms the intended user can edit before choosing this option. A visible tab alone does not tell you what will be submitted.
-
-**Form icon** and **Form theme** help people recognise each stage. Use [Enable quick actions](/platform/designer/forms/quick-actions/) if selected users need a shortcut such as reassignment.
 
 ### Try both forms together
 
@@ -87,7 +91,7 @@ Both forms are available before either is submitted. Switching tabs shows that t
 | What you want to do | Rule to check |
 | --- | --- |
 | Show another tab or return work to an earlier stage | [Go to form](/platform/rules/workflow/go-to-form/). Check **Set as current form** before changing the workflow. |
-| Give the review to a different person | [Assign form](/platform/rules/workflow/assign-form/). Check whether to keep the existing owners. |
+| Change the owner of a form | [Assign form](/platform/rules/workflow/assign-form/). Check whether to keep the existing owners. |
 | Make a value read-only during a task | [Field display mode](/platform/rules/form-actions/field-display-mode/). Choose the field or the whole form. |
 | Store a draft and keep the same stage | [Save form](/platform/rules/form-actions/save-form/). Inspect the other rules on the button too. |
 | Complete a stage | [Submit form](/platform/rules/form-actions/submit-form/). With automatic status, a group uses the title of its first form. |

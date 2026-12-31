@@ -7,7 +7,7 @@ typora-root-url: ..\..\..\..\..\static
 
 Use **Re-assign** when someone needs to hand a case to a colleague, **Edit** when an authorised person needs to correct an answer, or a **custom action** to put an existing button's behaviour in the menu. If every case needs the same handover, a workflow rule can handle it automatically.
 
-For example, on a long **Request** form, a **Close request** shortcut lets the user run the **Close** button's rules without scrolling to the bottom.
+**Example.** On a long **Request** form, a **Close request** shortcut lets the user run the **Close** button's rules without scrolling to the bottom.
 
 ![The open three-dot menu on Request offers Close request](/images/designer-guide-menu.jpg)
 
@@ -25,7 +25,7 @@ For example, on a long **Request** form, a **Close request** shortcut lets the u
 
 Use **Enable re-assign** when an authorised person needs to hand a particular request to someone else.
 
-1. On **Review**, select **Enable re-assign** and its **…** button.
+1. On the form you want to hand over, select **Enable re-assign** and its **…** button.
 2. In **Re-assign action users**, choose who can perform the handover. For example, a review coordinator might be allowed to reassign work when someone is away.
 3. Select **Allow form owners** if the current owners may also hand over their work. Confirm both dialogs and save the design.
 
@@ -51,7 +51,15 @@ If you only intend to correct a value, check for submission, reassignment, notif
 
 ### Enable custom action
 
-Try a **Close request** shortcut in the [unpublished practice design](/platform/designer/#add-new-forms). Use an administrator test account for the example. Closing a form can discard unsaved entries.
+A custom action runs the rules of the selected action field. Choose the audience in **Custom action users** and decide whether to include form owners. Inspect the target's rules and conditions before offering the shortcut.
+
+| Setting | Effect |
+| --- | --- |
+| **Action label** | The command users see in the menu. Choose a verb that describes what will happen. |
+| **Target action field** | The field whose action runs. Changing its rules can also change the shortcut's behaviour. |
+| **Action display mode** | **Read-only mode** shows the command when viewing, **Edit mode** when editing and **Both** in either mode. The audience settings still apply. |
+
+**Worked example — close a long form.** Try a **Close request** shortcut in the [unpublished practice design](/platform/designer/#add-new-forms). Use an administrator test account for the example. Closing a form can discard unsaved entries.
 
 1. Select the **Close** button on **Request** in Designer. Expand **Rules** and check that its only action is [Close form](/platform/rules/form-actions/close-form/). Check the close rule for a redirect. If the button redirects, saves, submits or runs other actions, use a clean practice form instead.
 2. Select **Request** again, open **Edit form** and choose **Enable quick actions** > **Enable custom action**. Select **…** beside the custom action.

@@ -9,7 +9,7 @@ A form's **display mode** determines what a person can do with the information o
 
 Kianda normally determines the mode from the stage the record has reached and who owns the form. A rule can change the mode temporarily. This lets you keep an earlier answer visible while someone completes their own part of the work.
 
-For example, a reviewer may need to read the asset code on a submitted **Request** and enter notes on **Review**. Both forms belong to the same record, but the reviewer needs to edit only one of them.
+**Example.** A reviewer may need to read the asset code on a submitted **Request** and enter notes on **Review**. Both forms belong to the same record, but the reviewer needs to edit only one of them.
 
 ## Find the reason a form is read-only
 
@@ -18,14 +18,16 @@ First check whether the person can open the record, select the tab and see the f
 | What the user sees | What to check first |
 | --- | --- |
 | The record will not open | Check [record access](/platform/designer/#security). A display rule cannot give someone access to a record they cannot open. |
-| **Review** is visible but the tab is disabled | Check which form is current and whether **Review** should activate with it. |
+| A later form has a disabled tab | Check which form is current and whether the later form should activate with it. |
 | The form opens and the values are readable, but the user cannot type | Check whether the form has been submitted, who owns it on this record and whether a rule requested **Read mode**. |
-| Other fields work but **Asset code** cannot be changed | Select **Asset code** in Designer. Check **Enabled**, any parent panel and rules targeting the field. |
+| One field is locked while the others work | Select the field in Designer. Check **Enabled**, any parent panel and rules targeting the field. |
 | A menu command is missing | Check the users allowed to run the [quick action](/platform/designer/forms/quick-actions/) and the modes in which it appears. |
 
 ### Setting display modes statically
 
-Set up the normal editing behaviour when you design the forms. Test ownership and activation together before adding a rule to override the mode.
+With **Administrator** or **Design business process** access, select the form in Designer and choose its pencil. Check **Default owner(s)** and **Activate with**. These determine who normally has the work and when the form becomes active. To prevent input in one field, select that control and check **Enabled**. Use record security for access restrictions.
+
+**Example — compare two activation settings.**
 
 1. In **Administration** > **Designer**, open the [two-form practice process](/platform/designer/forms/#new-form-creation). Select **Review** and its pencil.
 2. Check **Default owner(s)**. Use the same test account on **Request** and **Review** so you can test activation on its own.
@@ -38,7 +40,9 @@ The phone preview shows the grouped example with **Review** selected. If you exp
 
 ### Changing form display dynamically with rules
 
-Use [Field display mode](/platform/rules/form-actions/field-display-mode/) for a temporary change to a field or a whole form. For example, let the requester check the asset code before handing it over.
+Use [Field display mode](/platform/rules/form-actions/field-display-mode/) for a temporary change during a task. Under **Field or form**, choose the narrowest target that covers the values you need to protect from accidental edits. Set **Read mode** to keep those values visible. Provide a way to restore **Edit mode** if a correction is allowed. A display rule leaves the assignment unchanged.
+
+**Worked example — check an asset code before handover.**
 
 1. In the practice draft, add a [Button](/platform/controls/actions/button/) to **Request** called `Check code`. Start with a button that has no other rules.
 2. Select the button. Choose **Add a rule** > **Form actions** > **Field display mode**. Give the rule the title `Lock asset code`.
@@ -50,7 +54,7 @@ Use [Field display mode](/platform/rules/form-actions/field-display-mode/) for a
 
 If you add **Edit conditions**, test both outcomes. A rule that stops matching can leave the earlier display change in place. Provide an explicit way to switch back and check the order in the [Rule debugger](/troubleshooting/rule-debugger/).
 
-The display rule can override the normal mode for the current interaction. It leaves the assignment unchanged. To show another form, use [Go to form](/platform/rules/workflow/go-to-form/). Choose **No** for **Set as current form** to keep the current stage, or **Yes** to change it. **Auto** uses form state and ownership to determine the mode.
+To show another form, use [Go to form](/platform/rules/workflow/go-to-form/). Choose **No** for **Set as current form** to keep the current stage, or **Yes** to change it. **Auto** uses form state and ownership to determine the mode.
 
 ### What's next  ![Idea icon](/images/18.png)
 

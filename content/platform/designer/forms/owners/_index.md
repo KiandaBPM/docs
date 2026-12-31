@@ -11,11 +11,11 @@ Choose **default owners** in the design when the same person or team normally ha
 
 Ownership is only part of the decision about editing. The owner needs access to the record, and their form normally needs to be active and unfinished. A person can own a later stage before it is their turn to work.
 
-For example, the requester can own **Request** and the procurement team can own **Review**. To understand what each person can do, check three things.
+Check access, responsibility and editing separately when planning the work.
 
 | Question | Where to look |
 | --- | --- |
-| Can this person open the equipment request? | [Process security](/platform/designer/#security) and any [record security rules](/platform/rules/workflow/process-security/). |
+| Can this person open the record? | [Process security](/platform/designer/#security) and any [record security rules](/platform/rules/workflow/process-security/). |
 | Whose turn is it? | Check which form is current, any forms [activated with it](/platform/designer/forms/#try-both-forms-together) and the owners on that record. |
 | Can this person change a particular value? | Check [display mode](/platform/designer/forms/display-mode/), field settings and any permitted edit action. |
 
@@ -24,10 +24,11 @@ For example, the requester can own **Request** and the procurement team can own 
 ### Creating form owners
 
 1. With **Administrator** or **Design business process** access, open the design in **Administration** > **Designer**.
-2. Select **Add form** and give the form the title `Review`. If it already exists, select **Review** and open the pencil ![Edit form](/images/penicon.png).
+2. Select **Add form** and give the form a title. For an existing form, select its tab and open the pencil ![Edit form](/images/penicon.png).
 3. Inspect any names already in **Default owner(s)**. Use the selector to choose **Users**, **Groups** or **Partners** as appropriate for your workspace. Search for the intended owner and select the result. Check the names that remain in the box.
-4. For a team review, choose **Groups** and an existing group such as **Procurement approver**. For the [practice exercise](/platform/designer/forms/#new-form-creation), keep your test account instead.
-5. Leave **Activate with** blank if the reviewer must wait for **Request**. Select **OK** and save the draft.
+4. Check **Activate with**. Leave it blank for a separate stage. Select **OK** and save the draft.
+
+**Example — assign a team review.** The requester owns **Request** and the procurement team owns **Review**. On **Review**, choose **Groups** and an existing group such as **Procurement approver**. For the [single-user practice exercise](/platform/designer/forms/#new-form-creation), keep your test account instead.
 
 ![Default owners with the example Procurement approver group selected and Users, Groups and Partners available](/images/designer-guide-owners.jpg)
 
@@ -43,9 +44,9 @@ For work already in progress, open the individual record and check its current a
 
 | Situation | What to use |
 | --- | --- |
-| The same team handles every new review | Set that group in **Default owner(s)** on **Review**. |
-| The reviewer depends on the request value | Add [Assign form](/platform/rules/workflow/assign-form/) to the handover. Under **Select form**, choose **Review**. Under **Assign to**, choose the source of the new owner. |
-| One reviewer is away and a colleague must take this case | Use [Re-assign](/platform/designer/forms/quick-actions/#enable-reassignment) on that record if the action is enabled for you. |
+| The same team handles every new case | Set that group in **Default owner(s)** on the relevant form. |
+| The owner depends on a value entered earlier | Add [Assign form](/platform/rules/workflow/assign-form/) to the handover. Under **Select form**, choose the form to assign. Under **Assign to**, choose the source of the new owner. |
+| One owner is away and a colleague must take this case | Use [Re-assign](/platform/designer/forms/quick-actions/#enable-reassignment) on that record if the action is enabled for you. |
 | A supervisor needs to correct a value | Consider a limited [Edit action](/platform/designer/forms/quick-actions/#enable-edit). Decide separately who should continue the review. |
 
 In **Assign form**, check **Existing user(s)**. **Append** keeps the existing owners and adds the selected ones. **Override** replaces the existing owners. For example, if Finance alone should handle a high-value request, appending Finance would leave Procurement assigned too. Check for later rules that replace your choice.
