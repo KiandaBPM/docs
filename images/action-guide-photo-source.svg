@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="338" viewBox="0 0 720 338" role="img" aria-labelledby="title description">
+<title id="title">How to choose the image source</title>
+<desc id="description">A shared diagram uses Image URL. For a photo that changes on each inspection, add a File control to collect it. Point the Image control to that field to offer annotations.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="336" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="26" y="42" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">One reference for everyone</text>
+<rect x="26" y="64" width="200" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="126" y="98" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Image URL</text>
+<path d="M240 91 L281 91" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M274 97 L281 91" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M274 85 L281 91" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="298" y="64" width="395" height="54" rx="9" fill="#DCF6F1" stroke="none"/><text x="495.5" y="98" font-size="21" font-weight="700" fill="#006B61" text-anchor="middle">Show the same pump diagram</text>
+<path d="M26 143 L692 143" stroke="#D6E3F2" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="26" y="184" font-size="25" font-weight="700" fill="#122E50" text-anchor="start">A new photo on each inspection</text>
+<rect x="26" y="209" width="158" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="105" y="243" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">File control</text>
+<path d="M197 236 L245 236" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M238 242 L245 236" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M238 230 L245 236" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="257" y="209" width="190" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="352" y="243" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Image control</text>
+<path d="M459 236 L504 236" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M497 242 L504 236" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M497 230 L504 236" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="516" y="209" width="179" height="54" rx="9" fill="#DCF6F1" stroke="none"/><text x="605.5" y="243" font-size="21" font-weight="700" fill="#006B61" text-anchor="middle">Annotate</text>
+<text x="105" y="300" font-size="20" font-weight="600" fill="#405D78" text-anchor="middle">Collect photo</text>
+<text x="352" y="300" font-size="20" font-weight="600" fill="#405D78" text-anchor="middle">Select File field</text>
+<text x="605" y="300" font-size="20" font-weight="600" fill="#405D78" text-anchor="middle">Mark the joint</text>
+</g>
+</svg>

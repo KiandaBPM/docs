@@ -177,108 +177,63 @@
 &lt;p>Choose &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save the design"> in Designer. Use &lt;a href="https://docs.kianda.com/platform/designer/#version-history">Version History&lt;/a> to review earlier designs before reverting a change.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Display subcontractor certificates in a questionnaire&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/data/set-subform-field/">mark a certificate as verified on approval&lt;/a>.&lt;/p></description></item><item><title>Platform: Actions</title><link>https://docs.kianda.com/platform/controls/actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/actions/</guid><description>
-&lt;p>&lt;strong>Action fields&lt;/strong> are one category of &lt;a href="https://docs.kianda.com/platform/controls/">controls&lt;/a> and include the fields that allow user interface actions like buttons or links.&lt;/p>
+&lt;p>An inspector needs to open a checklist, mark the joint that needs attention in a photo and sign the inspection. Halfway through, they may need to save their work. Each of these tasks uses a different &lt;strong>Action&lt;/strong> control.&lt;/p>
 &lt;h2 id="getting-started-with-action-controls">Getting started with Action controls&lt;/h2>
-&lt;p>There are four types of &lt;strong>Action fields&lt;/strong>:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Button&lt;/strong> - Buttons can be used to allow user interaction and to enable rules to be applied to actions taken by users. Applying rules to buttons can help to create smart, dynamic forms that follow business logic, without the need for coding. See &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button control&lt;/a> to learn more.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Link&lt;/strong> - Link fields can be used to create custom links to forms. These can be external links. See &lt;a href="https://docs.kianda.com/platform/controls/actions/link/">Link control&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Image&lt;/strong> - Image fields can be used to display images, either statically or from file fields. Go to &lt;a href="https://docs.kianda.com/platform/controls/actions/image/">Image control&lt;/a> to find out more.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Signature&lt;/strong> - Signature fields provide a very neat way to electronically sign-off on a form or process. To learn more, go to &lt;a href="https://docs.kianda.com/platform/controls/actions/signature/">Signature control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>To add an &lt;strong>Action field&lt;/strong> to a Kianda form:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What does the inspector need to do?&lt;/th>
+&lt;th>Add this control&lt;/th>
+&lt;th>What to configure&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Save progress or hand the inspection over&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>&lt;/td>
+&lt;td>Attach the rules that should run when the inspector selects it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Consult the checklist without leaving the inspection&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/link/">Link&lt;/a>&lt;/td>
+&lt;td>Enter the checklist address and choose &lt;strong>New tab&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Point out the joint in a site photo&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/image/">Image&lt;/a>&lt;/td>
+&lt;td>Collect the photo in a &lt;strong>File&lt;/strong> field first, then select that field as the image source.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Sign the inspection&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/controls/actions/signature/">Signature&lt;/a>&lt;/td>
+&lt;td>Choose the signing method and whether the inspector must authenticate.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="build-the-inspection-form">Build the inspection form&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>Open an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> in the left side menu and clicking on a process, or create a new process in Designer. See &lt;a href="https://docs.kianda.com/getting-started/create-first-process/">Create First Process&lt;/a> to learn how to create your first process.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/designer-open-process.jpg" alt="Open process in Designer">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once you have opened your process, select the form you want to work on (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen icon"> is shown).&lt;/p>
-&lt;p>In this example, a Training Request form has been selected:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/actions-select-form.jpg" alt="Select form">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane so the Controls menu expands to show the four categories of Controls (fields): Input, Layout, Actions and Custom.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Actions&lt;/strong> to see the four types of Action fields: Button, Link, Image and Signature.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/actions-menu.jpg" alt="Actions menu in the Controls panel">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Action field&lt;/strong> type you want to insert.&lt;/p>
-&lt;p>For example, to insert an &lt;strong>Image&lt;/strong> field:&lt;/p>
-&lt;ul>
-&lt;li>Click on &lt;strong>Image&lt;/strong>&lt;/li>
-&lt;li>A &lt;strong>New field - Image&lt;/strong> dialog box opens automatically, giving you a range of options for your new &lt;strong>Image field&lt;/strong>.&lt;/li>
-&lt;li>Once you complete this dialog box and click &lt;strong>OK&lt;/strong>, the new Image field is inserted into your form. To learn more about the Image field, go to &lt;a href="https://docs.kianda.com/platform/controls/actions/image/">Image control&lt;/a>.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/image-dialog2.jpg" alt="Image dialog box">&lt;/p>
-&lt;/li>
+&lt;li>Open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the inspection form and the panel where you want the field.&lt;/li>
+&lt;li>Open &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Actions&lt;/strong> and choose a control. Enter a &lt;strong>Title&lt;/strong> the inspector will recognise. Check &lt;strong>Name (Unique)&lt;/strong> before using it in rules or expressions.&lt;/li>
+&lt;li>Add &lt;strong>Help text&lt;/strong> for anything the title leaves out, such as where a link opens. Use &lt;strong>Custom CSS class name&lt;/strong> only if you have a matching style in &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>.&lt;/li>
+&lt;li>Complete the control&amp;rsquo;s settings and select &lt;strong>OK&lt;/strong>. Select the field to check its properties. For a button, inspect &lt;strong>Rules&lt;/strong> before adding an action.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/action-guide-menu.jpg" alt="Actions menu with Button, Link, Image and Signature.">&lt;/p>
+&lt;p>&lt;em>Use Actions for the photo display. The File control that accepts the upload is under Input.&lt;/em>&lt;/p>
+&lt;p>For this example, put the checklist above the inspection notes and the signature below the photo. Give the inspector a way to &lt;strong>Save and continue&lt;/strong> before signing. Keep &lt;strong>Submit&lt;/strong> for the completed inspection. &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form action rules&lt;/a> determine whether a button stores progress, completes a stage or closes the record.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-action-fields">How to edit, move and delete Action fields&lt;/h3>
-&lt;p>To edit whatever type of &lt;strong>Action field&lt;/strong> you have added to your form:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field (by either clicking on the field name or on the field&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit Field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit Field&lt;/strong> dialog box will open, giving you a different range of options to make changes to the Action field - such as changing the Title of the field - depending on the type of Action field you are working with.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>To move an &lt;strong>Action field&lt;/strong>, simply:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field&amp;rsquo;s &lt;strong>Drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Drag and drop the Action field wherever you want to move it within your form.&lt;/p>
-&lt;p>For example, the &amp;lsquo;Training Documentation&amp;rsquo; &lt;strong>Link field&lt;/strong> shown here can be moved in the form by selecting the &lt;strong>drag handle&lt;/strong> button and dragging and dropping it wherever you want to put it:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/action-link-example-move.jpg" alt="Move link field example">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>To delete an &lt;strong>Action field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the Action field (by either clicking on the field&amp;rsquo;s title or its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
-&lt;h3 id="how-to-view-and-edit-action-control-field-properties">How to view and edit Action control Field Properties&lt;/h3>
-&lt;p>To view or edit an Action control&amp;rsquo;s &lt;strong>Field properties&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the Action field (by either clicking on the field title or on the field&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The Field Properties associated with the Action field will be displayed (and can be changed) in the &lt;strong>Field properties&lt;/strong> menu on the right-hand side.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/action-link-field-properties.jpg" alt="Field properties associated with a Link field">&lt;/p>
-&lt;p>For example, the &lt;strong>Field properties&lt;/strong> associated with a Link field titled &amp;lsquo;Training Documentation&amp;rsquo; are shown here:&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>Field type&lt;/strong> - The type of field, in this case a &lt;strong>Link&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Training Documentation&amp;rsquo;.&lt;/li>
-&lt;li>&lt;strong>Show title&lt;/strong> - If this is selected, the field title will be shown in the form.&lt;/li>
-&lt;li>&lt;strong>Required&lt;/strong> - If this is selected, the field will be mandatory for the form user to complete (and a red star will be shown next to the field title to denote this).&lt;/li>
-&lt;li>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit the field.&lt;/li>
-&lt;li>&lt;strong>Visible&lt;/strong> - If this is selected, the field will be visible in the form.&lt;/li>
-&lt;li>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/li>
+&lt;li>&lt;strong>Edit&lt;/strong> the title or options by selecting the field and the pencil &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field">. Select &lt;strong>OK&lt;/strong> to apply the change.&lt;/li>
+&lt;li>&lt;strong>Move&lt;/strong> the field by dragging its handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle"> to the new position. Check the reading order on a phone.&lt;/li>
+&lt;li>&lt;strong>Delete&lt;/strong> a field only after checking the rules, conditions and expressions that refer to it. Select the field, choose the bin &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Delete field"> and confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;/ol>
-&lt;p>​ For more details, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
+&lt;h3 id="how-to-view-and-edit-action-control-field-properties">How to view and edit Action control Field Properties&lt;/h3>
+&lt;p>Select the field by its title or handle. Use &lt;strong>Field properties&lt;/strong> on the right to check the &lt;strong>Field type&lt;/strong> and &lt;strong>Title&lt;/strong>. Use &lt;strong>Show title&lt;/strong> to display the label, &lt;strong>Visible&lt;/strong> to show the field and &lt;strong>Enabled&lt;/strong> to allow interaction. Adjust &lt;strong>Layout&lt;/strong> for desktop and mobile.&lt;/p>
+&lt;p>The options depend on the control. For example, a Button has &lt;strong>Perform validation&lt;/strong>. If the photo should be mandatory, check the &lt;strong>Required&lt;/strong> setting on the File field that collects it. See &lt;a href="https://docs.kianda.com/platform/controls/properties/">Field properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
+&lt;p>Save the design in Designer. Use &lt;strong>Design Version History&lt;/strong> to review or restore a previous design. Saving a process design and saving an inspector&amp;rsquo;s record are separate actions.&lt;/p>
+&lt;p>Test the complete handover with fictional data in an isolated process. Preview can create records and trigger rules. Check destinations, recipients and permissions before testing. Reopen a saved draft, finish the inspection and check what the reviewer can see after submission.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced each of the four types of &lt;strong>Action fields&lt;/strong>. Now let&amp;rsquo;s look at each of these Action fields in more detail:&lt;/p></description></item><item><title>Platform: Custom controls</title><link>https://docs.kianda.com/platform/controls/custom/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/custom/</guid><description>
+&lt;p>Start with &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">a button that saves without closing&lt;/a>, or compare the other &lt;a href="https://docs.kianda.com/platform/controls/">control categories&lt;/a>.&lt;/p></description></item><item><title>Platform: Custom controls</title><link>https://docs.kianda.com/platform/controls/custom/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/custom/</guid><description>
 &lt;p>&lt;strong>Custom fields&lt;/strong> are a fourth category of &lt;a href="https://docs.kianda.com/platform/controls/">controls&lt;/a> that are only available to you as a Designer in Kianda if Custom controls have been created by an Administrator or Designer in your Kianda workspace.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;p>To add a &lt;strong>Custom field&lt;/strong> to a Kianda form:&lt;/p>
