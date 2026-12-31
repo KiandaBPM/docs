@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="375" viewBox="0 0 510 375" role="img" aria-labelledby="heading details">
+<title id="heading">One component in two processes</title>
+<desc id="details">Both processes load the same one-form design. The answers belong to each separate process record.</desc>
+<rect width="510" height="375" rx="14" fill="#f3f6fc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#192f51" text-anchor="middle">
+<rect x="49" y="19" width="412" height="100" rx="10" fill="#204798"/>
+<text x="255" y="55" font-size="23" font-weight="bold" fill="#fff">Published component</text>
+<text x="255" y="88" font-size="19" fill="#fff">One form with fields and rules</text>
+<path d="M255 119V146M128 183V146H382V183" fill="none" stroke="#204798" stroke-width="3"/>
+<path d="M120 177h16l-8 12zM374 177h16l-8 12z" fill="#204798"/>
+<g font-size="20">
+<rect x="14" y="191" width="228" height="123" rx="8" fill="#fff" stroke="#738bb5"/>
+<rect x="268" y="191" width="228" height="123" rx="8" fill="#fff" stroke="#738bb5"/>
+<g font-weight="bold"><text x="128" y="223">Process A</text><text x="382" y="223">Process B</text></g>
+<g fill="#204798"><text x="128" y="257">Shared section</text><text x="382" y="257">Shared section</text></g>
+<g fill="#006657"><text x="128" y="291">Answers for A</text><text x="382" y="291">Answers for B</text></g>
+</g>
+<text x="255" y="350" font-size="18" font-weight="bold">Each record keeps its own answers</text>
+</g>
+</svg>

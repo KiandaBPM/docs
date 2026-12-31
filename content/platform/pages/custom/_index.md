@@ -4,212 +4,109 @@ typora-root-url: ..\..\..\..\static
 weight: 9
 ---
 
-There are currently seven pre-defined dashboard widgets that you can add to your dashboard page. However, you can also create and use your own **customised dashboard widgets**.
+A **custom dashboard widget** is a reusable view that a developer has built for your workspace. It can present information, connect a reader to a process or combine several results in a single view. You choose where it goes on a page, who can see it and which options to use for that placement.
 
-**Custom dashboard widgets** will only be available to add to your dashboard page from the widget menu if custom widgets have been created by an Administrator or Designer in your Kianda workspace.
-
-
+First decide what the reader needs to do. A [Tile](/platform/pages/tile/) can show one total, a [List](/platform/pages/list/) can open the underlying records and a [Chart](/platform/pages/chart/) can compare groups. Consider a custom widget for a specialised view, such as a calendar that opens the corresponding form or a rate calculated from two processes.
 
 ## How to get started
 
-To add a **Custom widget** to a Kianda dashboard:
+You need permission to edit the [dashboard page](/platform/pages/#how-to-create-a-page) and a widget of type **Dashboard Widget** in the same workspace. Ask its developer which settings, processes and fields it needs, whether it responds to filters and how readers can refresh it.
 
-1. Open the relevant dashboard page. To learn how to create your first dashboard page, go to [How to create a dashboard page](/platform/pages#how-to-create-a-dashboard-page).
+1. Open the page and select **Edit current page** in the top toolbar. In [Edit mode](/platform/pages/#edit-mode), open the arrow in the widget menu and choose the custom widget by title.
+2. In **Add widget**, choose the placement and audience using the settings below. Select **OK**.
+3. In **Edit widget**, complete the options provided by the developer. For a report these may include a process, a calculation and conditions. A banner may offer only presentation choices. Select **OK** to confirm or **Close** to leave that dialog without applying edits.
+4. Check the widget on the page. Select **Save** in the page toolbar and reopen the dashboard in View mode.
 
-   For this example, we'll open a dashboard page called 'Annual Leave' that currently has a [Rich Text widget](/platform/pages/richtext/) and [List widget](/platform/pages/list/) on it:
+![An earlier dashboard menu lists Expenses dashboard and Welcome Banner under the arrow on the right.](/images/dashboard-select-custom.jpg)
 
-   ![Annual Leave dashboard page example 2](/images/dashboard-annual-leave-example2.jpg)
+*These names belong to one workspace. The custom choices depend on which dashboard widgets are installed.*
 
-2. Click on the **Edit current page** button from the top dashboard menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png), **Bin/Trash** button ![Bin trash button](/images/bin.png) and **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) are available):
+### Choose the placement and audience
 
-   ![Click Edit current page button to go into Edit mode](/images/dashboard-edit-button.jpg)
+| Setting | What to decide |
+| --- | --- |
+| **Title** | Use a name that will identify this placement when connecting filters, even with its header hidden. |
+| **Layout columns** | Use the width bar to choose 1 to 12 columns. Six takes half a row and twelve takes the full row. Expand the layout options to check smaller screens. |
+| **Show header**, **Colour scheme** and **Hide frame** | Choose navy, green, blue, amber, red or white for the header. Check where readers can refresh the widget before hiding the header or removing the surrounding panel. |
+| **Layout container** and **Custom class** | Select an existing [layout container](/platform/pages/#how-to-add-layout-containers-to-a-dashboard-page) to group widgets. Use a class defined in your [workspace styles](/low-code/global-css/) if needed. |
+| **Visible to** | Choose users, groups or both from the audience that can already open the page. Check [Users and groups](/platform/users-groups/) for membership. |
+| **Device visibility** | Check Desktop, Tablet, Mobile, Online and Offline. The options start selected. A visible widget may still need an online connection to retrieve its data. |
 
-3. Click on the **down arrow** button in the Dashboard **Widget menu** to view the available **Custom dashboard widgets**.
-
-   ![Select the Rich Text button in the Dashboard Widget menu](/images/dashboard-select-custom.jpg)
-
-   In this example, there are two custom dashboard widgets available - the 'Expenses dashboard' widget and 'Welcome Banner'. We will use the **Welcome Banner** custom widget for our example.
-
-   **Note**: **This eighth type of dashboard widget will only be available to you if Custom dashboard widgets have been created by Administrators or Developers in your Kianda workspace**.
-
-4. The **Add widget** dialog box opens with a range of options for your new **Custom dashboard widget**.
-
-   ![Dashboard Add widget dialog box](/images/dashboard-add-widget-custom.jpg)
-
-   Choose the options you want:
-
-   - **Title** - You can insert the title you want for your **Custom dashboard widget** (by replacing the default title shown). In our example, we'll call it 'Welcome'.
-
-   - **Layout columns** - You can choose how wide you want your **Custom widget** to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example, click half-way across the blue bar to create a widget that is 6 columns wide, or click to the very end of the bar to create a column that is 12 columns wide.
-
-   - **Colour scheme** - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.
-
-   - **Show header** - You can choose whether or not you want the header of your Custom widget to be shown in the dashboard. In our example, we will de-select the 'Show header' option so that the header is not shown.
-
-   - **Visible to** - You can choose who will be able to see the **Custom widget**. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as a Custom dashboard widget, in this case).
-
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-   - **Layout container** - This option will only display if you have already created layout containers for your Dashboard page. Here, you can select which layout container you want your new **Custom widget** to be placed in.
-
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages#how-to-add-layout-containers-to-a-dashboard-page).
-
-     In this example, we can select to place our new Custom dashboard widget into one of three layout containers - Top, Middle or Bottom:
-
-     ![Dashboard Add widget dialog box select Layout container](/images/dashboard-select-layout-container.jpg)
-
-   - **Device visibility** - You can choose what devices and types of internet connections the dashboard **Custom widget** will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.
-
-     ![Device visibility](/images/devicevisibility.png)
-
-5. Click on **OK** when you've completed the **Add widget** dialog box.
-
-6. An **Edit widget** dialog box automatically opens showing the options you can choose for that particular **Custom dashboard widget**. The options available will be dependent on the functionality of the custom widget.
-
-7. Click on the **OK** button when you are finished choosing the options you want (or click on **Close** to exit the **Edit widget** dialog box without saving).
-
-8. Your **Custom widget** will now be displayed on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the insertion of the new widget.
-
-   Our example of the 'Welcome banner' custom dashboard widget could look like this when inserted and moved to the top of the dashboard page:
-
-   ![Dashboard Custom widget Welcome banner example](/images/dashboard-custom-example.jpg)
-
-
+Check [dashboard access](/security/process-level-security/#dashboard-security), [widget visibility](/security/process-level-security/#widget-security) and access to the underlying data separately. Someone outside the page audience cannot gain entry through a widget. A reader who can see the widget may have access to only some records. Test with the intended audience and keep confidential information out of hidden page content.
 
 ### How Custom dashboard widgets are created
 
-A Kianda Administrator or Developer can create **Custom dashboard widgets** by opening the **Administration** menu from the left-side menu and clicking on **Developer**:
+In **Administration** > **Developer** > **Widgets**, a developer selects **Add new**, gives the definition a title, unique ID, icon and optional group, then chooses **Dashboard Widget** and selects **OK**. They build the settings and runtime views in **Widget UI** and the behaviour in **Widget Code**. **Update** compiles the shared definition. They can then close the editor and check the widget list.
 
-![Create a Custom field by clicking on Developer from the Administration menu](/images/custom-field-developer.jpg)
+![The Widgets list with Add new above an empty list of definitions.](/images/component-guide-list.jpg)
 
-The Developer resources page opens and displays all of the Custom widgets that have been created - these include **Custom field widgets**, **Custom rule widgets** and **Custom Dashboard widgets**. 
+*An empty list explains why the designer has no custom choices. Field and Rule widgets also have their own destinations.*
 
-![Create new Custom widget Developer resources page](/images/custom-field-widgets.jpg)
-
-**Note**: Only **Custom dashboard widgets** will be shown in the Custom drop-down list in the **Widget menu** on dashboard pages.
-
-To create a new Custom dashboard widget, a Developer/Administrator needs to:
-
-1. Click on the **New widget** button ![New widget button](/images/custom-field-new-widget.jpg). 
-
-2. An **Edit widget** dialog box opens, in which they can choose the Title, Unique ID, Widget icon and Widget type for the new custom widget. 
-
-   To create a new **Dashboard Widget**, the Developer/Administrator must choose 'Dashboard widget' as the **Widget type**, as shown in this example:
-
-   ![Edit widget dialog box](/images/dashboard-custom-widget.jpg)
-
-3. Once the Developer/Administrator has completed the **Edit widget** dialog box and clicks on **OK**, a workspace opens where they can create their Custom dashboard widget (and a pop-up message displays saying 'Success saving the widget'):
-
-   ![Custom widget workspace](/images/dashboard-custom-widget-workspace.jpg)
-
-   The two workspaces that are shown, **Widget UI** and **Widget Code**, show the default code that the Developer/Administrator can then add to this in order to create a dashboard widget with the functionality they want.
-
-4. When they have finished working on the new custom dashboard widget, they need to click on the **Update** button and a pop-up message will say 'Widget updated'.
-
-5. Click on the **Close** button to close the custom dashboard widget workspace.
-
-   The new **custom dashboard widget** will now be listed in the **Widgets** screen in the Developer section:
-
-   ![Custom dashboard widget listed in Widgets in Developer](/images/dashboard-custom-widget-listed.jpg)
-
-   Designers will now be able to see and use the new custom dashboard widget from the **Custom** section of the **Dashboard Widgets menu** when they are adding widgets to dashboard pages.
-
-   ![Custom dashboard widget example in the widget menu](/images/dashboard-custom-widget-menu.jpg)
-
-   To learn more about how to create **Custom dashboard widgets**, go to [Creating a custom Dashboard widget](/getting-started/welcome/low-code#dashboard-widget).
-
-
+Several placements can use one definition with different settings. A developer changing the code should check all the places that use it. See [Page widget development](/low-code/page-widget/) for the full implementation.
 
 ### How to edit Custom dashboard widgets
 
-To edit a **Custom dashboard widget** on a dashboard page:
+In Edit mode, select **Update configuration** (pencil) on the widget. Change the options specific to this placement, confirm with **OK** and save the page. If you change a process, check any number fields, conditions and filter connections against the new process.
 
-1. In the dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to view the page in [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png) and **Bin/Trash** button ![Bin trash button](/images/bin.png) are available).
+![The pencil on a custom widget shows Update configuration.](/images/dashboard-custom-update-config.jpg)
 
-2. Click on the Custom dashboard widget's **Update configuration** (Edit) button ![Dashboard update configuration button](/images/dashboard-update-configuration.jpg).
-
-   ![Select Dashboard Link widget Update configuration button](/images/dashboard-custom-update-config.jpg)
-
-3. The **Edit widget** dialog box opens, enabling you to make whatever changes are available to you for that particular custom dashboard widget (this will depend on the range of options and functionality the Developer/Administrator who created it gave it). These will be the same options as were outlined in Step 6 of [How to get started](#how-to-get-started).
-
-4. Making the changes you want and then click **OK**. 
-
-5. The updated **Custom dashboard widget** will be shown on the Dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
-
-### How to move Custom dashboard widgets
-
-To move a **Custom widget** on a dashboard page:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Select the Custom dashboard widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-
-   ![Custom dashboard widget drag handle](/images/dashboard-custom-widget-move.jpg)
-
-3. Drag and drop the widget where you want it to go on your dashboard. 
-
-
-
-### How to delete Custom dashboard widgets
-
-To delete a **Custom dashboard widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboards Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-   ![Delete Dashboard Rich Text widget](/images/dashboard-custom-widget-delete.jpg)
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-   
-
+*Use the pencil for what this widget does, such as which records it counts.*
 
 ### How to edit Custom dashboard widget settings
 
-To update or edit your **Custom dashboard widget** settings:
+Use **Update widget settings** (cog) to reopen the presentation and audience options. For example, reduce **Layout columns** from 12 to 4 to use one third of the row. Confirm with **OK** and check the result at mobile width.
 
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboards Edit mode](/platform/pages#dashboards-edit-mode).
+![The cog beside the configuration pencil shows Update widget settings.](/images/dashboard-custom-widget-settings.jpg)
 
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
+*Use the cog for how this placement looks and who sees it.*
 
-   ![Dashboard Update widget settings button](/images/dashboard-custom-widget-settings.jpg)
+### How to move Custom dashboard widgets
 
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Add widget** dialog box discussed in Step 4 of [How to get started](#how-to-get-started)).
+In Edit mode, drag the widget by its handle. To group it with other widgets, check its **Layout container**. After moving a filter or its results, check that readers can reach both on a small screen.
 
-   ![Dashboard Link widget Edit widget dialog box](/images/dashboard-custom-edit-widget.jpg)
+### How to delete Custom dashboard widgets
 
-   In our example, we could choose to reduce the width of the **Custom dashboard widget** to be 4 columns wide, by clicking to the left of the existing blue bar.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **Custom dashboard widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+Check which filters target the widget. Choose **Remove widget** (bin) on the placement and select **OK** in **Delete widget**, or **Cancel** to keep it. Review the connections and save the page. Removing a placement leaves the shared definition available in Developer.
 
 ### Saving changes
 
-Make sure to save any changes you make to your **Custom dashboard widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+**OK** confirms a dialog. **Save** in the page toolbar keeps the page changes, including moves and removals. Leaving the editor without saving can lose those changes. Reopen the page as a reader and check its saved configuration.
 
+## Worked example — put a welcome banner above a request list
 
+Suppose the workspace includes a **Welcome Banner** widget with its own heading. Readers should see the introduction once, followed by instructions and the requests they can open.
 
-### What's next  ![Idea icon](/images/18.png)
+1. Open a test dashboard with a [Rich Text](/platform/pages/richtext/) widget and a List. Select **Edit current page**, open the menu arrow and choose **Welcome Banner**.
+2. Set **Title** to **Welcome**, choose **12** columns and clear **Show header**. Check the audience and confirm the dialog.
+3. Complete the banner's own settings. Move it above the instructions and the list. Save the page and reopen it at desktop and mobile widths.
 
-Now that you've learned about **Custom dashboard widgets**, find out more about the other types of **Dashboard widgets** you can add to your Kianda dashboard:
+![An earlier Annual leave page with a full-width Welcome banner above information, a filter and a request list.](/images/dashboard-custom-example.jpg)
 
-- [Chart widget](/platform/pages/chart/)
-- [Filter widget](/platform/pages/filter/)
-- [Rich Text widget](/platform/pages/richtext/)
-- [Link widget](/platform/pages/link/)
-- [List widget](/platform/pages/list/)
-- [Tile widget](/platform/pages/tile/)
-- [Walkthrough widget](/platform/pages/walkthrough/)
-- [Custom dashboard widget]( /platform/pages/custom/)
+**Expected result.** The banner spans the row with a single heading. The instructions and list remain accessible below it. If the goal is simply to display formatted introductory text, you can build that with a Rich Text widget.
+
+## Check a custom report against known records
+
+For a data-driven test, use the [Summary metric example](/low-code/page-widget/#3-build-a-complete-summary-metric) if the developer has installed it. Leave **Show header** selected for **Refresh**. Use a test process with exactly three accessible records containing **2**, **3** and **7** hours in a number field.
+
+1. Open the pencil, choose the process, **All accessible** and **Count**. Clear any conditions for the first check. Confirm, save and refresh. Expect **3** records.
+2. Choose **Sum** and the hours field. Expect **12** hours. Change to **Average** for **4** hours per record. Refresh after each change.
+3. Switch back to **Sum**. If a [Filter](/platform/pages/filter/) is connected, select a group containing just the first two records. Expect **5** hours. Clear the selection and check that **12** returns.
+
+![Three requests of 2, 3 and 7 hours give a count of 3, a sum of 12 and an average of 4.](/images/widget-guide-measures.svg)
+
+*The report uses the same three records throughout. A connected filter changes which records contribute to the answer.*
+
+## If a custom widget looks wrong
+
+| Symptom | First check |
+| --- | --- |
+| No custom entry appears | Check Edit mode, workspace, title and **Dashboard Widget** type with the developer. |
+| A reader sees the page but no widget | Check **Visible to**, device and connection options. For missing rows, check record permissions and conditions. |
+| The total ignores a filter | Check the target placement and field mapping. Confirm that this implementation reads the current conditions when refreshed. |
+| A saved change seems to have disappeared | Confirm the page was saved after the dialog. Check whether you edited a different placement of the same type. |
+
+<a id="whats-next--idea-icon"></a>
+
+### What's next
+
+Compare the [built-in widgets](/platform/pages/#dashboard-widgets), including [Chart v2](/platform/pages/chartv2/), [Link](/platform/pages/link/) and [Walkthrough](/platform/pages/walkthrough/). For custom behaviour, share the [developer verification checklist](/low-code/page-widget/#verify-a-widget-in-the-workspace) with the widget author.
