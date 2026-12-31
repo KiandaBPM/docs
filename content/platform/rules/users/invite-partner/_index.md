@@ -6,7 +6,13 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-Use **Invite partner** to invite an external organisation to a shared process. For example, a buyer can invite Birch Supplies to complete a supplier review. Kianda can email the invitation or store the invitation link in a form field for separate delivery.
+**Invite partner** gives an external organisation an invitation to a shared process. Decide which process the organisation should use and who should receive the invitation. Kianda can email the invitation or store the invitation link in a form field for separate delivery.
+
+Check the share and its access settings before running the rule. Choosing separate delivery still creates an invitation link.
+
+**Example — invite a supplier**
+
+A buyer invites Birch Supplies to complete a supplier review. The supplier contact receives the invitation for the share intended for that organisation.
 
 ## When to use
 

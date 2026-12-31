@@ -4,7 +4,11 @@ weight: 6
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Add a **Text box** for a short item name or a longer explanation. On a purchase request, **Purchase item** answers “What do you need?” and **Business justification** answers “Why do you need it?” Keeping them separate lets a reviewer see the item in a short summary and read the explanation on the form.
+A **Text box** lets a person enter their own answer. Choose a single line for a name or reference, multiple lines for an explanation, or rich text when the author needs formatting. If answers must come from a fixed set of choices, use a **List**.
+
+**Example — summarise a purchase request**
+
+On a purchase request, **Purchase item** answers “What do you need?” and **Business justification** answers “Why do you need it?” Keeping them separate lets a reviewer see the item in a short summary and read the explanation on the form.
 
 ![Use Single line of text for Purchase item, Multiple lines of text for Business justification and Rich text for formatted instructions.](/images/text-entry.svg)
 

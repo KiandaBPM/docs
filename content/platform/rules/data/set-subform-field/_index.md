@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\..\..\static
 weight: 6
 ---
 
+**Set subform field** writes a value to a field on a linked child record. Choose this rule when the child process owns the answer. Use **Set form field** for a value that belongs to the current record.
+
+Check the scope first. With a table-linked Sub-Form the change applies to **all linked rows**. Set the child values before the parent is saved so the save includes the changes.
+
+**Example — update linked certificates**
+
 An approver has checked both insurance certificates in a subcontractor's pre-qualification questionnaire (PQQ). Use **Data** > **Set subform field** on the approval button to change **Verification status** from **Pending** to **Verified** on the certificates themselves.
 
 ## Which records change?

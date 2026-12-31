@@ -6,7 +6,13 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-Use **Assign form** to choose who owns a form in a process instance. For example, a purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.
+**Assign form** sets who is responsible for a form on a particular process instance. Choose default owners in the form design when the same team handles every case. Use the rule when the owner depends on information entered on this record or needs to change as work progresses.
+
+Check which form is current and who can open the record separately. Assigning a form does not by itself make that form the active stage.
+
+**Example — choose an approval team by value**
+
+A purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.
 
 The [form owners](/platform/designer/forms/owners/) can edit the current, unfinished form by default. To control who can open the record, check [Process security](/platform/rules/workflow/process-security/) separately.
 

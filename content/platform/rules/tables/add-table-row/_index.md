@@ -6,6 +6,10 @@ weight: 2
 
 ## Introduction
 
+**Add table row** inserts one row into an existing Table control. Map each starting value to a column in that row. You can supply fixed values or take them from fields on the form. Check the trigger, since running the rule again adds another row.
+
+**Example — prefill a purchase line**
+
 Give a buyer an **Add cables** button that creates one purchase line with **Cables**, **2** and **7.25** already filled in. Use **Add table row** once and map all three values to the same new row.
 
 ## When to use

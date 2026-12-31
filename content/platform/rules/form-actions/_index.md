@@ -3,7 +3,11 @@ title: "Form action rules"
 weight: 8
 ---
 
-Should the buyer be able to come back and edit this request, or is it ready for approval? **Save form** stores progress. **Submit form** completes the current stage. A button can do both, then close the request.
+**Form action rules** control what happens to a form and its record when someone takes an action. **Save form** stores changes, **Submit form** completes the current stage and **Close form** leaves the form. Check which rules are attached to a button before relying on its label.
+
+**Example — save a draft or send it for approval**
+
+A buyer who needs to return to a draft can save progress. When the request is ready for approval, the button can submit the form, save the change and close the request.
 
 ## Getting started with Form action rules
 

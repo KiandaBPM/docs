@@ -3,7 +3,13 @@ title: "Panel layout control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-A **Panel** keeps related fields together. On an equipment request, **Asset code** and **Location** describe the equipment. **Access notes** tell the person visiting the site how to get in. Put those details in two separate cards, each with a blue heading above it.
+A **Panel** groups controls into a section of a form. Add the Panel first, then select it before inserting the fields that belong together. The Panel sets the space available to the section, and each field has its own width within it.
+
+Use multiple Panels to organise one task. If a section needs its own owner or a separate submission, consider a separate form. A Richtext heading placed above a Panel is a separate control, so include both when moving or hiding the section.
+
+**Example — group equipment and access details**
+
+On an equipment request, **Asset code** and **Location** describe the equipment. **Access notes** tell the person visiting the site how to get in. Put those details in two separate cards, each with a blue heading above it.
 
 ![Desktop preview with Equipment details above the asset code and location, then Site access above the access notes.](/images/layout-guide-sections.jpg)
 

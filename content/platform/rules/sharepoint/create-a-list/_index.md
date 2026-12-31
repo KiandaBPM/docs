@@ -3,6 +3,10 @@ title: "Create a list"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Create a list** creates a SharePoint list on a site. Choose it when a process needs a new collection of items. Creating the collection and populating it are separate operations. Decide how the process will identify the new list before later actions use it.
+
+**Example — prepare an inspection register**
+
 Set up an **Atlas inspections** list when a new project is approved. Capture its SharePoint ID and relative URL so the coordinator can verify the result before anyone adds inspection records.
 
 ## When to use

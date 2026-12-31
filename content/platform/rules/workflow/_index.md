@@ -4,6 +4,12 @@ weight: 1
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Workflow rules** control how work moves through a process and how the form responds to the person using it. In a simple sequence the first form is current when the process starts. Submitting it normally makes the next stage active.
+
+Treat navigation, ownership and record access as separate decisions. Showing a form, making it current and assigning a person to it have different effects.
+
+**Example — route a purchase for approval**
+
 A purchase request needs approval. **Assign form** decides who owns the approval. **Go to form** can send the request back for changes. **Process security** controls who can open the record. Choose the rule that matches the decision you need to make.
 
 ## Getting started with Workflow rules

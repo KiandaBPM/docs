@@ -6,7 +6,11 @@ typora-root-url: ..\..\..\static
 
 ## Introduction
 
-A purchase is waiting for approval. The buyer changed supplier, and you need to check whether the lookup ran and which payment terms were saved. Open the saved record and use two views. **Rule diagnostics** shows the rule's execution status. **Process history** lets you compare the values saved in a particular version.
+**Rule diagnostics** helps an administrator investigate the execution of rules on a saved process instance. Use it to check whether a rule ran. To see the values stored on the record, compare versions in **Process history**. An execution status alone does not tell you which values were saved.
+
+**Example — check a change of supplier**
+
+A purchase is waiting for approval. The buyer changed supplier. Check whether the lookup ran, then compare the saved payment terms before and after the change.
 
 ![Rule diagnostics shows Load selected supplier as executed. Process history shows the supplier code changing from SUP-001 to SUP-002.](/images/diagnostics-two-views.svg)
 

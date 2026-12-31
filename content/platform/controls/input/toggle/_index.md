@@ -3,7 +3,11 @@ title: "Toggle control"
 weight: 7
 ---
 
-Use a **Toggle** for an option with two states, such as **Delivery required**. This example keeps the **Delivery address** visible and makes it required when the buyer selects delivery. Clearing the checkbox makes the address optional again.
+A **Toggle** records one of two states. Use it for a yes-or-no choice or confirmation. For more than two options, consider a List. If another question depends on this answer, decide what should happen both when the user selects the checkbox and when they clear it.
+
+**Example — make a delivery address mandatory**
+
+Keep **Delivery address** visible. Make the address required when the buyer selects **Delivery required**, then make it optional again when the buyer clears it.
 
 For a decision that needs an explicit answer, such as **Approved** or **Rejected**, use a required [List](/platform/controls/input/list/) with no initial choice. An untouched checkbox can look the same as a deliberate “No”.
 

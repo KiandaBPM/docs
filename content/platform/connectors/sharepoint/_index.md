@@ -8,6 +8,12 @@ typora-root-url: ..\..\..\..\static
 
 ### Overview
 
+The **SharePoint connector** lets a Kianda process work with a SharePoint site. Configure the connection in **Data sources**, then choose the operation in the form or rule. Check that the connection has access to the site and content involved.
+
+Use a list for structured items, a document library for files and SharePoint groups to manage membership. Creating a connection by itself does not copy data or grant site access.
+
+**Example — connect an inspection form**
+
 A buyer requests a pump inspection. The maintenance team needs a task, the buyer needs a copy of the quote and the engineer wants to attach photos from site. You can use one SharePoint connection for all three if it has access to the relevant list and libraries.
 
 ![A task goes to a list through Data rules. A quote or photo goes to a library through a File field. A reviewer joins a group through SharePoint rules.](/images/sp-guide-routes.svg)

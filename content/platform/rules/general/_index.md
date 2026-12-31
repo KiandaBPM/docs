@@ -4,6 +4,15 @@ weight: 1
 typora-root-url: ..\..\..\..\..\static
 ---
 
+A **rule** describes an action Kianda should take in response to an event. Start with the item that triggers the rule, then choose the action and what it should affect. A button can trigger a rule that changes another field.
+
+- **Event** — The process opens, a form is submitted, a field changes or someone clicks a button.
+- **Condition** — An optional test determines whether the action applies. Some rules also support an alternative when the test fails.
+- **Action** — The operation to perform, such as changing a value or assigning a form.
+- **Mapping** — Where supported, a mapping tells Kianda which values to send or where to put returned values.
+
+**Example — clear an old supplier name**
+
 When a buyer changes a supplier code, the previous supplier's name should disappear. Start by attaching one rule to the field the buyer **changes**. Tell the rule which field to **update**. You can try this first step without a data source.
 
 <picture>

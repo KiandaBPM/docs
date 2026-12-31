@@ -6,6 +6,10 @@ weight: 9
 
 ## Introduction
 
+**Update table values** changes fields on existing rows. Choose which rows qualify and which columns receive a new value. The change can affect several rows at once and can trigger other rules. Check dependent calculations before adding any further loop.
+
+**Example — apply a minimum quantity**
+
 A supplier now sells each item in quantities of at least three. Use **Update table values** to raise **Qty** to **3** on the Cables and Stands lines. Lamps already has three units, so its quantity stays the same.
 
 <picture>

@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+**Start a process** lets a rule in one record start a new process instance or work with an existing instance. The **source** is the record where the rule runs. The **target** is the record you want to create or locate.
+
+Decide first whether the target already exists. For an existing record, identify it by its Process ID. Plan separately which values should go to the target and which results should come back to the source.
+
+**Example — retrieve an existing supplier**
+
 A buyer selects a supplier on a purchase request. How do you bring that supplier's payment terms into the request without creating a second supplier?
 
 Use **Start a process** with **Lookup existing process?** set to **Yes**. Identify the supplier record by its **Process ID** and use **On success mapping** to bring the terms back. To register a new supplier instead, [start a new instance](#create-a-new-supplier-and-keep-its-id).

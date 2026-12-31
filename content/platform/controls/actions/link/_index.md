@@ -4,7 +4,13 @@ linkTitle: "Link control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Use a **Link** to let an inspector consult the current checklist while writing up a finding. If the inspector has already entered notes, choose **New tab** so they can return to the open inspection.
+A **Link** opens an address from a form. The destination can be a Kianda page, a document or an external website. Choose the target according to whether the person needs to keep the current form open. Check that the intended audience can open the destination.
+
+Use a **Button** when the task needs to run form rules, such as saving a record or submitting a decision.
+
+**Example — consult a checklist during an inspection**
+
+An inspector consulting a checklist may already have typed notes. Choose **New tab** so they can return to the open inspection.
 
 ## How to get started
 

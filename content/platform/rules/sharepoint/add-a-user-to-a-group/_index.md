@@ -5,7 +5,11 @@ typora-root-url: ..\..\..\..\..\static
 
 ## When to use
 
-Use **Add a user to a group** after a coordinator approves a reviewer for a project. The rule adds a SharePoint account to an existing SharePoint group. Check what access that group already gives its members before you proceed.
+**Add a user to a group** adds a SharePoint account to an existing SharePoint group. Choose it when the person should receive the access already associated with that group. Confirm the account, group and intended site before changing membership.
+
+**Example — add a project reviewer**
+
+After a coordinator approves a reviewer for a project, add the reviewer to the agreed project group. Check what that group can access first.
 
 ## Before you get started
 

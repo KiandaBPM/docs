@@ -4,7 +4,13 @@ weight: 8
 typora-root-url: ..\..\..\..\static
 ---
 
-Use a **User picker** to record who should review a purchase. If the reviewer also needs to edit the next form, configure [Assign form](/platform/rules/workflow/assign-form/) to use that selection.
+A **User picker** stores a selection of people or groups on the record. Choose the allowed categories and whether one or several selections are appropriate. A group filter limits the people available for selection. Selecting the group itself stores the group as the answer.
+
+Selecting a reviewer records the choice. To give that person responsibility for another form, configure [Assign form](/platform/rules/workflow/assign-form/) to use the selection.
+
+**Example — choose a reviewer from a team**
+
+A requester chooses one reviewer from a team. The reviewer field should list individual members, and the next form should go to the selected person.
 
 ![Single selects one reviewer. Multiple with a maximum of two allows up to two reviewers. Default to current user suits a requester field.](/images/picker-purpose.svg)
 

@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\static
 
 ## Introduction
 
+The **Rule debugger** lets a designer pause a process preview and follow the rules as they run. Use it to find the event that triggered a rule, check the order of execution and see when a field changes.
+
+Preview can run real actions. Check for writes, messages and external calls before you start. To investigate a change that has already been saved, inspect the record's history and rule diagnostics.
+
+**Example — investigate a temporary message**
+
 You enter a valid supplier code and briefly see `No supplier matched`. Is the lookup broken? Use the **Rule debugger** in preview to pause before each rule. You can see which rule wrote the message and whether the lookup has had a chance to replace it.
 
 <picture>

@@ -4,7 +4,11 @@ typora-root-url: ..\..\..\..\..\static
 weight: 2
 ---
 
-Use **Meeting request** to invite a reviewer to discuss a purchase. The start, end and location come from fields on the form. If you only need to send the quote, use [Send email](/platform/rules/communications/send-email/).
+**Meeting request** sends a calendar invitation by email. Use it when the recipients need to set aside time for an event. Decide who should attend and where the start, end and location will come from. For a message or attachment alone, use [Send email](/platform/rules/communications/send-email/).
+
+**Example — arrange a purchase review**
+
+Invite a reviewer to discuss a purchase. Read the meeting times and location from the request so the invitation matches that record.
 
 ## When to use
 

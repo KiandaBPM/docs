@@ -6,6 +6,10 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+Select **Required** in the field properties when everyone must answer a question. Use the **Make required** rule when the answer becomes mandatory only under certain conditions. Decide how to make the field optional again when the condition stops applying.
+
+**Example — require a supplier above a threshold**
+
 A purchase request needs a **Supplier** when the **Estimated cost (EUR)** reaches €1,000. If the requester reduces the cost, **Supplier** becomes optional again. Use **Make required** to set both outcomes in one rule.
 
 <picture>

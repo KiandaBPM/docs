@@ -6,6 +6,10 @@ weight: 6
 
 ## Introduction
 
+**Copy table rows** creates rows in a destination table from selected rows of a source table. Choose the rows with a filter and the values with column mappings. The original rows stay in place. Check the destination before repeating a copy to avoid unwanted duplicates.
+
+**Example — send selected lines for review**
+
 A buyer wants a second team to review lines with fewer than three units. Use **Copy table rows** to send **Description** and **Qty** to **Review lines**. Keep all three original rows and their unit prices in **Purchase lines**.
 
 <picture>

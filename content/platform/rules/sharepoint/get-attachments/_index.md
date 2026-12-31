@@ -3,7 +3,11 @@ title: "Get List item attachments"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Two tasks are called **Inspect pump**. Only task 42 has the photo you need. Use **Get attachments** to select the task by ID and bring its attachment into a Kianda **File** field.
+**Get attachments** retrieves files attached to an existing SharePoint list item and places them in a Kianda **File** field. Identify the list and the item before choosing the destination. An item's title may appear more than once, so use its identifier to select the correct record.
+
+**Example — retrieve a task photo**
+
+Two tasks are called **Inspect pump**. Only task 42 has the photo you need. Use that task's ID to retrieve its attachment.
 
 ## When to use
 

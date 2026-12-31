@@ -6,7 +6,13 @@ typora-root-url: ..\..\..\..\static
 
 ## Introduction
 
-Create a Word template once, then use it to produce a review copy for each purchase request. Type the fixed words **Purchase for** in Word. Use the Kianda add-in to insert **Item or service** after them. For a request with **Conference microphones** in that field, the generated copy should show those words after the label.
+The **Kianda add-in for Word** lets you design a document template that combines fixed text and formatting with values from a process record. Use the template for the wording and layout shared by all documents. Insert smart tags wherever the answers should change from one record to the next.
+
+A **Generate Word document** rule uses that template to produce a document for a particular record.
+
+**Example — add a purchase description to a report**
+
+Type **Purchase for** in Word. Use the add-in to insert **Item or service** after it. For a request with **Conference microphones** in that field, the generated copy should show those words after the label.
 
 ![The Word template contains the Item or service field. In the generated example, Conference microphones follows the fixed words Purchase for.](/images/word-tag-and-value.svg)
 

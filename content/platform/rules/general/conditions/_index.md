@@ -4,6 +4,12 @@ typora-root-url: ..\..\..\..\..\static
 weight: 1
 ---
 
+A **condition** is a test Kianda evaluates when a rule is triggered. The event determines **when to check**. The condition determines **whether to act**. If the rule offers an otherwise action, you can also define what happens when the test fails.
+
+Choose the value to test, an operator and, where needed, a comparison value. Depending on the selector, you can use a form field or a common record value such as **Status** or **Modified by**. Combine tests with **And** when all must match or **Or** when any can match.
+
+**Example — check a purchase threshold**
+
 A buyer can leave **Supplier** blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error message, write the condition for the case that should **stop** submission.
 
 <picture>

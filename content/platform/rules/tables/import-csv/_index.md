@@ -6,7 +6,11 @@ weight: 4
 
 ## Introduction
 
-A supplier sends three purchase lines as a CSV file or an Excel workbook. Use **Import CSV** for either format to load **Description**, **Qty** and **Unit price** into a table. For an `.xlsx` file, Kianda reads the **first worksheet**.
+**Import CSV** loads rows from a CSV file or the first worksheet of an Excel workbook into a Table control. Map the incoming columns to fields in each destination row. Decide whether existing rows should remain before running the import.
+
+**Example — load purchase lines**
+
+A supplier sends three purchase lines. Map the columns to **Description**, **Qty** and **Unit price**. For an `.xlsx` file, put the purchase lines on the **first worksheet**.
 
 > **Check Existing rows behaviour first.** The default, **Override**, replaces the existing rows. Choose **Append** to keep them and add the incoming rows at the end. Repeating an append can add the same items again.
 

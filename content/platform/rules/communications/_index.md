@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+**Communication rules** let a process contact someone or give them a way to respond. Choose the channel according to the audience. A User alert appears in Kianda, Send email delivers a message, and Meeting request sends an invitation with a time and place.
+
+If someone outside the workspace needs to enter information, an Anonymous form link can provide access to a particular form. Decide separately how to deliver the link.
+
+**Example — coordinate a quotation**
+
 A buyer needs a supplier to confirm a quote, then an internal reviewer to check it. Which rule should run? Start with what each person needs to receive.
 
 ![Use Send email for an inbox message, Meeting request for an invitation, User alert for a Kianda notification and Anonymous form link for access to a form without signing in.](/images/communication-outcomes.svg)

@@ -5,6 +5,8 @@ typora-root-url: ..\..\..\..\..\static
 
 Use **Richtext** to show a heading, instructions or a message that includes a value from the form. If the person filling in the form needs to **write** a formatted answer, use a [Text box](/platform/controls/input/textbox/) in **Rich text** mode.
 
+The field **Title** identifies the control in Designer. The editor contains the words and formatting you want people to see. If the editor already contains the heading, leave **Show title** clear to avoid displaying it twice.
+
 ## How to get started
 
 Open a test process you can edit in **Administration** > [Designer](/platform/designer/). You need **Administrator** or **Design business process** access. On the **Request** form, add a blue **Equipment details** heading above the fields it introduces.
@@ -47,7 +49,7 @@ Confirm with **OK**, save the design and select **Run**. Start with **Asset code
 
 ### Format longer instructions
 
-Use the editor toolbar to choose a style, emphasise a phrase, insert a list or table, or add a link. **Select a picture** opens file storage. Choose an image the intended readers can access. **Code View** lets you inspect the HTML. **Help** lists keyboard shortcuts.
+Use a heading style to introduce a section, a numbered list for steps and a bulleted list for choices. Select a phrase before changing its emphasis, font, size or colour. The toolbar also lets you insert a table or add a link. **Select a picture** opens file storage. Choose an image the intended readers can access. **Code View** lets you inspect the HTML. **Help** lists keyboard shortcuts.
 
 For instructions that only some people need, put the Richtext inside a [Dialog](/platform/controls/layout/dialog/) opened by a button. Keep instructions everyone needs beside the relevant field.
 

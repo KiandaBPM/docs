@@ -3,7 +3,11 @@ title: "Check in or out an item"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-A coordinator needs to revise an inspection plan in a SharePoint document library. Use **Check in / out an item** for two separate actions. Check out the document before editing, then check it back in after saving the revision.
+**Check in / out an item** works with a document in a SharePoint library. Check-out reserves the document for editing. Check-in returns the saved revision to the library. Choose the action that matches the point the document has reached in the editing process.
+
+**Example — revise an inspection plan**
+
+A coordinator needs to revise an inspection plan. Check out the document before editing, then check it back in after saving the revision.
 
 ## When to use
 

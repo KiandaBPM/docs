@@ -6,6 +6,10 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+**Add time to date** calculates a new date from a starting value and an interval. Choose the unit of time and check which days count. A calendar deadline may include weekends, while a working-day deadline may exclude weekends and specified closure dates.
+
+**Example — allow two working days**
+
 A buyer follows up two working days after an order is due. With **Needed by** set to Friday 15 January 2027, the follow-up falls on **Tuesday 19 January**. If the warehouse is closed on Monday, it moves to **Wednesday 20 January**.
 
 <picture>

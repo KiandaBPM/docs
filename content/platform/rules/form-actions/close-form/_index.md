@@ -6,13 +6,13 @@ typora-root-url: ..\..\..\..\..\static
 
 
 
-The **Close form** rule closes the form and allows users to navigate back to home page of Kianda platform or to another resource. This rule is automatically attached to **Close**, **Submit** and **Save** buttons which are added to forms by default. 
+**Close form** ends the current view of a record and controls where the user goes next. Closing alone does not save the answers or complete the current stage. The default **Close**, **Save** and **Submit** buttons include a close action. Inspect the other rules on the selected button to see what happens before the form closes.
 
 
 
 ## When to use
 
-Together with the **Submit**, and **Save** rules, the **Close form** rule forms the shutdown procedures for forms and should not be deleted from **Submit**, **Save** or **Close** buttons.
+For a **Save and exit** action, use **Save form** followed by **Close form**. For a completed stage, use **Submit form**, **Save form** and **Close form** in that order. If users need to save and keep working, give them a separate button with **Save form** alone.
 
 You can add this rule:
 
@@ -24,7 +24,7 @@ You can add this rule:
 
 ## How to get started
 
-By default all forms come with a Close button, and therefore a **Close form** rule however, you can set a close rule yourself, and redirect the user anywhere. To do so:
+Check for an existing **Close form** rule before adding another one. Open its settings to review the destination or follow these steps to add the rule.
 
 1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
 

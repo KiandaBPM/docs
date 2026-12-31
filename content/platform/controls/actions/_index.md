@@ -5,6 +5,10 @@ linkTitle: "Actions"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Action** controls let people do something on a form, such as run a rule, open a resource, mark up an image or sign. Choose the control according to what the person needs to accomplish. **Input** controls collect values and **Layout** controls organise the form.
+
+**Example — choose actions for an inspection**
+
 An inspector needs to open a checklist, mark the joint that needs attention in a photo and sign the inspection. Halfway through, they may need to save their work. Each of these tasks uses a different **Action** control.
 
 ## Getting started with Action controls

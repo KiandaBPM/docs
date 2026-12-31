@@ -4,6 +4,12 @@ weight: 3
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Data rules** move values between fields and records. Start by identifying where the information belongs. A value on the current form, a linked child record and an item in a connected data source can each require a different rule.
+
+For connected data, choose the operation deliberately. **Create item** adds a record, **Find items** reads matches, **Update item** changes an existing record and **Delete item** removes one. Reading a value into the form leaves the source unchanged.
+
+**Example — read or change supplier details**
+
 A buyer selects a supplier and sees its payment terms. Use **Find items** to read the terms into the purchase request. If the buyer needs to change the supplier's terms in the directory, that is a separate **Update item** action.
 
 ![Find items copies terms from the directory into the request. Update item can write terms from the request back to the directory.](/images/rule-guide-direction.svg)

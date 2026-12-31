@@ -7,6 +7,12 @@ weight: 3
 
 ## Introduction
 
+**Create item** adds a new item in a connected data source using values you supply or map from the form. Use it when a new record is required. If the record already exists, use **Update item** with its identifier.
+
+Choose a trigger that should create an item each time it runs. Store the returned identifier if later rules need to find or change that same item.
+
+**Example — create an inspection task**
+
 A buyer requests a pump inspection. Use **Create item** to add a task to the maintenance team's SharePoint list. Keep the ID SharePoint returns so the buyer can open that exact task later, even if another task has the same title.
 
 ## When to use

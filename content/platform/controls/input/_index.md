@@ -4,6 +4,12 @@ weight: 1
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Input** controls collect the values people enter, select or upload. Choose the type by how the answer will be used. For instance, a quantity needs to support arithmetic, while a reference code may need to keep its leading zeros.
+
+Place a field directly on a form or inside a Panel for an answer that applies to the whole record. Put it in a Table column when each row needs its own answer.
+
+**Example — separate a deadline from purchase lines**
+
 A purchase request has one delivery date, but it can have several items. Put **Needed by** on the form. Put **Description**, **Qty** and **Unit price** in a **Table** so each item has its own values.
 
 ![One supplier and one delivery date belong to the purchase. Each row has its own description, quantity and unit price.](/images/input-purchase-layout.svg)

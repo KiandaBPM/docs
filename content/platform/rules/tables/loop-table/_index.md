@@ -6,6 +6,12 @@ weight: 1
 
 ## Introduction
 
+**Loop table** runs a selected rule for each row in a table. Use it when the same calculation or check should run independently on each row. For one summary value across rows, consider **Aggregate table**.
+
+Check the full chain of rule triggers before running a loop. A calculation that triggers the same loop again can run indefinitely.
+
+**Example — recalculate each line**
+
 A buyer wants to check every line of a purchase with one click. Use **Loop table** to run the existing **Calculate line from quantity** rule on each row. Each calculation reads that row’s quantity and unit price and writes its own line total.
 
 ![One Recalculate lines button runs the selected calculation once for each row. Lamps gives 59.85, Cables gives 14.50 and Stands gives 30.00.](/images/lines-loop-sequence.svg)

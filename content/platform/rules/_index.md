@@ -5,7 +5,13 @@ typora-root-url: ..\..\..\..\static
 description: "Introduction to business rules"
 ---
 
-A rule tells Kianda what to do when something happens. On a purchase request, choosing a supplier can fill in payment terms. Clicking **Submit** can check the total and send the request to the right approver. Start with the event, then choose an action from the [rules list](#rules-list).
+A **business rule** tells Kianda what to do when an event occurs. Where you attach the rule determines when it runs. A field change, a button click, a form submission and opening a process are different events.
+
+An optional condition can limit when the action applies. The target is the item the action affects, which may be different from the item that triggered it. Identify the event and the desired result, then choose an action from the [rules list](#rules-list).
+
+**Example — respond to a selection and a submission**
+
+Choosing a supplier can fill in payment terms on a purchase request. Clicking **Submit** can check the total and send the request to the right approver.
 
 ## How to get started
 

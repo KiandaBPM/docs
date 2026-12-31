@@ -5,7 +5,13 @@ weight: 5
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Use a **Table** when the same questions apply to each item on a form. In this example a buyer enters a description, quantity and unit price for each purchase. Changing either number recalculates that row. A separate rule adds the line totals together.
+A **Table** collects repeating sets of answers on one form. Each column contains a control that determines the type of answer. Each row represents one item. Put answers that apply to the whole record outside the table so people enter them only once.
+
+Use a calculation on a row for a result about that item. Use an aggregate across rows for a result about the whole record.
+
+**Example — total a purchase**
+
+A buyer enters a description, quantity and unit price for each purchase line. Changing either number recalculates that row. A separate rule adds the line totals together.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/table-purchase-example.gif">
