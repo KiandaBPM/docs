@@ -1038,74 +1038,149 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To read more about creating process designs in Designer and how to use the interface to create forms go to &lt;a href="https://docs.kianda.com/platform/application-designer/">Application Designer&lt;/a>.&lt;/p>
 &lt;p>To find out about help and support, go to &lt;a href="https://docs.kianda.com/platform/general/help/">Help&lt;/a>.&lt;/p></description></item><item><title>Platform: Conditions</title><link>https://docs.kianda.com/platform/pages/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/conditions/</guid><description>
-&lt;p>Conditions allow you to make forms and dashboards fully dynamic. They are easy to configure in the Kianda platform, using natural language to create triggers for rule execution.&lt;/p>
-&lt;p>Conditions can be applied to &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart&lt;/a> &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chat v2&lt;/a> and &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter&lt;/a> widgets.&lt;/p>
+&lt;p>A dashboard &lt;strong>condition&lt;/strong> decides which records a widget includes. In a List it determines which rows appear. In a Tile it determines which records contribute to the figure. In a chart it changes the data behind the visual. The records themselves stay unchanged.&lt;/p>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">rule condition&lt;/a> when you want to decide whether an action runs in a process.&lt;/p>
+&lt;h2 id="choose-where-the-condition-belongs">Choose where the condition belongs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you want to control&lt;/th>
+&lt;th>Where to configure it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The records a widget should always include&lt;/td>
+&lt;td>Put a fixed condition on the &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart&lt;/a> or &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chart v2&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The records that match a reader&amp;rsquo;s selection&lt;/td>
+&lt;td>Put the condition on a &lt;a href="https://docs.kianda.com/platform/pages/filter/#connect-a-filter-to-a-widget">Filter connection&lt;/a>. Use the value supplied by the Filter.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The choices offered by a Filter&lt;/td>
+&lt;td>Set a condition on the Filter&amp;rsquo;s source. This decides which options appear in the selector.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The work assigned to the reader&lt;/td>
+&lt;td>First check the &lt;a href="https://docs.kianda.com/platform/pages/list/#choosing-data-from-a-process">List&amp;rsquo;s Show processes setting&lt;/a>. Add a condition for any further restriction.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>A condition applies within the records available to the widget. Removing a filter leaves the underlying permissions and fixed conditions in force. Use &lt;a href="https://docs.kianda.com/security/process-level-security/">process security&lt;/a> to manage access to the records themselves.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>You need permission to edit the dashboard and a configured source. Identify a record that should match and one that should stay out. Check the stored values and field types before you build the comparison.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Make sure you are in &lt;strong>Edit mode&lt;/strong> on your dashboard page by clicking on the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> in the top menu.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/penbutton_frame.png" alt="Pen button in a widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update configuration&lt;/strong> or &lt;strong>Pen&lt;/strong> button for any of the above mentioned widgets.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the edit dialog box of the Tile, List and Chart widgets, click on the &lt;strong>Conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/conditions.png" alt="Conditions button"> after it opens.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>To add conditions in the Filter widget, visit &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To add conditions to Chart v2, visit &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chart v2&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a conditions group&lt;/strong> &lt;img src="https://docs.kianda.com/images/addconditions.png" alt="Add conditions button"> button to add a condition.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit conditions&lt;/strong> dialog box opens.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/conditions-dialog.jpg" alt="Edit conditions">&lt;/p>
-&lt;p>Click into the first empty field to choose a field to filter on. This field can be a &lt;strong>Common field&lt;/strong> or a &lt;strong>Design field&lt;/strong> as found in a form. Click on the + symbol to drill down to the relevant fields to use. Click on a field to use, for example the Common field, &amp;lsquo;Status&amp;rsquo;. If you want to replace the field with a different one, click on the &lt;img src="https://docs.kianda.com/images/x.png" alt="X"> beside the field name.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the operator field and choose from a relevant operator to apply, for example &lt;strong>Equals&lt;/strong>, &lt;strong>Contains&lt;/strong>, &lt;strong>Is blank&lt;/strong>, &lt;strong>Matches pattern&lt;/strong> and so on.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/operator.png" alt="Condition operators">&lt;/p>
-&lt;p>If a time-based field is chosen then a drop-down list of time-related operators become available, for example &lt;strong>Is Today&lt;/strong>, &lt;strong>Is Between Days&lt;/strong>, &lt;strong>Is Before Today&lt;/strong> and so on.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Depending on the operator chosen, then a value field may be visible where you can either a) type in a value that you want to hone in on, or b) click into the field to drill down to a design field as found in a form. In the example below, we are looking for a particular value called &amp;lsquo;completed&amp;rsquo; against the Common field, &amp;lsquo;Status&amp;rsquo;.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/conditionapplied.png" alt="Condition applied">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add condition&lt;/strong> to add further conditions and group together into an expression using the &lt;strong>drop-down list&lt;/strong> of Boolean operators a) And or b) Or&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expression.png" alt="Conditions">&lt;/p>
-&lt;p>Then add further condition groups using the &lt;strong>Add a conditions group&lt;/strong> &lt;img src="https://docs.kianda.com/images/addconditions.png" alt="Add conditions button"> button to add and apply the &lt;strong>radio buttons&lt;/strong> of Boolean operators a) And or b) Or to tie groups together.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Delete conditions by clicking on the Bin/Trash button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> button again for the &lt;strong>Edit widget&lt;/strong> dialog box to apply the changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Edit current page&lt;/strong> and use &lt;strong>Update configuration&lt;/strong> (pencil) on the widget.&lt;/li>
+&lt;li>For a process List, Tile or Chart, select the conditions funnel beside the source. In Chart v2, use the conditions control for the data you are configuring. For a Filter, open the target connection and select &lt;strong>Add filter conditions&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Add a conditions group&lt;/strong>. In the first box, expand &lt;strong>Common fields&lt;/strong> for values such as &lt;strong>Status&lt;/strong> or &lt;strong>Modified date&lt;/strong>. For a &lt;strong>Design field&lt;/strong>, expand the form and any containing panel. Select the field that holds the value you need. Use the cross beside a field to replace it.&lt;/li>
+&lt;li>Choose an operator. If it needs a value, type a fixed value or select an available field or filter input. Check that the values you are comparing represent the same kind of information.&lt;/li>
+&lt;li>Use &lt;strong>Add condition&lt;/strong> for another test in this group. Use &lt;strong>Add a conditions group&lt;/strong> for a separate set of tests. Check how the rows and groups are joined before confirming.&lt;/li>
 &lt;/ol>
+&lt;h3 id="choose-the-comparison">Choose the comparison&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Question&lt;/th>
+&lt;th>Operator or approach&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Does the field store this particular value?&lt;/td>
+&lt;td>&lt;strong>Equals&lt;/strong> or &lt;strong>Not equals&lt;/strong>. Use the stored code if the user sees a label but the field holds a code.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Is the text part of a longer value?&lt;/td>
+&lt;td>&lt;strong>Contains&lt;/strong> searches within text. &lt;strong>Starts with&lt;/strong> tests its beginning. Use &lt;strong>Matches pattern&lt;/strong> or &lt;strong>Does not match pattern&lt;/strong> only with a pattern you have tested.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Has a value been supplied?&lt;/td>
+&lt;td>&lt;strong>Is blank&lt;/strong> or &lt;strong>Not blank&lt;/strong> needs no comparison value. Check a blank separately from zero.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Does a number reach a threshold?&lt;/td>
+&lt;td>&lt;strong>Greater or equal&lt;/strong> includes the threshold. &lt;strong>Greater than&lt;/strong> excludes it. The same distinction applies to the two less-than comparisons.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Is a date in a particular period?&lt;/td>
+&lt;td>Select a date field first. Relative options such as &lt;strong>Is Today&lt;/strong>, &lt;strong>Is Before Today&lt;/strong> or &lt;strong>Is This Month&lt;/strong> move with the calendar. Use &lt;strong>Is Between Dates&lt;/strong> for two fixed dates. For reader-selected limits, connect a &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-create-a-date-range-filter">date range&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a>, the user or group membership comparison can match a person directly or through a selected group. Check both cases with representative accounts. A text comparison on a displayed name cannot establish group membership.&lt;/p>
+&lt;h3 id="fixed-values-and-filter-values">Fixed values and filter values&lt;/h3>
+&lt;p>A fixed value stays the same when the reader changes a control elsewhere on the page. A filter value comes from the associated Filter widget. These two conditions compare the same field in different ways.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-condition.jpg" alt="The fixed condition compares Payment terms with the literal text 14 days.">&lt;/p>
+&lt;p>&lt;em>Use a fixed value for a tile that should always count 14-day suppliers.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-filter-condition.jpg" alt="The connected condition compares Payment terms with the Filter value token.">&lt;/p>
+&lt;p>&lt;em>Choose the Filter value token for a list that should follow the selected payment term. Typing its name as text creates a literal comparison.&lt;/em>&lt;/p>
+&lt;h3 id="combine-conditions-and-groups">Combine conditions and groups&lt;/h3>
+&lt;p>&lt;strong>And&lt;/strong> requires every joined test to match. &lt;strong>Or&lt;/strong> allows any one of the joined tests to match. A group keeps related tests together. The connector on a subsequent group joins it to the preceding group.&lt;/p>
+&lt;p>Write the requirement as short alternatives. Keep tests that must both hold in one group joined with &lt;strong>And&lt;/strong>. If either group is sufficient, join the groups with &lt;strong>Or&lt;/strong>. This makes the intent explicit and avoids relying on the order of mixed operators in a single line.&lt;/p>
+&lt;p>Use the bin beside a comparison to remove just that condition. &lt;strong>Remove group&lt;/strong> removes all tests in that group. Review the remaining expression before saving.&lt;/p>
 &lt;h3 id="saving-changes">Saving changes&lt;/h3>
-&lt;p>Make sure to save any changes you make to your dashboard by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu. If you leave the dashboard without saving the changes you have made, the next time you visit the dashboard it won&amp;rsquo;t include any of the changes made to it since the dashboard page was last saved.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Conditions&lt;/strong> that can be applied to Tile, List and Chart widgets, find out more about all of the types of &lt;strong>Dashboard widgets&lt;/strong> you can add to your Kianda dashboard:&lt;/p>
+&lt;p>Select &lt;strong>OK&lt;/strong> in the conditions dialog. Check the summary, confirm the widget or connection and select &lt;strong>Save&lt;/strong> on the page toolbar. &lt;strong>Close&lt;/strong> cancels the current dialog. Reopen the saved page in View mode and compare the results with the unfiltered records.&lt;/p>
+&lt;h2 id="worked-example--two-ways-a-request-can-need-attention">Worked example — two ways a request can need attention&lt;/h2>
+&lt;p>Suppose a team needs a list of equipment requests that are either waiting for a laptop review or waiting for a projector to be issued. The process stores &lt;strong>Equipment type&lt;/strong> and &lt;strong>Stage&lt;/strong> as separate fields. Use these sample values or substitute equivalent fields and values from your process.&lt;/p>
+&lt;ol>
+&lt;li>Start with a process List using &lt;strong>Matching condition&lt;/strong>. Show &lt;strong>ID&lt;/strong>, &lt;strong>Equipment type&lt;/strong> and &lt;strong>Stage&lt;/strong>. Clear other selections so you can see which records are available.&lt;/li>
+&lt;li>In the first group, set &lt;strong>Equipment type&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Laptop&lt;/code>. Add &lt;strong>Stage&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Review&lt;/code> with &lt;strong>And&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Or&lt;/strong> between groups and add a second group. Set &lt;strong>Equipment type&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Projector&lt;/code> &lt;strong>And&lt;/strong> &lt;strong>Stage&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Issue&lt;/code>.&lt;/li>
+&lt;li>Read the expression as &lt;code>(Laptop AND Review) OR (Projector AND Issue)&lt;/code>. Confirm and save. Check the records below.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>ID&lt;/th>
+&lt;th>Equipment type&lt;/th>
+&lt;th>Stage&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A&lt;/td>
+&lt;td>Laptop&lt;/td>
+&lt;td>Review&lt;/td>
+&lt;td>Included by the first group&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>B&lt;/td>
+&lt;td>Laptop&lt;/td>
+&lt;td>Issue&lt;/td>
+&lt;td>Excluded. It matches only part of each group.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>C&lt;/td>
+&lt;td>Projector&lt;/td>
+&lt;td>Review&lt;/td>
+&lt;td>Excluded. It also mixes the two groups.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>D&lt;/td>
+&lt;td>Projector&lt;/td>
+&lt;td>Issue&lt;/td>
+&lt;td>Included by the second group&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>E&lt;/td>
+&lt;td>Laptop&lt;/td>
+&lt;td>Complete&lt;/td>
+&lt;td>Excluded. The stage is outside both groups.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Only A and D appear. B and C are especially useful checks. A condition that accepts either equipment type and either stage independently would also include those two records.&lt;/p>
+&lt;h2 id="check-unexpected-results">Check unexpected results&lt;/h2>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Help</title><link>https://docs.kianda.com/platform/general/help/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/help/</guid><description>
+&lt;li>&lt;strong>Too many rows.&lt;/strong> Look for &lt;strong>Or&lt;/strong> inside a group where both comparisons must match. Check that each alternative contains every required test.&lt;/li>
+&lt;li>&lt;strong>No rows.&lt;/strong> Check for &lt;strong>And&lt;/strong> between mutually exclusive alternatives. Compare the stored field values with your entries and check the widget&amp;rsquo;s current-user scope.&lt;/li>
+&lt;li>&lt;strong>A tile and a list differ.&lt;/strong> Check the source, scope, conditions and incoming connections for each widget. A filter connected to the list alone leaves the tile unchanged.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a> when a reader should choose a value, or return to &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">dashboard widgets&lt;/a> to decide where to present the results.&lt;/p></description></item><item><title>Platform: Help</title><link>https://docs.kianda.com/platform/general/help/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/help/</guid><description>
 &lt;p>The &lt;strong>Help&lt;/strong> function is available to all users of all roles and is found in the left-hand side pane, under &lt;strong>More&lt;/strong>. Help contains a list of Frequently Asked Questions (FAQs) designed to help you when you are using the Kianda workspace. You can search a topic and filter by keywords. There is also a short Get started video available to introduce the platform and how to create a simple process with forms and fields.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>

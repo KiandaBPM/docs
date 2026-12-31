@@ -1,315 +1,145 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Pages</title><link>https://docs.kianda.com/platform/pages/</link><description>Recent content in Pages on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/pages/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: List widget</title><link>https://docs.kianda.com/platform/pages/list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/list/</guid><description>
-&lt;p>A dashboard &lt;strong>List widget&lt;/strong> displays the instances of the selected process in a dashboard. The List widget can also be used to connect with any other dashboard widgets to display filtered items.&lt;/p>
+&lt;p>A &lt;strong>List&lt;/strong> widget presents records in rows on a dashboard. In a process list, each row represents a process instance. Its columns can combine information Kianda records automatically, such as the ID and modification date, with values people enter on one or more forms. Select a record&amp;rsquo;s ID to open that instance.&lt;/p>
+&lt;p>Use a List when someone needs to identify a particular record, compare records or act on one of them. A &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile&lt;/a> is useful for a total and a &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart&lt;/a> for a pattern. A &lt;a href="https://docs.kianda.com/platform/pages/link/">Link&lt;/a> can start a new instance. Opening an existing row and starting a new instance have different results, even when both open the same form.&lt;/p>
+&lt;h2 id="decide-what-the-list-should-show">Decide what the list should show&lt;/h2>
+&lt;p>Make three decisions before adding columns.&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Source.&lt;/strong> Where are the records held? Choose a Kianda process, an available partner process or a connected data source.&lt;/li>
+&lt;li>&lt;strong>Scope.&lt;/strong> Which records belong here? An assignment queue, a list of records the reader created and a shared register can all use one process. A &lt;a href="https://docs.kianda.com/platform/pages/conditions/">condition&lt;/a> can narrow any of those views further.&lt;/li>
+&lt;li>&lt;strong>Columns and actions.&lt;/strong> What will help someone recognise the right row and decide what to do? Include an identifier and the few fields that distinguish similar records. Choose separately whether people can start work, view history, export data or delete records from the list.&lt;/li>
+&lt;/ol>
+&lt;p>You need permission to edit the &lt;a href="https://docs.kianda.com/platform/pages/">page&lt;/a>, access to the source and suitable records to check the result. Check process or source permissions for the intended audience. Restricting the displayed rows or hiding a button does not revoke access granted elsewhere.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>After creating a dashboard page, make sure you are in Edit mode, by clicking on the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> at the top of the page, so the Widget menu with 7 widget types is available. Then click on the List widget &lt;img src="https://docs.kianda.com/images/listwidget.png" alt="List widget">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Add widget&lt;/strong> dialog box opens.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-list-add.jpg" alt="Add list widget">&lt;/p>
-&lt;p>Choose from the edit options:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - the dashboard title, for example Training Requests&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout columns&lt;/strong> - control the size of the dashboard, choose from 1 to 12 columns in width. For example click half-way across the blue bar to create a panel that is 6 columns wide, or click on the right of the blue bar to create a column that is 12 columns wide.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Colour scheme&lt;/strong> - choose from Navy, Green, Blue, Amber, Red or White Colours for your dashboard.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show header&lt;/strong> checkbox - tick this checkbox if you wish to show a header on your dashboard.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible to&lt;/strong> - You can choose who will be able to see the &lt;strong>List widget&lt;/strong>. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to &lt;a href="https://docs.kianda.com/platform/administration/users">Users &amp;amp; Groups&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Note - Dashboard page security&lt;/strong>: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the &amp;lsquo;&lt;strong>Visible to&lt;/strong>&amp;rsquo; option in the &lt;strong>Create dashboard page&lt;/strong> dialog box (see Step 3 in &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a Dashboard page&lt;/a>).&lt;/p>
-&lt;p>You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings (&amp;lsquo;Visible to&amp;rsquo;) that are applied to the &lt;em>individual widgets&lt;/em> within the dashboard (such as a dashboard List widget, in this case).&lt;/p>
-&lt;p>See &lt;a href="https://docs.kianda.com/security/process-level-security#dashboard-security">Dashboard security&lt;/a> and &lt;a href="https://docs.kianda.com/security/process-level-security#widget-security">Widget security&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout container&lt;/strong> - This option will only display if you have already created layout containers for your Dashboard page. Here, you can select which layout container you want your new &lt;strong>List widget&lt;/strong> to be placed in.&lt;/p>
-&lt;p>A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to &lt;a href="https://docs.kianda.com/platform/pages#how-to-add-layout-containers-to-a-dashboard-page">How to add layout containers to a Dashboard page&lt;/a>.&lt;/p>
-&lt;p>In this example, we can select to place our new List widget into one of three layout containers - Top, Middle or Bottom:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-select-layout-container.jpg" alt="Dashboard Add widget dialog box select Layout container">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Device visibility&lt;/strong> - choose from icons for deshtop, tablet, mobile, wifi and flightmode as to when the device can view the dashboards.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/devicevisibility.png" alt="Device visibility">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button when you are finished editing the dashboard to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You can then edit the widget to display certain fields from your form, that relates to the data you are interested in. Go to &lt;a href="#configure-your-widget">Configure your widget&lt;/a> to find out more.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished making edits, click on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save.png" alt="Save button"> in the top menu to ensure your dashboard changes are saved and you see a pop-up message &lt;strong>Page saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To make further changes later on, click on the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> in the top menu and then click on the &lt;strong>Pen&lt;/strong> button.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/penbutton_frame.png" alt="Pen button in a widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To re-edit the title, colour scheme or other options in Step 2, click on the &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog.png" alt="Settings button">and the &lt;strong>Edit widget&lt;/strong> dialog box options, allowing you to make changes.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To delete the widget at any stage, click on the &lt;strong>Bin&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin button"> beside the cog button, and then click on &lt;strong>Ok&lt;/strong> to confirm that you want to delete the dashboard page or click on &lt;strong>Cancel&lt;/strong> if you wish to cancel the deletion.&lt;/p>
-&lt;/li>
+&lt;li>Open the dashboard and select &lt;strong>Edit current page&lt;/strong> &amp;gt; &lt;strong>List&lt;/strong>.&lt;/li>
+&lt;li>Give the widget a &lt;strong>Title&lt;/strong> that describes its scope. Choose the &lt;a href="https://docs.kianda.com/platform/pages/#how-to-add-widgets-to-a-dashboard-page">layout, header, audience and device settings&lt;/a>. A full width of 12 columns gives a table room to display several fields.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> to open the List configuration. To return to it later, use &lt;strong>Update configuration&lt;/strong> (pencil) on the List. The cog opens presentation settings.&lt;/li>
 &lt;/ol>
 &lt;h2 id="configure-your-widget">Configure your widget&lt;/h2>
-&lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update configuration&lt;/strong> or &lt;strong>Pen&lt;/strong> button in a list widget you have created.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/penbutton.png" alt="Chart widget edit">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A dialog box opens with filter options in the left-hand pane, a &lt;strong>Conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/conditions.png" alt="Conditions">in the middle of the box, and list view fields in the right-hand pane. Go to &lt;a href="https://docs.kianda.com/platform/pages/conditions/">Conditions&lt;/a> to read more about conditions you can apply to dashboard widgets and go to &lt;a href="#list-view-fields">List view fields&lt;/a> to read more about how to apply fields to your list view.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/listconfig.png" alt="Editing options">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The first option to choose is where the data should originate from using the &lt;strong>Data from&lt;/strong> radio buttons. Choose from a) Process b) Partner process c) Data source. Depending on which option you choose go to the relevant area to read more on &lt;a href="#choosing-data-from-a-process">Choosing data from a Process&lt;/a>, &lt;a href="#choosing-data-from-a-partner-process">Choosing data from a Partner process&lt;/a> and &lt;a href="#choosing-data-from-a-data-source">Choosing data from a Data source&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once a data source is chosen, then there are a number of other options available, see &lt;a href="#filter-options">Filter options&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished choosing options, click on the &lt;strong>OK&lt;/strong> button to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Choose &lt;strong>Data from&lt;/strong> first. The source determines which fields and options appear. Configure the record selection on the left and &lt;strong>List view fields&lt;/strong> on the right. When changing a source, recheck every column, condition, sort field and incoming filter connection against the new source.&lt;/p>
 &lt;h3 id="choosing-data-from-a-process">Choosing data from a Process&lt;/h3>
-&lt;p>If you choose data from a Process, then the options below become available.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/processdata2.png" alt="Choosing data from a Process">&lt;/p>
-&lt;p>Choose from the following options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Business process&lt;/strong> - click into the field to choose a process which will be the input for the dashboard.&lt;/li>
-&lt;li>&lt;strong>Show processes&lt;/strong> - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.&lt;/li>
-&lt;li>For all other available options see &lt;a href="#filter-options">Filter options&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Select &lt;strong>Process&lt;/strong> and choose a &lt;strong>Business process&lt;/strong>. Under &lt;strong>Show processes&lt;/strong>, decide how the signed-in person relates to the records.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Selection&lt;/th>
+&lt;th>Use it for&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Matching condition&lt;/strong>&lt;/td>
+&lt;td>A shared view of accessible records that meet the specified conditions. With no further condition, this adds no user-specific filter.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Matching condition and assigned to current user&lt;/strong>&lt;/td>
+&lt;td>Work currently assigned to the reader. A handover can move a record out of this view.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Matching condition and created by current user&lt;/strong>&lt;/td>
+&lt;td>Records the reader created, including those now assigned to someone else.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Matching condition and modified by current user&lt;/strong>&lt;/td>
+&lt;td>Records whose &lt;strong>Modified by&lt;/strong> value identifies the reader. Another person&amp;rsquo;s later edit can change the result.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-list-scope.jpg" alt="Process source with a Business process, a conditions funnel and the four Show processes choices.">&lt;/p>
+&lt;p>Use the funnel beside the process to add a fixed &lt;a href="https://docs.kianda.com/platform/pages/conditions/">condition&lt;/a>. For example, a queue limited to a particular stage needs both its assignment scope and the stage condition. Check which field holds that stage in your process.&lt;/p>
 &lt;h3 id="choosing-data-from-a-partner-process">Choosing data from a Partner Process&lt;/h3>
-&lt;p>If you choose data from a Partner Process, then the options below become available.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/partnerprocess_resized.png" alt="Choosing data from a Process">&lt;/p>
-&lt;p>Choose from the following options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Partner&lt;/strong> - click into the field to choose from a pre-configured Partner who has created the process you are interested in.&lt;/li>
-&lt;li>&lt;strong>Business process&lt;/strong> - click into the field to choose a process which will be the input for the dashboard.&lt;/li>
-&lt;li>&lt;strong>Show processes&lt;/strong> - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.&lt;/li>
-&lt;li>For all other available options see &lt;a href="#filter-options">Filter options&lt;/a>.&lt;/li>
-&lt;/ul>
+&lt;p>Where &lt;strong>Partner process&lt;/strong> is available, choose the configured &lt;strong>Partner&lt;/strong>, then the &lt;strong>Business process&lt;/strong> and &lt;strong>Show processes&lt;/strong> scope. Check which fields the partner has made available. If this source is missing, verify the workspace&amp;rsquo;s partner configuration and your access with an administrator.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/partnerprocess_resized.png" alt="Partner process settings with the partner selector above Business process.">&lt;/p>
+&lt;p>&lt;em>The partner selection appears in workspaces that offer this source.&lt;/em>&lt;/p>
 &lt;h3 id="choosing-data-from-a-data-source">Choosing data from a Data source&lt;/h3>
-&lt;p>If you choose data from a Data source, then the options below become available.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dataprocess_resized.png" alt="Choosing data from a Process">&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Click on &lt;strong>Select data source&lt;/strong>. You will be directed to different data sources where you can search in the &lt;strong>datasource tree&lt;/strong> search box or drill down to the data source you want.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/selectdatasource.png" alt="Select data source">&lt;/p>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button when you are finished editing to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Data source filter&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>For all other available options see &lt;a href="#filter-options">Filter options&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Choose &lt;strong>Data source&lt;/strong> &amp;gt; &lt;strong>Select data source&lt;/strong>. Search or expand the source tree to select the required list or collection. Use &lt;strong>Data source filter&lt;/strong> to limit the returned rows. Check the &lt;a href="https://docs.kianda.com/platform/connectors/">connector&lt;/a> and the returned fields. A row from an external system may have its own identifier and actions. Do not assume it opens a Kianda form.&lt;/p>
 &lt;h3 id="filter-options">Filter options&lt;/h3>
-&lt;p>Once you have chosen where the dashboard data will come from then there are a number of other options available.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Choose from the edit options:&lt;/p>
+&lt;p>A designer sets the initial view. A reader can then narrow it using the tools you enable. Several controls can be active at once.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Option&lt;/th>
+&lt;th>Effect&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Enable sorting&lt;/strong>&lt;/td>
+&lt;td>Lets readers change the order using column headings. Use &lt;strong>Sort By&lt;/strong> to pick an initial common or design field, then &lt;strong>Sort Direction&lt;/strong> for ascending or descending order.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Enable filtering&lt;/strong>&lt;/td>
+&lt;td>Provides column filters on this List. For a choice that should affect several widgets, connect a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter&lt;/a> to each one.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Enable search&lt;/strong>&lt;/td>
+&lt;td>Shows the List&amp;rsquo;s search control. A search can narrow an already filtered set of rows.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Enable &amp;ldquo;Load more&amp;rdquo; mode&lt;/strong>&lt;/td>
+&lt;td>Offers a button for the next set of rows. Set &lt;strong>Load more button text&lt;/strong> if needed. Leave this off for separate pages.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Items per page&lt;/strong>&lt;/td>
+&lt;td>Sets the batch size. The default is 20. A full page can be part of a larger result.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Enable empty list template&lt;/strong>&lt;/td>
+&lt;td>Supplies a message for an empty result. Suggest checking active filters before concluding that no records exist.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-list-actions.jpg" alt="Sorting, filtering, search, pagination, process actions, history, export, initial sort and the empty list template are separate choices.">&lt;/p>
+&lt;p>&lt;em>This register shows 20 items per page with search and history enabled. Add, delete and export are off.&lt;/em>&lt;/p>
+&lt;h4 id="process-actions-and-export">Process actions and export&lt;/h4>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Enable sorting&lt;/strong> - choose from a) Yes or b) No if you wish to enable sorting in the dashboard&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable filtering&lt;/strong> - choose from a) Yes or b) No if you wish to enable filtering in the dashboard&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable search&lt;/strong> - choose from a) Yes or b) No if you wish to enable a search in the dashboard&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable &amp;ldquo;Load more&amp;rdquo; mode&lt;/strong> - choose from a) Yes or b) No if you wish to enable more data records to be visible. If you click on &lt;strong>Yes&lt;/strong>, then you can decide on what text should appear on screen, by typing the text in the &lt;strong>Load more button text&lt;/strong> field.&lt;/p>
-&lt;p>Enter a number in &lt;strong>Items per page&lt;/strong> for the number items you wish to load at a time. The default value is &amp;lsquo;20&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show &amp;lsquo;Add process&amp;rsquo; button?&lt;/strong> - choose from a) Yes or b) No if you wish to Add process to your dashboard. If you click on &lt;strong>Yes&lt;/strong>, then you can decide on what text should appear on screen, by typing the text in the &lt;strong>&amp;lsquo;Add process&amp;rsquo; button text&lt;/strong> field.&lt;/p>
-&lt;p>By default, the process used to generate the data is added, click on &lt;strong>No&lt;/strong> beside the Add &amp;lsquo;Process Name&amp;rsquo; by default if you don&amp;rsquo;t wish to add the input process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show delete button?&lt;/strong> - choose from a) Yes or b) No if you wish to add a Delete button to your dashboard. If you choose &lt;strong>Yes&lt;/strong>, then the option &lt;strong>Enable bulk delete&lt;/strong> appears allowing you to choose a) Yes or b) No to enable bulk deletion of records.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable show history?&lt;/strong> - choose from a) Yes or b) No if you wish to show the history of the dashboard.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable data export?&lt;/strong> - choose from a) Yes or b) No if you wish to allow data export. If you select Yes, a new option will appear:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Enable data format?&lt;/strong> - choose from a) OData, b) CSV or c) Excel. To watch a video tutorial about exporting your process data from a list widget using OData, &lt;a href="https://docs.kianda.com/how-to/exporting-odata/">click here.&lt;/a>&lt;/li>
+&lt;li>&lt;strong>Show &amp;lsquo;Add process&amp;rsquo; button?&lt;/strong> displays a launcher. Set its text and check the &lt;strong>Add … by default&lt;/strong> option for the named process. For a single-process list, the source process is the default choice. Choose &lt;strong>No&lt;/strong> if the button should not default to that process. If there are several possible destinations, give each a named Link and check where it leads.&lt;/li>
+&lt;li>&lt;strong>Show delete button?&lt;/strong> exposes a deletion control for records. &lt;strong>Enable bulk delete&lt;/strong> is a separate choice when deletion is enabled. Leave both off unless users need them. Check the underlying deletion permissions.&lt;/li>
+&lt;li>&lt;strong>Enable show history?&lt;/strong> makes a record&amp;rsquo;s history available from the row. Page version history covers changes to the dashboard design.&lt;/li>
+&lt;li>&lt;strong>Enable data export?&lt;/strong> offers output formats including CSV, Excel and &lt;a href="https://docs.kianda.com/how-to/exporting-odata/">OData&lt;/a>. Select the intended format and check the exported fields and scope with a permitted test account before sharing the page.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Sort by - click into the Sort By field and choose from options a) Common fields or b) fields within a form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Common fields&lt;/strong> are fields commonly used in dashboards such as &amp;lsquo;Created&amp;rsquo; or &amp;lsquo;Status&amp;rsquo; or choose from a field within a form by clicking and drilling down to the field name that you want to sort by, for example a text box field called &amp;lsquo;Name&amp;rsquo; in a form called &amp;lsquo;Training Request&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When a field is chosen then the options for &lt;strong>Sort Direction&lt;/strong> appear as either a) Ascending or b) Descending.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable empty list template&lt;/strong> - click on a) Yes or b) No to enable.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Go to &lt;a href="#list-view-fields">List view fields&lt;/a> to read about options in the right-hand pane of this dialog box on how to choose fields to filter data.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button when you are finished editing to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h3 id="list-view-fields">List view fields&lt;/h3>
-&lt;p>When you choose the List widget for your dashboard, there are a number of ways to select fields that you want to view.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penwhite_orig.png" alt="Pen button"> on the widget you have created, to see the &lt;strong>List view fields&lt;/strong> visible in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/listconfig_frame.png" alt="List view fields">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Common fields&lt;/strong> to see a list of commonly used dashboard fields such as &amp;lsquo;Status&amp;rsquo;, &amp;lsquo;Created by&amp;rsquo; and &amp;lsquo;Modified&amp;rsquo;. Click on as many fields as needed to add to the dashboard, for example 3 fields are selected below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/commonfields.png" alt="Common fields">&lt;/p>
-&lt;p>Click on &lt;strong>Common fields&lt;/strong> again to close the options.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Design fields&lt;/strong> to see a list of all the fields used in the design of the forms used in the chosen process. For example the Training Process shown below has 2 forms, &amp;lsquo;Training Request&amp;rsquo; and &amp;lsquo;Training Approval&amp;rsquo; and all control fields used in the form design are available to choose as filters for the dashboard. Click on the + symbol to drill down into the form, and click on the relevant fields to use them, for example Name, Type of Training and Management Decision have been chosen below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/designfields.png" alt="Design fields">&lt;/p>
-&lt;p>Click on &lt;strong>Design fields&lt;/strong> again to close the options.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Clicking on &lt;strong>List fields&lt;/strong> shows you a list of all the fields you have already chosen from &lt;strong>Common fields&lt;/strong> and &lt;strong>Design fields&lt;/strong>. There is also an option to &lt;a href="#add-column">&lt;strong>Add column&lt;/strong>&lt;/a> and &lt;a href="#add-action">&lt;strong>Add action&lt;/strong>&lt;/a>. You can change the order of the fields as they appear in the list from left to right by clicking on the Drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite.png" alt="Drag handle">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/listfields.png" alt="List fields">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button when you are finished editing to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To change the list settings, that is the way the list looks, title and so on, click on the &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog.png" alt="Settings button">and go to &lt;a href="#how-to-edit-list-widget-settings">How to edit List widget settings&lt;/a> to find out more about edit options.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished making edits, click on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save.png" alt="Save button"> in the top menu to ensure your dashboard changes are saved and you see a pop-up message &lt;strong>Page saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To make further changes later on, click on the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> in the top menu and then click on the &lt;strong>Pen&lt;/strong> button.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/penbutton.png" alt="Pen button in a widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you have completed your changes, click on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> to save your changes or &lt;strong>X&lt;/strong> to quit without saving.&lt;/p>
-&lt;/li>
+&lt;li>Expand &lt;strong>Common fields&lt;/strong> for values such as &lt;strong>ID&lt;/strong>, &lt;strong>Created by&lt;/strong>, &lt;strong>Modified&lt;/strong> and &lt;strong>Status&lt;/strong>. Keep the ID when readers need to open a record.&lt;/li>
+&lt;li>Expand &lt;strong>Design fields&lt;/strong> and follow the form and panel names to the required fields. Select fields to add them. A decision entered on an approval form and the record&amp;rsquo;s overall status can have different values.&lt;/li>
+&lt;li>Expand &lt;strong>List fields&lt;/strong> to check the selected columns. Drag them into reading order. Use the pencil beside a column to edit its settings, or its bin to remove it from this view. Removing a column leaves the stored field intact.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-fields.jpg" alt="List fields expanded with ID, Modified and four design fields, drag handles, individual edit controls, Add column and Add action.">&lt;/p>
+&lt;p>&lt;em>Adding a column displays a value. To limit the rows returned, use a condition.&lt;/em>&lt;/p>
 &lt;h4 id="add-column">Add column&lt;/h4>
-&lt;p>If the numerous Common fields and Design fields are not enough, you can add your own columns using the &lt;strong>Add column&lt;/strong> button in List view fields pane. To add a new column:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add column&lt;/strong> button &lt;img src="https://docs.kianda.com/images/add-column-button.png" alt="add column button" style="zoom:80%;" /> to display a HTML and CSS code editor that allows you to design the custom column.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the code editor, enter the &lt;strong>Title&lt;/strong> of your new column add the &lt;strong>code&lt;/strong> to achieve the desired look and effect for your new column. For example, a common practice would be to code a conditional function checking the internal status of each row&amp;rsquo;s record - if it&amp;rsquo;s equal to &amp;lsquo;Open&amp;rsquo;, create a red button to draw attention to records that are still open, and vice versa with the closed records. You can interact with and perform operations on the list&amp;rsquo;s fields by utilising the &lt;strong>row.properties.&lt;em>enterFieldName&lt;/em>&lt;/strong> method. The conditional statement uses Ember.js, learn more by clicking &lt;a href="https://docs.kianda.com/low-code/using-the-ember-inspector/">here&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-column-code-editor.png" alt="Add column code editor">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When finished, click on &lt;strong>OK&lt;/strong> to save your changes, or click on &lt;strong>Close&lt;/strong> to cancel your changes.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>Your new column will then appear to the right of your previously added column. To learn how to move these columns, see &lt;a href="#how-to-move-list-widgets">here&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-status-column.png" alt="custom status column">&lt;/p>
+&lt;p>Choose &lt;strong>Add column&lt;/strong> for a calculated presentation or a custom layout. Give it a title, enter the template and select &lt;strong>OK&lt;/strong>. A Handlebars template receives the current row. For example, &lt;code>{{row.status}}&lt;/code> displays its status. Use &lt;code>row.properties&lt;/code> with the exact field name for a selected design field. Keep the required fields in the list even when the template displays them in a different column.&lt;/p>
+&lt;p>If you use colour to distinguish statuses, include a text label as well. See &lt;a href="https://docs.kianda.com/low-code/list-widget-template/">List widget template customisation&lt;/a> for the code editor and worked examples.&lt;/p>
 &lt;h4 id="add-action">Add action&lt;/h4>
-&lt;p>You can also add an action to your list widget, which will trigger a field or rule to be executed within the list&amp;rsquo;s associated process. To add an action:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add action&lt;/strong> button &lt;img src="https://docs.kianda.com/images/add-action-btn.png" alt="add action button" style="zoom:80%;" /> to display the &lt;strong>Add List Action&lt;/strong> dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Fill out the following fields:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Select the field or rule to trigger&lt;/strong> - when the action button is clicked, which field or rule will be executed.&lt;/li>
-&lt;li>&lt;strong>Button icon&lt;/strong> - the visual icon associated with the button&lt;/li>
-&lt;li>&lt;strong>Button color&lt;/strong>&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When finished, click on &lt;strong>OK&lt;/strong> to save your changes, or click on &lt;strong>Close&lt;/strong> to cancel your changes.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-list-action-pic.png" alt="add list action pic">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>Your new action will now appear as a button to the right of previously added column. To learn how to move these columns/actions, see &lt;a href="#how-to-move-list-widgets">here&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/trigger-report.png" alt="action button in list">&lt;/p>
-&lt;p>The code for the new action is automatically generated upon creating the action, as seen below with the created action generating a PDF report relating to the record in the same row. You can view the code and program extra features if desired by &lt;a href="#how-to-edit-list-widget-settings">editing&lt;/a> the action.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/actions-code.png" alt="action code">&lt;/p>
+&lt;p>Choose &lt;strong>Add action&lt;/strong> to place a button on each row. Select the field or rule to trigger in the associated process, then choose a button icon and colour. Select &lt;strong>OK&lt;/strong>. Kianda generates the action code and adds the action to the list. You can edit it or reposition it in &lt;strong>List fields&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/add-list-action-pic.png" alt="Add List Action with a field or rule to trigger, a button icon and a colour selector.">&lt;/p>
+&lt;p>For instance, a report action can generate a PDF for the selected record. A row action can run a rule with real effects. Check the selected trigger, its permissions and any later rules before testing on a practice record.&lt;/p>
 &lt;h3 id="how-to-move-list-widgets">How to move List widgets&lt;/h3>
-&lt;p>To move a &lt;strong>List widget&lt;/strong> on a dashboard:&lt;/p>
-&lt;ol>
-&lt;li>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/li>
-&lt;li>Select the widget&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-widget-draghandle.jpg" alt="Dashboard widget drag handle button">.&lt;/li>
-&lt;li>Drag and drop the widget where you want it to go on your dashboard.&lt;/li>
-&lt;li>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/li>
-&lt;/ol>
+&lt;p>In Edit mode, use &lt;strong>Move&lt;/strong> or the widget&amp;rsquo;s drag handle to reposition the whole List. To move one column, use the handle inside &lt;strong>List fields&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-delete-list-widgets">How to delete List widgets&lt;/h3>
-&lt;p>To delete a &lt;strong>List widget&lt;/strong> from your dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the widget&amp;rsquo;s &lt;strong>Remove widget&lt;/strong> (Bin/Trash icon) button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A &lt;strong>Delete widget&lt;/strong> dialog box will open. Click on &lt;strong>OK&lt;/strong> to delete the widget (or click on &lt;strong>Cancel&lt;/strong> if you wish to cancel the deletion).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-delete-widget-dialog.jpg" alt="Dashboard Delete widget dialog">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;strong>Remove widget&lt;/strong> on the List and confirm &lt;strong>Delete widget&lt;/strong>. This removes the view. Deleting a record from a row is a separate operation. Check any filters, tiles or charts that targeted this List.&lt;/p>
 &lt;h3 id="how-to-edit-list-widget-settings">How to edit List widget settings&lt;/h3>
-&lt;p>To update or edit your &lt;strong>List widget&lt;/strong> settings:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update widget settings&lt;/strong> (Cog) button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Dashboard Update widget settings button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit widget&lt;/strong> dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the &lt;strong>Add widget&lt;/strong> dialog box discussed in Step 2 of &lt;a href="#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>For example, we could choose to reduce the width of the &lt;strong>List widget&lt;/strong> to be 4 columns wide, by clicking to the left of the existing blue bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> to confirm the changes you&amp;rsquo;ve made to the widget settings (or click on &lt;strong>Close&lt;/strong> if you don&amp;rsquo;t want to retain any changes).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>List widget&lt;/strong> will display on your dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;strong>Update widget settings&lt;/strong> (cog) to change the title, header, colour, layout, container, visibility or device settings. If a normal table shows only the first column, check for a &lt;a href="https://docs.kianda.com/platform/pages/#how-to-add-layout-containers-to-a-dashboard-page">container named Content&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes">Saving changes&lt;/h3>
-&lt;p>Make sure to save any changes you make to your &lt;strong>List widget&lt;/strong> by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won&amp;rsquo;t include any of the changes made to it since the dashboard page was last saved.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Dashboard List widget&lt;/strong>, find out more about the other types of &lt;strong>Dashboard widgets&lt;/strong> you can add to your Kianda dashboard:&lt;/p>
+&lt;p>Select &lt;strong>OK&lt;/strong> to confirm each open dialog and &lt;strong>Save&lt;/strong> on the page toolbar. Use &lt;strong>Close&lt;/strong> to cancel a dialog. Check the saved List in View mode.&lt;/p>
+&lt;h2 id="worked-example-with-a-supplier-list">Worked example with a supplier list&lt;/h2>
+&lt;p>Use a practice process with two supplier records. One has &lt;strong>Payment terms&lt;/strong> of &lt;code>14 days&lt;/code> and the other &lt;code>30 days&lt;/code>. You can use any equivalent pair of distinct values. Start with no other filters applied.&lt;/p>
+&lt;ol>
+&lt;li>Add a List called &lt;strong>Supplier directory&lt;/strong>. Choose &lt;strong>Process&lt;/strong>, the supplier process and &lt;strong>Matching condition&lt;/strong>. Keep &lt;strong>ID&lt;/strong> and &lt;strong>Modified&lt;/strong>, then add &lt;strong>Supplier name&lt;/strong>, &lt;strong>Supplier code&lt;/strong> and &lt;strong>Payment terms&lt;/strong>.&lt;/li>
+&lt;li>Enable filtering. Leave Add and Delete off for this lookup. Confirm the List and save the page. Check that you see both suppliers.&lt;/li>
+&lt;li>Open the filter in the &lt;strong>Payment terms&lt;/strong> column heading. Select &lt;strong>14 days&lt;/strong> and choose &lt;strong>Apply&lt;/strong>.&lt;/li>
+&lt;li>Check the supplier name and code. Use the ID to reopen the existing record. Return to the register, open the same column filter, select &lt;strong>Clear filter&lt;/strong> (cross) and choose &lt;strong>Apply&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-column-filter.jpg" alt="The Payment terms column filter has a value selector, a cross to clear it and an Apply button.">&lt;/p>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Only the 14-day supplier matches the selection. Clearing and applying restores both records when no other restriction is active. The values in the forms stay the same.&lt;/p>
+&lt;h2 id="if-records-or-columns-are-missing">If records or columns are missing&lt;/h2>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Tile widget</title><link>https://docs.kianda.com/platform/pages/tile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/tile/</guid><description>
+&lt;li>&lt;strong>Someone else sees different rows.&lt;/strong> Compare the selected process, the current-user scope and the two accounts&amp;rsquo; record permissions.&lt;/li>
+&lt;li>&lt;strong>Clearing one column leaves a short list.&lt;/strong> Check the search text, other column filters, connected Filter widgets and the fixed condition. Check later pages as well.&lt;/li>
+&lt;li>&lt;strong>A column is blank on only some rows.&lt;/strong> Open a known ID. Check whether that form was completed and whether the chosen field belongs to the correct form. A field added later may be empty in older records.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a> to put a frequent choice above the list, or &lt;a href="https://docs.kianda.com/platform/pages/link/">configure a Link&lt;/a> to give users a separate way to start a new record.&lt;/p></description></item><item><title>Platform: Tile widget</title><link>https://docs.kianda.com/platform/pages/tile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/tile/</guid><description>
 &lt;p>A dashboard &lt;strong>Tile widget&lt;/strong> allows you to display a count of instances. This is a really useful way to showcase whole numbers - for example, the total budget requested through Purchase Orders, the number of customer queries solved in a week or the number of training requests that have been approved.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
@@ -1383,603 +1213,262 @@ hide_summary: true -->
 &lt;!-- toc_hide: true
 hide_summary: true -->
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>In your dashboards you can create a &lt;strong>Filter Widget&lt;/strong>. This widget is typically used to &lt;strong>filter&lt;/strong> data in other dashboard widgets, for example, a &lt;a href="https://docs.kianda.com/platform/pages/list/">List Widget&lt;/a>, so your filter choice will influence how the list widget displays. You can use the filter to search for specific type of data within other widgets helping you to breakdown information without having to look for it manually.&lt;/p>
-&lt;p>You can create four types of filters:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-create-a-manualdatasource-filter">Manual/datasource filter&lt;/a> - this filter will allow you to search for data by selecting an option which can be entered in &lt;strong>manually&lt;/strong> or &lt;strong>pulled from a datasource&lt;/strong>. There are two styles of manual/datasource filters: a &lt;strong>Dropdown&lt;/strong> or a &lt;strong>Radio&lt;/strong> list:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/manual-entry-filter.jpg" alt="Click Edit current page button to go into Edit mode">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-create-a-date-range-filter">Date range filter&lt;/a> - this filter allows you to enter &lt;strong>two sets of dates&lt;/strong> which can be then used to filter your data based on a date input in a connected dashboard widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-range-filter.jpg" alt="Click Edit current page button to go into Edit mode">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-create-free-text-filter">Free text filter&lt;/a> - this filter allows you to filter data in a connected dashboard widget by &lt;strong>typing text freely&lt;/strong> into the search bar.&lt;/p>
-&lt;p>&lt;strong>Note:&lt;/strong> by default you are &lt;strong>required&lt;/strong> to connect this filter to another dashboard widget so that the filter knows which widget your are searching for data.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/free-text-filter.jpg" alt="free text filter">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-create-current-user-filter">Current user filter&lt;/a> - this filter allows you to pull a &lt;strong>profile attribute&lt;/strong> from the &lt;strong>currently logged in user&lt;/strong> which can be then used to filter data in another dashboard widget. For example you can pull the &lt;strong>display name&lt;/strong> attribute from the user and based on that, you could filter data in other widgets that belong to the current user. To learn more about users and profile attributes visit &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Modify profile attributes&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/current-user-filter.jpg" alt="Current user filter">&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>A &lt;strong>Filter&lt;/strong> widget lets a person choose which records to see on a dashboard. A &lt;strong>connection&lt;/strong> tells Kianda which other widget should respond and how to compare its records with the selected value. One filter can affect a list, several summaries or just one of them.&lt;/p>
+&lt;p>A filter has two sides. The &lt;strong>input&lt;/strong> supplies a value, such as a date, an item from a list or a property of the current user. Each &lt;strong>target&lt;/strong> uses a condition to decide which records match that value. Placing two widgets next to each other on a page does not connect them.&lt;/p>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/list/#filter-options">List column filter&lt;/a> for an occasional search in one table. Use a Filter widget for a choice people make often or one that should update several widgets together. Use a &lt;a href="https://docs.kianda.com/platform/pages/conditions/">fixed condition&lt;/a> when the same restriction should always apply. Control access to records through the underlying process or source permissions.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-connections.svg" alt="A filter sends one value to two connected widgets. An independent total keeps its own scope.">&lt;/p>
+&lt;p>&lt;em>Illustration. The designer chooses each target. A total can stay constant while a list and chart change together.&lt;/em>&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To add a &lt;strong>Filter widget&lt;/strong> to a dashboard:&lt;/p>
+&lt;p>You need permission to edit the &lt;a href="https://docs.kianda.com/platform/pages/">page&lt;/a>, a target widget with data and a field whose values you understand. Check the target in View mode first. Record how many rows or which total you expect before and after a selection.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Open the relevant dashboard page. To learn how to create your first dashboard page, go to &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a dashboard page&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit current page&lt;/strong> button from the top dashboard menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a> (in which the &lt;strong>Widget menu&lt;/strong>, &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings.png" alt="Settings">, &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin trash button"> and &lt;strong>Add layout container&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-add-layout-container.jpg" alt="Dashboard Add layout container button"> are available):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-edit-button.jpg" alt="Click Edit current page button to go into Edit mode">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Filter widget&lt;/strong> button in the Dashboard &lt;strong>Widget menu&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-select-filter.jpg" alt="Select the Rich Text button in the Dashboard Widget menu">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Add widget&lt;/strong> dialog box opens with a range of options for your new &lt;strong>Filter widget&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-add-widget-filter.jpg" alt="Dashboard Add widget dialog box">&lt;/p>
-&lt;p>Choose the options you want:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - You can insert the title you want for your &lt;strong>Filter widget&lt;/strong> (instead of the default title that is shown).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout columns&lt;/strong> - You can choose how wide you want your &lt;strong>Filter widget&lt;/strong> to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example click half-way across the blue bar to create a widget that is 6 columns wide, or click to the very end of the bar to create a column that is 12 columns wide.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Colour scheme&lt;/strong> - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show header&lt;/strong> - You can choose whether or not you want the header of your widget to be shown when the dashboard is not in edit mode. This checkbox is selected by default, so de-select it if you don&amp;rsquo;t want the header to be displayed.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/header-deselected.jpg" alt="show header">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible to&lt;/strong> - You can choose who will be able to see the &lt;strong>Filter widget&lt;/strong>. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to &lt;a href="https://docs.kianda.com/platform/administration/users">Users &amp;amp; Groups&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Note - Dashboard page security&lt;/strong>: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the &amp;lsquo;&lt;strong>Visible to&lt;/strong>&amp;rsquo; option in the &lt;strong>Create dashboard page&lt;/strong> dialog box (see Step 3 in &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a Dashboard page&lt;/a>).&lt;/p>
-&lt;p>You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings (&amp;lsquo;Visible to&amp;rsquo;) that are applied to the &lt;em>individual widgets&lt;/em> within the dashboard (such as the Filter widget, in this case).&lt;/p>
-&lt;p>See &lt;a href="https://docs.kianda.com/security/process-level-security#dashboard-security">Dashboard security&lt;/a> and &lt;a href="https://docs.kianda.com/security/process-level-security#widget-security">Widget security&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout container&lt;/strong>: This option will only display if you have already created layout containers for your Dashboard page. Here, you can select the layout container you want to place your new &lt;strong>Filter widget&lt;/strong> in.&lt;/p>
-&lt;p>A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to &lt;a href="https://docs.kianda.com/platform/pages/#how-to-add-layout-containers-to-a-dashboard-page">How to add layout containers to a Dashboard page&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Device visibility&lt;/strong> - You can choose what devices and types of internet connections the dashboard &lt;strong>Filter widget&lt;/strong> will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/devicevisibility.png" alt="Device visibility">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when you&amp;rsquo;ve completed the &lt;strong>Add widget&lt;/strong> dialog box. A &lt;strong>Filter settings&lt;/strong> dialog will open automatically:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-widget-settings2.png" alt="filter widget settings">&lt;/p>
-&lt;/li>
+&lt;li>Add and configure the target widget first. Give it a distinct title so you can recognise it in the connection list.&lt;/li>
+&lt;li>Select &lt;strong>Edit current page&lt;/strong> &amp;gt; &lt;strong>Filter&lt;/strong>. Enter a title that describes the choice. Set the width, header, audience and device visibility. If you hide the header, make the purpose clear through a nearby label or placeholder.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> to open &lt;strong>Filter settings&lt;/strong>. Choose the input that matches the information you need.&lt;/li>
 &lt;/ol>
-&lt;h3 id="how-to-create-a-manualdatasource-filter">How to create a Manual/datasource filter&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>First, follow the steps in &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-get-started">How to get started&lt;/a> to create a filter widget or edit an existing filter, to edit an existing filter, see &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-edit-filter-widgets">How to edit Filter widgets&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the Filter settings dialog, select &lt;strong>Dropdown list&lt;/strong> or &lt;strong>Radio list&lt;/strong> as your &lt;strong>Filter type&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Filter options&lt;/strong> select from:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Filter type&lt;/th>
+&lt;th>Suitable input&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="#choose-a-manual-list-or-data-source">Dropdown list or Radio list&lt;/a>&lt;/td>
+&lt;td>A known set of values. Use a dropdown for many choices or radio buttons to show a few choices together.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="#how-to-create-a-date-range-filter">Date range&lt;/a>&lt;/td>
+&lt;td>A start and end for the same date or time field.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="#how-to-create-a-free-text-filter">Free text&lt;/a>&lt;/td>
+&lt;td>Words or part of a reference that the reader types.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="#how-to-create-a-current-user-filter">Current user&lt;/a>&lt;/td>
+&lt;td>A property of the signed-in user&amp;rsquo;s profile.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a id="how-to-create-a-manualdatasource-filter">&lt;/a>&lt;/p>
+&lt;h3 id="choose-a-manual-list-or-data-source">Choose a manual list or data source&lt;/h3>
+&lt;p>Choose &lt;strong>Dropdown list&lt;/strong> or &lt;strong>Radio list&lt;/strong> and decide where the options come from.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Manual entries&lt;/strong> - this option will provide you a text box in which you can specify your filter options. Each option needs to be on a separate line of the text box, see image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-widget-manualjpg2.png" alt="manual entries filter option">&lt;/p>
-&lt;p>Your filter will display filter options in a different manner depending on the style you choose: &lt;strong>Dropdown&lt;/strong> or &lt;strong>Radio list&lt;/strong>. Dropdown list displays one additional setting (explained below).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dropdown-radio-lists-filter2.PNG" alt="Dropdown vs Radio list filter">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source&lt;/strong> - once you select this option, additional settings will appear:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-widget-datasource2.png" alt="datasource entries">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Datasource button&lt;/strong> - this button will allow you to connect to datasource which will allow you to pull the filter options. For example, you can connect to a SharePoint list that contains all your filter options or any other datasource that has been created within your system. See &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a> for a full list of datasources you can create.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Edit condition button&lt;/strong> - this button allows you to create a condition to pull data from the datasource, once the condition is matched the data will be pulled from the datasource. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> to learn more.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Display field &amp;amp; Value field&lt;/strong> - &lt;strong>Display field&lt;/strong> will be the option &lt;strong>visible&lt;/strong> to the user while the &lt;strong>Value field&lt;/strong> will be the &lt;strong>actual value&lt;/strong> when the option is selected. For example, if you are pulling your filter options form a SharePoint list which has multiple columns, you can select one of those columns to be displayed for the user and use another column for the value. To further extend the example, you could have the &lt;strong>display field&lt;/strong> set to a &lt;strong>username (title)&lt;/strong> and in the background pull the users &lt;strong>role as the value.&lt;/strong>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/display-value-fields2.png" alt="Display and value fields">&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Manual entries&lt;/strong> suits a short, stable set. Enter each choice on its own line. For an equality test use the value stored on the record, including any units.&lt;/li>
+&lt;li>&lt;strong>Data source&lt;/strong> suits a changing set. Select the &lt;a href="https://docs.kianda.com/platform/connectors/">data source&lt;/a> and the list or collection it should read. Use &lt;strong>Edit conditions&lt;/strong> to limit the choices it offers. The &lt;strong>Display field&lt;/strong> is the label people see. The &lt;strong>Value field&lt;/strong> supplies the value sent to the connected widget.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>If you choose to create &lt;strong>Dropdown list&lt;/strong> filter, an additional option in the settings will be required to fill out:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Filter mode&lt;/strong> - this options will allow you to search either the beginning of a string by selecting &lt;strong>Starts With&lt;/strong> or by selecting &lt;strong>Contains&lt;/strong>, the filter will search if the chosen option is contained in a string.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>You can set a default value of your filter by typing one of your options into the &lt;strong>Default value&lt;/strong> text box. This means that whenever your dashboard is loaded, the text you enter in the &lt;strong>Default value&lt;/strong> will be automatically set as the default option.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable query string&lt;/strong> - check this checkbox if you wish to include a query string when filtering data. When enabled, an additional textbox will appear under the Default value textbox:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-query-strings2.png" alt="filter connection">&lt;/p>
-&lt;p>Type the name of your parameter into the textbox provided (where the place holder says &amp;ldquo;Parameter name&amp;rdquo;). Check the Auto update URL checkbox to allow the URL be updated automatically when you select an option. To learn more about query strings within Kianda, visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/">Query Strings&lt;/a> and for an additional example of query strings within the Filter widget, visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/#filter-widget-query-strings">Filter Widget Query Strings&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Control placeholder&lt;/strong> - if you select &lt;strong>Dropdown list&lt;/strong> as your filter type, an additional text field will appear called Control placeholder. The text entered here will appear as the placeholder text for your dropdown filter.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-placeholder-text.png" alt="Filter placeholder text">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add connection&lt;/strong> to connect your filter to another dashboard widget which you want to target while filtering data based on the &lt;strong>option&lt;/strong> selected.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-connection.jpg" alt="filter connection">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Click on the &lt;strong>Widget&lt;/strong> dropdown list to select an existing dashboard widget. Once a widget is selected a &lt;strong>Data source filter&lt;/strong> button will appear.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter button&lt;/strong> is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-condition.jpg" alt="filter condition">&lt;/p>
-&lt;p>​&lt;/p>
-&lt;ul>
-&lt;li>The &lt;strong>left dropdown&lt;/strong> is the value from the widget you&amp;rsquo;re connecting to, while the &lt;strong>right most textbox&lt;/strong> is the value chosen in the filter.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Confirm your settings of the filter by clicking &lt;strong>OK&lt;/strong> on all dialog boxes and click on save dashboard button to see all changes to the filter widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/save-dashboard.jpg" alt="save dashboard button">&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/filter-widget-datasource2.png" alt="Data source options include a source selector, Edit conditions, Display field and Value field.">&lt;/p>
+&lt;p>For example, readers might choose a site by name while a record stores its site code. Show the name and return the code. Compare the returned code with the record&amp;rsquo;s code field. A condition on the source limits the available choices. A condition on the connection filters the results.&lt;/p>
+&lt;p>For a dropdown, &lt;strong>Filter mode&lt;/strong> controls whether typing matches the beginning of a choice (&lt;strong>Starts With&lt;/strong>) or text within it (&lt;strong>Contains&lt;/strong>). Choose a &lt;strong>Control placeholder&lt;/strong> to prompt the reader. The connection has its own comparison operator.&lt;/p>
+&lt;p>Under &lt;strong>Default value&lt;/strong>, use &lt;strong>Manual&lt;/strong> to specify an initial choice or leave it empty for no initial selection. Where available, &lt;strong>First Item&lt;/strong> selects the first option. Use it only when the order of the choices is meaningful. A radio list has no built-in &lt;strong>All&lt;/strong> option. Adding a line called &lt;code>All&lt;/code> makes it another value in an equality comparison.&lt;/p>
 &lt;h3 id="how-to-create-a-date-range-filter">How to create a Date range filter&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>First, follow the steps in &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-get-started">How to get started&lt;/a> to create a filter widget or edit an existing filter, to edit an existing filter, see &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-edit-filter-widgets">How to edit Filter widgets&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the Filter settings dialog, select &lt;strong>Date range&lt;/strong> as your &lt;strong>Filter type&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the filter options select a &lt;strong>Date format&lt;/strong>, once your date range filter is set up, the filter will allow you to:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Date&lt;/strong> - allows you to select a date from a date picker.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Date and time&lt;/strong> - allows you to select a date from a date picker and a time from a time picker.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date&amp;amp;time-filter.jpg" alt="date and time filter difference">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add connection&lt;/strong> to connect your filter to another dashboard widget which you want to target while filtering data based on the &lt;strong>date&lt;/strong> selected.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-connection.jpg" alt="filter connection">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Click on the &lt;strong>Widget&lt;/strong> dropdown list to select an existing dashboard widget. Once a widget is selected a &lt;strong>Data source filter&lt;/strong> button will appear.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter button&lt;/strong> is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition. &lt;strong>Note&lt;/strong> that because you are using a date filter, the widget you are targeting must contain a date value. See the below image of a condition that allows us to filter a &lt;strong>last modified date&lt;/strong> field (available in common fields of each process instance) between the range of our two inputs on &lt;strong>List widget&lt;/strong> which is attached to a process.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/between-date-range.jpg" alt="filter condition">&lt;/p>
-&lt;p>In the image below, you can see that the list only displays process instances between the dates we provided in the date filter.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/date-range-example.jpg" alt="Date range example">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Confirm your settings of the filter by clicking &lt;strong>OK&lt;/strong> on all dialog boxes and click on save dashboard button to see all changes to the date filter widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/save-dashboard.jpg" alt="save dashboard button">&lt;/p>
-&lt;/li>
+&lt;li>Choose &lt;strong>Date range&lt;/strong>. Under &lt;strong>Date format&lt;/strong>, choose &lt;strong>Date&lt;/strong> for calendar input or &lt;strong>Date and time&lt;/strong> when the user needs to enter times.&lt;/li>
+&lt;li>Add a connection. Choose a date field on the target, such as &lt;strong>Modified date&lt;/strong>. Use the date the reader cares about. A modification can occur long after creation.&lt;/li>
+&lt;li>For an inclusive pair of comparisons, use the same field on both rows. Set &lt;strong>Greater or equal&lt;/strong> to &lt;strong>Filter value 1&lt;/strong>, then &lt;strong>And&lt;/strong>, then &lt;strong>Less or equal&lt;/strong> to &lt;strong>Filter value 2&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;h3 id="how-to-create-free-text-filter">How to create Free text filter&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/between-date-range.jpg" alt="Two conditions compare Modified date with Filter value 1 and Filter value 2, joined by And.">&lt;/p>
+&lt;p>Kianda converts the range using the reader&amp;rsquo;s time zone. Test records on both boundaries and just outside them. If time matters, include a record later on the final day and check it with the chosen date format.&lt;/p>
+&lt;p>&lt;a id="how-to-create-free-text-filter">&lt;/a>&lt;/p>
+&lt;h3 id="how-to-create-a-free-text-filter">How to create a free text filter&lt;/h3>
+&lt;p>Choose &lt;strong>Free text&lt;/strong>. Enter a &lt;strong>Default value&lt;/strong> if the initial search should already be applied. Use a placeholder for a hint that leaves the input empty. Add a connection and compare the target field with &lt;strong>Filter value&lt;/strong>. Choose &lt;strong>Contains&lt;/strong> for part of a name, &lt;strong>Starts with&lt;/strong> for a prefix or &lt;strong>Equals&lt;/strong> for a complete reference.&lt;/p>
+&lt;p>&lt;a id="how-to-create-current-user-filter">&lt;/a>&lt;/p>
+&lt;h3 id="how-to-create-a-current-user-filter">How to create a current user filter&lt;/h3>
+&lt;p>Choose &lt;strong>Current user&lt;/strong>, then select the &lt;strong>Current user property&lt;/strong> that corresponds to the stored field. Add a connection that compares compatible values. Check the &lt;a href="https://docs.kianda.com/platform/users-groups/#modify-profile-attributes">profile attributes&lt;/a> for the intended accounts. An email address and a displayed name can describe the same person but compare differently.&lt;/p>
+&lt;p>For a queue of assigned records, first consider the List&amp;rsquo;s &lt;a href="https://docs.kianda.com/platform/pages/list/#choosing-data-from-a-process">assigned to current user&lt;/a> scope. For a profile-based choice, test two users with distinct property values and check what happens if the property is missing.&lt;/p>
+&lt;h2 id="connect-a-filter-to-a-widget">Connect a filter to a widget&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>First, follow the steps in &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-get-started">How to get started&lt;/a> to create a filter widget or edit an existing filter, to edit an existing filter, see &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-edit-filter-widgets">How to edit Filter widgets&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the Filter settings dialog, select &lt;strong>Free text&lt;/strong> as your &lt;strong>Filter type&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You can set a default value of your filter by typing one into the &lt;strong>Default value&lt;/strong> text box. This means that whenever your dashboard is loaded, the text you enter in the &lt;strong>Default value&lt;/strong> will be automatically set as the default option. If you don&amp;rsquo;t need a default value, you can also create a placeholder by typing text into the placeholder provided:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/free-text-filter-placeholder.jpg" alt="save dashboard button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable query string&lt;/strong> - check this checkbox if you wish to include a query string when filtering data. When enabled, an additional textbox will appear under the Default value textbox:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/free-text-querystring.jpg" alt="filter connection">&lt;/p>
-&lt;p>Type the name of your parameter into the textbox provided (where the place holder says &amp;ldquo;Parameter name&amp;rdquo;). Check the &lt;strong>Auto update URL&lt;/strong> checkbox to allow the URL be updated automatically when you select an option. To learn more about query strings within Kianda, visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/">Query Strings&lt;/a> and for an additional example of query strings within the Filter widget, visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/#filter-widget-query-strings">Filter Widget Query Strings&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add connection&lt;/strong> to connect your filter to another dashboard widget which you want to target while filtering data based on the &lt;strong>free text&lt;/strong> provided by a user.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-connection.jpg" alt="filter connection">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Click on the &lt;strong>Widget&lt;/strong> dropdown list to select an existing dashboard widget. Once a widget is selected a &lt;strong>Data source filter&lt;/strong> button will appear.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter button&lt;/strong> is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-condition.jpg" alt="filter condition">&lt;/p>
-&lt;p>​&lt;/p>
-&lt;p>The &lt;strong>left dropdown&lt;/strong> is the value from the widget you&amp;rsquo;re connecting to, while the &lt;strong>right most textbox&lt;/strong> is the &lt;strong>free text value&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Confirm your settings of the filter by clicking &lt;strong>OK&lt;/strong> on all dialog boxes and click on save dashboard button to see all changes to the filter widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/save-dashboard.jpg" alt="save dashboard button">&lt;/p>
-&lt;/li>
+&lt;li>In &lt;strong>Filter settings&lt;/strong>, select &lt;strong>Add connection&lt;/strong>. Select the target under &lt;strong>Widget&lt;/strong>. For a process target, check the &lt;strong>Associated process&lt;/strong> so the correct fields are available.&lt;/li>
+&lt;li>Open &lt;strong>Add filter conditions&lt;/strong>. For a data source, use the filter control offered for that source. Add a conditions group.&lt;/li>
+&lt;li>Select the field from the &lt;strong>target&lt;/strong>, choose an operator, then pick &lt;strong>Filter value&lt;/strong> from the value menu. For a date range, use the two numbered values. Typing the words &lt;code>Filter value&lt;/code> as ordinary text makes the comparison look for those words.&lt;/li>
+&lt;li>Confirm the condition and review the expression under the connection. Confirm the connection and repeat for each intended target. A second widget using the same process needs its own connection.&lt;/li>
+&lt;li>Confirm the Filter and save the page. Select a value in View mode. Check each connected widget and one that should remain unchanged.&lt;/li>
 &lt;/ol>
-&lt;h3 id="how-to-create-current-user-filter">How to create Current user filter&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>First, follow the steps in &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-get-started">How to get started&lt;/a> to create a filter widget or edit an existing filter, to edit an existing filter, see &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-edit-filter-widgets">How to edit Filter widgets&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the Filter settings dialog, select &lt;strong>Current user&lt;/strong> as your &lt;strong>Filter type&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Current user property&lt;/strong> dropdown list, select the property you want to extract as the value of your filter. To learn more about users and profile attributes visit &lt;a href="https://docs.kianda.com/platform/administration/users/#modify-profile-attributes">Modify profile attributes&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/current-user-filter-property.jpg" alt="Dashboard Filter widget filter by Current User filter options">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add connection&lt;/strong> to connect your filter to another dashboard widget which you want to target while filtering data based on the &lt;strong>Current user property&lt;/strong> value.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-connection.jpg" alt="filter connection">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Click on the &lt;strong>Widget&lt;/strong> dropdown list to select an existing dashboard widget. Once a widget is selected a &lt;strong>Data source filter&lt;/strong> button will appear.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter button&lt;/strong> is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/filter-condition.jpg" alt="filter condition">&lt;/p>
-&lt;p>​&lt;/p>
-&lt;p>The &lt;strong>left dropdown&lt;/strong> is the value from the widget you&amp;rsquo;re connecting to, while the &lt;strong>right most textbox&lt;/strong> is the &lt;strong>free text value&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Confirm your settings of the filter by clicking &lt;strong>OK&lt;/strong> on all dialog boxes and click on save dashboard button to see all changes to the filter widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/save-dashboard.jpg" alt="save dashboard button">&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-connection.jpg" alt="The Supplier directory connection identifies the target widget, its associated process and Payment terms Equals Filter value.">&lt;/p>
+&lt;p>&lt;em>A connection can use a field even when the displayed column has a different title. Check the field itself.&lt;/em>&lt;/p>
+&lt;p>A connection can also limit the options of another supported filter. For example, a country selection can narrow the available sites. When changing the first selection, check that the second selection is still valid. A chart or tile that opens matching rows in a List uses its own connection settings.&lt;/p>
+&lt;h2 id="default-values-and-query-strings">Default values and query strings&lt;/h2>
+&lt;p>Select &lt;strong>Enable query string?&lt;/strong> to read an initial selection from a page address. Give it a &lt;strong>Parameter name&lt;/strong> such as &lt;code>stage&lt;/code>. &lt;strong>Auto update URL&lt;/strong> updates the address when a reader changes the selection. Use distinct names for independent filters.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/filter-query-strings2.png" alt="Enable query string reveals Parameter name and Auto update URL below the default value.">&lt;/p>
+&lt;p>Kianda applies the configured default first. A supplied query value for that parameter takes precedence when the page loads. For example, if the default is &lt;code>Open&lt;/code> and the address ends in &lt;code>?stage=Closed&lt;/code>, the starting choice is &lt;code>Closed&lt;/code> when that value exists. A &lt;a href="https://docs.kianda.com/platform/pages/link/#pass-values-to-a-destination">Link widget&lt;/a> can supply the same parameter.&lt;/p>
+&lt;p>Clearing a selection removes that filter&amp;rsquo;s contribution to its connected widgets. Other conditions still apply. Reloading can apply an initial value again. Check the URL as well as the default. Keep confidential values out of addresses.&lt;/p>
 &lt;h3 id="how-to-edit-filter-widgets">How to edit Filter widgets&lt;/h3>
-&lt;p>To edit a &lt;strong>Filter widget&lt;/strong> on a dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>In the dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to view the page in &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a> (in which the &lt;strong>Widget menu&lt;/strong>, &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings.png" alt="Settings"> and &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin trash button"> are available).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the Filter widget&amp;rsquo;s &lt;strong>Update configuration&lt;/strong> (Edit) button &lt;img src="https://docs.kianda.com/images/dashboard-update-configuration.jpg" alt="Dashboard update configuration button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-filter-update-config.jpg" alt="Select Dashboard Link widget Update configuration button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Filter settings&lt;/strong> dialog box opens, enabling you to make whatever changes you want to the filter using the same range of options as outlined in Step 6 of &lt;a href="#how-to-get-started">How to get started&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Making the changes you want and then click &lt;strong>OK&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>Filter widget&lt;/strong> will be shown on the Dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>In Edit mode, use &lt;strong>Update configuration&lt;/strong> (pencil) to edit the input, options and defaults. Under &lt;strong>Widget connections&lt;/strong>, select an existing target to inspect its comparison. The bin beside a connection removes that connection.&lt;/p>
 &lt;h3 id="how-to-move-filter-widgets">How to move Filter widgets&lt;/h3>
-&lt;p>To move a &lt;strong>Filter widget&lt;/strong> on a dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the widget&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-widget-draghandle.jpg" alt="Dashboard widget drag handle button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Drag and drop the widget where you want it to go on your dashboard.&lt;/p>
-&lt;p>In our example, we could move the new Filter widget to the top left of the dashboard: &lt;img src="https://docs.kianda.com/images/dashboard-filter-move.jpg" alt="Move a Dashboard Link widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;strong>Move&lt;/strong> or the drag handle to position the Filter near the results it affects. Check the order when the layout stacks on a phone. Moving the widget preserves its configured targets.&lt;/p>
 &lt;h3 id="how-to-delete-filter-widgets">How to delete Filter widgets&lt;/h3>
-&lt;p>To delete a &lt;strong>Filter widget&lt;/strong> from your dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the widget&amp;rsquo;s &lt;strong>Remove widget&lt;/strong> (Bin/Trash icon) button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-filter-delete.jpg" alt="Delete Dashboard Rich Text widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A &lt;strong>Delete widget&lt;/strong> dialog box will open. Click on &lt;strong>OK&lt;/strong> to delete the widget (or click on &lt;strong>Cancel&lt;/strong> if you wish to cancel the deletion).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-delete-widget-dialog.jpg" alt="Dashboard Delete widget dialog">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Select &lt;strong>Remove widget&lt;/strong> on the Filter and confirm the widget deletion. Check how the target widgets look without the selection, particularly if users previously arrived through a parameterised link.&lt;/p>
 &lt;h3 id="how-to-edit-filter-widget-settings">How to edit Filter widget settings&lt;/h3>
-&lt;p>To update or edit your &lt;strong>Filter widget&lt;/strong> settings:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update widget settings&lt;/strong> (Cog) button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Dashboard Update widget settings button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-filter-edit-widget-settings.jpg" alt="Dashboard Update widget settings button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit widget&lt;/strong> dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the &lt;strong>Add widget&lt;/strong> dialog box discussed in Step 4 of &lt;a href="#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-filter-edit-widget.jpg" alt="Dashboard Link widget Edit widget dialog box">&lt;/p>
-&lt;p>In our example, we could choose to reduce the width of the &lt;strong>Filter widget&lt;/strong> to be 4 columns wide, by clicking to the left of the existing blue bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> to confirm the changes you&amp;rsquo;ve made to the widget settings (or click on &lt;strong>Close&lt;/strong> if you don&amp;rsquo;t want to retain any changes).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>Filter widget&lt;/strong> will display on your dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;strong>Update widget settings&lt;/strong> (cog) to change layout, header, colour, visibility and &lt;strong>Custom class&lt;/strong>. In the default styling, &lt;code>widget-filter-tabs&lt;/code> presents a radio list as tabs and &lt;code>widget-filter-compact&lt;/code> reduces padding. You can enter both classes separated by a space. They change the appearance while the radio list keeps its selection behaviour.&lt;/p>
 &lt;h3 id="saving-changes">Saving changes&lt;/h3>
-&lt;p>Make sure to save any changes you make to your &lt;strong>Filter widget&lt;/strong> by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won&amp;rsquo;t include any of the changes made to it since the dashboard page was last saved.&lt;/p>
-&lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Dashboard Filter widget&lt;/strong>, find out more about the other types of &lt;strong>Dashboard widgets&lt;/strong> you can add to your Kianda dashboard:&lt;/p>
+&lt;p>Select &lt;strong>OK&lt;/strong> in every open configuration dialog, then &lt;strong>Save&lt;/strong> on the page toolbar. Use &lt;strong>Close&lt;/strong> to cancel a dialog. Verify the saved page in View mode.&lt;/p>
+&lt;h2 id="worked-example--filter-suppliers-by-payment-terms">Worked example — filter suppliers by payment terms&lt;/h2>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/list/#worked-example-with-a-supplier-list">supplier List&lt;/a> with two records, one on &lt;code>14 days&lt;/code> and one on &lt;code>30 days&lt;/code>. Leave column filters clear. If you also have a total tile, leave it disconnected so that it counts the full directory.&lt;/p>
+&lt;ol>
+&lt;li>Add &lt;strong>Filter by payment terms&lt;/strong> above the List. Choose &lt;strong>Radio list&lt;/strong> and &lt;strong>Manual entries&lt;/strong>. Enter &lt;code>14 days&lt;/code> and &lt;code>30 days&lt;/code> on separate lines.&lt;/li>
+&lt;li>Leave the manual default empty and &lt;strong>Enable query string?&lt;/strong> off. Optionally add &lt;code>widget-filter-tabs widget-filter-compact&lt;/code> in the widget settings.&lt;/li>
+&lt;li>Add a connection to &lt;strong>Supplier directory&lt;/strong>. In the condition choose &lt;strong>Payment terms&lt;/strong>, &lt;strong>Equals&lt;/strong> and the &lt;strong>Filter value&lt;/strong> option. Save the dialogs and the page.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-radio.jpg" alt="Radio list with two manual entries, a blank manual default and query strings turned off.">&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Try this in View mode&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Open the saved page with no selection&lt;/td>
+&lt;td>Both records appear.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select &lt;strong>14 days&lt;/strong>, then &lt;strong>30 days&lt;/strong>&lt;/td>
+&lt;td>Each choice shows just its matching record. The unconnected total stays at two.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select &lt;strong>30 days&lt;/strong> again&lt;/td>
+&lt;td>The radio choice stays selected.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Reload this page with no default or URL value&lt;/td>
+&lt;td>Both records appear again.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-terms.jpg" alt="Three independent tiles show two suppliers, one for each payment term. The 30 days radio tab is selected.">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-supplier.jpg" alt="The connected list shows a single supplier with payment terms of 30 days.">&lt;/p>
+&lt;p>&lt;em>The tiles still describe all suppliers. Only the connected List follows the selected tab.&lt;/em>&lt;/p>
+&lt;h2 id="if-a-selection-has-the-wrong-effect">If a selection has the wrong effect&lt;/h2>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Link widget</title><link>https://docs.kianda.com/platform/pages/link/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/link/</guid><description>
-&lt;p>A dashboard &lt;strong>Link widget&lt;/strong> can be used to create a button link on a dashboard page that initiates a new process instance (by bringing the user straight into the first form of a particular process), links to another dashboard or links to an external website.&lt;/p>
+&lt;li>&lt;strong>Nothing changes.&lt;/strong> Check the target name, the associated process and the right-hand value in the condition. Confirm that you saved the whole page.&lt;/li>
+&lt;li>&lt;strong>No rows match.&lt;/strong> Compare the returned value with a known record. Look for an existing column filter, search text or a fixed condition on the target.&lt;/li>
+&lt;li>&lt;strong>A value returns on reload.&lt;/strong> Check the manual default, &lt;strong>First Item&lt;/strong> and any parameter in the page address. Test the plain address separately.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h2 id="whats-next">What&amp;rsquo;s next&lt;/h2>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/pages/conditions/">Conditions&lt;/a> to combine comparisons, or &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">Pages&lt;/a> to choose which widgets should respond.&lt;/p></description></item><item><title>Platform: Link widget</title><link>https://docs.kianda.com/platform/pages/link/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/link/</guid><description>
+&lt;p>A &lt;strong>Link&lt;/strong> widget groups one or more buttons on a dashboard. Each button has its own destination. Use it to help people start work, open another dashboard or find supporting information without having to know where it sits in the menu.&lt;/p>
+&lt;p>Decide what the user expects to see after selecting the button. A person starting work needs a new form. Someone returning to an existing request needs a way to identify the right record. A team looking at several records needs a dashboard that shows the relevant list or summary.&lt;/p>
+&lt;h2 id="choose-a-destination">Choose a destination&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Reader&amp;rsquo;s goal&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;th>What opens&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Start a new record&lt;/td>
+&lt;td>&lt;strong>New Process&lt;/strong>&lt;/td>
+&lt;td>The starting form of the selected process, optionally in a dialog.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Find or review work&lt;/td>
+&lt;td>&lt;strong>Dashboard&lt;/strong>&lt;/td>
+&lt;td>A selected Kianda page. Use its &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a> to open an existing record by ID.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Read supporting material&lt;/td>
+&lt;td>&lt;strong>External&lt;/strong>&lt;/td>
+&lt;td>The specified URL, optionally in a new window.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If the user is already looking at the correct List, its &lt;strong>Add process&lt;/strong> button may be all you need for new work. A Link widget is useful for several destinations or a starting point shared across processes. To open one of the records already listed, select its ID. A &lt;strong>New Process&lt;/strong> link opens the starting form for a new instance.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-links.jpg" alt="New purchase request and Purchase register appear side by side, with descriptions explaining the two destinations.">&lt;/p>
+&lt;p>&lt;em>Use a verb for a new action and a recognisable page name for a register.&lt;/em>&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To add a &lt;strong>Link widget&lt;/strong> to a dashboard:&lt;/p>
+&lt;p>You need permission to edit the &lt;a href="https://docs.kianda.com/platform/pages/">page&lt;/a>. Check that the process is available to start, the target page exists or the external address works. Verify access for the intended audience. A visible button does not grant permission to use its destination.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Open the relevant dashboard page. To learn how to create your first dashboard page, go to &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a dashboard page&lt;/a>.&lt;/p>
-&lt;p>For this example, we&amp;rsquo;ll open a dashboard page called &amp;lsquo;Annual Leave&amp;rsquo; that currently has a &lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a> and &lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a> on it:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-annual-leave-example2.jpg" alt="Annual Leave dashboard page example 2">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit current page&lt;/strong> button from the top dashboard menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a> (in which the &lt;strong>Widget menu&lt;/strong>, &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings.png" alt="Settings">, &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin trash button"> and &lt;strong>Add layout container&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-add-layout-container.jpg" alt="Dashboard Add layout container button"> are available):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-edit-button.jpg" alt="Click Edit current page button to go into Edit mode">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Link widget&lt;/strong> button in the Dashboard &lt;strong>Widget menu&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-select-link.jpg" alt="Select the Rich Text button in the Dashboard Widget menu">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Add widget&lt;/strong> dialog box opens with a range of options for your new &lt;strong>Link widget&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-add-widget-link3.jpg" alt="Dashboard Add widget dialog box">&lt;/p>
-&lt;p>Choose the options you want:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - You can insert the title you want for your &lt;strong>Link widget&lt;/strong>. In our example, we&amp;rsquo;ll call it &amp;lsquo;Start New Process&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout columns&lt;/strong> - You can choose how wide you want your &lt;strong>Link widget&lt;/strong> to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example click half-way across the blue bar to create a widget that is 6 columns wide, or click to the very end of the bar to create a column that is 12 columns wide.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Custom CSS&lt;/strong> - You can add a custom CSS class name to your link widget which you can use this to style the link. To learn more on adding CSS to your platform, visit &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Colour scheme&lt;/strong> - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show header&lt;/strong> - You can choose whether or not you want the header of your Dashboard widget to be shown. You will need to select this checkbox if you want the Link widget header to be displayed, as it is not selected by default. If the widget header is not shown, the user will just see the link button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible to&lt;/strong> - You can choose who will be able to see the &lt;strong>Link widget&lt;/strong>. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to &lt;a href="https://docs.kianda.com/platform/administration/users">Users &amp;amp; Groups&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Note - Dashboard page security&lt;/strong>: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the &amp;lsquo;&lt;strong>Visible to&lt;/strong>&amp;rsquo; option in the &lt;strong>Create dashboard page&lt;/strong> dialog box (see Step 3 in &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a Dashboard page&lt;/a>).&lt;/p>
-&lt;p>You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings (&amp;lsquo;Visible to&amp;rsquo;) that are applied to the &lt;em>individual widgets&lt;/em> within the dashboard (such as a Link widget, in this case).&lt;/p>
-&lt;p>See &lt;a href="https://docs.kianda.com/security/process-level-security#dashboard-security">Dashboard security&lt;/a> and &lt;a href="https://docs.kianda.com/security/process-level-security#widget-security">Widget security&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Device visibility&lt;/strong> - You can choose what devices and types of internet connections the dashboard &lt;strong>Link widget&lt;/strong> will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/devicevisibility.png" alt="Device visibility">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when you&amp;rsquo;ve completed the &lt;strong>Add widget&lt;/strong> dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>An &lt;strong>Edit button links&lt;/strong> dialog box automatically opens showing the Link widget title you inserted in the &lt;strong>Add widget&lt;/strong> dialog box:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-edit-button.jpg" alt="Dashboard Link widget Edit button links dialog box">&lt;/p>
-&lt;p>Click on the title of the &lt;strong>Link widget&lt;/strong> or on the &lt;strong>Edit link&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-link-edit-icon.jpg" alt="Dashboard Link edit link button"> to open the &lt;strong>Edit link&lt;/strong> dialog box.&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: You can click on the &lt;strong>Add link&lt;/strong> button to add &lt;strong>more link buttons&lt;/strong> to the Link widget. You will be able to edit the options relating to each of these &lt;em>individual link buttons&lt;/em> by clicking on their title or on their &lt;strong>Edit link&lt;/strong> button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the options you want for this link button in your &lt;strong>Link widget&lt;/strong> in the &lt;strong>Edit link&lt;/strong> dialog box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-edit-link-dialog2.jpg" alt="Dashboard Link widget Edit link dialog box">&lt;/p>
-&lt;p>The options available for your &lt;strong>Link widget&lt;/strong> include:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Link text&lt;/strong> - You can insert the text you want to appear on your Link widget button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>New Process/ Dashboard/ External&lt;/strong> - You can select whether you want the Link widget to link to a new instance of an existing Kianda process, to an existing dashboard or to an external website.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>If you select to link to a &lt;strong>New Process&lt;/strong>:&lt;/p>
+&lt;li>Select &lt;strong>Edit current page&lt;/strong> &amp;gt; &lt;strong>Link&lt;/strong>. In &lt;strong>Add widget&lt;/strong>, enter a title for the group of buttons, such as the activity they support. Choose the &lt;a href="https://docs.kianda.com/platform/pages/#how-to-add-widgets-to-a-dashboard-page">layout, header, colour, visibility and device settings&lt;/a>.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> to open &lt;strong>Edit button links&lt;/strong>. Select the existing label or its pencil to open &lt;strong>Edit link&lt;/strong>. Use &lt;strong>Add link&lt;/strong> for each further destination.&lt;/li>
+&lt;li>Enter &lt;strong>Link text&lt;/strong> for the button. Add a short &lt;strong>Link description&lt;/strong> if it helps the reader distinguish similar actions. The widget title describes the group. Each link has its own label.&lt;/li>
+&lt;li>Choose the destination, display settings and audience for this link. Confirm it with &lt;strong>OK&lt;/strong>. Review the list of links, confirm the widget and &lt;strong>Save&lt;/strong> the page.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-buttons.jpg" alt="Edit button links shows three individual links, a drag handle, pencil and bin for each, and Add link.">&lt;/p>
+&lt;p>&lt;em>The pencil on a row edits one link. Use the handles to put frequent actions first.&lt;/em>&lt;/p>
+&lt;h3 id="open-a-new-process">Open a new process&lt;/h3>
+&lt;p>Select &lt;strong>New Process&lt;/strong>. Search &lt;strong>Target process&lt;/strong> by name and select the process the user should start. Leave &lt;strong>Show in dialog?&lt;/strong> clear for normal navigation. Select it to open the form in a dialog over the dashboard. Choose a dialog when the task fits comfortably in the available space. Check longer forms on a phone.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-process.jpg" alt="New Process selected with a target process, Show in dialog, QueryString parameters and Append query.">&lt;/p>
+&lt;p>Opening a process can run its on-load rules. Check these rules before testing, especially if they create records or call another system.&lt;/p>
+&lt;h3 id="open-a-dashboard">Open a dashboard&lt;/h3>
+&lt;p>Select &lt;strong>Dashboard&lt;/strong>, then choose the page under &lt;strong>Target dashboard&lt;/strong>. Check the target&amp;rsquo;s audience and whether readers should arrive with a particular filter already selected. A dashboard link can lead someone to a table of records even if the destination is hidden from the side menu.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-destination.jpg" alt="A link labelled Purchase register uses the Dashboard option and targets the Purchases page.">&lt;/p>
+&lt;h3 id="open-an-external-site">Open an external site&lt;/h3>
+&lt;p>Select &lt;strong>External&lt;/strong> and enter the full &lt;strong>URL&lt;/strong>, including the scheme. Use &lt;strong>Open in new window?&lt;/strong> when the user should retain the current dashboard. Check the address and sign-in requirements with the intended audience.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-external.jpg" alt="External destination with a URL field and Open in new window option.">&lt;/p>
+&lt;p>&lt;a id="heading">&lt;/a>&lt;/p>
+&lt;h2 id="pass-values-to-a-destination">Pass values to a destination&lt;/h2>
+&lt;p>A &lt;strong>query string&lt;/strong> carries named values in an address. A process or dashboard can use a value to initialise a field or select a filter. The destination must be configured to read the same parameter name. Agree on the name and the values it accepts before creating the link.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>When to use it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>QueryString parameters&lt;/strong>&lt;/td>
+&lt;td>Supply a specific value for a process or dashboard. Enter the pair as &lt;code>stage=Review&lt;/code>. The grey &lt;code>param1=value1&lt;/code> hint is an example of the format.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Append query?&lt;/strong>&lt;/td>
+&lt;td>Carry parameters from the current page to the destination. Leave it clear if the destination should open independently of the current page&amp;rsquo;s address.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For multiple pairs, separate the entries with &lt;code>&amp;amp;&lt;/code>. Use different keys for predefined values and values passed from the current page. Check the resulting address. People can read, copy and change query strings. Keep sensitive data out of them, validate incoming values and enforce permissions at the destination.&lt;/p>
+&lt;h3 id="set-a-dashboard-filter">Set a dashboard filter&lt;/h3>
+&lt;p>On the target dashboard, open the relevant &lt;a href="https://docs.kianda.com/platform/pages/filter/#default-values-and-query-strings">Filter settings&lt;/a>. Enable query strings and enter a parameter name, such as &lt;code>stage&lt;/code>. Connect the filter to the intended List. On the source page, choose &lt;strong>Dashboard&lt;/strong> and enter &lt;code>stage=Review&lt;/code> in &lt;strong>QueryString parameters&lt;/strong>.&lt;/p>
+&lt;p>When the destination loads, the supplied value takes precedence over the configured default. Check that &lt;code>Review&lt;/code> is an actual option value and matches the field stored on the records. &lt;strong>Auto update URL&lt;/strong> on the destination filter controls later changes to its own address.&lt;/p>
+&lt;h3 id="pre-fill-a-field-in-a-new-process">Pre-fill a field in a new process&lt;/h3>
+&lt;p>In a process, a parameter can supply an input to a rule. The mapping in the target process decides which field receives it.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on the down arrow in the &lt;strong>Target process&lt;/strong> field to open a drop-down list of Kianda processes.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the Kianda &lt;strong>process&lt;/strong> that you want to open when the user clicks on the Link widget. You can type the start of a process name into the field so the drop-down list is filtered to show processes starting with that letter or word.&lt;/p>
-&lt;p>In our example, we will select the &amp;lsquo;&lt;strong>Annual leave request and approval process&lt;/strong>&amp;rsquo; as the &lt;strong>Target process&lt;/strong> for our new &lt;strong>Link widget&lt;/strong>; this will mean that a new instance of the &amp;lsquo;Annual Leave request form&amp;rsquo; will open when the user clicks on the &amp;lsquo;Start New Process&amp;rsquo; Link widget button on the dashboard.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want the process to open in a pop-up dialog box without the user leaving the dashboard page, select the &lt;strong>Show in dialog?&lt;/strong> checkbox. Otherwise, the user will be brought directly into the first form in the process that you have linked to.&lt;/p>
-&lt;/li>
+&lt;li>In a practice process, identify the destination field. For a text field called &lt;strong>Asset code&lt;/strong>, you could use &lt;code>assetCode&lt;/code> as the parameter name. Using the field&amp;rsquo;s unique name makes the relationship easy to follow.&lt;/li>
+&lt;li>In &lt;a href="https://docs.kianda.com/platform/designer/">Process Designer&lt;/a>, add an &lt;strong>On load&lt;/strong> &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> rule. Choose the destination field and set its value using the &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">expression&lt;/a> &lt;code>QueryString('assetCode')&lt;/code>.&lt;/li>
+&lt;li>Limit the mapping to the intended initial load. Check that the parameter has a value and the field is empty before setting it. An absent parameter returns an empty string. Protect values people have already entered when they reopen a record.&lt;/li>
+&lt;li>When the rule is available in the version being tested, use &lt;strong>New Process&lt;/strong> and enter &lt;code>assetCode=P-104&lt;/code> on the link. Open the link and check the field. Also check the ordinary entry route without the parameter.&lt;/li>
 &lt;/ol>
-&lt;/li>
-&lt;li>
-&lt;p>If you select to link to a &lt;strong>Dashboard&lt;/strong>, the option below it changes to &lt;strong>Target dashboard&lt;/strong>&amp;rsquo;:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Click on the down arrow in the &lt;strong>Target dashboard&lt;/strong> field to open a drop-down-list of Kianda processes.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-dashboard.jpg" alt="Dashboard Link widget linking to a dashboard">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the Kianda &lt;strong>dashboard&lt;/strong> that you want to open when the user clicks on the link button.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;/li>
-&lt;li>
-&lt;p>If you select to link to an &lt;strong>External&lt;/strong> website, two options display below it - &lt;strong>URL&lt;/strong> and &amp;lsquo;&lt;strong>Open in new window?&lt;/strong>&amp;rsquo;:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-external.jpg" alt="Dashboard Link widget linking to an External website">&lt;/p>
-&lt;ol>
-&lt;li>Insert the URL you want the user to be brought to when they click on the Link widget.&lt;/li>
-&lt;li>Select the &amp;lsquo;&lt;strong>Open in new window?&lt;/strong>&amp;rsquo; checkbox if you want the external website to open in a new window.&lt;/li>
-&lt;/ol>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>QueryString parameters&lt;/strong> - QueryString parameters can be added to the URL of the destination selected. You must define a process or dashboard as a destination to add a QueryString to the URL. To learn more about query strings, visit &lt;a href="https://docs.kianda.com/platform/pages/querystrings/">Query Strings&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Append Query&lt;/strong> - there are two ways the append query works, that depends whether it redirects you to a &lt;strong>Process&lt;/strong> or a &lt;strong>Dashboard&lt;/strong>. When redirecting to a &lt;strong>process&lt;/strong>, you should always check this box as the query will not automatically append to your URL. When redirecting to a dashboard and the checkbox is checked, the query will append to the existing query string. But if the checkbox is unchecked, the query string will be overwritten. This is useful when working when passing query string parameters through multiple dashboards.&lt;/p>
-&lt;p>As an example, let&amp;rsquo;s say that when the user clicks on the link in the Link widget, you want the First Name field of the new Annual Leave Request form they are brought to to be pre-populated with the name &amp;lsquo;John&amp;rsquo;.To do this, insert the unique name of that field, as well as the value you want that field to be pre-populated with into the &lt;strong>QueryString parameters&lt;/strong> box - in this case that will be &amp;lsquo;&lt;strong>firstName=John&lt;/strong>&amp;rsquo;. [The grey text that appears in the QueryString parameters field when you open the dialog box - param1=value1 is just placeholder text.]&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-query-string-parameters2.jpg" alt="Dashboard Link widget query string parameters example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Note&lt;/strong>: The unique name of a field can be found by selecting the field in the form it is in and clicking on the &lt;strong>Edit field&lt;/strong> button. The field&amp;rsquo;s unique name can then be copied from the &lt;strong>Name (Unique)&lt;/strong> field.&lt;/p>
-&lt;p>In our example, the unique name of the &amp;lsquo;First Name&amp;rsquo; field in the &amp;lsquo;Leave Request&amp;rsquo; form is &amp;lsquo;&lt;strong>firstName&lt;/strong>&amp;rsquo;:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/field-unique-name.jpg" alt="Dashboard Link widget example of field unique name">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>For our query string parameter example to work, we now need to add an On load &lt;strong>Set form field rule&lt;/strong> (that is, a rule that is executed when the form is opened that will run a query string to automatically populate a field in the form).&lt;/p>
-&lt;p>To do this, we go to Designer, and add a &lt;strong>Set form field&lt;/strong> rule to execute when the form is loaded. In our example, the rule will set the &amp;lsquo;First Name&amp;rsquo; field when the form is loaded:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-query-string-set-form-field.jpg" alt="Dashboard Link widget query string form on load rule example">&lt;/p>
-&lt;p>Once the rule has been saved, it can be viewed in the &lt;strong>On load rules&lt;/strong> section of the right side menu when the process is opened:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-query-string-onload.jpg" alt="Dashboard Link widget query string on load rule example">&lt;/p>
-&lt;p>To learn more about the &lt;strong>Set form field&lt;/strong> rule, go to &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field rule&lt;/a> or to learn more about Rules in general, see &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Link icon&lt;/strong> - You can choose the icon you want to appear on your Link widget button. Click on the down arrow and select the icon you want to use from the large number of options available.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-icon.jpg" alt="Dashboard Link widget link icon">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Text colour&lt;/strong> - You can choose the colour of the text that appears on the Link widget button. For example, if we choose orange, our Link widget button could look like this:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-button-example.jpg" alt="Dashboard Link widget button example with orange text">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Link size&lt;/strong> - You can choose the width of the Link widget button, from 1 column wide to 12 columns wide. Change the width by clicking on the blue bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Link visible to administrators only?&lt;/strong> - Select &lt;strong>Yes&lt;/strong> if you want to limit the visibility of this particular link button in the Link widget to Kianda Administrators only.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Link security (optional)&lt;/strong> - You can limit visibility of this link button - the &amp;lsquo;Start New Process&amp;rsquo; link, in our example - in the Link widget by selecting the user(s) and/or group(s) you want to be able to see it on the dashboard.&lt;/p>
-&lt;p>If you choose &amp;lsquo;Yes&amp;rsquo; to the &amp;lsquo;Link visible to administrators only&amp;rsquo; option, you could then add in other users (in addition to administrators) who you want to be able to see the link button using this &amp;lsquo;Link security&amp;rsquo; option.&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: If you have multiple button links in your &lt;strong>Link widget&lt;/strong>, you can limit the users/groups who can view &lt;em>each&lt;/em> of the link buttons within that Link widget.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button when you are finished choosing the options you want for your &lt;strong>Link widget&lt;/strong> (or click on &lt;strong>Close&lt;/strong> to exit the &lt;strong>Edit link&lt;/strong> dialog box without saving).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Your &lt;strong>Link widget&lt;/strong> will now be displayed on your dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the insertion of the new widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-widget-example.jpg" alt="Dashboard Link widget example">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="how-to-edit-link-text-widgets">How to edit Link Text widgets&lt;/h3>
-&lt;p>To edit a &lt;strong>Link widget&lt;/strong> on a dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>In the dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to view the page in &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a> (in which the &lt;strong>Widget menu&lt;/strong>, &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings.png" alt="Settings"> and &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin trash button"> are available).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the Link widget&amp;rsquo;s &lt;strong>Update configuration&lt;/strong> (Edit) button &lt;img src="https://docs.kianda.com/images/dashboard-update-configuration.jpg" alt="Dashboard update configuration button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-update-configuration.jpg" alt="Select Dashboard Link widget Update configuration button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit button links&lt;/strong> dialog box opens, enabling you to make whatever changes you want to the link button(s) in the Link widget using the same range of options as outlined in Step 6 of &lt;a href="https://docs.kianda.com/platform/pages/link#how-to-get-started">How to get started&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Making the changes you want and then click &lt;strong>OK&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>Link widget&lt;/strong> will be shown on the Dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The parameterised link supplies &lt;code>P-104&lt;/code> to the empty field. The ordinary route leaves it available for entry. Opening an existing record should preserve its saved value.&lt;/p>
+&lt;h2 id="appearance-and-audience">Appearance and audience&lt;/h2>
+&lt;p>Choose a &lt;strong>Link icon&lt;/strong>, a readable &lt;strong>Text colour&lt;/strong> and &lt;strong>Link size&lt;/strong>. Expand &lt;strong>Layout columns&lt;/strong> for the available screen sizes. For example, an individual button can use 4 of 12 columns on a wide screen and 12 on a phone. Set the width of the containing widget separately.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-visibility.jpg" alt="Link size includes Layout columns. Individual links have administrator visibility and optional link security settings.">&lt;/p>
+&lt;p>Use &lt;strong>Link visible to administrators only?&lt;/strong> for an administrator shortcut. Use &lt;strong>Link security (optional)&lt;/strong> for the users or groups who should see that item. If you need to show an administrator shortcut to additional team members, use the named audience setting and check the combination with each intended account. Different buttons in the same widget can have different audiences.&lt;/p>
+&lt;p>Page access, widget visibility, individual button visibility and destination access are separate. A person needs to reach the source page, see the widget and button, and have access to the target. Check &lt;a href="https://docs.kianda.com/security/process-level-security/#dashboard-security">dashboard security&lt;/a> and the target&amp;rsquo;s own permissions.&lt;/p>
+&lt;p>&lt;a id="how-to-edit-link-text-widgets">&lt;/a>&lt;/p>
+&lt;h3 id="how-to-edit-link-widgets">How to edit Link widgets&lt;/h3>
+&lt;p>Use the Link widget&amp;rsquo;s &lt;strong>Update configuration&lt;/strong> (pencil), then select the button in &lt;strong>Edit button links&lt;/strong>. Change &lt;strong>Link text&lt;/strong>, the destination or other options. Select &lt;strong>OK&lt;/strong> in both dialogs. Use &lt;strong>Close&lt;/strong> to cancel a dialog.&lt;/p>
 &lt;h3 id="how-to-move-link-widgets">How to move Link widgets&lt;/h3>
-&lt;p>To move a &lt;strong>Link widget&lt;/strong> on a dashboard:&lt;/p>
-&lt;ol>
-&lt;li>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/li>
-&lt;li>Select the widget&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-widget-draghandle.jpg" alt="Dashboard widget drag handle button">.&lt;/li>
-&lt;li>Drag and drop the widget where you want it to go on your dashboard.&lt;/li>
-&lt;li>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/li>
-&lt;/ol>
-&lt;p>In our example, we could move the new Link widget to the top left of the dashboard:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-move.jpg" alt="Move a Dashboard Link widget">&lt;/p>
+&lt;p>Use &lt;strong>Move&lt;/strong> or the widget&amp;rsquo;s drag handle to reposition the group on the page. To move one button within the group, reorder links in &lt;strong>Edit button links&lt;/strong>.&lt;/p>
 &lt;h3 id="how-to-delete-link-widgets">How to delete Link widgets&lt;/h3>
-&lt;p>To delete a &lt;strong>Link widget&lt;/strong> from your dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the widget&amp;rsquo;s &lt;strong>Remove widget&lt;/strong> (Bin/Trash icon) button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-delete.jpg" alt="Delete Dashboard Rich Text widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A &lt;strong>Delete widget&lt;/strong> dialog box will open. Click on &lt;strong>OK&lt;/strong> to delete the widget (or click on &lt;strong>Cancel&lt;/strong> if you wish to cancel the deletion).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-delete-widget-dialog.jpg" alt="Dashboard Delete widget dialog">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use the bin beside one link to remove that button. Use &lt;strong>Remove widget&lt;/strong> and confirm &lt;strong>Delete widget&lt;/strong> to remove the group from the page. The target process or dashboard remains available through its other entry points.&lt;/p>
 &lt;h3 id="how-to-edit-link-widget-settings">How to edit Link widget settings&lt;/h3>
-&lt;p>To update or edit your &lt;strong>Link widget&lt;/strong> settings:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update widget settings&lt;/strong> (Cog) button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Dashboard Update widget settings button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-edit-widget-settings.jpg" alt="Dashboard Update widget settings button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit widget&lt;/strong> dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the &lt;strong>Add widget&lt;/strong> dialog box discussed in Step 4 of &lt;a href="https://docs.kianda.com/platform/pages/link#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-link-edit-widget.jpg" alt="Dashboard Link widget Edit widget dialog box">&lt;/p>
-&lt;p>In our example, we could choose to reduce the width of the &lt;strong>Link widget&lt;/strong> to be 4 columns wide, by clicking to the left of the existing blue bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> to confirm the changes you&amp;rsquo;ve made to the widget settings (or click on &lt;strong>Close&lt;/strong> if you don&amp;rsquo;t want to retain any changes).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>Link widget&lt;/strong> will display on your dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;strong>Update widget settings&lt;/strong> (cog) to change the title, header, layout container, width, colour scheme, audience, device visibility or &lt;strong>Custom class&lt;/strong>. Check &lt;a href="https://docs.kianda.com/low-code/global-css/">Global CSS&lt;/a> for styles available in your workspace.&lt;/p>
 &lt;h3 id="saving-changes">Saving changes&lt;/h3>
-&lt;p>Make sure to save any changes you make to your &lt;strong>Link widget&lt;/strong> by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won&amp;rsquo;t include any of the changes made to it since the dashboard page was last saved.&lt;/p>
-&lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Dashboard Link widget&lt;/strong>, find out more about the other types of &lt;strong>Dashboard widgets&lt;/strong> you can add to your Kianda dashboard:&lt;/p>
+&lt;p>Confirm the dialogs, then select &lt;strong>Save&lt;/strong> on the page toolbar. Reopen the page in View mode. Check each label, destination, initial filter and the route back to the original page.&lt;/p>
+&lt;h2 id="worked-example--start-a-purchase-or-find-an-existing-one">Worked example — start a purchase or find an existing one&lt;/h2>
+&lt;p>Suppose a purchasing team uses a purchase request process and a &lt;strong>Purchases&lt;/strong> dashboard with a register. Users sometimes start a second request when they mean to check the first. Give them two clearly named buttons.&lt;/p>
+&lt;ol>
+&lt;li>Add a Link widget called &lt;strong>Purchasing&lt;/strong>. Edit its first button. Enter &lt;strong>New purchase request&lt;/strong>, choose &lt;strong>New Process&lt;/strong> and select the purchase request process.&lt;/li>
+&lt;li>Choose &lt;strong>Add link&lt;/strong>. Enter &lt;strong>Purchase register&lt;/strong>, select &lt;strong>Dashboard&lt;/strong> and set &lt;strong>Target dashboard&lt;/strong> to &lt;strong>Purchases&lt;/strong>. Leave the query settings empty so the page uses its normal starting view.&lt;/li>
+&lt;li>Save the widget and the page. In a practice workspace, choose &lt;strong>Purchase register&lt;/strong> and open the ID of a known request. Check the saved details.&lt;/li>
+&lt;li>Return to the starting page. After checking the on-load rules, choose &lt;strong>New purchase request&lt;/strong>. Check the starting form and leave without submitting.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The register button opens the Purchases dashboard. The ID opens a saved request. The new request button opens a fresh form with its configured defaults.&lt;/p>
+&lt;h2 id="if-a-link-behaves-unexpectedly">If a link behaves unexpectedly&lt;/h2>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Walk-through widget</title><link>https://docs.kianda.com/platform/pages/walkthrough/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/walkthrough/</guid><description>
+&lt;li>&lt;strong>The group appears but one button is missing.&lt;/strong> Check that item&amp;rsquo;s administrator and user or group settings.&lt;/li>
+&lt;li>&lt;strong>The button opens a fresh form instead of a saved request.&lt;/strong> Check the destination type. Use a dashboard with a List for finding existing records.&lt;/li>
+&lt;li>&lt;strong>The right page opens with the wrong selection.&lt;/strong> Check the parameter key, returned value, incoming query and destination filter connection. Try the destination without parameters to see its normal default.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h2 id="whats-next">What&amp;rsquo;s next&lt;/h2>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/pages/list/">List widgets&lt;/a> for working with saved records, &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widgets&lt;/a> for incoming selections and &lt;a href="https://docs.kianda.com/platform/pages/">Pages&lt;/a> for layout and navigation.&lt;/p></description></item><item><title>Platform: Walk-through widget</title><link>https://docs.kianda.com/platform/pages/walkthrough/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/walkthrough/</guid><description>
 &lt;p>A dashboard &lt;strong>Walk-through widget&lt;/strong> can be used to walk a user through the features of a dashboard or steps in a process by displaying a series of prompts.&lt;/p>
 &lt;p>For example, if you have a Procurement dashboard page that displays key information relating to your procurement process (using &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widgets&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widgets&lt;/a>, a &lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a> and a &lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>), it could be useful to insert a Walk-through widget that can bring a new user through the various features of the page or through steps in the procurement process.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
@@ -2418,71 +1907,146 @@ hide_summary: true -->
 &lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
 &lt;/ul></description></item><item><title>Platform: Conditions</title><link>https://docs.kianda.com/platform/pages/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/conditions/</guid><description>
-&lt;p>Conditions allow you to make forms and dashboards fully dynamic. They are easy to configure in the Kianda platform, using natural language to create triggers for rule execution.&lt;/p>
-&lt;p>Conditions can be applied to &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart&lt;/a> &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chat v2&lt;/a> and &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter&lt;/a> widgets.&lt;/p>
+&lt;p>A dashboard &lt;strong>condition&lt;/strong> decides which records a widget includes. In a List it determines which rows appear. In a Tile it determines which records contribute to the figure. In a chart it changes the data behind the visual. The records themselves stay unchanged.&lt;/p>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">rule condition&lt;/a> when you want to decide whether an action runs in a process.&lt;/p>
+&lt;h2 id="choose-where-the-condition-belongs">Choose where the condition belongs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you want to control&lt;/th>
+&lt;th>Where to configure it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The records a widget should always include&lt;/td>
+&lt;td>Put a fixed condition on the &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart&lt;/a> or &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chart v2&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The records that match a reader&amp;rsquo;s selection&lt;/td>
+&lt;td>Put the condition on a &lt;a href="https://docs.kianda.com/platform/pages/filter/#connect-a-filter-to-a-widget">Filter connection&lt;/a>. Use the value supplied by the Filter.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The choices offered by a Filter&lt;/td>
+&lt;td>Set a condition on the Filter&amp;rsquo;s source. This decides which options appear in the selector.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The work assigned to the reader&lt;/td>
+&lt;td>First check the &lt;a href="https://docs.kianda.com/platform/pages/list/#choosing-data-from-a-process">List&amp;rsquo;s Show processes setting&lt;/a>. Add a condition for any further restriction.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>A condition applies within the records available to the widget. Removing a filter leaves the underlying permissions and fixed conditions in force. Use &lt;a href="https://docs.kianda.com/security/process-level-security/">process security&lt;/a> to manage access to the records themselves.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>You need permission to edit the dashboard and a configured source. Identify a record that should match and one that should stay out. Check the stored values and field types before you build the comparison.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Make sure you are in &lt;strong>Edit mode&lt;/strong> on your dashboard page by clicking on the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> in the top menu.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/penbutton_frame.png" alt="Pen button in a widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update configuration&lt;/strong> or &lt;strong>Pen&lt;/strong> button for any of the above mentioned widgets.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the edit dialog box of the Tile, List and Chart widgets, click on the &lt;strong>Conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/conditions.png" alt="Conditions button"> after it opens.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>To add conditions in the Filter widget, visit &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To add conditions to Chart v2, visit &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chart v2&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a conditions group&lt;/strong> &lt;img src="https://docs.kianda.com/images/addconditions.png" alt="Add conditions button"> button to add a condition.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit conditions&lt;/strong> dialog box opens.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/conditions-dialog.jpg" alt="Edit conditions">&lt;/p>
-&lt;p>Click into the first empty field to choose a field to filter on. This field can be a &lt;strong>Common field&lt;/strong> or a &lt;strong>Design field&lt;/strong> as found in a form. Click on the + symbol to drill down to the relevant fields to use. Click on a field to use, for example the Common field, &amp;lsquo;Status&amp;rsquo;. If you want to replace the field with a different one, click on the &lt;img src="https://docs.kianda.com/images/x.png" alt="X"> beside the field name.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the operator field and choose from a relevant operator to apply, for example &lt;strong>Equals&lt;/strong>, &lt;strong>Contains&lt;/strong>, &lt;strong>Is blank&lt;/strong>, &lt;strong>Matches pattern&lt;/strong> and so on.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/operator.png" alt="Condition operators">&lt;/p>
-&lt;p>If a time-based field is chosen then a drop-down list of time-related operators become available, for example &lt;strong>Is Today&lt;/strong>, &lt;strong>Is Between Days&lt;/strong>, &lt;strong>Is Before Today&lt;/strong> and so on.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Depending on the operator chosen, then a value field may be visible where you can either a) type in a value that you want to hone in on, or b) click into the field to drill down to a design field as found in a form. In the example below, we are looking for a particular value called &amp;lsquo;completed&amp;rsquo; against the Common field, &amp;lsquo;Status&amp;rsquo;.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/conditionapplied.png" alt="Condition applied">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add condition&lt;/strong> to add further conditions and group together into an expression using the &lt;strong>drop-down list&lt;/strong> of Boolean operators a) And or b) Or&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/expression.png" alt="Conditions">&lt;/p>
-&lt;p>Then add further condition groups using the &lt;strong>Add a conditions group&lt;/strong> &lt;img src="https://docs.kianda.com/images/addconditions.png" alt="Add conditions button"> button to add and apply the &lt;strong>radio buttons&lt;/strong> of Boolean operators a) And or b) Or to tie groups together.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Delete conditions by clicking on the Bin/Trash button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button to save your changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> button again for the &lt;strong>Edit widget&lt;/strong> dialog box to apply the changes or click on &lt;strong>Close&lt;/strong> to exit the dialog box without saving.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Edit current page&lt;/strong> and use &lt;strong>Update configuration&lt;/strong> (pencil) on the widget.&lt;/li>
+&lt;li>For a process List, Tile or Chart, select the conditions funnel beside the source. In Chart v2, use the conditions control for the data you are configuring. For a Filter, open the target connection and select &lt;strong>Add filter conditions&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Add a conditions group&lt;/strong>. In the first box, expand &lt;strong>Common fields&lt;/strong> for values such as &lt;strong>Status&lt;/strong> or &lt;strong>Modified date&lt;/strong>. For a &lt;strong>Design field&lt;/strong>, expand the form and any containing panel. Select the field that holds the value you need. Use the cross beside a field to replace it.&lt;/li>
+&lt;li>Choose an operator. If it needs a value, type a fixed value or select an available field or filter input. Check that the values you are comparing represent the same kind of information.&lt;/li>
+&lt;li>Use &lt;strong>Add condition&lt;/strong> for another test in this group. Use &lt;strong>Add a conditions group&lt;/strong> for a separate set of tests. Check how the rows and groups are joined before confirming.&lt;/li>
 &lt;/ol>
+&lt;h3 id="choose-the-comparison">Choose the comparison&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Question&lt;/th>
+&lt;th>Operator or approach&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Does the field store this particular value?&lt;/td>
+&lt;td>&lt;strong>Equals&lt;/strong> or &lt;strong>Not equals&lt;/strong>. Use the stored code if the user sees a label but the field holds a code.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Is the text part of a longer value?&lt;/td>
+&lt;td>&lt;strong>Contains&lt;/strong> searches within text. &lt;strong>Starts with&lt;/strong> tests its beginning. Use &lt;strong>Matches pattern&lt;/strong> or &lt;strong>Does not match pattern&lt;/strong> only with a pattern you have tested.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Has a value been supplied?&lt;/td>
+&lt;td>&lt;strong>Is blank&lt;/strong> or &lt;strong>Not blank&lt;/strong> needs no comparison value. Check a blank separately from zero.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Does a number reach a threshold?&lt;/td>
+&lt;td>&lt;strong>Greater or equal&lt;/strong> includes the threshold. &lt;strong>Greater than&lt;/strong> excludes it. The same distinction applies to the two less-than comparisons.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Is a date in a particular period?&lt;/td>
+&lt;td>Select a date field first. Relative options such as &lt;strong>Is Today&lt;/strong>, &lt;strong>Is Before Today&lt;/strong> or &lt;strong>Is This Month&lt;/strong> move with the calendar. Use &lt;strong>Is Between Dates&lt;/strong> for two fixed dates. For reader-selected limits, connect a &lt;a href="https://docs.kianda.com/platform/pages/filter/#how-to-create-a-date-range-filter">date range&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a>, the user or group membership comparison can match a person directly or through a selected group. Check both cases with representative accounts. A text comparison on a displayed name cannot establish group membership.&lt;/p>
+&lt;h3 id="fixed-values-and-filter-values">Fixed values and filter values&lt;/h3>
+&lt;p>A fixed value stays the same when the reader changes a control elsewhere on the page. A filter value comes from the associated Filter widget. These two conditions compare the same field in different ways.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-condition.jpg" alt="The fixed condition compares Payment terms with the literal text 14 days.">&lt;/p>
+&lt;p>&lt;em>Use a fixed value for a tile that should always count 14-day suppliers.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-filter-condition.jpg" alt="The connected condition compares Payment terms with the Filter value token.">&lt;/p>
+&lt;p>&lt;em>Choose the Filter value token for a list that should follow the selected payment term. Typing its name as text creates a literal comparison.&lt;/em>&lt;/p>
+&lt;h3 id="combine-conditions-and-groups">Combine conditions and groups&lt;/h3>
+&lt;p>&lt;strong>And&lt;/strong> requires every joined test to match. &lt;strong>Or&lt;/strong> allows any one of the joined tests to match. A group keeps related tests together. The connector on a subsequent group joins it to the preceding group.&lt;/p>
+&lt;p>Write the requirement as short alternatives. Keep tests that must both hold in one group joined with &lt;strong>And&lt;/strong>. If either group is sufficient, join the groups with &lt;strong>Or&lt;/strong>. This makes the intent explicit and avoids relying on the order of mixed operators in a single line.&lt;/p>
+&lt;p>Use the bin beside a comparison to remove just that condition. &lt;strong>Remove group&lt;/strong> removes all tests in that group. Review the remaining expression before saving.&lt;/p>
 &lt;h3 id="saving-changes">Saving changes&lt;/h3>
-&lt;p>Make sure to save any changes you make to your dashboard by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu. If you leave the dashboard without saving the changes you have made, the next time you visit the dashboard it won&amp;rsquo;t include any of the changes made to it since the dashboard page was last saved.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about the &lt;strong>Conditions&lt;/strong> that can be applied to Tile, List and Chart widgets, find out more about all of the types of &lt;strong>Dashboard widgets&lt;/strong> you can add to your Kianda dashboard:&lt;/p>
+&lt;p>Select &lt;strong>OK&lt;/strong> in the conditions dialog. Check the summary, confirm the widget or connection and select &lt;strong>Save&lt;/strong> on the page toolbar. &lt;strong>Close&lt;/strong> cancels the current dialog. Reopen the saved page in View mode and compare the results with the unfiltered records.&lt;/p>
+&lt;h2 id="worked-example--two-ways-a-request-can-need-attention">Worked example — two ways a request can need attention&lt;/h2>
+&lt;p>Suppose a team needs a list of equipment requests that are either waiting for a laptop review or waiting for a projector to be issued. The process stores &lt;strong>Equipment type&lt;/strong> and &lt;strong>Stage&lt;/strong> as separate fields. Use these sample values or substitute equivalent fields and values from your process.&lt;/p>
+&lt;ol>
+&lt;li>Start with a process List using &lt;strong>Matching condition&lt;/strong>. Show &lt;strong>ID&lt;/strong>, &lt;strong>Equipment type&lt;/strong> and &lt;strong>Stage&lt;/strong>. Clear other selections so you can see which records are available.&lt;/li>
+&lt;li>In the first group, set &lt;strong>Equipment type&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Laptop&lt;/code>. Add &lt;strong>Stage&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Review&lt;/code> with &lt;strong>And&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Or&lt;/strong> between groups and add a second group. Set &lt;strong>Equipment type&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Projector&lt;/code> &lt;strong>And&lt;/strong> &lt;strong>Stage&lt;/strong> &amp;gt; &lt;strong>Equals&lt;/strong> &amp;gt; &lt;code>Issue&lt;/code>.&lt;/li>
+&lt;li>Read the expression as &lt;code>(Laptop AND Review) OR (Projector AND Issue)&lt;/code>. Confirm and save. Check the records below.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>ID&lt;/th>
+&lt;th>Equipment type&lt;/th>
+&lt;th>Stage&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A&lt;/td>
+&lt;td>Laptop&lt;/td>
+&lt;td>Review&lt;/td>
+&lt;td>Included by the first group&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>B&lt;/td>
+&lt;td>Laptop&lt;/td>
+&lt;td>Issue&lt;/td>
+&lt;td>Excluded. It matches only part of each group.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>C&lt;/td>
+&lt;td>Projector&lt;/td>
+&lt;td>Review&lt;/td>
+&lt;td>Excluded. It also mixes the two groups.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>D&lt;/td>
+&lt;td>Projector&lt;/td>
+&lt;td>Issue&lt;/td>
+&lt;td>Included by the second group&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>E&lt;/td>
+&lt;td>Laptop&lt;/td>
+&lt;td>Complete&lt;/td>
+&lt;td>Excluded. The stage is outside both groups.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Only A and D appear. B and C are especially useful checks. A condition that accepts either equipment type and either stage independently would also include those two records.&lt;/p>
+&lt;h2 id="check-unexpected-results">Check unexpected results&lt;/h2>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
-&lt;/ul></description></item></channel></rss>
+&lt;li>&lt;strong>Too many rows.&lt;/strong> Look for &lt;strong>Or&lt;/strong> inside a group where both comparisons must match. Check that each alternative contains every required test.&lt;/li>
+&lt;li>&lt;strong>No rows.&lt;/strong> Check for &lt;strong>And&lt;/strong> between mutually exclusive alternatives. Compare the stored field values with your entries and check the widget&amp;rsquo;s current-user scope.&lt;/li>
+&lt;li>&lt;strong>A tile and a list differ.&lt;/strong> Check the source, scope, conditions and incoming connections for each widget. A filter connected to the list alone leaves the tile unchanged.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a> when a reader should choose a value, or return to &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">dashboard widgets&lt;/a> to decide where to present the results.&lt;/p></description></item></channel></rss>

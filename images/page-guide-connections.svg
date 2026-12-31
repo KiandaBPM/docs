@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="420" viewBox="0 0 510 420" role="img" aria-labelledby="heading details">
+<title id="heading">Which widgets follow a filter?</title>
+<desc id="details">The filter supplies its selected value to the List and Chart through two separate connections. A Tile with no connection continues to show its own total.</desc>
+<rect width="510" height="420" rx="14" fill="#f3f6fc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#192f51" text-anchor="middle">
+  <text x="255" y="35" font-size="21" font-weight="bold">Which results change?</text>
+  <rect x="114" y="56" width="282" height="75" rx="10" fill="#204798"/>
+  <g fill="#fff">
+    <text x="255" y="86" font-size="21" font-weight="bold">Filter</text>
+    <text x="255" y="113" font-size="18">The reader picks a value</text>
+  </g>
+  <path d="M255 131 V154 H134 V179 M255 154 H376 V179" stroke="#2959a3" stroke-width="3" fill="none"/>
+  <path d="M126 176h16l-8 12Z M368 176h16l-8 12Z" fill="#2959a3"/>
+  <g fill="#fff" stroke="#84a4cd" stroke-width="2">
+    <rect x="20" y="190" rx="9" width="228" height="89"/>
+    <rect x="262" y="190" rx="9" width="228" height="89"/>
+  </g>
+  <g font-size="20" font-weight="bold" fill="#174186">
+    <text x="134" y="224">List</text><text x="376" y="224">Chart</text>
+  </g>
+  <g font-size="18">
+    <text x="134" y="254">Matching rows</text><text x="376" y="254">Matching figures</text>
+  </g>
+  <rect x="20" y="302" width="470" height="97" rx="9" fill="#e1f3ef" stroke="#5d9992" stroke-dasharray="6 4" stroke-width="2"/>
+  <text x="255" y="339" font-size="20" font-weight="bold" fill="#0f574e">Tile without a connection</text>
+  <text x="255" y="373" font-size="18">Its total still uses its own conditions.</text>
+</g>
+</svg>
