@@ -7,78 +7,61 @@ weight: 2
 
 ## Introduction
 
-This rule implements the Read function which is one of the four CRUD (Create, Read, Update and Database) functions.  The rule will read one or more items of data from a chosen data source, for example SharePoint, SAP or Oracle databases, see [Data connectors](/platform/connectors/) for more details. 
+Use **Find items** to read records from a connected source into form fields or a table. Two maintenance tasks can both be called `Inspect pump`. Use the ID from the purchase request to read the intended task before you change it.
 
-This rule is used to find an item from your data connections. To find an item, you could use a data source filter which acts as a conditional bridge between Kianda and data connections. If the condition is true, you could map the data source field or text to the Kianda form field.
+## When to use
 
-This rule is used to perform a query and return data for use in the form. The data may be stored locally or in one of the data sources
+This is the **read** operation in create, read, update and delete (CRUD). Use ordinary fields for a single task and a table to show several. Attach the rule to a field, form or process according to when the query should run. A process rule runs on load.
 
-The Data source filter is useful when you want to query data from a specific user using a unique identifier like an Id, name or email.
-
-## When to use 
-You can add this rule:
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+For this exercise, use a separate **Find task** [Button](/platform/controls/actions/button/). Start with a [SharePoint connection](/platform/connectors/sharepoint/) that can read **Tasks**. Use **Task ID** from [Create item](/platform/rules/data/create-item/) or the ID of an existing test task. Add **Matched ID**, **Current title** and **Lookup message** as read-only output fields.
 
 ## How to get started
 
-1. Click on an existing process by going to **Administration** > **Designer** and decide which form, or field you will apply the rule to, by clicking on that item so that it is in **edit mode** so you can see the Edit/pen button, **Pen** button ![Pen button](/images/penicon.png).
+1. In **Administration > Designer**, select **Find task**. Add [Set form field](/platform/rules/data/set-form-field/) first. Under **Field value mapping**, select each output field and leave **Value or expression** empty. Clear the outputs whenever **Task ID** changes too. Leave **Task ID** itself intact.
+2. On the same button, choose **Add a rule > Data > Find items**. Name the rule `Read task by ID`. Use [Edit conditions](/platform/rules/general/conditions/) to require a populated **Task ID**. Keep the reset unconditional and first.
+3. Under **Select data source**, choose **SharePoint > Tasks**. Open **Data source filter** and choose **Add a conditions group**. On the left choose the list column **ID**, select **Equals**, then choose the form field **Task ID** on the right. Confirm with **OK**.
 
-2. Click on **Add a rule** > **Data** > **Find items**.
+![SharePoint filter showing ID Equals 42 and the control for adding a conditions group.](/images/sp-guide-filter.jpg)
 
-3. In the **Edit rule - Find items** dialog box, give the rule a title in the **Title** field.
+*The screenshot uses a fixed example ID. For a reusable rule select Task ID on the right. Edit conditions decides when the rule runs. Data source filter decides which records it reads.*
 
-   ![Edit rule - Assign form dialog box](/images/find-items-edit-rule.jpg)
+### Read one task into fields
 
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png) to create conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more details.
+Set **Map results to table** to **No**. Under **Results mapping**, select the destination on the left and the returned value on the right. Use **Add mapping** for the second pair.
 
-5. Click on **Select data source** button ![Select data source](/images/button-select-data-source.jpg) to select the desired data source. When you select your data source, new mappings options are presented.
+| Form field | Data source field or text |
+| --- | --- |
+| Matched ID | ID |
+| Current title | Title |
 
-   ![Find items - mapping](/images/find-items-mapping.jpg)
+![The Tasks list is selected. Map results to table is set to No and Results mapping is open.](/images/sp-guide-tasks.jpg)
 
-6. **Data source filter** - this is used to filter data within your datasource. It works on condition bases which allows you to pull wanted and unwanted data back into the process. To learn more about conditions go to [Conditions](/platform/rules/general/add-conditions/).
+*Keep the requested ID separate from the returned ID so you can compare them.*
 
-7. **Map results to table**:
+1. Set **Max rows** to `1`. A limit of one cannot make a title unique. Keep the ID filter. Leave **Enable offline cache** set to **No** for this online check.
+2. Under **On error mapping**, map `Task lookup unavailable` to **Lookup message**. Select **OK** and save the design.
+3. Choose **Find task** for your test ID. Check that **Matched ID** equals **Task ID** and **Current title** shows `Inspect pump`. Then try an ID known to be absent in an isolated test. Neither previous value should remain.
 
-   - **Yes** -  selecting this option will allow you to map results to a table and opens the following options below:
+A search can finish with no row to map. If old details remain, check the reset rule and rule order. If a known task is missing, verify the site, list, stored ID, filter and read access. Check reported errors separately. Stop before updating or deleting if you cannot verify the result.
 
-     ![Find items - mapping](/images/find-items-table-map.jpg)
+### Read several tasks into a table
 
-     - **Select a table** - allows you to select a table from within your process which will be populated by mapping. This is useful when you want to display a lot of data from the datasource.
-     - **Existing rows behaviour**:
-       -  **Override** - will override any duplicate date therefore will keep the last duplicate inside of the table.
-       - **Append** - will add any duplicate data to the table and therefore all occurrence of data will be displayed in the table.
-     - **Enable server paging** - enables the server paging configurations. For example if your data source has 10 row per page, enabling this option will force the table to have 10 rows per page.
+Use a separate search button and a [Table](/platform/controls/input/table/) with columns for **Matched ID** and **Current title**. Try a read-only query for **Title Equals Inspect pump** on a test list with two tasks of that name.
 
-   - **No** - selecting this option will only pull the first occurrence from your data source.
+1. Set **Map results to table** to **Yes**, then **Select a table**. Map **ID** and **Title** to the corresponding table columns.
+2. Under **Existing rows behaviour**, choose **Override** for a fresh result set or **Append** to add results to existing rows. Try a second search against a table with a sample row and check the IDs before relying on how repeated results are handled.
+3. Set **Max rows** high enough to see both tasks. Choose **Sort By** to order the results. Review **Enable server paging** for larger queries.
 
-8. **Results mapping** - is used to set fields within your form from the datasource itself. To learn more about results mapping go to [On Success Mapping](/platform/rules/general/success-error-mapping/#on-success-mapping).
+![Map results to table is Yes. Select a table, Override, Append and Enable server paging are available.](/images/sp-guide-maptable.jpg)
 
-9. **On error mapping** - you can expand this option by clicking on it, then add fields where you can display any error message that may have occurred during the mapping process. To learn more about error mapping go to [On Error Mapping](/platform/rules/general/success-error-mapping/#on-error-mapping).
-
-10. **Max rows** - will allow you to set a number of fields to be displayed within a table.
-
-11. **Sort By** - allows you to sort the results of your datasource within the mapped rows of the table.
-
-
+*This view shows the table options while the single-ID filter is still selected. Change the filter to find both tasks by title. Check for two different IDs in the result.*
 
 ### Editing, deleting or duplicating rules
 
-When you have clicked on an existing rule, and the rule is visible in the right-hand pane under **Rules**, there are a number of options available to you.
-
-1. To **disable** a rule click the slider across beside the rule name.
-2. To **copy** a rule, click on the **Duplicate** button ![Duplicate button](/images/duplicate-button.jpg) beside the rule name.
-3. To **delete** a rule, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin.png).
-4. To **view** a rule, click on the **rule name** to open the **Edit rule** dialog box.
-
-
+In **Rules**, select the rule name to edit it. Use the slider to disable it, **Duplicate** ![Duplicate rule](/images/duplicate-button.jpg) to copy it or the bin ![Delete rule](/images/bin.png) to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.
 
 ### What’s next ![Idea icon](/images/18.png)
 
-To find out more about other Data rules go to [Data rules](/platform/rules/data/).
+[Update a single task](/platform/rules/data/update-item/) using the verified ID.
 
-To find out more about other rules go to [Rules](/platform/rules/).
-
-
-
+See [Data rules](/platform/rules/data/) for related actions and [Mappings](/platform/rules/general/mappings/) for the direction of each field pair.

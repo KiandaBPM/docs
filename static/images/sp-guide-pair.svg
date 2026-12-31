@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="376" viewBox="0 0 720 376" role="img" aria-labelledby="title description">
+<title id="title">Map the group and the person</title>
+<desc id="description">The group title and the SharePoint user ID go into separate fields on the Add and Remove rules.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="374" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="26" y="43" font-size="26" font-weight="700" fill="#122E50" text-anchor="start">Which two values identify the membership?</text>
+<rect x="24" y="65" width="331" height="96" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="41" y="101" font-size="22" font-weight="700" fill="#122E50" text-anchor="start">Create a group</text>
+<text x="41" y="135" font-size="19" font-weight="400" fill="#405D78" text-anchor="start">Group Title  →  Atlas reviewers</text>
+<path d="M366 112 L395 112" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M388 118 L395 112" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M388 106 L395 112" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="406" y="65" width="290" height="96" rx="10" fill="#DCF6F1" stroke="none"/>
+<text x="421" y="101" font-size="20" font-weight="700" fill="#006B61" text-anchor="start">Group title field</text>
+<text x="421" y="135" font-size="22" font-weight="400" fill="#122E50" text-anchor="start">Atlas reviewers</text>
+<rect x="24" y="173" width="331" height="96" rx="10" fill="#FFFFFF" stroke="#D6E3F2"/>
+<text x="41" y="209" font-size="22" font-weight="700" fill="#122E50" text-anchor="start">Find a user</text>
+<text x="41" y="243" font-size="19" font-weight="400" fill="#405D78" text-anchor="start">User Id  →  17</text>
+<path d="M366 220 L395 220" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M388 226 L395 220" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M388 214 L395 220" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="406" y="173" width="290" height="96" rx="10" fill="#DCF6F1" stroke="none"/>
+<text x="421" y="209" font-size="20" font-weight="700" fill="#006B61" text-anchor="start">Username or User Id field</text>
+<text x="421" y="243" font-size="22" font-weight="400" fill="#122E50" text-anchor="start">17</text>
+<text x="26" y="317" font-size="21" font-weight="700" fill="#122E50" text-anchor="start">Use the same SharePoint site for both lookups.</text>
+<text x="26" y="350" font-size="20" font-weight="400" fill="#405D78" text-anchor="start">Keep Group Id for reference. The group input takes the title.</text>
+</g>
+</svg>

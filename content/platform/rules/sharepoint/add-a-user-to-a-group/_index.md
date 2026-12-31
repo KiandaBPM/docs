@@ -3,62 +3,49 @@ title: "Add a user to a group"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to add a user into a SharePoint group using Kianda.
-
-
-
 ## When to use
 
-This rule should be used when a user within Kianda should be added to SharePoint Group, for example, a new hire being added to a team group during their onboarding phase.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Use **Add a user to a group** after a coordinator approves a reviewer for a project. The rule adds a SharePoint account to an existing SharePoint group. Check what access that group already gives its members before you proceed.
 
 ## Before you get started
 
-In advance of using the **Add a user to a group** rule, you need to have created one or more forms. In the forms you must have created two separate fields which are needed for:
-
-- Field which represents the **title** of the group you are adding the user to. This field can for example be a **Text box** field. To learn more about how to create a text box field go to [Text box control](/platform/controls/input/textbox/).
-- Field which represents the **Username** or **User Id**  of the user you want to add to the group, this can also be a text box field.
-
+- Use an isolated [SharePoint connection](/platform/connectors/sharepoint/) with permission to manage the group. Have the site owner confirm the **Atlas reviewers** group and a test reviewer who is not a member. If required, [create the group](/platform/rules/sharepoint/create-a-group/) separately.
+- For this workflow, the reviewer needs a Kianda account and a matching SharePoint account. Use the **reviewer's Kianda username or email address** to look up their account in SharePoint. The operator running the rule may be a different person.
+- In this example, set [Find a user](/platform/rules/sharepoint/find-a-user/) to **Email** and supply the reviewer's Kianda email address. Check the returned **SharePoint username** and **SharePoint user ID** on the same site as the group. Clear both outputs and any previous approval if the reviewer changes.
+- In **Administration > Designer**, restrict the approval step to authorised operators. Supply **Group title** from the approved project settings. Keep the title and returned ID read-only. Add **Decision**, **Membership result**, **Membership message** and a dedicated [Add reviewer button](/platform/controls/actions/button/).
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user to be located. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Select **Add reviewer**, then **Add a rule > SharePoint > Add a user to a group**.
+2. Set **Title** to `Add project reviewer` and choose the connection used for the lookup.
+3. Select the two form fields shown below. For example, if a lookup for `reviewer@example.org` returns the SharePoint username `atlas-reviewer` and user ID `17`, pass the field containing `17` to **Username or User Id field**. Use the ID returned for your own test reviewer.
 
-1. Select the field or other item to attach the rule to.
+| Rule input | Form field | Example value |
+| --- | --- | --- |
+| Group title field | Group title | Atlas reviewers |
+| Username or User Id field | SharePoint user ID | 17 |
 
-2. Click on **Add a rule** > **SharePoint** > **Add a user to a group**.
+![Add project reviewer with the SharePoint source selected and the two membership inputs ready for selection.](/images/sp-guide-add.jpg)
 
-3. In the **Edit rule - Add a user to a group** dialog box, give the rule a **Title**. Then select a SharePoint data source from the drop-down list.
+*Use Group Title from a previous Create a group rule or a verified existing title. If you prefer the username, select the field holding the Username returned by SharePoint.*
 
-    ![Add a user to a group dialog box](/images/add-user-group-rule.jpg)
+### Require approval and check the response
 
-4. Two new fields will appear: 
-   For **Group title field**, select the field where the group title is stored for example, a list field.
-   For **Username or User Id**, select the field where the Username or User id is stored.
+1. Open [Edit conditions](/platform/rules/general/conditions/). Use **And** to require **Decision Equals Add**, **Group title Equals Atlas reviewers** and a populated **SharePoint user ID**. Check the stored decision value in your form. The connection and operator still need the appropriate permissions.
+2. Reset **Membership result** and **Membership message** before each attempt. In **On success mapping**, choose **Membership result** on the left and **User Id** under **Group properties** on the right. To record the group too, add a separate output field for **Group Title**.
+3. Use **On error mapping** to put `Check group membership` in **Membership message**. Select **OK** and save the design.
 
-5. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information. 
+![Membership output choices include Group Title, Group Id, Username and User Id.](/images/sp-guide-memberfields.jpg)
 
-6. The final two sections are optional: **On success mapping** and **Error mapping**. See [Success and Error Mapping](/platform/rules/general/success-error-mapping/) for more information. 
+*Keep the response separate from the input so you can compare the returned ID with the approved reviewer.*
 
-7. Click on **OK** when complete.
-
-
+**Check the result.** First leave **Decision** blank and verify that the action is skipped. For an approved test account, check the name and group again, choose **Add** and select **Add reviewer** once. Ask the owner to check the member list for **Atlas reviewers**. Verify the intended library access separately.
 
 ### User tips ![Target icon](/images/05.png)
 
-To use this rule, you must have a user predefined in Kianda and in SharePoint. The group must also be predefined in SharePoint. This rule gives the advantage of allowing multiple users to move to SharePoint groups which could be useful for example during restructuring in an organisation, where existing users need to move to other departments/groups. 
-
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
-
+- If the account is wrong, stop and repeat the lookup. A Kianda profile ID or a list item ID can refer to a different object.
+- If the result is unclear, check the current members before retrying. Confirm the exact group title and the connection's permissions. Adding a person here does not move them out of another group.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Add a user to a group**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
-
+When the assignment ends, [remove the reviewer from this group](/platform/rules/sharepoint/remove-a-user-from-a-group/).

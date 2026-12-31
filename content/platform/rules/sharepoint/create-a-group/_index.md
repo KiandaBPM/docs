@@ -3,57 +3,47 @@ title: "Create a group"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to create a SharePoint group from within Kianda.
-
 ## When to use
 
-This rule should be used when you want to create a new SharePoint group from within your Kianda process for example as part of a new project you want to create a group in SharePoint to provide permissions to specific users.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Use **Create a group** once when a project needs a new SharePoint group. For example, a site owner wants a group called **Atlas reviewers** for people who review purchase documents. If the group already exists, confirm its purpose and [add the reviewer](/platform/rules/sharepoint/add-a-user-to-a-group/) directly.
 
 ## Before you get started
 
-In advance of using the **Create a group** rule, you need to have created one or more forms. In the forms you must have created two separate fields which are needed for:
+Confirm the site and proposed group title with the owner. Check that the [connection](/platform/connectors/sharepoint/) has permission to create a SharePoint group there. Use an isolated site and restrict the setup step to authorised operators.
 
-- Field which will represent the **title** of the group, for example a **Text box** field. To learn more about how to create a text box field go to [Text box control](/platform/controls/input/textbox/).
-- Field which will represent the **description** of the group, this can also be a text box field.
-
+In **Administration > Designer**, open the project setup form. Add two [Text boxes](/platform/controls/input/textbox/) for the inputs below, read-only output fields called **Created group title** and **Created group ID**, and a **Group message** field. Add a dedicated [Button](/platform/controls/actions/button/) called **Create reviewers**.
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the group to be located. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Select **Create reviewers**, then **Add a rule > SharePoint > Create a group**.
+2. Enter `Create project reviewers` in **Title** and select the SharePoint data source for the test site. The rule title is the label you see in Designer.
+3. Select the form fields under **Group title field** and **Group description field**. Supply the example values through the form.
 
-1. Select the field or other item to attach the rule to.
+| Rule input | Form field | Example form value |
+| --- | --- | --- |
+| Group title field | Group title | Atlas reviewers |
+| Group description field | Group description | Reviews purchase documents for Project Atlas |
 
-2. Click on **Add a rule** > **SharePoint** > **Create a group**.
+![The selected SharePoint connection and the two selectors for the group title and description.](/images/sp-guide-create.jpg)
 
-3. In the **Edit rule - Create a group** dialog box, give the rule a **Title**. Then select a SharePoint data source from the drop-down list.
+*Choose the fields that contain the approved group name and its purpose.*
 
-   ![Create a group rule dialog box](/images/create-a-group-rule.jpg)
+### Keep the returned title and ID
 
-4. Two new fields will appear to allow you to confirm group details: 
-   For **Group title** field, select the field where the group title is stored for example,  a list field.
-   For **Group Description field**, create a description for the group. 
+1. In **Edit conditions**, require approval for setup and a populated group title. Keep this rule off process load and routine approvals so reopening a request cannot create another group.
+2. Expand **On success mapping**. Under **Form field**, choose **Created group title**. On the right, under **Group properties**, choose **Group Title**. Use **Add mapping** to pair **Created group ID** with **Group Id**.
+3. In **On error mapping**, map `Check the group with the site owner` to **Group message**. Select **OK** and save the design.
 
-5. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information. 
+![Group properties returns Group Title and Group Id after group creation.](/images/sp-guide-createfields.jpg)
 
-6. The final two sections are optional: **On success mapping** and **Error mapping**. See [Success and Error Mapping](/platform/rules/general/success-error-mapping/) for more information. 
+*Keep Group Id for reference. Membership rules ask for the group title.*
 
-7. Click on **OK** when complete.
-
-   
-
+**Check the result.** In an approved test, enter the title and description and choose **Create reviewers** once. Check the returned values against the group in SharePoint. Ask the site owner to verify the group's permissions on the intended library before adding anyone.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
+If the result is unclear, check whether the group now exists before retrying. Verify the site, title and permission to create groups. An existing group with the expected name may already serve another purpose.
 
 ## What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Create a group**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
+[Find a user](/platform/rules/sharepoint/find-a-user/) on this site, then [add a user to the group](/platform/rules/sharepoint/add-a-user-to-a-group/) using its confirmed title.

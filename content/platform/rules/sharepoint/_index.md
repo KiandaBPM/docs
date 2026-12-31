@@ -4,43 +4,47 @@ weight: 9
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**SharePoint** rules is a category of rules within Kianda that are associated with SharePoint specific functionality. These rules are using SharePoint Application Programming Interface (**API**) to perform Create, Read, Update and Delete (**CRUD**) operations within your SharePoint connector. The SharePoint rules are designed to **manage** your SharePoint connector instead of populating it with data. With these rules you can create a site, a list or a group on your SharePoint connector along with adding users to groups, removing them from groups or changing user or group permissions.
-
-Take an example of a **Find a user** rule. Implementing this rule will result in acquiring a **Username** or **User Id** of a particular user which is part of your SharePoint users group. When using SharePoint rules that are managing users, the **Find a user** rule is very useful as rules such as **Add user to a group** or **remove user from a group** require a **User Id** that can be retrieved from the **Find a user** rule.
+A project coordinator needs to give a reviewer access to the Atlas project's documents. First identify the person in SharePoint, then check the group and its permissions. Make adding or removing a member a separate, deliberate action.
 
 ## Before getting started
 
-In advance of using the SharePoint rules you must have created a SharePoint data connector and establish a connection with your SharePoint site. The data connector is used as part of the SharePoint rules to perform CRUD operations on a site you established a connection with. To learn more about the SharePoint data connector go to [SharePoint connector](/platform/connectors/sharepoint/).
+Use a [SharePoint connection](/platform/connectors/sharepoint/) to an isolated test site. Agree a test account and a SharePoint group with the site owner. Confirm the connection can carry out the intended operation. Limit the process step to authorised operators.
+
+| If the job is to… | Choose… |
+| --- | --- |
+| Work with items in an existing list | **Data** → [Create item](/platform/rules/data/create-item/), [Find items](/platform/rules/data/find-items/), [Update item](/platform/rules/data/update-item/) or [Delete item](/platform/rules/data/delete-item/) |
+| Upload a PDF or take a site photo | **File** → [Save location and metadata](/platform/connectors/sharepoint/#store-quotes-and-site-photos) |
+| Find a Kianda account for a User picker | **Users** → [Lookup user by property](/platform/rules/users/lookup-user-by-property/) |
+| Find a SharePoint user or manage a group | **SharePoint** → choose a rule below |
 
 ## Getting started with SharePoint rules
 
-If you go to **Administration** > **Designer** and click on a process or create a new process, then click on **Add a rule**, the **SharePoint** rules are found in the left-hand pane when you click on **SharePoint**.
+In **Administration > Designer**, open the process and select the field or button that will trigger the rule. Choose **Add a rule > SharePoint**.
 
-![Sharepoint rules](/images/sharepoint-rules-all.jpg)
+![The ten SharePoint rules in Designer, from Create a list to Create anonymous link.](/images/sp-guide-menu.jpg)
 
-There are 10 **SharePoint** rules as follows:
+### Give a reviewer access through a group
 
-- **Create a list** - creates a new list in a SharePoint site.	
-- **Create a site** - creates a new site on SharePoint, enabling the use of a site template.	
-- **Create a group** - creates a new group on SharePoint
-- **Find a user** - finds or searches for a user within SharePoint
-- **Add a user to a group** - adds a SharePoint user to a SharePoint group. It is important to note the difference between SharePoint users and Kianda users. SharePoint users are users of the SharePoint system. Kianda users are users of the Kianda system.
-- **Remove a user from a group** - removes a SharePoint user from a SharePoint group
-- **Reset an item permission**s - changes the SharePoint permissions for a given list, document or folder.
-- **Check in / out an item** - checks in or out a file in SharePoint
-- **Get attachments** - reads the attachments from a SharePoint list 	
-- **Create anonymous link** - creates anonymous links for a SharePoint held file	
+1. Check with the site owner whether **Atlas reviewers** already exists and what it can access. Use [Create a group](/platform/rules/sharepoint/create-a-group/) only if you need a new SharePoint group.
+2. Start with the reviewer's Kianda username or email address. In this example, use [Find a user](/platform/rules/sharepoint/find-a-user/) to look up their Kianda email address in SharePoint. Verify the returned **Username** and keep the **User Id**.
+3. When the request is approved, use [Add a user to a group](/platform/rules/sharepoint/add-a-user-to-a-group/) with the group title and the returned SharePoint **User Id**. Check the membership in SharePoint.
+4. When the assignment ends, verify the membership again and use [Remove a user from a group](/platform/rules/sharepoint/remove-a-user-from-a-group/). Review any remaining access separately.
 
+![Create a group returns Group Title, for example Atlas reviewers. Find a user returns User Id, for example 17. These values identify the membership.](/images/sp-guide-pair.svg)
 
+*Use the title of an existing group or the Group Title returned when creating one. Keep the same site throughout.*
+
+### Choose a site or file operation
+
+| Rule | When to use it |
+| --- | --- |
+| [Create a site](/platform/rules/sharepoint/create-a-site/) | Provision a site for a project. |
+| [Create a list](/platform/rules/sharepoint/create-a-list/) | Add a list to a site before you put items in it. |
+| [Get attachments](/platform/rules/sharepoint/get-attachments/) | Read files attached to a SharePoint list item. |
+| [Check in / out an item](/platform/rules/sharepoint/check-in-out-an-item/) | Manage check-out and check-in for a document. |
+| [Reset an item permissions](/platform/rules/sharepoint/reset-an-item-permissions/) | Review how to reset permissions on the selected item. Check the impact with the site owner first. |
+| [Create anonymous link](/platform/rules/sharepoint/create-anonymous-link/) | Share a permitted file through an anonymous link only when that audience is intended and site policy allows it. |
 
 ### What's next  ![Idea icon](/images/18.png)
 
-We have briefly introduced each of the ten types of **SharePoint rules**. Click on the links below to find out more about each rule in detail. 
-
-
-
-​	
-
-​		
-
-​	
+Try [Find a user](/platform/rules/sharepoint/find-a-user/) on its own first. If you need a task, a quote and site photos on the same purchase request, follow the [SharePoint connector example](/platform/connectors/sharepoint/).
