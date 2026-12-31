@@ -4,304 +4,156 @@ weight: 5
 typora-root-url: ..\..\..\static
 ---
 
-Kianda **pages** deliver a convenient way to provide insights into how your business processes are performing. Pages offer easy reporting, permissions management, quick build, condition-based filtering and many more useful features.
+A **page**, also called a **dashboard**, is a place to find work, start a process or see how work is progressing. You build a page from **widgets**. Each widget has a job, such as showing a list of records, counting them, or taking someone to a form.
 
-From lists to tiles, filters and charts, dashboards allow you to build full digital experiences to monitor your real-time processes in a few minutes. 
+In [Process Designer](/platform/designer/) you decide what information a process collects and who acts on it. Each individual case is a process instance, also called a record. Pages give people different ways to work with those records. A team member can have a page showing their assignments and a manager can have a page showing totals for the team. Both can use the same process.
 
-There are 3 steps involved in creating a dashboard:
+Before creating a page, check **Dashboard** in the side menu. A process installed from the App Store may already include a useful dashboard. Edit an existing page if the same audience needs a better view. Create a separate page when people need a different starting point or different access.
 
-1. Create a page.
-2. Add one or more widgets.
-3. Configure or edit the widgets to make the page look the way you want.
+## Plan the page around the work
 
-This page covers how to create, edit, and delete dashboards and give an overview of [how to add widgets to a page](#how-to-add-widgets-to-a-dashboard-page).
+Start with the question a person needs to answer. Decide what they should be able to do next, which records they need and which information should stay visible when they narrow the results.
 
-If you are using Kianda predefined processes from the App Store, then dashboards have already been created for you! These are available by clicking on **Dashboard** from the main side menu or left-hand pane.
+| What the reader needs | How to design the page |
+| --- | --- |
+| Start work | Give each action a descriptive [Link](/platform/pages/link/) to the appropriate process. |
+| Resume work | Show a [List](/platform/pages/list/) with a recognisable ID, relevant fields and the current status. |
+| Monitor progress | Summarise records with [Tiles](/platform/pages/tile/) or a [Chart](/platform/pages/chart/). Name the population each figure counts. |
+| Investigate a subset | Set a fixed [condition](/platform/pages/conditions/) for the scope of a widget. Add a [Filter](/platform/pages/filter/) when the reader should choose a value. |
 
-Before you begin, it is important to be aware that there are **two modes** involved in dashboard pages, an [Edit mode and View mode](#edit-mode-and-view-mode) as described below.
+### Who can use the page
 
+Work with an administrator to set **Visible to**. Decide separately who may open the page, see each widget and access the underlying records.
 
+| Setting | What it controls |
+| --- | --- |
+| Page **Visible to** | An administrator can restrict the page to selected users or groups. Someone outside that audience cannot load the restricted page, even with its address. Leaving it empty adds no audience restriction here. |
+| Widget **Visible to** | Shows the widget to a subset of people who can already open the page. Giving someone access to a widget cannot override page access. The browser receives the page configuration, so keep confidential information out of hidden widgets. |
+| Process or source permissions | Determine which records a user may access and what they can do with them. A filter, a hidden button or a hidden menu entry cannot secure the records. |
+
+For membership changes, see [Users and groups](/platform/users-groups/). Check [dashboard security](/security/process-level-security/#dashboard-security), [widget visibility](/security/process-level-security/#widget-security) and [process security](/security/process-level-security/). Test with a member of the audience and an account outside it. Check the page address and a known record separately.
 
 ## Edit mode and View mode
 
-When using dashboards, there are two modes: **Edit mode** and **View mode**.
-
 ### View mode
-When you are in **View mode**, the **Edit** button ![Edit button](/images/edit-current-page.jpg) will be visible to the right in the top menu bar.
+
+Use **View mode** to work with the page as a reader. Open a row, follow a link or change a filter. People with editing access can select **Edit current page** in the top toolbar. If the control is missing, check the page and your access with an administrator.
+
+<a id="dashboards-edit-mode"></a>
 
 ### Edit mode
-When you click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) you will be in **Edit mode**. When you are viewing a page in **Edit mode**, these options will be available to you along the top of the dashboard page:
 
-- the **Widget menu** where you can insert any of the seven available dashboard widgets
-- the **Settings** button ![Settings](/images/settings.png) to make changes to the dashboard page
-- the **Bin/Trash** button ![Bin button](/images/binicon.png) to delete the dashboard page
-- the **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) to add a layout container to the dashboard page in order to organise the widgets on the page and achieve the layout you want
-- three buttons ![Dashboard widget buttons in edit mode](/images/dashboard-widget-buttons.jpg) on each widget on the dashboard that allow you to edit the options relating to that widget type (**Update configuration**), edit the widget settings (**Update widget settings**) or delete the widget from the dashboard (**Remove widget**)
+Use **Edit mode** to change the page. The widget menu appears above the content. The page toolbar applies to the whole dashboard. Each widget has its own controls.
 
-![Page edit mode](/images/dashboard-edit-mode.jpg)
+![The widget menu includes Rich Text, Tile, List, Chart, Chart v2, Filter, Link and Walk-through.](/images/page-guide-toolbar.jpg)
 
+- **Page settings** changes the page title, audience and navigation.
+- **Update configuration** (pencil) changes what a widget does, such as which process a List uses.
+- **Update widget settings** (cog) changes how and where it appears.
+- **Remove widget** removes that widget from the layout. The bin in the page toolbar is for the entire page.
 
-
-If you want to create a dashboard page from scratch go to [How to create a dashboard page](#how-to-create-a-dashboard-page) or if you want to learn more about dashboard widgets go to [Dashboard widgets](#dashboard-widgets).
-
-
+<a id="how-to-create-a-dashboard-page"></a>
 
 ## How to create a page
 
-Kianda offers a user-friendly interface to create dashboards in minutes. This video covers the steps for creating a new dashboard:
+1. From **Home** or a dashboard, select **Create a new page** (plus) in the top toolbar. You need permission to create pages.
+2. Enter a **Title** that describes the work. Check the generated **Name** before continuing. This unique name identifies the page in its address and is read-only in the page settings after creation.
+3. Set the intended audience in **Visible to**. Choose an **Icon** for the menu. Use **Sort order** to position the entry and **Group** to place it under a menu heading or parent page.
+4. Select **Enable favourites?** if readers should be able to save a shortcut. Select **OK** to enter the page editor or **Close** to cancel.
+5. Add any layout containers and widgets, then select **Save** in the page toolbar. Look for **Page saved successfully** and check the page in View mode.
 
-<video width="100%" style="width:100%" controls>
-    <source src="/videos/updated_introduction_dashboard.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
+![Create dashboard page generates equipment-requests from the title Equipment requests. The audience, icon, order and group can be chosen separately.](/images/page-guide-name.jpg)
 
+*Check the generated name before saving. Choose the audience for your own page.*
 
-
-To create a new Dashboard page:
-
-1. Click on **Home** ![Home button](/images/dashboard-home.jpg) in the left-hand pane
-2. Click on the **Create a new page** icon ![Create a new page](/images/dashboard-create-new-page.jpg)
-3. A **Create dashboard page** dialog box will open, allowing you to choose from a range of options for your new dashboard page:
-
-	![Create dashboard page dialog box](/images/dashboard-dialog.jpg)
-
-The options in the **Create dashboard page** dialog box include:
-
-- **Title** - The title of the dashboard page. You can insert whatever title you want - for example, 'Training Requests'.
-
-- **Name** - This is a unique name for the dashboard.
-
-- **Visible to** - You can decide who will be able see the dashboard. You can select single or multiple users or Groups or a combination of the two (as shown here):
-
-  ![Dashboard page visible to](/images/dashboard-visible-to.jpg)
-
-  **Note**: **Levels of Security**
-
-  - **Dashboard-level security** can only be applied if you are an **Administrator** and can set the visibility of dashboards and widgets.  The dashboard page-level security you are setting here - who can see the dashboard page - will override any security you set for the visibility of individual widgets on that dashboard. See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-  - **Widget security**: You will also be able to set security for each of the *individual widgets* that you add to the dashboard, i.e. who can view each dashboard widget.
-
-- **Icon** - You can choose an icon for your dashboard page from a drop-down list of hundreds of available icons. 
-
-  ![Dashboard icon drop down menu](/images/dashboard-icon.jpg)
-
-  The icon you select will appear next to the dashboard title when you click on **Dashboard** in the left side menu to view all of the available dashboards:
-
-  ![Dashboard page icon example](/images/dashboard-icon-example.jpg)
-
-- **Sort order** - Choose a numeric value - by either typing it into the field or by clicking on the up down arrows at the right of the field ![Up down arrows](/images/up-down-arrows.jpg) - for the place you want this dashboard to go in terms of the order of the dashboard pages in your main left side menu.
-
-- **Group** - You can choose to group this dashboard as a sub-page of an existing dashboard page. If you want to do this, insert the name of the dashboard page you want to group this new dashboard page under.
-
-- **Enable favourites** - Select this checkbox if you want to insert an '**Add to favourites**' button to the top menu in the dashboard. 
-
-  Once you complete the **Create dashboard page** dialog box and click **OK**, and then click the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg)in the top dashboard menu, a new '**Add to favourites**' button will be added to your top dashboard menu:
-
-  ![Dashboard Add to favourites button being clicked](/images/dashboard-favourites-button.jpg)
-
-  If you want to add the current dashboard to your favourites:
-
-  - Click the **Add to favourites** button ![Dashboard Add to favourites button star icon](/images/dashboard-favourites-star.jpg)
-
-  - Complete the **Add to favourite** dialog box that opens and then click the **Add favourite** button to add this dashboard to your favourites (or click **Close** to cancel adding it to your favourites):
-
-    ![Dashboard Add to favourite dialog box](/images/dashboard-favourites-dialog.jpg)
-
-  - If you click '**Add favourite**', the dialog box will close and a pop-up message will display saying '**Favourite saved successfully**'. A new star icon will now appear next to this dashboard page in the Dashboards menu in the main left side menu (denoting that it is a favourite page).
-
-    ![Favourited dashboard page with star](/images/dashboard-favourites-example.jpg)
-
-4. Click on the **OK** button when you are have completed the **Create dashboard page** dialog box (or click on **Close** to close the dialog box and cancel the creation of the new dashboard page).
-
-5. The output is a menu with a number of widgets available that you can add to the dashboard.
-
-	![Widget menu](/images/dashboard-widget-menu.jpg)
-
-	**Note**: To add a widget to a dashboard, simply click on the widget type from the widget menu when you are in **Edit mode**. See [How to add layout containers to a Dashboard page](#how-to-add-layout-containers-to-a-dashboard-page) and [How to add widgets to a Dashboard page](#how-to-add-widgets-to-a-dashboard-page) to learn more, and go to [Dashboard widgets](#dashboard-widgets) to find out more about each widget type.
-
-6. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg)in the top menu to save any changes you make to the new Dashboard page - a pop-up message saying '**Page saved successfully**' will display. 
-
-   Alternatively, if you don't want to save the changes you've made to the page, click on the **Stop editing page** button to return to **View mode** without saving changes:
-
-   ![Dashboard stop editing page button](/images/dashboard-stop-editing-page.jpg)
-
-7. You are now in **View mode**. To make further changes to the dashboard page, return to **Edit mode** by clicking on the **Edit** button ![Edit button](/images/edit-current-page.jpg) in the top menu.
-
+When favourites are enabled, open the saved page, select **Add to favourites** (star), check the title and any parameters, then select **Add favourite**. A star beside the menu entry identifies a favourite. A shortcut retains the page's access requirements.
 
 ### How to delete a Dashboard page
 
-1. Click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) to go into **Edit mode**. 
-
-2. Click on the **Trash/Bin** icon ![Bin](/images/bin.png).
-
-3. A **Delete page** dialog box will open:
-
-   ![Delete dashboard dialog box](/images/dashboard-delete2.jpg)
-
-4. Click on **OK** to confirm that you want to delete the dashboard page (or click on **Cancel** to cancel the deletion).
-
-5. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the changes to the page.
-
-
+Check which menu entries, favourites and links lead to the page. If you only need to remove it from the menu, use **Hide from navigation**. To delete the dashboard, enter Edit mode, select the page bin and check that the dialog says **Delete page**. Choose **Cancel** to keep it. Confirm with **OK** only for the intended page and save if the editor remains open.
 
 ### How to add layout containers to a Dashboard page
 
-A layout container is a simple way to organise, arrange the page layout using a bootstrap columns layout style and move the widgets you add to your dashboard. It works in a way that is similar to how a [Panel layout control](/platform/controls/layout/panel/) is used in a form to organise the fields in a form.
+A **layout container** groups widgets on a page, much as a [Panel](/platform/controls/layout/panel/) groups fields on a form. Containers are optional. Place widgets directly on a simple page. Use containers to keep related widgets together, especially when a wide layout needs to stack on a phone.
 
-To add a layout container to a Dashboard:
+1. In Edit mode, select **Add layout container** (green plus at the bottom of the page).
+2. Enter a descriptive name. Choose a width on the layout bar for each available device size. A full row has 12 columns. Two containers of 6 columns can sit side by side.
+3. Select **OK**. Choose that **Layout container** when adding a widget, or use the cog on an existing widget to move it into the container. Save the page.
 
-1. Click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) to go into **Edit mode**. 
+![A layout container has a name and separate width controls for desktop and tablet.](/images/dashboard-create-layout-container2.png)
 
-2. Click the green **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) at the bottom right of the dashboard page.
+**Naming tip.** In Kianda's default styling, a container named exactly `Content` hides a List's table header and all but its first column. This is useful for a custom card in the first column. For a conventional table, choose a name such as `Results`. Check any workspace style overrides.
 
-3. Complete the **Create a layout container** dialog box that opens by inserting a name and then selecting the width you want for the layout container (by selecting how wide the blue bar is):
+#### How to edit and delete a layout container
 
-   ![Dashboard Create a layout container dialog box](/images/dashboard-create-layout-container2.png)
-
-**Note**: 
-
-- If you know the layout you want for your Dashboard, in terms of what widgets you want to put where, and how large you want the various widgets to be, insert layout containers *before* you start adding widgets to your dashboard page. Then, when you insert each widget, you can choose which layout container you want to assign it to when you are creating the widget.
-
-- Alternatively, if you aren't sure what widgets you are going to add or what layout you want for your dashboard, you can simply start adding widgets to your dashboard without any layout containers. Once you have added the widgets to the dashboard, you can either drag and drop the widgets to get the dashboard page layout you want or you can go back and insert layout containers and assign widgets to those containers but clicking on the **Update widget settings** button for each widget.
-
-- For example, for this existing widget, by opening the **Edit widget** dialog box, we can now choose to assign it to any of the four available **layout containers**:
-
-	![Dashboard widget assign to layout container](/images/dashboard-edit-widget-layout-container.jpg)
-	
-	#### How to edit and delete a layout container
-	
-	To edit a layout container:
-	
-	1. Find the layout container you would like to edit and click on the **Edit layout container** button ![Edit layout container button image](/images/edit-current-page.jpg) in the bottom left corner of the layout container.
-	
-	2. In the **Create a layout container** dialog box, apply any necessary changes to the fields.
-	
-	   <img src="/images/dashboard-create-layout-container2-edit.png" alt="Editing a layout container image" style="zoom:80%;" />
-	
-	3. When finished click on **OK** to confirm your changes, or click on **Close** to cancel your changes.
-	
-	4. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the changes to the page.
-	
-	   
-	
-	To delete a layout container:
-	
-	1. Find the layout container you would like to edit and click on the **Delete** button ![Delete button image](/images/delete-btn-layout.png).
-	2. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the changes to the page.
-	
-	The widgets that were previously within that layout container will then be appended to the end of the dashboard page.
+Use **Edit layout container** on the container to change its settings. After renaming it, check the widgets assigned to it. Deleting a container moves its widgets to the end of the page. Reposition them and save. Use the drag handle or **Move** to change the order of individual widgets.
 
 ## How to add widgets to a Dashboard page
 
-To add a widget to a Dashboard page:
+1. In Edit mode, select a widget from the menu. Give it a meaningful **Title** so that you can identify it when connecting other widgets, even if its header is hidden.
+2. Choose **Layout columns**, **Colour scheme** and **Show header**. The colours include navy, green, blue, amber, red and white. The header is shown by default. Clear **Show header** to hide it, or use **Hide frame** to remove the surrounding panel. Expand the layout controls for different screen sizes. Assign a **Layout container** if you have created one. Use **Custom class** for [workspace styles](/low-code/global-css/).
+3. Review **Visible to** and **Device visibility**. By default all device and connection options are selected. The device choices include Desktop, Tablet, Mobile, Online and Offline. Check that the reader can reach both a filter and the results it controls.
+4. Select **OK**, complete the widget's own configuration and confirm it. Repeat for the other widgets. Save the page.
 
-1. Click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) to go into **Edit mode**. 
+![Widget settings include a 12-column width, a custom class, header options, audience and five device and connection choices.](/images/page-guide-layout.jpg)
 
-2. If you know the layout you want for your Dashboard, click the green **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) to create a layout container or several layout containers. See [How to add layout containers to a Dashboard page](#how-to-add-layout-containers-to-a-dashboard-page).
-
-3. Click on the type of widget you want to insert, from the seven available widget types in the dashboard widgets menu.
-
-   ![Dashboard widgets menu in Edit mode](/images/dashboard-seven-widgets.jpg)
-
-4. Complete the relevant dialog boxes for the widget type you have chosen. To learn more, go to [Dashboard widgets](#dashboard-widgets) and click on the widget type you want to add to your dashboard to find out more about it.
-
-5. Once you have added your widget(s), click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the changes to the page.
-
-   
-
+*The cog controls presentation. Use the pencil to change the data or connections.*
 
 ### Dashboard widgets
 
-Kianda comes with **7 predefined dashboard widgets** that you can add to a dashboard page once you are in **Edit mode**. Using these widgets, you can quickly and easily create a process dashboard in minutes.
-
-To learn more about each widget type and how to add it to a dashboard, click on the name of the widget:
-
-- [**Rich Text widget**](/platform/pages/richtext/): The Rich Text widget can be used to display text, links or images in a dashboard.
-
-- **[Tile widget](/platform/pages/tile/)**: The Tile widget can be used to display a count of instances with different colour schemes. You could also add conditions to a display count - for example, you could add a condition of “Status” equals “In-progress” so that the count of process instances with a status of “In-progress” is displayed.
-
-- **[Chart widget](/platform/pages/chart/)**: Using a Chart widget, you could display a pie chart, bar chart or a line chart in your dashboard. These charts can be used to represent various conditions in a process.
-
-- [**List widget**](/platform/pages/list/): The List widget displays the instances (individual records) of the selected process. It can also be used to connect with any other widget to display the filtered items.
-
-- [**Filter widget**](/platform/pages/filter/): The Filter widget can be used to filter process instances based on a field. For example, process instances could be filtered by status.
-
-- [**Link widget**](/platform/pages/link/): The Link widget can be used to add a link to a new process, dashboard or any external sources (such as SharePoint or a website).
-
-- [**Walk-through widget**](/platform/pages/walkthrough/): The Walk-through widget allows you to create a walk-through of a process quickly which could be made available to a user, group or organisation.
-
-When you have added one or more dashboard widgets, you can move the widgets around the dashboard page using the **Drag handle** button. This is possible when you are in **Edit mode**, see [Edit mode and View mode](#edit-mode-and-view-mode).
-
-![Drag handle button](/images/draghandle.png)
-
-  
-
+| Widget | When to use it |
+| --- | --- |
+| [Rich Text](/platform/pages/richtext/) | Add instructions, a heading, images or links. For a subtle section divider, try `widget-section-title` in **Custom class** with the default panel style. |
+| [Tile](/platform/pages/tile/) | Show a count or another measure. Set a condition to count a particular subset. |
+| [List](/platform/pages/list/) | Display individual records and let readers open them. |
+| [Chart](/platform/pages/chart/) or [Chart v2](/platform/pages/chartv2/) | Compare categories or show how a measure changes over time. Check which chart types your chosen widget supports. |
+| [Filter](/platform/pages/filter/) | Let one selection change one or more connected widgets. |
+| [Link](/platform/pages/link/) | Start a new instance, open a dashboard or visit an external site. |
+| [Walk-through](/platform/pages/walkthrough/) | Guide people through a sequence of steps. |
+| [Custom dashboard widgets](/platform/pages/custom/) | Use an installed component for a requirement outside the built-in choices. |
 
 ### How to edit Dashboard page settings
 
-To edit a Dashboard page:
+Select **Edit current page** and then **Settings**. You can revise the title, icon, group, order, favourites and audience. **Display in mobile footer?** gives mobile users a shortcut. **Hide from navigation?** removes the side menu entry for everyone. Someone with access can still follow a direct link.
 
-1. Click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) to go into **Edit mode**. 
+![Page settings show Group, Display in mobile footer, Enable favourites and Hide from navigation.](/images/page-guide-navigation.jpg)
 
-2. Click on the **Settings** button ![Settings](/images/settings.png).
-
-3. An **Edit dashboard page** dialog box opens:
-
-  ![Edit dashboard page dialog box](/images/dashboard-edit-dialog2.jpg)
-
-  The options available are the same as those available in the **Create dashboard page** dialog box used to create a new dashboard page - see [How to create a dashboard page](#how-to-create-a-dashboard-page) - but there are also **two** additional options:
-
-  - **Display in mobile footer** - Select this checkbox to display a link to the dashboard in the footer of a mobile phone when the Kianda workspace is accessed on a mobile. Here we can see the example of a link to a dashboard page called 'Staff onboarding' available in the footer of a mobile phone:
-
-    ![Display dashboard in mobile phone footer](/images/dashboard-mobile-footer.jpg)
-
-
-  - **Hide from navigation** - Select this checkbox if you want to hide this dashboard from the navigation in the left side menu. 
-
-    **Note**: Selecting this option will override whatever options you may have inserted in the '**Visible to**' option in the **Create dashboard page** dialog box (which allows you to restrict who can see the dashboard). Selecting **Hide from navigation** will mean the dashboard page will not be visible to anyone in the main side menu.
-    
-    
-
-4. Click on the **Version history information** button <img src="/images/information-btn.jpg" alt="information button" style="zoom:80%;" /> to view the version history of the dashboard. This allows you to view the **current dashboard version** as well as all the previously saved dashboard versions, when they were **modified**, and **by who** they were saved. Clicking on the **Restore page version** button ![restore page version button](/images/restore-page-version-btn.jpg) allows you to rollback to that version, which changes all the current dashboard widgets and settings to reflect the version selected. It should be noted that when rolling back to a previous version for example version 2.0 from version 5.0, you can still restore a version that succeeds version 2.0 if necessary as the version numbers are incremental.
-
-   ![dashboard version history](/images/dashboard-version-history.jpg)
-
-   
-
-5. Click on the **OK** button to save the changes you have made in the **Edit dashboard page** dialog box (or click on **Close** to exit the dialog box without saving).
-
-6. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the changes to the page.
-
-
+Open **Version** to check who saved each version and when. **Restore page version** rolls back the widgets and page settings together. Later saved versions remain available. Before restoring, note the current version and check the intended audience, links and connections afterwards. Restoring a page changes its design and leaves the process records in place.
 
 ### Enabling data export from dashboards
 
-Kianda allows users to export the data from dashboards with a simple click. 
-
-This video explains how to set up the configuration to export data from dashboards:
-
-<video width="100%" style="width:100%" controls>
-    <source src="/videos/Enabling data export from the dashboards.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
-
-
+Configure export on the relevant **List**. Use its pencil, set **Enable data export?** to **Yes**, select the required format and save the widget and page. In View mode, use **Export list data** in the List header. For a CSV export, open the file and compare the column names and records with the intended selection. Check the result using a permitted test account before enabling export on a shared dashboard. See [List options](/platform/pages/list/#filter-options) and [exporting OData](/how-to/exporting-odata/).
 
 ### Offline availability
 
-Kianda is a progressive web application. This enables Kianda dashboards to provide insights to the business processes, even in offline mode.
-
-This can be beneficial for businesses with users who will need to complete forms when their device is offline - for example, a business with users who carry out inspections or maintenance in remote locations with no access to the internet. While working offline, the user can still create new process instances or carry out actions on an existing instance.
-
-
+Kianda can support work offline. Showing a widget while offline does not ensure that its data or linked process is available on the device. While online, prepare the required processes and data. Test the actual page, lookups and records on the intended device without a connection. After reconnecting, check that changes have synchronised before repeating an action.
 
 ### Saving changes
-Make sure to save any changes you make to your Dashboard by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg). 
 
+**OK** confirms a dialog. **Save** in the page toolbar saves the dashboard. **Close** cancels the current dialog. **Stop editing page** (cross) leaves the editor without saving outstanding page changes. Reopen the saved page and check it in View mode.
 
+## Worked example — an equipment request dashboard
 
-### What's next  ![Idea icon](/images/18.png)
+Suppose staff already use an equipment request process. They need to start a request and find the ones they created. The same process also serves reviewers. A personal list and a review queue need different scopes.
 
-We have briefly introduced Kianda Dashboards. Now let's look at each of available **Dashboard widgets** - and Conditions that can be applied to some of them - in more detail:
+1. Create **Equipment requests** and set its audience to the intended staff. Use a practice workspace with a published process, sample records and an **Asset code** field like the one in [Process Designer](/platform/designer/#creating-your-first-process).
+2. Add a **Link** labelled **New equipment request**. Choose **New Process** and select the equipment request process.
+3. Add a **List** named **My requests**. Select the same process and choose **Matching condition and created by current user**. Include **ID**, **Asset code**, **Status** and **Modified**. Leave the List's Add button off to give staff one clear starting point.
+4. Save the page. As a requester, find a known request and open its ID. Check that a request created by another person stays out of this list even if you have permission to read it.
+5. If reviewers need their own queue, give that List an appropriate audience and use **Matching condition and assigned to current user**. Test with a record created by one person and assigned to another.
+
+**Expected result.** The link opens a fresh request. The row opens the saved request. The creator can still find it after responsibility moves to a reviewer. The reviewer finds it in the assigned queue while it is assigned to them.
+
+**Optional summary.** Add a Tile for the same process, use the same creator scope as **My requests** and select **Count**. Compare the number with the total number of matching records across all pages of that list. Check any filters that apply to only one widget.
+
+## If the page looks wrong
+
+- **No menu entry.** Check the group, navigation setting and page audience. Test a direct link with the intended user.
+- **A widget is missing.** Check its audience, device settings and container. Verify that the page was saved.
+- **The count and list disagree.** Compare their sources, query scopes, fixed conditions and filter connections. A total can deliberately cover more records than the list.
+
+<a id="whats-next--idea-icon"></a>
+
+### What's next
+
+Start with the [List widget](/platform/pages/list/) to establish the records people can work with. Then choose [conditions](/platform/pages/conditions/), [filters](/platform/pages/filter/) and [links](/platform/pages/link/) for that audience.
