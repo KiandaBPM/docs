@@ -18,7 +18,7 @@ On the back-end, Kianda’s architecture is powered by scalable micro-services r
 
 Kianda’s user interface is built using **Ember.js**, an open-source JavaScript framework well-known for its convention-over-configuration approach. This means you can write less boilerplate code while still delivering high-quality, maintainable applications. Ember.js works hand-in-hand with the **Handlebars** templating library. Handlebars makes it simple to bind data to templates, dynamically generate HTML, and reuse common UI patterns.
 
-If you’re already comfortable with JavaScript and modern CSS frameworks, you’ll find working with Ember.js and Handlebars an easy step forward. For more on best practices, see our [Ember Inspector guide](/low-code/using-the-ember-inspector/) and explore [Ember.js documentation](https://guides.emberjs.com/release/) and [Handlebars documentation](https://handlebarsjs.com/guide/).
+If you’re already comfortable with JavaScript and modern CSS frameworks, you’ll find working with Ember.js and Handlebars an easy step forward. For more on best practices, see our [Ember Inspector guide](/low-code/emberjs/#inspecting-the-app-with-ember-inspector) and explore [Ember.js documentation](https://guides.emberjs.com/release/) and [Handlebars documentation](https://handlebarsjs.com/guide/).
 
 ## Why Choose Low-Code with Kianda?
 
@@ -32,8 +32,8 @@ For example, you might create a new field type that displays images in a custom 
 
 With an **administrator** role, you have access to **Administration** functions that let you tailor the platform:
 
-- Modify the [Global JavaScript](/low-code/global-javascript-file/) and [Global CSS](/low-code/global-css/) files to set application-wide styles or logic.
-- Create custom [Field](/low-code/field-widget/), [Rule](/low-code/rule-widget/), [Dashboard](/low-code/dashboard-widget/), or data connector widgets to extend the platform’s capabilities.
+- Modify the [Global JavaScript](/low-code/global-javascript/) and [Global CSS](/low-code/global-css/) files to set application-wide styles or logic.
+- Create [field widgets](/low-code/field-widget/), [rule widgets](/low-code/rule-widget/), [dashboard widgets](/low-code/page-widget/) or [custom connectors](/low-code/connector/).
 - Integrate external data sources and use your own JavaScript expressions in fields, rules, or anywhere rich text is used, like in emails and dashboards.
 - Customize list widgets to display data in dashboards in a way that makes sense for your organization’s metrics and KPIs.
 - Incorporate HTML and custom styling in forms and emails to produce richer user experiences.
@@ -47,13 +47,13 @@ These options give you the flexibility to shape Kianda to fit your exact busines
 - **Field widgets**: Custom UI elements that appear on-screen, such as specialized inputs or interactive controls.
 - **Rule widgets**: Automated logic components that manipulate data, set statuses, or initiate actions.
 - **Dashboard widgets**: Dynamic visualizations or layouts for presenting information on dashboard pages.
-- **Data connector widgets**: Integrations for sending and receiving data from external sources.
+- **Custom connectors** let designers use external data sources. Manage them under **Connectors** in Developer.
 
 ### Getting Started with Kianda Developer
 
-1. Open **Administration** > **Developer** to see all custom widgets in your environment.
+1. Open **Administration** > **Developer**. Choose **Widgets** for fields, rules and dashboard widgets. For a data source integration, choose **Connectors** and follow [the connector setup guide](/low-code/connector/steps-to-create/).
 2. Browse existing widgets, review version histories, edit or delete widgets, and easily restore previous versions.
-3. To create a new widget, click **New widget**, provide a title, pick an icon, and choose a widget type. Then add your HTML, Handlebars, and JavaScript logic.
+3. In **Widgets**, select **Add new**, provide a title, pick an icon and choose a widget type. Put your Handlebars template in **Widget UI** and your JavaScript module in **Widget Code**.
 4. Once you’re done, you can export your custom widget as part of a Kianda file and import it into another environment. This portability ensures you can reuse and share your work seamlessly.
 
 ### Example of a Field Widget

@@ -7,322 +7,189 @@ hide_summary: true
 typora-root-url: ..\..\..\..\..\static
 
 ---
+
 ## Sample code
 
-The following sections provide some sample code to help you get started in creating **Test**, **Metadata** and **Query** functions for your Microservice so that you can test and deploy a Custom Connector in Kianda, allowing you to connect forms and use data from any data source. 
+This C# example separates the three jobs of a custom connector. **Test** checks a dataset, **Metadata** describes the available collections and **Query** returns matching rows. Use the local exercise to compare these results with the [objects used by the connector hooks](/low-code/connector/sample-schemas/) before connecting a form.
+
+**Run the example locally.** Download [CitiesExample.cs](/downloads/connector/CitiesExample.cs) to a new folder. It contains the complete example, including the types, data and checks used by the method excerpts below. With the [.NET 10 SDK](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps) installed, open a terminal in that folder and run the following command.
+
+```shell
+dotnet run --file CitiesExample.cs
+```
+
+Expect a JSON tree, a second JSON object containing **Dublin** and **Cork**, and `17 checks passed.` If a check fails, the program stops at the named check. If the command does not recognise `--file`, check the selected SDK with `dotnet --version`. In a separate console project targeting a recent .NET version, you can also replace the generated `Program.cs` with the file contents and run `dotnet run`.
+
+The local program has no web endpoint and needs no Kianda credentials. It demonstrates the data operations. A deployed connector also needs a host, authorised access, the [request and response models](/low-code/connector/create-microservice/#schemas-required-for-custom-connectors) and the protection required by the service contract. You can skip directly to [Test](#test-sample-code) for the local exercise.
 
 ### Encryption and Decryption sample code
 
-```C#
-        public static string HashWithHMACSHA256(string key, string value)
-        {
+**Service integration only.** The following helpers illustrate the message conventions used in the C# connector example. They are separate from the local program. They use `System`, `System.Text` and `System.Security.Cryptography`. Put them inside a service class. Read the connector key from protected server configuration and keep it out of source, client code and logs.
 
-            using (var hash = new HMACSHA256(Convert.FromBase64String(key)))
-            {
-                var hashedByte = hash.ComputeHash(Encoding.UTF8.GetBytes(value));
-                var hashed = Convert.ToBase64String(hashedByte);
-                return hashed;
-            }
-        }
+```csharp
+private static string GetSecretKey()
+{
+    var value = Environment.GetEnvironmentVariable("CONNECTOR_SECRET");
+    if (string.IsNullOrWhiteSpace(value))
+        throw new InvalidOperationException("Connector secret is unavailable.");
+    return value;
+}
 
-        public static string AESEncrypt(string key, string plainData, out byte[] iv)
-        {
-            var _key = Convert.FromBase64String(key);
-            using (Aes aes = Aes.Create())
-            {
-                aes.GenerateIV(); 
-                aes.Mode = CipherMode.CBC;
-                iv = aes.IV;
-                aes.KeySize = 256;
-                aes.Key = _key;
-                using (var encryptor = aes.CreateEncryptor())
-                {
-                    using (MemoryStream ms = new MemoryStream())
-                    {
-                        using (CryptoStream cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
-                        {
+private static string HashWithHMACSHA256(string key, string value)
+{
+    using var hmac = new HMACSHA256(Convert.FromBase64String(key));
+    return Convert.ToBase64String(hmac.ComputeHash(Encoding.UTF8.GetBytes(value)));
+}
 
-                            using (StreamWriter sw = new StreamWriter(cs))
-                                sw.Write(plainData);
-                        }
-                        return Convert.ToBase64String(ms.ToArray());
-                    }
-                }
+private static Aes CreateCipher(string key)
+{
+    byte[] bytes = Convert.FromBase64String(key);
+    if (bytes.Length != 32)
+        throw new InvalidOperationException("Expected a 256-bit connector key.");
+    var aes = Aes.Create();
+    aes.Mode = CipherMode.CBC;
+    aes.Padding = PaddingMode.PKCS7;
+    aes.Key = bytes;
+    return aes;
+}
 
-            }
-        }
+private static string AESEncrypt(string key, string settings, out byte[] iv)
+{
+    using var aes = CreateCipher(key);
+    aes.GenerateIV();
+    iv = aes.IV;
+    using var encrypt = aes.CreateEncryptor();
+    var plain = Encoding.UTF8.GetBytes(settings);
+    return Convert.ToBase64String(encrypt.TransformFinalBlock(plain, 0, plain.Length));
+}
 
-
-        public static string AESDecrypt(string key, string encryptedData, byte[] iv)
-        {
-            var buffer = Convert.FromBase64String(encryptedData);
-            var _key = Convert.FromBase64String(key);
-            using (Aes aes = Aes.Create())
-            {
-                aes.KeySize = 256;
-                aes.Mode = CipherMode.CBC;
-                aes.Key = _key;
-                aes.IV = iv;
-                using (var decryptor = aes.CreateDecryptor())
-                {
-                    using (MemoryStream ms = new MemoryStream(buffer))
-                    using (CryptoStream cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-                    {
-                        using (StreamReader sw = new StreamReader(cs))
-                            return sw.ReadToEnd();
-                    }
-                }
-            }
-
-        }
-
-        public static string GenerateAESKey()
-        {
-            using (Aes aes = Aes.Create())
-            {
-                aes.KeySize = 256;
-                aes.GenerateKey();
-                return Convert.ToBase64String(aes.Key);
-            }
-        }
-
-        private static string GetSecretKey()
-        {
-            return "{secret key generated from Kianda}"; //REPLACE ME
-        }
+private static string AESDecrypt(string key, string encoded, byte[] iv)
+{
+    using var aes = CreateCipher(key);
+    aes.IV = iv;
+    using var decrypt = aes.CreateDecryptor();
+    var bytes = Convert.FromBase64String(encoded);
+    return Encoding.UTF8.GetString(decrypt.TransformFinalBlock(bytes, 0, bytes.Length));
+}
 ```
 
-To return to Microservice development, click on the [Microservice](/low-code/connector/create-microservice) link.
+In this example `CONNECTOR_SECRET` is a configuration name chosen by the service author. The connector and service must use the corresponding provisioned key. Generating a different key inside the service would break that agreement.
 
-
+These functions illustrate encoding, protection of the settings and calculation of a tag. They do not authenticate an incoming HTTP request or define a complete protocol. Use the verification and authorisation steps required for your deployment before processing a request. Confirm the exact signed inputs and settings format with the service owner before using these helpers.
 
 ### Test sample code
 
-```c#
-        [FunctionName("connectorTest")]
-        public static async Task<CustomConnectorResponse> connectorTest(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = null)][FromForm] HttpRequest req,
-            ILogger log)
-        {
-            string SECRET_KEY = GetSecretKey(); 
-            string signature = string.Empty;
-            CustomConnectorResponse response = new CustomConnectorResponse();
-            response.queryResult = new QueryResult();
-            try
-            {
-                string testBody = await new StreamReader(req.Body).ReadToEndAsync();
-                CustomConnectorRequest data = JsonConvert.DeserializeObject<CustomConnectorRequest>(testBody);
-                var settings = JsonConvert.DeserializeObject<JObject>(AESDecrypt(SECRET_KEY, data.encryptedSettingsPropertyBag, data.iv));
-                var accessCode = settings["accessCode"];
-                var clientID = settings["client_key"];
+The local dataset has a single valid name. The **Use example dataset** button in [Settings Code](/low-code/connector/steps-to-create/#settings-code) sets that name. Try `cities-demo` and then `unknown`. The second call should return a failure with an empty list.
 
-                JObject tokenRequestObj = new JObject
-                {
-                    ["grant_type"] = "authorization_code",
-                    ["client_id"] = clientID,
-                    ["redirect_uri"] = "https://app.kianda.com/index.html",
-                    ["code"] = accessCode
-                };
-                signature = HashWithHMACSHA256(SECRET_KEY, data.requestId);
-                byte[] iv;
-                var encryptedSettings = JsonConvert.SerializeObject(settings);
-                var settingsobj = AESEncrypt(SECRET_KEY, encryptedSettings, out iv); //encrypt the settings
-                response.encryptedSettingsPropertyBag = settingsobj;
-
-                response.iv = iv;
-                response.signature = signature;
-                response.queryResult.success = true;
-                response.queryResult.message = "Test completed successfully";
-            }
-            catch (Exception ex)
-            {
-                log.LogError(ex.Message);
-                CustomConnectorResponse result1 = new CustomConnectorResponse();
-                return result1;
-
-            }
-
-            return response;
-        }
+```csharp
+public static Result Test(string? dataset)
+{
+    if (dataset != "cities-demo")
+        return Fail("Choose the cities-demo dataset.");
+    return new Result(true, "Example dataset ready.", Array.Empty<object>());
+}
 ```
 
-To return to Microservice development, click on the [Microservice](/low-code/connector/create-microservice) link.
-
-
+In a real connection, replace this check with a permitted provider operation. For example, a provider requiring OAuth may need an authorisation exchange and a check of the resulting access. Building a token request in memory does not demonstrate that the provider accepted it.
 
 ### Metadata sample code
 
-```c#
-         [FunctionName("connectorMetadata")]
-        public static async Task<CustomConnectorResponse> connectorTree(//metadata
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = null)] HttpRequest req,
-            ILogger log)
+The metadata root groups the collections. Under **Cities**, include the country even when only the city name and code will be displayed. The designer needs it for filtering. Reuse the same spelling and data type for each key in metadata and rows.
+
+```csharp
+public static Result Metadata(string? dataset)
+{
+    var test = Test(dataset);
+    if (!test.success) return test;
+
+    object Field(string name, string text) => new { name, text, type = "string" };
+    var country = Field("countryName", "Country Name");
+    var code = Field("ISOCode", "ISO Country Code");
+    var city = Field("cityName", "City Name");
+    var root = new
+    {
+        name = "CountriesAndCities", text = "Countries and Cities",
+        selectable = false,
+        nodes = new[]
         {
-            string SECRET_KEY = GetSecretKey();
-            string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
-            CustomConnectorRequest data = JsonConvert.DeserializeObject<CustomConnectorRequest>(requestBody);
-            // Do Request for token and update settings object 
-            var settings = JsonConvert.DeserializeObject<JObject>(AESDecrypt(SECRET_KEY, data.encryptedSettingsPropertyBag, data.iv));
-
-            JObject tokenRequestObj = new JObject
-            {
-                ["grant_type"] = "authorization_code",
-                //["client_id"] = clientID,
-                ["redirect_uri"] = "https://app.kianda.com/index.html"
-                //["code"] = accessCode
-            };
-            //settings = GetToken(tokenRequestObj, settings);
-
-            //create the Queryresult 
-            CustomConnectorResponse result = new CustomConnectorResponse();
-            QueryResult resultQuery = new QueryResult();
-            result.queryResult = resultQuery;
-
-
-            //create the return Tree 
-            string signature = string.Empty;
-            List<JObject> CityFields = new List<JObject> { };
-            CityFields.Add(new JObject { ["name"] = "cityName", ["title"] = "City Name", ["text"] = "City Name", ["icon"] = "", ["type"] = "string", ["desc"] = "", });
-            CityFields.Add(new JObject { ["name"] = "ISOCode", ["title"] = "ISO Country Code", ["text"] = "ISO Country Code", ["icon"] = "", ["type"] = "string", ["desc"] = "" });
-            List<JObject> CountryFields = new List<JObject> { };
-            CountryFields.Add(new JObject { ["name"] = "countryName", ["text"] = "Country Name", ["title"] = "Country Name", ["icon"] = "", ["type"] = "string", ["desc"] = "", });
-            CountryFields.Add(new JObject { ["name"] = "ISOCode", ["text"] = "ISO Country Code", ["title"] = "ISO Country Code", ["icon"] = "", ["type"] = "string", ["desc"] = "" });
-
-            List<JObject> nodes = new List<JObject> { };
-            nodes.Add(new JObject { ["name"] = "Countries", ["text"] = "Countries", ["icon"] = "fa fa-globe", ["type"] = "STRUCTURE", ["nodes"] = new JArray { CountryFields }, ["fields"] = new JArray { CountryFields }, ["selectable"] = true });
-            nodes.Add(new JObject { ["name"] = "Cities", ["text"] = "Cities", ["icon"] = "fa fa-globe", ["type"] = "STRUCTURE", ["nodes"] = new JArray { CityFields }, ["fields"] = new JArray { CityFields }, ["selectable"] = true });
-
-            //create the tree root to be returned
-            List<JObject> root = new List<JObject> { };
-            root.Add(new JObject
-            {
-                ["text"] = "Countries and Cities",
-                ["name"] = "CountriesAndCities",
-                ["icon"] = "fa fa-database",
-                ["selectable"] = false,
-                ["nodes"] = new JArray { nodes }
-
-            });
-
-            try
-            {
-                result.queryResult.items = root;
-                result.signature = HashWithHMACSHA256(SECRET_KEY, data.requestId);
-                result.queryResult.success = true;
-                result.queryResult.message = "Metadata Action Completed";
-                byte[] iv;
-                var encryptedSettings = JsonConvert.SerializeObject(settings);
-                var settingsobj = AESEncrypt(SECRET_KEY, encryptedSettings, out iv); //encrypt the settings
-                result.iv = iv;
-                result.encryptedSettingsPropertyBag = settingsobj;
-            }
-            catch (Exception ex)
-            {
-                CustomConnectorResponse resultExc = new CustomConnectorResponse();
-                QueryResult resultQueryExc = new QueryResult();
-                result.queryResult = resultQuery;
-                resultExc.queryResult.success = false;
-                resultExc.queryResult.message = "Exception occured; " + ex.Message;
-                resultExc.signature = signature;
-                return resultExc;
-            }
-
-            return result;
+            new { name = "Countries", text = "Countries",
+                  type = "STRUCTURE", nodes = new[] { country, code } },
+            new { name = "Cities", text = "Cities",
+                  type = "STRUCTURE", nodes = new[] { city, country, code } }
         }
+    };
+    return new Result(true, "Collections ready.", new object[] { root });
+}
 ```
 
-To return to Microservice development, click on the [Microservice](/low-code/connector/create-microservice) link.
-
-
+Compare the first item with the [tree schema](/low-code/connector/sample-schemas/#tree-schema). Check for **Country Name** under **Cities** before trying to configure the filter. If your connector adapter expects extra labels, icons or type information, supply them in the adapter.
 
 ### Query sample code
 
-```C#
-    [FunctionName("connectorQuery")]
-    public static async Task<CustomConnectorResponse> connectorQuery(
-        [HttpTrigger(AuthorizationLevel.Function, "post", Route = null)] HttpRequest req,
-        ILogger log)
+The following read-only example supports `select`, a positive limit and two named collections. It expects the [query hook](/low-code/connector/steps-to-create/#query-hook) to pass one country in `filter` for Cities. The comparison trims outside spaces and ignores case. Countries returns the distinct country and code pairs. An unrecognised collection returns an error.
+
+```csharp
+public static Result Query(string? dataset, string? action,
+                           string? collection, string? filter, int limit)
+{
+    var test = Test(dataset);
+    if (!test.success) return test;
+    if (action != "select" || limit < 1)
+        return Fail("Use select with a positive row limit.");
+
+    if (collection == "Countries")
     {
-        string SECRET_KEY = GetSecretKey();
-        CustomConnectorResponse result = new CustomConnectorResponse();
-        QueryResult resultQuery = new QueryResult();
-        result.queryResult = resultQuery;
-        string signature = string.Empty;
-        var myresponsestring = string.Empty;
-        try
-        {
-            string testBody = await new StreamReader(req.Body).ReadToEndAsync();
-            CustomConnectorRequest data = JsonConvert.DeserializeObject<CustomConnectorRequest>(testBody);
-            Query query = data.query;
-            var settings = JsonConvert.DeserializeObject<JObject>(AESDecrypt(SECRET_KEY, data.encryptedSettingsPropertyBag, data.iv));
-
-            //demo object list creation
-
-            result.queryResult.items = new List<JObject>();
-
-            if (query.info.Value<string>("text") == "Countries")
-            {
-                List<JObject> CountriesList = new List<JObject>();
-                var country1 = new JObject { ["countryName"] = "England", ["ISOCode"] = 123 };
-                var country2 = new JObject { ["countryName"] = "Ireland", ["ISOCode"] = 124 };
-                CountriesList.Add(country1);
-                CountriesList.Add(country2);
-
-                result.queryResult.items = CountriesList;
-            }
-            else
-            {
-                List<JObject> CitysList = new List<JObject>(); //create a list of jobjects 
-                var city1 = new JObject { ["countryName"] = "England", ["cityName"] = "London" };
-                var city2 = new JObject { ["countryName"] = "England", ["cityName"] = "Liverpool" };
-                var city3 = new JObject { ["countryName"] = "Ireland", ["cityName"] = "Dublin" };
-                var city4 = new JObject { ["countryName"] = "Ireland", ["cityName"] = "Cork" };
-                CitysList.Add(city1);
-                CitysList.Add(city2);
-                CitysList.Add(city3);
-                CitysList.Add(city4);
-
-                //check for conditions then return accordingly
-                if (query != null && !string.IsNullOrEmpty(query.filter))
-                {
-                    //filtering the city list depending on the filter 
-                    var j = CitysList.Where(x => x.GetValue("countryName").Value<string>() == query.filter).ToList();
-                    result.queryResult.items = j;
-                }
-                else
-                {
-                    // if no filter return the full list of citys
-                    result.queryResult.items = CitysList;
-                }
-            }
-            byte[] iv;
-            var settingsobj = AESEncrypt(SECRET_KEY, JsonConvert.SerializeObject(settings), out iv); //encrypt the settings
-            result.iv = iv;
-            result.encryptedSettingsPropertyBag = settingsobj;
-            result.signature = HashWithHMACSHA256(SECRET_KEY, data.requestId);
-            result.queryResult.success = true;
-
-        }
-        catch (Exception ex)
-        {
-            CustomConnectorResponse resultExc = new CustomConnectorResponse();
-            QueryResult resultQueryExc = new QueryResult();
-            resultExc.queryResult.success = false;
-            resultExc.queryResult.message = "Exception occured; " + ex.Message;
-            resultExc.signature = signature;
-            return resultExc;
-        }
-
-        return result;
+        if (!string.IsNullOrWhiteSpace(filter))
+            return Fail("Countries does not support a filter in this example.");
+        var rows = Cities.Select(c => new Country(c.countryName, c.ISOCode))
+                         .Distinct().Take(limit).Cast<object>().ToArray();
+        return new Result(true, "Countries read.", rows);
     }
+
+    if (collection != "Cities")
+        return Fail("Choose Countries or Cities.");
+    if (string.IsNullOrWhiteSpace(filter))
+        return Fail("Enter a country.");
+
+    var matches = Cities.Where(c => string.Equals(c.countryName, filter.Trim(),
+                                                  StringComparison.OrdinalIgnoreCase))
+                        .Take(limit).Cast<object>().ToArray();
+    return new Result(true, "Cities read.", matches);
+}
 ```
 
+**Check the boundary cases.** A search for `Ireland` with a limit of one should return only Dublin. With a limit of ten it should return both cities. `Spain` returns zero rows successfully. An empty filter, an unsupported operation or an unknown dataset returns a failure. The simple example reads a small array. A provider implementation also needs to enforce access, page limits and the set of supported query options.
 
-To return to Microservice development, click on the [Microservice](/low-code/connector/create-microservice) link.
+#### Connect the result to the service response
 
+An HTTP handler reads and verifies the request, obtains the permitted settings and calls the appropriate operation. For a query, pass the dataset, `query.action`, `query.info.name`, `query.filter` and `query.rowLimit` after validation. If the requested operation or limit is missing, handle it explicitly.
 
+The following service-side excerpt uses the [C# message models](/low-code/connector/create-microservice/#custom-connector-request), the helpers above and `Newtonsoft.Json.Linq`. It illustrates how a verified request and an operation result can be wrapped. The request ID is the input to the tag in this example. Follow the [security notes](/low-code/connector/create-microservice/#security) for the actual exchange.
 
+```csharp
+private static CustomConnectorResponse Wrap(
+    CustomConnectorRequest request, CitiesExample.Result outcome, string settingsJson)
+{
+    var key = GetSecretKey();
+    var encoded = AESEncrypt(key, settingsJson, out var iv);
+    return new CustomConnectorResponse
+    {
+        requestId = request.requestId,
+        encryptedSettingsPropertyBag = encoded,
+        iv = iv,
+        signature = HashWithHMACSHA256(key, request.requestId),
+        queryResult = new QueryResult
+        {
+            success = outcome.success,
+            message = outcome.message,
+            items = outcome.items.Select(item => JObject.FromObject(item)).ToList()
+        }
+    };
+}
+```
+
+Import `System.Linq` for `Select` and `ToList`. If an operation fails, set a safe message and initialise the result on the object you actually return. Do not copy raw exception messages or protected settings into the rows. If the request itself cannot be verified or protected, use the service's agreed failure response.
 
 ## What's next ![Idea icon](/images/18.png)
 
-To learn how to create a custom connector view the [steps to create a custom connector](/low-code/connector/steps-to-create/).
+[Configure the connector and its named data source](/low-code/connector/steps-to-create/). Compare the local JSON with the real service's operation result. Check the service response first, then the rule mapping and finally the table a user sees.
