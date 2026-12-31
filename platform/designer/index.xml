@@ -1,57 +1,124 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Process Designer</title><link>https://docs.kianda.com/platform/designer/</link><description>Recent content in Process Designer on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/designer/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Forms</title><link>https://docs.kianda.com/platform/designer/forms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/forms/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Processes in Kianda are made up of &lt;strong>forms&lt;/strong>. Forms contain all the buttons, fields, and rule triggers needed to execute your process.&lt;/p>
-&lt;p>You can use the &lt;strong>Designer&lt;/strong> to design &lt;strong>forms&lt;/strong> for &lt;strong>end users&lt;/strong> who will use the platform to submit, save and review information, either as named users in the platform, users who receive a link to an anonymous form, or partners who can access shared processes. These end users will create new &lt;strong>process instances&lt;/strong> or records in the system, or access &lt;strong>existing process instances&lt;/strong> which shows information that has either been &lt;strong>saved or submitted&lt;/strong> in a form.&lt;/p>
-&lt;p>When discussing forms we&amp;rsquo;ll talk about &lt;strong>form design&lt;/strong> that is creating and updating forms within a process using Kianda &lt;strong>Designer&lt;/strong> as well &lt;strong>form use&lt;/strong> which refers to end users who will edit or read forms in a process instance/record in the system, built using the &lt;strong>Designer&lt;/strong>.&lt;/p>
+&lt;p>A &lt;strong>form&lt;/strong> is the part of a Kianda process that people use to enter information, review earlier answers or make a decision. A process can use a single form for a simple task or several forms for work that passes between people.&lt;/p>
+&lt;p>When you &lt;strong>design a form&lt;/strong>, you choose the fields, arrange them into sections and decide what the buttons and rules do. When people &lt;strong>use the form&lt;/strong>, they work on a particular &lt;strong>record&lt;/strong> (a process instance). They can start a new record or open an existing one to continue the work. The same form design can serve many records, each with its own answers and progress.&lt;/p>
+&lt;p>Think about who will use each form. A colleague might sign in to the workspace, a partner might use a shared process, or an external contact might follow an anonymous link you have enabled. Decide what each person needs to see and which answers they should be able to change.&lt;/p>
 &lt;h2 id="form-design-principles">Form design principles&lt;/h2>
-&lt;p>As you work with Kianda &lt;strong>Designer&lt;/strong> you are designing the &amp;lsquo;user interface&amp;rsquo; for users to interact with a particular process. Keeping the end user in mind, there are three design principles:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>&lt;strong>Reading modes&lt;/strong>: &lt;strong>Form users&lt;/strong> can either use/access forms in &lt;strong>edit&lt;/strong> mode or &lt;strong>read&lt;/strong> mode. Edit mode means that users can submit information, while read mode means that users can only view forms. The latter may be useful for example for certain staff to review customer feedback in a form, but not be able to change/edit the feedback form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Current form&lt;/strong>: Typically there are several forms in a process, and by default the &lt;strong>first form&lt;/strong> in a process is the &lt;strong>current form&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/3-form-example.jpg" alt="Three form process example">&lt;/p>
-&lt;p>For example in the Training Attendance Process above, the process flow is as follows:&lt;/p>
+&lt;h3 id="one-form-or-several">One form or several?&lt;/h3>
+&lt;p>Use &lt;strong>sections&lt;/strong> for related information that someone completes as one task. A separate form is useful when the work needs a different owner, starts at a different time or needs its own submission. You can also use separate forms as tabs when one person needs to move between substantial parts of a long record.&lt;/p>
+&lt;p>For a section within a form, &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/#build-two-sections-on-one-form">place a Richtext heading above a Panel&lt;/a>. One useful layout is a blue heading with &lt;code>section-title&lt;/code> followed by a white Panel with &lt;code>panel-card&lt;/code>. Place the section&amp;rsquo;s fields inside the Panel and repeat the pair for the next section. A Panel groups fields visually. It shares the form&amp;rsquo;s workflow.&lt;/p>
+&lt;h3 id="when-can-each-person-work">When can each person work?&lt;/h3>
+&lt;p>The &lt;strong>current form&lt;/strong> is the stage the process has reached. The first form is normally current when work begins. In a simple sequence, submitting the current form completes it and makes the next form active. A &lt;strong>form group&lt;/strong> allows several forms to become active together.&lt;/p>
+&lt;p>A &lt;strong>form owner&lt;/strong> is responsible for a form on a record. By default, an owner with record access can edit an active, unfinished form. Another person may be able to read the values without being able to change them.&lt;/p>
+&lt;h3 id="new-form-considerations">New form considerations&lt;/h3>
+&lt;p>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>. Select &lt;strong>Add form&lt;/strong>, or select an existing form and its pencil to open &lt;strong>Edit form&lt;/strong>. Use these settings to describe the task.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>What to decide&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Title&lt;/strong> and &lt;strong>Name (Unique)&lt;/strong>&lt;/td>
+&lt;td>Give the tab a recognisable title. Check the unique name that identifies the form in the design.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/designer/forms/owners/#creating-form-owners">Default owner(s)&lt;/a>&lt;/td>
+&lt;td>Choose who normally handles this form. A rule can change the assignment for an individual record.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Activate with&lt;/strong>&lt;/td>
+&lt;td>Leave it blank for a separate stage. To start alongside another form, select that form here. The owners of each form still apply.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Submit mode&lt;/strong>&lt;/td>
+&lt;td>The default, &lt;strong>Only this form&lt;/strong>, completes the form being submitted. &lt;strong>All forms in edit mode&lt;/strong> submits the editable forms together. A visible tab may be read-only.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Form icon&lt;/strong> and &lt;strong>Form theme&lt;/strong>&lt;/td>
+&lt;td>Help people recognise each stage when they move between tabs.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/">Enable quick actions&lt;/a>&lt;/td>
+&lt;td>Offer selected users shortcuts for reassignment, corrections or an action you configure.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Select &lt;strong>OK&lt;/strong> and save the design. Check &lt;a href="https://docs.kianda.com/platform/designer/#security">process security&lt;/a> for who can open the record and &lt;a href="https://docs.kianda.com/platform/designer/forms/display-mode/">display mode&lt;/a> for what each person can change. A separate tab alone gives no protection for sensitive answers.&lt;/p>
+&lt;p>&lt;strong>Activation and submission are independent.&lt;/strong> Forms can start together and still finish separately. Choose the combination that matches the work.&lt;/p>
+&lt;h3 id="examples-of-form-structure">Examples of form structure&lt;/h3>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Training Request&lt;/strong> - an employee initiates a process instance by filling out this form&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Training Approval&lt;/strong> - the manager approves the request using this form&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Training Attendance&lt;/strong> - when training approval occurs, a trainer invites the employee to attend training and once complete, the trainer completes a this form to evaluate the employee&amp;rsquo;s participation.&lt;/p>
-&lt;p>Therefore when a process instance is initiated upon submission of the &lt;strong>Training Request&lt;/strong> form, then the next form in the process becomes the &lt;strong>current form&lt;/strong>, in this case the &lt;strong>Training Approval&lt;/strong> form.&lt;/p>
-&lt;p>Only the form that has the status ‘&lt;strong>current form’&lt;/strong> &lt;strong>is editable&lt;/strong> by a form owner (see point 3 below). In a complex multi-step process, several forms can be configured to &lt;strong>activate with&lt;/strong> the current form, meaning they are also editable at the same time, creating a &lt;strong>form group&lt;/strong>, see section 2 of &lt;a href="#new-form-creation">New form creation&lt;/a>. Rules can also be used to change the workflow and make other forms the &amp;lsquo;current form&amp;rsquo;.&lt;/p>
-&lt;p>Also note that &lt;strong>all first forms&lt;/strong> in a process flow add the current user as a &amp;lsquo;form owner&amp;rsquo; therefore allowing &lt;strong>all users&lt;/strong> to edit the first form, as clicking on &amp;lsquo;submit&amp;rsquo; or &amp;lsquo;save&amp;rsquo; in the first form results in a new process instance.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>One task with several sections.&lt;/strong> An employee supplies equipment details and site access instructions in one sitting. Place both sections on &lt;strong>Request&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>A handover.&lt;/strong> A reviewer checks the submitted request. Add a &lt;strong>Review&lt;/strong> form and leave &lt;strong>Activate with&lt;/strong> blank so the review waits.&lt;/li>
+&lt;li>&lt;strong>Several forms at the same stage.&lt;/strong> A subcontractor can fill in company, safety, financial and insurance details in any order. Activate the other three forms with the company details form. If the contractor should finish them together, check that all four are editable for that person before choosing &lt;strong>All forms in edit mode&lt;/strong> on the form they submit.&lt;/li>
 &lt;/ul>
+&lt;h2 id="worked-example--equipment-request">Worked example — equipment request&lt;/h2>
+&lt;p>The comparison below keeps the owner and &lt;strong>Submit mode&lt;/strong> the same. Only &lt;strong>Activate with&lt;/strong> changes. Check whether &lt;strong>Review&lt;/strong> is available before anyone submits &lt;strong>Request&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-activation.svg" alt="Two ways to start the same request. With separate stages only Request is active. When Review activates with Request both are active. Both examples keep Only this form.">&lt;/p>
+&lt;h3 id="new-form-creation">New form creation&lt;/h3>
+&lt;p>Start with the &lt;strong>Request&lt;/strong> form and &lt;strong>Asset code&lt;/strong> field from &lt;a href="https://docs.kianda.com/platform/designer/#creating-your-first-process">Process Designer&lt;/a>. If you already built &lt;strong>Review&lt;/strong>, use its pencil to open &lt;strong>Edit form&lt;/strong> and check the settings below.&lt;/p>
+&lt;ol>
+&lt;li>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>, open the practice draft. Select &lt;strong>Add form&lt;/strong> beside &lt;strong>Request&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;code>Review&lt;/code> as the &lt;strong>Title&lt;/strong>. Check &lt;strong>Name (Unique)&lt;/strong>, for example &lt;code>review&lt;/code>. The title is the label people see on the tab.&lt;/li>
+&lt;li>For the exercise, use your own test account under &lt;strong>Default owner(s)&lt;/strong> on both forms. The illustration shows how a group would look in a team process.&lt;/li>
+&lt;li>Leave &lt;strong>Activate with&lt;/strong> blank and select &lt;strong>Only this form&lt;/strong> under &lt;strong>Submit mode&lt;/strong>. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>On &lt;strong>Review&lt;/strong>, add a &lt;strong>Text box&lt;/strong>, select it and set its &lt;strong>Title&lt;/strong> to &lt;code>Review notes&lt;/code>. Save the draft using the Designer toolbar.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-review.jpg" alt="New form named Review with Procurement approver as an example group, Activate with blank and Only this form selected">&lt;/p>
+&lt;h3 id="try-both-forms-together">Try both forms together&lt;/h3>
+&lt;p>Use a new, unpublished practice design with no external actions. &lt;strong>Run&lt;/strong> can execute rules. Use the red &lt;strong>X&lt;/strong> to leave each preview without saving or submitting a record.&lt;/p>
+&lt;ol>
+&lt;li>
+&lt;p>Select &lt;strong>Run&lt;/strong> with the separate stages above. Type &lt;code>P-104&lt;/code> on &lt;strong>Request&lt;/strong>. &lt;strong>Review&lt;/strong> should be disabled. Exit the preview.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>&lt;strong>Form owner&lt;/strong>: The &lt;strong>default owner&lt;/strong> is the person or group that the form is assigned to, this means they can &lt;strong>edit the &lt;u>current&lt;/u> form(s) in a process instance&lt;/strong>. Default owners are typically set when a form is created, see section 1 of &lt;a href="#new-form-creation">New form creation&lt;/a> below. By default, &lt;strong>only this person or group can edit the &lt;u>current&lt;/u> form&lt;/strong> in a process instance. All other users can only view forms in read mode. The default owner however can reassign forms to other individuals and/or groups. Form ownership can also be assigned dynamically using the &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> rule.&lt;/p>
+&lt;p>Select &lt;strong>Review&lt;/strong> and its pencil. Change just &lt;strong>Activate with&lt;/strong> to &lt;strong>Request&lt;/strong>. Keep &lt;strong>Only this form&lt;/strong> on both forms. Select &lt;strong>OK&lt;/strong>, then save the design.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-scope.jpg" alt="Review activates with Request while Submit mode stays on Only this form">&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Select &lt;strong>Run&lt;/strong> again. Enter &lt;code>P-104&lt;/code> on &lt;strong>Request&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-request.jpg" alt="Request is selected and Asset code contains P-104">&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Select &lt;strong>Review&lt;/strong> and type &lt;code>Check the tag on site.&lt;/code> Switch back to &lt;strong>Request&lt;/strong>. You should still see &lt;code>P-104&lt;/code> in this preview.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-notes.jpg" alt="Review is selected and its notes field contains Check the tag on site">&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;p>These three considerations are established when the form is created, as seen in the dialog box below, and these parameters can be updated at any time by editing the form design. These properties can also change &lt;strong>dynamically&lt;/strong> as a result of &lt;strong>implementing rules&lt;/strong>, for example the &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a> rule can change the workflow in a process.&lt;/p>
-&lt;h3 id="new-form-creation">New form creation&lt;/h3>
-&lt;p>As mentioned above there are certain considerations to keep in mind when working with forms. The image below shows a &lt;strong>New form&lt;/strong> dialog box that is created when the &lt;strong>Add form&lt;/strong> button is clicked in Kianda Designer. At any time if you click on a form and then the &lt;strong>Edit/pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit/pen button"> an &lt;strong>Edit form&lt;/strong> dialog box appears which has the same parameters as the one shown in the image below.&lt;/p>
-&lt;p>&lt;em>&lt;strong>New form dialog box&lt;/strong>&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/03/newformsegments-1.gif" alt="img">&lt;/p>
-&lt;h5 id="new-form-considerations">New form considerations&lt;/h5>
-&lt;ol>
-&lt;li>The &lt;strong>Default owner(s)&lt;/strong> field is where you can set individuals and groups as the default &lt;strong>form owners&lt;/strong> who can edit the form.&lt;/li>
-&lt;li>&lt;strong>Activate with&lt;/strong> means that the form can be activated with other forms within the process, so they can be edited at the same time. This means several forms become the &lt;strong>current form&lt;/strong> in a form group.&lt;/li>
-&lt;li>&lt;strong>Submit mode&lt;/strong> means that when a process instance is running you can choose &lt;strong>only this form&lt;/strong> to be submitted, or you can choose &lt;strong>all forms in edit mode&lt;/strong> meaning that several forms could have their details submitted or saved.&lt;/li>
-&lt;li>&lt;strong>Enable quick actions&lt;/strong> allows you to &lt;strong>statically&lt;/strong> enable a) reassignment, b) edit, and c) custom actions on any form. For a) and b) you can choose individuals and/or groups who can reassign or edit forms. In the case of b) edit there are options to &lt;strong>hide form footer buttons&lt;/strong> when editing, and to &lt;strong>trigger rules on save&lt;/strong> against a set field when saving edits. For c) custom actions, you can set your own custom action and create an action label against a particular form field. This means that the user(s) assigning the custom action will see the labelled action designated for them. As a designer you can choose the &lt;strong>action display mode&lt;/strong> as read-only, edit or both, so you can decide what type of access the user(s) will have.&lt;/li>
-&lt;/ol>
+&lt;p>Both forms are available before either is submitted. Switching tabs shows that the values stayed on screen during the session. It does not prove a record was saved. Exit with &lt;strong>X&lt;/strong>. To return to separate stages, clear &lt;strong>Activate with&lt;/strong> on &lt;strong>Review&lt;/strong>, save the design and start a fresh preview.&lt;/p>
 &lt;h2 id="related-rules">Related rules&lt;/h2>
-&lt;p>The following are rules that are directly associated with working with forms and form state.&lt;/p>
-&lt;ol>
-&lt;li>&lt;strong>Go to form&lt;/strong>: This rule enables the designer to provide a way for users navigate to any form within the process.&lt;/li>
-&lt;li>&lt;strong>Assign form&lt;/strong>: This rule allows designers to dynamically change the default form owners of forms from user picker fields or other means.&lt;/li>
-&lt;li>&lt;strong>Submit form&lt;/strong>: This rule marks the form as complete or submited and allows the process to progress the workflow to the next available form.&lt;/li>
-&lt;li>&lt;strong>Field display mode&lt;/strong>: This rule forces the form display mode to be editable or read only even when the current user is not a form owner.&lt;/li>
-&lt;/ol></description></item><item><title>Platform: Components</title><link>https://docs.kianda.com/platform/designer/component/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/component/</guid><description>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you want to do&lt;/th>
+&lt;th>Rule to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Show another tab or return work to an earlier stage&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a>. Check &lt;strong>Set as current form&lt;/strong> before changing the workflow.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the owner of a form&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a>. Check whether to keep the existing owners.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Make a value read-only during a task&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/field-display-mode/">Field display mode&lt;/a>. Choose the field or the whole form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Store a draft and keep the same stage&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a>. Inspect the other rules on the button too.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Complete a stage&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/form-actions/submit-form/">Submit form&lt;/a>. With automatic status, a group uses the title of its first form.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>To check a handover, select the &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Submit button&lt;/a> and inspect its existing rules. Validation runs first. If it passes, the usual sequence is &lt;strong>Submit form&lt;/strong> → &lt;strong>Save form&lt;/strong> → &lt;strong>Close form&lt;/strong>. Check any assignment rules and conditions before adding another copy of a rule.&lt;/p></description></item><item><title>Platform: Components</title><link>https://docs.kianda.com/platform/designer/component/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/component/</guid><description>
 &lt;p>A process &lt;strong>component&lt;/strong> acts like a reusable part of a &lt;strong>process&lt;/strong> made up of &lt;strong>various&lt;/strong> control &lt;strong>fields and rules&lt;/strong>. You can &lt;strong>reuse&lt;/strong> the component in your process designs to save you time and effort when creating each field and rule combination from the beginning. Within the component you can add all preconfigured control types and rules to match your needs, as well as customised field and rules found under &lt;strong>Custom&lt;/strong>.&lt;/p>
 &lt;p>Creating a component will &lt;strong>significantly&lt;/strong> &lt;strong>speed up&lt;/strong> your process &lt;strong>creation time&lt;/strong> if some of your processes demand the &lt;strong>same fields and logic&lt;/strong>. For example if a lot of your processes have sections in common, for example a &lt;strong>Personal Details&lt;/strong> section where a user needs to fill in their &lt;strong>first&lt;/strong> and &lt;strong>last&lt;/strong> &lt;strong>name&lt;/strong>, &lt;strong>email&lt;/strong>, &lt;strong>job role&lt;/strong>, and &lt;strong>phone&lt;/strong> &lt;strong>number&lt;/strong>. To save process creation time, you can create a component with those exact fields and rules you need and then use the component in various process designs.&lt;/p>
 &lt;p>The component you create can be updated at any time. Once you publish your component it can be used in any process of your choice and any processes that already use your component will be automatically updated.&lt;/p>

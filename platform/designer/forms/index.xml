@@ -1,125 +1,229 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Forms</title><link>https://docs.kianda.com/platform/designer/forms/</link><description>Recent content in Forms on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/designer/forms/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Form owners</title><link>https://docs.kianda.com/platform/designer/forms/owners/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/forms/owners/</guid><description>
-&lt;p>When creating forms, it is important to consider &lt;strong>form access&lt;/strong> during the design phase, that is who can access and edit forms &lt;strong>in a process instance&lt;/strong>. For example if an employee submits a performance review form, a line manager may wish to access that submitted process instance/record and edit the form, adding in comments and performance grades.&lt;/p>
-&lt;p>There are two key principles to keep in mind in terms of &lt;strong>form access&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Forms are &lt;strong>assignable&lt;/strong> - this means that forms can be assigned to individuals and/or groups, and then only they can &lt;strong>edit&lt;/strong> the form, when it is the current form, in a process instance. The &amp;lsquo;assignee&amp;rsquo; can be a combination of users and groups. There are various ways a form can be assigned to a user:&lt;/p>
-&lt;p>​ a) Using &lt;strong>Rules&lt;/strong>, in particular the Workflow rule &lt;strong>Assign form&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> for details&lt;/p>
-&lt;p>​ b) Using &lt;strong>Quick actions&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-quick-action/">Form Quick action&lt;/a> for details&lt;/p>
-&lt;p>​ c) Creating &lt;strong>form owners&lt;/strong> when creating or updating a process design, see &lt;a href="#creating-form-owners">Creating form owners&lt;/a> for details&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Only form owners&lt;/strong> can edit a given form when it is a &lt;strong>current form&lt;/strong> in a process flow by &lt;strong>default&lt;/strong>. Any other user with access to view the form will see it in read-only mode.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>So what is &lt;strong>form owner&lt;/strong>? A form owner is assigned when a form is created in Kianda &lt;strong>Designer&lt;/strong>. Form owners can also be added to a form design at a later stage by editing the form. Only the form owner will be able to &lt;strong>edit current forms&lt;/strong> in &lt;strong>process instances&lt;/strong> (records), see below.&lt;/p>
+&lt;p>A &lt;strong>form owner&lt;/strong> is someone assigned to complete a form on a particular record. You can assign that responsibility to an individual or a group. The person who builds the form in Designer and the person who completes it can be different people.&lt;/p>
+&lt;p>Choose &lt;strong>default owners&lt;/strong> in the design when the same person or team normally handles a stage. The &lt;strong>assignment&lt;/strong> on an individual record tells you who has that work now. A rule or an authorised reassignment can change it for that record.&lt;/p>
+&lt;p>Ownership is only part of the decision about editing. The owner needs access to the record, and their form normally needs to be active and unfinished. A person can own a later stage before it is their turn to work.&lt;/p>
+&lt;p>Check access, responsibility and editing separately when planning the work.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Question&lt;/th>
+&lt;th>Where to look&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Can this person open the record?&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/designer/#security">Process security&lt;/a> and any &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">record security rules&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Whose turn is it?&lt;/td>
+&lt;td>Check which form is current, any forms &lt;a href="https://docs.kianda.com/platform/designer/forms/#try-both-forms-together">activated with it&lt;/a> and the owners on that record.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Can this person change a particular value?&lt;/td>
+&lt;td>Check &lt;a href="https://docs.kianda.com/platform/designer/forms/display-mode/">display mode&lt;/a>, field settings and any permitted edit action.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="changing-form-access">Changing form access&lt;/h2>
-&lt;p>The &lt;strong>default owner&lt;/strong> is the person or group that the form is assigned to using the &lt;strong>default owner field&lt;/strong> in the &lt;strong>new form&lt;/strong> dialog box as shown above. By default, only this person or group &lt;strong>can edit the current form&lt;/strong> in a process instance. All other users can only view forms in read mode. The next section details how to &lt;a href="#changing-default-owners">Change default owners&lt;/a>.&lt;/p>
-&lt;p>It is also possible to allow other users to have edit access to forms using the &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign rule&lt;/a> and &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-quick-action/">Quick actions&lt;/a>.&lt;/p>
+&lt;h3 id="creating-form-owners">Creating form owners&lt;/h3>
+&lt;ol>
+&lt;li>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Add form&lt;/strong> and give the form a title. For an existing form, select its tab and open the pencil &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form">.&lt;/li>
+&lt;li>Inspect any names already in &lt;strong>Default owner(s)&lt;/strong>. Use the selector to choose &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> or &lt;strong>Partners&lt;/strong> as appropriate for your workspace. Search for the intended owner and select the result. Check the names that remain in the box.&lt;/li>
+&lt;li>Check &lt;strong>Activate with&lt;/strong>. Leave it blank for a separate stage. Select &lt;strong>OK&lt;/strong> and save the draft.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Example — assign a team review.&lt;/strong> The requester owns &lt;strong>Request&lt;/strong> and the procurement team owns &lt;strong>Review&lt;/strong>. On &lt;strong>Review&lt;/strong>, choose &lt;strong>Groups&lt;/strong> and an existing group such as &lt;strong>Procurement approver&lt;/strong>. For the &lt;a href="https://docs.kianda.com/platform/designer/forms/#new-form-creation">single-user practice exercise&lt;/a>, keep your test account instead.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-owners.jpg" alt="Default owners with the example Procurement approver group selected and Users, Groups and Partners available">&lt;/p>
+&lt;p>In a new request, the person starting the record normally works on the first form. The right to start a request does not give that person edit rights on every other request. Check the reviewer&amp;rsquo;s access separately, especially when a partner is involved.&lt;/p>
 &lt;h3 id="changing-default-owners">Changing default owners&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>Using your &lt;strong>Administration&lt;/strong> or &lt;strong>Design business process&lt;/strong> role, go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> &amp;gt; select a process &amp;gt; select a form in the process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the form so the &lt;strong>Edit/Pen&lt;/strong> button appears in the form name.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/select-form-to-edit.jpg" alt="Select form to edit">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then click on the &lt;strong>Edit/Pen&lt;/strong> button itself to edit the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>An &lt;strong>Edit form&lt;/strong> dialog box opens which has the same layout as the &lt;strong>New form&lt;/strong> dialog box seen in &lt;a href="#creating-form-owners">Creating form owners&lt;/a> above.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-form-dialog-box.jpg" alt="Edit form dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Here you can change the default owner choosing from &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> as before.&lt;/p>
-&lt;/li>
-&lt;/ol></description></item><item><title>Platform: Form display modes</title><link>https://docs.kianda.com/platform/designer/forms/display-mode/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/forms/display-mode/</guid><description>
-&lt;p>Remember there are three principles to consider when working with forms:&lt;/p>
+&lt;p>Select the form and open &lt;strong>Edit form&lt;/strong>. Under &lt;strong>Default owner(s)&lt;/strong>, remove a name with its &lt;strong>×&lt;/strong> if it should no longer be a default, then select the replacement. Confirm the full list, select &lt;strong>OK&lt;/strong> and save the design. Check a new test case using the intended design version.&lt;/p>
+&lt;p>For work already in progress, open the individual record and check its current assignee. Use reassignment if that request needs to change hands.&lt;/p>
+&lt;h3 id="choose-how-to-hand-over-work">Choose how to hand over work&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Situation&lt;/th>
+&lt;th>What to use&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The same team handles every new case&lt;/td>
+&lt;td>Set that group in &lt;strong>Default owner(s)&lt;/strong> on the relevant form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The owner depends on a value entered earlier&lt;/td>
+&lt;td>Add &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to the handover. Under &lt;strong>Select form&lt;/strong>, choose the form to assign. Under &lt;strong>Assign to&lt;/strong>, choose the source of the new owner.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>One owner is away and a colleague must take this case&lt;/td>
+&lt;td>Use &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/#enable-reassignment">Re-assign&lt;/a> on that record if the action is enabled for you.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A supervisor needs to correct a value&lt;/td>
+&lt;td>Consider a limited &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/#enable-edit">Edit action&lt;/a>. Decide separately who should continue the review.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>In &lt;strong>Assign form&lt;/strong>, check &lt;strong>Existing user(s)&lt;/strong>. &lt;strong>Append&lt;/strong> keeps the existing owners and adds the selected ones. &lt;strong>Override&lt;/strong> replaces the existing owners. For example, if Finance alone should handle a high-value request, appending Finance would leave Procurement assigned too. Check for later rules that replace your choice.&lt;/p>
+&lt;h3 id="check-the-handover">Check the handover&lt;/h3>
+&lt;p>Use a non-production test record at the review stage and authorised test accounts. Compare the same record as the reviewer, the requester and someone outside both groups.&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>Display mode&lt;/strong>: &lt;strong>Form users&lt;/strong> can either use forms in &lt;strong>edit&lt;/strong> mode or &lt;strong>read&lt;/strong> mode. Edit mode means that users can submit information, while read mode means that users can only view forms. The latter may be useful for example for certain staff to review feedback in a form, but not be able to edit/update it.&lt;/li>
-&lt;li>&lt;strong>Form owner&lt;/strong>: The &lt;strong>default owner&lt;/strong> is the person or group that the form is assigned to &lt;strong>when the the form is created&lt;/strong>. By default, only this person or group &lt;strong>can edit the current form&lt;/strong>. All other users can only view forms in read mode. The default owner however can reassign forms to other individuals and/or groups.&lt;/li>
-&lt;li>&lt;strong>Current form&lt;/strong>: Typically there are several forms in a process, and only the form that has the status ‘&lt;strong>current form’&lt;/strong> is &lt;strong>editable&lt;/strong>. However, in a complex multi-step process, other forms can be configured to &lt;strong>activate with&lt;/strong> the current form, meaning they can also become editable at the same time, creating a form group.&lt;/li>
+&lt;li>The intended reviewer should be able to open the record and enter &lt;strong>Review notes&lt;/strong>.&lt;/li>
+&lt;li>A requester with viewing access should be able to read their submitted details. Check that they cannot edit the review unless you intended to give them that ability.&lt;/li>
+&lt;li>For the outside account, compare both the dashboard and the direct record link with the chosen security mode. Some modes allow viewing.&lt;/li>
 &lt;/ul>
-&lt;p>These three considerations are established when the form is created, as seen in the dialog box below.&lt;/p>
-&lt;p>&lt;em>&lt;strong>New form dialog box&lt;/strong>&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/newformsegments-1.gif" alt="New form dialog box">&lt;/p>
-&lt;p>These properties can also change &lt;strong>dynamically&lt;/strong> as a result of &lt;strong>rules being applied&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p>
+&lt;p>If the wrong person still owns the review, check which assignment conditions ran, the selected form and &lt;strong>Append&lt;/strong> versus &lt;strong>Override&lt;/strong>. If the right person owns it but cannot type, check activation and display mode before changing the owners again.&lt;/p></description></item><item><title>Platform: Form display modes</title><link>https://docs.kianda.com/platform/designer/forms/display-mode/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/forms/display-mode/</guid><description>
+&lt;p>A form&amp;rsquo;s &lt;strong>display mode&lt;/strong> determines what a person can do with the information on screen. In &lt;strong>Read mode&lt;/strong>, they can see the values but cannot change them. In &lt;strong>Edit mode&lt;/strong>, they can change enabled fields. A form in edit mode can still contain individual read-only fields.&lt;/p>
+&lt;p>Kianda normally determines the mode from the stage the record has reached and who owns the form. A rule can change the mode temporarily. This lets you keep an earlier answer visible while someone completes their own part of the work.&lt;/p>
+&lt;p>&lt;strong>Example.&lt;/strong> A reviewer may need to read the asset code on a submitted &lt;strong>Request&lt;/strong> and enter notes on &lt;strong>Review&lt;/strong>. Both forms belong to the same record, but the reviewer needs to edit only one of them.&lt;/p>
+&lt;h2 id="find-the-reason-a-form-is-read-only">Find the reason a form is read-only&lt;/h2>
+&lt;p>First check whether the person can open the record, select the tab and see the field. A disabled tab, a form open in read mode and a single locked field have different causes.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What the user sees&lt;/th>
+&lt;th>What to check first&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The record will not open&lt;/td>
+&lt;td>Check &lt;a href="https://docs.kianda.com/platform/designer/#security">record access&lt;/a>. A display rule cannot give someone access to a record they cannot open.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A later form has a disabled tab&lt;/td>
+&lt;td>Check which form is current and whether the later form should activate with it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The form opens and the values are readable, but the user cannot type&lt;/td>
+&lt;td>Check whether the form has been submitted, who owns it on this record and whether a rule requested &lt;strong>Read mode&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>One field is locked while the others work&lt;/td>
+&lt;td>Select the field in Designer. Check &lt;strong>Enabled&lt;/strong>, any parent panel and rules targeting the field.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A menu command is missing&lt;/td>
+&lt;td>Check the users allowed to run the &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/">quick action&lt;/a> and the modes in which it appears.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="setting-display-modes-statically">Setting display modes statically&lt;/h3>
-&lt;p>Remember forms in process instances are either in &lt;strong>edit mode&lt;/strong> meaning they can be edited/changed or &lt;strong>read mode&lt;/strong> where the details are visible to form users but cannot be changed. The actions below refer to making forms &lt;strong>editable&lt;/strong> so if the actions below are not used, then the forms are in &lt;strong>read mode&lt;/strong>. The actions below refer to static or fixed use, set when the form is first created or updated at a later time.&lt;/p>
+&lt;p>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, select the form in Designer and choose its pencil. Check &lt;strong>Default owner(s)&lt;/strong> and &lt;strong>Activate with&lt;/strong>. These determine who normally has the work and when the form becomes active. To prevent input in one field, select that control and check &lt;strong>Enabled&lt;/strong>. Use record security for access restrictions.&lt;/p>
+&lt;p>&lt;strong>Example — compare two activation settings.&lt;/strong>&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Forms in process instances will be &lt;strong>editable&lt;/strong> for &lt;strong>Default owner(s)&lt;/strong>, that is the &lt;strong>form owners&lt;/strong> defined when the form is created, or a form is edited. Form owners are defined in the &lt;strong>New form/Edit form&lt;/strong> dialog box, shown in part 1 of the image above. When a process instance runs, the form owner can then edit the form in that instance.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>By default the &lt;strong>first form&lt;/strong> in a process becomes the &lt;strong>current form&lt;/strong>, so only this form will be &lt;strong>editable&lt;/strong>. However if several forms are &lt;strong>activated with&lt;/strong> the current form when the form is created or edited in the &lt;strong>New form/Edit form&lt;/strong> dialog box shown above, then &lt;strong>all forms in that group&lt;/strong> will be editable by the form owner in a process instance.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>By default the &lt;strong>Submit mode&lt;/strong> for forms is &lt;strong>Only this form&lt;/strong> meaning that when a process instance is running you can choose &lt;u>only&lt;/u> that particular form can have details submitted or saved. Alternatively you can choose &lt;strong>all forms in edit mode&lt;/strong>, meaning that several forms can have their details submitted or saved. For example if several forms are activated together and all are in &lt;strong>edit mode&lt;/strong> then the details of all these forms can be submitted together in the database.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Forms can be statically set to allow &lt;strong>Quick actions&lt;/strong> including allowing &lt;strong>editing&lt;/strong>. When a form is created or edited using the &lt;strong>New form/Edit form&lt;/strong> dialog box, clicking on &lt;strong>Enable quick actions&lt;/strong> allows you to &lt;strong>statically&lt;/strong> enable:&lt;/p>
-&lt;p>a) &lt;strong>reassignment&lt;/strong> of forms&lt;/p>
-&lt;p>b) &lt;strong>editing&lt;/strong> of forms&lt;/p>
-&lt;p>c) &lt;strong>custom actions&lt;/strong> on any form&lt;/p>
-&lt;p>For a) and b) you can choose individuals and/or groups who can reassign or edit forms. In the case of b) edit there are options to &lt;strong>hide form footer buttons&lt;/strong> when editing, and to &lt;strong>trigger rules on save&lt;/strong> against a set field when saving edits.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/enable-edit-action.jpg" alt="Enable edit action">&lt;/p>
-&lt;p>For c) custom actions, you can set your own custom action and create an action label against a particular form field. This means that the user(s) assigning the custom action will see the labelled action designated for them. As a designer you can choose the &lt;strong>action display mode&lt;/strong> as read-only, edit or both, so you can decide what type of access the user(s) will have.&lt;/p>
-&lt;/li>
+&lt;li>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>, open the &lt;a href="https://docs.kianda.com/platform/designer/forms/#new-form-creation">two-form practice process&lt;/a>. Select &lt;strong>Review&lt;/strong> and its pencil.&lt;/li>
+&lt;li>Check &lt;strong>Default owner(s)&lt;/strong>. Use the same test account on &lt;strong>Request&lt;/strong> and &lt;strong>Review&lt;/strong> so you can test activation on its own.&lt;/li>
+&lt;li>Leave &lt;strong>Activate with&lt;/strong> blank for a separate review. Choose &lt;strong>Request&lt;/strong> if the two forms should be available together. Select &lt;strong>OK&lt;/strong> and save the draft.&lt;/li>
+&lt;li>In a practice design with no external actions, &lt;a href="https://docs.kianda.com/platform/designer/forms/#try-both-forms-together">test both settings&lt;/a>. Avoid the form&amp;rsquo;s &lt;strong>Save&lt;/strong> and &lt;strong>Submit&lt;/strong> buttons. With both forms active, check that you can enter &lt;strong>Review notes&lt;/strong> before submitting &lt;strong>Request&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-phone.jpg" alt="Mobile preview of an editable Review notes field with Request and Review in the bottom navigation">&lt;/p>
+&lt;p>The phone preview shows the grouped example with &lt;strong>Review&lt;/strong> selected. If you expect a footer and it is missing, check &lt;strong>Settings&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/designer/#tabs">Tabs&lt;/a> &amp;gt; &lt;strong>Enable mobile navigation&lt;/strong>.&lt;/p>
 &lt;h3 id="changing-form-display-dynamically-with-rules">Changing form display dynamically with rules&lt;/h3>
-&lt;p>If you use the &lt;strong>Form action&lt;/strong> rule called &lt;strong>Field display mode&lt;/strong>, you can change how a field or form displays &lt;strong>dynamically&lt;/strong>. For example you have a condition set that the display will change based on the condition being present or not.&lt;/p>
-&lt;p>When you add this rule, under &lt;strong>Action&lt;/strong> you can choose a field or form and choose from &lt;strong>Edit mode&lt;/strong> or &lt;strong>Read mode&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/field-display-rule.jpg" alt="Field display rule">&lt;/p>
-&lt;p>For more information on this rule go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/field-display-mode/">Field Display mode rule&lt;/a>.&lt;/p>
-&lt;p>Other rules can be used in other ways to change process workflow and therefore how forms behave. For example using the &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form rule&lt;/a> you can assign a form to a particular user, making them the form owner, and therefore giving them edit access to the form.&lt;/p>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/field-display-mode/">Field display mode&lt;/a> for a temporary change during a task. Under &lt;strong>Field or form&lt;/strong>, choose the narrowest target that covers the values you need to protect from accidental edits. Set &lt;strong>Read mode&lt;/strong> to keep those values visible. Provide a way to restore &lt;strong>Edit mode&lt;/strong> if a correction is allowed. A display rule leaves the assignment unchanged.&lt;/p>
+&lt;p>&lt;strong>Worked example — check an asset code before handover.&lt;/strong>&lt;/p>
+&lt;ol>
+&lt;li>In the practice draft, add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> to &lt;strong>Request&lt;/strong> called &lt;code>Check code&lt;/code>. Start with a button that has no other rules.&lt;/li>
+&lt;li>Select the button. Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong> &amp;gt; &lt;strong>Field display mode&lt;/strong>. Give the rule the title &lt;code>Lock asset code&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Action&lt;/strong>, set &lt;strong>Field or form&lt;/strong> to &lt;strong>Asset code&lt;/strong> and select &lt;strong>Read mode&lt;/strong>. Select &lt;strong>OK&lt;/strong>. Selecting &lt;strong>Request&lt;/strong> would apply the change across the form.&lt;/li>
+&lt;li>Add a second button called &lt;code>Correct code&lt;/code>. Give it a &lt;strong>Field display mode&lt;/strong> rule for the same field, this time with &lt;strong>Edit mode&lt;/strong>. Keep the buttons outside any area you plan to lock.&lt;/li>
+&lt;li>Save the design. In a fresh preview, enter &lt;code>P-104&lt;/code>, choose &lt;strong>Check code&lt;/strong> and try to change the value. You should see the code but be unable to change it. Choose &lt;strong>Correct code&lt;/strong> and check that you can type again. Exit with the red &lt;strong>X&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/field-display-rule.jpg" alt="Field display mode rule showing the Field or form selector and Edit mode and Read mode choices">&lt;/p>
+&lt;p>If you add &lt;strong>Edit conditions&lt;/strong>, test both outcomes. A rule that stops matching can leave the earlier display change in place. Provide an explicit way to switch back and check the order in the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Rule debugger&lt;/a>.&lt;/p>
+&lt;p>To show another form, use &lt;a href="https://docs.kianda.com/platform/rules/workflow/go-to-form/">Go to form&lt;/a>. Choose &lt;strong>No&lt;/strong> for &lt;strong>Set as current form&lt;/strong> to keep the current stage, or &lt;strong>Yes&lt;/strong> to change it. &lt;strong>Auto&lt;/strong> uses form state and ownership to determine the mode.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about form ownership go to &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-owners/">Form owner&lt;/a>.
-To read more about quick actions, go to &lt;a href="https://docs.kianda.com/platform/application-designer/forms/form-quick-action/">Form quick actions menu&lt;/a>.&lt;/p></description></item><item><title>Platform: Form quick actions</title><link>https://docs.kianda.com/platform/designer/forms/quick-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/forms/quick-actions/</guid><description>
-&lt;p>The &lt;strong>Form quick action&lt;/strong> menu will appear to designated users as a quick action menu option in the top right-hand corner of a form.&lt;/p>
-&lt;p>Depending on what type of quick actions are enabled and if you are assigned quick actions as a form user,, then you will see options when you click on the &lt;strong>quick action&lt;/strong> button &lt;img src="https://docs.kianda.com/images/quick-action-button.jpg" alt="Quick action menu">, for example to reassign a form to someone else, or to perform a custom action like signing off on a purchase order.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/quick-action-view.jpg" alt="Quick action menu">&lt;/p>
+&lt;p>For a handover, check &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">Form owners&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a>. For a controlled correction by a designated user, see &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/#enable-edit">Enable edit&lt;/a>.&lt;/p></description></item><item><title>Platform: Form quick actions</title><link>https://docs.kianda.com/platform/designer/forms/quick-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/forms/quick-actions/</guid><description>
+&lt;p>&lt;strong>Form quick actions&lt;/strong> give selected people a shortcut to a task on the record they have open. They appear in the three-dot menu at the top right of a running form. You choose which commands to offer on each form and who can use each one.&lt;/p>
+&lt;p>Use &lt;strong>Re-assign&lt;/strong> when someone needs to hand a case to a colleague, &lt;strong>Edit&lt;/strong> when an authorised person needs to correct an answer, or a &lt;strong>custom action&lt;/strong> to put an existing button&amp;rsquo;s behaviour in the menu. If every case needs the same handover, a workflow rule can handle it automatically.&lt;/p>
+&lt;p>&lt;strong>Example.&lt;/strong> On a long &lt;strong>Request&lt;/strong> form, a &lt;strong>Close request&lt;/strong> shortcut lets the user run the &lt;strong>Close&lt;/strong> button&amp;rsquo;s rules without scrolling to the bottom.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-menu.jpg" alt="The open three-dot menu on Request offers Close request">&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To enable quick actions, click on a process with Kianda Designer and then a form of choice so that the &lt;strong>Edit&lt;/strong> (Pen) icon is visible.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit pen icon"> to edit a form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit form&lt;/strong> dialog box, check the checkbox beside &lt;strong>Enable quick actions&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you select &lt;strong>Enable quick actions&lt;/strong> then you have three options to select:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Enable re-assign&lt;/strong> - allows a form in a process instance to be reassigned to a by a designated person/group&lt;/li>
-&lt;li>&lt;strong>Enable edit&lt;/strong> - allows a form in a process instance to be edited by a designated person/group&lt;/li>
-&lt;li>&lt;strong>Enable custom action&lt;/strong> - allows a form in a process instance to have customised actions associated with it, and these actions are assigned to a designated person/group&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/setting-quick-actions.jpg" alt="Quick action menu">&lt;/p>
-&lt;p>Check the checkbox beside the desired action as necessary. Each option is further explored below.&lt;/p>
-&lt;/li>
+&lt;li>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>. Select the form, for example &lt;strong>Request&lt;/strong>, then select its pencil &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit form">.&lt;/li>
+&lt;li>In &lt;strong>Edit form&lt;/strong>, select &lt;strong>Enable quick actions&lt;/strong>. Choose the action you need. The picture shows all three settings so you can locate their individual &lt;strong>…&lt;/strong> buttons.&lt;/li>
+&lt;li>Select &lt;strong>…&lt;/strong> beside the chosen action. Configure who can run it and what it does. Select &lt;strong>OK&lt;/strong> in the action settings, then &lt;strong>OK&lt;/strong> in &lt;strong>Edit form&lt;/strong>. Save the design.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-quick.jpg" alt="Enable quick actions with separate settings buttons for re-assign, edit and custom action">&lt;/p>
+&lt;p>&lt;strong>Choose who can run each command.&lt;/strong> The action&amp;rsquo;s users box says &lt;strong>Leave blank for admins only&lt;/strong>. To include other people, select the intended &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> or &lt;strong>Partners&lt;/strong>. Check &lt;strong>Allow form owners&lt;/strong> separately. Leave it clear if ownership alone should not enable the action. The user also needs &lt;a href="https://docs.kianda.com/platform/designer/#security">access to the record&lt;/a>.&lt;/p>
 &lt;h3 id="enable-reassignment">Enable reassignment&lt;/h3>
-&lt;p>When you check a checkbox for example &lt;strong>Enable re-assign&lt;/strong> then you can click on the &lt;strong>Ellipsis&lt;/strong> button &lt;img src="https://docs.kianda.com/images/ellipsis-frame" alt="Ellipsis button">then you can select &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> and &lt;strong>Partners&lt;/strong> who can be chosen to reassign the form to. There is also a checkbox to allow &lt;strong>form owners&lt;/strong> to reassign forms to other users.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/reassign-action-settings.jpg" alt="Re-assign action settings">&lt;/p>
-&lt;h3 id="enable-edit">Enable edit&lt;/h3>
-&lt;p>This opens the &lt;strong>Action settings&lt;/strong> dialog box, such as the &lt;strong>Edit action settings&lt;/strong> box shown in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-action-settings.jpg" alt="Edit action settings">&lt;/p>
+&lt;p>Use &lt;strong>Enable re-assign&lt;/strong> when an authorised person needs to hand a particular request to someone else.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Choose from the options in the &lt;strong>action settings&lt;/strong> dialog box:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Edit action users&lt;/strong> - select the &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> or &lt;strong>Partners&lt;/strong> who will use the action&lt;/li>
-&lt;li>&lt;strong>Allow form owners&lt;/strong> - allows form owners to use the action&lt;/li>
-&lt;li>&lt;strong>When editing auto hide form footer buttons&lt;/strong> - hides form footer buttons when users are editing forms in a process instance&lt;/li>
-&lt;li>&lt;strong>Trigger rules on save&lt;/strong> - allows rules to be triggered when a form is saved/submitted. In this case, select the button name used as the trigger in the &lt;strong>Save action field&lt;/strong>&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete or &lt;strong>Close&lt;/strong> to exit the dialog box.&lt;/p>
-&lt;/li>
+&lt;li>On the form you want to hand over, select &lt;strong>Enable re-assign&lt;/strong> and its &lt;strong>…&lt;/strong> button.&lt;/li>
+&lt;li>In &lt;strong>Re-assign action users&lt;/strong>, choose who can perform the handover. For example, a review coordinator might be allowed to reassign work when someone is away.&lt;/li>
+&lt;li>Select &lt;strong>Allow form owners&lt;/strong> if the current owners may also hand over their work. Confirm both dialogs and save the design.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/trigger-rule-quick-action.jpg" alt="Trigger rule quick action">&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-reassign.jpg" alt="Re-assign action settings with a separate Allow form owners option">&lt;/p>
+&lt;p>The coordinator chooses the new assignee when using the action on the record. To route every request by value, use &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a>. To change the starting team, change the &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/#changing-default-owners">default owners&lt;/a>.&lt;/p>
+&lt;h3 id="enable-edit">Enable edit&lt;/h3>
+&lt;p>Use &lt;strong>Enable edit&lt;/strong> for a controlled correction. For example, a supervisor might need to fix an asset code while the request is under review.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>In &lt;strong>Edit action settings&lt;/strong>&lt;/th>
+&lt;th>What to decide&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Edit action users&lt;/strong>&lt;/td>
+&lt;td>Who may make a correction?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Allow form owners&lt;/strong>&lt;/td>
+&lt;td>Should owners have this shortcut too?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>When editing auto hide form footer buttons&lt;/strong>&lt;/td>
+&lt;td>Should the usual footer buttons disappear during the correction?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Trigger rules on save&lt;/strong>&lt;/td>
+&lt;td>Should saving the correction also run rules from an action field?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Save action field&lt;/strong>&lt;/td>
+&lt;td>When triggering rules, which field&amp;rsquo;s rules should run? Inspect that field in Designer first.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-edit.jpg" alt="Edit action settings with Trigger rules on save selected to reveal the empty Save action field">&lt;/p>
+&lt;p>If you only intend to correct a value, check for submission, reassignment, notifications or external updates on the selected field. A &lt;strong>Submit&lt;/strong> button can advance the process. Leave &lt;strong>Trigger rules on save&lt;/strong> clear unless the correction needs those rules. Confirm both dialogs and save the design.&lt;/p>
 &lt;h3 id="enable-custom-action">Enable custom action&lt;/h3>
-&lt;p>If you check &lt;strong>Enable custom action&lt;/strong> users who have been selected using the &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> and &lt;strong>Partners&lt;/strong> option, will be able to perform a customised action on a form, defined using the dialog box within this section.&lt;/p></description></item></channel></rss>
+&lt;p>A custom action runs the rules of the selected action field. Choose the audience in &lt;strong>Custom action users&lt;/strong> and decide whether to include form owners. Inspect the target&amp;rsquo;s rules and conditions before offering the shortcut.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Effect&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Action label&lt;/strong>&lt;/td>
+&lt;td>The command users see in the menu. Choose a verb that describes what will happen.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Target action field&lt;/strong>&lt;/td>
+&lt;td>The field whose action runs. Changing its rules can also change the shortcut&amp;rsquo;s behaviour.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Action display mode&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Read-only mode&lt;/strong> shows the command when viewing, &lt;strong>Edit mode&lt;/strong> when editing and &lt;strong>Both&lt;/strong> in either mode. The audience settings still apply.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Worked example — close a long form.&lt;/strong> Try a &lt;strong>Close request&lt;/strong> shortcut in the &lt;a href="https://docs.kianda.com/platform/designer/#add-new-forms">unpublished practice design&lt;/a>. Use an administrator test account for the example. Closing a form can discard unsaved entries.&lt;/p>
+&lt;ol>
+&lt;li>Select the &lt;strong>Close&lt;/strong> button on &lt;strong>Request&lt;/strong> in Designer. Expand &lt;strong>Rules&lt;/strong> and check that its only action is &lt;a href="https://docs.kianda.com/platform/rules/form-actions/close-form/">Close form&lt;/a>. Check the close rule for a redirect. If the button redirects, saves, submits or runs other actions, use a clean practice form instead.&lt;/li>
+&lt;li>Select &lt;strong>Request&lt;/strong> again, open &lt;strong>Edit form&lt;/strong> and choose &lt;strong>Enable quick actions&lt;/strong> &amp;gt; &lt;strong>Enable custom action&lt;/strong>. Select &lt;strong>…&lt;/strong> beside the custom action.&lt;/li>
+&lt;li>Leave &lt;strong>Custom action users&lt;/strong> blank and &lt;strong>Allow form owners&lt;/strong> clear for this administrator test.&lt;/li>
+&lt;li>Set &lt;strong>Action label&lt;/strong> to &lt;code>Close request&lt;/code>. Under &lt;strong>Target action field&lt;/strong>, choose the existing &lt;strong>Request&lt;/strong> &amp;gt; &lt;strong>Close&lt;/strong>. The label is what the user sees. The target supplies the behaviour.&lt;/li>
+&lt;li>Under &lt;strong>Action display mode&lt;/strong>, select &lt;strong>Both&lt;/strong>. Choose &lt;strong>Read-only mode&lt;/strong> or &lt;strong>Edit mode&lt;/strong> when the shortcut should appear in just one mode.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> twice and save the draft in Designer.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/designer-guide-custom.jpg" alt="Custom action settings with Close request as the label, Request then Close as the target and Both as the display mode">&lt;/p>
+&lt;p>&lt;strong>Check the result.&lt;/strong> After checking the design&amp;rsquo;s on-load rules, select &lt;strong>Run&lt;/strong> and leave the fields blank. On &lt;strong>Request&lt;/strong>, open the top-right &lt;strong>⋮&lt;/strong> and choose &lt;strong>Close request&lt;/strong>. The running form should close. Use the red &lt;strong>X&lt;/strong> on the preview toolbar to return to Designer.&lt;/p>
+&lt;p>If the command is missing, check the selected form, the action&amp;rsquo;s users, &lt;strong>Allow form owners&lt;/strong> and the current &lt;a href="https://docs.kianda.com/platform/designer/forms/display-mode/">display mode&lt;/a>. If the command is present but does the wrong thing, inspect the target field and its rules. Changing the label leaves those rules in place.&lt;/p></description></item></channel></rss>
