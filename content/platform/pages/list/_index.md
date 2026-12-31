@@ -4,312 +4,142 @@ typora-root-url: ..\..\..\..\static
 weight: 1
 ---
 
-A dashboard **List widget** displays the instances of the selected process in a dashboard. The List widget can also be used to connect with any other dashboard widgets to display filtered items.
+A **List** widget presents records in rows on a dashboard. In a process list, each row represents a process instance. Its columns can combine information Kianda records automatically, such as the ID and modification date, with values people enter on one or more forms. Select a record's ID to open that instance.
 
+Use a List when someone needs to identify a particular record, compare records or act on one of them. A [Tile](/platform/pages/tile/) is useful for a total and a [Chart](/platform/pages/chart/) for a pattern. A [Link](/platform/pages/link/) can start a new instance. Opening an existing row and starting a new instance have different results, even when both open the same form.
 
+## Decide what the list should show
+
+Make three decisions before adding columns.
+
+1. **Source.** Where are the records held? Choose a Kianda process, an available partner process or a connected data source.
+2. **Scope.** Which records belong here? An assignment queue, a list of records the reader created and a shared register can all use one process. A [condition](/platform/pages/conditions/) can narrow any of those views further.
+3. **Columns and actions.** What will help someone recognise the right row and decide what to do? Include an identifier and the few fields that distinguish similar records. Choose separately whether people can start work, view history, export data or delete records from the list.
+
+You need permission to edit the [page](/platform/pages/), access to the source and suitable records to check the result. Check process or source permissions for the intended audience. Restricting the displayed rows or hiding a button does not revoke access granted elsewhere.
 
 ## How to get started
 
-1. After creating a dashboard page, make sure you are in Edit mode, by clicking on the **Edit** button ![Edit button](/images/edit.png) at the top of the page, so the Widget menu with 7 widget types is available. Then click on the List widget ![List widget](/images/listwidget.png).
-
-2. The **Add widget** dialog box opens.
-
-   ![Add list widget](/images/dashboard-list-add.jpg)
-
-   Choose from the edit options:
-
-   - **Title** - the dashboard title, for example Training Requests
-
-   - **Layout columns** - control the size of the dashboard, choose from 1 to 12 columns in width. For example click half-way across the blue bar to create a panel that is 6 columns wide, or click on the right of the blue bar to create a column that is 12 columns wide.
-
-   - **Colour scheme** - choose from Navy, Green, Blue, Amber, Red or White Colours for your dashboard.
-
-   - **Show header** checkbox - tick this checkbox if you wish to show a header on your dashboard.
-
-   - **Visible to** - You can choose who will be able to see the **List widget**. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as a dashboard List widget, in this case).
-
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-   - **Layout container** - This option will only display if you have already created layout containers for your Dashboard page. Here, you can select which layout container you want your new **List widget** to be placed in.
-
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages#how-to-add-layout-containers-to-a-dashboard-page).
-     
-     In this example, we can select to place our new List widget into one of three layout containers - Top, Middle or Bottom:
-     
-     ![Dashboard Add widget dialog box select Layout container](/images/dashboard-select-layout-container.jpg)
-     
-   - **Device visibility** - choose from icons for deshtop, tablet, mobile, wifi and flightmode as to when the device can view the dashboards.
-
-     ![Device visibility](/images/devicevisibility.png)
-
-3. Click on the **OK** button when you are finished editing the dashboard to save your changes or click on **Close** to exit the dialog box without saving.
-
-4. You can then edit the widget to display certain fields from your form, that relates to the data you are interested in. Go to [Configure your widget](#configure-your-widget) to find out more.
-
-5. When you are finished making edits, click on the **Save** button ![Save button](/images/save.png) in the top menu to ensure your dashboard changes are saved and you see a pop-up message **Page saved successfully**.
-
-6. To make further changes later on, click on the **Edit** button ![Edit button](/images/edit.png) in the top menu and then click on the **Pen** button.
-
-   ![Pen button in a widget](/images/penbutton_frame.png) 
-
-7. To re-edit the title, colour scheme or other options in Step 2, click on the **Settings** button ![Settings button](/images/cog.png)and the **Edit widget** dialog box options, allowing you to make changes.
-
-7. To delete the widget at any stage, click on the **Bin** icon ![Bin button](/images/bin.png) beside the cog button, and then click on **Ok** to confirm that you want to delete the dashboard page or click on **Cancel** if you wish to cancel the deletion.
-
-   
-
+1. Open the dashboard and select **Edit current page** > **List**.
+2. Give the widget a **Title** that describes its scope. Choose the [layout, header, audience and device settings](/platform/pages/#how-to-add-widgets-to-a-dashboard-page). A full width of 12 columns gives a table room to display several fields.
+3. Select **OK** to open the List configuration. To return to it later, use **Update configuration** (pencil) on the List. The cog opens presentation settings.
 
 ## Configure your widget
 
-1. Click on the **Update configuration** or **Pen** button in a list widget you have created.
-
-   ![Chart widget edit](/images/penbutton.png)
-
-2. A dialog box opens with filter options in the left-hand pane, a **Conditions** button ![Conditions](/images/conditions.png)in the middle of the box, and list view fields in the right-hand pane. Go to [Conditions](/platform/pages/conditions/) to read more about conditions you can apply to dashboard widgets and go to [List view fields](#list-view-fields) to read more about how to apply fields to your list view.
-
-   ![Editing options](/images/listconfig.png)
-
-3. The first option to choose is where the data should originate from using the **Data from** radio buttons. Choose from a) Process b) Partner process c) Data source. Depending on which option you choose go to the relevant area to read more on [Choosing data from a Process](#choosing-data-from-a-process), [Choosing data from a Partner process](#choosing-data-from-a-partner-process) and [Choosing data from a Data source](#choosing-data-from-a-data-source).
-
-4. Once a data source is chosen, then there are a number of other options available, see [Filter options](#filter-options).
-
-4. When you are finished choosing options, click on the **OK** button to save your changes or click on **Close** to exit the dialog box without saving.
-
-   
+Choose **Data from** first. The source determines which fields and options appear. Configure the record selection on the left and **List view fields** on the right. When changing a source, recheck every column, condition, sort field and incoming filter connection against the new source.
 
 ### Choosing data from a Process
 
-If you choose data from a Process, then the options below become available.
+Select **Process** and choose a **Business process**. Under **Show processes**, decide how the signed-in person relates to the records.
 
-![Choosing data from a Process](/images/processdata2.png)
+| Selection | Use it for |
+| --- | --- |
+| **Matching condition** | A shared view of accessible records that meet the specified conditions. With no further condition, this adds no user-specific filter. |
+| **Matching condition and assigned to current user** | Work currently assigned to the reader. A handover can move a record out of this view. |
+| **Matching condition and created by current user** | Records the reader created, including those now assigned to someone else. |
+| **Matching condition and modified by current user** | Records whose **Modified by** value identifies the reader. Another person's later edit can change the result. |
 
-Choose from the following options:
+![Process source with a Business process, a conditions funnel and the four Show processes choices.](/images/page-guide-list-scope.jpg)
 
-- **Business process** - click into the field to choose a process which will be the input for the dashboard.
-- **Show processes** - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.
-- For all other available options see [Filter options](#filter-options).
-
-
+Use the funnel beside the process to add a fixed [condition](/platform/pages/conditions/). For example, a queue limited to a particular stage needs both its assignment scope and the stage condition. Check which field holds that stage in your process.
 
 ### Choosing data from a Partner Process
 
-If you choose data from a Partner Process, then the options below become available.
+Where **Partner process** is available, choose the configured **Partner**, then the **Business process** and **Show processes** scope. Check which fields the partner has made available. If this source is missing, verify the workspace's partner configuration and your access with an administrator.
 
-![Choosing data from a Process](/images/partnerprocess_resized.png)
+![Partner process settings with the partner selector above Business process.](/images/partnerprocess_resized.png)
 
-Choose from the following options:
-
-- **Partner** - click into the field to choose from a pre-configured Partner who has created the process you are interested in.
-- **Business process** - click into the field to choose a process which will be the input for the dashboard.
-- **Show processes** - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.
-- For all other available options see [Filter options](#filter-options).
-
-
+*The partner selection appears in workspaces that offer this source.*
 
 ### Choosing data from a Data source
 
-If you choose data from a Data source, then the options below become available.
-
-![Choosing data from a Process](/images/dataprocess_resized.png)
-
-1. Click on **Select data source**. You will be directed to different data sources where you can search in the **datasource tree** search box or drill down to the data source you want. 
-
-   ![Select data source](/images/selectdatasource.png)
-
-   Click on the **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-1. Click on **Data source filter**.
-
-1. For all other available options see [Filter options](#filter-options).
-
-   
+Choose **Data source** > **Select data source**. Search or expand the source tree to select the required list or collection. Use **Data source filter** to limit the returned rows. Check the [connector](/platform/connectors/) and the returned fields. A row from an external system may have its own identifier and actions. Do not assume it opens a Kianda form.
 
 ### Filter options
 
-Once you have chosen where the dashboard data will come from then there are a number of other options available.
+A designer sets the initial view. A reader can then narrow it using the tools you enable. Several controls can be active at once.
 
-1. Choose from the edit options:
+| Option | Effect |
+| --- | --- |
+| **Enable sorting** | Lets readers change the order using column headings. Use **Sort By** to pick an initial common or design field, then **Sort Direction** for ascending or descending order. |
+| **Enable filtering** | Provides column filters on this List. For a choice that should affect several widgets, connect a [Filter](/platform/pages/filter/) to each one. |
+| **Enable search** | Shows the List's search control. A search can narrow an already filtered set of rows. |
+| **Enable "Load more" mode** | Offers a button for the next set of rows. Set **Load more button text** if needed. Leave this off for separate pages. |
+| **Items per page** | Sets the batch size. The default is 20. A full page can be part of a larger result. |
+| **Enable empty list template** | Supplies a message for an empty result. Suggest checking active filters before concluding that no records exist. |
 
-   - **Enable sorting** - choose from a) Yes or b) No if you wish to enable sorting in the dashboard
+![Sorting, filtering, search, pagination, process actions, history, export, initial sort and the empty list template are separate choices.](/images/page-guide-list-actions.jpg)
 
-   - **Enable filtering** - choose from a) Yes or b) No if you wish to enable filtering in the dashboard
+*This register shows 20 items per page with search and history enabled. Add, delete and export are off.*
 
-   - **Enable search** - choose from a) Yes or b) No if you wish to enable a search in the dashboard
+#### Process actions and export
 
-   - **Enable "Load more" mode** - choose from a) Yes or b) No if you wish to enable more data records to be visible. If you click on **Yes**, then you can decide on what text should appear on screen, by typing the text in the **Load more button text** field.
-
-     Enter a number in **Items per page** for the number items you wish to load at a time. The default value is '20'.
-
-   - **Show 'Add process' button?** - choose from a) Yes or b) No if you wish to Add process to your dashboard. If you click on **Yes**, then you can decide on what text should appear on screen, by typing the text in the **'Add process' button text** field. 
-
-     By default, the process used to generate the data is added, click on **No** beside the Add 'Process Name' by default if you don't wish to add the input process.
-
-   - **Show delete button?** - choose from a) Yes or b) No if you wish to add a Delete button to your dashboard. If you choose **Yes**, then the option **Enable bulk delete** appears allowing you to choose a) Yes or b) No to enable bulk deletion of records.
-
-   - **Enable show history?** - choose from a) Yes or b) No if you wish to show the history of the dashboard.
-
-   - **Enable data export?** - choose from a) Yes or b) No if you wish to allow data export. If you select Yes, a new option will appear: 
-
-     - **Enable data format?** - choose from a) OData, b) CSV or c) Excel. To watch a video tutorial about exporting your process data from a list widget using OData, [click here.](/how-to/exporting-odata/)
-
-   - Sort by - click into the Sort By field and choose from options a) Common fields or b) fields within a form.
-
-   - **Common fields** are fields commonly used in dashboards such as 'Created' or 'Status' or choose from a field within a form by clicking and drilling down to the field name that you want to sort by, for example a text box field called 'Name' in a form called 'Training Request'.
-
-   - When a field is chosen then the options for **Sort Direction** appear as either a) Ascending or b) Descending.
-
-   - **Enable empty list template** - click on a) Yes or b) No to enable.
-
-2. Go to [List view fields](#list-view-fields) to read about options in the right-hand pane of this dialog box on how to choose fields to filter data.
-
-3. Click on the **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-
+- **Show 'Add process' button?** displays a launcher. Set its text and check the **Add … by default** option for the named process. For a single-process list, the source process is the default choice. Choose **No** if the button should not default to that process. If there are several possible destinations, give each a named Link and check where it leads.
+- **Show delete button?** exposes a deletion control for records. **Enable bulk delete** is a separate choice when deletion is enabled. Leave both off unless users need them. Check the underlying deletion permissions.
+- **Enable show history?** makes a record's history available from the row. Page version history covers changes to the dashboard design.
+- **Enable data export?** offers output formats including CSV, Excel and [OData](/how-to/exporting-odata/). Select the intended format and check the exported fields and scope with a permitted test account before sharing the page.
 
 ### List view fields
 
-When you choose the List widget for your dashboard, there are a number of ways to select fields that you want to view.
+1. Expand **Common fields** for values such as **ID**, **Created by**, **Modified** and **Status**. Keep the ID when readers need to open a record.
+2. Expand **Design fields** and follow the form and panel names to the required fields. Select fields to add them. A decision entered on an approval form and the record's overall status can have different values.
+3. Expand **List fields** to check the selected columns. Drag them into reading order. Use the pencil beside a column to edit its settings, or its bin to remove it from this view. Removing a column leaves the stored field intact.
 
-1. Click on the **Pen** button ![Pen button](/images/penwhite_orig.png) on the widget you have created, to see the **List view fields** visible in the right-hand pane.
+![List fields expanded with ID, Modified and four design fields, drag handles, individual edit controls, Add column and Add action.](/images/page-guide-fields.jpg)
 
-   ![List view fields](/images/listconfig_frame.png)
-
-2. Click on **Common fields** to see a list of commonly used dashboard fields such as 'Status', 'Created by' and 'Modified'. Click on as many fields as needed to add to the dashboard, for example 3 fields are selected below.
-
-   ![Common fields](/images/commonfields.png)
-
-   Click on **Common fields** again to close the options.
-
-3. Click on **Design fields** to see a list of all the fields used in the design of the forms used in the chosen process. For example the Training Process shown below has 2 forms, 'Training Request' and 'Training Approval' and all control fields used in the form design are available to choose as filters for the dashboard. Click on the + symbol to drill down into the form, and click on the relevant fields to use them, for example Name, Type of Training and Management Decision have been chosen below. 
-
-   ![Design fields](/images/designfields.png)
-
-   Click on **Design fields** again to close the options.
-
-4. Clicking on **List fields** shows you a list of all the fields you have already chosen from **Common fields** and **Design fields**. There is also an option to [**Add column**](#add-column) and [**Add action**](#add-action). You can change the order of the fields as they appear in the list from left to right by clicking on the Drag handle button ![Drag handle](/images/draghandlewhite.png). 
-
-   ![List fields](/images/listfields.png)
-
-5. Click on the **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-6. To change the list settings, that is the way the list looks, title and so on, click on the **Settings** button ![Settings button](/images/cog.png)and go to [How to edit List widget settings](#how-to-edit-list-widget-settings) to find out more about edit options.
-
-7. When you are finished making edits, click on the **Save** button ![Save button](/images/save.png) in the top menu to ensure your dashboard changes are saved and you see a pop-up message **Page saved successfully**.
-
-8. To make further changes later on, click on the **Edit** button ![Edit button](/images/edit.png) in the top menu and then click on the **Pen** button.
-
-   ![Pen button in a widget](/images/penbutton.png) 
-
-9. When you have completed your changes, click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) to save your changes or **X** to quit without saving.
+*Adding a column displays a value. To limit the rows returned, use a condition.*
 
 #### Add column
 
-If the numerous Common fields and Design fields are not enough, you can add your own columns using the **Add column** button in List view fields pane. To add a new column:
+Choose **Add column** for a calculated presentation or a custom layout. Give it a title, enter the template and select **OK**. A Handlebars template receives the current row. For example, `{{row.status}}` displays its status. Use `row.properties` with the exact field name for a selected design field. Keep the required fields in the list even when the template displays them in a different column.
 
-1. Click on the **Add column** button <img src="/images/add-column-button.png" alt="add column button" style="zoom:80%;" /> to display a HTML and CSS code editor that allows you to design the custom column.
-
-2. In the code editor, enter the **Title** of your new column add the **code** to achieve the desired look and effect for your new column. For example, a common practice would be to code a conditional function checking the internal status of each row's record - if it's equal to 'Open', create a red button to draw attention to records that are still open, and vice versa with the closed records. You can interact with and perform operations on the list's fields by utilising the **row.properties.*enterFieldName*** method. The conditional statement uses Ember.js, learn more by clicking [here](/low-code/using-the-ember-inspector/).
-
-   ![Add column code editor](/images/add-column-code-editor.png)
-
-3. When finished, click on **OK** to save your changes, or click on **Close** to cancel your changes.
-
-Your new column will then appear to the right of your previously added column. To learn how to move these columns, see [here](#how-to-move-list-widgets).
-
-![custom status column](/images/custom-status-column.png)
-
-
+If you use colour to distinguish statuses, include a text label as well. See [List widget template customisation](/low-code/list-widget-template/) for the code editor and worked examples.
 
 #### Add action
 
-You can also add an action to your list widget, which will trigger a field or rule to be executed within the list's associated process. To add an action:
+Choose **Add action** to place a button on each row. Select the field or rule to trigger in the associated process, then choose a button icon and colour. Select **OK**. Kianda generates the action code and adds the action to the list. You can edit it or reposition it in **List fields**.
 
-1. Click on the **Add action** button <img src="/images/add-action-btn.png" alt="add action button" style="zoom:80%;" /> to display the **Add List Action** dialog box.
+![Add List Action with a field or rule to trigger, a button icon and a colour selector.](/images/add-list-action-pic.png)
 
-2. Fill out the following fields:
-
-   * **Select the field or rule to trigger** - when the action button is clicked, which field or rule will be executed.
-   * **Button icon** - the visual icon associated with the button
-   * **Button color**
-
-3. When finished, click on **OK** to save your changes, or click on **Close** to cancel your changes.
-
-   ![add list action pic](/images/add-list-action-pic.png)
-
-Your new action will now appear as a button to the right of previously added column. To learn how to move these columns/actions, see [here](#how-to-move-list-widgets).
-
-![action button in list](/images/trigger-report.png)
-
-The code for the new action is automatically generated upon creating the action, as seen below with the created action generating a PDF report relating to the record in the same row. You can view the code and program extra features if desired by [editing](#how-to-edit-list-widget-settings) the action.
-
-![action code](/images/actions-code.png)
+For instance, a report action can generate a PDF for the selected record. A row action can run a rule with real effects. Check the selected trigger, its permissions and any later rules before testing on a practice record.
 
 ### How to move List widgets
 
-To move a **List widget** on a dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-2. Select the widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-3. Drag and drop the widget where you want it to go on your dashboard. 
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+In Edit mode, use **Move** or the widget's drag handle to reposition the whole List. To move one column, use the handle inside **List fields**.
 
 ### How to delete List widgets
 
-To delete a **List widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-   
-
-   
-
+Use **Remove widget** on the List and confirm **Delete widget**. This removes the view. Deleting a record from a row is a separate operation. Check any filters, tiles or charts that targeted this List.
 
 ### How to edit List widget settings
 
-To update or edit your **List widget** settings:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
-
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Add widget** dialog box discussed in Step 2 of [How to get started](#how-to-get-started)).
-
-   For example, we could choose to reduce the width of the **List widget** to be 4 columns wide, by clicking to the left of the existing blue bar.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **List widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+Use **Update widget settings** (cog) to change the title, header, colour, layout, container, visibility or device settings. If a normal table shows only the first column, check for a [container named Content](/platform/pages/#how-to-add-layout-containers-to-a-dashboard-page).
 
 ### Saving changes
 
-Make sure to save any changes you make to your **List widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+Select **OK** to confirm each open dialog and **Save** on the page toolbar. Use **Close** to cancel a dialog. Check the saved List in View mode.
 
+## Worked example with a supplier list
 
+Use a practice process with two supplier records. One has **Payment terms** of `14 days` and the other `30 days`. You can use any equivalent pair of distinct values. Start with no other filters applied.
 
-### What's next  ![Idea icon](/images/18.png)
+1. Add a List called **Supplier directory**. Choose **Process**, the supplier process and **Matching condition**. Keep **ID** and **Modified**, then add **Supplier name**, **Supplier code** and **Payment terms**.
+2. Enable filtering. Leave Add and Delete off for this lookup. Confirm the List and save the page. Check that you see both suppliers.
+3. Open the filter in the **Payment terms** column heading. Select **14 days** and choose **Apply**.
+4. Check the supplier name and code. Use the ID to reopen the existing record. Return to the register, open the same column filter, select **Clear filter** (cross) and choose **Apply**.
 
-Now that you've learned about the **Dashboard List widget**, find out more about the other types of **Dashboard widgets** you can add to your Kianda dashboard:
+![The Payment terms column filter has a value selector, a cross to clear it and an Apply button.](/images/page-guide-column-filter.jpg)
 
-- [Chart widget](/platform/pages/chart/)
-- [Filter widget](/platform/pages/filter/)
-- [Rich Text widget](/platform/pages/richtext/)
-- [Link widget](/platform/pages/link/)
-- [Tile widget](/platform/pages/tile/)
-- [Walkthrough widget](/platform/pages/walkthrough/)
-- [Custom dashboard widget]( /platform/pages/custom/)
+**Expected result.** Only the 14-day supplier matches the selection. Clearing and applying restores both records when no other restriction is active. The values in the forms stay the same.
+
+## If records or columns are missing
+
+- **Someone else sees different rows.** Compare the selected process, the current-user scope and the two accounts' record permissions.
+- **Clearing one column leaves a short list.** Check the search text, other column filters, connected Filter widgets and the fixed condition. Check later pages as well.
+- **A column is blank on only some rows.** Open a known ID. Check whether that form was completed and whether the chosen field belongs to the correct form. A field added later may be empty in older records.
+
+<a id="whats-next--idea-icon"></a>
+
+### What's next
+
+Use a [Filter widget](/platform/pages/filter/) to put a frequent choice above the list, or [configure a Link](/platform/pages/link/) to give users a separate way to start a new record.

@@ -9,333 +9,147 @@ hide_summary: true -->
 
 ## Introduction
 
-In your dashboards you can create a **Filter Widget**. This widget is typically used to **filter** data in other dashboard widgets, for example, a [List Widget](/platform/pages/list/), so your filter choice will influence how the list widget displays. You can use the filter to search for specific type of data within other widgets helping you to breakdown information without having to look for it manually.
+A **Filter** widget lets a person choose which records to see on a dashboard. A **connection** tells Kianda which other widget should respond and how to compare its records with the selected value. One filter can affect a list, several summaries or just one of them.
 
-You can create four types of filters:
+A filter has two sides. The **input** supplies a value, such as a date, an item from a list or a property of the current user. Each **target** uses a condition to decide which records match that value. Placing two widgets next to each other on a page does not connect them.
 
-- [Manual/datasource filter](/platform/pages/filter/#how-to-create-a-manualdatasource-filter) - this filter will allow you to search for data by selecting an option which can be entered in **manually** or **pulled from a datasource**. There are two styles of manual/datasource filters: a **Dropdown** or a **Radio** list:
+Use a [List column filter](/platform/pages/list/#filter-options) for an occasional search in one table. Use a Filter widget for a choice people make often or one that should update several widgets together. Use a [fixed condition](/platform/pages/conditions/) when the same restriction should always apply. Control access to records through the underlying process or source permissions.
 
-  ![Click Edit current page button to go into Edit mode](/images/manual-entry-filter.jpg)
+![A filter sends one value to two connected widgets. An independent total keeps its own scope.](/images/page-guide-connections.svg)
 
-  
-
-- [Date range filter](/platform/pages/filter/#how-to-create-a-date-range-filter) - this filter allows you to enter **two sets of dates** which can be then used to filter your data based on a date input in a connected dashboard widget.
-
-  ![Click Edit current page button to go into Edit mode](/images/date-range-filter.jpg)
-
-- [Free text filter](/platform/pages/filter/#how-to-create-free-text-filter) - this filter allows you to filter data in a connected dashboard widget by **typing text freely** into the search bar. 
-
-  **Note:** by default you are **required** to connect this filter to another dashboard widget so that the filter knows which widget your are searching for data.
-
-  ![free text filter](/images/free-text-filter.jpg)
-
-- [Current user filter](/platform/pages/filter/#how-to-create-current-user-filter) - this filter allows you to pull a **profile attribute** from the **currently logged in user** which can be then used to filter data in another dashboard widget. For example you can pull the **display name** attribute from the user and based on that, you could filter data in other widgets that belong to the current user. To learn more about users and profile attributes visit [Modify profile attributes](/platform/administration/users/#modify-profile-attributes).
-
-  ![Current user filter](/images/current-user-filter.jpg)
-
-
+*Illustration. The designer chooses each target. A total can stay constant while a list and chart change together.*
 
 ## How to get started
 
-To add a **Filter widget** to a dashboard:
+You need permission to edit the [page](/platform/pages/), a target widget with data and a field whose values you understand. Check the target in View mode first. Record how many rows or which total you expect before and after a selection.
 
-1. Open the relevant dashboard page. To learn how to create your first dashboard page, go to [How to create a dashboard page](/platform/pages#how-to-create-a-dashboard-page). 
+1. Add and configure the target widget first. Give it a distinct title so you can recognise it in the connection list.
+2. Select **Edit current page** > **Filter**. Enter a title that describes the choice. Set the width, header, audience and device visibility. If you hide the header, make the purpose clear through a nearby label or placeholder.
+3. Select **OK** to open **Filter settings**. Choose the input that matches the information you need.
 
-2. Click on the **Edit current page** button from the top dashboard menu to go into [Dashboards Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png), **Bin/Trash** button ![Bin trash button](/images/bin.png) and **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) are available):
+| Filter type | Suitable input |
+| --- | --- |
+| [Dropdown list or Radio list](#choose-a-manual-list-or-data-source) | A known set of values. Use a dropdown for many choices or radio buttons to show a few choices together. |
+| [Date range](#how-to-create-a-date-range-filter) | A start and end for the same date or time field. |
+| [Free text](#how-to-create-a-free-text-filter) | Words or part of a reference that the reader types. |
+| [Current user](#how-to-create-a-current-user-filter) | A property of the signed-in user's profile. |
 
-   ![Click Edit current page button to go into Edit mode](/images/dashboard-edit-button.jpg)
+<a id="how-to-create-a-manualdatasource-filter"></a>
 
-3. Click on the **Filter widget** button in the Dashboard **Widget menu**.
+### Choose a manual list or data source
 
-   ![Select the Rich Text button in the Dashboard Widget menu](/images/dashboard-select-filter.jpg)
+Choose **Dropdown list** or **Radio list** and decide where the options come from.
 
-4. The **Add widget** dialog box opens with a range of options for your new **Filter widget**.
+- **Manual entries** suits a short, stable set. Enter each choice on its own line. For an equality test use the value stored on the record, including any units.
+- **Data source** suits a changing set. Select the [data source](/platform/connectors/) and the list or collection it should read. Use **Edit conditions** to limit the choices it offers. The **Display field** is the label people see. The **Value field** supplies the value sent to the connected widget.
 
-   ![Dashboard Add widget dialog box](/images/dashboard-add-widget-filter.jpg)
+![Data source options include a source selector, Edit conditions, Display field and Value field.](/images/filter-widget-datasource2.png)
 
-   Choose the options you want:
+For example, readers might choose a site by name while a record stores its site code. Show the name and return the code. Compare the returned code with the record's code field. A condition on the source limits the available choices. A condition on the connection filters the results.
 
-   - **Title** - You can insert the title you want for your **Filter widget** (instead of the default title that is shown).
+For a dropdown, **Filter mode** controls whether typing matches the beginning of a choice (**Starts With**) or text within it (**Contains**). Choose a **Control placeholder** to prompt the reader. The connection has its own comparison operator.
 
-   - **Layout columns** - You can choose how wide you want your **Filter widget** to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example click half-way across the blue bar to create a widget that is 6 columns wide, or click to the very end of the bar to create a column that is 12 columns wide.
-
-   - **Colour scheme** - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.
-
-   - **Show header** - You can choose whether or not you want the header of your widget to be shown when the dashboard is not in edit mode. This checkbox is selected by default, so de-select it if you don't want the header to be displayed. 
-
-     ![show header](/images/header-deselected.jpg)
-
-   - **Visible to** - You can choose who will be able to see the **Filter widget**. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as the Filter widget, in this case).
-
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-   - **Layout container**: This option will only display if you have already created layout containers for your Dashboard page. Here, you can select the layout container you want to place your new **Filter widget** in.
-
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages/#how-to-add-layout-containers-to-a-dashboard-page).
-
-   - **Device visibility** - You can choose what devices and types of internet connections the dashboard **Filter widget** will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.
-
-     ![Device visibility](/images/devicevisibility.png)
-
-5. Click on **OK** when you've completed the **Add widget** dialog box. A **Filter settings** dialog will open automatically:
-
-   ![filter widget settings](/images/filter-widget-settings2.png)
-
-
-
-### How to create a Manual/datasource filter
-
-1. First, follow the steps in [How to get started](/platform/pages/filter/#how-to-get-started) to create a filter widget or edit an existing filter, to edit an existing filter, see [How to edit Filter widgets](/platform/pages/filter/#how-to-edit-filter-widgets).
-
-2. In the Filter settings dialog, select **Dropdown list** or **Radio list** as your **Filter type**. 
-
-3. In the **Filter options** select from:
-
-   - **Manual entries** - this option will provide you a text box in which you can specify your filter options. Each option needs to be on a separate line of the text box, see image below:
-
-     ![manual entries filter option](/images/filter-widget-manualjpg2.png)
-
-     Your filter will display filter options in a different manner depending on the style you choose: **Dropdown** or **Radio list**. Dropdown list displays one additional setting (explained below).
-
-     ![Dropdown vs Radio list filter](/images/dropdown-radio-lists-filter2.PNG)
-
-   - **Data source** - once you select this option, additional settings will appear:
-
-     ![datasource entries](/images/filter-widget-datasource2.png)
-
-     - **Datasource button** - this button will allow you to connect to datasource which will allow you to pull the filter options. For example, you can connect to a SharePoint list that contains all your filter options or any other datasource that has been created within your system. See [Data connectors](/platform/connectors/) for a full list of datasources you can create.
-
-     - **Edit condition button** - this button allows you to create a condition to pull data from the datasource, once the condition is matched the data will be pulled from the datasource. See [Conditions](/platform/rules/general/add-conditions/) to learn more.
-
-     - **Display field  & Value field** - **Display field** will be the option **visible** to the user while the **Value field** will be the **actual value** when the option is selected. For example, if you are pulling your filter options form a SharePoint list which has multiple columns, you can select one of those columns to be displayed for the user and use another column for the value. To further extend the example, you could have the **display field** set to a **username (title)** and in the background pull the users **role as the value.**
-
-       ![Display and value fields](/images/display-value-fields2.png)
-
-4. If you choose to create **Dropdown list** filter, an additional option in the settings will be required to fill out:
-
-   - **Filter mode** - this options will allow you to search either the beginning of a string by selecting **Starts With** or by selecting **Contains**, the filter will search if the chosen option is contained in a string.
-
-5. You can set a default value of your filter by typing one of your options into the **Default value** text box. This means that whenever your dashboard is loaded, the text you enter in the **Default value** will be automatically set as the default option.
-
-6. **Enable query string** - check this checkbox if you wish to include a query string when filtering data. When enabled, an additional textbox will appear under the Default value textbox:
-
-    ![filter connection](/images/filter-query-strings2.png) 
-
-   Type the name of your parameter into the textbox provided (where the place holder says "Parameter name").  Check the Auto update URL checkbox to allow the URL be updated automatically when you select an option. To learn more about query strings within Kianda, visit [Query Strings](/platform/pages/querystrings/) and for an additional example of query strings within the Filter widget, visit [Filter Widget Query Strings](/platform/pages/querystrings/#filter-widget-query-strings).
-
-7. **Control placeholder** - if you select **Dropdown list** as your filter type, an additional text field will appear called Control placeholder. The text entered here will appear as the placeholder text for your dropdown filter.
-
-   ![Filter placeholder text](/images/filter-placeholder-text.png)
-
-8. Click on **Add connection** to connect your filter to another dashboard widget which you want to target while filtering data based on the **option** selected.
-
-   ![filter connection](/images/filter-connection.jpg)
-
-   - Click on the **Widget** dropdown list to select an existing dashboard widget. Once a widget is selected a **Data source filter** button will appear.
-
-   - **Data source filter button** is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition.
-
-     ![filter condition](/images/filter-condition.jpg)
-
-     ​	
-
-     - The **left dropdown** is the value from the widget you're connecting to, while the **right most textbox** is the value chosen in the filter.
-
-9. Confirm your settings of the filter by clicking **OK** on all dialog boxes and click on save dashboard button to see all changes to the filter widget.
-
-   ![save dashboard button](/images/save-dashboard.jpg)
+Under **Default value**, use **Manual** to specify an initial choice or leave it empty for no initial selection. Where available, **First Item** selects the first option. Use it only when the order of the choices is meaningful. A radio list has no built-in **All** option. Adding a line called `All` makes it another value in an equality comparison.
 
 ### How to create a Date range filter
 
-1. First, follow the steps in [How to get started](/platform/pages/filter/#how-to-get-started) to create a filter widget or edit an existing filter, to edit an existing filter, see [How to edit Filter widgets](/platform/pages/filter/#how-to-edit-filter-widgets).
+1. Choose **Date range**. Under **Date format**, choose **Date** for calendar input or **Date and time** when the user needs to enter times.
+2. Add a connection. Choose a date field on the target, such as **Modified date**. Use the date the reader cares about. A modification can occur long after creation.
+3. For an inclusive pair of comparisons, use the same field on both rows. Set **Greater or equal** to **Filter value 1**, then **And**, then **Less or equal** to **Filter value 2**.
 
-2. In the Filter settings dialog, select **Date range** as your **Filter type**. 
+![Two conditions compare Modified date with Filter value 1 and Filter value 2, joined by And.](/images/between-date-range.jpg)
 
-3. In the filter options select a **Date format**, once your date range filter is set up, the filter will allow you to:
+Kianda converts the range using the reader's time zone. Test records on both boundaries and just outside them. If time matters, include a record later on the final day and check it with the chosen date format.
 
-   - **Date** - allows you to select a date from a date picker.
+<a id="how-to-create-free-text-filter"></a>
 
-   - **Date and time** - allows you to select a date from a date picker and a time from a time picker.
+### How to create a free text filter
 
-     ![date and time filter difference](/images/date&time-filter.jpg)
+Choose **Free text**. Enter a **Default value** if the initial search should already be applied. Use a placeholder for a hint that leaves the input empty. Add a connection and compare the target field with **Filter value**. Choose **Contains** for part of a name, **Starts with** for a prefix or **Equals** for a complete reference.
 
-4. Click on **Add connection** to connect your filter to another dashboard widget which you want to target while filtering data based on the **date** selected.
+<a id="how-to-create-current-user-filter"></a>
 
-   ![filter connection](/images/filter-connection.jpg)
+### How to create a current user filter
 
-   - Click on the **Widget** dropdown list to select an existing dashboard widget. Once a widget is selected a **Data source filter** button will appear.
+Choose **Current user**, then select the **Current user property** that corresponds to the stored field. Add a connection that compares compatible values. Check the [profile attributes](/platform/users-groups/#modify-profile-attributes) for the intended accounts. An email address and a displayed name can describe the same person but compare differently.
 
-   - **Data source filter button** is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition. **Note** that because you are using a date filter, the widget you are targeting must contain a date value. See the below image of a condition that allows us to filter a **last modified date** field (available in common fields of each process instance) between the range of our two inputs on **List widget** which is attached to a process.
+For a queue of assigned records, first consider the List's [assigned to current user](/platform/pages/list/#choosing-data-from-a-process) scope. For a profile-based choice, test two users with distinct property values and check what happens if the property is missing.
 
-     ![filter condition](/images/between-date-range.jpg)
+## Connect a filter to a widget
 
-     In the image below, you can see that the list only displays process instances between the dates we provided in the date filter.
+1. In **Filter settings**, select **Add connection**. Select the target under **Widget**. For a process target, check the **Associated process** so the correct fields are available.
+2. Open **Add filter conditions**. For a data source, use the filter control offered for that source. Add a conditions group.
+3. Select the field from the **target**, choose an operator, then pick **Filter value** from the value menu. For a date range, use the two numbered values. Typing the words `Filter value` as ordinary text makes the comparison look for those words.
+4. Confirm the condition and review the expression under the connection. Confirm the connection and repeat for each intended target. A second widget using the same process needs its own connection.
+5. Confirm the Filter and save the page. Select a value in View mode. Check each connected widget and one that should remain unchanged.
 
-      ![Date range example](/images/date-range-example.jpg)
+![The Supplier directory connection identifies the target widget, its associated process and Payment terms Equals Filter value.](/images/page-guide-connection.jpg)
 
-5. Confirm your settings of the filter by clicking **OK** on all dialog boxes and click on save dashboard button to see all changes to the date filter widget.
+*A connection can use a field even when the displayed column has a different title. Check the field itself.*
 
-   ![save dashboard button](/images/save-dashboard.jpg)
+A connection can also limit the options of another supported filter. For example, a country selection can narrow the available sites. When changing the first selection, check that the second selection is still valid. A chart or tile that opens matching rows in a List uses its own connection settings.
 
-### How to create Free text filter
+## Default values and query strings
 
-1. First, follow the steps in [How to get started](/platform/pages/filter/#how-to-get-started) to create a filter widget or edit an existing filter, to edit an existing filter, see [How to edit Filter widgets](/platform/pages/filter/#how-to-edit-filter-widgets).
+Select **Enable query string?** to read an initial selection from a page address. Give it a **Parameter name** such as `stage`. **Auto update URL** updates the address when a reader changes the selection. Use distinct names for independent filters.
 
-2. In the Filter settings dialog, select **Free text** as your **Filter type**.
+![Enable query string reveals Parameter name and Auto update URL below the default value.](/images/filter-query-strings2.png)
 
-3. You can set a default value of your filter by typing one into the **Default value** text box. This means that whenever your dashboard is loaded, the text you enter in the **Default value** will be automatically set as the default option. If you don't need a default value, you can also create a placeholder by typing text into the placeholder provided:
+Kianda applies the configured default first. A supplied query value for that parameter takes precedence when the page loads. For example, if the default is `Open` and the address ends in `?stage=Closed`, the starting choice is `Closed` when that value exists. A [Link widget](/platform/pages/link/#pass-values-to-a-destination) can supply the same parameter.
 
-   ![save dashboard button](/images/free-text-filter-placeholder.jpg)
-
-4. **Enable query string** - check this checkbox if you wish to include a query string when filtering data. When enabled, an additional textbox will appear under the Default value textbox: 
-
-   ![filter connection](/images/free-text-querystring.jpg) 
-
-   Type the name of your parameter into the textbox provided (where the place holder says "Parameter name").  Check the **Auto update URL** checkbox to allow the URL be updated automatically when you select an option. To learn more about query strings within Kianda, visit [Query Strings](/platform/pages/querystrings/) and for an additional example of query strings within the Filter widget, visit [Filter Widget Query Strings](/platform/pages/querystrings/#filter-widget-query-strings).
-
-5. Click on **Add connection** to connect your filter to another dashboard widget which you want to target while filtering data based on the **free text** provided by a user.
-
-   ![filter connection](/images/filter-connection.jpg)
-
-   - Click on the **Widget** dropdown list to select an existing dashboard widget. Once a widget is selected a **Data source filter** button will appear.
-
-   - **Data source filter button** is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition.
-
-     ![filter condition](/images/filter-condition.jpg)
-
-     ​	
-
-     The **left dropdown** is the value from the widget you're connecting to, while the **right most textbox** is the **free text value**.
-
-6. Confirm your settings of the filter by clicking **OK** on all dialog boxes and click on save dashboard button to see all changes to the filter widget.
-
-   ![save dashboard button](/images/save-dashboard.jpg)
-
-
-
-### How to create Current user filter
-
-1. First, follow the steps in [How to get started](/platform/pages/filter/#how-to-get-started) to create a filter widget or edit an existing filter, to edit an existing filter, see [How to edit Filter widgets](/platform/pages/filter/#how-to-edit-filter-widgets).
-
-2. In the Filter settings dialog, select **Current user** as your **Filter type**. 
-
-3. In the **Current user property** dropdown list, select the property you want to extract as the value of your filter. To learn more about users and profile attributes visit [Modify profile attributes](/platform/administration/users/#modify-profile-attributes).
-
-   ![Dashboard Filter widget filter by Current User filter options](/images/current-user-filter-property.jpg)
-
-4. Click on **Add connection** to connect your filter to another dashboard widget which you want to target while filtering data based on the **Current user property** value.
-
-   ![filter connection](/images/filter-connection.jpg)
-
-   - Click on the **Widget** dropdown list to select an existing dashboard widget. Once a widget is selected a **Data source filter** button will appear.
-
-   - **Data source filter button** is used to create a condition. Once this condition is met, the connected widget will then display data that matches the condition.
-
-     ![filter condition](/images/filter-condition.jpg)
-
-     ​	
-
-     The **left dropdown** is the value from the widget you're connecting to, while the **right most textbox** is the **free text value**.
-
-5. Confirm your settings of the filter by clicking **OK** on all dialog boxes and click on save dashboard button to see all changes to the filter widget.
-
-   ![save dashboard button](/images/save-dashboard.jpg)
-
-
+Clearing a selection removes that filter's contribution to its connected widgets. Other conditions still apply. Reloading can apply an initial value again. Check the URL as well as the default. Keep confidential values out of addresses.
 
 ### How to edit Filter widgets
 
-To edit a **Filter widget** on a dashboard:
-
-1. In the dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to view the page in [Dashboards Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png) and **Bin/Trash** button ![Bin trash button](/images/bin.png) are available).
-
-2. Click on the Filter widget's **Update configuration** (Edit) button ![Dashboard update configuration button](/images/dashboard-update-configuration.jpg).
-
-   ![Select Dashboard Link widget Update configuration button](/images/dashboard-filter-update-config.jpg)
-
-3. The **Filter settings** dialog box opens, enabling you to make whatever changes you want to the filter using the same range of options as outlined in Step 6 of [How to get started](#how-to-get-started).
-
-4. Making the changes you want and then click **OK**. 
-
-5. The updated **Filter widget** will be shown on the Dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-   
+In Edit mode, use **Update configuration** (pencil) to edit the input, options and defaults. Under **Widget connections**, select an existing target to inspect its comparison. The bin beside a connection removes that connection.
 
 ### How to move Filter widgets
 
-To move a **Filter widget** on a dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboards Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Select the widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-
-3. Drag and drop the widget where you want it to go on your dashboard.
-
-   In our example, we could move the new Filter widget to the top left of the dashboard:  ![Move a Dashboard Link widget](/images/dashboard-filter-move.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+Use **Move** or the drag handle to position the Filter near the results it affects. Check the order when the layout stacks on a phone. Moving the widget preserves its configured targets.
 
 ### How to delete Filter widgets
 
-To delete a **Filter widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboards Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-   ![Delete Dashboard Rich Text widget](/images/dashboard-filter-delete.jpg)
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-   
-
+Select **Remove widget** on the Filter and confirm the widget deletion. Check how the target widgets look without the selection, particularly if users previously arrived through a parameterised link.
 
 ### How to edit Filter widget settings
 
-To update or edit your **Filter widget** settings:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboards Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
-
-   ![Dashboard Update widget settings button](/images/dashboard-filter-edit-widget-settings.jpg)
-
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Add widget** dialog box discussed in Step 4 of [How to get started](#how-to-get-started)).
-
-   ![Dashboard Link widget Edit widget dialog box](/images/dashboard-filter-edit-widget.jpg)
-
-   In our example, we could choose to reduce the width of the **Filter widget** to be 4 columns wide, by clicking to the left of the existing blue bar.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **Filter widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+Use **Update widget settings** (cog) to change layout, header, colour, visibility and **Custom class**. In the default styling, `widget-filter-tabs` presents a radio list as tabs and `widget-filter-compact` reduces padding. You can enter both classes separated by a space. They change the appearance while the radio list keeps its selection behaviour.
 
 ### Saving changes
 
-Make sure to save any changes you make to your **Filter widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+Select **OK** in every open configuration dialog, then **Save** on the page toolbar. Use **Close** to cancel a dialog. Verify the saved page in View mode.
 
+## Worked example — filter suppliers by payment terms
 
+Use a [supplier List](/platform/pages/list/#worked-example-with-a-supplier-list) with two records, one on `14 days` and one on `30 days`. Leave column filters clear. If you also have a total tile, leave it disconnected so that it counts the full directory.
 
-## What's next  ![Idea icon](/images/18.png)
+1. Add **Filter by payment terms** above the List. Choose **Radio list** and **Manual entries**. Enter `14 days` and `30 days` on separate lines.
+2. Leave the manual default empty and **Enable query string?** off. Optionally add `widget-filter-tabs widget-filter-compact` in the widget settings.
+3. Add a connection to **Supplier directory**. In the condition choose **Payment terms**, **Equals** and the **Filter value** option. Save the dialogs and the page.
 
-Now that you've learned about the **Dashboard Filter widget**, find out more about the other types of **Dashboard widgets** you can add to your Kianda dashboard:
+![Radio list with two manual entries, a blank manual default and query strings turned off.](/images/page-guide-radio.jpg)
 
-- [Chart widget](/platform/pages/chart/)
-- [Link widget](/platform/pages/link/)
-- [Rich Text widget](/platform/pages/richtext/)
-- [List widget](/platform/pages/list/)
-- [Tile widget](/platform/pages/tile/)
-- [Walkthrough widget](/platform/pages/walkthrough/)
-- [Custom dashboard widget]( /platform/pages/custom/)
+| Try this in View mode | Expected result |
+| --- | --- |
+| Open the saved page with no selection | Both records appear. |
+| Select **14 days**, then **30 days** | Each choice shows just its matching record. The unconnected total stays at two. |
+| Select **30 days** again | The radio choice stays selected. |
+| Reload this page with no default or URL value | Both records appear again. |
+
+![Three independent tiles show two suppliers, one for each payment term. The 30 days radio tab is selected.](/images/page-guide-terms.jpg)
+
+![The connected list shows a single supplier with payment terms of 30 days.](/images/page-guide-supplier.jpg)
+
+*The tiles still describe all suppliers. Only the connected List follows the selected tab.*
+
+## If a selection has the wrong effect
+
+- **Nothing changes.** Check the target name, the associated process and the right-hand value in the condition. Confirm that you saved the whole page.
+- **No rows match.** Compare the returned value with a known record. Look for an existing column filter, search text or a fixed condition on the target.
+- **A value returns on reload.** Check the manual default, **First Item** and any parameter in the page address. Test the plain address separately.
+
+<a id="whats-next--idea-icon"></a>
+
+## What's next
+
+See [Conditions](/platform/pages/conditions/) to combine comparisons, or [Pages](/platform/pages/#dashboard-widgets) to choose which widgets should respond.
