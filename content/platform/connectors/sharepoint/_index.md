@@ -89,7 +89,9 @@ Use [SharePoint rules](/platform/rules/sharepoint/) for site operations such as 
 
 ### 5. Quick Example: Retrieving a User ID from SharePoint
 
-1. Add **Contact email**, **SharePoint username** and **SharePoint user ID** to your form. Select a dedicated **Check user** button.
+To add a reviewer to a SharePoint group, use their Kianda username or email address to find their account on the target SharePoint site. This example uses email.
+
+1. Add **Contact email**, **SharePoint username** and **SharePoint user ID** to your form. Use **Contact email** for the reviewer's Kianda email address. Select a dedicated **Check user** button.
 2. Choose **Add a rule > SharePoint > Find a user**. Select the connection, set **Find user by** to **Email** and use **Contact email** as the search term.
 3. Under **On success mapping**, map **Username** and **User Id** to the two output fields. See [Find a user](/platform/rules/sharepoint/find-a-user/) for the full check before using the ID for a membership change.
 

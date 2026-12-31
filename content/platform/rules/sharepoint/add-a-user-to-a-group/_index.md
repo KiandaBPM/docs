@@ -10,14 +10,15 @@ Use **Add a user to a group** after a coordinator approves a reviewer for a proj
 ## Before you get started
 
 - Use an isolated [SharePoint connection](/platform/connectors/sharepoint/) with permission to manage the group. Have the site owner confirm the **Atlas reviewers** group and a test reviewer who is not a member. If required, [create the group](/platform/rules/sharepoint/create-a-group/) separately.
-- Use [Find a user](/platform/rules/sharepoint/find-a-user/) on the same site. Show **SharePoint username** and **SharePoint user ID** to the operator. Clear both outputs and any previous approval if the email changes.
+- For this workflow, the reviewer needs a Kianda account and a matching SharePoint account. Use the **reviewer's Kianda username or email address** to look up their account in SharePoint. The operator running the rule may be a different person.
+- In this example, set [Find a user](/platform/rules/sharepoint/find-a-user/) to **Email** and supply the reviewer's Kianda email address. Check the returned **SharePoint username** and **SharePoint user ID** on the same site as the group. Clear both outputs and any previous approval if the reviewer changes.
 - In **Administration > Designer**, restrict the approval step to authorised operators. Supply **Group title** from the approved project settings. Keep the title and returned ID read-only. Add **Decision**, **Membership result**, **Membership message** and a dedicated [Add reviewer button](/platform/controls/actions/button/).
 
 ## How to use
 
 1. Select **Add reviewer**, then **Add a rule > SharePoint > Add a user to a group**.
 2. Set **Title** to `Add project reviewer` and choose the connection used for the lookup.
-3. Select the two form fields shown below. The example ID is illustrative. Use the value returned for your test reviewer.
+3. Select the two form fields shown below. For example, if a lookup for `reviewer@example.org` returns the SharePoint username `atlas-reviewer` and user ID `17`, pass the field containing `17` to **Username or User Id field**. Use the ID returned for your own test reviewer.
 
 | Rule input | Form field | Example value |
 | --- | --- | --- |
@@ -26,7 +27,7 @@ Use **Add a user to a group** after a coordinator approves a reviewer for a proj
 
 ![Add project reviewer with the SharePoint source selected and the two membership inputs ready for selection.](/images/sp-guide-add.jpg)
 
-*Use Group Title from a previous Create a group rule or a verified existing title. If you choose a username, supply the returned Username.*
+*Use Group Title from a previous Create a group rule or a verified existing title. If you prefer the username, select the field holding the Username returned by SharePoint.*
 
 ### Require approval and check the response
 

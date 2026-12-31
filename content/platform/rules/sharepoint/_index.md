@@ -26,8 +26,8 @@ In **Administration > Designer**, open the process and select the field or butto
 ### Give a reviewer access through a group
 
 1. Check with the site owner whether **Atlas reviewers** already exists and what it can access. Use [Create a group](/platform/rules/sharepoint/create-a-group/) only if you need a new SharePoint group.
-2. Use [Find a user](/platform/rules/sharepoint/find-a-user/) to check the account by email and return its **User Id**. Verify the username before proceeding.
-3. When the request is approved, use [Add a user to a group](/platform/rules/sharepoint/add-a-user-to-a-group/) for that person and group. Check the membership in SharePoint.
+2. Start with the reviewer's Kianda username or email address. In this example, use [Find a user](/platform/rules/sharepoint/find-a-user/) to look up their Kianda email address in SharePoint. Verify the returned **Username** and keep the **User Id**.
+3. When the request is approved, use [Add a user to a group](/platform/rules/sharepoint/add-a-user-to-a-group/) with the group title and the returned SharePoint **User Id**. Check the membership in SharePoint.
 4. When the assignment ends, verify the membership again and use [Remove a user from a group](/platform/rules/sharepoint/remove-a-user-from-a-group/). Review any remaining access separately.
 
 ![Create a group returns Group Title, for example Atlas reviewers. Find a user returns User Id, for example 17. These values identify the membership.](/images/sp-guide-pair.svg)

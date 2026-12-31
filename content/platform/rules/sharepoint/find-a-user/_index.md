@@ -5,17 +5,19 @@ typora-root-url: ..\..\..\..\..\static
 
 ## When to use
 
-Use **Find a user** when you know a reviewer's email address but need their SharePoint **Username** or **User Id**. For example, before granting access to the Atlas documents, check which account belongs to the reviewer. Looking up the person leaves group membership unchanged.
+Use **Find a user** to identify the SharePoint account for a Kianda user. Before adding a reviewer to **Atlas reviewers**, use the reviewer's Kianda username or email address to look them up in SharePoint. This example uses their Kianda email address.
+
+The lookup returns the SharePoint **Username** and **User Id**. Check the account before passing either value to the group rule. Looking up the person leaves group membership unchanged.
 
 For a **Kianda** User picker, use [Lookup user by property](/platform/rules/users/lookup-user-by-property/).
 
 ## Before you get started
 
-Ask the site owner for a test account that the [SharePoint connection](/platform/connectors/sharepoint/) can find. Use the same site as the intended **Atlas reviewers** group. In **Administration > Designer**, open a test form and add the following fields.
+Choose a test reviewer with a Kianda account and a matching SharePoint account. Confirm that the [SharePoint connection](/platform/connectors/sharepoint/) points to the site that contains **Atlas reviewers**. In **Administration > Designer**, open a test form and add the following fields.
 
 | Field | Purpose |
 | --- | --- |
-| **Contact email** | Enter the approved test address. In the example this field is in **Supplier details**. |
+| **Contact email** | Enter the reviewer's Kianda email address, for example `reviewer@example.org`. |
 | **SharePoint username** | Display the account returned by SharePoint. |
 | **SharePoint user ID** | Keep the returned identifier for a later group rule. |
 | **Lookup message** | Show a reported error separately from the account details. |
@@ -30,7 +32,9 @@ Use [Text boxes](/platform/controls/input/textbox/) for these values and make th
 
 ![Find user by is set to Email. The Search term field points to Contact email under Supplier details.](/images/sp-guide-search.jpg)
 
-*Use Display name for a known name, Email for an address or Id for a known SharePoint user ID. Change the search field to match your choice.*
+*The example uses Contact email under Supplier details. If that field holds the supplier's address on your form, select a separate Reviewer email field instead.*
+
+Choose **Email** for an email address, **Display name** for a known display name or **Id** for a known SharePoint user ID. A Kianda username can differ from a SharePoint display name. When using **Email**, supply the email address even if the reviewer signs in with a different username.
 
 ### Return the account to the form
 
@@ -47,7 +51,7 @@ Expand **On success mapping**. Select **Add mapping** for each value. Choose the
 
 Under **On error mapping**, choose **Lookup message** and enter `Could not check the account` under **Error message or text**. Confirm with **OK**. Save the design and test the lookup on its own.
 
-**Check the result.** Enter the approved test address and choose **Check user**. Verify the username and ID with the site owner. Now change the address. Both earlier results should disappear before the next search. If they remain, check the reset rule on **Contact email**.
+**Check the result.** Enter your test reviewer's Kianda email address and choose **Check user**. Verify the returned username and ID with the site owner. For example, if SharePoint returns `atlas-reviewer` and `17`, use `17` as the **SharePoint user ID** in the next exercise. Now change the address. Both earlier results should disappear before the next search. If they remain, check the reset rule on **Contact email**.
 
 ### User tip ![Target icon](/images/05.png)
 
