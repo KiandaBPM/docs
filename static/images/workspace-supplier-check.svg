@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="334" viewBox="0 0 552 334" role="img" aria-labelledby="title desc">
+  <title id="title">What happens when the buyer selects Submit?</title>
+  <desc id="desc">If the cost is at least €1,000 and Supplier is blank, the form stays open for correction. Otherwise the supplier check passes and submission continues.</desc>
+  <rect x="1" y="1" width="550" height="332" rx="14" fill="#f6f9fc" stroke="#cfdeea"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" fill="#163453">
+    <rect x="95" y="18" width="362" height="105" rx="10" fill="#133b64"/>
+    <g fill="#fff">
+      <text x="276" y="46" font-weight="700" font-size="19" fill="#a5e5ff">On Submit</text>
+      <text x="276" y="78">Is the cost at least €1,000</text>
+      <text x="276" y="105">and the supplier blank?</text>
+    </g>
+    <path d="M276 123v25H141v49m135-49h135v49" stroke="#466987" stroke-width="2.5" fill="none"/>
+    <path d="M134 192h14l-7 11zm270 0h14l-7 11z" fill="#466987"/>
+    <g font-weight="700" font-size="19">
+      <rect x="105" y="153" width="72" height="32" fill="#f6f9fc"/>
+      <text x="141" y="176">Yes</text>
+      <rect x="375" y="153" width="72" height="32" fill="#f6f9fc"/>
+      <text x="411" y="176">No</text>
+    </g>
+    <rect x="18" y="205" rx="10" width="246" height="111" fill="#fff4e0" stroke="#db9f43"/>
+    <text x="141" y="236" fill="#793c0a" font-weight="700">Pause</text>
+    <text x="141" y="266">Show the message.</text>
+    <text x="141" y="293">Keep the form open.</text>
+    <rect x="288" y="205" rx="10" width="246" height="111" fill="#e1f6ef" stroke="#54a691"/>
+    <text x="411" y="236" fill="#0c564b" font-weight="700">Continue</text>
+    <text x="411" y="266">Run the remaining</text>
+    <text x="411" y="293">submission rules.</text>
+  </g>
+</svg>

@@ -1,85 +1,86 @@
 ---
 title: "Support"
+weight: 3
 typora-root-url: ..\..\..\..\static
+description: "Find an existing ticket, describe the impact of a problem and inspect Application Logs without losing evidence or repeating an action."
 ---
 
-The **Support** function is available to users with a designated role, for example, **Manage partners**, **Designer** or **Administrator** and is found in the left-hand side pane, under **More**. This function allows you to log support tickets and view application logs.
+Use **Support** to track a problem and, if you have access, investigate application errors. A ticket keeps the conversation about one issue together. A log entry records an event that may help explain it. For instructions on how to configure a feature, try [Help](/platform/general/help/) first.
 
 ## How to get started
 
-To use the **Support** function:
+Select the **Administration** cog at the top right of your workspace, then **Support**. On **Support tickets**, check for an existing report before creating another one. If the cog or Support is missing, use your organisation's support contact. They can check the same problem on your behalf.
 
-1. Click on **More** in the left-hand side pane and then click on **Support**. 
+![Application Logs and New Ticket buttons on the Support tickets page.](/images/workspace-support.jpg)
 
-2. You can view any current tickets or logs in the main view pane. 
+*Use [Application Logs](#application-logs) to investigate an event. Use [New Ticket](#to-create-a-new-ticket) to report a separate issue.*
 
-   ![Support view](/images/support-function-updated.jpg)
-
-   
-
-   These are two main areas: [**Support tickets**](#support-tickets) and [**Application logs**](#application-logs). These areas are explained in more detail below. 
-   
-   
 ## Support tickets
-Support tickets can be raised and viewed through this area of the platform.
-
-Existing support tickets appear within this section, showing the **title** of the ticket, **date** it was issued and **status**. 
 
 ### Existing tickets
 
-1. Click on the **name** of a ticket to view ticket details, such as who raised the ticket and a description of the issue. The date and time that the ticket is raised is visible, along with the status of the ticket.
+1. Start with **Open Tickets**. If the report has moved, check **Resolved Tickets**, **Closed Tickets** or **All Tickets**. **Archived Tickets** and **Cancelled Tickets** are separate views.
+2. Find the **Ticket Number** or **Subject**. Compare **Status**, **Priority**, **Created** and **Modified** to make sure it is the right report. Use **Refresh data** for the latest results.
+3. Open the ticket and read the last response. If a reply is available, add what changed, when you retested and whether you still need help. Keep updates on the same ticket.
 
-   ![Support ticket details example](/images/existing-support-ticket-eg.jpg)
-
-2. Click on **update status** to change the title of the field or update the status. 
-
-   ![Update ticket status](/images/new-thread.jpg)
-
-   The **Create a new thread** dialog box showing the title and description. Here the status can be changed to become: **Open**, **Resolved** (resolved from the Kianda support side) or **Closed** (the customer is satisfied with the resolution and has closed the ticket). Click on **Close** to exit without saving or **OK** to submit changes.
-
-3. Click on **reply** to add a comment to the ticket. The **Post a reply** dialog box opens. 
-
-   ![Post comment](/images/post-comment.jpg)
-
-   Here you can add a comment in the **Description** box which can be styled in various way, for example to change the font colour, paragraph layout, add tables, links or images. There is also a **Help** button ![Help button](/images/help-button.jpg) that gives you Keyboard shortcuts to change the style. 
-
-   
-
-   Click on **Close** to exit without saving or **OK** to submit changes.
-
-
+A proposed fix may appear under **Resolved Tickets**. Test the original steps safely. If you have the option to close the ticket, do so once you have confirmed the outcome. If the problem persists, reply with the result on the existing ticket where possible.
 
 ### To create a new ticket
 
-1. Click on the **Add new** button.
-2. In the **Create a new thread** dialog box, enter a **Title**, **Description** and set the ticket **status**, typically Open. 
+Check your organisation's support arrangements before sending a request. Have the time of the problem, your time zone, the relevant process and the steps you took ready. You can find **System version** in [your profile](/platform/general/quickaction/#user-profile).
 
-   ![New support ticket](/images/new-ticket-thread.jpg)
+1. Select **New Ticket**. In **Create Support Ticket**, describe the symptom in the **Title** field. Use up to 100 characters.
+2. Choose a **Ticket Type**. Use **General Query** for a question, **Request** for something you need or **Bug Report** for behaviour that appears incorrect.
+3. Choose **Priority** (**Low**, **Medium** or **High**) for urgency. Set **User Impact** separately. Check that the initial values of **Low** and **Minor** fit the actual situation.
 
+[![New ticket fields showing Title, Ticket Type, Priority set to Low, User Impact set to Minor and optional Related Process.](/images/workspace-ticket.jpg)](/images/workspace-ticket.jpg)
 
+*Select the image to enlarge it. The question mark beside **User Impact** explains the three levels.*
 
+| User Impact | What is happening |
+| --- | --- |
+| **Minor** | One person is affected and has a workaround. |
+| **Major** | Multiple people are affected and part of the system is disrupted. |
+| **Critical** | An outage stops business processes. |
 
+4. Choose **Related Process** if relevant. In **Description**, give the steps, expected result, actual result, time, scope and any workaround. Include the browser and whether you were online.
+5. If evidence is needed, **Add Attachments** accepts up to 10 files. Remove personal data, credentials, private links and unrelated details. Share only information your organisation permits.
+6. Review the report. **Create Ticket** sends it. **Close** exits the dialog. After sending, find the ticket in the list and keep the **Ticket Number** for follow-up.
 
+### Worked example — a purchase disappears from the list
 
+Suppose a buyer can open a completed request from an alert, but a dashboard intended to show their own purchases omits it. Check the List's [record selection and filters](/platform/pages/list/#decide-what-the-list-should-show) first. An assignments queue can legitimately drop completed work.
 
+If the problem remains, use this fictional example as a model for your description. You can practise writing it without sending a ticket.
+
+> **Title** — Completed purchase missing from my register after refresh
+>
+> **Description** — At 10:15 UTC on 12 May, I opened Practice purchases in Chrome while online. I cleared the search and filters and refreshed Purchase requests. I expected my completed Conference microphones request to appear. The row was missing. I could still open the same ID from an alert. One buyer is affected and can continue using the alert.
+
+<details><summary>Which User Impact fits this report? What would change it?</summary>
+<p>Choose <strong>Minor</strong>. One buyer can continue through the alert. If several buyers lose access to part of the register, check whether <strong>Major</strong> fits. If an outage stops purchasing altogether, choose <strong>Critical</strong>. A deadline can make the original problem urgent even when only one person is affected. Express that urgency in <strong>Priority</strong>.</p>
+</details>
+
+The report gives support two ways to look for the same purchase without asking the buyer to submit it again.
 
 ## Application logs
 
-System logs appear in this section when you click on **Load errors**. Logs are listed by **date**, **url/area**, for example a User update, a system generated Message, User and **Browser** involved in the log entry. 
+Select **Application Logs** on the Support tickets page. Logs can contain information about other people and processes. Inspect only the entries you need.
 
-1. Click in the **search box** and enter text to search for logs based on key word entry. 
+1. In **Error Summary**, choose **Today**, **Week**, **Month** or **All Time** to review frequent application areas over that period. Check the highlighted period before interpreting the totals.
+2. In the log list, search for a distinctive word from the error. Compare **Date & Time**, **Area** and **Message** with the reported action. Check **User** and **Browser** privately to distinguish similar events.
+3. Use **Refresh data** to update the list. Record the relevant time and a short, sanitised description. Select **Back to Support** to return to the tickets.
 
-2. If there are several pages of logs, click on the **page number** to see entries for that page. 
+![Error Summary period options with Month selected. Today, Week and All Time are also available.](/images/workspace-log-period.jpg)
 
-3. Click on **Clear errors** to clear **<u>all existing logs</u>** from the system. Any changes after this time will be added to the logs again and visible to users. To clear existing logs click on **Confirm** in the Remove all errors from log dialog box, or else click on **Cancel** to cancel the deletion.
+*The highlighted period belongs to the summary. Check the timestamp on the individual entry as well.*
 
-   ![Remove all errors from log dialog box](/images/remove-all-errors-confirm.jpg)
+If nothing matches, broaden the search and check the time zone. A missing log entry cannot confirm whether a record was saved. Check the record's [history](/troubleshooting/version-history-and-auditing/) and [rule diagnostics](/troubleshooting/rule-diagnostics/) before retrying an action. Running a rule again can repeat a message or an update.
 
+**If an older view offers Clear errors, leave it alone during investigation.** It permanently removes all existing log entries. To reset a search, remove the search text.
 
+<a id="whats-next--idea-iconimages18png"></a>
 
+### What's next
 
-### What's next  ![Idea icon](/images/18.png)
-
-To read more about how to create processes and forms go to [Application Designer](/platform/application-designer/).
-
-To find out about other ways to get help and support, go to [Help](/platform/general/help).
+[Find the right guide](/platform/general/help/) · [Check a rule in preview](/troubleshooting/rule-debugger/) · [Report a documentation issue](/platform/general/help/#feedback)

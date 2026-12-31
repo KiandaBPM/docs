@@ -2,55 +2,56 @@
 title: "Platform"
 weight: 2
 typora-root-url: ..\..\static
-description: "Platform guides. Provides a detailed information for administrators on specific platform features"
+description: "Learn how a process design, forms, rules, saved records and dashboard pages fit together. Try a purchase request and choose your next guide."
 ---
 
 ## What is Kianda?
 
-Kianda is the most flexible low-code platform that you can use to create digital business processes. Kianda can be used in two ways:
+Kianda is a low-code platform for building business applications. A **process** describes how work moves from start to finish. A **record** is one case going through that process. If two people request the same microphone, they use the same process design but each saved request has its own ID.
 
-- As a **Designer or Administrator** you can use the platform to **design digital applications** to drive your business. Prototypes can be built quickly and easily without the need for coding experience using Kianda **Designer** to create processes and forms to look and work the way you want.  Choose from 16 predefined field types and 60 rules to create your forms within your processes. And if you don't like those and have some coding experience, use the no-code part of the platform Kianda **Developer** to create customised field, rule and dashboard widgets. 
-- As a **platform user**, use the platform to **input data**, or gather and **use data from external data sources** like SharePoint or SAP, and then **monitor process execution in a dashboard** using seven widget types, from lists to chart, to get an at-a-glance overview of efficiencies or bottlenecks in your organisation. Forms and processes can also be shared with partner organisations or sent as anonymous links for third parties to complete.
-
-
+[Try a purchase request without signing in](/quick-start/#try-it-here) or [find your way around a workspace](/platform/general/).
 
 ## How does Kianda work?
 
-The Kianda platform low-code platform is created with flexibility in mind, allowing simple user interactions to build complex processes.
+Start with three questions. What information does someone need to give you? Who acts on it? How will they find that work again?
 
-Kianda has been constructed using an **Model, View, Controller (MVC) approach** (Model, View, Controller). This approach allows designers to build mobile-responsive applications via **rapid User Interface (UI) prototyping**. The UI provides an easy way to build an application by clicking, scrolling, and drag and drop of fields. The layout both provides a way to both build the application or process schema, and to capture and monitor data at run-time.
+| What you build | What people use |
+| --- | --- |
+| A process design in [Designer](/platform/designer/) | A published version that people can use to start new requests. A draft lets you work on the next change. |
+| [Forms](/platform/designer/forms/) with [controls](/platform/controls/) | A place to enter answers, read instructions and take actions. Each form can have its own [owners](/platform/designer/forms/owners/). |
+| [Rules](/platform/rules/) and conditions | A check on a value, a calculation or a handover to the next person. |
+| [Pages](/platform/pages/) with widgets | A dashboard to start work, reopen a saved record or compare results across many records. |
 
+A process can start with one form. If a reviewer needs a separate decision, add a second form to the same process. Both people can work on the same record at different stages. A buyer's personal list and a reviewer's queue can show different selections of those records.
 
+### The Kianda rules engine
+
+You can attach rules to fields, forms or the process itself. A rule runs in response to an **event**, such as selecting a button. A **condition** limits when the **action** runs. Several rules can respond to one event, so order matters. For example, check the answers before saving a request or contacting an approver.
+
+**Worked example — catch a missing supplier**
+
+A team wants the buyer to choose a supplier for purchases of €1,000 or more. Smaller requests can go ahead without one. Leave **Supplier** optional and put a [Validate input](/platform/rules/form-actions/validate-input/) rule on **Submit**. Its condition describes the case to stop.
+
+![On Submit, a cost of at least €1,000 and a blank supplier together stop submission. Otherwise the remaining rules can run.](/images/workspace-supplier-check.svg)
+
+1. In the [Quick start simulation](/quick-start/#try-it-here), select **Try €1,000**. Leave **Supplier** blank for the conference microphones and select **Submit**. The message should leave the answers in place.
+2. Choose **Birch Audio** and submit again. In the **Practice register**, select the new ID and check the saved cost and supplier.
+3. Select **Try €999.99**. Check that the supplier is blank. Predict what happens, then select **Submit**.
+
+<details><summary>Why does one cent change the result?</summary>
+<p>Both tests must be true for the warning to appear. At €999.99 only the blank supplier test is true. At €1,000 with Birch Audio only the cost test is true. Both requests pass this check. Making Supplier required on the field would also block the smaller request.</p>
+</details>
+
+The simulation keeps the exercise in your browser. To build it in a test workspace, [create the form](/quick-start/form-controls-layout/), [add supplier choices](/quick-start/connect-your-data/), [build the check](/quick-start/plan-your-process/) and [publish a register](/quick-start/publish-your-process/).
 
 ### What's under the 'hood'?
-![Man peering under the hood or bonnet of a car](/images/carhood.png)
 
-The MVC approach enables user or system-supplied data captured through fields within forms, to react or trigger defined rules associated with fields, forms or processes, via the **rules engine**. 
+Designer stores the forms, controls and rules in a process definition. A useful way to think about the model, view and controller (MVC) pattern is to separate the **data** in the record, the **view** that displays it and the **logic** that responds to user actions. Changing a column on a dashboard changes the view. Changing validation changes how the form behaves.
 
-### The Kianda **rules-engine**
-The Kianda rules engine consists of:
-1. Rule blocks - these are blocks that unlock specific functionality using a toolkit approach
-2. Flexible and declarative conditional logic 
+<a id="what-makes-kianda-great-is-the-simplicity-and-unbounded-flexibility-it-gives-citizen-developers-and-low-code-developers-alike-when-building-web-based-process-apps"></a>
 
-These two components (rule blocks and conditional logic) are used extensively and recursively by designers to build the required orchestration of actions or rules that interact with data to provide the required functionality for your apps or processes.
+## Where to go next
 
-The rules engine, combined with conditional logic enables designers to build ambitious, progressive web applications or end-to-end digital business processes that offer both a great UI and high performance.
-
-In addition to the rules engine, CSS3, HTML5, EmberJS, WebApi and NodeJS are some of the underlying technologies used within the platform.
-
-{{% alert title="" %}}
-> #### What makes Kianda great is the simplicity and unbounded flexibility it gives citizen developers and low-code developers alike when building web based process apps.
-{{% /alert %}}
-
-![Chart of Kianda benefits](/images/chartgraphic.png)
-
-In summary the Kianda platform provides an ideal interface for rapid prototyping and delivering outcomes quickly.
-
-
-
-
-
-
-
-
-
+- **Use existing data.** Replace a fixed supplier list with an approved [data source](/platform/connectors/). Check which records the connection and the person using it may access.
+- **Bring in another person.** [Assign a form](/platform/rules/workflow/assign-form/) to an internal reviewer. For an external participant, compare a [partner portal](/platform/portals/) with an [anonymous link to a particular form](/platform/rules/communications/anonymous-form-link/). Review access before sharing.
+- **Extend the platform.** When standard controls and rules cannot provide the behaviour you need, use [Developer](/low-code/) to build reusable fields, rules or page widgets with [Ember and Handlebars](/low-code/emberjs/). For a separate application that needs to work with records, start with the [REST APIs](/apis/).
