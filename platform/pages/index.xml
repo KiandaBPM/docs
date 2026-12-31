@@ -1076,198 +1076,121 @@ hide_summary: true -->
 &lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
 &lt;h2 id="whats-next">What&amp;rsquo;s next&lt;/h2>
 &lt;p>Use &lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text&lt;/a> for lasting instructions, &lt;a href="https://docs.kianda.com/platform/pages/link/">Link&lt;/a> for a shortcut or &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">Dashboard widgets&lt;/a> to plan the reader&amp;rsquo;s next task.&lt;/p></description></item><item><title>Platform: Custom dashboard widgets</title><link>https://docs.kianda.com/platform/pages/custom/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/custom/</guid><description>
-&lt;p>There are currently seven pre-defined dashboard widgets that you can add to your dashboard page. However, you can also create and use your own &lt;strong>customised dashboard widgets&lt;/strong>.&lt;/p>
-&lt;p>&lt;strong>Custom dashboard widgets&lt;/strong> will only be available to add to your dashboard page from the widget menu if custom widgets have been created by an Administrator or Designer in your Kianda workspace.&lt;/p>
+&lt;p>A &lt;strong>custom dashboard widget&lt;/strong> is a reusable view that a developer has built for your workspace. It can present information, connect a reader to a process or combine several results in a single view. You choose where it goes on a page, who can see it and which options to use for that placement.&lt;/p>
+&lt;p>First decide what the reader needs to do. A &lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile&lt;/a> can show one total, a &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a> can open the underlying records and a &lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart&lt;/a> can compare groups. Consider a custom widget for a specialised view, such as a calendar that opens the corresponding form or a rate calculated from two processes.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To add a &lt;strong>Custom widget&lt;/strong> to a Kianda dashboard:&lt;/p>
+&lt;p>You need permission to edit the &lt;a href="https://docs.kianda.com/platform/pages/#how-to-create-a-page">dashboard page&lt;/a> and a widget of type &lt;strong>Dashboard Widget&lt;/strong> in the same workspace. Ask its developer which settings, processes and fields it needs, whether it responds to filters and how readers can refresh it.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Open the relevant dashboard page. To learn how to create your first dashboard page, go to &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a dashboard page&lt;/a>.&lt;/p>
-&lt;p>For this example, we&amp;rsquo;ll open a dashboard page called &amp;lsquo;Annual Leave&amp;rsquo; that currently has a &lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a> and &lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a> on it:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-annual-leave-example2.jpg" alt="Annual Leave dashboard page example 2">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Edit current page&lt;/strong> button from the top dashboard menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a> (in which the &lt;strong>Widget menu&lt;/strong>, &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings.png" alt="Settings">, &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin trash button"> and &lt;strong>Add layout container&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-add-layout-container.jpg" alt="Dashboard Add layout container button"> are available):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-edit-button.jpg" alt="Click Edit current page button to go into Edit mode">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>down arrow&lt;/strong> button in the Dashboard &lt;strong>Widget menu&lt;/strong> to view the available &lt;strong>Custom dashboard widgets&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-select-custom.jpg" alt="Select the Rich Text button in the Dashboard Widget menu">&lt;/p>
-&lt;p>In this example, there are two custom dashboard widgets available - the &amp;lsquo;Expenses dashboard&amp;rsquo; widget and &amp;lsquo;Welcome Banner&amp;rsquo;. We will use the &lt;strong>Welcome Banner&lt;/strong> custom widget for our example.&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: &lt;strong>This eighth type of dashboard widget will only be available to you if Custom dashboard widgets have been created by Administrators or Developers in your Kianda workspace&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Add widget&lt;/strong> dialog box opens with a range of options for your new &lt;strong>Custom dashboard widget&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-add-widget-custom.jpg" alt="Dashboard Add widget dialog box">&lt;/p>
-&lt;p>Choose the options you want:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - You can insert the title you want for your &lt;strong>Custom dashboard widget&lt;/strong> (by replacing the default title shown). In our example, we&amp;rsquo;ll call it &amp;lsquo;Welcome&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout columns&lt;/strong> - You can choose how wide you want your &lt;strong>Custom widget&lt;/strong> to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example, click half-way across the blue bar to create a widget that is 6 columns wide, or click to the very end of the bar to create a column that is 12 columns wide.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Colour scheme&lt;/strong> - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show header&lt;/strong> - You can choose whether or not you want the header of your Custom widget to be shown in the dashboard. In our example, we will de-select the &amp;lsquo;Show header&amp;rsquo; option so that the header is not shown.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible to&lt;/strong> - You can choose who will be able to see the &lt;strong>Custom widget&lt;/strong>. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to &lt;a href="https://docs.kianda.com/platform/administration/users">Users &amp;amp; Groups&lt;/a>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Note - Dashboard page security&lt;/strong>: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the &amp;lsquo;&lt;strong>Visible to&lt;/strong>&amp;rsquo; option in the &lt;strong>Create dashboard page&lt;/strong> dialog box (see Step 3 in &lt;a href="https://docs.kianda.com/platform/pages#how-to-create-a-dashboard-page">How to create a Dashboard page&lt;/a>).&lt;/p>
-&lt;p>You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings (&amp;lsquo;Visible to&amp;rsquo;) that are applied to the &lt;em>individual widgets&lt;/em> within the dashboard (such as a Custom dashboard widget, in this case).&lt;/p>
-&lt;p>See &lt;a href="https://docs.kianda.com/security/process-level-security#dashboard-security">Dashboard security&lt;/a> and &lt;a href="https://docs.kianda.com/security/process-level-security#widget-security">Widget security&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout container&lt;/strong> - This option will only display if you have already created layout containers for your Dashboard page. Here, you can select which layout container you want your new &lt;strong>Custom widget&lt;/strong> to be placed in.&lt;/p>
-&lt;p>A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to &lt;a href="https://docs.kianda.com/platform/pages#how-to-add-layout-containers-to-a-dashboard-page">How to add layout containers to a Dashboard page&lt;/a>.&lt;/p>
-&lt;p>In this example, we can select to place our new Custom dashboard widget into one of three layout containers - Top, Middle or Bottom:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-select-layout-container.jpg" alt="Dashboard Add widget dialog box select Layout container">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Device visibility&lt;/strong> - You can choose what devices and types of internet connections the dashboard &lt;strong>Custom widget&lt;/strong> will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/devicevisibility.png" alt="Device visibility">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when you&amp;rsquo;ve completed the &lt;strong>Add widget&lt;/strong> dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>An &lt;strong>Edit widget&lt;/strong> dialog box automatically opens showing the options you can choose for that particular &lt;strong>Custom dashboard widget&lt;/strong>. The options available will be dependent on the functionality of the custom widget.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>OK&lt;/strong> button when you are finished choosing the options you want (or click on &lt;strong>Close&lt;/strong> to exit the &lt;strong>Edit widget&lt;/strong> dialog box without saving).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Your &lt;strong>Custom widget&lt;/strong> will now be displayed on your dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the insertion of the new widget.&lt;/p>
-&lt;p>Our example of the &amp;lsquo;Welcome banner&amp;rsquo; custom dashboard widget could look like this when inserted and moved to the top of the dashboard page:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-example.jpg" alt="Dashboard Custom widget Welcome banner example">&lt;/p>
-&lt;/li>
+&lt;li>Open the page and select &lt;strong>Edit current page&lt;/strong> in the top toolbar. In &lt;a href="https://docs.kianda.com/platform/pages/#edit-mode">Edit mode&lt;/a>, open the arrow in the widget menu and choose the custom widget by title.&lt;/li>
+&lt;li>In &lt;strong>Add widget&lt;/strong>, choose the placement and audience using the settings below. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Edit widget&lt;/strong>, complete the options provided by the developer. For a report these may include a process, a calculation and conditions. A banner may offer only presentation choices. Select &lt;strong>OK&lt;/strong> to confirm or &lt;strong>Close&lt;/strong> to leave that dialog without applying edits.&lt;/li>
+&lt;li>Check the widget on the page. Select &lt;strong>Save&lt;/strong> in the page toolbar and reopen the dashboard in View mode.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-select-custom.jpg" alt="An earlier dashboard menu lists Expenses dashboard and Welcome Banner under the arrow on the right.">&lt;/p>
+&lt;p>&lt;em>These names belong to one workspace. The custom choices depend on which dashboard widgets are installed.&lt;/em>&lt;/p>
+&lt;h3 id="choose-the-placement-and-audience">Choose the placement and audience&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>What to decide&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Title&lt;/strong>&lt;/td>
+&lt;td>Use a name that will identify this placement when connecting filters, even with its header hidden.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Layout columns&lt;/strong>&lt;/td>
+&lt;td>Use the width bar to choose 1 to 12 columns. Six takes half a row and twelve takes the full row. Expand the layout options to check smaller screens.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Show header&lt;/strong>, &lt;strong>Colour scheme&lt;/strong> and &lt;strong>Hide frame&lt;/strong>&lt;/td>
+&lt;td>Choose navy, green, blue, amber, red or white for the header. Check where readers can refresh the widget before hiding the header or removing the surrounding panel.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Layout container&lt;/strong> and &lt;strong>Custom class&lt;/strong>&lt;/td>
+&lt;td>Select an existing &lt;a href="https://docs.kianda.com/platform/pages/#how-to-add-layout-containers-to-a-dashboard-page">layout container&lt;/a> to group widgets. Use a class defined in your &lt;a href="https://docs.kianda.com/low-code/global-css/">workspace styles&lt;/a> if needed.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Visible to&lt;/strong>&lt;/td>
+&lt;td>Choose users, groups or both from the audience that can already open the page. Check &lt;a href="https://docs.kianda.com/platform/users-groups/">Users and groups&lt;/a> for membership.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Device visibility&lt;/strong>&lt;/td>
+&lt;td>Check Desktop, Tablet, Mobile, Online and Offline. The options start selected. A visible widget may still need an online connection to retrieve its data.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Check &lt;a href="https://docs.kianda.com/security/process-level-security/#dashboard-security">dashboard access&lt;/a>, &lt;a href="https://docs.kianda.com/security/process-level-security/#widget-security">widget visibility&lt;/a> and access to the underlying data separately. Someone outside the page audience cannot gain entry through a widget. A reader who can see the widget may have access to only some records. Test with the intended audience and keep confidential information out of hidden page content.&lt;/p>
 &lt;h3 id="how-custom-dashboard-widgets-are-created">How Custom dashboard widgets are created&lt;/h3>
-&lt;p>A Kianda Administrator or Developer can create &lt;strong>Custom dashboard widgets&lt;/strong> by opening the &lt;strong>Administration&lt;/strong> menu from the left-side menu and clicking on &lt;strong>Developer&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-developer.jpg" alt="Create a Custom field by clicking on Developer from the Administration menu">&lt;/p>
-&lt;p>The Developer resources page opens and displays all of the Custom widgets that have been created - these include &lt;strong>Custom field widgets&lt;/strong>, &lt;strong>Custom rule widgets&lt;/strong> and &lt;strong>Custom Dashboard widgets&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-widgets.jpg" alt="Create new Custom widget Developer resources page">&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: Only &lt;strong>Custom dashboard widgets&lt;/strong> will be shown in the Custom drop-down list in the &lt;strong>Widget menu&lt;/strong> on dashboard pages.&lt;/p>
-&lt;p>To create a new Custom dashboard widget, a Developer/Administrator needs to:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>New widget&lt;/strong> button &lt;img src="https://docs.kianda.com/images/custom-field-new-widget.jpg" alt="New widget button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>An &lt;strong>Edit widget&lt;/strong> dialog box opens, in which they can choose the Title, Unique ID, Widget icon and Widget type for the new custom widget.&lt;/p>
-&lt;p>To create a new &lt;strong>Dashboard Widget&lt;/strong>, the Developer/Administrator must choose &amp;lsquo;Dashboard widget&amp;rsquo; as the &lt;strong>Widget type&lt;/strong>, as shown in this example:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget.jpg" alt="Edit widget dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once the Developer/Administrator has completed the &lt;strong>Edit widget&lt;/strong> dialog box and clicks on &lt;strong>OK&lt;/strong>, a workspace opens where they can create their Custom dashboard widget (and a pop-up message displays saying &amp;lsquo;Success saving the widget&amp;rsquo;):&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-workspace.jpg" alt="Custom widget workspace">&lt;/p>
-&lt;p>The two workspaces that are shown, &lt;strong>Widget UI&lt;/strong> and &lt;strong>Widget Code&lt;/strong>, show the default code that the Developer/Administrator can then add to this in order to create a dashboard widget with the functionality they want.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When they have finished working on the new custom dashboard widget, they need to click on the &lt;strong>Update&lt;/strong> button and a pop-up message will say &amp;lsquo;Widget updated&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Close&lt;/strong> button to close the custom dashboard widget workspace.&lt;/p>
-&lt;p>The new &lt;strong>custom dashboard widget&lt;/strong> will now be listed in the &lt;strong>Widgets&lt;/strong> screen in the Developer section:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-listed.jpg" alt="Custom dashboard widget listed in Widgets in Developer">&lt;/p>
-&lt;p>Designers will now be able to see and use the new custom dashboard widget from the &lt;strong>Custom&lt;/strong> section of the &lt;strong>Dashboard Widgets menu&lt;/strong> when they are adding widgets to dashboard pages.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-menu.jpg" alt="Custom dashboard widget example in the widget menu">&lt;/p>
-&lt;p>To learn more about how to create &lt;strong>Custom dashboard widgets&lt;/strong>, go to &lt;a href="https://docs.kianda.com/getting-started/welcome/low-code#dashboard-widget">Creating a custom Dashboard widget&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Developer&lt;/strong> &amp;gt; &lt;strong>Widgets&lt;/strong>, a developer selects &lt;strong>Add new&lt;/strong>, gives the definition a title, unique ID, icon and optional group, then chooses &lt;strong>Dashboard Widget&lt;/strong> and selects &lt;strong>OK&lt;/strong>. They build the settings and runtime views in &lt;strong>Widget UI&lt;/strong> and the behaviour in &lt;strong>Widget Code&lt;/strong>. &lt;strong>Update&lt;/strong> compiles the shared definition. They can then close the editor and check the widget list.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/component-guide-list.jpg" alt="The Widgets list with Add new above an empty list of definitions.">&lt;/p>
+&lt;p>&lt;em>An empty list explains why the designer has no custom choices. Field and Rule widgets also have their own destinations.&lt;/em>&lt;/p>
+&lt;p>Several placements can use one definition with different settings. A developer changing the code should check all the places that use it. See &lt;a href="https://docs.kianda.com/low-code/page-widget/">Page widget development&lt;/a> for the full implementation.&lt;/p>
 &lt;h3 id="how-to-edit-custom-dashboard-widgets">How to edit Custom dashboard widgets&lt;/h3>
-&lt;p>To edit a &lt;strong>Custom dashboard widget&lt;/strong> on a dashboard page:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>In the dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to view the page in &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a> (in which the &lt;strong>Widget menu&lt;/strong>, &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings.png" alt="Settings"> and &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin trash button"> are available).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the Custom dashboard widget&amp;rsquo;s &lt;strong>Update configuration&lt;/strong> (Edit) button &lt;img src="https://docs.kianda.com/images/dashboard-update-configuration.jpg" alt="Dashboard update configuration button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-update-config.jpg" alt="Select Dashboard Link widget Update configuration button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit widget&lt;/strong> dialog box opens, enabling you to make whatever changes are available to you for that particular custom dashboard widget (this will depend on the range of options and functionality the Developer/Administrator who created it gave it). These will be the same options as were outlined in Step 6 of &lt;a href="#how-to-get-started">How to get started&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Making the changes you want and then click &lt;strong>OK&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>Custom dashboard widget&lt;/strong> will be shown on the Dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="how-to-move-custom-dashboard-widgets">How to move Custom dashboard widgets&lt;/h3>
-&lt;p>To move a &lt;strong>Custom widget&lt;/strong> on a dashboard page:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboard Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the Custom dashboard widget&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-widget-draghandle.jpg" alt="Dashboard widget drag handle button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-move.jpg" alt="Custom dashboard widget drag handle">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Drag and drop the widget where you want it to go on your dashboard.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="how-to-delete-custom-dashboard-widgets">How to delete Custom dashboard widgets&lt;/h3>
-&lt;p>To delete a &lt;strong>Custom dashboard widget&lt;/strong> from your dashboard:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the widget&amp;rsquo;s &lt;strong>Remove widget&lt;/strong> (Bin/Trash icon) button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-delete.jpg" alt="Delete Dashboard Rich Text widget">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A &lt;strong>Delete widget&lt;/strong> dialog box will open. Click on &lt;strong>OK&lt;/strong> to delete the widget (or click on &lt;strong>Cancel&lt;/strong> if you wish to cancel the deletion).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-delete-widget-dialog.jpg" alt="Dashboard Delete widget dialog">&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>In Edit mode, select &lt;strong>Update configuration&lt;/strong> (pencil) on the widget. Change the options specific to this placement, confirm with &lt;strong>OK&lt;/strong> and save the page. If you change a process, check any number fields, conditions and filter connections against the new process.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-update-config.jpg" alt="The pencil on a custom widget shows Update configuration.">&lt;/p>
+&lt;p>&lt;em>Use the pencil for what this widget does, such as which records it counts.&lt;/em>&lt;/p>
 &lt;h3 id="how-to-edit-custom-dashboard-widget-settings">How to edit Custom dashboard widget settings&lt;/h3>
-&lt;p>To update or edit your &lt;strong>Custom dashboard widget&lt;/strong> settings:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On your dashboard, click on the &lt;strong>Edit current page&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-current-page.jpg" alt="Edit button"> in the top menu to go into &lt;a href="https://docs.kianda.com/platform/pages#dashboards-edit-mode">Dashboards Edit mode&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Update widget settings&lt;/strong> (Cog) button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Dashboard Update widget settings button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-settings.jpg" alt="Dashboard Update widget settings button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit widget&lt;/strong> dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the &lt;strong>Add widget&lt;/strong> dialog box discussed in Step 4 of &lt;a href="#how-to-get-started">How to get started&lt;/a>).&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-edit-widget.jpg" alt="Dashboard Link widget Edit widget dialog box">&lt;/p>
-&lt;p>In our example, we could choose to reduce the width of the &lt;strong>Custom dashboard widget&lt;/strong> to be 4 columns wide, by clicking to the left of the existing blue bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> to confirm the changes you&amp;rsquo;ve made to the widget settings (or click on &lt;strong>Close&lt;/strong> if you don&amp;rsquo;t want to retain any changes).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The updated &lt;strong>Custom dashboard widget&lt;/strong> will display on your dashboard. Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu to save the changes you&amp;rsquo;ve made.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>Use &lt;strong>Update widget settings&lt;/strong> (cog) to reopen the presentation and audience options. For example, reduce &lt;strong>Layout columns&lt;/strong> from 12 to 4 to use one third of the row. Confirm with &lt;strong>OK&lt;/strong> and check the result at mobile width.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-widget-settings.jpg" alt="The cog beside the configuration pencil shows Update widget settings.">&lt;/p>
+&lt;p>&lt;em>Use the cog for how this placement looks and who sees it.&lt;/em>&lt;/p>
+&lt;h3 id="how-to-move-custom-dashboard-widgets">How to move Custom dashboard widgets&lt;/h3>
+&lt;p>In Edit mode, drag the widget by its handle. To group it with other widgets, check its &lt;strong>Layout container&lt;/strong>. After moving a filter or its results, check that readers can reach both on a small screen.&lt;/p>
+&lt;h3 id="how-to-delete-custom-dashboard-widgets">How to delete Custom dashboard widgets&lt;/h3>
+&lt;p>Check which filters target the widget. Choose &lt;strong>Remove widget&lt;/strong> (bin) on the placement and select &lt;strong>OK&lt;/strong> in &lt;strong>Delete widget&lt;/strong>, or &lt;strong>Cancel&lt;/strong> to keep it. Review the connections and save the page. Removing a placement leaves the shared definition available in Developer.&lt;/p>
 &lt;h3 id="saving-changes">Saving changes&lt;/h3>
-&lt;p>Make sure to save any changes you make to your &lt;strong>Custom dashboard widget&lt;/strong> by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/dashboard-save-button.jpg" alt="Dashboard Save button"> in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won&amp;rsquo;t include any of the changes made to it since the dashboard page was last saved.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Custom dashboard widgets&lt;/strong>, find out more about the other types of &lt;strong>Dashboard widgets&lt;/strong> you can add to your Kianda dashboard:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/chart/">Chart widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/tile/">Tile widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough widget&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/custom/">Custom dashboard widget&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Conditions</title><link>https://docs.kianda.com/platform/pages/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/conditions/</guid><description>
+&lt;p>&lt;strong>OK&lt;/strong> confirms a dialog. &lt;strong>Save&lt;/strong> in the page toolbar keeps the page changes, including moves and removals. Leaving the editor without saving can lose those changes. Reopen the page as a reader and check its saved configuration.&lt;/p>
+&lt;h2 id="worked-example--put-a-welcome-banner-above-a-request-list">Worked example — put a welcome banner above a request list&lt;/h2>
+&lt;p>Suppose the workspace includes a &lt;strong>Welcome Banner&lt;/strong> widget with its own heading. Readers should see the introduction once, followed by instructions and the requests they can open.&lt;/p>
+&lt;ol>
+&lt;li>Open a test dashboard with a &lt;a href="https://docs.kianda.com/platform/pages/richtext/">Rich Text&lt;/a> widget and a List. Select &lt;strong>Edit current page&lt;/strong>, open the menu arrow and choose &lt;strong>Welcome Banner&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Title&lt;/strong> to &lt;strong>Welcome&lt;/strong>, choose &lt;strong>12&lt;/strong> columns and clear &lt;strong>Show header&lt;/strong>. Check the audience and confirm the dialog.&lt;/li>
+&lt;li>Complete the banner&amp;rsquo;s own settings. Move it above the instructions and the list. Save the page and reopen it at desktop and mobile widths.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/dashboard-custom-example.jpg" alt="An earlier Annual leave page with a full-width Welcome banner above information, a filter and a request list.">&lt;/p>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The banner spans the row with a single heading. The instructions and list remain accessible below it. If the goal is simply to display formatted introductory text, you can build that with a Rich Text widget.&lt;/p>
+&lt;h2 id="check-a-custom-report-against-known-records">Check a custom report against known records&lt;/h2>
+&lt;p>For a data-driven test, use the &lt;a href="https://docs.kianda.com/low-code/page-widget/#3-build-a-complete-summary-metric">Summary metric example&lt;/a> if the developer has installed it. Leave &lt;strong>Show header&lt;/strong> selected for &lt;strong>Refresh&lt;/strong>. Use a test process with exactly three accessible records containing &lt;strong>2&lt;/strong>, &lt;strong>3&lt;/strong> and &lt;strong>7&lt;/strong> hours in a number field.&lt;/p>
+&lt;ol>
+&lt;li>Open the pencil, choose the process, &lt;strong>All accessible&lt;/strong> and &lt;strong>Count&lt;/strong>. Clear any conditions for the first check. Confirm, save and refresh. Expect &lt;strong>3&lt;/strong> records.&lt;/li>
+&lt;li>Choose &lt;strong>Sum&lt;/strong> and the hours field. Expect &lt;strong>12&lt;/strong> hours. Change to &lt;strong>Average&lt;/strong> for &lt;strong>4&lt;/strong> hours per record. Refresh after each change.&lt;/li>
+&lt;li>Switch back to &lt;strong>Sum&lt;/strong>. If a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter&lt;/a> is connected, select a group containing just the first two records. Expect &lt;strong>5&lt;/strong> hours. Clear the selection and check that &lt;strong>12&lt;/strong> returns.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/widget-guide-measures.svg" alt="Three requests of 2, 3 and 7 hours give a count of 3, a sum of 12 and an average of 4.">&lt;/p>
+&lt;p>&lt;em>The report uses the same three records throughout. A connected filter changes which records contribute to the answer.&lt;/em>&lt;/p>
+&lt;h2 id="if-a-custom-widget-looks-wrong">If a custom widget looks wrong&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>First check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>No custom entry appears&lt;/td>
+&lt;td>Check Edit mode, workspace, title and &lt;strong>Dashboard Widget&lt;/strong> type with the developer.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A reader sees the page but no widget&lt;/td>
+&lt;td>Check &lt;strong>Visible to&lt;/strong>, device and connection options. For missing rows, check record permissions and conditions.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The total ignores a filter&lt;/td>
+&lt;td>Check the target placement and field mapping. Confirm that this implementation reads the current conditions when refreshed.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A saved change seems to have disappeared&lt;/td>
+&lt;td>Confirm the page was saved after the dialog. Check whether you edited a different placement of the same type.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
+&lt;p>Compare the &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">built-in widgets&lt;/a>, including &lt;a href="https://docs.kianda.com/platform/pages/chartv2/">Chart v2&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/link/">Link&lt;/a> and &lt;a href="https://docs.kianda.com/platform/pages/walkthrough/">Walkthrough&lt;/a>. For custom behaviour, share the &lt;a href="https://docs.kianda.com/low-code/page-widget/#verify-a-widget-in-the-workspace">developer verification checklist&lt;/a> with the widget author.&lt;/p></description></item><item><title>Platform: Conditions</title><link>https://docs.kianda.com/platform/pages/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/conditions/</guid><description>
 &lt;p>A dashboard &lt;strong>condition&lt;/strong> decides which records a widget includes. In a List it determines which rows appear. In a Tile it determines which records contribute to the figure. In a chart it changes the data behind the visual. The records themselves stay unchanged.&lt;/p>
 &lt;p>Use a &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">rule condition&lt;/a> when you want to decide whether an action runs in a process.&lt;/p>
 &lt;h2 id="choose-where-the-condition-belongs">Choose where the condition belongs&lt;/h2>

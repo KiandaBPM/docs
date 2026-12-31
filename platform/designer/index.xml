@@ -119,72 +119,103 @@
 &lt;/tbody>
 &lt;/table>
 &lt;p>To check a handover, select the &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Submit button&lt;/a> and inspect its existing rules. Validation runs first. If it passes, the usual sequence is &lt;strong>Submit form&lt;/strong> → &lt;strong>Save form&lt;/strong> → &lt;strong>Close form&lt;/strong>. Check any assignment rules and conditions before adding another copy of a rule.&lt;/p></description></item><item><title>Platform: Components</title><link>https://docs.kianda.com/platform/designer/component/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/designer/component/</guid><description>
-&lt;p>A process &lt;strong>component&lt;/strong> acts like a reusable part of a &lt;strong>process&lt;/strong> made up of &lt;strong>various&lt;/strong> control &lt;strong>fields and rules&lt;/strong>. You can &lt;strong>reuse&lt;/strong> the component in your process designs to save you time and effort when creating each field and rule combination from the beginning. Within the component you can add all preconfigured control types and rules to match your needs, as well as customised field and rules found under &lt;strong>Custom&lt;/strong>.&lt;/p>
-&lt;p>Creating a component will &lt;strong>significantly&lt;/strong> &lt;strong>speed up&lt;/strong> your process &lt;strong>creation time&lt;/strong> if some of your processes demand the &lt;strong>same fields and logic&lt;/strong>. For example if a lot of your processes have sections in common, for example a &lt;strong>Personal Details&lt;/strong> section where a user needs to fill in their &lt;strong>first&lt;/strong> and &lt;strong>last&lt;/strong> &lt;strong>name&lt;/strong>, &lt;strong>email&lt;/strong>, &lt;strong>job role&lt;/strong>, and &lt;strong>phone&lt;/strong> &lt;strong>number&lt;/strong>. To save process creation time, you can create a component with those exact fields and rules you need and then use the component in various process designs.&lt;/p>
-&lt;p>The component you create can be updated at any time. Once you publish your component it can be used in any process of your choice and any processes that already use your component will be automatically updated.&lt;/p>
+&lt;p>A &lt;strong>Component&lt;/strong> is a reusable section of a form. Design its fields, layout and rules together once, then add the section to the processes that need it. A change to a shared validation rule can then reach every process that uses the component. Each process record still holds its own answers.&lt;/p>
+&lt;p>A component has one form. When you add it to another process, the &lt;strong>component field&lt;/strong> in that process refers to the published definition and loads the contents of its form. The process containing the field is sometimes called the &lt;strong>parent process&lt;/strong>.&lt;/p>
+&lt;h2 id="decide-what-to-reuse">Decide what to reuse&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What do you want to do?&lt;/th>
+&lt;th>Where to start&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Group related inputs, give them a common background or show them together on one form&lt;/td>
+&lt;td>Put them in a &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">Panel&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start with a similar layout and let each design evolve independently&lt;/td>
+&lt;td>See how to &lt;a href="https://docs.kianda.com/how-to/reuse-or-clone-process-elements/">import or clone design elements&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Keep the same section and rules consistent across processes&lt;/td>
+&lt;td>Create a &lt;strong>Component&lt;/strong> in Designer.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Give users a new way to enter or display a value&lt;/td>
+&lt;td>Check the &lt;a href="https://docs.kianda.com/platform/controls/input/">input controls&lt;/a> and any &lt;a href="https://docs.kianda.com/platform/controls/custom/">custom fields&lt;/a> available in the workspace.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/component-guide-reuse.svg" alt="A single component supplies the same fields to two processes. Each process stores its own answers.">&lt;/p>
+&lt;p>&lt;em>The design is shared. Reusing the section in a second process leaves its answers independent of the first.&lt;/em>&lt;/p>
+&lt;h2 id="plan-the-shared-section">Plan the shared section&lt;/h2>
+&lt;p>You need access to &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a> and permission to maintain the component and the processes where you will use it. Agree who will maintain the definition. Identify any rules that depend on other fields, data sources or custom controls. Keep a rule with the component when it should apply everywhere. Keep decisions specific to one workflow, such as who approves a request, in that process.&lt;/p>
+&lt;p>Choose field names that are unique across the parent process, including its other forms. A component&amp;rsquo;s visual boundary does not give its fields a separate set of names. Check the names and rule references in each intended design before publishing a change.&lt;/p>
 &lt;h3 id="how-to-create-a-new-component">How to create a new component&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>From the home page, navigate to &lt;strong>Administrator &amp;gt; Designer.&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are in the &lt;strong>Process designer&lt;/strong> screen navigate your mouse to the &lt;img src="https://docs.kianda.com/images/addnew-component.jpg" alt="Idea icon"> button and click the &lt;strong>down arrow.&lt;/strong>&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/component-addnew.jpg" alt="Idea icon">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the dropdown menu click on &lt;strong>Component&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/component-create-new.jpg" alt="Idea icon">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Add new component&lt;/strong> dialog box, fill in the following detail:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/component-add-new-dialog.jpg" alt="Idea icon">&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Title&lt;/strong> - represents the title of your component.&lt;/li>
-&lt;li>&lt;strong>ID&lt;/strong> - represents the &lt;strong>unique&lt;/strong> id of the component. Ensure that the ID entered here is unique across all components and processes.&lt;/li>
-&lt;li>&lt;strong>Description&lt;/strong> - enter a valid description of the component you are creating.&lt;/li>
-&lt;li>&lt;strong>Group&lt;/strong> - using this drop-down list, you can add your component to a existing group or create a new one.&lt;/li>
-&lt;li>&lt;strong>Administrators&lt;/strong> - select the appropriate component administrators from , to read more about process and component administrators visit &lt;a href="https://docs.kianda.com/security/process-level-security">Process security&lt;/a>.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when you are finished filling out the detail. You will be automatically moved to the component designer screen.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>. On &lt;strong>Process design&lt;/strong>, open the arrow beside &lt;strong>Add new&lt;/strong> and select &lt;strong>Component&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Add new component&lt;/strong>, enter a &lt;strong>Process title&lt;/strong> that designers will recognise. Check the suggested &lt;strong>Process ID (unique)&lt;/strong>. Choose an ID that is unique across both processes and components.&lt;/li>
+&lt;li>Use &lt;strong>Description&lt;/strong> to explain what the section collects and any dependencies. Choose or create a &lt;strong>Group&lt;/strong> to organise it. Set &lt;strong>Administrators&lt;/strong> for the people who will look after it. See &lt;a href="https://docs.kianda.com/security/process-level-security/">process security&lt;/a>.&lt;/li>
+&lt;li>Select &lt;strong>Save&lt;/strong>. In the component designer, build the section on its single form. You can combine standard controls, rules and custom fields or rules available in this workspace.&lt;/li>
+&lt;li>Save the design. When the section is ready for reuse, &lt;strong>publish the component&lt;/strong>. This makes it available to designers adding it to a process.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-an-existing-component">Editing an existing component&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/component-guide-new-menu.jpg" alt="The Add new menu offers Component below Process.">&lt;/p>
+&lt;p>&lt;em>Use the arrow to choose what to create. The main button starts a process.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/component-guide-new-component.jpg" alt="Add new component with a title, generated ID, description, group, administrators and Save.">&lt;/p>
+&lt;p>&lt;em>The dialog uses the labels Process title and Process ID even when you are creating a component.&lt;/em>&lt;/p>
+&lt;h3 id="adding-a-component-to-a-process">Adding a component to a process&lt;/h3>
 &lt;ol>
-&lt;li>
-&lt;p>From the home page, navigate to &lt;strong>Administrator &amp;gt; Designer.&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Process designer&lt;/strong> screen, navigate to the folder (if used) where your component is click the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Idea icon">. Note that the type will state &lt;strong>Component&lt;/strong> within the list of all processes and components.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/component-access-edit-copy.jpg" alt="Edit component">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The Edit component dialog will appear allowing you to change some of the detail which include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Title&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Description&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Group&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Administrators&lt;/strong>&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are happy with the changes made to the details, click on &lt;strong>OK&lt;/strong>.&lt;/p>
-&lt;/li>
+&lt;li>Open the &lt;strong>parent process&lt;/strong> in Designer. Select the destination form or the panel that should contain the section.&lt;/li>
+&lt;li>Open &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Components&lt;/strong> and select the published component by title. Check that the component field and its contents appear in the intended section.&lt;/li>
+&lt;li>Check layout, field names and rules that refer to other fields. Save the parent design.&lt;/li>
+&lt;li>Use &lt;strong>Run&lt;/strong> to check the section with test data. Review on-load and button rules first. A &lt;a href="https://docs.kianda.com/platform/designer/#preview-a-process">preview&lt;/a> can create real records or trigger other actions.&lt;/li>
 &lt;/ol>
 &lt;h3 id="accessing-an-existing-component">Accessing an existing component&lt;/h3>
+&lt;p>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>, open the relevant group and look for &lt;strong>Component&lt;/strong> in the &lt;strong>Type&lt;/strong> column. Select the &lt;strong>title&lt;/strong> to open its form and work on the fields and rules.&lt;/p>
+&lt;h3 id="editing-an-existing-component">Editing an existing component&lt;/h3>
+&lt;p>To change the &lt;strong>title&lt;/strong>, &lt;strong>description&lt;/strong>, &lt;strong>group&lt;/strong> or &lt;strong>administrators&lt;/strong>, select the row&amp;rsquo;s &lt;strong>pencil&lt;/strong>, edit the details and confirm the dialog. To change the section itself, open the title, edit the form and save the draft.&lt;/p>
+&lt;p>&lt;strong>Before publishing an update&lt;/strong>, list the processes that depend on the component. Check what happens if you add a required field, rename an input or change a rule. Test each affected design in a test workspace, including a record created with the earlier design where appropriate.&lt;/p>
+&lt;p>The component field tracks the major version of the component it loaded. Kianda uses that version to upgrade the section automatically after a component update. The parent process has its own version history. When checking a change, reopen each dependent design and verify the actual section and its behaviour.&lt;/p>
+&lt;h2 id="worked-example--use-requester-details-in-two-processes">Worked example — use Requester details in two processes&lt;/h2>
+&lt;p>An equipment request and a training request both need a name and a work email. The training course and equipment description belong to their respective processes. This makes the contact section a good candidate for reuse.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>From the home page, navigate to &lt;strong>Administrator &amp;gt; Designer.&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Process designer&lt;/strong> screen, in the list of processes, components and folders, navigate to the until you see your component and click on the &lt;strong>title&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/component-access-edit.jpg" alt="Edit component">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be navigated to the component designer screen.&lt;/p>
-&lt;/li>
+&lt;li>In a test workspace, create &lt;strong>Requester details&lt;/strong> with the unused ID &lt;code>requester-details&lt;/code>. Describe it as “Collect the requester name and work email for a request.”&lt;/li>
+&lt;li>On the component form, add a &lt;strong>Richtext&lt;/strong> field. Type &lt;strong>Requester details&lt;/strong> in its editor, set &lt;strong>Custom CSS class name&lt;/strong> to &lt;code>section-title&lt;/code> and choose the dark blue &lt;strong>Colour scheme&lt;/strong>. Clear &lt;strong>Show title&lt;/strong>.&lt;/li>
+&lt;li>Select the form again. Directly below the heading, add a white &lt;strong>Panel&lt;/strong> with &lt;code>panel-card&lt;/code>, &lt;strong>12&lt;/strong> columns, &lt;strong>Card design?&lt;/strong> set to &lt;strong>No&lt;/strong> and &lt;strong>Show title&lt;/strong> clear. See &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/#build-two-sections-on-one-form">Build two sections on one form&lt;/a>.&lt;/li>
+&lt;li>Select the panel before adding each text box. Set their titles to &lt;strong>Full name&lt;/strong> and &lt;strong>Work email&lt;/strong> and check &lt;strong>Name (Unique)&lt;/strong> for each. Use &lt;code>requesterFullName&lt;/code> and &lt;code>requesterWorkEmail&lt;/code> if they are available in both processes. Make &lt;strong>Work email&lt;/strong> required.&lt;/li>
+&lt;li>Save and publish this test component. Add it to the request form in each test process. Save both designs and preview each one separately.&lt;/li>
+&lt;li>In one preview enter a fictional name and leave the email blank. Check the required indicator. In a fresh preview of the other process, check that the same section appears with its own inputs.&lt;/li>
 &lt;/ol>
-&lt;h3 id="adding-a-component-to-a-process">Adding a component to a process&lt;/h3>
-&lt;p>Once you publish a process it will be able to be included in your process design just like any other form fields.&lt;/p>
-&lt;p>Under the Design controls expand components then choose your component to include it in your process.&lt;/p></description></item></channel></rss>
+&lt;p>&lt;img src="https://docs.kianda.com/images/layout-guide-panel.jpg" alt="Panel settings with panel-card, a white background, 12 columns and Card design set to No.">&lt;/p>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Both forms show a blue heading above a white card with the same two fields. Typing a name in one request leaves the other request unchanged. The course and equipment fields stay outside the shared section.&lt;/p>
+&lt;h2 id="if-the-section-looks-wrong">If the section looks wrong&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The component is missing from Controls&lt;/td>
+&lt;td>Check the workspace, row type and publication of the component itself. Reselect the destination form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The section appears in the wrong card&lt;/td>
+&lt;td>Check which panel was selected when you added it. The heading and the panel are separate controls.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A rule works in one process only&lt;/td>
+&lt;td>Check for duplicate field names, missing inputs or workspace dependencies. Follow the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">rule debugger&lt;/a> to see which condition ran.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Another design still shows an older section&lt;/td>
+&lt;td>Check which component ID the section uses, confirm the update was published and reopen the design. Check whether the designer used a separate copy.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="related-guides">Related guides&lt;/h2>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/designer/forms/">Forms&lt;/a> for organising work into stages and &lt;a href="https://docs.kianda.com/platform/controls/properties/">control properties&lt;/a> for choosing which part of the layout to change.&lt;/p></description></item></channel></rss>

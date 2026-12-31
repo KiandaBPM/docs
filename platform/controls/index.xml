@@ -287,111 +287,104 @@
 &lt;p>Test the complete handover with fictional data in an isolated process. Preview can create records and trigger rules. Check destinations, recipients and permissions before testing. Reopen a saved draft, finish the inspection and check what the reviewer can see after submission.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Start with &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">a button that saves without closing&lt;/a>, or compare the other &lt;a href="https://docs.kianda.com/platform/controls/">control categories&lt;/a>.&lt;/p></description></item><item><title>Platform: Custom controls</title><link>https://docs.kianda.com/platform/controls/custom/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/custom/</guid><description>
-&lt;p>&lt;strong>Custom fields&lt;/strong> are a fourth category of &lt;a href="https://docs.kianda.com/platform/controls/">controls&lt;/a> that are only available to you as a Designer in Kianda if Custom controls have been created by an Administrator or Designer in your Kianda workspace.&lt;/p>
+&lt;p>A &lt;strong>custom control&lt;/strong> is a field that a developer has created for your workspace. You place it on a form in Designer and choose how it should behave there. The same field widget can appear in several processes, each with its own title, position and settings.&lt;/p>
+&lt;p>Start with the answer the form needs to collect. A built-in &lt;a href="https://docs.kianda.com/platform/controls/input/">input control&lt;/a> can capture common values such as text, dates and choices. A custom field can give someone a specialised way to enter or display data, such as selecting a location and seeing its coordinates together. To reuse a whole section of fields and rules, see &lt;a href="https://docs.kianda.com/platform/designer/component/">Components&lt;/a>.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To add a &lt;strong>Custom field&lt;/strong> to a Kianda form:&lt;/p>
+&lt;p>You need permission to edit the process and a &lt;strong>Field&lt;/strong> widget available in the same workspace. Ask the developer for the name to look for, the settings it needs and the value it produces. This matters when you use that value in a rule or report. A field that shows a readable label can store a different value.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Open an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> in the left side menu and clicking on a process, or create a new process in Designer. See &lt;a href="https://docs.kianda.com/getting-started/create-first-process/">Create First Process&lt;/a> to learn how to create your first process.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/designer-open-process.jpg" alt="Open process in Designer">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once you have opened your process, select the form you want to work on (so that the &lt;strong>Edit Form&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen icon"> is shown).&lt;/p>
-&lt;p>In this example, a Training Request form in an Education Request Process has been selected:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-form.jpg" alt="Select form to insert Custom field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the area within the form where you want to insert the new &lt;strong>Custom field&lt;/strong> - in our example, we will select the first panel in the Training Request form:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-location.jpg" alt="Select panel to insert Custom field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Controls&lt;/strong> in the left-hand pane, and, from the four categories of Controls (Input, Layout, Actions and Custom), click on &lt;strong>Custom&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-fields.jpg" alt="Insert Custom field">&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: &lt;strong>This fourth category of Controls will only be available to you if Custom controls have been created by Administrators or Developers in your Kianda workspace&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Custom fields&lt;/strong> available to you will be shown in the expanded &lt;strong>Custom&lt;/strong> menu - in the example shown here, there are three Custom fields available to the form Designer:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-fields-example.jpg" alt="Insert Custom field examples">&lt;/p>
-&lt;p>Click on the &lt;strong>Custom field&lt;/strong> you want to insert and it will be added to your form at the bottom of the form section you have selected.&lt;/p>
-&lt;p>In our example, we can click on the first Custom field listed in the &lt;strong>Custom&lt;/strong> sub-menu - Field widget - the new Custom widget (&amp;lsquo;Field widget 1&amp;rsquo;) is added to the bottom of the panel we had selected and a pop-up message says &amp;lsquo;Field added&amp;rsquo;:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-inserted.jpg" alt="New Custom field inserted">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You can then edit the new &lt;strong>Custom field&lt;/strong> as you want - to do this, select the Custom field (by either clicking on its field title or on its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) and then click the &lt;strong>Edit field&lt;/strong> button.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-edit.jpg" alt="Edit Custom field">&lt;/p>
-&lt;p>The &lt;strong>Edit field&lt;/strong> dialog box will open, showing the range of options available for that particular Custom field.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a> and select a test process. Select the destination form. Check that the &lt;strong>Edit form&lt;/strong> pencil is available.&lt;/li>
+&lt;li>To place the field inside an existing &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">Panel&lt;/a>, select the panel&amp;rsquo;s handle. To add it at form level, select the form.&lt;/li>
+&lt;li>In the left pane, expand &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Custom&lt;/strong>. Choose the field by its widget title. The new field appears at the bottom of the selected area.&lt;/li>
+&lt;li>Select the new field by its title or handle. Check &lt;strong>Field properties&lt;/strong> on the right, then use the pencil to open &lt;strong>Edit field&lt;/strong>. Complete the settings the developer provided and confirm the dialog.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/custom-fields-example.jpg" alt="An earlier Designer menu shows three installed fields under Custom, including Field widget and Help pop-up.">&lt;/p>
+&lt;p>&lt;em>This workspace has three custom fields. Your list depends on the widgets available to you. If there are no field widgets, the Custom category can be absent.&lt;/em>&lt;/p>
 &lt;h3 id="how-custom-controls-are-created">How Custom controls are created&lt;/h3>
-&lt;p>A Kianda Administrator or Developer can create &lt;strong>Custom controls&lt;/strong> by opening the &lt;strong>Administration&lt;/strong> menu from the left-side menu and clicking on &lt;strong>Developer&lt;/strong>:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-developer.jpg" alt="Create a Custom field by clicking on Developer from the Administration menu">&lt;/p>
-&lt;p>The Developer resources page opens and displays all of the Custom widgets that have been created - these include Custom field widgets, Custom rule widgets and Custom Dashboard widgets.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-widgets.jpg" alt="Create new Custom widget Developer resources page">&lt;/p>
-&lt;p>&lt;strong>Note&lt;/strong>: Only &lt;strong>Custom field widgets&lt;/strong> will be shown in the &lt;strong>Custom&lt;/strong> controls menu in Kianda Designer - that is, only Custom widgets with a &amp;lsquo;Type&amp;rsquo; of &amp;lsquo;&lt;strong>Field&lt;/strong>&amp;rsquo;.&lt;/p>
-&lt;p>To create a new Custom Widget, the Developer/Administrator clicks on the &lt;strong>New widget&lt;/strong> button &lt;img src="https://docs.kianda.com/images/custom-field-new-widget.jpg" alt="New widget button">.&lt;/p>
-&lt;p>An &lt;strong>Edit widget&lt;/strong> dialog box opens, in which the Title, Unique ID, Widget icon and Widget type can be chosen:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-edit-widget2.jpg" alt="Edit widget dialog box">&lt;/p>
-&lt;p>When the Developer/Administrator completes the dialog box and clicks on &lt;strong>OK&lt;/strong>, a workspace opens where they can create their Custom widget:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-new-widget-workspace.jpg" alt="Custom widget workspace">&lt;/p>
-&lt;p>Once a &lt;strong>Custom field widget&lt;/strong> has been created, Designers will then be able to see and use that Custom field widget in the &lt;strong>Custom&lt;/strong> section of the &lt;strong>Controls&lt;/strong> menu when designing Kianda forms.&lt;/p>
-&lt;p>To learn more about how to create &lt;strong>Custom field widgets&lt;/strong>, go to &lt;a href="https://docs.kianda.com/getting-started/welcome/low-code#how-to-get-started-as-a-kianda-low-code-developer">Creating a custom field widget&lt;/a>.&lt;/p>
+&lt;p>An administrator or developer with access to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Developer&lt;/strong> opens &lt;strong>Widgets&lt;/strong> and selects &lt;strong>Add new&lt;/strong>. In &lt;strong>Edit widget&lt;/strong>, they enter a title, check the unique ID, choose an icon and any group, select &lt;strong>Field&lt;/strong> and confirm with &lt;strong>OK&lt;/strong>. They implement the views in &lt;strong>Widget UI&lt;/strong>, add the behaviour in &lt;strong>Widget Code&lt;/strong> and select &lt;strong>Update&lt;/strong> to compile their changes.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/component-guide-resources.jpg" alt="The Widgets card in Developer resources opens the list of widget definitions.">&lt;/p>
+&lt;p>&lt;em>Only the Field type belongs in the Custom controls menu. A Rule widget runs an action. A Dashboard Widget appears on a page.&lt;/em>&lt;/p>
+&lt;p>A change to the shared code can affect other forms that use the widget. To change one field&amp;rsquo;s label, width or configuration, work in the process design. For the developer steps, see &lt;a href="https://docs.kianda.com/low-code/field-widget/">Field widget development&lt;/a>.&lt;/p>
 &lt;h3 id="how-to-edit-move-and-delete-custom-fields">How to edit, move and delete Custom fields&lt;/h3>
-&lt;p>To edit a &lt;strong>Custom field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field title or &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">)&lt;/li>
-&lt;li>Click on the &lt;strong>Edit field&lt;/strong> button (Pen icon) &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field button">&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-edit2.jpg" alt="Select Custom field to edit">&lt;/p>
-&lt;p>The &lt;strong>Edit field&lt;/strong> dialog box will open, enabling you to choose from a range of options specific to that particular Custom field. The functionality of the field will depend on what the Custom field was designed to do.&lt;/p>
-&lt;p>To move a &lt;strong>Custom field&lt;/strong>:&lt;/p>
-&lt;ol>
-&lt;li>Select the field&amp;rsquo;s &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">&lt;/li>
-&lt;li>Drag and drop the field wherever you want to move it to within your form.&lt;/li>
-&lt;/ol>
-&lt;p>In our example, we could drag and drop the new Custom field titled &amp;lsquo;Field widget 1&amp;rsquo; so that it comes before the &amp;lsquo;Type of Training&amp;rsquo; List field:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-move.jpg" alt="Custom field drag handle">&lt;/p>
-&lt;p>To delete a &lt;strong>Custom field&lt;/strong> from your form:&lt;/p>
-&lt;ol>
-&lt;li>Select the field (by either clicking on the field&amp;rsquo;s name or its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">)&lt;/li>
-&lt;li>Click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin icon">&lt;/li>
-&lt;li>Click on &lt;strong>OK&lt;/strong> to confirm.&lt;/li>
-&lt;/ol>
-&lt;h3 id="how-to-view-or-edit-custom-control-field-properties">How to view or edit Custom control Field properties&lt;/h3>
-&lt;p>To view or edit the Field properties associated with a &lt;strong>Custom field&lt;/strong>, select the field (by clicking on the field title or its &lt;strong>drag handle&lt;/strong> button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - the &lt;strong>Field properties&lt;/strong> menu will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-field-properties.jpg" alt="Field properties associated with a Custom field">&lt;/p>
-&lt;p>In the example shown here, a &lt;strong>Custom field&lt;/strong> titled &amp;lsquo;&lt;strong>Field widget 1&lt;/strong>&amp;rsquo; has been selected and the Field properties associated with this field are shown in the &lt;strong>Field properties&lt;/strong> menu to the right, including:&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Field type&lt;/strong> - For Custom field widgets, the &amp;lsquo;Field type&amp;rsquo; will be &amp;lsquo;Field widget&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - The Title of the field, in this case &amp;lsquo;Field widget 1&amp;rsquo;. You can change the title here, in Field properties, or in the Edit field dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show title&lt;/strong> - If this is selected, the Custom field title will be shown in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Required&lt;/strong> - If this is selected, the field will be mandatory for the form user.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enabled&lt;/strong> - If this is selected, the user will be able to edit or interact with the field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - If this is selected, the Custom field will be visible in the form.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout&lt;/strong> - The width of the blue bar can be adjusted to change the width of the Custom field as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button &lt;img src="https://docs.kianda.com/images/expand-icon.jpg" alt="Expand button"> to the right).&lt;/p>
-&lt;p>For more details, go to &lt;a href="https://docs.kianda.com/platform/controls/properties#field-properties">Field Properties&lt;/a>.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Edit&lt;/strong> — Select the field and choose the pencil. The options in &lt;strong>Edit field&lt;/strong> depend on the widget. For example, a developer might provide a hint to show when the input is empty.&lt;/li>
+&lt;li>&lt;strong>Move&lt;/strong> — Drag the field by its own handle. Check its position relative to the fields above and below it. Dragging the panel handle moves the whole section.&lt;/li>
+&lt;li>&lt;strong>Delete&lt;/strong> — Check for rules and reports that depend on the field. Select its bin and confirm with &lt;strong>OK&lt;/strong> to remove this field from the form. The widget definition remains in Developer.&lt;/li>
 &lt;/ul>
+&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-edit2.jpg" alt="The field pencil opens configuration. The bin sits next to it and the move handle is on the left.">&lt;/p>
+&lt;h3 id="how-to-view-or-edit-custom-control-field-properties">How to view or edit Custom control Field properties&lt;/h3>
+&lt;p>Select the field itself. The right pane controls the way this field fits into the form. Check &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a> if you see the panel or form settings instead.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Property&lt;/th>
+&lt;th>What to decide&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Field type&lt;/strong>&lt;/td>
+&lt;td>Confirm you have selected the intended custom field. The illustration shows &lt;strong>Field widget&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Title&lt;/strong> and &lt;strong>Show title&lt;/strong>&lt;/td>
+&lt;td>Give the reader a clear prompt. Keep a visible label when the field would otherwise be hard to identify.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Required&lt;/strong>&lt;/td>
+&lt;td>Decide whether an answer is mandatory. Check how the widget treats an empty answer. A hint in an empty box supplies no value.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Enabled&lt;/strong> and &lt;strong>Visible&lt;/strong>&lt;/td>
+&lt;td>Decide when the user can edit the answer and when they can see it. Check the read-only view as well as the editable view.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Layout&lt;/strong>&lt;/td>
+&lt;td>Adjust the blue width bar and expand the layout options to check mobile width. Test a long value and any validation message.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/custom-field-field-properties.jpg" alt="A training form with Field widget 1 selected above Type of Training and the Field properties pane open.">&lt;/p>
+&lt;p>&lt;em>In this training form the field is visible and enabled. Required is clear. The title shown to the reader can be changed independently of the widget&amp;rsquo;s menu entry.&lt;/em>&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Custom controls&lt;/strong>, find out more about how you can use Controls, how you can get started as a Kianda low-code developer, and more about the three other categories of &lt;strong>Controls&lt;/strong> you can add to a Kianda process:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/">Controls&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/getting-started/welcome/low-code/">What is low code?&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/layout/">Layout controls&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/platform/controls/actions/">Actions&lt;/a>&lt;/li>
-&lt;/ul></description></item></channel></rss>
+&lt;p>Select &lt;strong>Save&lt;/strong> in Designer to keep the draft. Use &lt;a href="https://docs.kianda.com/platform/designer/#version-history">Version History&lt;/a> to review earlier process designs. Changes to shared widget code are managed separately in Developer.&lt;/p>
+&lt;p>Before selecting &lt;strong>Run&lt;/strong>, check on-load rules, buttons and external services. Even a preview can create real records or upload files. Use fictional data in an isolated test process. Saving a process design and saving a user&amp;rsquo;s answers are separate actions.&lt;/p>
+&lt;h2 id="worked-example--add-a-booking-reference-to-a-training-request">Worked example — add a booking reference to a training request&lt;/h2>
+&lt;p>This example uses the &lt;strong>Reference text&lt;/strong> widget from &lt;a href="https://docs.kianda.com/low-code/field-widget/#2-build-a-complete-reference-text-field">the field development guide&lt;/a>. It demonstrates a configurable hint and a read-only view. A standard text box is also a good fit for a simple reference.&lt;/p>
+&lt;ol>
+&lt;li>Check that &lt;strong>Reference text&lt;/strong> is available in the test workspace. Open a training request form and select the panel that contains the course details.&lt;/li>
+&lt;li>Choose &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Custom&lt;/strong> &amp;gt; &lt;strong>Reference text&lt;/strong>. Move it above &lt;strong>Type of Training&lt;/strong> and set &lt;strong>Title&lt;/strong> to &lt;strong>Booking reference&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Edit field&lt;/strong> and set &lt;strong>Placeholder&lt;/strong> to &lt;code>Enter the booking code&lt;/code>. Confirm, leave &lt;strong>Required&lt;/strong> clear for this exercise and save the draft.&lt;/li>
+&lt;li>Select &lt;strong>Run&lt;/strong>. Check the empty input, enter &lt;code>PR-104&lt;/code> and move focus out of the box. In a separate test, clear the answer and leave the input again.&lt;/li>
+&lt;li>Check the same field in read-only mode using the process&amp;rsquo;s &lt;a href="https://docs.kianda.com/platform/rules/form-actions/field-display-mode/">display rules&lt;/a> if available.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The empty box shows the hint. After you leave the field, both the text and value hold &lt;code>PR-104&lt;/code>. Clearing the answer removes that value. In read-only mode the widget shows the current text. An empty answer displays the message &lt;strong>No reference entered.&lt;/strong>&lt;/p>
+&lt;h2 id="if-a-custom-field-behaves-unexpectedly">If a custom field behaves unexpectedly&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>First check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The Custom menu or a field is missing&lt;/td>
+&lt;td>Check the workspace, selected form and widget type with the developer. A dashboard widget with the same title will appear elsewhere.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The pencil has different options&lt;/td>
+&lt;td>Confirm the widget title and ask which settings its developer exposed. The right pane controls common field properties.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A rule sees an old value&lt;/td>
+&lt;td>Leave the input and inspect the rule in the &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">rule debugger&lt;/a>. Ask when the widget updates the field and whether the rule reads its text or value.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An answer disappears on reopening&lt;/td>
+&lt;td>Check the test record and its save workflow. Saving the design alone cannot persist a user&amp;rsquo;s answer.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
+&lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
+&lt;p>Explore &lt;a href="https://docs.kianda.com/platform/controls/">Controls&lt;/a>, &lt;a href="https://docs.kianda.com/platform/controls/layout/">Layout&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/actions/">Actions&lt;/a>. For custom behaviour, start with &lt;a href="https://docs.kianda.com/low-code/">low-code development&lt;/a> or compare &lt;a href="https://docs.kianda.com/platform/pages/custom/">custom dashboard widgets&lt;/a>.&lt;/p></description></item></channel></rss>
