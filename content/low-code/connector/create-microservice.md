@@ -9,206 +9,159 @@ typora-root-url: ..\..\..\..\static
 
 ## What is a Microservice
 
-A microservice is a self contained independent service, usually hosted in the cloud, which can integrate with applications through REST APIs. Microservices allow developers to focus on developing a service without worrying about dependencies.
+A **microservice** is the part of a custom Kianda connector that runs on a server. It takes a request from Kianda, talks to the external system and returns a response in a form Kianda can use. The connector editor defines what administrators and designers see. The service is responsible for connecting to the provider and enforcing the operations and data access it permits.
 
-A microservice can be developed using almost any programming language. 
+For example, the service behind a directory can expose **Cities** and **Countries** without requiring each form designer to learn the directory API. If an [existing connector](/platform/connectors/) already supplies the objects and actions you need, configure a data source first.
 
 ## Prerequisites
 
-Before you get started, check that the following prerequisites are in place:
-
-* **Ability/permissions** to create resources with a cloud platform, for example, Google Cloud, AWS or Azure
-* **Administration** role or permissions within an Admin group within Kianda, see [Users and Groups](/platform/administration/users/) for more information
-* **Visual Studio** installed or other text editor for your chosen programming language
+- Agree on the permitted operations, the data each user may access and the field names and types a designer can select. Start with read-only test data.
+- Have the service owner confirm the request and response contract for your connector version, its authentication requirements and how protected settings are exchanged. Arrange managed storage for the connector secret.
+- Confirm [access to Developer and Data sources](/platform/users-groups/) and permission to deploy a test service. For local practice, use the [downloadable C# example](/low-code/connector/sample-code/) without a Kianda connection.
+- Use a language and host that support the required HTTP and JSON handling. The example uses C#. Azure Functions is one possible host. Visual Studio or another editor with the appropriate SDK is sufficient.
 
 ### Microservice Requirements
 
-Your microservice should implement the following three functions:
+The three operations have distinct responsibilities. Keeping their responses separate makes it easier to find the first broken step.
 
-1. [Test](#test)
-2. [Metadata](#metadata)
-3. [Query](#query)
+| Operation | Input to check | Successful outcome |
+| --- | --- | --- |
+| [Test](#test) | Connection settings and access | The intended connection can perform a permitted check |
+| [Metadata](#metadata) | Which collections and fields the connection can expose | A tree of selectable objects and fields |
+| [Query](#query) | Selected object, action, filter and limits | The matching rows, including an empty list for a successful search with no matches |
 
-It is required that the microservice uses [security](#security) best practices, to encrypt sensitive data using [AES](#aes256) encryption and verify that each request and response is secure using a [HMAC](#hmac) signature.
-
-
+Implement the [security requirements](#security) around each operation. In particular, keep the protected settings and the public result rows separate.
 
 ## Microservice Development
 
-The following steps for development will use Microsoft Azure cloud as an example, however, other cloud computing platforms with similar features can be used resulting in different naming conventions. The key steps are:
+Start with ordinary functions that produce a result for a known input. Then add the hosting layer that reads the HTTP request, enforces the connector contract and returns the response. This lets you check the names, types and empty cases before deploying an endpoint.
 
-1. Create a serverless **Azure function app** in Visual Studio by creating a new project, searching for Azure functions and using this as a template to get started. As well as the pre-defined libraries in the template, you must also add the following:
+For Azure Functions, use a supported [isolated worker project](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide) and create an HTTP handler for each operation. The message models below use Newtonsoft.Json for `JObject` and `JArray`. The [local exercise](/low-code/connector/sample-code/) uses standard .NET JSON serialization so it can run on its own.
 
-   ```c#
-   using System.Security.Cryptography;
-   using System.Text;
-   using Newtonsoft.Json.Linq;
-   using System.Collections.Generic;
-   using System.Linq;
-   ```
+For each handler, read the [request](#custom-connector-request), perform the checks required by your deployed contract, read the protected settings and dispatch only permitted operations. Build the [result](#response-queryresult), apply the required response protection and return the [response](#custom-connector-response). Handle malformed input, denied access and provider failures explicitly. Give the user a short message and keep sensitive details out of diagnostics.
 
-2. Implement the functions for [Test](#test), [Metadata](#metadata) and [Query](#query). Click on each of the links to read more. The steps highlighted in bold are unique to the specific function, while the other steps are repeated in all three functions.
+### Test
 
-3. Debug locally and test using a tool such as Postman or download [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/).
+**Test connection** asks whether the service can use a particular connection. A reachable HTTP endpoint alone is insufficient. Verify the required settings and perform the smallest authorised check against the intended provider. If the provider requires an authorisation flow, complete it using the provider's supported integration. Protect any updated settings before returning them.
 
-4. Deploy to Azure. 
+In the local exercise, the dataset must equal `cities-demo`. Try an unknown dataset and expect failure. This tests routing to a fixture only. For a live integration also check an account with no access and a temporarily unavailable provider. See [Test sample code](/low-code/connector/sample-code/#test-sample-code).
 
+### Metadata
 
+When a designer selects a data source, the metadata describes what can be selected. A root groups collections. Each collection exposes field names, readable labels and types. A label such as **City Name** helps the designer. Its key, `cityName`, is what the returned row and mapping use.
 
-### Test 
+The example exposes **Countries** and **Cities**. Include `countryName` under Cities because the form filters that collection by country. Return `ISOCode` as a string on both collections. A field in the result alone may be unavailable to a designer who uses the tree to build a condition.
 
-The Test function ensures that the user is authorized to use the datasource. If they are not authorized then this function can be used to authorize the user and retrieve an access token for any further requests.
-
-The steps involved in creating the test function are as follows:
-
-1. Deserialize the data in the [custom connector request](#Custom-Connector-Request) - see schema for details and [Test sample code](/low-code/connector/sample-code/#test-sample-code).
-
-2. Decrypt the encrypted settings property bag using the shared secret key and the Decrypt function, see [Encryption/Decryption sample code](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) for an example.
-
-3. **Authorize the user and retrieve bearer token for subsequent requests and save the token to the settings property bag**.
-
-4. **Add the oauth token to the settings property bag and encrypt using your secret key.**
-
-5. Create [custom connector response](#Custom-Connector-Response) and include success message to indicate test succeeded/failed.
-
-6. Sign the response using the EncryptdatawithHMACSHA256 method and include in the custom connector response, see [Encryption/Decryption sample code](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) for an example.
-
-To help you get started, see **sample code for the Test function** by going to [Test sample code](/low-code/connector/sample-code/#test-sample-code).
-
-   
-
-### Metadata 
-
-The Metadata function provides the list of available endpoints in the microservice and is called when selecting the datasource in a Kianda process, for example use a particular datasource to populate a [List field](/platform/controls/input/list/) in a Kianda form.
-
-![Connector tree](/images/tree-function-output.jpg)
-
-The steps involved in creating the metadata function are as follows:
-
-1. Deserialize the data in the [custom connector request](#Custom-Connector-Request) - see schema for details.
-
-2. Decrypt the encrypted settings property bag using the shared secret key and the Decrypt function see [Encryption/Decryption sample code](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) for an example.
-3. Create a JSON tree structure similar to the one found at [Tree schema](/low-code/connector/sample-schemas/#tree-schema). 
-4. Create [custom connector response](#Custom-Connector-Response) and include success message to indicate success/failure.
-5. Create a signature string using the EncryptdatawithHMACSHA256 method and include in the custom connector response, see [Encryption/Decryption sample code](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) for an example. 
-
-To help you get started, see **sample code for the Metadata function** by going to [Metadata sample code](/low-code/connector/sample-code/#metadata-sample-code).
-
-
+Compare the [tree example](/low-code/connector/sample-schemas/#tree-schema) with [Metadata sample code](/low-code/connector/sample-code/#metadata-sample-code). Check the tree under the intended user's permissions before testing a query.
 
 ### Query
 
-The Query function is where the execution of the datasource methods occurs, the metadata function provides the list of available methods. 
+1. Read the selected object and requested action. Reject an unknown object or an unsupported operation before calling the provider.
+2. Resolve and validate the filter. Apply the user's permitted scope on the service. Translate supported filters, sorts, projections and page limits to the provider's API.
+3. Return only permitted rows. Match the names and types exposed by Metadata. Handle pagination explicitly for a larger source.
+4. Distinguish an empty successful result from a failed request. A failed operation needs an error result with a useful message.
 
-The steps involved in creating the query function are as follows:
-
-1. Deserialize the data in the [custom connector request](#Custom-Connector-Request) - see schema for details.
-
-2. Decrypt the encrypted settings property bag using the shared secret key and the Decrypt function - see [Encryption/Decryption sample code](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) for an example.
-3. Get the [query object](#request-query-object) from the request - see schema for details, and call the function related to the query in the datasource .
-
-4. Create [custom connector response](#custom-connector-response) and include success message to indicate query succeeded/failed.
-
-5. **Create the [query result object](#response-queryresult) - see schema for details, and include in the custom connector response**.
-
-6. Sign the response using the EncryptdatawithHMACSHA256 method and include in the custom connector response, see [Encryption/Decryption sample code](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) for an example.
-
-To help you get started, see **sample code for the Query function** by going to [Query sample code](/low-code/connector/sample-code/#query-sample-code).       
+**Worked example.** Read `Cities` with `filter` set to `Ireland`. Expect Dublin and Cork. Send `Spain` and expect a successful empty array for this dataset. Send an empty filter and expect the example service to reject the search. These are choices made by our sample service. Define the appropriate blank-filter behaviour for your own data. See [Query sample code](/low-code/connector/sample-code/#query-sample-code).
 
 ## Security
 
+Treat connector credentials, user authorisation and access to provider data as separate requirements. Use authenticated HTTPS in deployment. Keep secrets in [protected application settings](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references) and exclude settings, tokens and request bodies from shared logs and examples.
+
 ### AES256
 
-**Advanced Encryption Standard** (AES) is the technique used to encrypt sensitive data. This is a symmetric encryption technique, which means the same key is used to encrypt and decrypt the data, it is also a 2-way encryption algorithm. 
+AES is symmetric encryption. In the C# connector example, a 256-bit key protects the settings payload. The encoded encrypted settings and their initialisation vector travel together. The receiving service needs the corresponding key and the same encoding and encryption conventions to read them.
 
-![AES Symmetric Encryption](/images/aes-symmetric-encrypt.jpg)
-
-
+Use the protocol the Kianda integration expects. Check compatibility with an approved test pair before deployment. An encryption step by itself does not establish who sent a request.
 
 ### HMAC
 
-**Hash based Message Authentication Code** (HMAC) is used to ensure query responses are coming from the correct end point. HMAC is also an encryption algorithm but unlike AES it’s one-way encryption, meaning it isn’t decrypted on the other side. It is used for verification, for example if we encrypt a secret key using HMAC with a request id and then do the same in the response, we can verify that we have got the response back from the correct endpoint and know that it has not been tampered with because both hashes will match. The hash used is **SHA256**. 
+[HMAC-SHA256](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.hmacsha256) is a keyed message authentication code. It lets a party with the shared key check the authenticity and integrity of the specific bytes used to compute the tag. It provides no confidentiality.
 
-With AES we are encrypting and decrypting data and this method is fast and secure for large data, while with HMAC we use it to simultaneously verify both the data integrity and authenticity of a message.
-
-![What is HMAC](/images/what-is-hmac.jpg)
-
-
+The [C# example](/low-code/connector/sample-code/#encryption-and-decryption-sample-code) illustrates a response tag computed over the request ID. That example alone establishes no full-message verification procedure. Confirm the required inputs, encodings and checks on both sides with the service owner. Use the supported integration to verify incoming requests and protect outgoing replies. Keep real credentials out of sample runs.
 
 ### Schemas required for Custom Connectors
 
+These are the C# message models used by the connector example. They explain the shape of the exchange. They do not specify which properties are mandatory for every version or action. The service's objects differ from the [JavaScript objects passed to hooks](/low-code/connector/sample-schemas/).
+
+The declarations use `System.Collections.Generic` and `Newtonsoft.Json.Linq`. Preserve property names and casing when translating them to a different language.
+
 #### Custom Connector Request
 
-``` c#
-	public class CustomConnectorRequest
-        {
-            public string subscriptionId { get; set; }
-            public string userId { get; set; }
-            public string requestId { get; set; }
-            public string action { get; set; }
-            public string encryptedSettingsPropertyBag { get; set; }
-        	public byte[] iv { get; set; }
-            public Query query { get; set; }
-        }
+The request carries context, a request identifier, the action and the protected settings. Only read the query when the operation supplies one. A submitted user or subscription identifier alone is insufficient to authorise access.
+
+```csharp
+public class CustomConnectorRequest
+{
+    public string subscriptionId { get; set; }
+    public string userId { get; set; }
+    public string requestId { get; set; }
+    public string action { get; set; }
+    public string encryptedSettingsPropertyBag { get; set; }
+    public byte[] iv { get; set; }
+    public Query query { get; set; }
+}
 ```
 
 ##### Request Query Object
 
-```c#
-   public class Query {
-        public string id { get; set; }
-        public string action { get; set; }
-        public JObject info { get; set; }
-        public string orderBy { get; set; }
-        public bool orderAscending { get; set; }
-        public string paging { get; set; }
-        public int rowLimit { get; set; }
-        public List<string> fields { get; set; }
-        public Dictionary<string, object> mappings { get; set; }
-        public string filter { get; set; }
-        public string filterBy { get; set; }
-        public string filterMode { get; set; }
-        public string signature { get; set; }
+The example uses `info` to identify the collection and `filter` for the country. The connector's [query hook](/low-code/connector/steps-to-create/#query-hook) translates a nested condition into the simpler filter the service expects. The service still needs to enforce its own limits.
 
-    }
+```csharp
+public class Query
+{
+    public string id { get; set; }
+    public string action { get; set; }
+    public JObject info { get; set; }
+    public string orderBy { get; set; }
+    public bool orderAscending { get; set; }
+    public string paging { get; set; }
+    public int rowLimit { get; set; }
+    public List<string> fields { get; set; }
+    public Dictionary<string, object> mappings { get; set; }
+    public string filter { get; set; }
+    public string filterBy { get; set; }
+    public string filterMode { get; set; }
+    public string signature { get; set; }
+}
 ```
-
-
 
 #### Custom Connector Response
 
-```c#
+Associate the response with the request according to the agreed service contract. Put the operation's status and returned data in `queryResult`. Keep protected connection settings outside the business rows.
+
+```csharp
 public class CustomConnectorResponse
-    {
-        public string requestId { get; set; }
-        public string signature { get; set; }
-        public string encryptedSettingsPropertyBag { get; set; }
-    	public byte[] iv { get; set; }
-        public QueryResult queryResult { get; set; }
-    }
+{
+    public string requestId { get; set; }
+    public string signature { get; set; }
+    public string encryptedSettingsPropertyBag { get; set; }
+    public byte[] iv { get; set; }
+    public QueryResult queryResult { get; set; }
+}
 ```
 
-##### Response QueryResult 
-``` c#
+##### Response QueryResult
+
+Use `success` to distinguish a completed operation from an error. For this example, `items` contains the metadata roots or matching rows. Initialise both the result and its list before assigning fields, including on an error path. The example declares `resultCount` as a string. Check the agreed representation before converting it.
+
+```csharp
 public class QueryResult
-        {
-            public bool success { get; set; }
-            public string message { get; set; }
-            public JObject data { set; get; }
-            public List<JObject> items { get; set; }
-            public string resultCount { get; set; }
-            public string signature { get; set; }
-        }
+{
+    public bool success { get; set; }
+    public string message { get; set; }
+    public JObject data { set; get; }
+    public List<JObject> items { get; set; }
+    public string resultCount { get; set; }
+    public string signature { get; set; }
+}
 ```
 
 ### Retrieving URLs for Custom Connector settings
 
-When you have created the Test, Metadata and Query functions and your microservice is running, you should receive an output similar to the following shown using Azure functions:
+Copy each deployed handler's address from your hosting environment into its corresponding [Connector Settings field](/low-code/connector/steps-to-create/#connector-settings-tab). For example, an app might expose paths ending in `/api/connectorTest`, `/api/connectorMetadata` and `/api/connectorQuery`. Use the actual routes for your deployment.
 
-![Azure function URLs](/images/azure-function-urls.jpg)
-
-These URLs will be used in the [**Connector Settings tab**](/low-code/connector/steps-to-create/#connector-settings-tab) when creating the Custom Connector.
+An address printed by a local development server may only work on that machine. Verify reachability from the environment making the calls. If the endpoint requires protected credentials, use your approved configuration mechanism. Keep credential-bearing URLs out of documentation and screenshots.
 
 ## What's next ![Idea icon](/images/18.png)
 
-Once your Microservice is deployed, you are ready to start creating a custom connector go to [steps to create a custom connector](/low-code/connector/steps-to-create/).
+[Register the connector](/low-code/connector/steps-to-create/), configure a named test connection, inspect the tree and compare the rows with a known filter. A connection test, a correct tree and a correct query are three separate checks.

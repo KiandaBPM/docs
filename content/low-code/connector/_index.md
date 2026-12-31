@@ -6,42 +6,49 @@ weight: 13
 
 typora-root-url: ..\..\..\..\static
 ---
-## What are Custom Connectors? 
 
-Kianda provides predefined datasource connectors such as the SQL server and SharePoint to allow you to connect your processes to particular data sources. A complete list of these predefined datasources is available at [Data connectors](/platform/connectors/). In addition to these predefined connectors, you can also create **Custom connectors** to enable you to configure your own connector to suit your needs. 
+## What are Custom Connectors?
 
-Connectors in Kianda rely on a secure **micro-service architecture** that  uses HMAC 256 to allow the configuration and connection to data sources.
+A **connector** tells Kianda how to work with a kind of external system. A **data source** is a named connection made with that connector. A process designer selects a data source, chooses what to read or change and maps the results to the form.
 
-Custom connectors work in the same way as other Kianda connectors, but with the added benefit of customisation.
-
-The key components for a connector are:
-
-1. Backend micro-service to handle the actual connection to data sources
-2. Front-end data source configuration component (Handlebars + JavaScript)
-3. Security Keys (ClientID + Secret Key)
+Start with [the available data connectors](/platform/connectors/). If the service already works with a supported connector, such as SharePoint, SQL Server or [REST Web Service](/platform/connectors/rest/), configure a data source and test it first. Build a custom connector when several designs need a service-specific configuration screen, a menu of unfamiliar objects or a translation between Kianda queries and the service.
 
 ## What are Custom Connectors used for?
 
-Custom connectors provide the infrastructure to allow developers to create a custom datasource, it provides hooks for pre- and post-processing of the query and the ability to customise the datasource settings for the connector. 
+A custom connector combines three parts.
+
+- A **microservice** talks to the external system. It checks the connection, describes the available data and answers requests.
+- **Developer** holds the connector definition. Handlebars and JavaScript provide the settings interface. Query Code can adapt the metadata, the outgoing query or a successful result.
+- **Connector credentials** associate the implementation with its service. Keep the secret in protected service configuration. A user's authorisation to read external data is a separate concern.
+
+![The microservice handles requests. Developer defines the connector. Administration holds a named data source. Designer selects and maps the data.](/images/connector-guide-parts.svg)
+
+**Worked example — list the cities in a country.** A designer wants to select **Cities**, filter by **Country Name** and fill a table. The service expects a single country string, while the designer configures a condition that refers to a form field. The connector can translate that condition into a filter and expose consistent names for the returned columns.
 
 ## Custom Connector VS Datasource
 
-As previously mentioned, the Kianda platform provides a list of predefined datasource connectors, such as SharePoint, SQL server and SAP. These however cannot be customized for an individual companies needs. 
+One connector can support more than one named connection. Keep the location of each change clear.
 
-Custom Connectors provide end-to-end customisation for datasource connections. The Custom Connector provides the architecture to allow customisation of pre- and post-processing of database queries. 
+| What changes | Where to make the change | What to retest |
+| --- | --- | --- |
+| The service adds a new field | Microservice metadata and returned rows, then any connector transformation | Existing mappings and the newly available field |
+| Connection settings need an extra input | **Settings UI** and any required **Settings Code**, plus the service that reads it | Existing connections with no value for the new setting |
+| A team needs a different authorised connection | **Administration** > **Data sources** | Connection test, access and allowed results for that team |
+| One form should display City Name | The rule or control in **Designer** | Destination fields, empty results and repeated searches |
 
-For example when using a SharePoint data source you can use parameters for example selection of the environment and user credentials, but if you needed extra parameter, you could use the custom connector to provide this ability.  
+A connector update can affect every connection that uses it. A change to a table mapping belongs to the design using that table.
 
 ## How to get started
 
-There are three key steps that need to be implemented in order to create and use a customised connector as follows:
+Use a test workspace, an account with permission to manage the relevant resources, and a service owner who can configure a test endpoint. For the local example, you can start without a workspace or any credentials.
 
-1. Microservice - create a **microservice** that will implement metadata, query and test functions. <!-- click on the [Microservice](/low-code/connector/create-microservice/) link to get further details. -->
+1. **Agree on the data.** Compare the [sample schemas](/low-code/connector/sample-schemas/) with the [local C# example](/low-code/connector/sample-code/). The **Cities** collection exposes `cityName`, `countryName` and `ISOCode`. Ask for `Ireland` and check for **Dublin** and **Cork**.
+2. **Implement and register.** Prepare [Test, Metadata and Query](/low-code/connector/create-microservice/). [Register the connector](/low-code/connector/steps-to-create/#register-a-new-connector) in Developer, supply the service with its credentials and configure the three addresses. Coordinate these steps before the first live test.
+3. **Make a connection.** In **Data sources**, create a named data source, configure its settings and run **Test connection**. Check its access settings with an intended user.
+4. **Use it in a process.** Follow the [table exercise](/low-code/connector/steps-to-create/#show-the-matching-cities-on-a-form) to read several rows. For a single choice, use a [List control](/platform/controls/input/list/) and choose its display and value fields separately.
 
-2. Use Kianda features to create and test your customised connector - use **Developer** to register a new connector<!-- [register a new connector](/low-code/connector/steps-to-create/#register-a-new-connector) --> and use **Data sources** to <!-- [create a datasource](/platform/connectors/#registering-a-datasource) --> create a datasource for the newly customised connector. Both of these features are available under **[Administration](/platform/administration/)**
-
-3. Process - use the custom connector to bring data into a process and use the **query hook** to filter the data. Use Kianda **Designer** to connect your data source to Kianda forms, for example a List control can connect to a datasource, see step 9 in [List control](/platform/controls/input/list/#how-to-get-started).
+If **Test connection** succeeds but **Cities** is absent, investigate **Metadata**. If the columns are available but the wrong rows arrive, check **Query** and its filter. If two rows arrive but only one appears, inspect the table mapping and row limit.
 
 ## What's next ![Idea icon](/images/18.png)
 
-To create a test service, follow the 3 steps above, or if you have already created a microservice go straight to [steps to create a custom connector](/low-code/connector/steps-to-create/) to learn how to create a custom connector.
+For an existing service, start with [Steps to create a custom connector](/low-code/connector/steps-to-create/). For a new service, start with [Microservice Creation](/low-code/connector/create-microservice/) and compare the example request and response with the contract used by your workspace.

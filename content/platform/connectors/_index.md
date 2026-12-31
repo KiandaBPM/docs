@@ -32,7 +32,7 @@ Click on each of the links above to find out more about each data connector.
 
 If you have a data source that is not on the list above, you can use SOAP or REST to easily connect to your data source, go to [SOAP](/platform/connectors/soap) or [REST](https://docs.kianda.com/platform/connectors/rest/) for more information.
 
-If you are an experienced developer, you can also create your own **Custom connector** customising pre- and post-processing of queries, see [Custom connector](/low-code/custom-connector).
+Use a [custom connector](/low-code/connector/) when the service needs its own settings, metadata or query handling. A connector defines how to reach a system. A data source is a named connection that uses it.
 
 ## Viewing existing data sources
 
@@ -80,7 +80,7 @@ The video below demonstrates how to create or register a datasource for SharePoi
 </video>
 
 
-There is also an option to create a **customised data connector** using the Kianda Developer [Custom Connector](/low-code/custom-connector/steps-to-create). 
+For a custom connector, [register the definition in Developer](/low-code/connector/steps-to-create/) first. Then return to **Administration** > **Data sources** and select **Add new** to configure the connection.
 
 ### Kianda Cloud Connect
 
