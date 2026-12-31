@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="448" viewBox="0 0 720 448" role="img" aria-labelledby="title description">
+<title id="title">Save a draft or hand over the inspection</title>
+<desc id="description">Save form keeps the draft open. Close form exits after saving. On Submit, a failed check stops all later actions. If checks pass, submit, save and close.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="446" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="26" y="42" font-size="26" font-weight="700" fill="#122E50" text-anchor="start">Save a draft</text>
+<rect x="26" y="62" width="162" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="107" y="96" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Save form</text>
+<path d="M203 89 L244 89" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M237 95 L244 89" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M237 83 L244 89" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="263" y="97" font-size="22" font-weight="700" fill="#006B61" text-anchor="start">Keep working</text>
+<rect x="26" y="132" width="162" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="107" y="166" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Save form</text>
+<path d="M203 159 L244 159" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M237 165 L244 159" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M237 153 L244 159" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="260" y="132" width="158" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="339" y="166" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Close form</text>
+<path d="M432 159 L473 159" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M466 165 L473 159" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M466 153 L473 159" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="493" y="167" font-size="22" font-weight="700" fill="#006B61" text-anchor="start">Leave the draft</text>
+<path d="M26 209 L692 209" stroke="#D6E3F2" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="26" y="250" font-size="26" font-weight="700" fill="#122E50" text-anchor="start">Hand over the inspection</text>
+<rect x="26" y="273" width="156" height="54" rx="9" fill="#FFEBE7" stroke="none"/><text x="104" y="307" font-size="21" font-weight="700" fill="#9F3327" text-anchor="middle">Check fails</text>
+<path d="M195 300 L225 300" stroke="#9F3327" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M218 306 L225 300" stroke="#9F3327" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M218 294 L225 300" stroke="#9F3327" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="239" y="308" font-size="21" font-weight="600" fill="#9F3327" text-anchor="start">Show error and stop. No changes saved.</text>
+<rect x="26" y="358" width="156" height="54" rx="9" fill="#DCF6F1" stroke="none"/><text x="104" y="392" font-size="21" font-weight="700" fill="#006B61" text-anchor="middle">Checks pass</text>
+<path d="M191 385 L211 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M204 391 L211 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M204 379 L211 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="221" y="358" width="148" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="295" y="392" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Submit form</text>
+<path d="M378 385 L398 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M391 391 L398 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M391 379 L398 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="408" y="358" width="126" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="471" y="392" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Save form</text>
+<path d="M542 385 L564 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M557 391 L564 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M557 379 L564 385" stroke="#405D78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="573" y="358" width="122" height="54" rx="9" fill="#E7EEFF" stroke="none"/><text x="634" y="392" font-size="21" font-weight="700" fill="#244CB5" text-anchor="middle">Close form</text>
+</g>
+</svg>

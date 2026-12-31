@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title description">
+<title id="title">What to look for after saving a marked photo</title>
+<desc id="description">With Keep original image set to Yes, check that you can open both the unmarked image and the image with the arrow and note. Check their destination in the File field.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="718" height="320" rx="18" fill="#F6F9FE" stroke="#D6E3F2"/>
+<text x="360" y="51" font-size="27" font-weight="700" fill="#122E50" text-anchor="middle">Keep original image</text>
+<rect x="299" y="74" width="122" height="44" rx="12" fill="#DCF6F1" stroke="none"/>
+<text x="360" y="104" font-size="24" font-weight="700" fill="#006B61" text-anchor="middle">Yes</text>
+<path d="M360 120 L360 144" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M185 144 L535 144" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M185 144 L185 173" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M535 144 L535 173" stroke="#405D78" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="20" y="173" width="330" height="92" rx="11" fill="#E7EEFF" stroke="none"/>
+<text x="185" y="207" font-size="23" font-weight="700" fill="#244CB5" text-anchor="middle">Original</text>
+<text x="185" y="241" font-size="21" font-weight="400" fill="#122E50" text-anchor="middle">Unmarked photo</text>
+<rect x="370" y="173" width="330" height="92" rx="11" fill="#DCF6F1" stroke="none"/>
+<text x="535" y="207" font-size="23" font-weight="700" fill="#006B61" text-anchor="middle">Annotated copy</text>
+<text x="535" y="241" font-size="21" font-weight="400" fill="#122E50" text-anchor="middle">Arrow and note</text>
+<text x="360" y="302" font-size="21" font-weight="600" fill="#122E50" text-anchor="middle">Check both files at the File field destination.</text>
+</g>
+</svg>
