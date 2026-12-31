@@ -1,60 +1,50 @@
 ---
 title: "Help"
+weight: 2
 typora-root-url: ..\..\..\..\static
+description: "Choose a guide, trace an unexpected result and send documentation feedback or a private support request to the right place."
 ---
 
-The **Help** function is available to all users of all roles and is found in the left-hand side pane, under **More**. Help contains a list of Frequently Asked Questions (FAQs) designed to help you when you are using the Kianda workspace. You can search a topic and filter by keywords. There is also a short Get started video available to introduce the platform and how to create a simple process with forms and fields.
-
-
+Use this guide to find instructions, check an unexpected result or report a gap in the documentation. Start with what you were trying to do and where you were working. A field on a form and a widget on a dashboard can share a name.
 
 ## How to get started
 
-1. Go to the left-hand side menu and click on **Help**.
+Use **Search this site** in the documentation. Search for the label you can see, such as `Validate input`, or combine a control name with its location, such as `List widget`. Check the guide's purpose and expected result before changing a setting.
 
-2. In the main view you will see a list of FAQs as well as a search facility and filter to drill down to the information you need.
+| What are you trying to do? | Start here |
+| --- | --- |
+| Build a first application | [Try the purchase exercise](/quick-start/#try-it-here) without an account or [build it in Designer](/quick-start/form-controls-layout/). |
+| Find a dashboard or a missing menu | Check [Your workspace](/platform/general/) and the [Administration menu](/platform/administration/). |
+| Offer choices based on an earlier answer | See [cascading dropdown lists](/how-to/create-cascading-dropdown-lists/) for a SharePoint example. |
+| Find out why a rule ran in preview | Step through it in the [Rule debugger](/troubleshooting/rule-debugger/). Use an isolated test design. Preview can run real actions. |
+| Find out what happened on a saved record | Use [Rule diagnostics](/troubleshooting/rule-diagnostics/) for execution and [Process history](/troubleshooting/version-history-and-auditing/) for saved values. |
 
-   ![Help topics](/images/help-topics.jpg)
+**If your workspace offers More > Help**, you can also browse its FAQs. Choose **Select a topic**, such as **Rules** or **Data Sources**, then enter keywords in **Filter help**. Open a matching question for instructions and any accompanying video. Clear the keyword or broaden the topic if you get no matches. **Get Started**, where available, opens the introductory video. You can use these documentation links even when that menu is absent.
 
-   FAQs are listed by title and topic, for example a query on 'How to connect to SharePoint?' belongs to the 'Data sources' topic.
+## Worked example — two different lists
 
-3. Click on any **FAQ** and you will find a set of instructions to help you and a short video that shows you what to do, for example steps to create a cascading drop-down list solution as shown below.
+A buyer can select **Birch Audio** on the purchase form. After submitting, they want to see the supplier beside each request on the dashboard. Where should the designer look?
 
-   ![Example of a help topic on cascading lists](/images/help-cascading-dropdown.jpg)
+1. Search for `List widget` and open the [List widget guide](/platform/pages/list/).
+2. Find [List view fields](/platform/pages/list/#list-view-fields). Check whether the designer included **Supplier** from the **Purchase request** form.
+3. On the dashboard, look for the **Supplier** column. Open a known ID and compare the saved value with the row. If the column exists but the answer was never saved, inspect the record's history.
 
-4. Alternatively, click on **Select a topic** and filter from a selection of topics: Rules, User, Designer, Data Sources, Security, Dashboard, General and Configuration as shown below.
-
-![Help topics](/images/helptopics.png)
-
-   
-
-​	All the FAQs related to that topic will be listed in the main view, for example Rules as shown below. 
-
-![Help topics example of Rules](/images/help-rules-example.jpg)
-
-5. Create a further filter by typing your keywords in the **Filter help** box.
-
-6. In addition to the FAQs, at any time you can play the Getting started video by clicking on the **Get Started** button ![Get started video](/images/getstarted.png) in the top right-hand corner.
-
-
+<details><summary>What if Birch Audio is missing from the dropdown instead?</summary>
+<p>Inspect the field on the form. In Quick start, check the <a href="/quick-start/connect-your-data/">fixed supplier choices</a>. A connected list can depend on a source, a filter and the user's access. Changing the dashboard columns cannot add a choice to the form.</p>
+</details>
 
 ## Feedback
-In addition to getting support, we welcome your feedback. Your thoughts and suggestions help us improve our platform and services. The feedback feature is available to users with a defined role, for example those who have the role **Design business processes** or **Developer**. This feature can also be used to submit new FAQs. To access feedback:
-1. Go to **More** > **Feedback** in the left-hand pane. 
 
-2. Click on **Submit new** ![Submit feedback](/images/submit-feedback.jpg) and complete the feedback form, giving your feedback a title of choice and submitting feedback text. 
+Choose a destination based on what you want to share.
 
-3. Click on **OK** to submit your feedback or **Close** to close the dialog box. 
+- **A documentation correction.** On the affected guide, use the speech bubble labelled **Create a new documentation issue**, where shown, or [open an issue on GitHub](https://github.com/KiandaBPM/docs/issues/new). Include the public guide URL, the heading, what was confusing and the wording you expected. For example, “In Create a new page, please show when to use OK and when to use Save.”
+- **A feature idea or new FAQ.** If your workspace offers **More** > **Feedback**, select **Submit new**, give the suggestion a title and describe the task it would improve. Select **OK** to submit or **Close** to cancel. Otherwise ask your workspace administrator how your organisation collects requests.
+- **An issue with your workspace.** Use your organisation's private support route or [Support tickets](/platform/general/support/#support-tickets). Include the steps and impact so the team can investigate.
 
-**Note**: We also welcome feedback on this **documentation**. Please feel free to indicate if this or other pages are helpful by using the **Yes** and **No** buttons at the bottom of the page. Alternatively you can provide feedback/comments via GitHub by clicking on the **documentation issue** button ![Documentation issue button](/images/documentation-issue.jpg) in the right-hand pane of this and other documentation pages.
+**GitHub issues are public.** Keep names, login details, workspace addresses, links to records, screenshots of business data and log entries out of public feedback. Use a fictional example to explain the problem.
 
-![Feedback via github](/images/feedback-github.jpg)
+<a id="whats-next--idea-iconimages18png"></a>
 
+### What's next
 
-
-### What's next  ![Idea icon](/images/18.png)
-
-To read more about how to create processes and forms go to [Application Designer](/platform/application-designer/).
-
-To find out about other support, go to [Support](/platform/general/support/).
-
-To find out about other platform features, go to [Platform](/platform/).
+[Prepare a support request](/platform/general/support/#to-create-a-new-ticket) · [Explore the platform](/platform/) · [Open Designer](/platform/designer/)

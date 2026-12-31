@@ -2,36 +2,52 @@
 title: "Administration"
 weight: 1
 typora-root-url: ..\..\..\static
-description: "Details the administration menu options"
+description: "Find Designer, Settings, Users & Groups, data connections and Support. Check which access a colleague needs for a specific task."
 ---
 
-The **Administration** menu contains all the functions you need to maintain your workspace.
+Use **Administration** to build processes, manage the workspace and investigate problems. To start or review an ordinary request, open the relevant [dashboard](/platform/general/) instead.
 
-The menu is found on the top right toolbar under the cog icon. This menu will only appear if you have an administrative role, for example **Administrators** will see all items.
+## Open Administration
 
-Other roles like **Developer**, **Design business process**, **Manage portals**, **Manage Datasources** will have access to the Administration menu, but will only see role-related items within the menu. For example a Developer will only see **Developer** within Administration, while a person with a Design business process role will only see **Designer** within Administration. User roles are set by Administrator who will have access to the **Users** function within administration, see [Users and Groups](/platform/users-groups/) for more information. 
+Select the **cog** in the top-right toolbar beside your profile. The **Administration** panel shows the tools available to your account. A cog on a dashboard widget opens settings for that widget.
 
-If you have full administration access then you will see nine functions by default within administration. These are:
+![Administration panel showing Designer, Settings, Data sources, Scheduled tasks, Storage Files, Recycle bin, Users and Groups, Portals, Developer and Support.](/images/workspace-admin.jpg)
 
-- **Designer** - users with the Designer business process role and administrators can access this function to design business processes. Designer is the main feature that allows you to design process apps using the form designer.
+*An administrator's view. Your role determines which entries you see.*
 
-- **Settings** - administrators can update an organisation's subscription details, including Single Sign On, workspace look and feel, mobile app login design, storage files and regional settings.
+## Choose a tool
 
-- **Data sources** - users with the **Manage data sources** role and administrators can access this function to manage centrally data sources in the workspace. These connectors can be used to retrieve data for processes and processes can automate the update and manipulation at the data source location.
+### Build and connect applications
 
-- **Scheduled tasks** - administrators can access this function to schedule tasks which can be full processes or parts of a process, for example to execute a rule, and schedule these tasks for a desired period or on demand. Within this function you can also view all existing scheduled tasks that could be rules executing within a process such as scheduled reminders. 
+- **[Designer](/platform/designer/)** — create a process, add forms and rules, preview a draft and publish a version. Look here to change what buyers enter.
+- **[Data sources](/platform/connectors/)** — set up and manage connections such as SharePoint or Salesforce. Check which processes use a connection before changing it. A rule can read or update data through it.
+- **[Scheduled tasks](/platform/automation/scheduled-tasks/)** — review schedules for processes and rules, such as a recurring reminder. Check the target and timing before running one on demand. A run can send a real message.
+- **[Developer](/low-code/)** — write custom field, rule or dashboard widgets for designers to reuse. To place an existing field on a form, use Designer.
 
-- **Recycle bin** - administrators can access deleted processes, tasks and process instances in the recycle bin and restore them to their original location.
+### Manage the workspace and access
 
-- **Users & Groups** - administrators can manage user accounts using this function for example setting roles, profile properties, creating and deleting groups.
+- **[Settings](/platform/settings/)** — manage workspace branding, login and mobile appearance, regional options and single sign-on. Use your [profile](/platform/general/quickaction/#user-profile) for personal preferences.
+- **[Users & Groups](/platform/users-groups/)** — manage accounts, profile details, roles and group membership. Check the user's **Primary role** and **More roles** before changing access.
+- **[Portals](/platform/portals/)** — manage access for partner organisations working with shared processes. Check what each partner should be able to see and do.
+- **[Storage Files](/platform/settings/#storage-files)** — manage uploaded files. Check whether a file is public or private before sharing it.
 
-- **Portals** - Users with the Manage partners role and administrators can access this function to invite business partners to view processes. 
+### Investigate a problem
 
-- **Developer** - Developers and administrators can access this function to create customised field, rule and dashboard widgets.
+- **Recycle bin** — look for a deleted process, task or record that can be restored. Confirm its type and ID first. For an earlier value on an existing record, use [Process history](/troubleshooting/version-history-and-auditing/).
+- **[Support](/platform/general/support/)** — find a ticket, describe a problem or inspect application logs if you have access.
 
-- **Support** - This provides a shortcut to the application logs and access to system support functions.
+## Worked example — a colleague needs to change Supplier
 
-  
+A colleague says, “I can see the purchases, but I can't change Supplier.” Ask what they want to change before requesting another role.
 
+- **The choices on the form.** Open **Administration** > **Designer** and locate **Practice purchase request**. To change the fixed choices in the [Quick start example](/quick-start/connect-your-data/), the colleague needs Designer access and permission to edit that design. If a live list reads from another system, check its source first.
+- **The supplier on one request.** Open that ID on the dashboard. Check [process access](/platform/designer/#security), the [active form and its owner](/platform/designer/forms/owners/) and whether the field is editable. A completed practice request is read-only.
+- **The column in the register.** Open the dashboard and select **Edit current page**. Inspect the [List widget's columns](/platform/pages/list/#list-view-fields). A page editor can change which fields appear without changing the saved answers.
 
+**Check the result.** The colleague should be able to reach the specific design, record or widget they need. Each task has a different access check. Giving someone a wider workspace role can still leave the original problem unresolved.
 
+## If an entry is missing
+
+An administrator can check [the account's roles](/platform/users-groups/#view-and-edit-existing-user-details) and group membership. For example, **Design business process** provides access to Designer, **Manage datasources** covers connections, **Manage partners** covers partner administration and **Developer** covers custom widgets. Ask for the tool and task you need. If Designer opens but one draft is missing, check the [process administrators](/security/workspace-security/#process-administrators) for that design.
+
+[Find your workspace pages](/platform/general/) · [Open the Quick action menu](/platform/general/quickaction/) · [Get help](/platform/general/help/)
