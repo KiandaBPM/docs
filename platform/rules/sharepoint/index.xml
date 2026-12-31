@@ -53,52 +53,31 @@
 &lt;/ul>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>When the assignment ends, &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/">remove the reviewer from this group&lt;/a>.&lt;/p></description></item><item><title>Platform: Check in or out an item</title><link>https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/</guid><description>
-&lt;p>This rule allows you to check in or check out an item within SharePoint using Kianda.&lt;/p>
+&lt;p>A coordinator needs to revise an inspection plan in a SharePoint document library. Use &lt;strong>Check in / out an item&lt;/strong> for two separate actions. Check out the document before editing, then check it back in after saving the revision.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when a user within Kianda wanted to check in or check out an item from SharePoint&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use this rule when the library&amp;rsquo;s editing process calls for &lt;a href="https://support.microsoft.com/en-us/sharepoint/documents-and-library/check-out-check-in-or-discard-changes-to-files-in-a-sharepoint-library">SharePoint check-out and check-in&lt;/a>. For a file attached to a task in a list, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/get-attachments/">Get attachments&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Check in or out an item&lt;/strong> rule, you need to have created one or more forms within your process. When using the check in or out function of the rule, you are required to have a field within your process that specifies an &lt;strong>Id&lt;/strong> of an item you want to check in or out. For example the &lt;strong>Item Id&lt;/strong> field can be a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box field&lt;/a>. When using the &lt;strong>Check in&lt;/strong> functionality of the rule, you are required to create a field which is used to store a comment for the check in, the field type of the comment can also be a text box.&lt;/p>
-&lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want to check in or out an item. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select the field or other item to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Check in/out an item&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Check in/out an item&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/check-in-out-rule.jpg" alt="Check in/out an item dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Three options are presented:&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>List&lt;/strong> - select the list where the item is present which is needed to be checked in/out.&lt;/li>
-&lt;li>&lt;strong>Operation&lt;/strong> - choose from &lt;strong>Check in&lt;/strong> or &lt;strong>Check out&lt;/strong>. If you choose &lt;strong>Check in&lt;/strong>, then select also a field from a Kianda form which will serve as a &lt;strong>Check in comment field&lt;/strong>.&lt;/li>
-&lt;li>&lt;strong>Item Id field&lt;/strong> - this will be used to determine which item is being checked in/out. Select the appropriate field from a Kianda form.&lt;/li>
+&lt;li>Ask the site owner to confirm that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> can perform the operation in the test library. Agree who will edit and check in the document. Check the current check-out status.&lt;/li>
+&lt;li>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Save two &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields. &lt;strong>Document ID&lt;/strong> holds the document&amp;rsquo;s item ID in the library, for example &lt;code>17&lt;/code>. &lt;strong>Revision note&lt;/strong> holds a comment such as &lt;code>Updated the inspection date&lt;/code>.&lt;/li>
+&lt;li>Add separate &lt;strong>Check out plan&lt;/strong> and &lt;strong>Check in plan&lt;/strong> buttons. Keep the site, library and item ID together. A filename or a Kianda process reference alone cannot identify the library item.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
+&lt;h2 id="how-to-use">How to use&lt;/h2>
+&lt;ol>
+&lt;li>Select &lt;strong>Check out plan&lt;/strong>. Choose &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Check in / out an item&lt;/strong>. Give the rule a descriptive &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Select the SharePoint data source. Under &lt;strong>List&lt;/strong>, choose the document library containing the plan, for example &lt;strong>Documents&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Operation&lt;/strong> to &lt;strong>Check out&lt;/strong>. In &lt;strong>Item Id field&lt;/strong>, select &lt;strong>Document ID&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require an identified document. Configure &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">On error mapping&lt;/a> to flag a failed operation. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>On &lt;strong>Check in plan&lt;/strong>, add the same rule with the same data source, library and ID field. This time choose &lt;strong>Check in&lt;/strong>. In &lt;strong>Check in comment field&lt;/strong>, select &lt;strong>Revision note&lt;/strong>. Check the conditions and error handling, then select &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-checkout-choice.jpg" alt="Operation set to Check out in the SharePoint rule.">&lt;/p>
+&lt;p>&lt;em>Check out hides the comment field. Select Check in to map the revision note.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;p>In an authorised test, check out a sample plan. Confirm the document and the check-out owner in SharePoint before editing. After the authorised editor saves the revision, check in that same item. Verify the check-out has ended and check the revision against the library&amp;rsquo;s version and approval settings.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If the operation fails, check the selected library, item ID and current check-out owner. If someone else has the file checked out, contact them before proceeding. Discarding a check-out can lose their work.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Check in/out an item&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Create a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-group/</guid><description>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> for actions on the same button. Keep check-out and check-in on separate buttons so there is time to edit. Return to &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-group/</guid><description>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Use &lt;strong>Create a group&lt;/strong> once when a project needs a new SharePoint group. For example, a site owner wants a group called &lt;strong>Atlas reviewers&lt;/strong> for people who review purchase documents. If the group already exists, confirm its purpose and &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add the reviewer&lt;/a> directly.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
@@ -146,182 +125,140 @@
 &lt;p>If the result is unclear, check whether the group now exists before retrying. Verify the site, title and permission to create groups. An existing group with the expected name may already serve another purpose.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> on this site, then &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add a user to the group&lt;/a> using its confirmed title.&lt;/p></description></item><item><title>Platform: Create a list</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-list/</guid><description>
-&lt;p>This rule allows you to create a SharePoint List from within Kianda.&lt;/p>
+&lt;p>Set up an &lt;strong>Atlas inspections&lt;/strong> list when a new project is approved. Capture its SharePoint ID and relative URL so the coordinator can verify the result before anyone adds inspection records.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when within your Kianda process you wish to create a new SharePoint list, for example as part of a new project you want to create a list in SharePoint to store information pertaining to that project such as invoice numbers.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Create a list&lt;/strong> once for a new collection. If the &lt;strong>Atlas inspections&lt;/strong> list already exists and the coordinator wants to add a pump inspection, use &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Create a list&lt;/strong> rule, you need to have created one or more forms within your process and within the process you need to create three separate fields which will be used when setting up the rule:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>A field which will represent the &lt;strong>Name&lt;/strong> of the list, for example a text box field. To learn more about a text box field, go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A field which will represent the &lt;strong>Description&lt;/strong> of the newly created list. This field can also be a text box field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A field which will be used when creating the &lt;strong>URL&lt;/strong> for the list. You can also use a text box field.&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>Ask the site owner to confirm that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> can create lists on the test site. Agree an unused list address and confirm its format against a working example for that connection.&lt;/p>
+&lt;p>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Save three &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields for the inputs and separate fields for &lt;strong>Created list ID&lt;/strong> and &lt;strong>Created list address&lt;/strong>.&lt;/p>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the list to be located. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Select a field or other item to attach the rule to.&lt;/p>
+&lt;p>Select the button for creating the approved project list. Choose &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Create a list&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Create Atlas inspections&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Create a list&lt;/strong>.&lt;/p>
+&lt;p>Select the SharePoint data source for the test site. Under &lt;strong>List template&lt;/strong>, choose &lt;strong>Custom List&lt;/strong> if it is available. The selector offers templates such as &lt;strong>Custom List&lt;/strong> and &lt;strong>Document Library&lt;/strong>. If you need the same columns as another list, compare them before adding records.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the &lt;strong>Edit rule - Create a list&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-a-list-rule.jpg" alt="Create a list rule dialog box">&lt;/p>
+&lt;p>Map each input to its form field.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule setting&lt;/th>
+&lt;th>Form field&lt;/th>
+&lt;th>Example or check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>List name field&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>List name&lt;/strong>&lt;/td>
+&lt;td>Atlas inspections&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>List url field&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>List address&lt;/strong>&lt;/td>
+&lt;td>The unused address agreed with the site owner&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>List description field&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Purpose&lt;/strong>&lt;/td>
+&lt;td>Inspection tasks for the Atlas project&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;/li>
 &lt;li>
-&lt;p>You will be presented with five options within the dialog box:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>List template&lt;/strong> allows you to select an existing SharePoint list within the SharePoint data source to emulate the formatting and design of the list.&lt;/li>
-&lt;li>&lt;strong>List name field&lt;/strong> allows you to create a name for the list. This field, &lt;strong>List url field&lt;/strong> and &lt;strong>List description field&lt;/strong> are all populated from a Kianda form. Choose a field from a Kianda form.&lt;/li>
-&lt;li>&lt;strong>List url field&lt;/strong> will be used in the creation of the URL within SharePoint. Choose a field from a Kianda form.&lt;/li>
-&lt;li>&lt;strong>List description field&lt;/strong> will be used for the SharePoint list description. Choose a field from a Kianda form.&lt;/li>
-&lt;li>&lt;strong>Quick Launch menu&lt;/strong> - options are &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>.&lt;/li>
-&lt;/ul>
+&lt;p>Choose &lt;strong>Yes&lt;/strong> for &lt;strong>Quick Launch menu&lt;/strong> if the list should appear in that navigation menu. Choose &lt;strong>No&lt;/strong> to omit the shortcut.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
+&lt;p>Under &lt;strong>On success mapping&lt;/strong>, choose &lt;strong>Add mapping&lt;/strong>. Select &lt;strong>Created list ID&lt;/strong> under &lt;strong>Form field&lt;/strong> and &lt;strong>List properties &amp;gt; List Id&lt;/strong> under &lt;strong>Data source field or text&lt;/strong>. Add a second mapping from &lt;strong>Relative Url&lt;/strong> to &lt;strong>Created list address&lt;/strong>. &lt;strong>List Name&lt;/strong> is also available.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require approval, completed inputs and an empty &lt;strong>Created list ID&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">On error mapping&lt;/a> to flag a failed request. Select &lt;strong>OK&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-list-template.jpg" alt="List template set to Custom List, with List url field and Quick Launch menu below it.">&lt;/p>
+&lt;p>&lt;em>Select the template, then choose the field that holds the new list address. Quick Launch controls the shortcut.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;p>After an authorised test, compare the returned ID and relative URL with the list on the intended site. Check the name, description and columns. If the shortcut is missing, look in the site&amp;rsquo;s contents before trying again.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If the result fields are empty, check SharePoint first. If the list exists, review the output mappings. If it is absent, check the address, template and permission to create lists. Avoid triggering creation each time a process loads.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Create a list&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Create a site</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-site/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-site/</guid><description>
-&lt;p>This rule allows you to create a SharePoint site from within Kianda.&lt;/p>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> to read records from a list or return to &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a site</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-site/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-site/</guid><description>
+&lt;p>Set up a SharePoint site for the Atlas project and record its address in the project request. Decide who should have access before creating the site.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when within your Kianda process you wish to create a new SharePoint site, for example, as part of a new project you want to create a site in SharePoint to store information pertaining to that project, to include all lists and other documentation that you need.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
-&lt;h2 id="before-you-get-stared">Before you get stared&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Create a site&lt;/strong> rule, you need to have created one or more forms within your process and within the process you need to create three separate fields. Those fields that you create will be used when filling out the rule details:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>A field which will represent the &lt;strong>Name&lt;/strong> of the site, for example a &lt;strong>text box&lt;/strong> field. To learn more about a text box field, go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A field which will represent the &lt;strong>Description&lt;/strong> of the newly created site, for example a text box field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A field which will be used when creating the &lt;strong>URL&lt;/strong> for the site, for example a text box field.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the site to be located. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Select a field or other item to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Create a site&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Create a site&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-a-site-rule.jpg" alt="Create a site rule dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be presented with five options within the dialog box:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Site template&lt;/strong> allows you to select an existing SharePoint site within the SharePoint data source to emulate the formatting and design of the site.&lt;/li>
-&lt;li>&lt;strong>Site title field&lt;/strong> will be used to create the name of the site. &lt;strong>Site title field&lt;/strong>, &lt;strong>site URL&lt;/strong>, and &lt;strong>site description field&lt;/strong> are all derived from the Kianda form. Choose a field from a Kianda form.&lt;/li>
-&lt;li>&lt;strong>Site url field&lt;/strong> will be used in the creation of the URL within SharePoint. Choose a field from a Kianda form.&lt;/li>
-&lt;li>&lt;strong>Site description field&lt;/strong> will be used for the SharePoint site description. Choose a field from a Kianda form.&lt;/li>
-&lt;li>&lt;strong>Inherit parent permissions&lt;/strong> - options are: &lt;strong>Yes&lt;/strong> and &lt;strong>No&lt;/strong>. If you choose &amp;lsquo;Yes&amp;rsquo; it will allow your new site to inherit parent permissions for that SharePoint location.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
-&lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Create a site&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Create an anonymous link</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/</guid><description>
-&lt;p>This rule allows you to create an anonymous link for a file within SharePoint from a Kianda form. This can be useful for example to share with contractors who don&amp;rsquo;t need to be set up as SharePoint users, but may need access to a file in SharePoint.&lt;/p>
-&lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when a file within SharePoint should be shared with an individual via an anonymous link.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/p>
-&lt;/li>
-&lt;/ul>
+&lt;p>Choose &lt;strong>Create a site&lt;/strong> when a project needs its own site under an agreed parent. If the team only needs a new inspection register on an existing site, use &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-list/">Create a list&lt;/a>.&lt;/p>
+&lt;p>&lt;a id="before-you-get-stared">&lt;/a>&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Create anonymous link&lt;/strong>, in your process you need to have created at least one or more forms. The create anonymous link rule also requires two control fields. A &lt;strong>file control&lt;/strong> in order to store a file which you want to share and a &lt;strong>text box control&lt;/strong> for storing the generated link. You can also create another text box or a number field to store the link duration, this field is optional but can be a good idea if you want to customise the duration of the link dynamically.&lt;/p>
 &lt;ul>
-&lt;li>&lt;strong>File field&lt;/strong> - used to store the file which you want to create a link to. To learn how to create a file field go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box field&lt;/strong> - used to store the generated anonymous link which can be shared with other users. To learn how to create a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Text box or Number field (optional)&lt;/strong> - allows you to determine the duration of the link in hours. To learn how to create a number field go to &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>.&lt;/li>
+&lt;li>Confirm the parent site, approved template and unused address with the site owner. Check that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> can create a site there and that the parent allows the intended type of site.&lt;/li>
+&lt;li>Review the parent&amp;rsquo;s permissions. If the project needs a different audience, agree who will manage its access before you proceed.&lt;/li>
+&lt;li>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open a test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Save &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> fields for &lt;strong>Project title&lt;/strong>, &lt;strong>Requested address&lt;/strong> and &lt;strong>Project purpose&lt;/strong>. Add separate fields for &lt;strong>Created site ID&lt;/strong> and &lt;strong>Created site URL&lt;/strong>.&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to, for example a file field within a form in Kianda.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Select a file field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Create anonymous link&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Create anonymous link&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-anon-link-rule.jpg" alt="Create anonymous link dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Select a file field with files to create anonymous link(s)&lt;/strong> select the file field to link to the desired SharePoint file(s).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Link duration in hours&lt;/strong> type in a number value. By default the link duration is 6 hours, but this can be increased or decreased as needed.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Select a field to store resulting anonymous link(s)&lt;/strong> choose a field within Kianda to store this anonymous link, which can then be used to access the file. For example you could create a utility panel with a textbox for the anonymous link, where the panel and the textbox are not visible to users. This textbox is simply used to hold the system generated link.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
+&lt;li>Select the button that an authorised operator will use after approval. Choose &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Create a site&lt;/strong> and enter &lt;strong>Create Atlas project site&lt;/strong> as the &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Select the SharePoint data source for the intended parent. In &lt;strong>Site template&lt;/strong>, choose a template approved for this site. The example shows &lt;strong>Blank Site&lt;/strong>. Check that the template provides the layout you need.&lt;/li>
+&lt;li>Under &lt;strong>Site title field&lt;/strong>, select &lt;strong>Project title&lt;/strong> containing &lt;code>Atlas project&lt;/code>. Under &lt;strong>Site description field&lt;/strong>, select &lt;strong>Project purpose&lt;/strong> containing &lt;code>Inspection plans and project documents&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Site url field&lt;/strong>, choose &lt;strong>Requested address&lt;/strong>. Check its format against a working example for the selected connection. Keep the requested value separate from the returned URL.&lt;/li>
+&lt;li>For &lt;strong>Inherit parent permissions&lt;/strong>, select &lt;strong>Yes&lt;/strong> if the new site should follow the parent&amp;rsquo;s access settings. Choose &lt;strong>No&lt;/strong> only if the owner has planned separate permissions. Check actual access before storing documents.&lt;/li>
+&lt;li>Open &lt;strong>On success mapping&lt;/strong> and choose &lt;strong>Add mapping&lt;/strong>. Map &lt;strong>Site properties &amp;gt; Site Url&lt;/strong> to &lt;strong>Created site URL&lt;/strong> and &lt;strong>Site Id&lt;/strong> to &lt;strong>Created site ID&lt;/strong>. Choose each destination under &lt;strong>Form field&lt;/strong> and its source under &lt;strong>Data source field or text&lt;/strong>. &lt;strong>Site Name&lt;/strong> is also available.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require approval, completed inputs and an empty &lt;strong>Created site ID&lt;/strong>. Configure &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">On error mapping&lt;/a> to flag a failed request. Select &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-site-template.jpg" alt="Blank Site selected as the template and Yes selected for Inherit parent permissions.">&lt;/p>
+&lt;p>&lt;em>This example assumes the parent already has the right audience. Confirm the address and permissions for your own project.&lt;/em>&lt;/p>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;p>After an authorised test, open the returned URL. Confirm the parent location, site title and effective permissions with the site owner. If access differs from the plan, pause before adding files or sharing the address.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If the URL is missing, check whether the site already exists before retrying. Review the success mappings if it exists. Otherwise check the template, requested address and creation permissions with the owner.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Create anonymous link&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Find a user</title><link>https://docs.kianda.com/platform/rules/sharepoint/find-a-user/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/find-a-user/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-list/">Create a list&lt;/a> on the verified site or return to &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Create an anonymous link</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/</guid><description>
+&lt;p>A contractor needs the public access map for a site visit. Use &lt;strong>Create anonymous link&lt;/strong> to put a temporary link to the SharePoint file in a Kianda field. Creating the link and giving it to the contractor are separate steps.&lt;/p>
+&lt;h2 id="when-to-use">When to use&lt;/h2>
+&lt;p>Use this rule only for a file approved for anyone who receives the link, including someone who receives a forwarded copy. If access must be limited to a named reviewer, use authenticated sharing. If someone needs to complete a form, see &lt;a href="https://docs.kianda.com/platform/rules/communications/anonymous-form-link/">Anonymous form link&lt;/a>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-link-audience.svg" alt="Illustration showing how a forwarded link can give a second person access to the same map.">&lt;/p>
+&lt;p>&lt;em>Illustration of the audience for a valid anonymous link. Check the file and its sharing policy before generating a link.&lt;/em>&lt;/p>
+&lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
+&lt;p>Ask the site owner whether the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> can share this file and whether the organisation and site allow &lt;a href="https://learn.microsoft.com/en-us/microsoft-365/solutions/best-practices-anonymous-sharing">unauthenticated sharing&lt;/a>. Use an isolated test library and a fictional map.&lt;/p>
+&lt;p>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Prepare and save these fields.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field&lt;/th>
+&lt;th>Purpose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Visitor map&lt;/strong>&lt;/td>
+&lt;td>A SharePoint-backed &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a> field holding one approved PDF.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Access hours&lt;/strong>&lt;/td>
+&lt;td>An optional &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a> or Text box field for the requested duration in hours. Use &lt;code>2&lt;/code> for this example.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Map link&lt;/strong>&lt;/td>
+&lt;td>An empty &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> for the result. Limit access to the people authorised to handle the link.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="how-to-use">How to use&lt;/h2>
+&lt;ol>
+&lt;li>Select the button that an authorised operator will use to generate the link. Choose &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Create anonymous link&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Create visitor map link&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Select a file field with files to create anonymous link(s)&lt;/strong>, choose &lt;strong>Visitor map&lt;/strong>. Check that the field holds only the intended file.&lt;/li>
+&lt;li>In &lt;strong>Link duration in hours&lt;/strong>, select &lt;strong>Access hours&lt;/strong>. The dialog shows a default of &lt;strong>6 hours&lt;/strong>. Check the permitted duration with the site owner.&lt;/li>
+&lt;li>In &lt;strong>Select a field to store resulting anonymous link(s)&lt;/strong>, choose &lt;strong>Map link&lt;/strong>. This field receives the result directly.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require approval for sharing and a populated source field. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;p>In an authorised test, start with an empty &lt;strong>Map link&lt;/strong>. Confirm that the new link opens the correct map without a sign-in and that access ends when expected. Keep real links out of screenshots, logs and support messages.&lt;/p>
+&lt;p>If there is no new link, check the file&amp;rsquo;s storage location, the selected output field and the site&amp;rsquo;s sharing restrictions. Stop before sending anything. A value left from an earlier request could point to a different file.&lt;/p>
+&lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
+&lt;p>Hiding the output field only changes what appears on the form. Treat the URL itself as access to the file. If it reaches the wrong audience, contact the site owner to revoke access.&lt;/p>
+&lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
+&lt;p>For a different file source, compare &lt;a href="https://docs.kianda.com/platform/rules/files/create-a-file-anonymous/">Create a file anonymous link&lt;/a>. Return to &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Find a user</title><link>https://docs.kianda.com/platform/rules/sharepoint/find-a-user/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/find-a-user/</guid><description>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Use &lt;strong>Find a user&lt;/strong> to identify the SharePoint account for a Kianda user. Before adding a reviewer to &lt;strong>Atlas reviewers&lt;/strong>, use the reviewer&amp;rsquo;s Kianda username or email address to look them up in SharePoint. This example uses their Kianda email address.&lt;/p>
 &lt;p>The lookup returns the SharePoint &lt;strong>Username&lt;/strong> and &lt;strong>User Id&lt;/strong>. Check the account before passing either value to the group rule. Looking up the person leaves group membership unchanged.&lt;/p>
@@ -392,46 +329,33 @@
 &lt;p>If there is no verified account, stop before changing any membership. Check the email, the selected site and the search option. If the rule reports an error, check the connection and use the &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">error mapping&lt;/a> to diagnose it in a private test. A blank message alone does not confirm a match.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Confirm the group title with the owner, then &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add the reviewer&lt;/a>. If the group is missing, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-group/">Create a group&lt;/a>.&lt;/p></description></item><item><title>Platform: Get List item attachments</title><link>https://docs.kianda.com/platform/rules/sharepoint/get-attachments/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/get-attachments/</guid><description>
-&lt;p>This rule allows you to retrieve an attachment from a SharePoint list for use in a Kianda process.&lt;/p>
+&lt;p>Two tasks are called &lt;strong>Inspect pump&lt;/strong>. Only task 42 has the photo you need. Use &lt;strong>Get attachments&lt;/strong> to select the task by ID and bring its attachment into a Kianda &lt;strong>File&lt;/strong> field.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when an attachment needs to be extracted from SharePoint and displayed within a Kianda process, for example a SharePoint list with attachment as seen in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/list-attachment.jpg" alt="List attachment example">&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
+&lt;p>Use this rule for files attached to SharePoint &lt;strong>list items&lt;/strong>. For a document stored in a &lt;strong>library&lt;/strong>, use &lt;a href="https://docs.kianda.com/platform/rules/files/set-file-field/">Set existing file&lt;/a> with a path relative to the data source.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-task-attachment.svg" alt="Illustration showing two tasks with the same title. ID 42 selects pump.jpg and leaves the attachment on task 43 out of the example.">&lt;/p>
+&lt;p>&lt;em>Illustration of the filter. Both tasks have the same title, so a title match alone is too broad.&lt;/em>&lt;/p>
+&lt;p>&lt;a id="before-you-get-stared">&lt;/a>&lt;/p>
+&lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/p>
-&lt;/li>
+&lt;li>Confirm the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> can read the &lt;strong>Tasks&lt;/strong> list and its attachments. Use an isolated test list with one fictional attachment on each task. Check the IDs in your own list.&lt;/li>
+&lt;li>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Save a &lt;strong>Task ID&lt;/strong> field for the selected SharePoint item and an empty &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File&lt;/a> field called &lt;strong>Inspection photo&lt;/strong>. Check who can access the destination.&lt;/li>
+&lt;li>Use the ID from the selected task. If you need to look it up, see &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>.&lt;/li>
 &lt;/ul>
-&lt;h2 id="before-you-get-stared">Before you get stared&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Get attachments&lt;/strong> rule, in your process you need to have created at least one or more forms. The get attachments rule also requires one &lt;strong>file field&lt;/strong> which is used to store the attachment that you want to &lt;strong>retrieve&lt;/strong> from your SharePoint. To learn more about file field in Kianda, go to &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File upload control&lt;/a>.&lt;/p>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you have your attachments from a list located. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>Select the field or other item to attach the rule to.&lt;/li>
-&lt;li>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Get attachments&lt;/strong>.&lt;/li>
-&lt;li>In the &lt;strong>Edit rule - Get attachments&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>.
-&lt;img src="https://docs.kianda.com/images/get-attachments-rule.jpg" alt="Get attachments dialog box">&lt;/li>
-&lt;li>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">. You create a condition for a rule if you want it to be triggered when a condition is true or false, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/li>
-&lt;li>Under the &lt;strong>Action&lt;/strong> section fill out the following:
-&lt;ul>
-&lt;li>&lt;strong>Select data source&lt;/strong> - this button when pressed is used to select a SharePoint datasource that you want to use when retrieving an attachment.&lt;/li>
-&lt;li>&lt;strong>Data source filter&lt;/strong> - this is used to filter data within your datasource. It works on condition bases which allows you to pull wanted and unwanted data back into the process. To learn more about conditions go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Select a destination file input&lt;/strong> - this drop-down field is used to select a &lt;strong>file field&lt;/strong> from your process. The selected file field will store the attachment retrieved from the datasource.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/li>
+&lt;li>Select the &lt;strong>Load photo&lt;/strong> button. Choose &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Get attachments&lt;/strong>. Enter &lt;strong>Load the inspection photo&lt;/strong> as the &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Edit conditions&lt;/strong> and require &lt;strong>Task ID&lt;/strong> to have a value. This &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">condition&lt;/a> decides whether the rule runs.&lt;/li>
+&lt;li>Under &lt;strong>Select data source&lt;/strong>, choose the SharePoint connection and the &lt;strong>Tasks&lt;/strong> list. Check the selected source and item, then confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Data source filter&lt;/strong>. Set the list column &lt;strong>ID&lt;/strong> on the left, &lt;strong>Equals&lt;/strong> as the comparison and the form field &lt;strong>Task ID&lt;/strong> on the right. Select the field so the filter uses its current value. Confirm the filter.&lt;/li>
+&lt;li>Under &lt;strong>Select a destination file input&lt;/strong>, choose &lt;strong>Inspection photo&lt;/strong>. Select &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>This rule can then be run for example on a button which is manually triggered by a user, or automatically on load of the process. From here the file can be utilised to populate data fields, tables and so on. Go to the &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> page to navigate to other rules.&lt;/p>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;p>In a fresh test with &lt;strong>Task ID&lt;/strong> set to &lt;code>42&lt;/code>, choose &lt;strong>Load photo&lt;/strong>. Expect &lt;code>pump.jpg&lt;/code> from task 42. Check that the attachment from task 43 is absent. If the wrong photo appears, stop before using it in a document or message and review the list and the ID filter.&lt;/p>
+&lt;p>If the field stays empty, check that the condition allows the rule to run, the selected ID exists in that list, the file is attached to that item and the connection can read it. Verify the destination field as well.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>Use a fresh test for each task. An old attachment can make a failed lookup look successful. Before removing a file, check the &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File field&amp;rsquo;s removal settings&lt;/a>.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Get attachments&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Remove a user from a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/</guid><description>
+&lt;p>Check &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> if an earlier rule supplies &lt;strong>Task ID&lt;/strong>, or return to &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Remove a user from a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/</guid><description>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>At the end of the Atlas assignment, the coordinator needs to remove one reviewer from &lt;strong>Atlas reviewers&lt;/strong>. &lt;strong>Remove a user from a group&lt;/strong> ends that membership. The account still exists. Other memberships and direct permissions may still give the person access.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
@@ -459,98 +383,58 @@
 &lt;p>If the reviewer can still open a document, ask the site owner to check other groups and direct sharing. See Microsoft&amp;rsquo;s &lt;a href="https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions">guidance on SharePoint sharing and permissions&lt;/a>. Avoid resetting an item&amp;rsquo;s permissions to resolve one person&amp;rsquo;s membership.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
 &lt;p>If the wrong membership was removed, notify the site owner. After they confirm the correction, &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add the intended member back&lt;/a> and recheck the group.&lt;/p></description></item><item><title>Platform: Reset permissions</title><link>https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/</guid><description>
-&lt;p>This rule allows you to reset permissions for a user/group within a SharePoint site/list/item using Kianda.&lt;/p>
+&lt;p>Give a reviewer &lt;strong>Read&lt;/strong> access to one inspection task. Use &lt;strong>Reset an item permissions&lt;/strong> to target the task, then map the reviewer and the permission level. Check the target and the reviewer separately before the rule runs.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when you wish to alter permissions within Kianda to reflect within SharePoint.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
+&lt;p>Use this rule to change access to a SharePoint site, list or individual item. If the person should have the same access as an existing group, first check what that group can see. &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">Add a user to a group&lt;/a> changes membership across the group&amp;rsquo;s resources.&lt;/p>
+&lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/p>
-&lt;/li>
+&lt;li>Use an isolated test site. Ask the site owner to confirm that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> can manage permissions on the target. Record the current access and inheritance so the owner can check the result.&lt;/li>
+&lt;li>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open the test process in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Restrict the action to authorised operators. Use verified values for the target, recipient and permission level.&lt;/li>
+&lt;li>Look up the reviewer by their Kianda email address on the target SharePoint site. Prepare three fields for the permission rule. &lt;strong>List name&lt;/strong> contains &lt;code>Tasks&lt;/code>, &lt;strong>Task ID&lt;/strong> contains &lt;code>42&lt;/code> and &lt;strong>Reviewer ID&lt;/strong> contains the SharePoint user ID returned by &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> for the same site. Confirm the account before granting access.&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user/group permissions to be reset. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Select the field to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Reset an item permissions&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Reset an item permissions&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/reset-permis-rule.jpg" alt="Reset an item permissions dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be presented with three options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Item type&lt;/strong> is used to confirm what level the permissions are to be set, be it at a site level, list level or item level. Choose from the options:
-&lt;ul>
-&lt;li>&lt;strong>Site&lt;/strong> - When selecting the site option, a &lt;strong>Site relative url field&lt;/strong> drop-down is presented which is used to select a field from your process. The field should contain the &lt;strong>full URL path&lt;/strong> to the site that you want to reset permissions for.&lt;/li>
-&lt;li>&lt;strong>List&lt;/strong> - When selecting the list option, a &lt;strong>List relative url field&lt;/strong> drop-down is presented which is used to select a field from your process. The field should contain the &lt;strong>full URL path&lt;/strong> to the list that you want to reset permissions for.&lt;/li>
-&lt;li>&lt;strong>Item&lt;/strong> - When selecting the item option, an &lt;strong>Item id field&lt;/strong> drop-down and &lt;strong>List title field&lt;/strong> drop-down are presented. The &lt;strong>item id field&lt;/strong> is used to specify which Kianda field contains the &lt;strong>Id&lt;/strong> identifier for the item you want to change permissions for. The &lt;strong>List title field&lt;/strong> is used to specify which Kianda field contains the title of the list that stores the item.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;strong>Existing permissions&lt;/strong> allows you to either append or override the permissions of the user/group within SharePoint. Choose from the options: &lt;strong>Add to existing&lt;/strong> or &lt;strong>Replace existing&lt;/strong>. If it is set to &lt;strong>Add to existing&lt;/strong> it will append the permissions and if it is set to &lt;strong>Replace existing&lt;/strong> it will override the current permissions and only reflect the new permissions assigned via this rule.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Input mapping&lt;/strong> section, click on &lt;strong>Add mapping&lt;/strong>. This setting is used to determine what level of permissions the user/group will be assigned.
-For &lt;strong>User or Group id&lt;/strong>, select the field where the user is stored. This could be either a User Picker field or a text field.
-Select the &lt;strong>Permission level&lt;/strong> from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/permissions-rule.jpg" alt="Permissions in SharePoint dialog box">&lt;/p>
-&lt;p>There are 10 permissions:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Full control&lt;/strong> - enables users to have full control of the website&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Design&lt;/strong> - enables users to view, add, update, delete, approve, and customize items or pages in the website.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Edit&lt;/strong> - enables users to manage lists.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contribute&lt;/strong> - enables users to manage personal views, edit items and user information, delete versions in existing lists and document libraries, and add, remove, and update personal Web Parts.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Read&lt;/strong> - enables users to view pages and list items, and to download documents.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>View Only&lt;/strong> - enables users to view application pages. The View Only permission level is used for the Excel Services Viewers group.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Approve&lt;/strong> - enables users to edit and approve pages, list items, and documents. For publishing sites only.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Manage Hierarchy&lt;/strong> - enables users to create sites; edit pages, list items, and documents, and change site permissions. For Publishing sites only.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Restricted Read&lt;/strong> - enables users to view pages and documents. For publishing sites only.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Restricted Interfaces for Translation&lt;/strong> - enables users to view lists/libraries properties by remote interface (like REST API, Web Services).&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>For more on SharePoint permissions go to &lt;a href="https://docs.microsoft.com/en-us/sharepoint/sites/user-permissions-and-permission-levels">https://docs.microsoft.com/en-us/sharepoint/sites/user-permissions-and-permission-levels&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
+&lt;li>Select the button for the approved access request. Choose &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Reset an item permissions&lt;/strong>. Give the rule a &lt;strong>Title&lt;/strong> and select the SharePoint data source for the test site.&lt;/li>
+&lt;li>Select &lt;strong>Item&lt;/strong> under &lt;strong>Item type&lt;/strong>. In &lt;strong>Item id field&lt;/strong> choose &lt;strong>Task ID&lt;/strong>. In &lt;strong>List title field&lt;/strong> choose &lt;strong>List name&lt;/strong>. Verify that item 42 in Tasks is the intended inspection.&lt;/li>
+&lt;li>Choose &lt;strong>Add to existing&lt;/strong> under &lt;strong>Existing permissions&lt;/strong>. Leave &lt;strong>Replace existing&lt;/strong> for a separately reviewed change. Replacing access could remove permissions that others rely on.&lt;/li>
+&lt;li>Under &lt;strong>Input mapping&lt;/strong>, select &lt;strong>Add mapping&lt;/strong>. Set &lt;strong>User or Group id&lt;/strong> to &lt;strong>Reviewer ID&lt;/strong> and &lt;strong>Permission level&lt;/strong> to &lt;strong>Read&lt;/strong>. For a group, verify its SharePoint group ID and membership first.&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require the approved request and populated fields. Use &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">On error mapping&lt;/a> to flag a failed request for review. Select &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-item-options.jpg" alt="Item type set to Item and Existing permissions set to Add to existing.">&lt;/p>
+&lt;p>&lt;em>Item limits the target to a single list entry. The recipient goes in Input mapping.&lt;/em>&lt;/p>
+&lt;h3 id="choose-the-scope">Choose the scope&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Item type&lt;/th>
+&lt;th>Fields shown&lt;/th>
+&lt;th>Check before running&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Site&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Site relative url field&lt;/strong>&lt;/td>
+&lt;td>Confirm the intended site and the relative path accepted by your connection.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>List&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>List relative url field&lt;/strong>&lt;/td>
+&lt;td>Confirm the path for the whole list. This scope is wider than one task.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Item&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Item id field&lt;/strong> and &lt;strong>List title field&lt;/strong>&lt;/td>
+&lt;td>Match the ID to the list on the selected site. The same number can identify a different item in another list.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If the site or list path is uncertain, stop and check a known working configuration with the site owner. Avoid guessing from the address of a list view.&lt;/p>
+&lt;h3 id="choose-a-permission-level">Choose a permission level&lt;/h3>
+&lt;p>For this example, the reviewer only needs to read the task. The selector also offers &lt;strong>View Only&lt;/strong>, &lt;strong>Contribute&lt;/strong>, &lt;strong>Edit&lt;/strong>, &lt;strong>Design&lt;/strong>, &lt;strong>Full Control&lt;/strong>, &lt;strong>Approve&lt;/strong>, &lt;strong>Manage Hierarchy&lt;/strong>, &lt;strong>Restricted Read&lt;/strong> and &lt;strong>Restricted Interfaces for Translation&lt;/strong>. Check the rights attached to the level on the target site. Use the least access that lets the person complete the task.&lt;/p>
+&lt;h3 id="check-the-result">Check the result&lt;/h3>
+&lt;p>On the test site, compare the effective access for the reviewer, an existing member and an unrelated item before and after the authorised test. If the reviewer can already edit through a group, adding &lt;strong>Read&lt;/strong> does not establish read-only access. Review &lt;a href="https://learn.microsoft.com/en-us/sharePoint/understanding-permission-levels">SharePoint permission levels and inheritance&lt;/a> with the site owner.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If access differs from the request, check the selected site, list title, item ID and recipient ID first. Ask the owner to check inherited and group access before changing the rule. Avoid switching to &lt;strong>Replace existing&lt;/strong> as a troubleshooting step.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Reset permissions&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item></channel></rss>
+&lt;p>Return to &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> or check &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">how to order multiple rules&lt;/a> on the same button.&lt;/p></description></item></channel></rss>

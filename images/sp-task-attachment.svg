@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="302" viewBox="0 0 520 302" role="img" aria-labelledby="title description">
+  <title id="title">Choose the attachment by task ID</title>
+  <desc id="description">The filter matches task 42. Its file pump.jpg goes to Inspection photo. Task 43 has the same title but is excluded.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #102e49; font-size: 19px }
+    .heading { font-size: 23px; font-weight: 700 }
+    .label { font-weight: 700; fill: #075957 }
+    .small { font-size: 18px; fill: #364f63 }
+    .line { fill: none; stroke: #076660; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+  </style>
+  <rect x="1" y="1" width="518" height="300" rx="14" fill="#f6f9fc" stroke="#b3c5d3"/>
+  <text class="heading" x="22" y="36">Which photo belongs to task 42?</text>
+  <text class="small" x="22" y="66">Tasks list</text>
+  <text class="small" x="273" y="66">Attachment</text>
+  <rect x="16" y="78" width="488" height="48" rx="7" stroke="#076660" stroke-width="2" fill="#e1f6ef"/>
+  <text x="29" y="109" class="label">42</text>
+  <text x="82" y="109">Inspect pump</text>
+  <text x="273" y="109" class="label">pump.jpg</text>
+  <path class="line" d="M451 102l7 7 15-17"/>
+  <rect x="16" y="135" width="488" height="48" rx="7" stroke="#bacad7" fill="white"/>
+  <text x="29" y="166">43</text>
+  <text x="82" y="166">Inspect pump</text>
+  <text x="273" y="166">valve.jpg</text>
+  <text class="small" x="22" y="216">Filter</text>
+  <text class="small" x="273" y="216">Inspection photo</text>
+  <rect x="16" y="228" width="188" height="53" rx="9" fill="#e4eef9"/>
+  <text x="110" y="261" text-anchor="middle" font-weight="bold">ID Equals 42</text>
+  <path class="line" d="M216 254h36m-9-9 9 9-9 9"/>
+  <rect x="266" y="228" width="238" height="53" rx="9" fill="#e1f6ef"/>
+  <text x="385" y="261" text-anchor="middle" class="label">pump.jpg</text>
+</svg>

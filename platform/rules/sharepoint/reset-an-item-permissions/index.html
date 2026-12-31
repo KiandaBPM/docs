@@ -16,9 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Reset permissions | Kianda low-code platform for business process automation</title><meta name=description content="This rule allows you to reset permissions for a user/group within a SharePoint site/list/item using Kianda.
-When to use
-This rule should be used when …">
+<title>Reset permissions | Kianda low-code platform for business process automation</title><meta name=description content="Give a reviewer Read access to one inspection task. Use Reset an item permissions to target the task, then map the reviewer and the permission level. …">
 <meta property="og:title" content="Reset permissions">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -45,14 +43,14 @@ This rule should be used when …">
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.886c375992bbb85da889c05bfadf8ff1.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.d8e8199ab2565bc0932be11ca2de8c69.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.886c375992bbb85da889c05bfadf8ff1.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.d8e8199ab2565bc0932be11ca2de8c69.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -721,9 +719,9 @@ This rule should be used when …">
 </div><hr>
 <div class=td-toc><nav id=TableOfContents>
 <ul>
-<li><a href=#when-to-use>When to use</a></li><li><a href=#how-to-use>How to use</a>
+<li><a href=#when-to-use>When to use</a></li><li><a href=#before-you-get-started>Before you get started</a></li><li><a href=#how-to-use>How to use</a>
 <ul>
-<li><a href=#user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></a></li></ul></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#choose-the-scope>Choose the scope</a></li><li><a href=#choose-a-permission-level>Choose a permission level</a></li><li><a href=#check-the-result>Check the result</a></li><li><a href=#user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></a></li></ul></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -736,36 +734,16 @@ This rule should be used when …">
 <a href=https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/>Reset permissions</a>
 </li></ol></nav><div class=td-content>
 <h1>Reset permissions</h1><header class=article-meta>
-</header><p>This rule allows you to reset permissions for a user/group within a SharePoint site/list/item using Kianda.</p><h2 id=when-to-use>When to use</h2><p>This rule should be used when you wish to alter permissions within Kianda to reflect within SharePoint.</p><p>You can add this rule:</p><ul>
-<li>
-<p><input checked disabled type=checkbox> to a field</p></li><li>
-<p><input checked disabled type=checkbox> to a form</p></li><li>
-<p><input checked disabled type=checkbox> to a process (the rule will run on load)</p></li></ul><h2 id=how-to-use>How to use</h2><p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user/group permissions to be reset. This data source should be a predefined data connector created with <strong>Data sources</strong> under <strong>Administration</strong>.</p><ol>
-<li>
-<p>Select the field to attach the rule to.</p></li><li>
-<p>Click on <strong>Add a rule</strong> > <strong>SharePoint</strong> > <strong>Reset an item permissions</strong>.</p></li><li>
-<p>In the <strong>Edit rule - Reset an item permissions</strong> dialog box, give the rule a <strong>Title</strong>. Then select a SharePoint data source from the drop-down list.</p><p><img src=/images/reset-permis-rule.jpg alt="Reset an item permissions dialog box"></p></li><li>
-<p>You will be presented with three options:</p><ul>
-<li><strong>Item type</strong> is used to confirm what level the permissions are to be set, be it at a site level, list level or item level. Choose from the options:
-<ul>
-<li><strong>Site</strong> - When selecting the site option, a <strong>Site relative url field</strong> drop-down is presented which is used to select a field from your process. The field should contain the <strong>full URL path</strong> to the site that you want to reset permissions for.</li><li><strong>List</strong> - When selecting the list option, a <strong>List relative url field</strong> drop-down is presented which is used to select a field from your process. The field should contain the <strong>full URL path</strong> to the list that you want to reset permissions for.</li><li><strong>Item</strong> - When selecting the item option, an <strong>Item id field</strong> drop-down and <strong>List title field</strong> drop-down are presented. The <strong>item id field</strong> is used to specify which Kianda field contains the <strong>Id</strong> identifier for the item you want to change permissions for. The <strong>List title field</strong> is used to specify which Kianda field contains the title of the list that stores the item.</li></ul></li><li><strong>Existing permissions</strong> allows you to either append or override the permissions of the user/group within SharePoint. Choose from the options: <strong>Add to existing</strong> or <strong>Replace existing</strong>. If it is set to <strong>Add to existing</strong> it will append the permissions and if it is set to <strong>Replace existing</strong> it will override the current permissions and only reflect the new permissions assigned via this rule.</li></ul></li><li>
-<p>Under <strong>Input mapping</strong> section, click on <strong>Add mapping</strong>. This setting is used to determine what level of permissions the user/group will be assigned.
-For <strong>User or Group id</strong>, select the field where the user is stored. This could be either a User Picker field or a text field.
-Select the <strong>Permission level</strong> from the drop-down list.</p><p><img src=/images/permissions-rule.jpg alt="Permissions in SharePoint dialog box"></p><p>There are 10 permissions:</p><ul>
-<li>
-<p><strong>Full control</strong> - enables users to have full control of the website</p></li><li>
-<p><strong>Design</strong> - enables users to view, add, update, delete, approve, and customize items or pages in the website.</p></li><li>
-<p><strong>Edit</strong> - enables users to manage lists.</p></li><li>
-<p><strong>Contribute</strong> - enables users to manage personal views, edit items and user information, delete versions in existing lists and document libraries, and add, remove, and update personal Web Parts.</p></li><li>
-<p><strong>Read</strong> - enables users to view pages and list items, and to download documents.</p></li><li>
-<p><strong>View Only</strong> - enables users to view application pages. The View Only permission level is used for the Excel Services Viewers group.</p></li><li>
-<p><strong>Approve</strong> - enables users to edit and approve pages, list items, and documents. For publishing sites only.</p></li><li>
-<p><strong>Manage Hierarchy</strong> - enables users to create sites; edit pages, list items, and documents, and change site permissions. For Publishing sites only.</p></li><li>
-<p><strong>Restricted Read</strong> - enables users to view pages and documents. For publishing sites only.</p></li><li>
-<p><strong>Restricted Interfaces for Translation</strong> - enables users to view lists/libraries properties by remote interface (like REST API, Web Services).</p></li></ul><p>For more on SharePoint permissions go to <a href=https://docs.microsoft.com/en-us/sharepoint/sites/user-permissions-and-permission-levels>https://docs.microsoft.com/en-us/sharepoint/sites/user-permissions-and-permission-levels</a>.</p></li><li>
-<p>Once these fields are set you can also set conditions for the rule, see <a href=/platform/rules/general/add-conditions/>Conditions</a> for more information.</p></li><li>
-<p>The final two sections are optional: <strong>On success mapping</strong> and <strong>Error mapping</strong>. See <a href=/platform/rules/general/success-error-mapping/>Success and Error Mapping</a> for more information.</p></li><li>
-<p>Click on <strong>OK</strong> when complete.</p></li></ol><h3 id=user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></h3><p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to <a href=/platform/rules/general/multiple-rules/>Multiple rules</a> to find out more.</p><h2 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h2><p>Now that you&rsquo;ve learned about <strong>Reset permissions</strong>, return to the <a href=/platform/rules/sharepoint/>SharePoint rules</a> page to find out about other SharePoint rules.</p><div class=section-index>
+</header><p>Give a reviewer <strong>Read</strong> access to one inspection task. Use <strong>Reset an item permissions</strong> to target the task, then map the reviewer and the permission level. Check the target and the reviewer separately before the rule runs.</p><h2 id=when-to-use>When to use</h2><p>Use this rule to change access to a SharePoint site, list or individual item. If the person should have the same access as an existing group, first check what that group can see. <a href=/platform/rules/sharepoint/add-a-user-to-a-group/>Add a user to a group</a> changes membership across the group&rsquo;s resources.</p><h2 id=before-you-get-started>Before you get started</h2><ul>
+<li>Use an isolated test site. Ask the site owner to confirm that the <a href=/platform/connectors/sharepoint/>SharePoint connection</a> can manage permissions on the target. Record the current access and inheritance so the owner can check the result.</li><li>With <strong>Administrator</strong> or <strong>Design business process</strong> access, open the test process in <strong>Administration > Designer</strong>. Restrict the action to authorised operators. Use verified values for the target, recipient and permission level.</li><li>Look up the reviewer by their Kianda email address on the target SharePoint site. Prepare three fields for the permission rule. <strong>List name</strong> contains <code>Tasks</code>, <strong>Task ID</strong> contains <code>42</code> and <strong>Reviewer ID</strong> contains the SharePoint user ID returned by <a href=/platform/rules/sharepoint/find-a-user/>Find a user</a> for the same site. Confirm the account before granting access.</li></ul><h2 id=how-to-use>How to use</h2><ol>
+<li>Select the button for the approved access request. Choose <strong>Add a rule > SharePoint > Reset an item permissions</strong>. Give the rule a <strong>Title</strong> and select the SharePoint data source for the test site.</li><li>Select <strong>Item</strong> under <strong>Item type</strong>. In <strong>Item id field</strong> choose <strong>Task ID</strong>. In <strong>List title field</strong> choose <strong>List name</strong>. Verify that item 42 in Tasks is the intended inspection.</li><li>Choose <strong>Add to existing</strong> under <strong>Existing permissions</strong>. Leave <strong>Replace existing</strong> for a separately reviewed change. Replacing access could remove permissions that others rely on.</li><li>Under <strong>Input mapping</strong>, select <strong>Add mapping</strong>. Set <strong>User or Group id</strong> to <strong>Reviewer ID</strong> and <strong>Permission level</strong> to <strong>Read</strong>. For a group, verify its SharePoint group ID and membership first.</li><li>Use <a href=/platform/rules/general/conditions/>Edit conditions</a> to require the approved request and populated fields. Use <a href=/platform/rules/general/mappings/>On error mapping</a> to flag a failed request for review. Select <strong>OK</strong>.</li></ol><p><img src=/images/sp-item-options.jpg alt="Item type set to Item and Existing permissions set to Add to existing."></p><p><em>Item limits the target to a single list entry. The recipient goes in Input mapping.</em></p><h3 id=choose-the-scope>Choose the scope</h3><table>
+<thead>
+<tr>
+<th>Item type</th><th>Fields shown</th><th>Check before running</th></tr></thead><tbody>
+<tr>
+<td><strong>Site</strong></td><td><strong>Site relative url field</strong></td><td>Confirm the intended site and the relative path accepted by your connection.</td></tr><tr>
+<td><strong>List</strong></td><td><strong>List relative url field</strong></td><td>Confirm the path for the whole list. This scope is wider than one task.</td></tr><tr>
+<td><strong>Item</strong></td><td><strong>Item id field</strong> and <strong>List title field</strong></td><td>Match the ID to the list on the selected site. The same number can identify a different item in another list.</td></tr></tbody></table><p>If the site or list path is uncertain, stop and check a known working configuration with the site owner. Avoid guessing from the address of a list view.</p><h3 id=choose-a-permission-level>Choose a permission level</h3><p>For this example, the reviewer only needs to read the task. The selector also offers <strong>View Only</strong>, <strong>Contribute</strong>, <strong>Edit</strong>, <strong>Design</strong>, <strong>Full Control</strong>, <strong>Approve</strong>, <strong>Manage Hierarchy</strong>, <strong>Restricted Read</strong> and <strong>Restricted Interfaces for Translation</strong>. Check the rights attached to the level on the target site. Use the least access that lets the person complete the task.</p><h3 id=check-the-result>Check the result</h3><p>On the test site, compare the effective access for the reviewer, an existing member and an unrelated item before and after the authorised test. If the reviewer can already edit through a group, adding <strong>Read</strong> does not establish read-only access. Review <a href=https://learn.microsoft.com/en-us/sharePoint/understanding-permission-levels>SharePoint permission levels and inheritance</a> with the site owner.</p><h3 id=user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></h3><p>If access differs from the request, check the selected site, list title, item ID and recipient ID first. Ask the owner to check inherited and group access before changing the rule. Avoid switching to <strong>Replace existing</strong> as a troubleshooting step.</p><h2 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h2><p>Return to <a href=/platform/rules/sharepoint/>SharePoint rules</a> or check <a href=/platform/rules/general/multiple-rules/>how to order multiple rules</a> on the same button.</p><div class=section-index>
 </div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 </li><li>
