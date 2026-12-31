@@ -6,115 +6,104 @@ weight: 12
 typora-root-url: ..\..\..\static
 ---
 
-Kianda’s front-end is built on **Ember.js**, a framework designed for creating rich, interactive web applications. Ember provides a powerful structure for building interfaces that dynamically respond to user input and data changes. To produce its UI, Ember uses **Handlebars**, a templating language that makes it easy to bind data models to your HTML.
+A Kianda widget combines a Handlebars template with JavaScript. **Widget UI** describes what the user sees. **Widget Code** supplies the Ember component that reads the model, prepares values and responds to actions. Kianda creates the component and gives it the model for the current placement.
 
-If you’re familiar with modern web development, you’ll find Ember’s approach intuitive: templates, components, and data binding come together to create a smooth, dynamic user experience within Kianda’s low-code environment.
+Start by deciding where the behaviour belongs. If a standard [control](/platform/controls/), [rule](/platform/rules/) or [page widget](/platform/pages/) already does the job, you can configure it in the designer. Use a custom widget when a designer needs to reuse behaviour you supply in code.
+
+| What the user needs | Widget to build | Where the template runs |
+| --- | --- | --- |
+| Enter or read an answer on a form | [Field](/low-code/field-widget/) | Design, settings, edit and display views of a field |
+| Perform an action when a rule fires | [Rule](/low-code/rule-widget/) | In the settings editor. The engine calls `execute()` at runtime. |
+| Show a result on a dashboard | [Dashboard Widget](/low-code/page-widget/) | Settings and page views of a placed widget |
+
+The examples use the **classic Ember 2.18 component style** used by the Kianda widget editor. You need access to **Administration** > **Developer** to edit a definition. To follow the exercise, use a test dashboard you can edit. You can read the smaller snippets on their own.
 
 ## Handlebars: Templating Made Easy
 
-**Handlebars** is a templating language that lets you write declarative HTML with embedded expressions. These expressions—enclosed in `{{double curly braces}}`—are automatically replaced by values from your data models.
-
-For example:
+Handlebars expressions use double braces. For a component with `firstname` set to `Ari` and `surname` set to `Lee`, this template displays **Ari Lee**.
 
 ```handlebars
 <p>{{firstname}} {{surname}}</p>
 ```
 
-If the data model provides:
-
-```javascript
-{
-  firstname: "Ryan",
-  surname: "B'Oul"
-}
-```
-
-The rendered HTML is:
-
-```html
-<p>Ryan B'Oul</p>
-```
-
-This simple approach makes it easy to display dynamic data without writing complex logic. When data updates, the template refreshes automatically, ensuring users always see the latest state.
+The braces tell Ember which values to read. A change that Ember observes can update the rendered text without a second call to draw the paragraph. Ordinary double braces escape text for HTML. Keep them when displaying names and other entered values.
 
 ## Using Properties and Dot Notation
 
-Handlebars supports “dot notation” to access nested properties in objects:
+A path tells Ember which object holds a value. With the same names under a `person` property, write `{{person.firstname}} {{person.surname}}`. The first name in the path identifies the model Kianda supplies.
 
-```handlebars
-<p>{{person.firstname}} {{person.surname}}</p>
-```
+- `field.text` is the displayed text of a form field. For a List, the stored `field.value` might be an ID.
+- `rule.settings.source` can hold a designer's selection. Resolve a field selection against the running process to get the current answer.
+- `widget.settings.heading` can hold a heading for one dashboard placement. Another placement can have a different heading.
 
-If `person` is an object with `firstname` and `surname` properties, Handlebars will replace them in the template, keeping your markup clean and readable.
+In classic component code, read a path with `this.get("widget.settings.heading")`. Use `this.set("expanded", true)` to change a component property that the template observes. Use the appropriate Kianda model API for business data. For example, a rule can call `await process.setField(destination, value)` to update a field and allow its attached rules to run.
 
 ## Built-in Helpers
 
-Ember and Handlebars include **helpers**—functions used inside templates to handle common tasks. For example, `each` lets you iterate over arrays:
+Use `if` to choose what to display and `each` to render a collection. Inside the block, `person` means the current item. The outer `else` gives the reader a useful message when the list is empty.
 
 ```handlebars
 <ul>
-  {{#each employee as |name|}}
-    <li>{{name}}</li>
+  {{#each employees as |person|}}
+    <li>
+      {{person.firstname}} {{person.surname}}
+      {{#if person.manager}}(manager){{/if}}
+    </li>
+  {{else}}
+    <li>No employees to show.</li>
   {{/each}}
 </ul>
 ```
 
-Given:
-
-```javascript
-{
-  employee: ["Ryan B'Oul", "Mike Balcoome", "Maddie Lehane"]
-}
-```
-
-The template renders:
-
-```html
-<ul>
-  <li>Ryan B'Oul</li>
-  <li>Mike Balcoome</li>
-  <li>Maddie Lehane</li>
-</ul>
-```
-
-Similarly, `if` conditions let you show or hide content based on data:
-
-```handlebars
-{{#if manager}}
-  <h1>{{firstname}} {{lastname}}</h1>
-{{/if}}
-```
-
-If `manager` is `true`, the heading appears; if not, it’s hidden. Helpers let you add simple logic to templates without cluttering your code.
+With a single item `{ firstname: "Ari", surname: "Lee", manager: true }`, the list contains **Ari Lee (manager)**. Set `manager` to `false` and the name stays visible. Supply an empty array and only the message remains.
 
 ## Creating Custom Helpers
 
-You can extend Ember’s capabilities by writing your own helpers. For instance, you might create a helper to format dates or combine multiple properties. This keeps your templates clean and your logic reusable.
+A helper can format a value in several templates if the host application makes it available. Use a built-in helper first. For a value derived from one widget's settings, a [computed property](https://guides.emberjs.com/v2.18.0/object-model/computed-properties/) keeps the calculation with the widget and avoids needing to register a helper in the application.
 
 ## Inspecting the App with Ember Inspector
 
-To better understand Kianda’s components and data, you can use the **Ember Inspector**—a browser add-on that helps you explore the internal structure of Ember apps. With it, you can:
+Install [Ember Inspector](https://guides.emberjs.com/release/ember-inspector/installation/) in a supported browser if your organisation permits it. Open the test page, open the browser's developer tools and select **Ember**. Select the rendered component in the component tree and compare its properties with what appears on screen. Routes and data views can help identify the surrounding page when available.
 
-- Inspect components and their properties.
-- Understand the data models and routes.
-- See which templates are used for specific UI elements.
-
-**How to Get Started with Ember Inspector:**
-
-1. Install the Ember Inspector from the Chrome Web Store or your browser’s add-ons marketplace.
-2. Open your Kianda workspace and log in.
-3. Right-click on the page and select **Inspect**.
-4. Navigate to the **Ember** tab in the developer tools.
-5. Explore components, routes, and data to learn how Kianda’s UI is constructed.
+If the tab or a particular view is unavailable, use [browser breakpoints](/troubleshooting/custom-widget-debugging/#debugger-function). A running custom rule has no rendered settings component to select. Pause inside `execute()` instead.
 
 ## Components and Properties
 
-In Kianda, many UI elements—like fields, rules, and dashboard widgets—are implemented as Ember components. By inspecting them with the Ember Inspector, you can discover their properties and understand how they’re rendered. This knowledge can guide you when creating your own custom widgets or applying advanced customizations.
+**Worked example — a heading that belongs to one dashboard placement**
 
----
+Create a **Dashboard Widget** called `Review heading` in **Developer** > **Widgets** > **Add new**. Use the [page widget setup instructions](/low-code/page-widget/#1-create-and-place-a-page-widget) if this is your first definition. The settings editor writes to `widget.settings.heading`. The page reads that setting and supplies a fallback for a blank heading.
 
-**In Summary:**  
-Ember.js and Handlebars provide a robust foundation for Kianda’s dynamic interfaces. Handlebars lets you write simple, declarative templates tied directly to your data, while Ember’s helpers and components help keep your application organized and responsive. Combined with tools like the Ember Inspector, these technologies give you the power to understand and customize Kianda’s front-end to suit your needs.
+1. Put this template in **Widget UI**.
 
-   
+```handlebars
+{{#if (eq this.displayMode "settings")}}
+  <label>
+    Heading
+    {{input type="text" value=widget.settings.heading class="form-control"}}
+  </label>
+{{else}}
+  <h2>{{headingText}}</h2>
+{{/if}}
+```
 
+2. Put this module in **Widget Code**. The string passed to `Ember.computed` declares the property that can change the result. The `eq` helper in the template is available in Kianda's widget environment.
+
+```javascript
+import Ember from "ember";
+
+export default Ember.Component.extend({
+  headingText: Ember.computed("widget.settings.heading", function () {
+    const heading = this.get("widget.settings.heading");
+    return typeof heading === "string" && heading.trim()
+      ? heading.trim()
+      : "Open reviews";
+  })
+});
+```
+
+3. Choose **Update**. On a test page, add **Review heading** twice. Set the first heading to `Site reviews` and leave the second blank. Save the page and reopen it in View mode.
+4. Expect **Site reviews** and **Open reviews**. Clear the first setting and save again. Both headings should now read **Open reviews**.
+
+The fallback changes the text the reader sees. It leaves the saved setting blank. The settings dialog and page can have different component instances, so a temporary property on the dialog would be the wrong place to keep the heading.
+
+**If a heading stays blank**, check the spelling of `widget.settings.heading` in the input, the dependency and the getter. If both placements always change together, check for a global variable or a hard-coded heading. Check that you updated the widget definition and saved the page containing the individual settings.
