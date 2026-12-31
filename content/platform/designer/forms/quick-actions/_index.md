@@ -3,7 +3,11 @@ title: "Form quick actions"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-A **quick action** is a command in the three-dot menu at the top right of a running form. For example, **Close request** can run the same action as the **Close** button at the bottom of a long request.
+**Form quick actions** give selected people a shortcut to a task on the record they have open. They appear in the three-dot menu at the top right of a running form. You choose which commands to offer on each form and who can use each one.
+
+Use **Re-assign** when someone needs to hand a case to a colleague, **Edit** when an authorised person needs to correct an answer, or a **custom action** to put an existing button's behaviour in the menu. If every case needs the same handover, a workflow rule can handle it automatically.
+
+For example, on a long **Request** form, a **Close request** shortcut lets the user run the **Close** button's rules without scrolling to the bottom.
 
 ![The open three-dot menu on Request offers Close request](/images/designer-guide-menu.jpg)
 

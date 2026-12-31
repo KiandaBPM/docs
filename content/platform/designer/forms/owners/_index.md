@@ -5,9 +5,13 @@ weight: 1
 typora-root-url: ..\..\..\..\static
 ---
 
-A **form owner** is responsible for a form on a record. In an equipment request, the requester can own **Request** and the procurement team can own **Review**. By default, an owner with access to the record can edit their form when it is current and unfinished.
+A **form owner** is someone assigned to complete a form on a particular record. You can assign that responsibility to an individual or a group. The person who builds the form in Designer and the person who completes it can be different people.
 
-Three settings answer different questions.
+Choose **default owners** in the design when the same person or team normally handles a stage. The **assignment** on an individual record tells you who has that work now. A rule or an authorised reassignment can change it for that record.
+
+Ownership is only part of the decision about editing. The owner needs access to the record, and their form normally needs to be active and unfinished. A person can own a later stage before it is their turn to work.
+
+For example, the requester can own **Request** and the procurement team can own **Review**. To understand what each person can do, check three things.
 
 | Question | Where to look |
 | --- | --- |

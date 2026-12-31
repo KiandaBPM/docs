@@ -6,13 +6,29 @@ weight: 2
 
 ## Introduction
 
-A **form** holds the fields, buttons and rules for part of a process. For an equipment request, one person enters an asset code on **Request** and another checks it on **Review**. Both forms belong to the same record.
+A **form** is the part of a Kianda process that people use to enter information, review earlier answers or make a decision. A process can use a single form for a simple task or several forms for work that passes between people.
 
-Use a separate form when work changes hands or needs its own submission. If one person just needs a clearer layout, [build sections on one form](/platform/controls/layout/panel/#build-two-sections-on-one-form). Put the title in a blue **Richtext** heading with `section-title`, then add a **Panel** with `panel-card` and place that section's fields inside. Repeat the heading and panel for the next section.
+When you **design a form**, you choose the fields, arrange them into sections and decide what the buttons and rules do. When people **use the form**, they work on a particular **record** (a process instance). They can start a new record or open an existing one to continue the work. The same form design can serve many records, each with its own answers and progress.
+
+Think about who will use each form. A colleague might sign in to the workspace, a partner might use a shared process, or an external contact might follow an anonymous link you have enabled. Decide what each person needs to see and which answers they should be able to change.
 
 ## Form design principles
 
-Start with the handover. Should the reviewer wait until the requester has finished, or should one person fill in both tabs together?
+### One form or several?
+
+Use **sections** to group related information that someone completes as one task. Use **separate forms** when parts of the work need their own owners, timing or submission.
+
+For an equipment request, the requester can provide **Equipment details** and **Site access** together. [Build two sections on one form](/platform/controls/layout/panel/#build-two-sections-on-one-form). Put each title in a blue **Richtext** heading with `section-title`, followed by a **Panel** with `panel-card` containing that section's fields.
+
+The person checking the equipment has a different task. Give that person a **Review** form alongside **Request**. The reviewer can add notes to the same record without having to start another request.
+
+### When can each person work?
+
+The **current form** is the stage the process has reached. The first form is normally current when work begins. If the reviewer must wait for the requester to submit, keep the forms in sequence. If both tasks can start together, use **Activate with** to make a group of forms active at the same time.
+
+A **form owner** is responsible for a form on that record. By default, an owner with record access can edit an active, unfinished form. Someone who can read the form may still be unable to change it. **Submit mode** determines which forms finish together.
+
+In both cases below, one test user owns both forms and submits them separately. Compare when that person can start **Review**.
 
 ![Two ways to start the same request. With separate stages only Request is active. When Review activates with Request both are active. Both examples keep Only this form.](/images/designer-guide-activation.svg)
 

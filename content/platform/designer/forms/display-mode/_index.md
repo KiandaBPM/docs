@@ -5,9 +5,15 @@ weight: 2
 typora-root-url: ..\..\..\..\..\static
 ---
 
-When someone says “I can see the request but I can't change it”, check exactly what they can see. A disabled **Review** tab, a form open in **Read mode** and a single locked field have different causes.
+A form's **display mode** determines what a person can do with the information on screen. In **Read mode**, they can see the values but cannot change them. In **Edit mode**, they can change enabled fields. A form in edit mode can still contain individual read-only fields.
+
+Kianda normally determines the mode from the stage the record has reached and who owns the form. A rule can change the mode temporarily. This lets you keep an earlier answer visible while someone completes their own part of the work.
+
+For example, a reviewer may need to read the asset code on a submitted **Request** and enter notes on **Review**. Both forms belong to the same record, but the reviewer needs to edit only one of them.
 
 ## Find the reason a form is read-only
+
+First check whether the person can open the record, select the tab and see the field. A disabled tab, a form open in read mode and a single locked field have different causes.
 
 | What the user sees | What to check first |
 | --- | --- |
@@ -19,7 +25,7 @@ When someone says “I can see the request but I can't change it”, check exact
 
 ### Setting display modes statically
 
-In **Edit mode**, the user can change enabled fields. In **Read mode**, they can see the values but cannot change them. A form's normal mode depends on its state and its owners.
+Set up the normal editing behaviour when you design the forms. Test ownership and activation together before adding a rule to override the mode.
 
 1. In **Administration** > **Designer**, open the [two-form practice process](/platform/designer/forms/#new-form-creation). Select **Review** and its pencil.
 2. Check **Default owner(s)**. Use the same test account on **Request** and **Review** so you can test activation on its own.

@@ -8,7 +8,19 @@ description: "Introduction to process designer"
 
 ## Designer introduction
 
-Build a two-form equipment request in **Designer**. A requester enters an asset code on **Request**. A reviewer checks the code and adds notes on **Review**. You can try both forms in a draft before anyone uses the process. Designer stores the layout, fields and rules as a JSON design. You can build the whole example with the controls on screen.
+**Process Designer** is where you build a Kianda process app. A **process** describes how a piece of work moves from start to finish. In Designer, you decide what information people need, who does each part of the work and what happens when they finish.
+
+A process can have one **form** or several. You arrange **controls** on each form to show instructions, collect information and give people buttons to act on it. You add **rules** to check answers, assign work or decide which form becomes available next. Designer stores the layout and logic in JSON, so you can build the app on screen without writing code.
+
+The **design** is reusable. When someone first saves or submits a new case, Kianda creates a **record**, also called a **process instance**. Several people can work on different forms in that same record. The **Save** button in Designer creates a version of the design. The default **Save** button on a running form saves the answers for that record.
+
+### Plan the work before adding fields
+
+Start by asking who provides the information and who acts on it. If one person completes everything in one sitting, one form with several sections may be enough. If someone else needs to make a decision, give that decision its own form. The forms can become active in sequence or together.
+
+### Practice process
+
+In this guide, a requester enters an asset code on **Request**. A reviewer checks the code and adds notes on **Review**. Both forms belong to one equipment request. You will build a draft and check when each form becomes available.
 
 Use a practice workspace where you have **Administrator** or **Design business process** access. Use fictional details and your own test account throughout. To work on someone else’s draft, check that you have [access to that design](/security/workspace-security/).
 
