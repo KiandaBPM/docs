@@ -702,28 +702,81 @@
 &lt;ul>
 &lt;li>&lt;strong>Text analysis&lt;/strong> - gives sentiment analysis or extracts key phrases from a block of text.&lt;/li>
 &lt;/ul></description></item><item><title>Platform: SharePoint rules</title><link>https://docs.kianda.com/platform/rules/sharepoint/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/</guid><description>
-&lt;p>&lt;strong>SharePoint&lt;/strong> rules is a category of rules within Kianda that are associated with SharePoint specific functionality. These rules are using SharePoint Application Programming Interface (&lt;strong>API&lt;/strong>) to perform Create, Read, Update and Delete (&lt;strong>CRUD&lt;/strong>) operations within your SharePoint connector. The SharePoint rules are designed to &lt;strong>manage&lt;/strong> your SharePoint connector instead of populating it with data. With these rules you can create a site, a list or a group on your SharePoint connector along with adding users to groups, removing them from groups or changing user or group permissions.&lt;/p>
-&lt;p>Take an example of a &lt;strong>Find a user&lt;/strong> rule. Implementing this rule will result in acquiring a &lt;strong>Username&lt;/strong> or &lt;strong>User Id&lt;/strong> of a particular user which is part of your SharePoint users group. When using SharePoint rules that are managing users, the &lt;strong>Find a user&lt;/strong> rule is very useful as rules such as &lt;strong>Add user to a group&lt;/strong> or &lt;strong>remove user from a group&lt;/strong> require a &lt;strong>User Id&lt;/strong> that can be retrieved from the &lt;strong>Find a user&lt;/strong> rule.&lt;/p>
+&lt;p>A project coordinator needs to give a reviewer access to the Atlas project&amp;rsquo;s documents. First identify the person in SharePoint, then check the group and its permissions. Make adding or removing a member a separate, deliberate action.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>
-&lt;p>In advance of using the SharePoint rules you must have created a SharePoint data connector and establish a connection with your SharePoint site. The data connector is used as part of the SharePoint rules to perform CRUD operations on a site you established a connection with. To learn more about the SharePoint data connector go to &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connector&lt;/a>.&lt;/p>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> to an isolated test site. Agree a test account and a SharePoint group with the site owner. Confirm the connection can carry out the intended operation. Limit the process step to authorised operators.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>If the job is to…&lt;/th>
+&lt;th>Choose…&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Work with items in an existing list&lt;/td>
+&lt;td>&lt;strong>Data&lt;/strong> → &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Upload a PDF or take a site photo&lt;/td>
+&lt;td>&lt;strong>File&lt;/strong> → &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/#store-quotes-and-site-photos">Save location and metadata&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Find a Kianda account for a User picker&lt;/td>
+&lt;td>&lt;strong>Users&lt;/strong> → &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Find a SharePoint user or manage a group&lt;/td>
+&lt;td>&lt;strong>SharePoint&lt;/strong> → choose a rule below&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="getting-started-with-sharepoint-rules">Getting started with SharePoint rules&lt;/h2>
-&lt;p>If you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on a process or create a new process, then click on &lt;strong>Add a rule&lt;/strong>, the &lt;strong>SharePoint&lt;/strong> rules are found in the left-hand pane when you click on &lt;strong>SharePoint&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sharepoint-rules-all.jpg" alt="Sharepoint rules">&lt;/p>
-&lt;p>There are 10 &lt;strong>SharePoint&lt;/strong> rules as follows:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Create a list&lt;/strong> - creates a new list in a SharePoint site.&lt;/li>
-&lt;li>&lt;strong>Create a site&lt;/strong> - creates a new site on SharePoint, enabling the use of a site template.&lt;/li>
-&lt;li>&lt;strong>Create a group&lt;/strong> - creates a new group on SharePoint&lt;/li>
-&lt;li>&lt;strong>Find a user&lt;/strong> - finds or searches for a user within SharePoint&lt;/li>
-&lt;li>&lt;strong>Add a user to a group&lt;/strong> - adds a SharePoint user to a SharePoint group. It is important to note the difference between SharePoint users and Kianda users. SharePoint users are users of the SharePoint system. Kianda users are users of the Kianda system.&lt;/li>
-&lt;li>&lt;strong>Remove a user from a group&lt;/strong> - removes a SharePoint user from a SharePoint group&lt;/li>
-&lt;li>&lt;strong>Reset an item permission&lt;/strong>s - changes the SharePoint permissions for a given list, document or folder.&lt;/li>
-&lt;li>&lt;strong>Check in / out an item&lt;/strong> - checks in or out a file in SharePoint&lt;/li>
-&lt;li>&lt;strong>Get attachments&lt;/strong> - reads the attachments from a SharePoint list&lt;/li>
-&lt;li>&lt;strong>Create anonymous link&lt;/strong> - creates anonymous links for a SharePoint held file&lt;/li>
-&lt;/ul>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, open the process and select the field or button that will trigger the rule. Choose &lt;strong>Add a rule &amp;gt; SharePoint&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-menu.jpg" alt="The ten SharePoint rules in Designer, from Create a list to Create anonymous link.">&lt;/p>
+&lt;h3 id="give-a-reviewer-access-through-a-group">Give a reviewer access through a group&lt;/h3>
+&lt;ol>
+&lt;li>Check with the site owner whether &lt;strong>Atlas reviewers&lt;/strong> already exists and what it can access. Use &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-group/">Create a group&lt;/a> only if you need a new SharePoint group.&lt;/li>
+&lt;li>Start with the reviewer&amp;rsquo;s Kianda username or email address. In this example, use &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> to look up their Kianda email address in SharePoint. Verify the returned &lt;strong>Username&lt;/strong> and keep the &lt;strong>User Id&lt;/strong>.&lt;/li>
+&lt;li>When the request is approved, use &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">Add a user to a group&lt;/a> with the group title and the returned SharePoint &lt;strong>User Id&lt;/strong>. Check the membership in SharePoint.&lt;/li>
+&lt;li>When the assignment ends, verify the membership again and use &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/">Remove a user from a group&lt;/a>. Review any remaining access separately.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-pair.svg" alt="Create a group returns Group Title, for example Atlas reviewers. Find a user returns User Id, for example 17. These values identify the membership.">&lt;/p>
+&lt;p>&lt;em>Use the title of an existing group or the Group Title returned when creating one. Keep the same site throughout.&lt;/em>&lt;/p>
+&lt;h3 id="choose-a-site-or-file-operation">Choose a site or file operation&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule&lt;/th>
+&lt;th>When to use it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-site/">Create a site&lt;/a>&lt;/td>
+&lt;td>Provision a site for a project.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-list/">Create a list&lt;/a>&lt;/td>
+&lt;td>Add a list to a site before you put items in it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/get-attachments/">Get attachments&lt;/a>&lt;/td>
+&lt;td>Read files attached to a SharePoint list item.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/">Check in / out an item&lt;/a>&lt;/td>
+&lt;td>Manage check-out and check-in for a document.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/">Reset an item permissions&lt;/a>&lt;/td>
+&lt;td>Review how to reset permissions on the selected item. Check the impact with the site owner first.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/">Create anonymous link&lt;/a>&lt;/td>
+&lt;td>Share a permitted file through an anonymous link only when that audience is intended and site policy allows it.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>We have briefly introduced each of the ten types of &lt;strong>SharePoint rules&lt;/strong>. Click on the links below to find out more about each rule in detail.&lt;/p>
-&lt;p>​&lt;/p>
-&lt;p>​&lt;/p>
-&lt;p>​&lt;/p></description></item></channel></rss>
+&lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> on its own first. If you need a task, a quote and site photos on the same purchase request, follow the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connector example&lt;/a>.&lt;/p></description></item></channel></rss>

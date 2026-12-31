@@ -1,52 +1,58 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – SharePoint rules</title><link>https://docs.kianda.com/platform/rules/sharepoint/</link><description>Recent content in SharePoint rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/sharepoint/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Add a user to a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/</guid><description>
-&lt;p>This rule allows you to add a user into a SharePoint group using Kianda.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when a user within Kianda should be added to SharePoint Group, for example, a new hire being added to a team group during their onboarding phase.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Add a user to a group&lt;/strong> after a coordinator approves a reviewer for a project. The rule adds a SharePoint account to an existing SharePoint group. Check what access that group already gives its members before you proceed.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Add a user to a group&lt;/strong> rule, you need to have created one or more forms. In the forms you must have created two separate fields which are needed for:&lt;/p>
 &lt;ul>
-&lt;li>Field which represents the &lt;strong>title&lt;/strong> of the group you are adding the user to. This field can for example be a &lt;strong>Text box&lt;/strong> field. To learn more about how to create a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;li>Field which represents the &lt;strong>Username&lt;/strong> or &lt;strong>User Id&lt;/strong> of the user you want to add to the group, this can also be a text box field.&lt;/li>
+&lt;li>Use an isolated &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> with permission to manage the group. Have the site owner confirm the &lt;strong>Atlas reviewers&lt;/strong> group and a test reviewer who is not a member. If required, &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-group/">create the group&lt;/a> separately.&lt;/li>
+&lt;li>For this workflow, the reviewer needs a Kianda account and a matching SharePoint account. Use the &lt;strong>reviewer&amp;rsquo;s Kianda username or email address&lt;/strong> to look up their account in SharePoint. The operator running the rule may be a different person.&lt;/li>
+&lt;li>In this example, set &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> to &lt;strong>Email&lt;/strong> and supply the reviewer&amp;rsquo;s Kianda email address. Check the returned &lt;strong>SharePoint username&lt;/strong> and &lt;strong>SharePoint user ID&lt;/strong> on the same site as the group. Clear both outputs and any previous approval if the reviewer changes.&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, restrict the approval step to authorised operators. Supply &lt;strong>Group title&lt;/strong> from the approved project settings. Keep the title and returned ID read-only. Add &lt;strong>Decision&lt;/strong>, &lt;strong>Membership result&lt;/strong>, &lt;strong>Membership message&lt;/strong> and a dedicated &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Add reviewer button&lt;/a>.&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user to be located. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Select the field or other item to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Add a user to a group&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Add a user to a group&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/add-user-group-rule.jpg" alt="Add a user to a group dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Two new fields will appear:
-For &lt;strong>Group title field&lt;/strong>, select the field where the group title is stored for example, a list field.
-For &lt;strong>Username or User Id&lt;/strong>, select the field where the Username or User id is stored.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Add reviewer&lt;/strong>, then &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Add a user to a group&lt;/strong>.&lt;/li>
+&lt;li>Set &lt;strong>Title&lt;/strong> to &lt;code>Add project reviewer&lt;/code> and choose the connection used for the lookup.&lt;/li>
+&lt;li>Select the two form fields shown below. For example, if a lookup for &lt;code>reviewer@example.org&lt;/code> returns the SharePoint username &lt;code>atlas-reviewer&lt;/code> and user ID &lt;code>17&lt;/code>, pass the field containing &lt;code>17&lt;/code> to &lt;strong>Username or User Id field&lt;/strong>. Use the ID returned for your own test reviewer.&lt;/li>
 &lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule input&lt;/th>
+&lt;th>Form field&lt;/th>
+&lt;th>Example value&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Group title field&lt;/td>
+&lt;td>Group title&lt;/td>
+&lt;td>Atlas reviewers&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Username or User Id field&lt;/td>
+&lt;td>SharePoint user ID&lt;/td>
+&lt;td>17&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-add.jpg" alt="Add project reviewer with the SharePoint source selected and the two membership inputs ready for selection.">&lt;/p>
+&lt;p>&lt;em>Use Group Title from a previous Create a group rule or a verified existing title. If you prefer the username, select the field holding the Username returned by SharePoint.&lt;/em>&lt;/p>
+&lt;h3 id="require-approval-and-check-the-response">Require approval and check the response&lt;/h3>
+&lt;ol>
+&lt;li>Open &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>. Use &lt;strong>And&lt;/strong> to require &lt;strong>Decision Equals Add&lt;/strong>, &lt;strong>Group title Equals Atlas reviewers&lt;/strong> and a populated &lt;strong>SharePoint user ID&lt;/strong>. Check the stored decision value in your form. The connection and operator still need the appropriate permissions.&lt;/li>
+&lt;li>Reset &lt;strong>Membership result&lt;/strong> and &lt;strong>Membership message&lt;/strong> before each attempt. In &lt;strong>On success mapping&lt;/strong>, choose &lt;strong>Membership result&lt;/strong> on the left and &lt;strong>User Id&lt;/strong> under &lt;strong>Group properties&lt;/strong> on the right. To record the group too, add a separate output field for &lt;strong>Group Title&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;strong>On error mapping&lt;/strong> to put &lt;code>Check group membership&lt;/code> in &lt;strong>Membership message&lt;/strong>. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-memberfields.jpg" alt="Membership output choices include Group Title, Group Id, Username and User Id.">&lt;/p>
+&lt;p>&lt;em>Keep the response separate from the input so you can compare the returned ID with the approved reviewer.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Check the result.&lt;/strong> First leave &lt;strong>Decision&lt;/strong> blank and verify that the action is skipped. For an approved test account, check the name and group again, choose &lt;strong>Add&lt;/strong> and select &lt;strong>Add reviewer&lt;/strong> once. Ask the owner to check the member list for &lt;strong>Atlas reviewers&lt;/strong>. Verify the intended library access separately.&lt;/p>
 &lt;h3 id="user-tips-target-iconimages05png">User tips &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>To use this rule, you must have a user predefined in Kianda and in SharePoint. The group must also be predefined in SharePoint. This rule gives the advantage of allowing multiple users to move to SharePoint groups which could be useful for example during restructuring in an organisation, where existing users need to move to other departments/groups.&lt;/p>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;ul>
+&lt;li>If the account is wrong, stop and repeat the lookup. A Kianda profile ID or a list item ID can refer to a different object.&lt;/li>
+&lt;li>If the result is unclear, check the current members before retrying. Confirm the exact group title and the connection&amp;rsquo;s permissions. Adding a person here does not move them out of another group.&lt;/li>
+&lt;/ul>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Add a user to a group&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Check in or out an item</title><link>https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/</guid><description>
+&lt;p>When the assignment ends, &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/">remove the reviewer from this group&lt;/a>.&lt;/p></description></item><item><title>Platform: Check in or out an item</title><link>https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/check-in-out-an-item/</guid><description>
 &lt;p>This rule allows you to check in or check out an item within SharePoint using Kianda.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>This rule should be used when a user within Kianda wanted to check in or check out an item from SharePoint&lt;/p>
@@ -93,53 +99,53 @@ For &lt;strong>Username or User Id&lt;/strong>, select the field where the Usern
 &lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
 &lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Check in/out an item&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Create a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-group/</guid><description>
-&lt;p>This rule allows you to create a SharePoint group from within Kianda.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when you want to create a new SharePoint group from within your Kianda process for example as part of a new project you want to create a group in SharePoint to provide permissions to specific users.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Create a group&lt;/strong> once when a project needs a new SharePoint group. For example, a site owner wants a group called &lt;strong>Atlas reviewers&lt;/strong> for people who review purchase documents. If the group already exists, confirm its purpose and &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add the reviewer&lt;/a> directly.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Create a group&lt;/strong> rule, you need to have created one or more forms. In the forms you must have created two separate fields which are needed for:&lt;/p>
-&lt;ul>
-&lt;li>Field which will represent the &lt;strong>title&lt;/strong> of the group, for example a &lt;strong>Text box&lt;/strong> field. To learn more about how to create a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;li>Field which will represent the &lt;strong>description&lt;/strong> of the group, this can also be a text box field.&lt;/li>
-&lt;/ul>
+&lt;p>Confirm the site and proposed group title with the owner. Check that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">connection&lt;/a> has permission to create a SharePoint group there. Use an isolated site and restrict the setup step to authorised operators.&lt;/p>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, open the project setup form. Add two &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text boxes&lt;/a> for the inputs below, read-only output fields called &lt;strong>Created group title&lt;/strong> and &lt;strong>Created group ID&lt;/strong>, and a &lt;strong>Group message&lt;/strong> field. Add a dedicated &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Create reviewers&lt;/strong>.&lt;/p>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the group to be located. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Select the field or other item to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Create a group&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Create a group&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-a-group-rule.jpg" alt="Create a group rule dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Two new fields will appear to allow you to confirm group details:
-For &lt;strong>Group title&lt;/strong> field, select the field where the group title is stored for example, a list field.
-For &lt;strong>Group Description field&lt;/strong>, create a description for the group.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
+&lt;li>Select &lt;strong>Create reviewers&lt;/strong>, then &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Create a group&lt;/strong>.&lt;/li>
+&lt;li>Enter &lt;code>Create project reviewers&lt;/code> in &lt;strong>Title&lt;/strong> and select the SharePoint data source for the test site. The rule title is the label you see in Designer.&lt;/li>
+&lt;li>Select the form fields under &lt;strong>Group title field&lt;/strong> and &lt;strong>Group description field&lt;/strong>. Supply the example values through the form.&lt;/li>
 &lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Rule input&lt;/th>
+&lt;th>Form field&lt;/th>
+&lt;th>Example form value&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Group title field&lt;/td>
+&lt;td>Group title&lt;/td>
+&lt;td>Atlas reviewers&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Group description field&lt;/td>
+&lt;td>Group description&lt;/td>
+&lt;td>Reviews purchase documents for Project Atlas&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-create.jpg" alt="The selected SharePoint connection and the two selectors for the group title and description.">&lt;/p>
+&lt;p>&lt;em>Choose the fields that contain the approved group name and its purpose.&lt;/em>&lt;/p>
+&lt;h3 id="keep-the-returned-title-and-id">Keep the returned title and ID&lt;/h3>
+&lt;ol>
+&lt;li>In &lt;strong>Edit conditions&lt;/strong>, require approval for setup and a populated group title. Keep this rule off process load and routine approvals so reopening a request cannot create another group.&lt;/li>
+&lt;li>Expand &lt;strong>On success mapping&lt;/strong>. Under &lt;strong>Form field&lt;/strong>, choose &lt;strong>Created group title&lt;/strong>. On the right, under &lt;strong>Group properties&lt;/strong>, choose &lt;strong>Group Title&lt;/strong>. Use &lt;strong>Add mapping&lt;/strong> to pair &lt;strong>Created group ID&lt;/strong> with &lt;strong>Group Id&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>On error mapping&lt;/strong>, map &lt;code>Check the group with the site owner&lt;/code> to &lt;strong>Group message&lt;/strong>. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-createfields.jpg" alt="Group properties returns Group Title and Group Id after group creation.">&lt;/p>
+&lt;p>&lt;em>Keep Group Id for reference. Membership rules ask for the group title.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Check the result.&lt;/strong> In an approved test, enter the title and description and choose &lt;strong>Create reviewers&lt;/strong> once. Check the returned values against the group in SharePoint. Ask the site owner to verify the group&amp;rsquo;s permissions on the intended library before adding anyone.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If the result is unclear, check whether the group now exists before retrying. Verify the site, title and permission to create groups. An existing group with the expected name may already serve another purpose.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Create a group&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Create a list</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-list/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> on this site, then &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add a user to the group&lt;/a> using its confirmed title.&lt;/p></description></item><item><title>Platform: Create a list</title><link>https://docs.kianda.com/platform/rules/sharepoint/create-a-list/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/create-a-list/</guid><description>
 &lt;p>This rule allows you to create a SharePoint List from within Kianda.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>This rule should be used when within your Kianda process you wish to create a new SharePoint list, for example as part of a new project you want to create a list in SharePoint to store information pertaining to that project such as invoice numbers.&lt;/p>
@@ -316,60 +322,76 @@ For &lt;strong>Group Description field&lt;/strong>, create a description for the
 &lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
 &lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Create anonymous link&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Find a user</title><link>https://docs.kianda.com/platform/rules/sharepoint/find-a-user/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/find-a-user/</guid><description>
-&lt;p>This rule allows you to find a user from a data source using a Kianda process.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use this rule to pull user data into a Kianda form for example when someone wants to add employee information to a form using SharePoint details.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Find a user&lt;/strong> to identify the SharePoint account for a Kianda user. Before adding a reviewer to &lt;strong>Atlas reviewers&lt;/strong>, use the reviewer&amp;rsquo;s Kianda username or email address to look them up in SharePoint. This example uses their Kianda email address.&lt;/p>
+&lt;p>The lookup returns the SharePoint &lt;strong>Username&lt;/strong> and &lt;strong>User Id&lt;/strong>. Check the account before passing either value to the group rule. Looking up the person leaves group membership unchanged.&lt;/p>
+&lt;p>For a &lt;strong>Kianda&lt;/strong> User picker, use &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a>.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Find a user&lt;/strong> rule, you need to have created at least one or more forms within your process. The find a user rule also requires you to create a field which is used as the &lt;strong>search term&lt;/strong> for the user. You can retrieve two pieces of data from a user that you are looking for, a &lt;strong>Username&lt;/strong> and a &lt;strong>User Id&lt;/strong>. You can store the retrieved data in a field within your form, for example in a &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box field&lt;/a>.&lt;/p>
+&lt;p>Choose a test reviewer with a Kianda account and a matching SharePoint account. Confirm that the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> points to the site that contains &lt;strong>Atlas reviewers&lt;/strong>. In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, open a test form and add the following fields.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field&lt;/th>
+&lt;th>Purpose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Contact email&lt;/strong>&lt;/td>
+&lt;td>Enter the reviewer&amp;rsquo;s Kianda email address, for example &lt;code>reviewer@example.org&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>SharePoint username&lt;/strong>&lt;/td>
+&lt;td>Display the account returned by SharePoint.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>SharePoint user ID&lt;/strong>&lt;/td>
+&lt;td>Keep the returned identifier for a later group rule.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Lookup message&lt;/strong>&lt;/td>
+&lt;td>Show a reported error separately from the account details.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text boxes&lt;/a> for these values and make the three outputs read-only for the operator. Add a &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Check user&lt;/strong>.&lt;/p>
 &lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you have your user located. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Select a field or other item to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Find a user&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Find a user&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;/li>
+&lt;li>Use &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> to clear the three outputs when &lt;strong>Contact email&lt;/strong> changes and again as the first rule on &lt;strong>Check user&lt;/strong>. Reset any earlier approval for that person. Keep the reset separate from the input so the rules cannot trigger each other in a loop.&lt;/li>
+&lt;li>Select &lt;strong>Check user&lt;/strong>, then &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Find a user&lt;/strong>. Enter &lt;code>Find reviewer by email&lt;/code> as the rule &lt;strong>Title&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Select a SharePoint data source&lt;/strong>, choose the connection. Set &lt;strong>Find user by&lt;/strong> to &lt;strong>Email&lt;/strong>. Under &lt;strong>Search term field&lt;/strong>, select &lt;strong>Contact email&lt;/strong>. Use &lt;strong>Edit conditions&lt;/strong> to run the search only when an address is present.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/find-a-user-rule.jpg" alt="Find a user dialog box">&lt;/p>
-&lt;ol start="5">
-&lt;li>
-&lt;p>You will be presented with two options within the dialog box:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Find user by&lt;/strong> provides the search criteria to find the user that is, &lt;strong>display name&lt;/strong>, &lt;strong>email&lt;/strong>, or &lt;strong>ID&lt;/strong>. These are all SharePoint parameters.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Search term field&lt;/strong> is used to select the Kianda form field which will be used to lookup the user details from the data source.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On success mapping&lt;/strong> is used to retrieve data from the user we are searching for. The two pieces of data you can retrieve is a &lt;strong>Username&lt;/strong> and &lt;strong>User Id&lt;/strong>. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-success-mapping">On success mapping&lt;/a> to learn how to retrieve data and populate it in a form field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final section is optional: &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-error-mapping">On error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-search.jpg" alt="Find user by is set to Email. The Search term field points to Contact email under Supplier details.">&lt;/p>
+&lt;p>&lt;em>The example uses Contact email under Supplier details. If that field holds the supplier&amp;rsquo;s address on your form, select a separate Reviewer email field instead.&lt;/em>&lt;/p>
+&lt;p>Choose &lt;strong>Email&lt;/strong> for an email address, &lt;strong>Display name&lt;/strong> for a known display name or &lt;strong>Id&lt;/strong> for a known SharePoint user ID. A Kianda username can differ from a SharePoint display name. When using &lt;strong>Email&lt;/strong>, supply the email address even if the reviewer signs in with a different username.&lt;/p>
+&lt;h3 id="return-the-account-to-the-form">Return the account to the form&lt;/h3>
+&lt;p>Expand &lt;strong>On success mapping&lt;/strong>. Select &lt;strong>Add mapping&lt;/strong> for each value. Choose the receiving form field on the left and the property under &lt;strong>List properties&lt;/strong> on the right.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field&lt;/th>
+&lt;th>Data source field or text&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>SharePoint username&lt;/td>
+&lt;td>Username&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>SharePoint user ID&lt;/td>
+&lt;td>User Id&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-findfields.jpg" alt="The List properties menu in Find a user offers Username and User Id.">&lt;/p>
+&lt;p>&lt;em>The group rule can use either returned value. This exercise uses User Id.&lt;/em>&lt;/p>
+&lt;p>Under &lt;strong>On error mapping&lt;/strong>, choose &lt;strong>Lookup message&lt;/strong> and enter &lt;code>Could not check the account&lt;/code> under &lt;strong>Error message or text&lt;/strong>. Confirm with &lt;strong>OK&lt;/strong>. Save the design and test the lookup on its own.&lt;/p>
+&lt;p>&lt;strong>Check the result.&lt;/strong> Enter your test reviewer&amp;rsquo;s Kianda email address and choose &lt;strong>Check user&lt;/strong>. Verify the returned username and ID with the site owner. For example, if SharePoint returns &lt;code>atlas-reviewer&lt;/code> and &lt;code>17&lt;/code>, use &lt;code>17&lt;/code> as the &lt;strong>SharePoint user ID&lt;/strong> in the next exercise. Now change the address. Both earlier results should disappear before the next search. If they remain, check the reset rule on &lt;strong>Contact email&lt;/strong>.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If there is no verified account, stop before changing any membership. Check the email, the selected site and the search option. If the rule reports an error, check the connection and use the &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">error mapping&lt;/a> to diagnose it in a private test. A blank message alone does not confirm a match.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Find a user&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Get List item attachments</title><link>https://docs.kianda.com/platform/rules/sharepoint/get-attachments/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/get-attachments/</guid><description>
+&lt;p>Confirm the group title with the owner, then &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add the reviewer&lt;/a>. If the group is missing, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-a-group/">Create a group&lt;/a>.&lt;/p></description></item><item><title>Platform: Get List item attachments</title><link>https://docs.kianda.com/platform/rules/sharepoint/get-attachments/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/get-attachments/</guid><description>
 &lt;p>This rule allows you to retrieve an attachment from a SharePoint list for use in a Kianda process.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>This rule should be used when an attachment needs to be extracted from SharePoint and displayed within a Kianda process, for example a SharePoint list with attachment as seen in the image below.&lt;/p>
@@ -410,53 +432,33 @@ For &lt;strong>Group Description field&lt;/strong>, create a description for the
 &lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Get attachments&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Remove a user from a group</title><link>https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/remove-a-user-from-a-group/</guid><description>
-&lt;p>This rule allows you to remove a user from a SharePoint group using Kianda.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>This rule should be used when a user within Kianda should be removed from a SharePoint Group, for example, an employee leaving a company and to ensure they are removed from team groups.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>At the end of the Atlas assignment, the coordinator needs to remove one reviewer from &lt;strong>Atlas reviewers&lt;/strong>. &lt;strong>Remove a user from a group&lt;/strong> ends that membership. The account still exists. Other memberships and direct permissions may still give the person access.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
-&lt;p>In advance of using the &lt;strong>Remove a user from a group&lt;/strong> rule, you need to have created one or more forms in your process. In the forms you must have created two separate fields which are needed for:&lt;/p>
-&lt;ul>
-&lt;li>Field which will represent the &lt;strong>title&lt;/strong> of the group you want to remove a user from, for example a &lt;strong>Text box&lt;/strong> field. To learn more about how to create a text box field go to &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box control&lt;/a>.&lt;/li>
-&lt;li>Field which will represent the &lt;strong>description&lt;/strong> of the group, this can also be a text box field.&lt;/li>
-&lt;/ul>
-&lt;h2 id="how-to-use">How to use&lt;/h2>
-&lt;p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user to be removed from a group. This data source should be a predefined data connector created with &lt;strong>Data sources&lt;/strong> under &lt;strong>Administration&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Select the field or other item to attach the rule to.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>SharePoint&lt;/strong> &amp;gt; &lt;strong>Remove a user from a group&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Remove a user from a group&lt;/strong> dialog box, give the rule a &lt;strong>Title&lt;/strong>. Then select a SharePoint data source from the drop-down list.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/remove-user-group-rule.jpg" alt="Remove a user from a group dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Two new fields will appear: &lt;strong>Username&lt;/strong> and &lt;strong>Group name&lt;/strong>. These are used to confirm the user which is to be removed and the group they are to be removed from.
-For &lt;strong>Group title&lt;/strong> &lt;strong>field&lt;/strong>, select the field where the group title is stored for example, a list field.
-For &lt;strong>Username or User Id&lt;/strong>, select the field where the Username or User id is stored.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once these fields are set you can also set conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The final two sections are optional: &lt;strong>On success mapping&lt;/strong> and &lt;strong>Error mapping&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Success and Error Mapping&lt;/a> for more information.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
+&lt;li>Ask the site owner to confirm that the test reviewer currently belongs to &lt;strong>Atlas reviewers&lt;/strong>. Agree how to restore the membership if needed. Use an isolated test site and a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> authorised to manage that group.&lt;/li>
+&lt;li>Run &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/find-a-user/">Find a user&lt;/a> on the same site. Compare the returned username and ID with the member to be removed. Reset the result and confirmation whenever the selected person or group changes.&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, restrict this step to authorised operators. Show the confirmed &lt;strong>Group title&lt;/strong>, &lt;strong>SharePoint username&lt;/strong> and &lt;strong>SharePoint user ID&lt;/strong> as read-only values. Add fields for &lt;strong>Decision&lt;/strong>, &lt;strong>Removed user ID&lt;/strong> and &lt;strong>Membership message&lt;/strong>. Provide a separate &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Remove reviewer button&lt;/a>.&lt;/li>
 &lt;/ol>
+&lt;h2 id="how-to-use">How to use&lt;/h2>
+&lt;ol>
+&lt;li>Select &lt;strong>Remove reviewer&lt;/strong>, then &lt;strong>Add a rule &amp;gt; SharePoint &amp;gt; Remove a user from a group&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Remove project reviewer&lt;/code>.&lt;/li>
+&lt;li>Choose the same SharePoint connection. Set &lt;strong>Group title field&lt;/strong> to &lt;strong>Group title&lt;/strong> and &lt;strong>Username or User Id field&lt;/strong> to &lt;strong>SharePoint user ID&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-remove.jpg" alt="Remove project reviewer has a SharePoint source, Group title field and Username or User Id field.">&lt;/p>
+&lt;p>&lt;em>For the example membership, supply Atlas reviewers and the ID returned by Find a user.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-pair.svg" alt="The membership inputs are the group title Atlas reviewers and the SharePoint user ID 17. The numeric group ID is separate.">&lt;/p>
+&lt;h3 id="confirm-the-person-and-group">Confirm the person and group&lt;/h3>
+&lt;ol>
+&lt;li>In &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>, use &lt;strong>And&lt;/strong> to require &lt;strong>Decision Equals Remove&lt;/strong>, &lt;strong>Group title Equals Atlas reviewers&lt;/strong> and a populated &lt;strong>SharePoint user ID&lt;/strong>. Leave the decision blank by default. Keep removal off the lookup and any form load event.&lt;/li>
+&lt;li>Clear the two response fields before this attempt. In &lt;strong>On success mapping&lt;/strong>, map &lt;strong>User Id&lt;/strong> to &lt;strong>Removed user ID&lt;/strong>. To capture the group, map &lt;strong>Group Title&lt;/strong> to a separate form field. The other available properties are &lt;strong>Group Id&lt;/strong> and &lt;strong>Username&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>On error mapping&lt;/strong>, map &lt;code>Check the current members&lt;/code> to &lt;strong>Membership message&lt;/strong>. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Check the result.&lt;/strong> With approval for the test change, verify the displayed person and group, select &lt;strong>Remove&lt;/strong> and choose &lt;strong>Remove reviewer&lt;/strong> once. Compare the returned ID with the intended reviewer. In SharePoint, check that this member is absent and another known member remains. If the response is unclear, check the member list before retrying.&lt;/p>
 &lt;h3 id="user-tip-target-iconimages05png">User tip &lt;img src="https://docs.kianda.com/images/05.png" alt="Target icon">&lt;/h3>
-&lt;p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to find out more.&lt;/p>
+&lt;p>If the reviewer can still open a document, ask the site owner to check other groups and direct sharing. See Microsoft&amp;rsquo;s &lt;a href="https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions">guidance on SharePoint sharing and permissions&lt;/a>. Avoid resetting an item&amp;rsquo;s permissions to resolve one person&amp;rsquo;s membership.&lt;/p>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Remove a user from a group&lt;/strong>, return to the &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/">SharePoint rules&lt;/a> page to find out about other SharePoint rules.&lt;/p></description></item><item><title>Platform: Reset permissions</title><link>https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/</guid><description>
+&lt;p>If the wrong membership was removed, notify the site owner. After they confirm the correction, &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/add-a-user-to-a-group/">add the intended member back&lt;/a> and recheck the group.&lt;/p></description></item><item><title>Platform: Reset permissions</title><link>https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/reset-an-item-permissions/</guid><description>
 &lt;p>This rule allows you to reset permissions for a user/group within a SharePoint site/list/item using Kianda.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>This rule should be used when you wish to alter permissions within Kianda to reflect within SharePoint.&lt;/p>

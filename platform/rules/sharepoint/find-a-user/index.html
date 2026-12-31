@@ -16,9 +16,8 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Find a user | Kianda low-code platform for business process automation</title><meta name=description content="This rule allows you to find a user from a data source using a Kianda process.
-When to use
-Use this rule to pull user data into a Kianda form for …">
+<title>Find a user | Kianda low-code platform for business process automation</title><meta name=description content="When to use
+Use Find a user to identify the SharePoint account for a Kianda user. Before adding a reviewer to Atlas reviewers, use the …">
 <meta property="og:title" content="Find a user">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -45,14 +44,14 @@ Use this rule to pull user data into a Kianda form for …">
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.886c375992bbb85da889c05bfadf8ff1.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.ea7e4bd68de636adb3516efe54f5d8e4.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.886c375992bbb85da889c05bfadf8ff1.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -723,7 +722,7 @@ Use this rule to pull user data into a Kianda form for …">
 <ul>
 <li><a href=#when-to-use>When to use</a></li><li><a href=#before-you-get-started>Before you get started</a></li><li><a href=#how-to-use>How to use</a>
 <ul>
-<li><a href=#user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#return-the-account-to-the-form>Return the account to the form</a></li><li><a href=#user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -736,21 +735,22 @@ Use this rule to pull user data into a Kianda form for …">
 <a href=https://docs.kianda.com/platform/rules/sharepoint/find-a-user/>Find a user</a>
 </li></ol></nav><div class=td-content>
 <h1>Find a user</h1><header class=article-meta>
-</header><p>This rule allows you to find a user from a data source using a Kianda process.</p><h2 id=when-to-use>When to use</h2><p>Use this rule to pull user data into a Kianda form for example when someone wants to add employee information to a form using SharePoint details.</p><p>You can add this rule:</p><ul>
-<li><input checked disabled type=checkbox> to a field</li><li><input checked disabled type=checkbox> to a form</li><li><input checked disabled type=checkbox> to a process (the rule will run on load)</li></ul><h2 id=before-you-get-started>Before you get started</h2><p>In advance of using the <strong>Find a user</strong> rule, you need to have created at least one or more forms within your process. The find a user rule also requires you to create a field which is used as the <strong>search term</strong> for the user. You can retrieve two pieces of data from a user that you are looking for, a <strong>Username</strong> and a <strong>User Id</strong>. You can store the retrieved data in a field within your form, for example in a <a href=/platform/controls/input/textbox/>Text box field</a>.</p><h2 id=how-to-use>How to use</h2><p>To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you have your user located. This data source should be a predefined data connector created with <strong>Data sources</strong> under <strong>Administration</strong>.</p><ol>
-<li>
-<p>Select a field or other item to attach the rule to.</p></li><li>
-<p>Click on <strong>Add a rule</strong> > <strong>SharePoint</strong> > <strong>Find a user</strong>.</p></li><li>
-<p>In the <strong>Edit rule - Find a user</strong> dialog box, give the rule a <strong>Title</strong>. Then select a SharePoint data source from the drop-down list.</p></li></ol><p><img src=/images/find-a-user-rule.jpg alt="Find a user dialog box"></p><ol start=5>
-<li>
-<p>You will be presented with two options within the dialog box:</p><ul>
-<li>
-<p><strong>Find user by</strong> provides the search criteria to find the user that is, <strong>display name</strong>, <strong>email</strong>, or <strong>ID</strong>. These are all SharePoint parameters.</p></li><li>
-<p><strong>Search term field</strong> is used to select the Kianda form field which will be used to lookup the user details from the data source.</p></li></ul></li><li>
-<p>Once these fields are set you can also set conditions for the rule, see <a href=/platform/rules/general/add-conditions/>Conditions</a> for more information.</p></li><li>
-<p><strong>On success mapping</strong> is used to retrieve data from the user we are searching for. The two pieces of data you can retrieve is a <strong>Username</strong> and <strong>User Id</strong>. Go to <a href=/platform/rules/general/success-error-mapping/#on-success-mapping>On success mapping</a> to learn how to retrieve data and populate it in a form field.</p></li><li>
-<p>The final section is optional: <strong>Error mapping</strong>. See <a href=/platform/rules/general/success-error-mapping/#on-error-mapping>On error Mapping</a> for more information.</p></li><li>
-<p>Click on <strong>OK</strong> when complete.</p></li></ol><h3 id=user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></h3><p>If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to <a href=/platform/rules/general/multiple-rules/>Multiple rules</a> to find out more.</p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Now that you&rsquo;ve learned about <strong>Find a user</strong>, return to the <a href=/platform/rules/sharepoint/>SharePoint rules</a> page to find out about other SharePoint rules.</p><div class=section-index>
+</header><h2 id=when-to-use>When to use</h2><p>Use <strong>Find a user</strong> to identify the SharePoint account for a Kianda user. Before adding a reviewer to <strong>Atlas reviewers</strong>, use the reviewer&rsquo;s Kianda username or email address to look them up in SharePoint. This example uses their Kianda email address.</p><p>The lookup returns the SharePoint <strong>Username</strong> and <strong>User Id</strong>. Check the account before passing either value to the group rule. Looking up the person leaves group membership unchanged.</p><p>For a <strong>Kianda</strong> User picker, use <a href=/platform/rules/users/lookup-user-by-property/>Lookup user by property</a>.</p><h2 id=before-you-get-started>Before you get started</h2><p>Choose a test reviewer with a Kianda account and a matching SharePoint account. Confirm that the <a href=/platform/connectors/sharepoint/>SharePoint connection</a> points to the site that contains <strong>Atlas reviewers</strong>. In <strong>Administration > Designer</strong>, open a test form and add the following fields.</p><table>
+<thead>
+<tr>
+<th>Field</th><th>Purpose</th></tr></thead><tbody>
+<tr>
+<td><strong>Contact email</strong></td><td>Enter the reviewer&rsquo;s Kianda email address, for example <code>reviewer@example.org</code>.</td></tr><tr>
+<td><strong>SharePoint username</strong></td><td>Display the account returned by SharePoint.</td></tr><tr>
+<td><strong>SharePoint user ID</strong></td><td>Keep the returned identifier for a later group rule.</td></tr><tr>
+<td><strong>Lookup message</strong></td><td>Show a reported error separately from the account details.</td></tr></tbody></table><p>Use <a href=/platform/controls/input/textbox/>Text boxes</a> for these values and make the three outputs read-only for the operator. Add a <a href=/platform/controls/actions/button/>Button</a> called <strong>Check user</strong>.</p><h2 id=how-to-use>How to use</h2><ol>
+<li>Use <a href=/platform/rules/data/set-form-field/>Set form field</a> to clear the three outputs when <strong>Contact email</strong> changes and again as the first rule on <strong>Check user</strong>. Reset any earlier approval for that person. Keep the reset separate from the input so the rules cannot trigger each other in a loop.</li><li>Select <strong>Check user</strong>, then <strong>Add a rule > SharePoint > Find a user</strong>. Enter <code>Find reviewer by email</code> as the rule <strong>Title</strong>.</li><li>Under <strong>Select a SharePoint data source</strong>, choose the connection. Set <strong>Find user by</strong> to <strong>Email</strong>. Under <strong>Search term field</strong>, select <strong>Contact email</strong>. Use <strong>Edit conditions</strong> to run the search only when an address is present.</li></ol><p><img src=/images/sp-guide-search.jpg alt="Find user by is set to Email. The Search term field points to Contact email under Supplier details."></p><p><em>The example uses Contact email under Supplier details. If that field holds the supplier&rsquo;s address on your form, select a separate Reviewer email field instead.</em></p><p>Choose <strong>Email</strong> for an email address, <strong>Display name</strong> for a known display name or <strong>Id</strong> for a known SharePoint user ID. A Kianda username can differ from a SharePoint display name. When using <strong>Email</strong>, supply the email address even if the reviewer signs in with a different username.</p><h3 id=return-the-account-to-the-form>Return the account to the form</h3><p>Expand <strong>On success mapping</strong>. Select <strong>Add mapping</strong> for each value. Choose the receiving form field on the left and the property under <strong>List properties</strong> on the right.</p><table>
+<thead>
+<tr>
+<th>Form field</th><th>Data source field or text</th></tr></thead><tbody>
+<tr>
+<td>SharePoint username</td><td>Username</td></tr><tr>
+<td>SharePoint user ID</td><td>User Id</td></tr></tbody></table><p><img src=/images/sp-guide-findfields.jpg alt="The List properties menu in Find a user offers Username and User Id."></p><p><em>The group rule can use either returned value. This exercise uses User Id.</em></p><p>Under <strong>On error mapping</strong>, choose <strong>Lookup message</strong> and enter <code>Could not check the account</code> under <strong>Error message or text</strong>. Confirm with <strong>OK</strong>. Save the design and test the lookup on its own.</p><p><strong>Check the result.</strong> Enter your test reviewer&rsquo;s Kianda email address and choose <strong>Check user</strong>. Verify the returned username and ID with the site owner. For example, if SharePoint returns <code>atlas-reviewer</code> and <code>17</code>, use <code>17</code> as the <strong>SharePoint user ID</strong> in the next exercise. Now change the address. Both earlier results should disappear before the next search. If they remain, check the reset rule on <strong>Contact email</strong>.</p><h3 id=user-tip-target-iconimages05png>User tip <img src=/images/05.png alt="Target icon"></h3><p>If there is no verified account, stop before changing any membership. Check the email, the selected site and the search option. If the rule reports an error, check the connection and use the <a href=/platform/rules/general/mappings/>error mapping</a> to diagnose it in a private test. A blank message alone does not confirm a match.</p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Confirm the group title with the owner, then <a href=/platform/rules/sharepoint/add-a-user-to-a-group/>add the reviewer</a>. If the group is missing, see <a href=/platform/rules/sharepoint/create-a-group/>Create a group</a>.</p><div class=section-index>
 </div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 </li><li>

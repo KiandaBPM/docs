@@ -45,250 +45,170 @@
 &lt;p>To find out more about other Data rules go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Find items data rule</title><link>https://docs.kianda.com/platform/rules/data/find-items/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/find-items/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>This rule implements the Read function which is one of the four CRUD (Create, Read, Update and Database) functions. The rule will read one or more items of data from a chosen data source, for example SharePoint, SAP or Oracle databases, see &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a> for more details.&lt;/p>
-&lt;p>This rule is used to find an item from your data connections. To find an item, you could use a data source filter which acts as a conditional bridge between Kianda and data connections. If the condition is true, you could map the data source field or text to the Kianda form field.&lt;/p>
-&lt;p>This rule is used to perform a query and return data for use in the form. The data may be stored locally or in one of the data sources&lt;/p>
-&lt;p>The Data source filter is useful when you want to query data from a specific user using a unique identifier like an Id, name or email.&lt;/p>
+&lt;p>Use &lt;strong>Find items&lt;/strong> to read records from a connected source into form fields or a table. Two maintenance tasks can both be called &lt;code>Inspect pump&lt;/code>. Use the ID from the purchase request to read the intended task before you change it.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>This is the &lt;strong>read&lt;/strong> operation in create, read, update and delete (CRUD). Use ordinary fields for a single task and a table to show several. Attach the rule to a field, form or process according to when the query should run. A process rule runs on load.&lt;/p>
+&lt;p>For this exercise, use a separate &lt;strong>Find task&lt;/strong> &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a>. Start with a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> that can read &lt;strong>Tasks&lt;/strong>. Use &lt;strong>Task ID&lt;/strong> from &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a> or the ID of an existing test task. Add &lt;strong>Matched ID&lt;/strong>, &lt;strong>Current title&lt;/strong> and &lt;strong>Lookup message&lt;/strong> as read-only output fields.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Find items&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Find items&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/find-items-edit-rule.jpg" alt="Edit rule - Assign form dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> to create conditions for the rule, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Select data source&lt;/strong> button &lt;img src="https://docs.kianda.com/images/button-select-data-source.jpg" alt="Select data source"> to select the desired data source. When you select your data source, new mappings options are presented.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/find-items-mapping.jpg" alt="Find items - mapping">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter&lt;/strong> - this is used to filter data within your datasource. It works on condition bases which allows you to pull wanted and unwanted data back into the process. To learn more about conditions go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Map results to table&lt;/strong>:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Yes&lt;/strong> - selecting this option will allow you to map results to a table and opens the following options below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/find-items-table-map.jpg" alt="Find items - mapping">&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Select a table&lt;/strong> - allows you to select a table from within your process which will be populated by mapping. This is useful when you want to display a lot of data from the datasource.&lt;/li>
-&lt;li>&lt;strong>Existing rows behaviour&lt;/strong>:
-&lt;ul>
-&lt;li>&lt;strong>Override&lt;/strong> - will override any duplicate date therefore will keep the last duplicate inside of the table.&lt;/li>
-&lt;li>&lt;strong>Append&lt;/strong> - will add any duplicate data to the table and therefore all occurrence of data will be displayed in the table.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;strong>Enable server paging&lt;/strong> - enables the server paging configurations. For example if your data source has 10 row per page, enabling this option will force the table to have 10 rows per page.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>No&lt;/strong> - selecting this option will only pull the first occurrence from your data source.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Results mapping&lt;/strong> - is used to set fields within your form from the datasource itself. To learn more about results mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-success-mapping">On Success Mapping&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On error mapping&lt;/strong> - you can expand this option by clicking on it, then add fields where you can display any error message that may have occurred during the mapping process. To learn more about error mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-error-mapping">On Error Mapping&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Max rows&lt;/strong> - will allow you to set a number of fields to be displayed within a table.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Sort By&lt;/strong> - allows you to sort the results of your datasource within the mapped rows of the table.&lt;/p>
-&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, select &lt;strong>Find task&lt;/strong>. Add &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> first. Under &lt;strong>Field value mapping&lt;/strong>, select each output field and leave &lt;strong>Value or expression&lt;/strong> empty. Clear the outputs whenever &lt;strong>Task ID&lt;/strong> changes too. Leave &lt;strong>Task ID&lt;/strong> itself intact.&lt;/li>
+&lt;li>On the same button, choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>. Name the rule &lt;code>Read task by ID&lt;/code>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a> to require a populated &lt;strong>Task ID&lt;/strong>. Keep the reset unconditional and first.&lt;/li>
+&lt;li>Under &lt;strong>Select data source&lt;/strong>, choose &lt;strong>SharePoint &amp;gt; Tasks&lt;/strong>. Open &lt;strong>Data source filter&lt;/strong> and choose &lt;strong>Add a conditions group&lt;/strong>. On the left choose the list column &lt;strong>ID&lt;/strong>, select &lt;strong>Equals&lt;/strong>, then choose the form field &lt;strong>Task ID&lt;/strong> on the right. Confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-filter.jpg" alt="SharePoint filter showing ID Equals 42 and the control for adding a conditions group.">&lt;/p>
+&lt;p>&lt;em>The screenshot uses a fixed example ID. For a reusable rule select Task ID on the right. Edit conditions decides when the rule runs. Data source filter decides which records it reads.&lt;/em>&lt;/p>
+&lt;h3 id="read-one-task-into-fields">Read one task into fields&lt;/h3>
+&lt;p>Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. Under &lt;strong>Results mapping&lt;/strong>, select the destination on the left and the returned value on the right. Use &lt;strong>Add mapping&lt;/strong> for the second pair.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field&lt;/th>
+&lt;th>Data source field or text&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Matched ID&lt;/td>
+&lt;td>ID&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Current title&lt;/td>
+&lt;td>Title&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-tasks.jpg" alt="The Tasks list is selected. Map results to table is set to No and Results mapping is open.">&lt;/p>
+&lt;p>&lt;em>Keep the requested ID separate from the returned ID so you can compare them.&lt;/em>&lt;/p>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>Set &lt;strong>Max rows&lt;/strong> to &lt;code>1&lt;/code>. A limit of one cannot make a title unique. Keep the ID filter. Leave &lt;strong>Enable offline cache&lt;/strong> set to &lt;strong>No&lt;/strong> for this online check.&lt;/li>
+&lt;li>Under &lt;strong>On error mapping&lt;/strong>, map &lt;code>Task lookup unavailable&lt;/code> to &lt;strong>Lookup message&lt;/strong>. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;li>Choose &lt;strong>Find task&lt;/strong> for your test ID. Check that &lt;strong>Matched ID&lt;/strong> equals &lt;strong>Task ID&lt;/strong> and &lt;strong>Current title&lt;/strong> shows &lt;code>Inspect pump&lt;/code>. Then try an ID known to be absent in an isolated test. Neither previous value should remain.&lt;/li>
 &lt;/ol>
+&lt;p>A search can finish with no row to map. If old details remain, check the reset rule and rule order. If a known task is missing, verify the site, list, stored ID, filter and read access. Check reported errors separately. Stop before updating or deleting if you cannot verify the result.&lt;/p>
+&lt;h3 id="read-several-tasks-into-a-table">Read several tasks into a table&lt;/h3>
+&lt;p>Use a separate search button and a &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a> with columns for &lt;strong>Matched ID&lt;/strong> and &lt;strong>Current title&lt;/strong>. Try a read-only query for &lt;strong>Title Equals Inspect pump&lt;/strong> on a test list with two tasks of that name.&lt;/p>
+&lt;ol>
+&lt;li>Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>Yes&lt;/strong>, then &lt;strong>Select a table&lt;/strong>. Map &lt;strong>ID&lt;/strong> and &lt;strong>Title&lt;/strong> to the corresponding table columns.&lt;/li>
+&lt;li>Under &lt;strong>Existing rows behaviour&lt;/strong>, choose &lt;strong>Override&lt;/strong> for a fresh result set or &lt;strong>Append&lt;/strong> to add results to existing rows. Try a second search against a table with a sample row and check the IDs before relying on how repeated results are handled.&lt;/li>
+&lt;li>Set &lt;strong>Max rows&lt;/strong> high enough to see both tasks. Choose &lt;strong>Sort By&lt;/strong> to order the results. Review &lt;strong>Enable server paging&lt;/strong> for larger queries.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-maptable.jpg" alt="Map results to table is Yes. Select a table, Override, Append and Enable server paging are available.">&lt;/p>
+&lt;p>&lt;em>This view shows the table options while the single-ID filter is still selected. Change the filter to find both tasks by title. Check for two different IDs in the result.&lt;/em>&lt;/p>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>In &lt;strong>Rules&lt;/strong>, select the rule name to edit it. Use the slider to disable it, &lt;strong>Duplicate&lt;/strong> &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate rule"> to copy it or the bin &lt;img src="https://docs.kianda.com/images/bin.png" alt="Delete rule"> to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Data rules go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Create data item rule</title><link>https://docs.kianda.com/platform/rules/data/create-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/create-item/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update a single task&lt;/a> using the verified ID.&lt;/p>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Create data item rule</title><link>https://docs.kianda.com/platform/rules/data/create-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/create-item/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>This rule implements the Create function which is one of the four CRUD (Create, Read, Update and Database) functions. The rule will create one or more items of data from a chosen data source, for example SharePoint, SAP or Oracle databases, see &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a> for more details.&lt;/p>
-&lt;p>The &lt;strong>Create item&lt;/strong> rule allows you to create an item of any type in the specified data connector. When applying this rule, you must select a data source in which you want to create the item. When the data source is connecter, you can map inputs from your form fields into your source. Also, you could map a data source field or text back to Kianda on success or store an error message on failure.&lt;/p>
+&lt;p>A buyer requests a pump inspection. Use &lt;strong>Create item&lt;/strong> to add a task to the maintenance team&amp;rsquo;s SharePoint list. Keep the ID SharePoint returns so the buyer can open that exact task later, even if another task has the same title.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Create item&lt;/strong> to add a record to an existing &lt;a href="https://docs.kianda.com/platform/connectors/">data source&lt;/a>. It covers &lt;strong>create&lt;/strong> in the four operations create, read, update and delete (CRUD). To edit an existing task, use &lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a>. To store the supplier&amp;rsquo;s PDF or a photo, choose a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/#store-quotes-and-site-photos">File field destination&lt;/a>.&lt;/p>
+&lt;p>A Data rule can run on a field, form or process. A process rule runs on load. For this write, use a dedicated &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Create task&lt;/strong> so opening a request cannot create a task.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint test connection&lt;/a> with permission to add items to &lt;strong>Tasks&lt;/strong>. Check the list includes &lt;strong>Title&lt;/strong> and &lt;strong>Description&lt;/strong> and supply any other columns your list requires. On a test purchase request, add &lt;strong>Item or service&lt;/strong>, &lt;strong>Business justification&lt;/strong>, a read-only &lt;strong>Task ID&lt;/strong> for the returned ID and a text field called &lt;strong>Task message&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Create item&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Create item&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-item-edit-rule.jpg" alt="Edit rule - Assign form dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Select data source&lt;/strong> button &lt;img src="https://docs.kianda.com/images/button-select-data-source.jpg" alt="Select data source">to select the data source you want to create a new item in. When you select your data source, new mapping options are presented.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/create-item-mapping.jpg" alt="create item - mapping options">&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Input mapping&lt;/strong> - used to create an item inside of the data source that you selected.
-&lt;ul>
-&lt;li>&lt;strong>Form field or text&lt;/strong> - you can select a field within your form or type in text manually to represent the value you want to your new item to contain.&lt;/li>
-&lt;li>&lt;strong>Data source field&lt;/strong> - select a field in your data source to hold the new value.&lt;/li>
-&lt;li>&lt;strong>Add mapping&lt;/strong> - you can choose to create multiple items in your data source by clicking on &lt;strong>Add mapping&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;strong>On success mapping&lt;/strong> - select the field(s) in the form which will store information and populate the &lt;strong>data source field or text&lt;/strong> field with the respective data source value. To learn more about success mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-success-mapping">On Success Mapping&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>On error mapping&lt;/strong> - select the field(s) in the form which will store error messages. Then type in a value or use Error message, to create a system generated error message if an error occurs during rule execution. To learn more about error mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-error-mapping">On Error Mapping&lt;/a>.&lt;/li>
-&lt;/ul>
-&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, select &lt;strong>Create task&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Create item&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Create inspection task&lt;/code>.&lt;/li>
+&lt;li>Open &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>. Require &lt;strong>Item or service&lt;/strong> to have a value and &lt;strong>Task ID&lt;/strong> to be blank. This helps prevent a repeat click after the ID is returned.&lt;/li>
+&lt;li>Choose &lt;strong>Select data source &amp;gt; SharePoint &amp;gt; Tasks&lt;/strong>. Expand &lt;strong>Input mapping&lt;/strong>. Select the form field on the left and the list column on the right.&lt;/li>
 &lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field or text&lt;/th>
+&lt;th>Data source field&lt;/th>
+&lt;th>Example value&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Item or service&lt;/td>
+&lt;td>Title&lt;/td>
+&lt;td>Inspect pump&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Business justification&lt;/td>
+&lt;td>Description&lt;/td>
+&lt;td>Check the seal before ordering parts&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-title.jpg" alt="Create item input mapping sends Item or service on the purchase request to Title on the task.">&lt;/p>
+&lt;p>&lt;em>Use Add mapping for the Description column of the same task. Each row pairs a value with a column.&lt;/em>&lt;/p>
+&lt;h3 id="keep-the-new-task-id">Keep the new task ID&lt;/h3>
+&lt;ol>
+&lt;li>Open &lt;strong>On success mapping&lt;/strong>. Select &lt;strong>Task ID&lt;/strong> under &lt;strong>Form field&lt;/strong> on the left, then &lt;strong>ID&lt;/strong> under &lt;strong>Data source field or text&lt;/strong> on the right. With another connector, check which identifier it returns.&lt;/li>
+&lt;li>Clear any old &lt;strong>Task message&lt;/strong> before the attempt. In &lt;strong>On error mapping&lt;/strong>, choose &lt;strong>Task message&lt;/strong> and enter &lt;code>Check the task list before retrying&lt;/code> under &lt;strong>Error message or text&lt;/strong>. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;li>On a fresh test request, enter both example values and select &lt;strong>Create task&lt;/strong> once. Check &lt;strong>Tasks&lt;/strong> in SharePoint. One new task should contain the title and description. Compare its &lt;strong>ID&lt;/strong> with &lt;strong>Task ID&lt;/strong> on the form.&lt;/li>
+&lt;li>Save the test request and reopen it. Keep the ID for the next steps. The other guides use &lt;code>42&lt;/code> as an example. Use the actual ID from your list.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>If the response is missing&lt;/strong>, check SharePoint before trying again. A missing ID on the form does not establish that the write failed. If the task exists, check the success mapping. If it is absent, check access, required columns and the error response. Do not clear an existing ID simply to enable another attempt.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>In &lt;strong>Rules&lt;/strong>, select the rule name to edit it. Use the slider to disable it, &lt;strong>Duplicate&lt;/strong> &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate rule"> to copy it or the bin &lt;img src="https://docs.kianda.com/images/bin.png" alt="Delete rule"> to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Data rules go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Update data item rule</title><link>https://docs.kianda.com/platform/rules/data/update-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/update-item/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find the task by ID&lt;/a> and read its title back into the request.&lt;/p>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Update data item rule</title><link>https://docs.kianda.com/platform/rules/data/update-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/update-item/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>This rule implements the Update function which is one of the four CRUD (Create, Read, Update and Database) functions. The rule will read one or more items of data from a chosen data source, for example SharePoint, SAP or Oracle databases, see &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a> for more details.&lt;/p>
-&lt;p>The &lt;strong>Data source filter&lt;/strong> in this rule is used for targeting specific data item in your data connection. The item you want to update within your data source is targeted by filtering it out using a field within your form. It is a good idea to connect a dummy field to your data source first and then use that field to filter for the item you want to update. The actual value used to update the item in your data source can also use a field or text filled out in your mapping section (see below for more detail). To make your &lt;strong>Update item&lt;/strong> rule extremely dynamic, it is recommended to create field for filtering an item and a separate field for the new value you want your item to hold.&lt;/p>
+&lt;p>A maintenance team needs to change &lt;code>Inspect pump&lt;/code> to &lt;code>Inspect pump seal&lt;/code>. Another task has the same original title. Use &lt;strong>Update item&lt;/strong> with the first task&amp;rsquo;s ID to change just that task&amp;rsquo;s title.&lt;/p>
+&lt;picture>
+&lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/sp-guide-target.gif">
+&lt;img src="https://docs.kianda.com/images/sp-guide-target-still.png" alt="Tasks 42 and 43 start with the title Inspect pump. Filtering by ID 42 changes only that title to Inspect pump seal." style="max-width:100%;height:auto">
+&lt;/picture>
+&lt;p>&lt;em>Illustrated example. Two titles match. The ID selects one task and the other title stays the same.&lt;/em> &lt;a href="https://docs.kianda.com/images/sp-guide-target.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/sp-guide-target-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>The Update item rule should be used whenever you want to update an existing item within a data source of your choice.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Update item&lt;/strong> for the &lt;strong>update&lt;/strong> operation in create, read, update and delete (CRUD). It writes to the selected &lt;a href="https://docs.kianda.com/platform/connectors/">data source&lt;/a>. To change a field only on the current form, use &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a>.&lt;/p>
+&lt;p>A Data rule can run on a field, form or process. Use a dedicated &lt;strong>Update task&lt;/strong> &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> here. An update attached to process load could run each time someone opens the request.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Use a test &lt;strong>Tasks&lt;/strong> list where the SharePoint connection can update items. Run &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> first. Display the read-only &lt;strong>Task ID&lt;/strong>, &lt;strong>Matched ID&lt;/strong> and &lt;strong>Current title&lt;/strong>. Add &lt;strong>Revised title&lt;/strong> and &lt;strong>Task message&lt;/strong>. Invalidate the lookup results if the selected task changes.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the &lt;strong>Edit/pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Update item&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Update item&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/update-item-edit-dialog.jpg" alt="Edit rule - Update form dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button">, see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Select data source&lt;/strong> button &lt;img src="https://docs.kianda.com/images/button-select-data-source.jpg" alt="Select data source">to select the data source you want to update an item in. When you select your data source, new mapping options are presented.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/update-item-mapping.jpg" alt="update item - mapping options">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter&lt;/strong> - works on condition bases where by you can filter the specific item that you want to update within your data source. The condition uses a field from within your form and therefore it is good practice to create a field and connect it to your data source to have the ability of selecting an item that you want to update. To learn more about conditions go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Input mapping&lt;/strong> - used to update an item inside of the datasource that you selected. Within this section the following fields are visible:&lt;/p>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, select &lt;strong>Update task&lt;/strong>, then &lt;strong>Add a rule &amp;gt; Data &amp;gt; Update item&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Revise inspection task&lt;/code>.&lt;/li>
+&lt;li>Under &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>, use &lt;strong>And&lt;/strong> to require a populated &lt;strong>Task ID&lt;/strong>, &lt;strong>Matched ID Equals Task ID&lt;/strong> and a populated &lt;strong>Revised title&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Select data source &amp;gt; SharePoint &amp;gt; Tasks&lt;/strong>. In &lt;strong>Data source filter&lt;/strong>, add a conditions group. Choose the list&amp;rsquo;s &lt;strong>ID&lt;/strong>, &lt;strong>Equals&lt;/strong> and the form&amp;rsquo;s &lt;strong>Task ID&lt;/strong>. Confirm and check the filter summary. The rule conditions alone cannot select the item.&lt;/li>
+&lt;li>In &lt;strong>Input mapping&lt;/strong>, select &lt;strong>Revised title&lt;/strong> under &lt;strong>Form field or text&lt;/strong> on the left and &lt;strong>Title&lt;/strong> under &lt;strong>Data source field&lt;/strong> on the right. Leave &lt;strong>Description&lt;/strong> unmapped.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-updateitem.jpg" alt="Update item with Tasks selected. Data source filter selects the task and Input mapping selects the values to change.">&lt;/p>
+&lt;p>&lt;em>Set the ID filter before mapping the new title. Add mapping pairs another column with its value for this update.&lt;/em>&lt;/p>
+&lt;h3 id="protect-other-values-and-verify-the-change">Protect other values and verify the change&lt;/h3>
 &lt;ul>
-&lt;li>&lt;strong>Form field or text&lt;/strong> - you can select a field within your form or type in text manually to represent the value you want your updated item to contain.&lt;/li>
-&lt;li>&lt;strong>Data source field&lt;/strong> - select a field in your data source to hold the new value.&lt;/li>
-&lt;li>&lt;strong>Add mapping&lt;/strong> - you can choose to create multiple items in your data source by clicking on &lt;strong>Add mapping&lt;/strong> button. You can also remove fields by clicking on the &lt;strong>Bin/Trash&lt;/strong> icon &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
+&lt;li>If you also map optional fields, set &lt;strong>Ignore mapping for blank fields&lt;/strong> to &lt;strong>Yes&lt;/strong> to skip empty inputs. Leave any column you never want to change out of the mapping.&lt;/li>
+&lt;li>Before the attempt, reset &lt;strong>Task message&lt;/strong>. In &lt;strong>On success mapping&lt;/strong>, map &lt;code>Update returned successfully&lt;/code> to &lt;strong>Task message&lt;/strong>. In &lt;strong>On error mapping&lt;/strong>, map &lt;code>Check the task before retrying&lt;/code> to that field. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;li>Find the intended test task, enter &lt;code>Inspect pump seal&lt;/code> as &lt;strong>Revised title&lt;/strong> and select &lt;strong>Update task&lt;/strong> once. Run &lt;strong>Find task&lt;/strong> again. The same ID should now have the revised title and the original description in SharePoint. Check the second task by its own ID. Its title should still be &lt;code>Inspect pump&lt;/code>.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On success mapping&lt;/strong> - select the field(s) in the form which will store information and populate the &lt;strong>data source field or text&lt;/strong> field with the respective data source value. To learn more about success mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-success-mapping">On Success Mapping&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On error mapping&lt;/strong> - select the field(s) in the form which will store error messages. Then type in a value or use Error message, to create a system generated error message if an error occurs during rule execution. To learn more about error mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-error-mapping">On Error Mapping&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Ignore mapping for blank fields&lt;/strong> - used to check if there are any blank field that need to be updated on the datasource. For example, if there are two fields to be updated and the user wants to update only one, and leaves the other blank, then the filled out field is updated and the other field is left unchanged.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;strong>If the result differs&lt;/strong>, stop and inspect the list, filter and input mapping. Check the original ID, the connection&amp;rsquo;s permissions and any error response before another attempt. Never remove the filter to get past a failed update.&lt;/p>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
-&lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
-&lt;/ol>
+&lt;p>In &lt;strong>Rules&lt;/strong>, select the rule name to edit it. Use the slider to disable it, &lt;strong>Duplicate&lt;/strong> &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate rule"> to copy it or the bin &lt;img src="https://docs.kianda.com/images/bin.png" alt="Delete rule"> to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Data rules go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Delete data item rule</title><link>https://docs.kianda.com/platform/rules/data/delete-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/delete-item/</guid><description>
+&lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> to check the saved value. When a disposable test task is no longer needed, see &lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a>.&lt;/p>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Delete data item rule</title><link>https://docs.kianda.com/platform/rules/data/delete-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/delete-item/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>This rule implements the Delete function which is one of the CRUD (Create, Read, Update and Database) functions. The rule will delete an item data from a chosen data source, for example SharePoint, SAP or Oracle databases, see &lt;a href="https://docs.kianda.com/platform/connectors/">Data connectors&lt;/a> for more details.&lt;/p>
-&lt;p>The &lt;strong>Data source filter&lt;/strong> in this rule is used for targeting specific data item in your data connection. The item you want to delete within your data source is targeted by filtering it out using a field within your form. It is a good idea to connect a dummy field to your data source first and then use that field to filter for the item you want to delete.&lt;/p>
+&lt;p>&lt;strong>Delete item&lt;/strong> removes a record from a connected data source. Use it for the &lt;strong>delete&lt;/strong> operation in create, read, update and delete (CRUD). In this exercise you can remove a disposable inspection task from SharePoint while keeping the purchase request and the other tasks.&lt;/p>
+&lt;blockquote>
+&lt;p>Use a separate test list and an item you created for this exercise. Skip the deletion if you cannot verify the site, list and exact ID, or if you need to keep the record.&lt;/p>
+&lt;/blockquote>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>The Delete item rule should be used whenever you want to delete an existing item within a data source of your choice.&lt;/p>
-&lt;p>You can add this rule:&lt;/p>
-&lt;ul>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a form&lt;/li>
-&lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
-&lt;/ul>
+&lt;p>Use &lt;strong>Delete item&lt;/strong> only when removal is intended and authorised. To keep the history of completed work, consider &lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a> to change the task status instead. To remove an action from a design, use the rule&amp;rsquo;s bin icon.&lt;/p>
+&lt;p>Data rules can run on a field, form or process. A process rule runs on load. Keep this deletion on a dedicated &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> called &lt;strong>Delete test task&lt;/strong>, with a separate confirmation and no other write actions.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Delete item&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit rule - Delete item&lt;/strong> dialog box, give the rule a title in the &lt;strong>Title&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/delete-item-edit-rule.jpg" alt="Edit rule - Delete item dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add conditions for the rule, click on the &lt;strong>Edit conditions&lt;/strong> button &lt;img src="https://docs.kianda.com/images/editconditions.png" alt="Edit conditions button"> see &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Select data source&lt;/strong> button &lt;img src="https://docs.kianda.com/images/button-select-data-source.jpg" alt="Select data source">to select the data source you want to update an item in. When you select your data source, new mapping options are presented.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/delete-item-mapping.jpg" alt="Delete item - mapping options">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Data source filter&lt;/strong> - works on condition bases where by you can filter the specific item that you want to delete from your data source. The condition uses a field from within your form and therefore it is good practice to create a field and connect it to your data source to have the ability of selecting an item that you want to delete. To learn more about conditions go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On success mapping&lt;/strong> - select the field(s) in the form which will store information and populate the &lt;strong>data source field or text&lt;/strong> field with the respective data source value. To learn more about success mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-success-mapping">On Success Mapping&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On error mapping&lt;/strong> - select the field(s) in the form which will store error messages. Then type in a value or use Error message, to create a system generated error message if an error occurs during rule execution. To learn more about error mapping go to &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/#on-error-mapping">On Error Mapping&lt;/a>.&lt;/p>
-&lt;/li>
+&lt;li>Confirm the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> has permission to delete the test item. Restrict the step to authorised operators. Use &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> to read the task. Show &lt;strong>Task ID&lt;/strong>, &lt;strong>Matched ID&lt;/strong> and &lt;strong>Current title&lt;/strong> as read-only fields.&lt;/li>
+&lt;li>Add &lt;strong>Confirm deletion&lt;/strong>, initially blank, and a text field called &lt;strong>Task message&lt;/strong>. Reset confirmation whenever the selection changes or a new lookup starts. Clear old lookup results before each search.&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, select &lt;strong>Delete test task&lt;/strong>, then &lt;strong>Add a rule &amp;gt; Data &amp;gt; Delete item&lt;/strong>. Name it &lt;code>Delete confirmed test task&lt;/code>.&lt;/li>
+&lt;li>Under &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>, require all three checks with &lt;strong>And&lt;/strong>. &lt;strong>Task ID&lt;/strong> must have a value, &lt;strong>Matched ID&lt;/strong> must equal &lt;strong>Task ID&lt;/strong> and &lt;strong>Confirm deletion&lt;/strong> must equal the stored value &lt;code>Delete&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Select data source&lt;/strong>, choose &lt;strong>SharePoint &amp;gt; Tasks&lt;/strong>. Open &lt;strong>Data source filter&lt;/strong>, add a conditions group and set &lt;strong>ID Equals Task ID&lt;/strong>. Select the list column on the left and the form field on the right. Confirm with &lt;strong>OK&lt;/strong> and recheck the summary.&lt;/li>
 &lt;/ol>
-&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
-&lt;p>When you have clicked on an existing rule, and the rule is visible in the right-hand pane under &lt;strong>Rules&lt;/strong>, there are a number of options available to you.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-deleteitem.jpg" alt="Delete item for the SharePoint Tasks list with Data source filter, On success mapping and On error mapping.">&lt;/p>
+&lt;p>&lt;em>Edit conditions decides whether the rule runs. The filter selects the record to delete. There are no new column values to send.&lt;/em>&lt;/p>
+&lt;h3 id="check-before-and-after-deletion">Check before and after deletion&lt;/h3>
 &lt;ol>
-&lt;li>To &lt;strong>disable&lt;/strong> a rule click the slider across beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>copy&lt;/strong> a rule, click on the &lt;strong>Duplicate&lt;/strong> button &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate button"> beside the rule name.&lt;/li>
-&lt;li>To &lt;strong>delete&lt;/strong> a rule, click on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin.png" alt="Bin/Trash button">.&lt;/li>
-&lt;li>To &lt;strong>view&lt;/strong> a rule, click on the &lt;strong>rule name&lt;/strong> to open the &lt;strong>Edit rule&lt;/strong> dialog box.&lt;/li>
+&lt;li>Reset &lt;strong>Task message&lt;/strong> before each attempt. In &lt;strong>On success mapping&lt;/strong>, map &lt;code>Check that the task is gone&lt;/code> to &lt;strong>Task message&lt;/strong>. In &lt;strong>On error mapping&lt;/strong>, map &lt;code>Deletion could not be confirmed&lt;/code> to the same field. Select &lt;strong>OK&lt;/strong> and save the design.&lt;/li>
+&lt;li>Review the filter and conditions with &lt;strong>Confirm deletion&lt;/strong> blank. Never test a missing or broad filter. Compare the returned ID and title with the disposable item in SharePoint. A matching title alone is insufficient.&lt;/li>
+&lt;li>For an authorised test, select &lt;code>Delete&lt;/code> and choose &lt;strong>Delete test task&lt;/strong> once. Reset the confirmation. Check &lt;strong>Tasks&lt;/strong> directly. The selected ID should be absent and the second task should remain. Refresh the lookup after clearing the previous result.&lt;/li>
 &lt;/ol>
+&lt;p>If the confirmation is unclear, stop. Check whether the task still exists and whether the rule reported an error. A blank form field alone cannot prove deletion. If the wrong item was removed, contact the site owner promptly about recovery. Avoid retrying or widening the filter.&lt;/p>
+&lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
+&lt;p>In &lt;strong>Rules&lt;/strong>, select the rule name to edit it. Use the slider to disable it, &lt;strong>Duplicate&lt;/strong> &lt;img src="https://docs.kianda.com/images/duplicate-button.jpg" alt="Duplicate rule"> to copy it or the bin &lt;img src="https://docs.kianda.com/images/bin.png" alt="Delete rule"> to remove it from the design. Check the trigger, connection and mappings on a copy before enabling it. Removing a rule leaves earlier changes to the data source in place.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To find out more about other Data rules go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
-&lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Set subform field rule</title><link>https://docs.kianda.com/platform/rules/data/set-subform-field/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/set-subform-field/</guid><description>
+&lt;p>Return to the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/#work-with-a-sharepoint-list">SharePoint list exercise&lt;/a> or see &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a> to start with a fresh test task.&lt;/p>
+&lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Set subform field rule</title><link>https://docs.kianda.com/platform/rules/data/set-subform-field/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/set-subform-field/</guid><description>
 &lt;p>An approver has checked both insurance certificates in a subcontractor&amp;rsquo;s pre-qualification questionnaire (PQQ). Use &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set subform field&lt;/strong> on the approval button to change &lt;strong>Verification status&lt;/strong> from &lt;strong>Pending&lt;/strong> to &lt;strong>Verified&lt;/strong> on the certificates themselves.&lt;/p>
 &lt;h2 id="which-records-change">Which records change?&lt;/h2>
 &lt;table>
