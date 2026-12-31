@@ -5,41 +5,58 @@ weight: 1
 typora-root-url: ..\..\..\..\static
 ---
 
-When creating forms, it is important to consider **form access** during the design phase, that is who can access and edit forms **in a process instance**. For example if an employee submits a performance review form, a line manager may wish to access that submitted process instance/record and edit the form, adding in comments and performance grades. 
+A **form owner** is someone assigned to complete a form on a particular record. You can assign that responsibility to an individual or a group. The person who builds the form in Designer and the person who completes it can be different people.
 
-There are two key principles to keep in mind in terms of **form access**:
+Choose **default owners** in the design when the same person or team normally handles a stage. The **assignment** on an individual record tells you who has that work now. A rule or an authorised reassignment can change it for that record.
 
-1. Forms are **assignable** - this means that forms can be assigned to individuals and/or groups, and then only they can **edit** the form, when it is the current form, in a process instance. The 'assignee' can be a combination of users and groups. There are various ways a form can be assigned to a user: 
+Ownership is only part of the decision about editing. The owner needs access to the record, and their form normally needs to be active and unfinished. A person can own a later stage before it is their turn to work.
 
-   ​	a) Using **Rules**, in particular the Workflow rule **Assign form**, see [Assign form](/platform/rules/workflow/assign-form/) for details 
+Check access, responsibility and editing separately when planning the work.
 
-   ​	b) Using **Quick actions**, see [Form Quick action](/platform/application-designer/forms/form-quick-action/) for details
-
-   ​	c) Creating **form owners** when creating or updating a process design, see [Creating form owners](#creating-form-owners) for details
-
-2. **Only form owners** can edit a given form when it is a **current form** in a process flow by **default**. Any other user with access to view the form will see it in read-only mode.
-
-So what is **form owner**? A form owner is assigned when a form is created in Kianda **Designer**. Form owners can also be added to a form design at a later stage by editing the form. Only the form owner will be able to **edit current forms** in **process instances** (records), see below.
+| Question | Where to look |
+| --- | --- |
+| Can this person open the record? | [Process security](/platform/designer/#security) and any [record security rules](/platform/rules/workflow/process-security/). |
+| Whose turn is it? | Check which form is current, any forms [activated with it](/platform/designer/forms/#try-both-forms-together) and the owners on that record. |
+| Can this person change a particular value? | Check [display mode](/platform/designer/forms/display-mode/), field settings and any permitted edit action. |
 
 ## Changing form access
 
-The **default owner** is the person or group that the form is assigned to using the **default owner field** in the **new form** dialog box  as shown above. By default, only this person or group **can edit the current form** in a process instance. All other users can only view forms in read mode. The next section details how to [Change default owners](#changing-default-owners).
+### Creating form owners
 
-It is also possible to allow other users to have edit access to forms using the [Assign rule](/platform/rules/workflow/assign-form/) and [Quick actions](/platform/application-designer/forms/form-quick-action/). 
+1. With **Administrator** or **Design business process** access, open the design in **Administration** > **Designer**.
+2. Select **Add form** and give the form a title. For an existing form, select its tab and open the pencil ![Edit form](/images/penicon.png).
+3. Inspect any names already in **Default owner(s)**. Use the selector to choose **Users**, **Groups** or **Partners** as appropriate for your workspace. Search for the intended owner and select the result. Check the names that remain in the box.
+4. Check **Activate with**. Leave it blank for a separate stage. Select **OK** and save the draft.
+
+**Example — assign a team review.** The requester owns **Request** and the procurement team owns **Review**. On **Review**, choose **Groups** and an existing group such as **Procurement approver**. For the [single-user practice exercise](/platform/designer/forms/#new-form-creation), keep your test account instead.
+
+![Default owners with the example Procurement approver group selected and Users, Groups and Partners available](/images/designer-guide-owners.jpg)
+
+In a new request, the person starting the record normally works on the first form. The right to start a request does not give that person edit rights on every other request. Check the reviewer's access separately, especially when a partner is involved.
 
 ### Changing default owners
 
-1. Using your **Administration** or **Design business process** role, go to **Administration** > **Designer** > select a process > select a form in the process. 
+Select the form and open **Edit form**. Under **Default owner(s)**, remove a name with its **×** if it should no longer be a default, then select the replacement. Confirm the full list, select **OK** and save the design. Check a new test case using the intended design version.
 
-2. Click on the form so the **Edit/Pen** button appears in the form name. 
+For work already in progress, open the individual record and check its current assignee. Use reassignment if that request needs to change hands.
 
-   ![Select form to edit](/images/select-form-to-edit.jpg)
+### Choose how to hand over work
 
-3. Then click on the **Edit/Pen** button itself to edit the form. 
+| Situation | What to use |
+| --- | --- |
+| The same team handles every new case | Set that group in **Default owner(s)** on the relevant form. |
+| The owner depends on a value entered earlier | Add [Assign form](/platform/rules/workflow/assign-form/) to the handover. Under **Select form**, choose the form to assign. Under **Assign to**, choose the source of the new owner. |
+| One owner is away and a colleague must take this case | Use [Re-assign](/platform/designer/forms/quick-actions/#enable-reassignment) on that record if the action is enabled for you. |
+| A supervisor needs to correct a value | Consider a limited [Edit action](/platform/designer/forms/quick-actions/#enable-edit). Decide separately who should continue the review. |
 
-4. An **Edit form** dialog box opens which has the same layout as the **New form** dialog box seen in [Creating form owners](#creating-form-owners) above.
+In **Assign form**, check **Existing user(s)**. **Append** keeps the existing owners and adds the selected ones. **Override** replaces the existing owners. For example, if Finance alone should handle a high-value request, appending Finance would leave Procurement assigned too. Check for later rules that replace your choice.
 
-   ![Edit form dialog box](/images/edit-form-dialog-box.jpg)
+### Check the handover
 
-5. Here you can change the default owner choosing from **Users**, **Groups** as before.
+Use a non-production test record at the review stage and authorised test accounts. Compare the same record as the reviewer, the requester and someone outside both groups.
 
+- The intended reviewer should be able to open the record and enter **Review notes**.
+- A requester with viewing access should be able to read their submitted details. Check that they cannot edit the review unless you intended to give them that ability.
+- For the outside account, compare both the dashboard and the direct record link with the chosen security mode. Some modes allow viewing.
+
+If the wrong person still owns the review, check which assignment conditions ran, the selected form and **Append** versus **Override**. If the right person owns it but cannot type, check activation and display mode before changing the owners again.
