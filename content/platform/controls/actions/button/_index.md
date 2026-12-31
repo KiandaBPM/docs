@@ -4,188 +4,87 @@ linkTitle: "Button control"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-**Button fields** can be used in forms to allow user interface actions. Often, rules are applied to buttons so that actions are automatically executed once the user clicks on the button. In this way, Button fields with rules can be used to trigger a sequence of events. To learn more about rules, go to [Rules](/platform/rules/).
-
-For example, as part of an Employee Appraisal Process, a manager may complete a Performance Plan form for each employee, setting out their Key Performance Areas and goals. It could be useful to add a button to this form - titled 'Schedule Meeting' - that will automatically schedule a performance review meeting between the manager and the employee at a pre-determined date in the future. We will keep this example in mind as we learn more about using **Button controls**.
-
-
+An inspector wants to save a half-written note and carry on working. A **Save** button that also closes the form interrupts them. Add a **Save and continue** button with a single **Save form** rule. Keep the final handover on **Submit**.
 
 ## How to get started
 
-To add a **Button field** to a Kianda form:
+Open a test process you can edit in **Administration** > **Designer**. Select the inspection form. Before adding a button, select any existing **Save** button by its handle and expand **Rules** on the right. If you see **Form submit rules**, select the button itself.
 
-1. Open an existing process by going to **Administration** > **Designer** in the left side menu and clicking on a process, or create a new process in Designer. See [Create First Process](/getting-started/create-first-process/) to learn how to create your first process.
+![Two rules on an existing Save button, Save process followed by Close.](/images/action-guide-rules.jpg)
 
-   ![Open process in Designer](/images/designer-open-process.jpg)
+*This button saves and exits. Check what each rule does before reusing it.*
 
-2. Once you have opened your process, select the form you want to work on (so that the **Edit Form** button ![Pen icon](/images/penicon.png) is shown). 
+Open **Save process**. The dialog heading gives the rule type, **Save form**. **Title** is the label shown in the list of rules. Close the dialog without changing it.
 
-   In this example, a Performance Plan form has been selected:
+![The dialog heading identifies a Save form rule attached to Save. Its title is Save process.](/images/action-guide-rule.jpg)
 
-   ![Select form](/images/button-form-selected.jpg)
+### Save a draft and keep working
 
-3. Select the area within the form where you want to insert the new **Button field** - in our example, we will select the panel containing the 'Schedule performance plan review meeting' information. 
+1. Select the panel beside the notes. Choose **Controls** > **Actions** > **Button**.
+2. Enter `Save and continue` for **Title**. Check **Name (Unique)**, for example `saveAndContinue`. Enter `Keep this inspection open while you work.` for **Help text**.
+3. Set **Show in form body** to **Yes** to place the button with the notes. Select **OK**.
+4. Select the new button. Leave **Perform validation** clear for this draft action. Keep the checks for a finished inspection on **Submit**.
+5. Choose **Add a rule** > **Form actions** > [Save form](/platform/rules/form-actions/save-form/). Give it the title `Save inspection draft`. Under **Save notification**, enter `Draft saved`. Select **OK**. Check that the only rule on this button is **Save inspection draft**.
 
-   ![Select panel to insert Button](/images/button-select-area.jpg)
+![Button title Save and continue, unique name saveAndContinue and help text explaining that the inspection stays open.](/images/action-guide-button.jpg)
 
-4. Click on **Controls** in the left-hand pane, and, from the four categories of Controls (Input, Layout, Actions and Custom), click on **Actions**.
+*The title tells the inspector what will happen. The rule makes it happen.*
 
-5. Select **Button** from the four types of Action fields: Button, Link, Image and Signature:
+If the form uses [background or chunked file uploads](/platform/controls/input/file-upload/#set-up-background-and-chunked-uploads), check **Perform background save** on the **Save form** rule for every button that saves those uploads.
 
-   ![Actions menu insert Button](/images/button-insert.jpg)
+### Decide when to submit and close
 
-6. A **New field - Button** dialog box will automatically open, giving you options for your new Button field: 
+![Save form alone keeps the draft open. Add Close form to leave. On Submit, stop if validation fails or submit, save and close if it passes.](/images/action-guide-button-paths.svg)
 
-   ![Button field dialog box](/images/button-dialog-new.jpg)
+*The two draft paths leave the current stage active. Submitting completes it.*
 
-   
+For a **Save and exit** action, use **Save form** followed by [Close form](/platform/rules/form-actions/close-form/). To hand over a finished inspection, check the existing **Submit** button before adding any missing rules.
 
-7. **Title** - You can change the name of the Button from the default '**Button 1**'.
+1. Select **Submit** and enable **Perform validation**. For a check such as “[Checklist reviewed](/platform/controls/actions/link/#record-an-acknowledgement) must be Yes”, add [Validate input](/platform/rules/form-actions/validate-input/) with a condition that describes the **invalid** answer. Use **Required** on the answer field to catch blanks.
+2. Add any normal rules needed for the handover, such as [assigning the next form](/platform/rules/workflow/assign-form/). Check the sequence [Submit form](/platform/rules/form-actions/submit-form/) → **Save form** → **Close form**. Reuse existing rules.
+3. Test an invalid answer first. Kianda runs validation before normal rules, then handles saving and closing. A matching **Validate input** condition stops the action, shows the error and leaves the form open without saving changes. Moving that rule down the list does not make it run after a handover.
 
-8. **Name (Unique)** - This is a unique name for the Button and inherits a camel case version of the entered Title.
+![Properties of a Save button with Perform validation clear.](/images/action-guide-save.jpg)
 
-9. **Help text** - You can insert text to help the form user. If you add help text, a question mark ![Help text icon](/images/help-icon.jpg) icon will appear next to the field title and, if the user clicks on this, they will see the help text you have inserted.
-
-10. **Custom CSS class name** - You can type the name of a CSS class to allow the Button to inherit specific styles defined in the [Global CSS file](/low-code/global-css/).
-
-11. **Button size** - You can choose the size of the Button ranging from XL (extra large) to XS (extra small). By default, the Button size is medium.
-
-12. **Block button** - If you choose **Yes**, the button will span the entire width of the button's allocated space. If you choose **No**, an additional field called **Align button** will appear that allows you to select what direction the Button aligns to. By default, the Button is aligned to the center.
-
-    ![align button](/images/align-button.jpg)
-
-13. **Color scheme** - You can choose a colour for your new Button field from six options.
-
-14. **Icon** - You can choose an icon to appear on your Button by clicking on the down arrow to the right and scrolling to select the icon you want to use (or can opt not to add an icon).
-
-![Button dialog box icon options](/images/button-dialog-icon.jpg)
-
-15. **Show in form body** - Select **Yes** if you want your Button to be shown in the Form.
-
-16. **Enable button security** - Select **Yes** if you want to limit who can see the Button you are adding to the form.
-
-    ![Button dialog box enable button security](/images/button-dialog-security.jpg)
-
-    If you select **Yes**, two additional options are displayed: **Add security** and **Allow anonymous link**.
-
-    When you click on **Add security**, a new line appears with the options **Field security** and **Select user(s) or groups**:
-
-    ![Buttons add security](/images/button-dialog-add-security.jpg)
-
-    In **Field security**, you can choose from **three options in terms of who will be able to view the Button you are inserting**:
-
-    ![Button visibility options](/images/button-dialog-visibility.jpg)
-
-    (i) If you choose to limit the Button visibility to a '**User or group**', you can then select the user(s) or groups you want to be able to see the Button in the 'Select user(s) or groups' box.
-
-    (ii) If you choose to limit the Button visibility to a '**User picker field**', you then select the User picker field in the 'Select a userpicker field' box:
-
-    ![Button visibility limited to User picker field](/images/button-dialog-user-picker.jpg)
-
-    This will limit the visibility of the Button to the user(s) selected in that User picker field.
-
-    (iii) If you choose to limit the Button visibility to '**Form owner(s)**', you then select the form in the 'Select a form' box - only the owner(s) of the selected form will be able to view the new Button you are inserting:
-
-    ![Button visibility limited to Form owners](/images/button-security-form-owner.jpg)
-
-    
-
-    The second main option in terms of Button security is '**Allow anonymous link**':
-
-    - If you choose **Yes**, this will mean that the Button field will be visible when the form is accessed via an anonymous link. 
-
-    - If you choose **No**, anyone accessing the form from an anonymous link will not be able to see the Button field. 
-
-    Anonymous links can be useful if, for example, you want members of the public to complete your form without needing to log into Kianda. To learn more about how you can create anonymous links to a form that can be shared with external users, see [Anonymous form link](/platform/rules/communications/anonymous-form-link/).
+*Use this configuration for the draft path in this exercise.*
 
 
+> A change made by a rule can trigger rules on the field it updates. Kianda does not prevent an infinite loop. Trace the chain before testing and remove any path that repeatedly triggers itself. See [Multiple rules](/platform/rules/general/multiple-rules/).
 
- 
+### Choose who sees the button
 
-17. Once you complete the **New field - Button** dialog box, click **OK** and the new **Button field** is added to your form. 
+Edit the button, set **Enable button security** to **Yes** and select **Add security**. Under **Button visibility**, choose who should see it.
 
-In our example, if we changed the Button field title to 'Schedule Meeting' and chose a green colour scheme and 'people' icon, set button size to small and aligned the button to the right, our new Button could look like this when added to our 'Performance Plan' form:
+| Field security | What to select |
+| --- | --- |
+| **User or group** | Use **Select user(s) or groups** for a fixed review team. |
+| **User picker field** | Use **Select a userpicker field** to follow the reviewer selected on this record. |
+| **Form owner(s)** | Use **Select a form** to follow the owners of the chosen form. |
 
-![Button example titled Schedule Meeting](/images/button-example-meeting.jpg)
+![Form owner(s) selected under Button visibility with Select a form ready for the inspection form and Allow anonymous link set to No.](/images/action-guide-owner.jpg)
 
-- You may then decide to add rules to your new **Button field** - to learn more, go to [Rules](/platform/rules/). The rules we add will be executed in the order in which they are listed under **Rules** in the right hand pane.
+*For an owners-only action, choose the form whose owners should see it.*
 
-  For example, we could add a series of rules to our new **Schedule Meeting** button:
-
-  ![Button field example with rules](/images/button-example-rules.jpg)
-
-  In our example, the sixth rule is a Meeting Request rule which will mean that, once the **Schedule Meeting** button is clicked, an automated email will be sent to the employee scheduling a performance review meeting - to learn more, go to [Meeting request rule](/platform/rules/communications/meeting-request/).
-
-  
+Keep **Allow anonymous link** at **No** for internal actions. Choose **Yes** only if the button should appear to someone using an [anonymous form link](/platform/rules/communications/anonymous-form-link/). Check [process access](/platform/rules/workflow/process-security/) separately. Test with an intended user and a user outside the selected group.
 
 ### How to edit, move and delete Button fields
 
-To edit a **Button field**:
+Select the button by its handle and choose the pencil. Use **Button size** to choose **Default** or a size from **XS** to **XL**. **Block button** fills the available width. Choose **No** to expose **Align button**. Set **Colour scheme** and choose an **Icon** or a shape such as **Oval button**. Keep the action clear in words.
 
-1. Select the Button field (by either clicking on the field name or on the field's **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
+![Button size, alignment and colour choices with Block button and Image button both set to No.](/images/action-guide-style.jpg)
 
-2. Click on the **Edit Field** button (Pen icon) ![Pen button](/images/penicon.png).
+*With Image button off, you can choose an icon and an outline, oval or circle.*
 
-3. The **Edit Field** dialog box will open (with the Button title you chose reflected in the dialog box name), enabling you to choose from the same range of options as appear in the **New field - Button** dialog box (as already discussed in [How to get started](/platform/controls/actions/button#how-to-get-started)).
-
-   ![Button field dialog box](/images/button-dialog.jpg)
-
-   
-
-To move a **Button**, simply:
-
-1. Select the Button's **Drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png).
-
-2. Drag and drop the Button wherever you want to move it within your form.
-
-   For example, the 'Schedule Meeting' **Button** could be moved from where it was automatically added at the bottom of the panel to the location where we want it to go:
-
-   ![Move Button field example](/images/button-move.jpg)
-
-   
-
-To delete a **Button** from your form:
-
-1. Select the Button (by either clicking on the Button's title or its **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-2. Click on the **Bin/Trash** button ![Bin icon](/images/binicon.png).
-3. Click on **OK** to confirm.
-
-
+For a graphic, set **Image button** to **Yes** and supply an **Image URL** or use **Browse**. Check the width and height on a phone. Select **OK**. Drag the handle to reposition the button. Before deleting it with the bin, account for its rules and any paths that depend on them.
 
 ### How to view and edit Button field properties
 
-To view or edit a Button's **Field properties**:
-
-1. Select the Button field (by either clicking on the field title or on the field's **drag handle** button ![Drag handle button](/images/draghandlewhite-frame.png)).
-
-2. The Field Properties associated with the **Button** field will be displayed (and can be changed) in the **Field properties** menu to the right.
-
-   ![Field properties associated with a Button](/images/button-field-properties.jpg)
-
-   For example, the **Field Properties** associated with a **Button field** titled 'Schedule Meeting' are shown here and include:
-
-   - **Field type** - The type of field, in this case a **Button**.
-   - **Title** - The Title of the field, in this case 'Schedule Meeting'.
-   - **Show title** - If this is selected, the Button field title will be shown in the form.
-   - **Required** - If this is selected, the Button will be mandatory for the form user.
-   - **Enabled** - If this is selected, the user will be able to edit or interact with the field.
-   - **Visible** - If this is selected, the Button will be visible in the form.
-   - **Layout** - The width of the blue bar can be adjusted to change the width of the Button as it appears on a PC or mobile phone (to view the Mobile layout, click on the expand button ![Expand button](/images/expand-icon.jpg) to the right).
-
-​		For more details, go to [Field Properties](/platform/controls/properties#field-properties).
-
-
+Select the button and review **Field properties**. Check **Visible**, **Enabled**, **Show title** and **Layout**. Check **Show in display mode** if the button should appear when the form is in [display mode](/platform/designer/forms/display-mode/). If a button is missing, also check its visibility settings and the current form owner.
 
 ### Saving changes and version history
 
-Make sure to save any changes you make by clicking on the **Save** button ![Save](/images/saveprocess.png). You will always have the option to revert back to previous versions of your form by clicking the **Design Version History** ![Version button](/images/version8.png) button in the top right corner.
-
-
+Save in Designer. Use **Design Version History** to recover an earlier design. In an isolated test record enter `Check pump joint`, leave the inspection incomplete and select **Save and continue**. Expect the notification and an open, editable form. Reopen that draft and check the note. If the form closed, look for a **Close form** rule. If the stage changed, check for **Submit form**.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Button controls**, find out more about the other types of **Action fields** you can add to Kianda forms:
-
-- [Image controls](/platform/controls/actions/image/)
-- [Link controls](/platform/controls/actions/link/)
-- [Signature controls](/platform/controls/actions/signature/)
+[Open the inspection checklist](/platform/controls/actions/link/) or explore another button action, such as sending a [meeting request](/platform/rules/communications/meeting-request/).
