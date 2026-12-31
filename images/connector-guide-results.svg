@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="594" viewBox="0 0 640 594" role="img" aria-labelledby="title details">
+<title id="title">Follow one city lookup</title>
+<desc id="details">The country field supplies Ireland. The condition becomes a filter. The service returns Dublin and Cork and the rule maps both results.</desc>
+<rect width="640" height="594" rx="16" fill="#f3f6fc"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="27" y="37" font-size="17" font-weight="bold" letter-spacing="2" fill="#315798">WORKED EXAMPLE   /   FIND ITEMS</text>
+<text x="27" y="76" font-size="30" font-weight="bold" fill="#122746">Follow one city lookup</text>
+<rect x="22" y="98" width="596" height="90" rx="12" stroke="#cdd8ea" fill="white"/>
+<circle cx="62" cy="142" r="23" fill="#244aa6"/>
+<text x="62" y="150" fill="white" text-anchor="middle" font-weight="bold" font-size="23">1</text>
+<text x="102" y="133" fill="#122746" font-weight="bold" font-size="24">Condition in Designer</text>
+<text x="102" y="165" fill="#30465e" font-size="21">Country Name equals the Country field.</text><path d="M62 189v11m-5 -5 5 5 5 -5" fill="none" stroke="#435e86" stroke-width="2.5"/>
+<rect x="22" y="202" width="596" height="90" rx="12" stroke="#cdd8ea" fill="white"/>
+<circle cx="62" cy="246" r="23" fill="#244aa6"/>
+<text x="62" y="254" fill="white" text-anchor="middle" font-weight="bold" font-size="23">2</text>
+<text x="102" y="237" fill="#122746" font-weight="bold" font-size="24">Query hook</text>
+<text x="102" y="269" fill="#30465e" font-size="21">Read the field value. Set filter to “Ireland”.</text><path d="M62 293v11m-5 -5 5 5 5 -5" fill="none" stroke="#435e86" stroke-width="2.5"/>
+<rect x="22" y="306" width="596" height="90" rx="12" stroke="#cdd8ea" fill="white"/>
+<circle cx="62" cy="350" r="23" fill="#244aa6"/>
+<text x="62" y="358" fill="white" text-anchor="middle" font-weight="bold" font-size="23">3</text>
+<text x="102" y="341" fill="#122746" font-weight="bold" font-size="24">Query response</text>
+<text x="102" y="373" fill="#30465e" font-size="21">Two rows match. Both have ISOCode “IE”.</text><path d="M62 397v11m-5 -5 5 5 5 -5" fill="none" stroke="#435e86" stroke-width="2.5"/>
+<rect x="22" y="410" width="596" height="90" rx="12" stroke="#cdd8ea" fill="white"/>
+<circle cx="62" cy="454" r="23" fill="#006556"/>
+<text x="62" y="462" fill="white" text-anchor="middle" font-weight="bold" font-size="23">4</text>
+<text x="102" y="445" fill="#122746" font-weight="bold" font-size="24">Results mapping</text>
+<text x="102" y="477" fill="#30465e" font-size="21">Each cityName fills a separate City cell.</text><text x="26" y="561" font-size="21" font-weight="bold" fill="#005a50">Check again with “Spain”. Expect zero rows.</text></g></svg>
