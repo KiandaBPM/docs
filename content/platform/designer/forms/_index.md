@@ -6,58 +6,74 @@ weight: 2
 
 ## Introduction
 
-Processes in Kianda are made up of **forms**. Forms contain all the buttons, fields, and rule triggers needed to execute your process.
+A **form** holds the fields, buttons and rules for part of a process. For an equipment request, one person enters an asset code on **Request** and another checks it on **Review**. Both forms belong to the same record.
 
-You can use the **Designer** to design **forms** for **end users** who will use the platform to submit, save and review information, either as named users in the platform, users who receive a link to an anonymous form, or partners who can access shared processes. These end users will create new **process instances** or records in the system, or access **existing process instances** which shows information that has either been **saved or submitted** in a form.
-
-When discussing forms we'll talk about **form design** that is creating and updating forms within a process using Kianda **Designer** as well **form use** which refers to end users who will edit or read forms in a process instance/record in the system, built using the **Designer**.
+Use a separate form when work changes hands or needs its own submission. If one person just needs a clearer layout, [build sections on one form](/platform/controls/layout/panel/#build-two-sections-on-one-form). Put the title in a blue **Richtext** heading with `section-title`, then add a **Panel** with `panel-card` and place that section's fields inside. Repeat the heading and panel for the next section.
 
 ## Form design principles
 
-As you work with Kianda **Designer** you are designing the 'user interface' for users to interact with a particular process. Keeping the end user in mind, there are three design principles: 
+Start with the handover. Should the reviewer wait until the requester has finished, or should one person fill in both tabs together?
 
-1. **Reading modes**: **Form users** can either use/access forms in **edit** mode or **read** mode. Edit mode means that users can submit information, while read mode means that users can only view forms. The latter may be useful for example for certain staff to review customer feedback in a form, but not be able to change/edit the feedback form.  
+![Two ways to start the same request. With separate stages only Request is active. When Review activates with Request both are active. Both examples keep Only this form.](/images/designer-guide-activation.svg)
 
-2. **Current form**: Typically there are several forms in a process, and by default the **first form** in a process is the **current form**. 
-
-   ![Three form process example](/images/3-form-example.jpg)
-
-   For example in the Training Attendance Process above, the process flow is as follows:
-
-   - **Training Request** - an employee initiates a process instance by filling out this form
-
-   - **Training Approval** - the manager approves the request using this form
-
-   - **Training Attendance** - when training approval occurs, a trainer invites the employee to attend training and once complete, the trainer completes a this form to evaluate the employee's participation.
-   
-     Therefore when a process instance is initiated upon submission of the **Training Request** form, then the next form in the process becomes the **current form**, in this case the **Training Approval** form.
-   
-     Only the form that has the status ‘**current form’** **is editable** by a form owner (see point 3 below). In a complex multi-step process, several forms can be configured to **activate with** the current form, meaning they are also editable at the same time, creating a **form group**, see section 2 of [New form creation](#new-form-creation). Rules can also be used to change the workflow and make other forms the 'current form'.
-   
-     Also note that **all first forms** in a process flow add the current user as a 'form owner' therefore allowing **all users** to edit the first form, as clicking on 'submit' or 'save' in the first form results in a new process instance.
-
-3. **Form owner**: The **default owner** is the person or group that the form is assigned to, this means they can **edit the <u>current</u> form(s) in a process instance**. Default owners are typically set when a form is created, see section 1 of [New form creation](#new-form-creation) below. By default, **only this person or group can edit the <u>current</u> form** in a process instance. All other users can only view forms in read mode. The default owner however can reassign forms to other individuals and/or groups. Form ownership can also be assigned dynamically using the [Assign form](/platform/rules/workflow/assign-form/) rule.
-
-These three considerations are established when the form is created, as seen in the dialog box below, and these parameters can be updated at any time by editing the form design. These properties can also change **dynamically** as a result of **implementing rules**, for example the [Go to form](/platform/rules/workflow/go-to-form/) rule can change the workflow in a process.
+| Decision | Where to set it |
+| --- | --- |
+| Who can open the record? | Check [process security](/platform/designer/#security) and any security rules. |
+| Who handles each stage? | Set [Default owner(s)](/platform/designer/forms/owners/#creating-form-owners) on each form. A rule can change the assignment for a record. |
+| When does the work start? | By default the first form is current. **Activate with** lets another form become active alongside it. |
+| Can this person change a value? | Check the active forms, ownership and [display mode](/platform/designer/forms/display-mode/). |
+| Which forms finish together? | Check **Submit mode** on the form the user submits. |
 
 ### New form creation
 
-As mentioned above there are certain considerations to keep in mind when working with forms. The image below shows a **New form** dialog box that is created when the **Add form** button is clicked in Kianda Designer. At any time if you click on a form and then the **Edit/pen** button ![Edit/pen button](/images/penicon.png) an **Edit form** dialog box appears which has the same parameters as the one shown in the image below.
+Start with the **Request** form and **Asset code** field from [Process Designer](/platform/designer/#creating-your-first-process). If you already built **Review**, use its pencil to open **Edit form** and check the settings below.
 
-***New form dialog box***
+1. In **Administration** > **Designer**, open the practice draft. Select **Add form** beside **Request**.
+2. Enter `Review` as the **Title**. Check **Name (Unique)**, for example `review`. The title is the label people see on the tab.
+3. For the exercise, use your own test account under **Default owner(s)** on both forms. The illustration shows how a group would look in a team process.
+4. Leave **Activate with** blank and select **Only this form** under **Submit mode**. Select **OK**.
+5. On **Review**, add a **Text box**, select it and set its **Title** to `Review notes`. Save the draft using the Designer toolbar.
 
-![img](https://academy.kianda.com/wp-content/uploads/2022/03/newformsegments-1.gif)
+![New form named Review with Procurement approver as an example group, Activate with blank and Only this form selected](/images/designer-guide-review.jpg)
 
-##### New form considerations
+### New form considerations
 
-1. The **Default owner(s)** field is where you can set individuals and groups as the default **form owners** who can edit the form.
-2. **Activate with** means that the form can be activated with other forms within the process, so they can be edited at the same time. This means several forms become the **current form** in a form group.
-3. **Submit mode** means that when a process instance is running you can choose **only this form** to be submitted, or you can choose **all forms in edit mode** meaning that several forms could have their details submitted or saved.
-4. **Enable quick actions** allows you to **statically** enable a) reassignment, b) edit, and c) custom actions on any form. For a) and b) you can choose individuals and/or groups who can reassign or edit forms. In the case of b) edit there are options to **hide form footer buttons** when editing, and to **trigger rules on save** against a set field when saving edits. For c) custom actions, you can set your own custom action and create an action label against a particular form field. This means that the user(s) assigning the custom action will see the labelled action designated for them. As a designer you can choose the **action display mode** as read-only, edit or both, so you can decide what type of access the user(s) will have.
+**For separate stages**, keep **Activate with** blank. In a simple sequence, submitting **Request** completes that form and makes **Review** current. A third form could record the handover of the equipment after review. Keep a separate approval stage if the reviewer must wait for the requester.
+
+**For a group of forms**, set **Activate with** on the form that should join another. Each form still has its own owners. Choose the submission behaviour separately.
+
+- **Only this form** submits the form where the user takes the action. Use it when each form needs its own submission.
+- **All forms in edit mode** submits the forms in edit mode together. Check which forms the intended user can edit before choosing this option. A visible tab alone does not tell you what will be submitted.
+
+**Form icon** and **Form theme** help people recognise each stage. Use [Enable quick actions](/platform/designer/forms/quick-actions/) if selected users need a shortcut such as reassignment.
+
+### Try both forms together
+
+Use a new, unpublished practice design with no external actions. **Run** can execute rules. Use the red **X** to leave each preview without saving or submitting a record.
+
+1. Select **Run** with the separate stages above. Type `P-104` on **Request**. **Review** should be disabled. Exit the preview.
+2. Select **Review** and its pencil. Change just **Activate with** to **Request**. Keep **Only this form** on both forms. Select **OK**, then save the design.
+
+   ![Review activates with Request while Submit mode stays on Only this form](/images/designer-guide-scope.jpg)
+
+3. Select **Run** again. Enter `P-104` on **Request**.
+
+   ![Request is selected and Asset code contains P-104](/images/designer-guide-request.jpg)
+
+4. Select **Review** and type `Check the tag on site.` Switch back to **Request**. You should still see `P-104` in this preview.
+
+   ![Review is selected and its notes field contains Check the tag on site](/images/designer-guide-notes.jpg)
+
+Both forms are available before either is submitted. Switching tabs shows that the values stayed on screen during the session. It does not prove a record was saved. Exit with **X**. To return to separate stages, clear **Activate with** on **Review**, save the design and start a fresh preview.
 
 ## Related rules
-The following are rules that are directly associated with working with forms and form state.
-1. **Go to form**: This rule enables the designer to provide a way for users navigate to any form within the process. 
-2. **Assign form**: This rule allows designers to dynamically change the default form owners of forms from user picker fields or other means.
-3. **Submit form**: This rule marks the form as complete or submited and allows the process to progress the workflow to the next available form.
-4. **Field display mode**: This rule forces the form display mode to be editable or read only even when the current user is not a form owner.
+
+| What you want to do | Rule to check |
+| --- | --- |
+| Show another tab or return work to an earlier stage | [Go to form](/platform/rules/workflow/go-to-form/). Check **Set as current form** before changing the workflow. |
+| Give the review to a different person | [Assign form](/platform/rules/workflow/assign-form/). Check whether to keep the existing owners. |
+| Make a value read-only during a task | [Field display mode](/platform/rules/form-actions/field-display-mode/). Choose the field or the whole form. |
+| Store a draft and keep the same stage | [Save form](/platform/rules/form-actions/save-form/). Inspect the other rules on the button too. |
+| Complete a stage | [Submit form](/platform/rules/form-actions/submit-form/). With automatic status, a group uses the title of its first form. |
+
+To check a handover, select the [Submit button](/platform/controls/actions/button/) and inspect its existing rules. Validation runs first. If it passes, the usual sequence is **Submit form** → **Save form** → **Close form**. Check any assignment rules and conditions before adding another copy of a rule.

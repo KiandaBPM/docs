@@ -5,56 +5,47 @@ weight: 2
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Remember there are three principles to consider when working with forms:
+When someone says “I can see the request but I can't change it”, check exactly what they can see. A disabled **Review** tab, a form open in **Read mode** and a single locked field have different causes.
 
-- **Display mode**: **Form users** can either use forms in **edit** mode or **read** mode. Edit mode means that users can submit information, while read mode means that users can only view forms. The latter may be useful for example for certain staff to review feedback in a form, but not be able to edit/update it.
-- **Form owner**: The **default owner** is the person or group that the form is assigned to **when the the form is created**. By default, only this person or group **can edit the current form**. All other users can only view forms in read mode. The default owner however can reassign forms to other individuals and/or groups.
-- **Current form**: Typically there are several forms in a process, and only the form that has the status ‘**current form’** is **editable**. However, in a complex multi-step process, other forms can be configured to **activate with** the current form, meaning they can also become editable at the same time, creating a form group.
+## Find the reason a form is read-only
 
-These three considerations are established when the form is created, as seen in the dialog box below. 
-
-***New form dialog box***
-
-![New form dialog box](/images/newformsegments-1.gif)
-
-These properties can also change **dynamically** as a result of **rules being applied**, see [Rules](/platform/rules/).
+| What the user sees | What to check first |
+| --- | --- |
+| The record will not open | Check [record access](/platform/designer/#security). A display rule cannot give someone access to a record they cannot open. |
+| **Review** is visible but the tab is disabled | Check which form is current and whether **Review** should activate with it. |
+| The form opens and the values are readable, but the user cannot type | Check whether the form has been submitted, who owns it on this record and whether a rule requested **Read mode**. |
+| Other fields work but **Asset code** cannot be changed | Select **Asset code** in Designer. Check **Enabled**, any parent panel and rules targeting the field. |
+| A menu command is missing | Check the users allowed to run the [quick action](/platform/designer/forms/quick-actions/) and the modes in which it appears. |
 
 ### Setting display modes statically
 
-Remember forms in process instances are either in **edit mode** meaning they can be edited/changed or **read mode** where the details are visible to form users but cannot be changed. The actions below refer to making forms **editable** so if the actions below are not used, then the forms are in **read mode**. The actions below refer to static or fixed use, set when the form is first created or updated at a later time.
+In **Edit mode**, the user can change enabled fields. In **Read mode**, they can see the values but cannot change them. A form's normal mode depends on its state and its owners.
 
-1. Forms in process instances will be **editable** for **Default owner(s)**, that is the **form owners** defined when the form is created, or a form is edited. Form owners are defined in the **New form/Edit form** dialog box, shown in part 1 of the image above.  When a process instance runs, the form owner can then edit the form in that instance. 
+1. In **Administration** > **Designer**, open the [two-form practice process](/platform/designer/forms/#new-form-creation). Select **Review** and its pencil.
+2. Check **Default owner(s)**. Use the same test account on **Request** and **Review** so you can test activation on its own.
+3. Leave **Activate with** blank for a separate review. Choose **Request** if the two forms should be available together. Select **OK** and save the draft.
+4. In a practice design with no external actions, [test both settings](/platform/designer/forms/#try-both-forms-together). Avoid the form's **Save** and **Submit** buttons. With both forms active, check that you can enter **Review notes** before submitting **Request**.
 
-2. By default the **first form** in a process becomes the **current form**, so only this form will be **editable**. However if several forms are **activated with** the current form when the form is created or edited in the **New form/Edit form** dialog box shown above, then **all forms in that group** will be editable by the form owner in a process instance.
+![Mobile preview of an editable Review notes field with Request and Review in the bottom navigation](/images/designer-guide-phone.jpg)
 
-3. By default the **Submit mode** for forms is **Only this form** meaning that when a process instance is running you can choose <u>only</u> that particular form can have details submitted or saved. Alternatively you can choose **all forms in edit mode**, meaning that several forms can have their details submitted or saved. For example if several forms are activated together and all are in **edit mode** then the details of all these forms can be submitted together in the database.
-
-4. Forms can be statically set to allow **Quick actions** including allowing **editing**. When a form is created or edited using the **New form/Edit form** dialog box, clicking on **Enable quick actions** allows you to **statically** enable: 
-
-   a) **reassignment** of forms
-
-   b) **editing** of forms 
-
-   c) **custom actions** on any form
-
-   For a) and b) you can choose individuals and/or groups who can reassign or edit forms. In the case of b) edit there are options to **hide form footer buttons** when editing, and to **trigger rules on save** against a set field when saving edits. 
-
-   ![Enable edit action](/images/enable-edit-action.jpg)
-
-   For c) custom actions, you can set your own custom action and create an action label against a particular form field. This means that the user(s) assigning the custom action will see the labelled action designated for them. As a designer you can choose the **action display mode** as read-only, edit or both, so you can decide what type of access the user(s) will have.
+The phone preview shows the grouped example with **Review** selected. If you expect a footer and it is missing, check **Settings** > [Tabs](/platform/designer/#tabs) > **Enable mobile navigation**.
 
 ### Changing form display dynamically with rules
-If you use the **Form action** rule called **Field display mode**, you can change how a field or form displays **dynamically**. For example you have a condition set that the display will change based on the condition being present or not.
 
-When you add this rule, under **Action** you can choose a field or form and choose from **Edit mode** or **Read mode**. 
+Use [Field display mode](/platform/rules/form-actions/field-display-mode/) for a temporary change to a field or a whole form. For example, let the requester check the asset code before handing it over.
 
-![Field display rule](/images/field-display-rule.jpg)
+1. In the practice draft, add a [Button](/platform/controls/actions/button/) to **Request** called `Check code`. Start with a button that has no other rules.
+2. Select the button. Choose **Add a rule** > **Form actions** > **Field display mode**. Give the rule the title `Lock asset code`.
+3. Under **Action**, set **Field or form** to **Asset code** and select **Read mode**. Select **OK**. Selecting **Request** would apply the change across the form.
+4. Add a second button called `Correct code`. Give it a **Field display mode** rule for the same field, this time with **Edit mode**. Keep the buttons outside any area you plan to lock.
+5. Save the design. In a fresh preview, enter `P-104`, choose **Check code** and try to change the value. You should see the code but be unable to change it. Choose **Correct code** and check that you can type again. Exit with the red **X**.
 
-For more information on this rule go to [Field Display mode rule](/platform/rules/form-actions/field-display-mode/).
+![Field display mode rule showing the Field or form selector and Edit mode and Read mode choices](/images/field-display-rule.jpg)
 
-Other rules can be used in other ways to change process workflow and therefore how forms behave. For example using the [Assign form rule](/platform/rules/workflow/assign-form/) you can assign a form to a particular user, making them the form owner, and therefore giving them edit access to the form.
+If you add **Edit conditions**, test both outcomes. A rule that stops matching can leave the earlier display change in place. Provide an explicit way to switch back and check the order in the [Rule debugger](/troubleshooting/rule-debugger/).
+
+The display rule can override the normal mode for the current interaction. It leaves the assignment unchanged. To show another form, use [Go to form](/platform/rules/workflow/go-to-form/). Choose **No** for **Set as current form** to keep the current stage, or **Yes** to change it. **Auto** uses form state and ownership to determine the mode.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To read more about form ownership go to [Form owner](/platform/application-designer/forms/form-owners/).
-To read more about quick actions, go to [Form quick actions menu](/platform/application-designer/forms/form-quick-action/).
+For a handover, check [Form owners](/platform/designer/forms/owners/) and [Assign form](/platform/rules/workflow/assign-form/). For a controlled correction by a designated user, see [Enable edit](/platform/designer/forms/quick-actions/#enable-edit).

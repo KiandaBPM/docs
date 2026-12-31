@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="420" viewBox="0 0 510 420" role="img" aria-labelledby="title description">
+  <title id="title">Which forms can the same owner edit at the start?</title>
+  <desc id="description">Leave Activate with blank on Review to keep it waiting. Set it to Request for both forms to start together. In both examples Submit mode stays on Only this form.</desc>
+  <rect width="510" height="420" fill="#fff" rx="14"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#162d54">
+    <text x="20" y="32" font-size="21" font-weight="bold">At the start of a new request</text>
+    <text x="20" y="60" font-size="17">One test user owns both forms.</text>
+    <rect x="10" y="78" width="490" height="135" rx="12" fill="#f2f6fd"/>
+    <text x="26" y="108" font-size="18">Leave <tspan font-weight="bold">Activate with</tspan> blank on Review</text>
+    <rect x="26" y="124" width="219" height="73" rx="9" fill="#1e489c"/>
+    <rect x="265" y="124" width="219" height="73" rx="9" fill="#fff" stroke="#64748b" stroke-dasharray="6 4" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="135" y="153" font-size="19" font-weight="bold" fill="#fff">Request</text>
+      <text x="135" y="179" font-size="17" fill="#fff">Editable</text>
+      <text x="374" y="153" font-size="19" font-weight="bold">Review</text>
+      <text x="374" y="179" font-size="17">Waiting</text>
+    </g>
+    <rect x="10" y="224" width="490" height="135" rx="12" fill="#f2f6fd"/>
+    <text x="26" y="254" font-size="18">Set <tspan font-weight="bold">Activate with</tspan> to <tspan font-weight="bold">Request</tspan> on Review</text>
+    <rect x="26" y="270" width="219" height="73" rx="9" fill="#1e489c"/>
+    <rect x="265" y="270" width="219" height="73" rx="9" fill="#1e489c"/>
+    <g text-anchor="middle" fill="#fff">
+      <text x="135" y="299" font-size="19" font-weight="bold">Request</text>
+      <text x="135" y="325" font-size="17">Editable</text>
+      <text x="374" y="299" font-size="19" font-weight="bold">Review</text>
+      <text x="374" y="325" font-size="17">Editable</text>
+    </g>
+    <text x="20" y="393" font-size="17">Submit mode stays on <tspan font-weight="bold">Only this form</tspan>.</text>
+  </g>
+</svg>
