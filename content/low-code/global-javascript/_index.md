@@ -5,107 +5,99 @@ description: "Add global JavaScript for custom logic and reusable functions avai
 typora-root-url: ..\..\..\static
 ---
 
-The **Global JavaScript file** in Kianda gives you a central place to add custom JavaScript code that will be loaded and available across your entire workspace. Whether you want to create helper functions, bind custom actions to user interactions, or integrate with front-end frameworks at a deeper level, this file provides a convenient, site-wide JavaScript environment.
-
-Because it’s globally accessible, you can think of this file as your own mini library of utilities and features that any process, form, or dashboard in Kianda can tap into. For example, you could define functions to:
-
-- Manipulate DOM elements dynamically,
-- Handle global events or user interactions,
-- Integrate external APIs or services consistently,
-- Hook into the Ember.js application lifecycle that Kianda’s front-end runs on.
+The **Global JavaScript** file makes browser code available across a Kianda workspace. Use it for small functions that several widgets need, such as a common way of labelling an unfiltered dashboard. Loading the file defines the function. A widget still has to call it with the current value.
 
 ## Why Use a Global JavaScript File?
 
-**Reuse and maintainability:** Instead of duplicating code across multiple processes or forms, write it once here. Any code in this file can be called from anywhere else, reducing repetition and simplifying long-term maintenance.
+A shared function gives several designs the same behaviour and one place to maintain it. Changing that function can affect all its callers after they reload. Start with the smallest scope that meets the need.
 
-**Centralized customization:** Keep your custom logic organized in one place. If you need to adjust a commonly used function, updating it in the Global JavaScript file instantly applies the change throughout the workspace.
+| Requirement | Where to start |
+| --- | --- |
+| Set a field when a button is selected | A [Set form field rule](/platform/rules/data/set-form-field/) or a [custom rule](/low-code/rule-widget/) |
+| Respond to a particular dashboard filter or update one chart | The [page widget](/low-code/page-widget/) that owns that view |
+| Format the same label in several widgets | A shared function in Global JavaScript |
+| Read an external service using a private credential | A [data connector](/platform/connectors/) with the appropriate server-side configuration |
 
-**Deep integration:** Kianda is built on Ember.js. By hooking into the Ember application through the global file, you can access app instances, sessions, and stores, letting you implement advanced custom behaviors that integrate with Kianda’s internal mechanisms.
+A browser script is visible to the people who receive it. Keep service secrets, access tokens and decisions about who may read or change data out of this file. Keep critical workflow actions in the process so they also work when a browser view is absent.
 
 ## Getting Started
 
-1. **Access the Developer Page:**  
-   As an **Administrator**, go to **Administration** > **Developer** in the Kianda menu.
+Use an account with permission to edit shared code and a test workspace. Ask the administrator if **Developer** is unavailable. Keep a copy of the current file and identify the pages that depend on the functions you plan to change.
 
-2. **Open Global JavaScript Editor:**  
-   Click **Edit Global JavaScript** to open the JavaScript editor. If you’ve already added code, it will appear here; if not, you can start from scratch.
+1. Open **Administration** > **Developer** > **Global JavaScript**. The editor tab reads **Global JS**.
+2. Check for an existing namespace, startup hook or function with the same name. Preserve unrelated code. For a first exercise, add the small function below under an unused name.
+3. Review the change and choose **Update**. Close the editor, reload the test page and check for errors in the browser **Console**. Use **Close** without updating if you are only inspecting the file.
 
-3. **Add or Modify Code:**  
-   Write or paste your JavaScript. You can define functions, create event listeners, or even hook into Ember’s initialization sequence. For example:
-   
-   ```javascript
-   function testClick() {
-     alert("Testing a button click");
-   }
-   
-   // Ember app hooks for advanced integration
-   window.kiandaApp = {
-     init: function (app) {
-       app.boot().then(async () => {
-         var appInstance = app.__container__.owner;
-         var session = appInstance.lookup("service:session");
-         var store = appInstance.lookup("service:store");
-         // Add custom logic here if needed
-       });
-     },
-     didInit: function(appInstance) {
-       // Fires after the app has initialized
-       // Ideal place for actions that require a fully loaded environment
-     }
-   };
-   ```
-
-4. **Save and Apply Changes:**  
-   Click **OK**, then **Save Changes** in the Subscription Details page. After saving, refresh your workspace to ensure the new code is loaded globally.
-
-5. **Use the Generated URL (If Needed):**  
-   A URL is generated for the Global JavaScript file. Typically, you don’t need to reference this URL directly within Kianda, but it’s available for troubleshooting or external references.
+![Global JS editor toolbar with Format, History, More, Update and Close.](/images/developer-js-controls.jpg)
 
 ## Best Practices
 
-- **Keep it organized:** Group related functions together and comment your code, so it’s easier to maintain as your workspace grows.
-- **Use namespaces:** To avoid naming conflicts, consider wrapping related functions in a single object or namespace. For example:
-  ```javascript
-  window.myCompanyUtils = {
-    setHeader: function(elementId, text) {
-      const headerElement = document.getElementById(elementId);
-      if (headerElement) {
-        headerElement.innerHTML = text;
-      }
-    }
-  };
-  ```
-- **Embrace Ember hooks:** The `window.kiandaApp` object gives you direct access to Ember’s lifecycle. Use `init` or `didInit` to run code at startup, obtain services, or dynamically modify application behavior.
-- **Leverage jQuery/Vanilla JS:** Kianda includes jQuery, but you can also use modern JavaScript APIs (`document.querySelector`, etc.). Prefer modern APIs when possible for cleaner, more performant code.
+- **Give shared code a clear boundary.** Use one organisation-specific object and document the expected arguments, return value and blank case. Keep each widget's current selection on that widget.
+- **Let the view own its events.** A widget can appear twice or be recreated when someone leaves a page. Bind once per instance, retain the callback and remove the same handler on teardown. Check for a missing element before using it.
+- **Render text as text.** Use Handlebars double braces or `textContent` for labels. Do not assign user input to `innerHTML`.
+- **Treat startup code with care.** If the workspace already uses `window.kiandaApp`, check its existing `init` and `didInit` functions before changing it. Replacing the whole object can discard other startup behaviour. An application startup callback does not tell you when a particular dashboard widget is on screen. Use that component's lifecycle for view work.
 
 ## Example: Dynamic Interaction with a Dashboard
 
-Here’s a more detailed example of a global function that updates a dashboard header based on a user’s selection in a dropdown:
+Two dashboards need to show the selected site above a list. A blank selection means **All sites**. We will put just the wording in the shared file. The widget will supply the selected text and render the result.
+
+**Step 1. Add the shared function.** Check that `ReviewLabels` is unused or belongs to your own code. This example keeps any other functions on that object.
 
 ```javascript
-function setHeader(elementId) {
-  // Assuming the dropdown has a Kendo UI component or a similar API
-  var dropdown = $('filter.dropdown [data-role=dropdownlist]').data("kendoDropDownList");
-  
-  dropdown.bind("cascade", function () {
-    var selectedText = dropdown.text();
-    var headerElement = document.getElementById(elementId);
-    if (headerElement) {
-      headerElement.innerHTML = selectedText;
-    }
-  });
-}
+(function (root) {
+  const labels = root.ReviewLabels || {};
+  labels.siteHeading = function (selection) {
+    const site = selection == null ? "" : String(selection).trim();
+    return site ? "Open reviews — " + site : "Open reviews — All sites";
+  };
+  root.ReviewLabels = labels;
+})(window);
 ```
 
-**How This Helps:**  
-When a user selects a new filter in the dropdown, `setHeader` runs automatically (after binding), updating the displayed header dynamically. This logic can be easily reused in multiple dashboards or pages—just call `setHeader` with the correct element ID in each case.
+**Step 2. Check the function on its own.** After updating and reloading the test page, open the browser console. Run each line separately. These calls only return strings.
+
+```javascript
+window.ReviewLabels.siteHeading("  North  ")
+window.ReviewLabels.siteHeading("")
+window.ReviewLabels.siteHeading(0)
+```
+
+Expect `Open reviews — North`, `Open reviews — All sites` and `Open reviews — 0`. The last check catches an accidental loss of the numeric value zero.
+
+**Step 3. Connect the view.** Here is a small, self-contained way to check the interaction in a test **Dashboard Widget**. Create one in [Developer > Widgets](/low-code/page-widget/#1-create-and-place-a-page-widget). Put this in **Widget UI**.
+
+```handlebars
+{{#if (eq this.displayMode "settings")}}
+  <p>This example uses a temporary site name on the page.</p>
+{{else}}
+  <label>Site {{input value=siteText class="form-control"}}</label>
+  <h2>{{siteHeading}}</h2>
+{{/if}}
+```
+
+Put this module in **Widget Code**. The name `siteText` belongs to this example. In an existing widget, use the property your filter change handler actually updates.
+
+```javascript
+import Ember from "ember";
+
+export default Ember.Component.extend({
+  siteText: "",
+  siteHeading: Ember.computed("siteText", function () {
+    const labels = window.ReviewLabels;
+    if (!labels || typeof labels.siteHeading !== "function") {
+      return "Open reviews";
+    }
+    return labels.siteHeading(this.get("siteText"));
+  })
+});
+```
+
+**Step 4. Test two copies.** Update the widget, place it twice on a test dashboard, save the layout and open the page. Type `North` in the first copy. Only its heading should change. Clear the input and expect **Open reviews — All sites** again. The exercise changes a heading only. To change the records in a List, configure the [Filter widget](/platform/pages/filter/) and its target.
+
+If you see only **Open reviews**, the fallback ran. Check the shared function in the console, fix the first script error and reload. If the console result is correct but the heading is stale, check the computed dependency and the property that the input updates. For a real dropdown, compare the selected label and stored ID before deciding which to pass.
 
 ## Additional Ideas
 
-- **Data formatting functions:** Create global helpers for formatting dates, numbers, or strings consistently across all processes.
-- **Event-based logic:** Attach global event listeners to window or document, and run specific functions in response to custom events fired within Kianda.
-- **Complex integrations:** Use `fetch` or AJAX calls to integrate with external APIs, then store or display the returned data in various parts of your workspace.
+The same approach works for a shared date label or number formatter. If your widget wraps a third-party dropdown, bind to its documented change event after the control exists and remove the listener when the widget is destroyed. Avoid a page-wide selector that always takes the first dropdown.
 
----
-
-**In summary**, the Global JavaScript file in Kianda is your toolbox. By placing commonly used functions, event handlers, and Ember lifecycle hooks here, you maintain a cleaner, more efficient codebase and give yourself the flexibility to implement custom logic throughout your workspace with minimal repetition.
+Before deploying a change, leave the dashboard and return twice. Check for repeated handlers, test a second page that uses the function and open an unrelated form. If either breaks, restore just the changed function from your copy, update and reload. Use [Custom widget debugging](/troubleshooting/custom-widget-debugging/) to separate a loading failure from a value or rendering problem.

@@ -6,121 +6,92 @@ typora-root-url: ..\..\..\static
 
 ## Introduction
 
-Within your Kianda platform, you have the option to create your own **custom widgets** if the many pre-configured fields, rules or dashboard elements do not suit. Naturally, you might want to troubleshoot your created code if it does not perform as expected. This page will outline and detail several important code **debugging practices** you can implement in your custom widget to ensure correct operation. As well as this, some of these methods can be applied to troubleshoot your own **custom connectors** within your platform.
+A custom widget can fail at several points. A button might never run its rule, a rule might read the wrong field, or a dashboard might receive the correct rows but display the wrong total. Find the first place the actual result differs from the expected one. That tells you which editor or debugger to open.
+
+| Question | First check |
+| --- | --- |
+| Did the event reach my rule? | [Rule debugger](/troubleshooting/rule-debugger/) in Designer preview |
+| What did the JavaScript read and write? | **Sources** in browser developer tools |
+| Did the widget render the expected text or style? | **Elements**, **Computed** and [Ember Inspector](/low-code/emberjs/#inspecting-the-app-with-ember-inspector) |
+| What did the service return? | **Network** for that request and the service's reported result |
+| What ran on a saved record and what persisted? | [Rule diagnostics](/troubleshooting/rule-diagnostics/) and [Process history](/troubleshooting/version-history-and-auditing/) |
 
 ## Prerequisites
 
-Before getting started, open a custom widget of your choice in code edit mode within Kianda [Developer](/platform/administration/developer/). For example choose features within rule, field, dashboard elements that require debugging.
+Work in a test design with fictional values. Check load rules, field rules and button actions before previewing. Preview can create records and call services. Use a button with no submission, save, email or external actions for the first check. **Stop debug** continues execution with debugging off.
 
-
+You can inspect a page that you can open. To change the widget, you also need access to **Administration** > **Developer** > **Widgets**. Updating a shared definition can affect other placements. Prefer a browser breakpoint over a change to shared source.
 
 ## Custom widget debugging practices
 
-There are several methods of debugging your custom [field](/low-code/field-widget/), [rule](/low-code/rule-widget/), and [dashboard](/low-code/dashboard-widget/) widgets listed below. You can also investigate and understand **Ember.js** on your Kianda platform via the [Ember.js inspector](/low-code/using-the-ember-inspector/), an an open-source JavaScript web application framework that allows you to build highly interactive applications that use JavaScript in a quick and efficient manner.
+**Worked example — the output still says “inspection due”.** Use the [Format text exercise](/low-code/rule-widget/#configure-and-test-the-rule). Set **Text to format** to **Source text**, **Letter case** to **Uppercase** and the destination to **Formatted text**. Enter `  inspection due  `. Select **Format** once. Expect `INSPECTION DUE` in the destination and an unchanged source.
 
-On this page, we will look at using [Google Chrome Developer Tools](https://developer.chrome.com/devtools/), however most web browsers provide web analysis and debugging tools such as [Mozilla Firefox Developer Tools](https://www.mozilla.org/en-US/firefox/developer/) and [Safari Web Inspector](https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/Web_Inspector_Tutorial/Introduction/Introduction.html#//apple_ref/doc/uid/TP40017576-CH1-SW1).
+![Trace one Format click from the rule queue to execute, the destination field and, separately, a later save.](/images/developer-debug-path.svg)
 
+1. In Designer, choose **Run** and **Enable / Disable Rule debugging**. Enter the test text and select **Format**. Confirm that the pause names the expected rule and button. If it never appears, check the selected button, the rule's enabled state, conditions and any validation that runs first.
+2. Open browser developer tools before choosing **Execute rule**. In **Sources**, set a breakpoint where the code reads `sourceText`. Choose **Execute rule** in Kianda. The browser should now pause inside the rule.
+3. Step over the read. Check the source text, the saved case mode and the destination reference. The picker label **Source text** is the field's title. The value to transform comes from `process.getFieldRefText(sourceRef)`.
+4. Pause at `await process.setField(destination, result)`. Expect `result` to be `INSPECTION DUE`. Step past the update and resume the browser. If the destination was correct briefly, check the next Kianda rule, including rules on the destination field itself.
+5. Turn off debugging and repeat normally. Test persistence separately in a process with a deliberate [Save form](/platform/rules/form-actions/save-form/) action. Check the same record after reopening it.
 
+![Example of a Kianda rule pause showing the current rule, field, Execute rule, Resume and Stop debug.](/images/debug-pause-find.jpg)
+
+*This pause is from a supplier lookup. In the formatting exercise look for Format text on the Format button. The browser's Resume control and Kianda's Resume act on different pauses.*
 
 ### Developer console
 
-You can simply print information relating to your widget within the developer console by utilising JavaScript methods such as **`getElementsByClassName`** on the document object. Depending on the code you have written, this method can be useful in returning attributes of your chosen array of classes.
+Open the affected page, right-click the element and choose **Inspect**. Use **Console** to check a small fact about the current view. For example, a dashboard FAQ might use the class `accordionTrainingDashboard` for each question. First check whether the third question exists.
 
-![Printing to the developer console](/images/developer-console-debug.png)
+```javascript
+(() => {
+  const questions = document.getElementsByClassName("accordionTrainingDashboard");
+  const third = questions[2];
+  return {
+    count: questions.length,
+    thirdPresent: Boolean(third),
+    display: third ? getComputedStyle(third).display : null
+  };
+})()
+```
 
-To print debugging messages to the console:
-
-1. Navigate to a process that features the **custom field** or **rule** you would like to troubleshoot, or alternatively in this case, navigate to the dashboard that features the **custom dashboard widget** you would like to troubleshoot.
-
-2. Right click on the page and select **Inspect**.
-
-   ![inspect page](/images/inspect.png)
-
-3. Within the developer tools window, click on the **Console** tab. From here you can write various queries and debugging snippets that can aid in the troubleshooting process.
-
-   ![console tab](/images/console-tab.png)
-
-   In this example, we are looking at a custom dashboard widget that features a frequently asked questions (FAQ) accordion. Each question division has the class name of *accordionTrainingDashboard*, so to obtain the attributes of each division, we query a chosen index of the array of divisions and add the *.attributes* element to the end:
-
-   ```javascript
-   document.getElementsByClassName("accordionTrainingDashboard")[2].attributes;
-   
-   > NamedNodeMap {0: class, 1: data-ember-action, 2: data-ember-action-1163, 
-       			class: class, data-ember-action: data-ember-action, 
-                   data-ember-action-1163: data-ember-action-1163, length: 3}
-   ```
-
-   This code displays various attributes relating to the third question in the FAQ accordion, however other properties and methods can be called in the developer console instead of *.attributes*:
-   
-   * **.style** - to view the custom CSS that is being applied to the HTML. For more on this, see [Global CSS File](/low-code/global-css/).
-   * **.focus()** - if your HTML elements appear to be hidden or out of focus, the *.focus()* method snaps the browser view to the elements position.
-   * **.innerHTML** - returns the HTML content within the selected element, useful for analysing and manipulating content.
-
-
+An empty page returns a count of zero and `null` for the display. A collection starts at index zero. With several widgets on the page, narrow the search to the intended wrapper first. Inspect `attributes` for the element's attributes and `style` for inline styles. **Computed** shows the result after stylesheets apply. Calling `focus()` changes keyboard focus and cannot make a hidden element visible.
 
 ### Console.log() method
 
-The **console.log()** method is a useful JavaScript method that prints out values that are passed into it as a parameter. This is useful for troubleshooting logical problems within your code at any point to ensure the correct operation of your widget.
-
-For example within a custom field widget's actual source code, you might want to confirm the value of a file URL field by adding a console.log() statement after the variable is declared and initialised:
+Use a logpoint or a temporary message in a test copy. For example, after resolving the destination in `execute()`, log only whether it was found.
 
 ```javascript
-var fileURLField = process.findFieldByName(this.get("rule.settings.fileURL.name"));
-
-console.log(fileURLField);
- 
-fileURLField.set("text", "https://xyz.kianda.com/api/file/kianda-data/?file="+sourceField.data.value[0].fileUrl);
+console.log("Format text destination resolved", Boolean(destination));
 ```
 
-In this example, the URL will be printed to the developer console before calling the *.set* method to it to ensure the correct URL is being set.
+A `true` result proves that a model was found. Check the selected field name separately to confirm it was the intended model. Avoid printing whole process objects, file links, request headers and personal data. Remove temporary messages when finished.
 
 ### Debugger function
 
-The **debugger** function is a JavaScript function that allows for troubleshooting your code in a step-by-step process using code breakpoints. When the debugger function is called, any values that were declared and initialised, or any calculations that were made will be highlighted and displayed in the developer tools tab **Sources**.
+The JavaScript statement `debugger;` pauses at that line when an attached debugger is active. A [line breakpoint in Chrome DevTools](https://developer.chrome.com/docs/devtools/javascript/breakpoints/) lets you pause without editing the widget. Open **Sources**, find the authored file through its source map and select the line number. Reproduce the event. Use **Scope** to inspect local values and **Call Stack** to see how you arrived there.
 
-To use the debugger function:
+![Browser Sources example showing Resume, a paused debugger statement, the current value in Scope and exception breakpoints.](/images/sources-tab4.png)
 
-1. Navigate to a process that features the **custom field** or **rule** you would like to troubleshoot.
+*In this arithmetic example the browser has calculated 75. Resume (1) continues from the paused line (2). Inspect variables in Scope (3). Exception breakpoints (4) pause at thrown errors.*
 
-2. Right click on the page and select **Inspect**.
+- **[Field widget](/low-code/field-widget/)** — pause in the input action. Check the display mode, then inspect the displayed text and underlying value before the attached rule runs.
+- **[Rule widget](/low-code/rule-widget/)** — pause in `execute()`. Its settings template runs in Designer. A breakpoint in a rendering hook will miss runtime execution.
+- **[Dashboard widget](/low-code/page-widget/)** — check whether you are in settings or on the page. Select a second filter value and compare request order with the result on screen.
 
-   ![inspect page](/images/inspect.png)
+If the breakpoint stays inactive, check the loaded script version, source map and selected page or preview frame. A scheduled rule or server-side [connector microservice](/low-code/connector/create-microservice/) cannot be stepped through from the dashboard's browser tab.
 
-3. Within the developer tools window, click on the **Sources** tab.
+### Other debugging practices
 
-   ![console tab](/images/source-tab.png)
+| Symptom | Next check |
+| --- | --- |
+| Service returned HTTP 200 but there are no rows | Check the application success flag, result count, filter and mappings. A successful empty result differs from an error. |
+| A later rule sees the old value | Check that `execute()` awaits the request and the field assignment. Check the error path before relying on an earlier value. |
+| The browser shows an old total after a rapid filter change | Use **Network** throttling on test data. Compare the order requests started and finished. Check whether an older reply replaced the latest result. |
+| One action runs twice after revisiting the page | Look for a handler registered twice or left attached after teardown. Use **Performance** to inspect repeated work. |
+| A style is missing | Inspect the element's classes, the winning declaration and the loaded [Global CSS](/low-code/global-css/). |
 
-4. From here, execute your code/begin entering data into your custom widget.
-
-   As seen in the image below:
-
-   ![sources tab look](/images/sources-tab4.png)
-
-   1. Clicking on the **Play/pause** button will begin executing the code. 
-   2. The code execution pauses when it reaches the **debugger** function. If you would like to execute the code until the next debugger function, click on the Play/pause button again.
-   3. The values/calculations are displayed under the **Script** heading in the bottom right-hand corner and will be updated on each iteration.
-   4. You can choose to select further code **Breakpoints** by ticking the checkboxes beside *Pause on uncaught exceptions* and *Pause on caught exceptions*.
-   
-   The debugger function operates similarly to the [Rule debugger](/troubleshooting/rule-debugger) with its iterative, step-by-step stage based troubleshooting flow.
-   
-   
-   
-   ### Other debugging practices
-   
-   There are several other useful debugging practices you can implement within your Kianda platform:
-   
-   1. **Console.error()** - this method similar to console.log() outputs an error message to the developer console with a red warning symbol.
-   2. **Try - catch statements** - you can wrap your code in a try - catch block so that expected errors are handled appropriately. This is a preventative measure for certain scenarios such as a user entering invalid data. 
-   3. Other developer tools like:
-      * **Network** tab to monitor and analyse network activity between the client and server - useful for investigating bottlenecks and throttling such as uploading large files. Throttling is described as intentionally slowing down your network speed to imitate scenarios where a poor network connection might occur.
-      * **Elements** tab allows you to inspect the nested HTML structure of your page and visualise any applied CSS styles, as well as allowing manipulation via the box model visualiser.
-      * **Performance** tab showcases JavaScript execution, memory usage and more. It differs from the network tab in that it analyses overall performance as opposed to specific requests.
+Use `console.error` for a concise diagnostic. If a failed operation should fail the rule, handle it or rethrow a useful error. A catch block that logs and returns can make a failed operation look successful. Check the condition on later actions because a custom rule error alone does not stop the sequence.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about the **Custom widget debugging**, find out more about other troubleshooting features:
-
-- [Rule debugger](/troubleshooting/rule-debugger)
-- [Rule diagnostics](/troubleshooting/rule-diagnostics/)
-- [Version history and Auditing](/troubleshooting/version-history-and-auditing)
-
+Remove temporary logging and breakpoints. Retest once with a known input and once with a blank value. If only a saved record differs, compare [Rule diagnostics](/troubleshooting/rule-diagnostics/) with [version history](/troubleshooting/version-history-and-auditing/) before rerunning any action.

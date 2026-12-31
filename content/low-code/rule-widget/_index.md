@@ -12,6 +12,10 @@ This guide shows how to build a complete **Format text** rule, add configuration
 
 The examples target **Kianda's Ember.js widget environment** and use classic Ember components, Handlebars, and native JavaScript Promises.
 
+Before building a widget, check whether [Set form field](/platform/rules/data/set-form-field/) with an [expression](/platform/rules/general/expression-builder/) already handles the change. A widget is useful when several designers need the same action with their own field selections and validation. If someone must enter the answer in a new kind of control, start with a [field widget](/low-code/field-widget/).
+
+**First exercise.** Prepare one test process with two ordinary text fields and a spare button. Follow sections 1 and 2, then use [the failure checks](#check-a-second-attempt) before adding a save or a dependent action. The rest of the guide is a reference for extending that working rule.
+
 ## How a rule widget works
 
 A rule widget has two parts:
@@ -38,13 +42,16 @@ Keep these behaviours in mind throughout development:
 
 ## 1. Create a rule widget
 
-You need access to **Administration > Developer**, normally through an Administrator or Developer role. You should be familiar with JavaScript and HTML; the examples introduce the Ember and Handlebars conventions they use.
+You need Administrator or Developer access to **Developer** and permission to edit a test process in **Designer**. If those tasks belong to different people, agree on the source, destination and expected text before starting. The [introduction to Ember.js](/low-code/emberjs/) explains the template and component conventions.
 
-1. Open **Administration > Developer**.
-2. Click **New widget**.
-3. Enter a title, such as **Format text**, and choose its unique ID and icon.
-4. Select **Rule** as the widget type and confirm the dialog.
-5. Open the widget's **Widget UI** and **Widget Code** editors.
+1. Open **Administration** > **Developer**. Select **Widgets**, then **Add new**.
+2. In **Edit widget**, enter `Format text` under **Title**, check **Unique Id**, choose a **Widget Icon** and select a **Group** if needed.
+3. Set **Widget type** to **Rule** and choose **OK**. A field widget would appear with controls instead of actions.
+4. Use **Widget UI** for the settings template and **Widget Code** for the module. Use the complete pair in section 2 when you are ready to compile.
+
+![The Edit widget dialog with Rule selected between Field and Dashboard Widget.](/images/developer-format-rule.jpg)
+
+*Select Rule before confirming. The source and destination for a particular use are chosen later in Designer.*
 
 Use the JavaScript module structure below. Kianda loads the component; you do not need to create or mount a component instance yourself.
 
@@ -140,7 +147,8 @@ export default Ember.Component.extend({
     const rule = this.get("rule");
     const sourceRef = rule.get("settings.source");
     const destinationRef = rule.get("settings.destination");
-    const caseMode = rule.get("settings.caseMode") || "preserve";
+    const savedMode = rule.get("settings.caseMode");
+    const caseMode = savedMode === undefined ? "preserve" : savedMode;
 
     if (!sourceRef ||
         (sourceRef.type !== "field" && sourceRef.type !== "text")) {
@@ -160,6 +168,10 @@ export default Ember.Component.extend({
     if (sourceRef.type === "field" &&
         sourceRef.name === destinationRef.name) {
       throw new Error("Format text: source and destination must be different.");
+    }
+
+    if (sourceRef.type === "field" && !process.findFieldByRef(sourceRef)) {
+      throw new Error("Format text: the source field no longer exists.");
     }
 
     const sourceText = process.getFieldRefText(sourceRef);
@@ -191,15 +203,28 @@ The `settings()` method only supplies an editing default. The runtime also has a
 
 ### Configure and test the rule
 
-1. Click **Update** to compile the widget.
+1. Select **Update** to compile the widget. Check the title and type in **Widgets**.
 2. Open a test process in **Administration > Designer**.
 3. Add two text fields, such as **Source text** and **Formatted text**, and a button called **Format**. Save the process design so its fields are available for selection.
-4. Select the **Format** button and add **Format text** from **Rules > Custom**.
+4. Select the [Format button](/platform/controls/actions/button/) and check its **Rules** list. Use **Add a rule** > **Custom** > **Format text**. For the first test, keep this as the only action. Check the destination for attached rules too.
 5. Select the source field, choose **Uppercase**, and select the destination text field. Save the rule configuration and the process design.
 6. Preview the process. Enter `  inspection due  ` in the source field, then click **Format**. The destination should become `INSPECTION DUE`.
 7. Reopen the rule's configuration and try a literal source instead of a field. Verify that it produces the same kind of output.
 
-The changed destination value is part of the current process instance. Use the process's normal Save rule to persist it; for example, place a Save rule after the formatting action if that is the intended workflow.
+The changed destination belongs to the current process instance. A [Save form rule](/platform/rules/form-actions/save-form/) persists the change. Leave that step separate while testing the output.
+
+#### Check a second attempt
+
+| Try this in the test design | Expected result |
+| --- | --- |
+| Configure the literal `  Gate 2  ` with **Keep existing case** | The destination reads `Gate 2` even if the source field changes. |
+| Switch back to a field. Supply spaces only. | Trimming produces an empty string. A missing field reference is a different case. |
+| In a local test, remove the source model after a successful run. | The rule reports a missing source and makes no new assignment. The previous answer may still be visible. |
+| In a local test, delay or reject the field assignment. | The returned Promise stays pending until the assignment settles. A rejection reports a failure. Later rules can still run. |
+
+If a later action uses the result, check **this attempt**. For example, reset a separate outcome field to `Pending` before the work and set it to `Ready` only after a successful update inside the custom action. Require `Ready` on the dependent action. An unconditional rule after the widget that sets `Ready` would also run on failure. The basic Format text example only writes the formatted value.
+
+A [Validate input](/platform/rules/form-actions/validate-input/) check with **Perform validation** enabled can block a button before normal rules start. An exception thrown inside a running custom rule follows the [different error path](#error-handling-and-dependent-rules) described below.
 
 Start by attaching the example to a separate button. **Setting a field triggers rules associated with that field.** A rule that writes back to its own triggering field, or a pair of rules that repeatedly update each other, can create a recursive execution loop. The source/destination check above catches one configuration mistake; it does not prevent every possible rule cycle.
 
@@ -398,6 +423,8 @@ The template already binds `errors.destination` to the destination control's wra
 
 The named callback and matching `on`/`off` calls avoid accumulating listeners when the settings editor is opened repeatedly. Cleanup remembers the model that received the listener, so it removes the handler from that same model. These subscription methods are documented in the [Ember 2.18 Evented API](https://api.emberjs.com/ember/2.18/classes/evented/).
 
+After adding the extension, point both pickers to the same field in the settings dialog. Saving the configuration should show one message. Choose a different destination, save, reopen and repeat. Repeated messages suggest a listener was left attached.
+
 Runtime checks are still necessary. A field may have been removed, or an older saved configuration may not contain a setting added in a newer widget version. Designer validation improves configuration quality; it does not replace validation inside `execute()`.
 
 ## 6. Write asynchronous rules
@@ -549,7 +576,9 @@ Configure the rule's conditions so it generates an ID only when the intended act
 
 A counter request has a server-side effect before the process instance is saved. A later failure, cancelled form, or repeated request can consume a value without retaining the generated ID. This widget does not promise gapless numbering, exactly-once allocation, or automatic rollback of counter values.
 
-For a test run, configure `INCIDENT_{YYYY}_`, select a text destination, and execute the rule from a separate button. Verify the date prefix, numeric suffix, and subsequent persistence through the normal process save. The suffix depends on the namespace's current counter state, so it need not start at `00001`.
+First use a simulated counter reply with `success: true` and `value: 42`. With a 2026 date and prefix `INCIDENT_{YYYY}_`, expect `INCIDENT_2026_00042`. Check a failed reply separately before using a real counter.
+
+For an authorised test run with a disposable counter, configure `INCIDENT_{YYYY}_`, select a text destination, and execute the rule from a separate button. Verify the date prefix, numeric suffix, and subsequent persistence through the normal process save. The suffix depends on the namespace's current counter state, so it need not start at `00001`.
 
 ### Error handling and dependent rules
 
