@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Adding Conditions | Kianda low-code platform for business process automation</title><meta name=description content="A buyer can leave Supplier blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error …">
+<title>Adding Conditions | Kianda low-code platform for business process automation</title><meta name=description content="A condition is a test Kianda evaluates when a rule is triggered. The event determines when to check. The condition determines whether to act. If the …">
 <meta property="og:title" content="Adding Conditions">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -734,7 +734,7 @@
 <a href=https://docs.kianda.com/platform/rules/general/conditions/>Adding Conditions</a>
 </li></ol></nav><div class=td-content>
 <h1>Adding Conditions</h1><header class=article-meta>
-</header><p>A buyer can leave <strong>Supplier</strong> blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error message, write the condition for the case that should <strong>stop</strong> submission.</p><picture>
+</header><p>A <strong>condition</strong> is a test Kianda evaluates when a rule is triggered. The event determines <strong>when to check</strong>. The condition determines <strong>whether to act</strong>. If the rule offers an otherwise action, you can also define what happens when the test fails.</p><p>Choose the value to test, an operator and, where needed, a comparison value. Depending on the selector, you can use a form field or a common record value such as <strong>Status</strong> or <strong>Modified by</strong>. Combine tests with <strong>And</strong> when all must match or <strong>Or</strong> when any can match.</p><p><strong>Example — check a purchase threshold</strong></p><p>A buyer can leave <strong>Supplier</strong> blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error message, write the condition for the case that should <strong>stop</strong> submission.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/conditions-example.gif>
 <img src=/images/conditions-example-still.png alt="With Supplier blank, €999.98 passes this check and €1,000 triggers the message. Choosing a supplier at €1,000 clears the cause of the error." style=max-width:100%;height:auto>
 </picture>

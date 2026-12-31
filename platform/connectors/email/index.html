@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Email connector | Kianda low-code platform for business process automation</title><meta name=description content="To send a purchase approval from a shared address, first check whether your workspace already uses a global SMTP connector. If the process only needs …">
+<title>Email connector | Kianda low-code platform for business process automation</title><meta name=description content="An Email connector gives Kianda a connection to a mail service. The connector determines which account and connection settings are available. A Send …">
 <meta property="og:title" content="Email connector">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -732,7 +732,7 @@
 <a href=https://docs.kianda.com/platform/connectors/email/>Email connector</a>
 </li></ol></nav><div class=td-content>
 <h1>Email connector</h1><header class=article-meta>
-</header><p>To send a purchase approval from a shared address, first check whether your workspace already uses a <a href=#setting-up-a-global-smtp-mail-connector>global SMTP connector</a>. If the process only needs to send messages, choose <strong>SMTP only</strong>. You can set up sending without configuring an incoming mailbox.</p><h2 id=how-to-get-started>How to get started</h2><p>You need the <strong>Administrator</strong> or <strong>Manage data sources</strong> role to manage data sources. Check your rights to edit an existing connection before changing it. Agree the sending account, permitted sender address and a test inbox with your mail administrator.</p><ol>
+</header><p>An <strong>Email connector</strong> gives Kianda a connection to a mail service. The connector determines which account and connection settings are available. A <strong>Send email</strong> rule determines when to send a message, who receives it and what it says.</p><p>Use <strong>SMTP</strong> for sending mail. Configure <strong>IMAP</strong> only when the connection also needs to read a mailbox.</p><p><strong>Example — send from a shared address</strong></p><p>To send a purchase approval from a shared address, check for an approved <a href=#setting-up-a-global-smtp-mail-connector>global SMTP connector</a> first. If you need a separate connection for sending alone, choose <strong>SMTP only</strong>.</p><h2 id=how-to-get-started>How to get started</h2><p>You need the <strong>Administrator</strong> or <strong>Manage data sources</strong> role to manage data sources. Check your rights to edit an existing connection before changing it. Agree the sending account, permitted sender address and a test inbox with your mail administrator.</p><ol>
 <li>Open <strong>Administration > Data sources</strong>. Check for an existing connector approved for this use.</li><li>To create one, select <strong>Add new data source > Email</strong>. On <strong>Email connection details</strong>, enter a <strong>Display name</strong> that tells designers what it does, for example <strong>Purchase review mail</strong>.</li><li>Choose <strong>Email provider</strong> and <strong>Connection mode</strong>. Follow the <a href=#connect-office-365>Office 365</a> or <a href=#connect-another-provider>Other</a> steps below.</li></ol><table>
 <thead>
 <tr>

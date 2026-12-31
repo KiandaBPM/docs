@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Meeting request | Kianda low-code platform for business process automation</title><meta name=description content="Use Meeting request to invite a reviewer to discuss a purchase. The start, end and location come from fields on the form. If you only need to send the …">
+<title>Meeting request | Kianda low-code platform for business process automation</title><meta name=description content="Meeting request sends a calendar invitation by email. Use it when the recipients need to set aside time for an event. Decide who should attend and …">
 <meta property="og:title" content="Meeting request">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -734,7 +734,7 @@
 <a href=https://docs.kianda.com/platform/rules/communications/meeting-request/>Meeting request</a>
 </li></ol></nav><div class=td-content>
 <h1>Meeting request</h1><header class=article-meta>
-</header><p>Use <strong>Meeting request</strong> to invite a reviewer to discuss a purchase. The start, end and location come from fields on the form. If you only need to send the quote, use <a href=/platform/rules/communications/send-email/>Send email</a>.</p><h2 id=when-to-use>When to use</h2><p>Choose the event that should issue the invitation. You can attach the rule to a field, a form on submission or a process on load. For this example, a buyer selects <strong>Invite reviewer</strong> once. Putting it on process load could send invitations whenever someone reopens the request.</p><h2 id=before-you-get-started>Before you get started</h2><p>Open a test copy in <strong>Administration > Designer</strong> with administrator or <strong>Design business process</strong> access. Prepare an approved test inbox and calendar. Preview can send real invitations. Keep the rule disabled until you have checked the recipient and sender.</p><p>Add these fields to <strong>Purchase request</strong>. Choose a future date for the exercise and use the same time zone for both times.</p><table>
+</header><p><strong>Meeting request</strong> sends a calendar invitation by email. Use it when the recipients need to set aside time for an event. Decide who should attend and where the start, end and location will come from. For a message or attachment alone, use <a href=/platform/rules/communications/send-email/>Send email</a>.</p><p><strong>Example — arrange a purchase review</strong></p><p>Invite a reviewer to discuss a purchase. Read the meeting times and location from the request so the invitation matches that record.</p><h2 id=when-to-use>When to use</h2><p>Choose the event that should issue the invitation. You can attach the rule to a field, a form on submission or a process on load. For this example, a buyer selects <strong>Invite reviewer</strong> once. Putting it on process load could send invitations whenever someone reopens the request.</p><h2 id=before-you-get-started>Before you get started</h2><p>Open a test copy in <strong>Administration > Designer</strong> with administrator or <strong>Design business process</strong> access. Prepare an approved test inbox and calendar. Preview can send real invitations. Keep the rule disabled until you have checked the recipient and sender.</p><p>Add these fields to <strong>Purchase request</strong>. Choose a future date for the exercise and use the same time zone for both times.</p><table>
 <thead>
 <tr>
 <th>Form field</th><th>Control and setting</th><th>Example</th></tr></thead><tbody>

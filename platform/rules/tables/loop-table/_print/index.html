@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Loop table | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A buyer wants to check every line of a purchase with one click. Use Loop table to run the existing Calculate line from quantity rule on …">
+Loop table runs a selected rule for each row in a table. Use it when the same calculation or check should run independently on each row. …">
 <meta property="og:title" content="Loop table">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@ A buyer wants to check every line of a purchase with one click. Use Loop table t
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -58,7 +58,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/rules/tables/loop-table/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Loop table</h1><ul>
 </ul><div class=content>
-<h2 id=introduction>Introduction</h2><p>A buyer wants to check every line of a purchase with one click. Use <strong>Loop table</strong> to run the existing <strong>Calculate line from quantity</strong> rule on each row. Each calculation reads that row’s quantity and unit price and writes its own line total.</p><p><img src=/images/lines-loop-sequence.svg alt="One Recalculate lines button runs the selected calculation once for each row. Lamps gives 59.85, Cables gives 14.50 and Stands gives 30.00."></p><p><em>Illustrated example. The button starts one loop. Three purchase lines give three separate calculations.</em></p><h2 id=when-to-use>When to use</h2><table>
+<h2 id=introduction>Introduction</h2><p><strong>Loop table</strong> runs a selected rule for each row in a table. Use it when the same calculation or check should run independently on each row. For one summary value across rows, consider <strong>Aggregate table</strong>.</p><p>Check the full chain of rule triggers before running a loop. A calculation that triggers the same loop again can run indefinitely.</p><p><strong>Example — recalculate each line</strong></p><p>A buyer wants to check every line of a purchase with one click. Use <strong>Loop table</strong> to run the existing <strong>Calculate line from quantity</strong> rule on each row. Each calculation reads that row’s quantity and unit price and writes its own line total.</p><p><img src=/images/lines-loop-sequence.svg alt="One Recalculate lines button runs the selected calculation once for each row. Lamps gives 59.85, Cables gives 14.50 and Stands gives 30.00."></p><p><em>Illustrated example. The button starts one loop. Three purchase lines give three separate calculations.</em></p><h2 id=when-to-use>When to use</h2><table>
 <thead>
 <tr>
 <th>Task</th><th>Rule to choose</th></tr></thead><tbody>

@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>General rule concepts | Kianda low-code platform for business process automation</title><meta name=description content="When a buyer changes a supplier code, the previous supplier&rsquo;s name should disappear. Start by attaching one rule to the field the buyer changes. …">
+<title>General rule concepts | Kianda low-code platform for business process automation</title><meta name=description content="A rule describes an action Kianda should take in response to an event. Start with the item that triggers the rule, then choose the action and what it …">
 <meta property="og:title" content="General rule concepts">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -734,7 +734,8 @@
 <a href=https://docs.kianda.com/platform/rules/general/>General rule concepts</a>
 </li></ol></nav><div class=td-content>
 <h1>General rule concepts</h1><header class=article-meta>
-</header><p>When a buyer changes a supplier code, the previous supplier&rsquo;s name should disappear. Start by attaching one rule to the field the buyer <strong>changes</strong>. Tell the rule which field to <strong>update</strong>. You can try this first step without a data source.</p><picture>
+</header><p>A <strong>rule</strong> describes an action Kianda should take in response to an event. Start with the item that triggers the rule, then choose the action and what it should affect. A button can trigger a rule that changes another field.</p><ul>
+<li><strong>Event</strong> — The process opens, a form is submitted, a field changes or someone clicks a button.</li><li><strong>Condition</strong> — An optional test determines whether the action applies. Some rules also support an alternative when the test fails.</li><li><strong>Action</strong> — The operation to perform, such as changing a value or assigning a form.</li><li><strong>Mapping</strong> — Where supported, a mapping tells Kianda which values to send or where to put returned values.</li></ul><p><strong>Example — clear an old supplier name</strong></p><p>When a buyer changes a supplier code, the previous supplier&rsquo;s name should disappear. Start by attaching one rule to the field the buyer <strong>changes</strong>. Tell the rule which field to <strong>update</strong>. You can try this first step without a data source.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/rules-trigger-example.gif>
 <img src=/images/rules-trigger-example-still.png alt="Changing Test supplier code runs Set form field and writes No supplier matched into Lookup result." style=max-width:100%;height:auto>
 </picture>

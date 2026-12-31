@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Create an anonymous link | Kianda low-code platform for business process automation</title><meta name=description content="A contractor needs the public access map for a site visit. Use Create anonymous link to put a temporary link to the SharePoint file in a Kianda field. …">
+<title>Create an anonymous link | Kianda low-code platform for business process automation</title><meta name=description content="Create anonymous link generates a link that someone can use to open a SharePoint file without signing in. The rule puts the link into a Kianda field …">
 <meta property="og:title" content="Create an anonymous link">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -734,7 +734,7 @@
 <a href=https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/>Create an anonymous link</a>
 </li></ol></nav><div class=td-content>
 <h1>Create an anonymous link</h1><header class=article-meta>
-</header><p>A contractor needs the public access map for a site visit. Use <strong>Create anonymous link</strong> to put a temporary link to the SharePoint file in a Kianda field. Creating the link and giving it to the contractor are separate steps.</p><h2 id=when-to-use>When to use</h2><p>Use this rule only for a file approved for anyone who receives the link, including someone who receives a forwarded copy. If access must be limited to a named reviewer, use authenticated sharing. If someone needs to complete a form, see <a href=/platform/rules/communications/anonymous-form-link/>Anonymous form link</a>.</p><p><img src=/images/sp-link-audience.svg alt="Illustration showing how a forwarded link can give a second person access to the same map."></p><p><em>Illustration of the audience for a valid anonymous link. Check the file and its sharing policy before generating a link.</em></p><h2 id=before-you-get-started>Before you get started</h2><p>Ask the site owner whether the <a href=/platform/connectors/sharepoint/>SharePoint connection</a> can share this file and whether the organisation and site allow <a href=https://learn.microsoft.com/en-us/microsoft-365/solutions/best-practices-anonymous-sharing>unauthenticated sharing</a>. Use an isolated test library and a fictional map.</p><p>With <strong>Administrator</strong> or <strong>Design business process</strong> access, open the process in <strong>Administration > Designer</strong>. Prepare and save these fields.</p><table>
+</header><p><strong>Create anonymous link</strong> generates a link that someone can use to open a SharePoint file without signing in. The rule puts the link into a Kianda field so a later step can deliver it. Check the file, the intended audience and the expiry before sending it.</p><p><strong>Example — share a site map</strong></p><p>A contractor needs the public access map for a site visit. Create a temporary link for that map and check which message will deliver it.</p><h2 id=when-to-use>When to use</h2><p>Use this rule only for a file approved for anyone who receives the link, including someone who receives a forwarded copy. If access must be limited to a named reviewer, use authenticated sharing. If someone needs to complete a form, see <a href=/platform/rules/communications/anonymous-form-link/>Anonymous form link</a>.</p><p><img src=/images/sp-link-audience.svg alt="Illustration showing how a forwarded link can give a second person access to the same map."></p><p><em>Illustration of the audience for a valid anonymous link. Check the file and its sharing policy before generating a link.</em></p><h2 id=before-you-get-started>Before you get started</h2><p>Ask the site owner whether the <a href=/platform/connectors/sharepoint/>SharePoint connection</a> can share this file and whether the organisation and site allow <a href=https://learn.microsoft.com/en-us/microsoft-365/solutions/best-practices-anonymous-sharing>unauthenticated sharing</a>. Use an isolated test library and a fictional map.</p><p>With <strong>Administrator</strong> or <strong>Design business process</strong> access, open the process in <strong>Administration > Designer</strong>. Prepare and save these fields.</p><table>
 <thead>
 <tr>
 <th>Form field</th><th>Purpose</th></tr></thead><tbody>

@@ -301,9 +301,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find our more about other form action rules go to &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form Action rules&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Close form</title><link>https://docs.kianda.com/platform/rules/form-actions/close-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/close-form/</guid><description>
-&lt;p>The &lt;strong>Close form&lt;/strong> rule closes the form and allows users to navigate back to home page of Kianda platform or to another resource. This rule is automatically attached to &lt;strong>Close&lt;/strong>, &lt;strong>Submit&lt;/strong> and &lt;strong>Save&lt;/strong> buttons which are added to forms by default.&lt;/p>
+&lt;p>&lt;strong>Close form&lt;/strong> ends the current view of a record and controls where the user goes next. Closing alone does not save the answers or complete the current stage. The default &lt;strong>Close&lt;/strong>, &lt;strong>Save&lt;/strong> and &lt;strong>Submit&lt;/strong> buttons include a close action. Inspect the other rules on the selected button to see what happens before the form closes.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Together with the &lt;strong>Submit&lt;/strong>, and &lt;strong>Save&lt;/strong> rules, the &lt;strong>Close form&lt;/strong> rule forms the shutdown procedures for forms and should not be deleted from &lt;strong>Submit&lt;/strong>, &lt;strong>Save&lt;/strong> or &lt;strong>Close&lt;/strong> buttons.&lt;/p>
+&lt;p>For a &lt;strong>Save and exit&lt;/strong> action, use &lt;strong>Save form&lt;/strong> followed by &lt;strong>Close form&lt;/strong>. For a completed stage, use &lt;strong>Submit form&lt;/strong>, &lt;strong>Save form&lt;/strong> and &lt;strong>Close form&lt;/strong> in that order. If users need to save and keep working, give them a separate button with &lt;strong>Save form&lt;/strong> alone.&lt;/p>
 &lt;p>You can add this rule:&lt;/p>
 &lt;ul>
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a field&lt;/li>
@@ -311,7 +311,7 @@
 &lt;li>&lt;input checked="" disabled="" type="checkbox"> to a process (the rule will run on load)&lt;/li>
 &lt;/ul>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>By default all forms come with a Close button, and therefore a &lt;strong>Close form&lt;/strong> rule however, you can set a close rule yourself, and redirect the user anywhere. To do so:&lt;/p>
+&lt;p>Check for an existing &lt;strong>Close form&lt;/strong> rule before adding another one. Open its settings to review the destination or follow these steps to add the rule.&lt;/p>
 &lt;ol>
 &lt;li>
 &lt;p>Click on an existing process by going to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in &lt;strong>edit mode&lt;/strong> so you can see the Edit/pen button, &lt;strong>Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Pen button">.&lt;/p>

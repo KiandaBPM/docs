@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -736,7 +736,7 @@
 <a href=https://docs.kianda.com/platform/rules/data/set-subform-field/>Set subform field</a>
 </li></ol></nav><div class=td-content>
 <h1>Set subform field rule</h1><div class=lead>Update a child record on approval and see which records change when the Sub-Form is linked to a table.</div><header class=article-meta>
-</header><p>An approver has checked both insurance certificates in a subcontractor&rsquo;s pre-qualification questionnaire (PQQ). Use <strong>Data</strong> > <strong>Set subform field</strong> on the approval button to change <strong>Verification status</strong> from <strong>Pending</strong> to <strong>Verified</strong> on the certificates themselves.</p><h2 id=which-records-change>Which records change?</h2><table>
+</header><p><strong>Set subform field</strong> writes a value to a field on a linked child record. Choose this rule when the child process owns the answer. Use <strong>Set form field</strong> for a value that belongs to the current record.</p><p>Check the scope first. With a table-linked Sub-Form the change applies to <strong>all linked rows</strong>. Set the child values before the parent is saved so the save includes the changes.</p><p><strong>Example — update linked certificates</strong></p><p>An approver has checked both insurance certificates in a subcontractor&rsquo;s pre-qualification questionnaire (PQQ). Use <strong>Data</strong> > <strong>Set subform field</strong> on the approval button to change <strong>Verification status</strong> from <strong>Pending</strong> to <strong>Verified</strong> on the certificates themselves.</p><h2 id=which-records-change>Which records change?</h2><table>
 <thead>
 <tr>
 <th>Where does the value belong?</th><th>Rule to use</th><th>Scope in this example</th></tr></thead><tbody>

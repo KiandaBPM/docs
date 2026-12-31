@@ -15,23 +15,26 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Excel workbook add-in | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The Kianda …">
+The Kianda add-in for Excel lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record …">
 <meta property="og:title" content="Excel workbook add-in">
-<meta property="og:description" content="Introduction Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The Kianda add-in inserts smart tags into the template. The Generate excel workbook rule fills a new workbook with values from a particular request.
-Plan the positions first. The bracketed names show where the add-in will insert tags.
-Before you get started  Install the Kianda add-in in Excel.">
+<meta property="og:description" content="Introduction The Kianda add-in for Excel lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.
+The Generate excel workbook rule uses the template to create the output workbook for a record.
+Example — put purchase lines in a workbook
+Put a supplier code in one cell and the purchase lines in a table.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/"><meta property="article:section" content="platform">
 <meta itemprop=name content="Excel workbook add-in">
-<meta itemprop=description content="Introduction Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The Kianda add-in inserts smart tags into the template. The Generate excel workbook rule fills a new workbook with values from a particular request.
-Plan the positions first. The bracketed names show where the add-in will insert tags.
-Before you get started  Install the Kianda add-in in Excel.">
-<meta itemprop=wordCount content="603">
+<meta itemprop=description content="Introduction The Kianda add-in for Excel lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.
+The Generate excel workbook rule uses the template to create the output workbook for a record.
+Example — put purchase lines in a workbook
+Put a supplier code in one cell and the purchase lines in a table.">
+<meta itemprop=wordCount content="649">
 <meta itemprop=keywords content><meta name=twitter:card content="summary">
 <meta name=twitter:title content="Excel workbook add-in">
-<meta name=twitter:description content="Introduction Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The Kianda add-in inserts smart tags into the template. The Generate excel workbook rule fills a new workbook with values from a particular request.
-Plan the positions first. The bracketed names show where the add-in will insert tags.
-Before you get started  Install the Kianda add-in in Excel.">
+<meta name=twitter:description content="Introduction The Kianda add-in for Excel lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.
+The Generate excel workbook rule uses the template to create the output workbook for a record.
+Example — put purchase lines in a workbook
+Put a supplier code in one cell and the purchase lines in a table.">
 <link rel=preload href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css as=style>
 <link href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css rel=stylesheet integrity>
 <script src=https://code.jquery.com/jquery-3.5.1.min.js integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
@@ -50,14 +53,14 @@ Before you get started  Install the Kianda add-in in Excel.">
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -739,7 +742,7 @@ Before you get started  Install the Kianda add-in in Excel.">
 <a href=https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/>Excel workbook add-in</a>
 </li></ol></nav><div class=td-content>
 <h1>Excel workbook add-in</h1><header class=article-meta>
-</header><h2 id=introduction>Introduction</h2><p>Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The <strong>Kianda add-in</strong> inserts smart tags into the template. The <a href=/platform/rules/files/generate-excel-document/>Generate excel workbook rule</a> fills a new workbook with values from a particular request.</p><p><img src=/images/excel-purchase-layout.svg alt="Worksheet plan with Supplier code in A2, a smart tag in B2, headings in row 6 and table tags starting in A7."></p><p><em>Plan the positions first. The bracketed names show where the add-in will insert tags.</em></p><h2 id=before-you-get-started>Before you get started</h2><ul>
+</header><h2 id=introduction>Introduction</h2><p>The <strong>Kianda add-in for Excel</strong> lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.</p><p>The <a href=/platform/rules/files/generate-excel-document/>Generate excel workbook rule</a> uses the template to create the output workbook for a record.</p><p><strong>Example — put purchase lines in a workbook</strong></p><p>Put a supplier code in one cell and the purchase lines in a table. Each request can use the same template, even if the number of items changes.</p><p><img src=/images/excel-purchase-layout.svg alt="Worksheet plan with Supplier code in A2, a smart tag in B2, headings in row 6 and table tags starting in A7."></p><p><em>Plan the positions first. The bracketed names show where the add-in will insert tags.</em></p><h2 id=before-you-get-started>Before you get started</h2><ul>
 <li><a href=/platform/document-generation/#installing-kianda-add-in-to-word-or-excel>Install the Kianda add-in in Excel</a>. Open a blank workbook.</li><li>Choose a process you can access. This example uses <strong>Purchase Request Approval</strong> and the <strong>Purchase request</strong> form. Use the equivalent names in your process.</li><li>Identify a single field such as <strong>Supplier code</strong> and a <a href=/platform/controls/input/table/>Table</a> such as <strong>Purchase lines</strong>. For the first test use two different items so that a missing row is easy to spot.</li></ul><p><img src=/images/excel-purchase-lines.jpg alt="Purchase lines table in Kianda with Description, Qty, Unit price, Line total and Invalid line columns."></p><p><em>The exercise follows the first four columns. Your table may also include fields such as Invalid line. Check all the columns in the finished copy before sharing it.</em></p><h3 id=using-the-kianda-add-in-for-excel>Using the Kianda Add-in for Excel</h3><ol>
 <li>On the <strong>Home</strong> tab, choose <strong>Show Kianda Taskpane</strong>. Sign in, choose the subscription that contains your process and select <strong>Continue</strong>.</li><li>Select the <strong>process link</strong> button in the pane (two arrows pointing in opposite directions). Choose <strong>Purchase Request Approval</strong> and expand <strong>Purchase request</strong>.</li><li>Type the label <strong>Supplier code</strong> in <strong>A2</strong>. Select <strong>B2</strong>, choose the <strong>Supplier code</strong> field in the pane and select <strong>Insert</strong> at the bottom. Check that the tag is in B2.</li><li>Type <strong>Description</strong>, <strong>Qty</strong>, <strong>Unit price</strong> and <strong>Line total</strong> in <strong>A6</strong> to <strong>D6</strong>. Match the order of the columns in your process.</li><li>Select <strong>A7</strong>. In the pane, choose the <strong>Purchase lines</strong> table and select <strong>Insert</strong> once. Check that the column tags appear across the row. Leave space below for the items.</li><li>To add another single value, select its empty cell, choose the field and select <strong>Insert</strong>. Adjust column widths and save the workbook as <code>PurchaseLines.xlsx</code>.</li></ol><p><img src=/images/excel-show-pane.jpg alt="Show Kianda Taskpane on the Excel Home ribbon."></p><p><em>Open the pane from Excel to choose the process and form.</em></p><p><img src=/images/excel-field-select.jpg alt="The Excel add-in shows Population table selected and the Insert button at the bottom of the pane."></p><p><em>In this smaller example the table is called Population table. Select the table itself.</em></p><p><img src=/images/excel-table-template.jpg alt="Row 7 of the example template contains City and Population smart tags in adjacent cells."></p><p><em>One row of tags is enough for the table. The individual cities appear when you generate a workbook.</em></p><h3 id=check-the-first-workbook>Check the first workbook</h3><p>Use <a href=/platform/rules/files/generate-excel-document/#how-to-get-started>Generate excel workbook</a> to upload the saved template and generate a copy. For a request with supplier code <code>SUP-002</code>, one microphone at EUR 200 and one stand at EUR 50, check B2 and the two rows starting at A7.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/excel-row-example.gif>

@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>File management rules | Kianda low-code platform for business process automation</title><meta name=description content="Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can …">
+<title>File management rules | Kianda low-code platform for business process automation</title><meta name=description content="File management rules let a process generate, convert, combine, copy or share documents. Identify the source, the destination and who needs access to …">
 <meta property="og:title" content="File management rules">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -732,7 +732,7 @@
 <a href=https://docs.kianda.com/platform/rules/files/>File management rules</a>
 </li></ol></nav><div class=td-content>
 <h1>File management rules</h1><header class=article-meta>
-</header><p>Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether <strong>anyone who receives the link</strong> may see it.</p><p><img src=/images/file-rule-selection.svg alt="A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link."></p><p><em>Choose the rule by the result you need. Only the last example creates a link for use without signing in.</em></p><h2 id=getting-started-with-file-management-rules>Getting started with File management rules</h2><p>Open a test process in <strong>Administration > Designer</strong>. You need administrator or <strong>Design business process</strong> access to edit it. Check who can read the original and who can write to the destination before working with live documents.</p><ol>
+</header><p><strong>File management rules</strong> let a process generate, convert, combine, copy or share documents. Identify the source, the destination and who needs access to the result. A File field can receive a document for the current record. A link gives the recipient a way to open a file stored elsewhere.</p><p><strong>Example — handle a supplier quote</strong></p><p>A buyer can copy an uploaded quote to another File field or use an existing file&rsquo;s path to bring a stored quote into the form. Before sharing an anonymous link, check whether <strong>anyone who receives the link</strong> may see it.</p><p><img src=/images/file-rule-selection.svg alt="A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link."></p><p><em>Choose the rule by the result you need. Only the last example creates a link for use without signing in.</em></p><h2 id=getting-started-with-file-management-rules>Getting started with File management rules</h2><p>Open a test process in <strong>Administration > Designer</strong>. You need administrator or <strong>Design business process</strong> access to edit it. Check who can read the original and who can write to the destination before working with live documents.</p><ol>
 <li>Select the field or form that should run the rule. For a first test, use a separate <a href=/platform/controls/actions/button/>Button</a> without submission or email actions.</li><li>Select <strong>Add a rule > File management</strong>. Choose an action from the table below.</li><li>Give the rule a <strong>Title</strong> that describes its purpose. Choose the fields required by that rule. Select <strong>OK</strong>, save the design and test it with a sample record.</li></ol><p><img src=/images/file-actions-menu.jpg alt="The File management menu in Designer with all seven actions, from Copy file to Create a file anonymous link."></p><p><em>Use the menu in Designer to add the rule. Use the File field’s settings to <a href=/platform/controls/input/file-upload/#choose-where-to-store-the-file>choose its storage location</a>.</em></p><h3 id=choose-the-rule>Choose the rule</h3><table>
 <thead>
 <tr>

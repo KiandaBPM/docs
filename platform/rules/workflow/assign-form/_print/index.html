@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Assign form | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-Use Assign form to choose who owns a form in a process instance. For example, a purchase request can go to Procurement or Finance for …">
+Assign form sets who is responsible for a form on a particular process instance. Choose default owners in the form design when the same …">
 <meta property="og:title" content="Assign form">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@ Use Assign form to choose who owns a form in a process instance. For example, a 
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -58,7 +58,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/rules/workflow/assign-form/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Assign form</h1><ul>
 </ul><div class=content>
-<h2 id=introduction>Introduction</h2><p>Use <strong>Assign form</strong> to choose who owns a form in a process instance. For example, a purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.</p><p>The <a href=/platform/designer/forms/owners/>form owners</a> can edit the current, unfinished form by default. To control who can open the record, check <a href=/platform/rules/workflow/process-security/>Process security</a> separately.</p><h2 id=when-to-use>When to use</h2><p>You can add this rule:</p><ul>
+<h2 id=introduction>Introduction</h2><p><strong>Assign form</strong> sets who is responsible for a form on a particular process instance. Choose default owners in the form design when the same team handles every case. Use the rule when the owner depends on information entered on this record or needs to change as work progresses.</p><p>Check which form is current and who can open the record separately. Assigning a form does not by itself make that form the active stage.</p><p><strong>Example — choose an approval team by value</strong></p><p>A purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.</p><p>The <a href=/platform/designer/forms/owners/>form owners</a> can edit the current, unfinished form by default. To control who can open the record, check <a href=/platform/rules/workflow/process-security/>Process security</a> separately.</p><h2 id=when-to-use>When to use</h2><p>You can add this rule:</p><ul>
 <li><input checked disabled type=checkbox> to a field</li><li><input checked disabled type=checkbox> to a form</li><li><input checked disabled type=checkbox> to a process (the rule will run on load)</li></ul><h2 id=how-to-get-started>How to get started</h2><p>This example uses <strong>Purchase request</strong> followed by <strong>Purchase approval</strong>. The first form has a numeric <strong>Estimated cost (EUR)</strong> field. Check that the <strong>Procurement approver</strong> and <strong>Finance approver</strong> <a href=/platform/users-groups/#groups>groups</a> exist and have the intended members.</p><ol>
 <li>
 <p>Go to <strong>Administration</strong> > <strong>Designer</strong> and open a process you can edit. On <strong>Purchase request</strong>, select the <strong>Submit</strong> button on the canvas. Look for the pen icon <img src=/images/penicon.png alt="Pen button"> on the button. If the right-hand pane shows <strong>Form submit rules</strong>, select the button itself.</p></li><li>

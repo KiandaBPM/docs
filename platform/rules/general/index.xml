@@ -1,4 +1,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – General rule concepts</title><link>https://docs.kianda.com/platform/rules/general/</link><description>Recent content in General rule concepts on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/general/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Adding Conditions</title><link>https://docs.kianda.com/platform/rules/general/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/conditions/</guid><description>
+&lt;p>A &lt;strong>condition&lt;/strong> is a test Kianda evaluates when a rule is triggered. The event determines &lt;strong>when to check&lt;/strong>. The condition determines &lt;strong>whether to act&lt;/strong>. If the rule offers an otherwise action, you can also define what happens when the test fails.&lt;/p>
+&lt;p>Choose the value to test, an operator and, where needed, a comparison value. Depending on the selector, you can use a form field or a common record value such as &lt;strong>Status&lt;/strong> or &lt;strong>Modified by&lt;/strong>. Combine tests with &lt;strong>And&lt;/strong> when all must match or &lt;strong>Or&lt;/strong> when any can match.&lt;/p>
+&lt;p>&lt;strong>Example — check a purchase threshold&lt;/strong>&lt;/p>
 &lt;p>A buyer can leave &lt;strong>Supplier&lt;/strong> blank on a small purchase. At €1,000 or more, the buyer must choose a supplier before submitting. To show a useful error message, write the condition for the case that should &lt;strong>stop&lt;/strong> submission.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/conditions-example.gif">
@@ -104,6 +107,9 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check rule order&lt;/a>, &lt;a href="https://docs.kianda.com/platform/pages/conditions/">filter a dashboard widget&lt;/a> or review &lt;a href="https://docs.kianda.com/platform/portals/data-access/">portal data access&lt;/a>.&lt;/p></description></item><item><title>Platform: Multiple rules</title><link>https://docs.kianda.com/platform/rules/general/multiple-rules/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/multiple-rules/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>Several rules can respond to the same event. When one rule supplies a value that the next rule needs, check the order in which they run. A later rule can also replace a value set by an earlier one.&lt;/p>
+&lt;p>Check the trigger and the type of rule as well as its position. Validation can stop the action before ordinary rules run. Saving and closing take place after the ordinary rules.&lt;/p>
+&lt;p>&lt;strong>Example — clear before looking up a supplier&lt;/strong>&lt;/p>
 &lt;p>A buyer looks up a supplier, then mistypes the next code. The previous supplier&amp;rsquo;s name is still on the form. To prevent that, put two rules on the code field. &lt;strong>Reset the result first&lt;/strong>, then &lt;strong>look up the new code&lt;/strong>. Only a match should replace the reset value.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rules-example.gif">
@@ -210,7 +216,10 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Add conditions&lt;/a> to control when a rule applies, &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">schedule a reminder&lt;/a> or explore other &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Expression builder</title><link>https://docs.kianda.com/platform/rules/general/expression-builder/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/expression-builder/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Use the &lt;strong>Expression builder&lt;/strong> to insert a field value into a message, calculate a result or add a link to the current record. For example, a reviewer needs to know what someone ordered. Write the sentence once and let each purchase request supply its own item.&lt;/p>
+&lt;p>An &lt;strong>expression&lt;/strong> combines values to produce a result when Kianda evaluates it. Fixed text and numbers are constants. A field reference supplies the value from the current record. Operators combine values, and functions perform calculations or format the result.&lt;/p>
+&lt;p>Use the &lt;strong>Expression builder&lt;/strong> to insert a field value into a message, calculate a result or add a link to the current record.&lt;/p>
+&lt;p>&lt;strong>Example — include a purchase description in an email&lt;/strong>&lt;/p>
+&lt;p>A reviewer needs to know what someone ordered. Write the sentence once and let each purchase request supply its own item.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/expression-label-to-value.svg" alt="The field label Item or service becomes the token [itemOrService] and displays Conference microphones in the example sentence.">&lt;/p>
 &lt;p>The &lt;strong>label&lt;/strong> is what the requester sees. The text between the brackets is the field’s unique &lt;strong>Name&lt;/strong>. The &lt;strong>value&lt;/strong> is what the requester entered. If your field has a different name, use the picker to insert your own token.&lt;/p>
 &lt;h2 id="getting-started-with-expressions--example-email-body-text">Getting started with expressions – example Email body text&lt;/h2>
@@ -350,6 +359,9 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Use the values in a &lt;a href="https://docs.kianda.com/platform/rules/communications/send-email/">Send email rule&lt;/a> or a &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number control&lt;/a>. For a &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Word document&lt;/a>, insert fields with the Kianda Word add-in.&lt;/p></description></item><item><title>Platform: Success/Error Mapping</title><link>https://docs.kianda.com/platform/rules/general/mappings/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/mappings/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>A &lt;strong>mapping&lt;/strong> pairs a value with the field that should receive it. Input mappings send values to an operation. Success or results mappings bring returned values into the form. An error mapping can capture a reported failure for diagnosis.&lt;/p>
+&lt;p>Plan for a successful operation that returns no matching data as well as an operation that fails. An error mapping alone cannot tell you that a lookup found no rows.&lt;/p>
+&lt;p>&lt;strong>Example — distinguish no match from an error&lt;/strong>&lt;/p>
 &lt;p>A buyer enters a new supplier code and the previous supplier&amp;rsquo;s name stays on the form. What went wrong? &lt;strong>Find items&lt;/strong> can finish without returning a row. In that case there is no new name to map, and the previous value can remain. Reset the result before each lookup and handle a reported error separately.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/mapping-supplier-example.gif">
@@ -357,7 +369,7 @@
 &lt;/picture>
 &lt;p>&lt;em>Illustration of three outcomes. Lookup unavailable is example text you can configure for an error.&lt;/em> &lt;a href="https://docs.kianda.com/images/mapping-supplier-example.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/mapping-supplier-example-still.png">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>A mapping pairs a value with the field that should receive it. Read the arrow on the panel before selecting the fields.&lt;/p>
+&lt;p>Read the arrow on the mapping panel before selecting the fields. Check which side supplies the value and which side receives it.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/mapping-value-direction.svg" alt="Input mapping sends a form value to the data source. Results and error mappings put returned values or a message into form fields.">&lt;/p>
 &lt;table>
 &lt;thead>

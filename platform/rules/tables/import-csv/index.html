@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Import CSV or Excel into Table | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A supplier sends three purchase lines as a CSV file or an Excel workbook. Use Import CSV for either format to load Description, Qty and …">
+Import CSV loads rows from a CSV file or the first worksheet of an Excel workbook into a Table control. Map the incoming columns to …">
 <meta property="og:title" content="Import CSV or Excel into Table">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,14 +44,14 @@ A supplier sends three purchase lines as a CSV file or an Excel workbook. Use Im
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -737,7 +737,7 @@ A supplier sends three purchase lines as a CSV file or an Excel workbook. Use Im
 <a href=https://docs.kianda.com/platform/rules/tables/import-csv/>Import CSV or Excel into Table</a>
 </li></ol></nav><div class=td-content>
 <h1>Import CSV or Excel into Table</h1><header class=article-meta>
-</header><h2 id=introduction>Introduction</h2><p>A supplier sends three purchase lines as a CSV file or an Excel workbook. Use <strong>Import CSV</strong> for either format to load <strong>Description</strong>, <strong>Qty</strong> and <strong>Unit price</strong> into a table. For an <code>.xlsx</code> file, Kianda reads the <strong>first worksheet</strong>.</p><blockquote>
+</header><h2 id=introduction>Introduction</h2><p><strong>Import CSV</strong> loads rows from a CSV file or the first worksheet of an Excel workbook into a Table control. Map the incoming columns to fields in each destination row. Decide whether existing rows should remain before running the import.</p><p><strong>Example — load purchase lines</strong></p><p>A supplier sends three purchase lines. Map the columns to <strong>Description</strong>, <strong>Qty</strong> and <strong>Unit price</strong>. For an <code>.xlsx</code> file, put the purchase lines on the <strong>first worksheet</strong>.</p><blockquote>
 <p><strong>Check Existing rows behaviour first.</strong> The default, <strong>Override</strong>, replaces the existing rows. Choose <strong>Append</strong> to keep them and add the incoming rows at the end. Repeating an append can add the same items again.</p></blockquote><p><img src=/images/purchase-import-rows.svg alt="The table starts with Pens. Override leaves Lamps, Cables and Stands. Append keeps Pens first, followed by those three items."></p><p><em>Illustrated example. Both choices use the same file. The difference is whether the existing Pens row stays.</em></p><h2 id=when-to-use>When to use</h2><p>Use a button when the buyer should choose the file and decide when to load it. You can also attach a rule to a field, a form or a process. A process rule runs on load, so use it only if the file is already available and the import should run each time the process loads.</p><p>To save the rows to a file instead, use <a href=/platform/rules/tables/export-csv/>Export CSV</a>.</p><h2 id=before-you-get-started>Before you get started</h2><p>Open an isolated test process in <strong>Administration > Designer</strong> with <strong>Administrator</strong> or <strong>Design business process</strong> access. Disable notifications and external actions. Use a disposable file and a test table. Check access to the file’s save location.</p><h3 id=prepare-a-sample-file>Prepare a sample file</h3><p>Download <a href=/downloads/table-rules/purchase-lines.xlsx>purchase-lines.xlsx</a> or <a href=/downloads/table-rules/purchase-lines.csv>purchase-lines.csv</a>. Both files contain the same three items and a header row. You can also save the following lines as a plain text file with a <code>.csv</code> extension.</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-text data-lang=text><span style=display:flex><span>Description,Qty,Unit price
 </span></span><span style=display:flex><span>Lamps,3,19.95
 </span></span><span style=display:flex><span>Cables,2,7.25

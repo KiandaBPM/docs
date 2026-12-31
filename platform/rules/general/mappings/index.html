@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Success/Error Mapping | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A buyer enters a new supplier code and the previous supplier&rsquo;s name stays on the form. What went wrong? Find items can finish …">
+A mapping pairs a value with the field that should receive it. Input mappings send values to an operation. Success or results mappings …">
 <meta property="og:title" content="Success/Error Mapping">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,14 +44,14 @@ A buyer enters a new supplier code and the previous supplier&rsquo;s name stays 
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -735,11 +735,11 @@ A buyer enters a new supplier code and the previous supplier&rsquo;s name stays 
 <a href=https://docs.kianda.com/platform/rules/general/mappings/>Success/Error Mapping</a>
 </li></ol></nav><div class=td-content>
 <h1>Success/Error Mapping</h1><header class=article-meta>
-</header><h2 id=introduction>Introduction</h2><p>A buyer enters a new supplier code and the previous supplier&rsquo;s name stays on the form. What went wrong? <strong>Find items</strong> can finish without returning a row. In that case there is no new name to map, and the previous value can remain. Reset the result before each lookup and handle a reported error separately.</p><picture>
+</header><h2 id=introduction>Introduction</h2><p>A <strong>mapping</strong> pairs a value with the field that should receive it. Input mappings send values to an operation. Success or results mappings bring returned values into the form. An error mapping can capture a reported failure for diagnosis.</p><p>Plan for a successful operation that returns no matching data as well as an operation that fails. An error mapping alone cannot tell you that a lookup found no rows.</p><p><strong>Example — distinguish no match from an error</strong></p><p>A buyer enters a new supplier code and the previous supplier&rsquo;s name stays on the form. What went wrong? <strong>Find items</strong> can finish without returning a row. In that case there is no new name to map, and the previous value can remain. Reset the result before each lookup and handle a reported error separately.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/mapping-supplier-example.gif>
 <img src=/images/mapping-supplier-example-still.png alt="A returned name replaces the reset text. No row leaves the reset text in place. A reported error can display a separate message." style=max-width:100%;height:auto>
 </picture>
-<p><em>Illustration of three outcomes. Lookup unavailable is example text you can configure for an error.</em> <a href=/images/mapping-supplier-example.gif>Replay the GIF</a> · <a href=/images/mapping-supplier-example-still.png>View the still</a></p><h2 id=when-to-use>When to use</h2><p>A mapping pairs a value with the field that should receive it. Read the arrow on the panel before selecting the fields.</p><p><img src=/images/mapping-value-direction.svg alt="Input mapping sends a form value to the data source. Results and error mappings put returned values or a message into form fields."></p><table>
+<p><em>Illustration of three outcomes. Lookup unavailable is example text you can configure for an error.</em> <a href=/images/mapping-supplier-example.gif>Replay the GIF</a> · <a href=/images/mapping-supplier-example-still.png>View the still</a></p><h2 id=when-to-use>When to use</h2><p>Read the arrow on the mapping panel before selecting the fields. Check which side supplies the value and which side receives it.</p><p><img src=/images/mapping-value-direction.svg alt="Input mapping sends a form value to the data source. Results and error mappings put returned values or a message into form fields."></p><table>
 <thead>
 <tr>
 <th>Panel</th><th>What to choose</th></tr></thead><tbody>

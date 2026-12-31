@@ -1,4 +1,12 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Rules</title><link>https://docs.kianda.com/platform/rules/</link><description>Recent content in Rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: General rule concepts</title><link>https://docs.kianda.com/platform/rules/general/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/general/</guid><description>
+&lt;p>A &lt;strong>rule&lt;/strong> describes an action Kianda should take in response to an event. Start with the item that triggers the rule, then choose the action and what it should affect. A button can trigger a rule that changes another field.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Event&lt;/strong> — The process opens, a form is submitted, a field changes or someone clicks a button.&lt;/li>
+&lt;li>&lt;strong>Condition&lt;/strong> — An optional test determines whether the action applies. Some rules also support an alternative when the test fails.&lt;/li>
+&lt;li>&lt;strong>Action&lt;/strong> — The operation to perform, such as changing a value or assigning a form.&lt;/li>
+&lt;li>&lt;strong>Mapping&lt;/strong> — Where supported, a mapping tells Kianda which values to send or where to put returned values.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>Example — clear an old supplier name&lt;/strong>&lt;/p>
 &lt;p>When a buyer changes a supplier code, the previous supplier&amp;rsquo;s name should disappear. Start by attaching one rule to the field the buyer &lt;strong>changes&lt;/strong>. Tell the rule which field to &lt;strong>update&lt;/strong>. You can try this first step without a data source.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rules-trigger-example.gif">
@@ -133,6 +141,9 @@
 &lt;li>&lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Add and group conditions&lt;/a>.&lt;/li>
 &lt;li>&lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Step through the rules in preview&lt;/a>.&lt;/li>
 &lt;/ul></description></item><item><title>Platform: Workflow rules</title><link>https://docs.kianda.com/platform/rules/workflow/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/</guid><description>
+&lt;p>&lt;strong>Workflow rules&lt;/strong> control how work moves through a process and how the form responds to the person using it. In a simple sequence the first form is current when the process starts. Submitting it normally makes the next stage active.&lt;/p>
+&lt;p>Treat navigation, ownership and record access as separate decisions. Showing a form, making it current and assigning a person to it have different effects.&lt;/p>
+&lt;p>&lt;strong>Example — route a purchase for approval&lt;/strong>&lt;/p>
 &lt;p>A purchase request needs approval. &lt;strong>Assign form&lt;/strong> decides who owns the approval. &lt;strong>Go to form&lt;/strong> can send the request back for changes. &lt;strong>Process security&lt;/strong> controls who can open the record. Choose the rule that matches the decision you need to make.&lt;/p>
 &lt;h2 id="getting-started-with-workflow-rules">Getting started with Workflow rules&lt;/h2>
 &lt;p>With &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access, open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>. Select the field or button that should start the action, then choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong>. Check &lt;a href="https://docs.kianda.com/platform/rules/#where-to-apply-rules">where to apply rules&lt;/a> when the action should happen on load or submission.&lt;/p>
@@ -187,6 +198,9 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/">Form actions&lt;/a> to complete and save a stage. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> to check how validation, assignment and saving fit together.&lt;/p></description></item><item><title>Platform: Communication rules</title><link>https://docs.kianda.com/platform/rules/communications/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/communications/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Communication rules&lt;/strong> let a process contact someone or give them a way to respond. Choose the channel according to the audience. A User alert appears in Kianda, Send email delivers a message, and Meeting request sends an invitation with a time and place.&lt;/p>
+&lt;p>If someone outside the workspace needs to enter information, an Anonymous form link can provide access to a particular form. Decide separately how to deliver the link.&lt;/p>
+&lt;p>&lt;strong>Example — coordinate a quotation&lt;/strong>&lt;/p>
 &lt;p>A buyer needs a supplier to confirm a quote, then an internal reviewer to check it. Which rule should run? Start with what each person needs to receive.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/communication-outcomes.svg" alt="Use Send email for an inbox message, Meeting request for an invitation, User alert for a Kianda notification and Anonymous form link for access to a form without signing in.">&lt;/p>
 &lt;h2 id="choose-a-rule">Choose a rule&lt;/h2>
@@ -241,6 +255,9 @@
 &lt;/ul>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Check the order of multiple rules&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/email/">configure an email connector&lt;/a>.&lt;/p></description></item><item><title>Platform: Data rules</title><link>https://docs.kianda.com/platform/rules/data/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/</guid><description>
+&lt;p>&lt;strong>Data rules&lt;/strong> move values between fields and records. Start by identifying where the information belongs. A value on the current form, a linked child record and an item in a connected data source can each require a different rule.&lt;/p>
+&lt;p>For connected data, choose the operation deliberately. &lt;strong>Create item&lt;/strong> adds a record, &lt;strong>Find items&lt;/strong> reads matches, &lt;strong>Update item&lt;/strong> changes an existing record and &lt;strong>Delete item&lt;/strong> removes one. Reading a value into the form leaves the source unchanged.&lt;/p>
+&lt;p>&lt;strong>Example — read or change supplier details&lt;/strong>&lt;/p>
 &lt;p>A buyer selects a supplier and sees its payment terms. Use &lt;strong>Find items&lt;/strong> to read the terms into the purchase request. If the buyer needs to change the supplier&amp;rsquo;s terms in the directory, that is a separate &lt;strong>Update item&lt;/strong> action.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/rule-guide-direction.svg" alt="Find items copies terms from the directory into the request. Update item can write terms from the request back to the directory.">&lt;/p>
 &lt;p>&lt;em>The arrow points to the destination of the mapped value.&lt;/em>&lt;/p>
@@ -308,6 +325,9 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for field pairs and &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> for a worked example with a missing supplier code.&lt;/p></description></item><item><title>Platform: User rules</title><link>https://docs.kianda.com/platform/rules/users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>User rules&lt;/strong> connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person&amp;rsquo;s profile. Inviting an external partner is a separate operation.&lt;/p>
+&lt;p>Decide whether the next step needs the user selection itself or a value such as a name or email address.&lt;/p>
+&lt;p>&lt;strong>Example — find a reviewer and display their name&lt;/strong>&lt;/p>
 &lt;p>A buyer knows a reviewer&amp;rsquo;s email address. The purchase request needs a &lt;strong>User picker&lt;/strong> to identify the reviewer and a &lt;strong>Text box&lt;/strong> to print their name. Use &lt;strong>Lookup user by property&lt;/strong> to find the account, then &lt;strong>Get user property&lt;/strong> to copy its display name.&lt;/p>
 &lt;table>
 &lt;thead>
@@ -358,7 +378,9 @@
 &lt;/blockquote>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a> if you have an email address. Go straight to &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a> if the reviewer is already selected.&lt;/p></description></item><item><title>Platform: File management rules</title><link>https://docs.kianda.com/platform/rules/files/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/files/</guid><description>
-&lt;p>Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether &lt;strong>anyone who receives the link&lt;/strong> may see it.&lt;/p>
+&lt;p>&lt;strong>File management rules&lt;/strong> let a process generate, convert, combine, copy or share documents. Identify the source, the destination and who needs access to the result. A File field can receive a document for the current record. A link gives the recipient a way to open a file stored elsewhere.&lt;/p>
+&lt;p>&lt;strong>Example — handle a supplier quote&lt;/strong>&lt;/p>
+&lt;p>A buyer can copy an uploaded quote to another File field or use an existing file&amp;rsquo;s path to bring a stored quote into the form. Before sharing an anonymous link, check whether &lt;strong>anyone who receives the link&lt;/strong> may see it.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/file-rule-selection.svg" alt="A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link.">&lt;/p>
 &lt;p>&lt;em>Choose the rule by the result you need. Only the last example creates a link for use without signing in.&lt;/em>&lt;/p>
 &lt;h2 id="getting-started-with-file-management-rules">Getting started with File management rules&lt;/h2>
@@ -432,6 +454,9 @@
 &lt;/ol>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/files/merge-pdf/#prepare-three-file-fields">the two-page merge exercise&lt;/a> with fictional PDFs. To let someone fill in a form, see &lt;a href="https://docs.kianda.com/platform/rules/communications/anonymous-form-link/">Anonymous form link&lt;/a>. For a SharePoint sharing link, see &lt;a href="https://docs.kianda.com/platform/rules/sharepoint/create-anonymous-link/">Create an anonymous link&lt;/a>.&lt;/p></description></item><item><title>Platform: Table rules</title><link>https://docs.kianda.com/platform/rules/tables/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/</guid><description>
+&lt;p>&lt;strong>Table rules&lt;/strong> work with rows and columns in a Table control. Choose a rule by what should change. You can add or remove a row, apply an operation to matching rows, summarise a column into one value or change the way the table is displayed.&lt;/p>
+&lt;p>Distinguish a condition that decides whether the rule runs from a row filter that decides which entries it affects. Before a bulk change, check the filter with rows that should match and rows that should stay untouched.&lt;/p>
+&lt;p>&lt;strong>Example — choose what happens to small orders&lt;/strong>&lt;/p>
 &lt;p>A purchase request has two lines with fewer than three units. Should the buyer remove those lines or send a copy to a second team for review? Both rules can use the same test, &lt;strong>Qty Less than 3&lt;/strong>. The choice of rule determines what happens to the original rows.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/rows-choose-rule.svg" alt="Add creates one row. Remove uses the position of the trigger. Clear removes matching rows. Copy writes selected fields to a destination.">&lt;/p>
 &lt;h2 id="getting-started-with-table-rules">Getting started with Table rules&lt;/h2>
@@ -554,6 +579,9 @@
 &lt;p>&lt;em>After sorting, 120.00 and 2 appear together at the top. All five rows remain.&lt;/em>&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a>, compare the two &lt;a href="https://docs.kianda.com/platform/rules/tables/remove-table-row/">Remove table row&lt;/a> buttons, then try the same quantity test in &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear&lt;/a>.&lt;/p></description></item><item><title>Platform: Date rules</title><link>https://docs.kianda.com/platform/rules/dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/</guid><description>
+&lt;p>&lt;strong>Date rules&lt;/strong> work with dates and times already available to a process. Choose by the result you need. &lt;strong>Add time to date&lt;/strong> produces a date, &lt;strong>Calculate time&lt;/strong> measures an interval, &lt;strong>Compare dates&lt;/strong> distinguishes outcomes and &lt;strong>Format date&lt;/strong> produces text for display or export.&lt;/p>
+&lt;p>Keep a Date field for later calculations, even if a document needs a formatted copy.&lt;/p>
+&lt;p>&lt;strong>Example — choose a delivery calculation&lt;/strong>&lt;/p>
 &lt;p>A supplier promises delivery at &lt;strong>15:45&lt;/strong> on Friday 15 January 2027. The buyer needs the order by &lt;strong>14:00&lt;/strong> that day. Choose a &lt;a href="https://docs.kianda.com/platform/rules/">rule&lt;/a> by what you want to put on the purchase request.&lt;/p>
 &lt;table>
 &lt;thead>
@@ -622,7 +650,9 @@
 &lt;p>To &lt;strong>block&lt;/strong> a late submission, use &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validate input&lt;/a> with a condition on the dates. Validation runs before ordinary button rules, so it cannot use a status that the same click has yet to calculate.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Start with &lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Compare dates&lt;/a> to show the status or &lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Calculate time&lt;/a> to show the difference. To plan the follow-up, &lt;a href="https://docs.kianda.com/platform/rules/dates/add-time-to-date/">calculate the date&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/dates/format-date/">format it for a message&lt;/a>.&lt;/p></description></item><item><title>Platform: Form action rules</title><link>https://docs.kianda.com/platform/rules/form-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/form-actions/</guid><description>
-&lt;p>Should the buyer be able to come back and edit this request, or is it ready for approval? &lt;strong>Save form&lt;/strong> stores progress. &lt;strong>Submit form&lt;/strong> completes the current stage. A button can do both, then close the request.&lt;/p>
+&lt;p>&lt;strong>Form action rules&lt;/strong> control what happens to a form and its record when someone takes an action. &lt;strong>Save form&lt;/strong> stores changes, &lt;strong>Submit form&lt;/strong> completes the current stage and &lt;strong>Close form&lt;/strong> leaves the form. Check which rules are attached to a button before relying on its label.&lt;/p>
+&lt;p>&lt;strong>Example — save a draft or send it for approval&lt;/strong>&lt;/p>
+&lt;p>A buyer who needs to return to a draft can save progress. When the request is ready for approval, the button can submit the form, save the change and close the request.&lt;/p>
 &lt;h2 id="getting-started-with-form-action-rules">Getting started with Form action rules&lt;/h2>
 &lt;p>Open a test design in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the button and expand &lt;strong>Rules&lt;/strong> on the right. Check the existing rules before adding any. Open a rule to see its type in the dialog heading. A rule called &lt;strong>Submit process&lt;/strong> can be a &lt;strong>Submit form&lt;/strong> rule.&lt;/p>
 &lt;p>For a missing action, choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Form actions&lt;/strong>.&lt;/p>
@@ -702,6 +732,9 @@
 &lt;ul>
 &lt;li>&lt;strong>Text analysis&lt;/strong> - gives sentiment analysis or extracts key phrases from a block of text.&lt;/li>
 &lt;/ul></description></item><item><title>Platform: SharePoint rules</title><link>https://docs.kianda.com/platform/rules/sharepoint/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/sharepoint/</guid><description>
+&lt;p>&lt;strong>SharePoint rules&lt;/strong> let a Kianda process create sites or lists, work with documents and attachments, and manage users, groups or permissions through a configured connection. Choose a rule according to the object you need to change.&lt;/p>
+&lt;p>For individual rows in an existing SharePoint list, use &lt;strong>Data&lt;/strong> rules to create, find, update or delete items. Group membership and permissions are separate. Check which resources a group can access before adding people to it.&lt;/p>
+&lt;p>&lt;strong>Example — give a project reviewer access&lt;/strong>&lt;/p>
 &lt;p>A project coordinator needs to give a reviewer access to the Atlas project&amp;rsquo;s documents. First identify the person in SharePoint, then check the group and its permissions. Make adding or removing a member a separate, deliberate action.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>
 &lt;p>Use a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connection&lt;/a> to an isolated test site. Agree a test account and a SharePoint group with the site owner. Confirm the connection can carry out the intended operation. Limit the process step to authorised operators.&lt;/p>

@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Start a process | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A buyer selects a supplier on a purchase request. How do you bring that supplier&rsquo;s payment terms into the request without creating …">
+Start a process lets a rule in one record start a new process instance or work with an existing instance. The source is the record where …">
 <meta property="og:title" content="Start a process">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@ A buyer selects a supplier on a purchase request. How do you bring that supplier
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -58,7 +58,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/rules/workflow/start-a-process/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Start a process</h1><ul>
 </ul><div class=content>
-<h2 id=introduction>Introduction</h2><p>A buyer selects a supplier on a purchase request. How do you bring that supplier&rsquo;s payment terms into the request without creating a second supplier?</p><p>Use <strong>Start a process</strong> with <strong>Lookup existing process?</strong> set to <strong>Yes</strong>. Identify the supplier record by its <strong>Process ID</strong> and use <strong>On success mapping</strong> to bring the terms back. To register a new supplier instead, <a href=#create-a-new-supplier-and-keep-its-id>start a new instance</a>.</p><picture>
+<h2 id=introduction>Introduction</h2><p><strong>Start a process</strong> lets a rule in one record start a new process instance or work with an existing instance. The <strong>source</strong> is the record where the rule runs. The <strong>target</strong> is the record you want to create or locate.</p><p>Decide first whether the target already exists. For an existing record, identify it by its Process ID. Plan separately which values should go to the target and which results should come back to the source.</p><p><strong>Example — retrieve an existing supplier</strong></p><p>A buyer selects a supplier on a purchase request. How do you bring that supplier&rsquo;s payment terms into the request without creating a second supplier?</p><p>Use <strong>Start a process</strong> with <strong>Lookup existing process?</strong> set to <strong>Yes</strong>. Identify the supplier record by its <strong>Process ID</strong> and use <strong>On success mapping</strong> to bring the terms back. To register a new supplier instead, <a href=#create-a-new-supplier-and-keep-its-id>start a new instance</a>.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/supplier-lookup.gif>
 <img src=/images/supplier-lookup-still.png alt="The request uses the supplier's Process ID to find the record. On success mapping returns 14 days to the request." style=max-width:100%;height:auto>
 </picture>

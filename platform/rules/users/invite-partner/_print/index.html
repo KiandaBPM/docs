@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Invite partner | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-Use Invite partner to invite an external organisation to a shared process. For example, a buyer can invite Birch Supplies to complete a …">
+Invite partner gives an external organisation an invitation to a shared process. Decide which process the organisation should use and who …">
 <meta property="og:title" content="Invite partner">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@ Use Invite partner to invite an external organisation to a shared process. For e
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -58,7 +58,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/rules/users/invite-partner/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Invite partner</h1><ul>
 </ul><div class=content>
-<h2 id=introduction>Introduction</h2><p>Use <strong>Invite partner</strong> to invite an external organisation to a shared process. For example, a buyer can invite Birch Supplies to complete a supplier review. Kianda can email the invitation or store the invitation link in a form field for separate delivery.</p><h2 id=when-to-use>When to use</h2><p>Choose this rule when an approved contact needs an invitation. To select a partner who already has access, use a <a href=/platform/controls/input/user-picker/>User picker</a> or <a href=/platform/rules/users/lookup-user-by-property/>Lookup user by property</a>.</p><h2 id=before-getting-started>Before getting started</h2><ol>
+<h2 id=introduction>Introduction</h2><p><strong>Invite partner</strong> gives an external organisation an invitation to a shared process. Decide which process the organisation should use and who should receive the invitation. Kianda can email the invitation or store the invitation link in a form field for separate delivery.</p><p>Check the share and its access settings before running the rule. Choosing separate delivery still creates an invitation link.</p><p><strong>Example — invite a supplier</strong></p><p>A buyer invites Birch Supplies to complete a supplier review. The supplier contact receives the invitation for the share intended for that organisation.</p><h2 id=when-to-use>When to use</h2><p>Choose this rule when an approved contact needs an invitation. To select a partner who already has access, use a <a href=/platform/controls/input/user-picker/>User picker</a> or <a href=/platform/rules/users/lookup-user-by-property/>Lookup user by property</a>.</p><h2 id=before-getting-started>Before getting started</h2><ol>
 <li>Confirm the <a href=/platform/portals/>B2B portal</a> is set up. Ask an <strong>Administrator</strong> or someone with <strong>Manage partners</strong> to check the <a href=/platform/portals/shared-process/>shared process</a> under <strong>Administration > Invite partners</strong> and review the <a href=/platform/portals/data-access/>access granted</a>.</li><li>Copy the <strong>Title</strong> of the shared process. If the design is <strong>Supplier review</strong> and the share is <strong>Supplier review - Birch</strong>, the value for <strong>Shared process name</strong> must be <strong>Supplier review - Birch</strong>.</li><li>With permission to edit the test process, open <strong>Administration > Designer</strong>. Add <a href=/platform/controls/input/textbox/>Text box</a> fields for the seven values below and a separate <a href=/platform/controls/actions/button/>Button</a> called <strong>Invite supplier</strong>. For link delivery, add an <strong>Invite link</strong> Text box and restrict who can see it.</li></ol><table>
 <thead>
 <tr>

@@ -100,6 +100,9 @@
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update a single task&lt;/a> using the verified ID.&lt;/p>
 &lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Create data item rule</title><link>https://docs.kianda.com/platform/rules/data/create-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/create-item/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Create item&lt;/strong> adds a new item in a connected data source using values you supply or map from the form. Use it when a new record is required. If the record already exists, use &lt;strong>Update item&lt;/strong> with its identifier.&lt;/p>
+&lt;p>Choose a trigger that should create an item each time it runs. Store the returned identifier if later rules need to find or change that same item.&lt;/p>
+&lt;p>&lt;strong>Example — create an inspection task&lt;/strong>&lt;/p>
 &lt;p>A buyer requests a pump inspection. Use &lt;strong>Create item&lt;/strong> to add a task to the maintenance team&amp;rsquo;s SharePoint list. Keep the ID SharePoint returns so the buyer can open that exact task later, even if another task has the same title.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Use &lt;strong>Create item&lt;/strong> to add a record to an existing &lt;a href="https://docs.kianda.com/platform/connectors/">data source&lt;/a>. It covers &lt;strong>create&lt;/strong> in the four operations create, read, update and delete (CRUD). To edit an existing task, use &lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a>. To store the supplier&amp;rsquo;s PDF or a photo, choose a &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/#store-quotes-and-site-photos">File field destination&lt;/a>.&lt;/p>
@@ -148,6 +151,8 @@
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find the task by ID&lt;/a> and read its title back into the request.&lt;/p>
 &lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Update data item rule</title><link>https://docs.kianda.com/platform/rules/data/update-item/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/update-item/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Update item&lt;/strong> writes values to an existing item in a connected data source. First identify the item, then map only the fields you intend to change. Use a stable identifier when several records can have the same display name. Choose &lt;strong>Create item&lt;/strong> if the operation should add another record.&lt;/p>
+&lt;p>&lt;strong>Example — rename one maintenance task&lt;/strong>&lt;/p>
 &lt;p>A maintenance team needs to change &lt;code>Inspect pump&lt;/code> to &lt;code>Inspect pump seal&lt;/code>. Another task has the same original title. Use &lt;strong>Update item&lt;/strong> with the first task&amp;rsquo;s ID to change just that task&amp;rsquo;s title.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/sp-guide-target.gif">
@@ -209,6 +214,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Return to the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/#work-with-a-sharepoint-list">SharePoint list exercise&lt;/a> or see &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a> to start with a fresh test task.&lt;/p>
 &lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for related actions and &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for the direction of each field pair.&lt;/p></description></item><item><title>Platform: Set subform field rule</title><link>https://docs.kianda.com/platform/rules/data/set-subform-field/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/data/set-subform-field/</guid><description>
+&lt;p>&lt;strong>Set subform field&lt;/strong> writes a value to a field on a linked child record. Choose this rule when the child process owns the answer. Use &lt;strong>Set form field&lt;/strong> for a value that belongs to the current record.&lt;/p>
+&lt;p>Check the scope first. With a table-linked Sub-Form the change applies to &lt;strong>all linked rows&lt;/strong>. Set the child values before the parent is saved so the save includes the changes.&lt;/p>
+&lt;p>&lt;strong>Example — update linked certificates&lt;/strong>&lt;/p>
 &lt;p>An approver has checked both insurance certificates in a subcontractor&amp;rsquo;s pre-qualification questionnaire (PQQ). Use &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Set subform field&lt;/strong> on the approval button to change &lt;strong>Verification status&lt;/strong> from &lt;strong>Pending&lt;/strong> to &lt;strong>Verified&lt;/strong> on the certificates themselves.&lt;/p>
 &lt;h2 id="which-records-change">Which records change?&lt;/h2>
 &lt;table>

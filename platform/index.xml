@@ -421,7 +421,10 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Word document add-in</title><link>https://docs.kianda.com/platform/document-generation/word-document-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/word-document-add-in/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Create a Word template once, then use it to produce a review copy for each purchase request. Type the fixed words &lt;strong>Purchase for&lt;/strong> in Word. Use the Kianda add-in to insert &lt;strong>Item or service&lt;/strong> after them. For a request with &lt;strong>Conference microphones&lt;/strong> in that field, the generated copy should show those words after the label.&lt;/p>
+&lt;p>The &lt;strong>Kianda add-in for Word&lt;/strong> lets you design a document template that combines fixed text and formatting with values from a process record. Use the template for the wording and layout shared by all documents. Insert smart tags wherever the answers should change from one record to the next.&lt;/p>
+&lt;p>A &lt;strong>Generate Word document&lt;/strong> rule uses that template to produce a document for a particular record.&lt;/p>
+&lt;p>&lt;strong>Example — add a purchase description to a report&lt;/strong>&lt;/p>
+&lt;p>Type &lt;strong>Purchase for&lt;/strong> in Word. Use the add-in to insert &lt;strong>Item or service&lt;/strong> after it. For a request with &lt;strong>Conference microphones&lt;/strong> in that field, the generated copy should show those words after the label.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/word-tag-and-value.svg" alt="The Word template contains the Item or service field. In the generated example, Conference microphones follows the fixed words Purchase for.">&lt;/p>
 &lt;p>A &lt;strong>smart tag&lt;/strong> links a position in the document to a Kianda field. The add-in inserts the tag. The &lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate Word document rule&lt;/a> fills it with the value from a particular request.&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>
@@ -532,7 +535,10 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/files/generate-word-document/">Generate a review document&lt;/a> or prepare a spreadsheet with the &lt;a href="https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/">Excel workbook add-in&lt;/a>.&lt;/p></description></item><item><title>Platform: Excel workbook add-in</title><link>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Create a reusable Excel template for a purchase request. Put the supplier code in one cell and the line items in a table. The &lt;strong>Kianda add-in&lt;/strong> inserts smart tags into the template. The &lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate excel workbook rule&lt;/a> fills a new workbook with values from a particular request.&lt;/p>
+&lt;p>The &lt;strong>Kianda add-in for Excel&lt;/strong> lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.&lt;/p>
+&lt;p>The &lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate excel workbook rule&lt;/a> uses the template to create the output workbook for a record.&lt;/p>
+&lt;p>&lt;strong>Example — put purchase lines in a workbook&lt;/strong>&lt;/p>
+&lt;p>Put a supplier code in one cell and the purchase lines in a table. Each request can use the same template, even if the number of items changes.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/excel-purchase-layout.svg" alt="Worksheet plan with Supplier code in A2, a smart tag in B2, headings in row 6 and table tags starting in A7.">&lt;/p>
 &lt;p>&lt;em>Plan the positions first. The bracketed names show where the add-in will insert tags.&lt;/em>&lt;/p>
 &lt;h2 id="before-you-get-started">Before you get started&lt;/h2>

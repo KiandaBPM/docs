@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Aggregate table | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use Aggregate table to add the two line totals and put …">
+Aggregate table summarises rows in a Table and places one result in a field. Sum adds the values of a numeric column. Average returns …">
 <meta property="og:title" content="Aggregate table">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,14 +44,14 @@ A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50.
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -735,7 +735,7 @@ A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50.
 <a href=https://docs.kianda.com/platform/rules/tables/aggregate-table/>Aggregate table</a>
 </li></ol></nav><div class=td-content>
 <h1>Aggregate table</h1><header class=article-meta>
-</header><h2 id=introduction>Introduction</h2><p>A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use <strong>Aggregate table</strong> to add the two line totals and put <strong>€94.30</strong> in <strong>Estimated cost (EUR)</strong> on the form.</p><p><img src=/images/aggregate-three-operations.svg alt="For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows."></p><h2 id=when-to-use>When to use</h2><table>
+</header><h2 id=introduction>Introduction</h2><p><strong>Aggregate table</strong> summarises rows in a Table and places one result in a field. <strong>Sum</strong> adds the values of a numeric column. <strong>Average</strong> returns their mean. <strong>Count</strong> counts rows. Decide whether all rows contribute or only those that meet a filter.</p><p>If the result drives a later decision, check that it updates when a row is added, edited or removed.</p><p><strong>Example — calculate a purchase total</strong></p><p>A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use <strong>Aggregate table</strong> to add the two line totals and put <strong>€94.30</strong> in <strong>Estimated cost (EUR)</strong> on the form.</p><p><img src=/images/aggregate-three-operations.svg alt="For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows."></p><h2 id=when-to-use>When to use</h2><table>
 <thead>
 <tr>
 <th>Question</th><th>Operation</th><th>What to select</th></tr></thead><tbody>

@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Link control | Kianda low-code platform for business process automation</title><meta name=description content="Use a Link to let an inspector consult the current checklist while writing up a finding. If the inspector has already entered notes, choose New tab so …">
+<title>Link control | Kianda low-code platform for business process automation</title><meta name=description content="A Link opens an address from a form. The destination can be a Kianda page, a document or an external website. Choose the target according to whether …">
 <meta property="og:title" content="Link control">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,7 +43,7 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -57,7 +57,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/controls/actions/link/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Link control</h1><ul>
 </ul><div class=content>
-<p>Use a <strong>Link</strong> to let an inspector consult the current checklist while writing up a finding. If the inspector has already entered notes, choose <strong>New tab</strong> so they can return to the open inspection.</p><h2 id=how-to-get-started>How to get started</h2><p>First, get the address of the checklist that an inspector can open. If it lives in SharePoint, use the link to the document that the intended readers can access. Check it with a test reader who has the same access as an inspector.</p><ol>
+<p>A <strong>Link</strong> opens an address from a form. The destination can be a Kianda page, a document or an external website. Choose the target according to whether the person needs to keep the current form open. Check that the intended audience can open the destination.</p><p>Use a <strong>Button</strong> when the task needs to run form rules, such as saving a record or submitting a decision.</p><p><strong>Example — consult a checklist during an inspection</strong></p><p>An inspector consulting a checklist may already have typed notes. Choose <strong>New tab</strong> so they can return to the open inspection.</p><h2 id=how-to-get-started>How to get started</h2><p>First, get the address of the checklist that an inspector can open. If it lives in SharePoint, use the link to the document that the intended readers can access. Check it with a test reader who has the same access as an inspector.</p><ol>
 <li>Open a test process you can edit in <strong>Administration</strong> > <strong>Designer</strong>. Select the inspection form and the panel above the notes.</li><li>Choose <strong>Controls</strong> > <strong>Actions</strong> > <strong>Link</strong>.</li><li>Set <strong>Title</strong> to <code>Open inspection checklist</code>. Check <strong>Name (Unique)</strong>, for example <code>openInspectionChecklist</code>. Set <strong>Help text</strong> to <code>Opens the checklist in a new tab.</code></li><li>Select <strong>New tab</strong> under <strong>Link target</strong>. In <strong>Default URL</strong>, enter the full address, including <code>https://</code>. Replace the example address below with your own test URL.</li><li>Select <strong>OK</strong> and save the design.</li></ol><p><img src=/images/action-guide-link.jpg alt="New Link field titled Open inspection checklist, with New tab selected and a sample address in Default URL."></p><p><em>Use a descriptive title. The inspector should know where the link leads before opening it.</em></p><h3 id=choose-where-the-checklist-opens>Choose where the checklist opens</h3><table>
 <thead>
 <tr>

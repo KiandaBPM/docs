@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Create a list | Kianda low-code platform for business process automation</title><meta name=description content="Set up an Atlas inspections list when a new project is approved. Capture its SharePoint ID and relative URL so the coordinator can verify the result …">
+<title>Create a list | Kianda low-code platform for business process automation</title><meta name=description content="Create a list creates a SharePoint list on a site. Choose it when a process needs a new collection of items. Creating the collection and populating it …">
 <meta property="og:title" content="Create a list">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -734,7 +734,7 @@
 <a href=https://docs.kianda.com/platform/rules/sharepoint/create-a-list/>Create a list</a>
 </li></ol></nav><div class=td-content>
 <h1>Create a list</h1><header class=article-meta>
-</header><p>Set up an <strong>Atlas inspections</strong> list when a new project is approved. Capture its SharePoint ID and relative URL so the coordinator can verify the result before anyone adds inspection records.</p><h2 id=when-to-use>When to use</h2><p>Use <strong>Create a list</strong> once for a new collection. If the <strong>Atlas inspections</strong> list already exists and the coordinator wants to add a pump inspection, use <a href=/platform/rules/data/create-item/>Create item</a>.</p><h2 id=before-you-get-started>Before you get started</h2><p>Ask the site owner to confirm that the <a href=/platform/connectors/sharepoint/>SharePoint connection</a> can create lists on the test site. Agree an unused list address and confirm its format against a working example for that connection.</p><p>With <strong>Administrator</strong> or <strong>Design business process</strong> access, open the test process in <strong>Administration > Designer</strong>. Save three <a href=/platform/controls/input/textbox/>Text box</a> fields for the inputs and separate fields for <strong>Created list ID</strong> and <strong>Created list address</strong>.</p><h2 id=how-to-use>How to use</h2><ol>
+</header><p><strong>Create a list</strong> creates a SharePoint list on a site. Choose it when a process needs a new collection of items. Creating the collection and populating it are separate operations. Decide how the process will identify the new list before later actions use it.</p><p><strong>Example — prepare an inspection register</strong></p><p>Set up an <strong>Atlas inspections</strong> list when a new project is approved. Capture its SharePoint ID and relative URL so the coordinator can verify the result before anyone adds inspection records.</p><h2 id=when-to-use>When to use</h2><p>Use <strong>Create a list</strong> once for a new collection. If the <strong>Atlas inspections</strong> list already exists and the coordinator wants to add a pump inspection, use <a href=/platform/rules/data/create-item/>Create item</a>.</p><h2 id=before-you-get-started>Before you get started</h2><p>Ask the site owner to confirm that the <a href=/platform/connectors/sharepoint/>SharePoint connection</a> can create lists on the test site. Agree an unused list address and confirm its format against a working example for that connection.</p><p>With <strong>Administrator</strong> or <strong>Design business process</strong> access, open the test process in <strong>Administration > Designer</strong>. Save three <a href=/platform/controls/input/textbox/>Text box</a> fields for the inputs and separate fields for <strong>Created list ID</strong> and <strong>Created list address</strong>.</p><h2 id=how-to-use>How to use</h2><ol>
 <li>
 <p>Select the button for creating the approved project list. Choose <strong>Add a rule > SharePoint > Create a list</strong>. Set <strong>Title</strong> to <strong>Create Atlas inspections</strong>.</p></li><li>
 <p>Select the SharePoint data source for the test site. Under <strong>List template</strong>, choose <strong>Custom List</strong> if it is available. The selector offers templates such as <strong>Custom List</strong> and <strong>Document Library</strong>. If you need the same columns as another list, compare them before adding records.</p></li><li>

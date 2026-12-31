@@ -1,5 +1,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Table rules</title><link>https://docs.kianda.com/platform/rules/tables/</link><description>Recent content in Table rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/tables/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Loop table</title><link>https://docs.kianda.com/platform/rules/tables/loop-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/loop-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Loop table&lt;/strong> runs a selected rule for each row in a table. Use it when the same calculation or check should run independently on each row. For one summary value across rows, consider &lt;strong>Aggregate table&lt;/strong>.&lt;/p>
+&lt;p>Check the full chain of rule triggers before running a loop. A calculation that triggers the same loop again can run indefinitely.&lt;/p>
+&lt;p>&lt;strong>Example — recalculate each line&lt;/strong>&lt;/p>
 &lt;p>A buyer wants to check every line of a purchase with one click. Use &lt;strong>Loop table&lt;/strong> to run the existing &lt;strong>Calculate line from quantity&lt;/strong> rule on each row. Each calculation reads that row’s quantity and unit price and writes its own line total.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/lines-loop-sequence.svg" alt="One Recalculate lines button runs the selected calculation once for each row. Lamps gives 59.85, Cables gives 14.50 and Stands gives 30.00.">&lt;/p>
 &lt;p>&lt;em>Illustrated example. The button starts one loop. Three purchase lines give three separate calculations.&lt;/em>&lt;/p>
@@ -121,6 +124,8 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/">Lookup value from table&lt;/a> to read a single matching line or compare &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Add table row</title><link>https://docs.kianda.com/platform/rules/tables/add-table-row/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/add-table-row/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Add table row&lt;/strong> inserts one row into an existing Table control. Map each starting value to a column in that row. You can supply fixed values or take them from fields on the form. Check the trigger, since running the rule again adds another row.&lt;/p>
+&lt;p>&lt;strong>Example — prefill a purchase line&lt;/strong>&lt;/p>
 &lt;p>Give a buyer an &lt;strong>Add cables&lt;/strong> button that creates one purchase line with &lt;strong>Cables&lt;/strong>, &lt;strong>2&lt;/strong> and &lt;strong>7.25&lt;/strong> already filled in. Use &lt;strong>Add table row&lt;/strong> once and map all three values to the same new row.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Use the table&amp;rsquo;s built-in &lt;strong>Add row&lt;/strong> button when the buyer will enter the values. Use a rule when you want to supply a starting value, read another field or add a line only when a condition is met. To create a row for each matching line in another table, use &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a>.&lt;/p>
@@ -246,7 +251,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Compare &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a> for filtered deletion, &lt;a href="https://docs.kianda.com/platform/rules/tables/add-table-row/">Add table row&lt;/a> for new lines or &lt;a href="https://docs.kianda.com/platform/rules/tables/">all Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Import CSV or Excel into Table</title><link>https://docs.kianda.com/platform/rules/tables/import-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/import-csv/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>A supplier sends three purchase lines as a CSV file or an Excel workbook. Use &lt;strong>Import CSV&lt;/strong> for either format to load &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong> into a table. For an &lt;code>.xlsx&lt;/code> file, Kianda reads the &lt;strong>first worksheet&lt;/strong>.&lt;/p>
+&lt;p>&lt;strong>Import CSV&lt;/strong> loads rows from a CSV file or the first worksheet of an Excel workbook into a Table control. Map the incoming columns to fields in each destination row. Decide whether existing rows should remain before running the import.&lt;/p>
+&lt;p>&lt;strong>Example — load purchase lines&lt;/strong>&lt;/p>
+&lt;p>A supplier sends three purchase lines. Map the columns to &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong>. For an &lt;code>.xlsx&lt;/code> file, put the purchase lines on the &lt;strong>first worksheet&lt;/strong>.&lt;/p>
 &lt;blockquote>
 &lt;p>&lt;strong>Check Existing rows behaviour first.&lt;/strong> The default, &lt;strong>Override&lt;/strong>, replaces the existing rows. Choose &lt;strong>Append&lt;/strong> to keep them and add the incoming rows at the end. Repeating an append can add the same items again.&lt;/p>
 &lt;/blockquote>
@@ -378,6 +385,8 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/tables/export-csv/">Export the three columns&lt;/a> and compare the file with the original, or explore the other &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Export table as CSV</title><link>https://docs.kianda.com/platform/rules/tables/export-csv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/export-csv/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Export CSV&lt;/strong> writes selected table columns to a text file in a &lt;strong>File&lt;/strong> field. Each exported row becomes a record in the file. The separator divides the values, and an optional header identifies the columns. Choose the columns and separator to suit the person or system that will read the file.&lt;/p>
+&lt;p>&lt;strong>Example — export only the requested columns&lt;/strong>&lt;/p>
 &lt;p>A buyer needs the item, quantity and unit price for each purchase line. The table also contains a calculated total and an internal check. Use &lt;strong>Export CSV&lt;/strong> to put just the three requested columns in a file on the form.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;table>
@@ -497,6 +506,8 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/import-csv/">Import CSV&lt;/a> on an empty test table or compare the other &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Copy table rows</title><link>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/copy-table-rows/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Copy table rows&lt;/strong> creates rows in a destination table from selected rows of a source table. Choose the rows with a filter and the values with column mappings. The original rows stay in place. Check the destination before repeating a copy to avoid unwanted duplicates.&lt;/p>
+&lt;p>&lt;strong>Example — send selected lines for review&lt;/strong>&lt;/p>
 &lt;p>A buyer wants a second team to review lines with fewer than three units. Use &lt;strong>Copy table rows&lt;/strong> to send &lt;strong>Description&lt;/strong> and &lt;strong>Qty&lt;/strong> to &lt;strong>Review lines&lt;/strong>. Keep all three original rows and their unit prices in &lt;strong>Purchase lines&lt;/strong>.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/rows-copy-example.gif">
@@ -592,8 +603,10 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Compare &lt;a href="https://docs.kianda.com/platform/rules/tables/clear-table-rows/">Clear table rows&lt;/a> to see what the same filter removes, or explore &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Clear table rows</title><link>https://docs.kianda.com/platform/rules/tables/clear-table-rows/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/clear-table-rows/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Use &lt;strong>Clear table rows&lt;/strong> to remove every row that passes a test. In a purchase request, a buyer wants to keep orders of three units or more. Set &lt;strong>Criteria to delete rows&lt;/strong> to &lt;strong>Qty Less than 3&lt;/strong>. Cables and Stands are removed. Lamps stays because its quantity is exactly three.&lt;/p>
-&lt;p>&lt;strong>Leaving the row criteria empty clears the whole table when the rule runs.&lt;/strong> Check the criteria before you try the button.&lt;/p>
+&lt;p>&lt;strong>Clear table rows&lt;/strong> removes the rows that match the criteria you set on a table. Use it for a selection of rows defined by their values. If the user needs to remove the particular row they are working on, consider &lt;strong>Remove table row&lt;/strong>. &lt;strong>Leaving the criteria empty clears the entire table.&lt;/strong>&lt;/p>
+&lt;p>&lt;strong>Example — remove small orders&lt;/strong>&lt;/p>
+&lt;p>A buyer wants to keep orders of three units or more. Set &lt;strong>Criteria to delete rows&lt;/strong> to &lt;strong>Qty Less than 3&lt;/strong>. Cables and Stands are removed. Lamps stays because its quantity is exactly three.&lt;/p>
+&lt;p>&lt;strong>Check the criteria before you try the button.&lt;/strong> Use a test table with rows that should stay and rows that should be removed.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;table>
 &lt;thead>
@@ -680,7 +693,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/copy-table-rows/">Copy table rows&lt;/a> with the same filter or return to &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Lookup value from table</title><link>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>A buyer looks up &lt;strong>Cables&lt;/strong> and sees a unit price of &lt;strong>€7.25&lt;/strong>. The next search is for &lt;strong>Chairs&lt;/strong>, which the order does not contain. &lt;strong>Lookup value from table&lt;/strong> leaves the previous result in place when no row matches. Clear the result before each lookup so the buyer can tell the difference.&lt;/p>
+&lt;p>&lt;strong>Lookup value from table&lt;/strong> searches a table on the form and returns values from the first row that matches the lookup conditions. Choose a key that identifies the intended row. If no row matches, the previous result can remain in the destination field. Clear it first when a blank should indicate no match.&lt;/p>
+&lt;p>&lt;strong>Example — check a unit price&lt;/strong>&lt;/p>
+&lt;p>A buyer looks up &lt;strong>Cables&lt;/strong> and sees a unit price of &lt;strong>€7.25&lt;/strong>. The next search is for &lt;strong>Chairs&lt;/strong>, which the order does not contain. Resetting the price before each lookup prevents the buyer seeing the Cables price for Chairs.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/lines-lookup-order.svg" alt="Clear the result first. A search for Cables then writes 7.25. A search for Chairs finds no match and leaves the cleared result blank.">&lt;/p>
 &lt;p>&lt;em>Illustrated rule order. The first rule clears the price. The second writes a value only when it finds a matching row.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
@@ -784,6 +799,8 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/tables/update-table-values/">Update table values&lt;/a> to change matching rows or compare &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Update table values</title><link>https://docs.kianda.com/platform/rules/tables/update-table-values/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/update-table-values/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Update table values&lt;/strong> changes fields on existing rows. Choose which rows qualify and which columns receive a new value. The change can affect several rows at once and can trigger other rules. Check dependent calculations before adding any further loop.&lt;/p>
+&lt;p>&lt;strong>Example — apply a minimum quantity&lt;/strong>&lt;/p>
 &lt;p>A supplier now sells each item in quantities of at least three. Use &lt;strong>Update table values&lt;/strong> to raise &lt;strong>Qty&lt;/strong> to &lt;strong>3&lt;/strong> on the Cables and Stands lines. Lamps already has three units, so its quantity stays the same.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/lines-update-example.gif">
@@ -893,7 +910,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/tables/loop-table/">Loop table&lt;/a> to run an action on demand for every line, or &lt;a href="https://docs.kianda.com/platform/rules/tables/sort-table/">Sort table&lt;/a> to change the order of the rows.&lt;/p></description></item><item><title>Platform: Sort table</title><link>https://docs.kianda.com/platform/rules/tables/sort-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/sort-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>A buyer wants the most expensive &lt;strong>unit&lt;/strong> at the top of a purchase request. Use &lt;strong>Sort table&lt;/strong> with &lt;strong>Unit price&lt;/strong> set to &lt;strong>Desc&lt;/strong>. Stands moves from the last row to the first, along with its quantity of one and its €30.00 price.&lt;/p>
+&lt;p>&lt;strong>Sort table&lt;/strong> orders the rows by the values in a column you select. Choose &lt;strong>Asc&lt;/strong> for ascending order or &lt;strong>Desc&lt;/strong> for descending order. With a numeric column, ascending puts the smallest value first. All the other values on each row move with it.&lt;/p>
+&lt;p>&lt;strong>Example — show the highest unit price first&lt;/strong>&lt;/p>
+&lt;p>A buyer wants the highest price per unit first. Sort &lt;strong>Unit price&lt;/strong> in descending order. The &lt;strong>Stands&lt;/strong> row moves from last to first with its quantity of one and its €30.00 price.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/lines-sort-example.gif">
 &lt;img src="https://docs.kianda.com/images/lines-sort-example-still.png" alt="The starting order is Lamps, Cables, Stands. Sorting by descending unit price moves Stands first, then Lamps and Cables. The quantities stay with the items and the amount stays at €104.35." style="max-width:100%;height:auto">
@@ -998,6 +1017,9 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Try &lt;a href="https://docs.kianda.com/platform/rules/tables/hide-show-column/">Hide / Show column&lt;/a> for a shorter view. If another rule uses the &lt;a href="https://docs.kianda.com/platform/rules/tables/lookup-value-from-table/">first matching row&lt;/a>, test that lookup after sorting.&lt;/p></description></item><item><title>Platform: Aggregate table</title><link>https://docs.kianda.com/platform/rules/tables/aggregate-table/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/aggregate-table/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Aggregate table&lt;/strong> summarises rows in a Table and places one result in a field. &lt;strong>Sum&lt;/strong> adds the values of a numeric column. &lt;strong>Average&lt;/strong> returns their mean. &lt;strong>Count&lt;/strong> counts rows. Decide whether all rows contribute or only those that meet a filter.&lt;/p>
+&lt;p>If the result drives a later decision, check that it updates when a row is added, edited or removed.&lt;/p>
+&lt;p>&lt;strong>Example — calculate a purchase total&lt;/strong>&lt;/p>
 &lt;p>A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use &lt;strong>Aggregate table&lt;/strong> to add the two line totals and put &lt;strong>€94.30&lt;/strong> in &lt;strong>Estimated cost (EUR)&lt;/strong> on the form.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/aggregate-three-operations.svg" alt="For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows.">&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
@@ -1134,6 +1156,8 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Explore &lt;a href="https://docs.kianda.com/platform/rules/tables/">Table rules&lt;/a> or return to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Hide or Show table column</title><link>https://docs.kianda.com/platform/rules/tables/hide-show-column/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/tables/hide-show-column/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Hide / Show column&lt;/strong> changes the visibility of one or more columns across a table. Use it when the user needs a simpler view of the same rows. The values remain in the table. Use the appropriate access settings for confidential information.&lt;/p>
+&lt;p>&lt;strong>Example — simplify the view on a phone&lt;/strong>&lt;/p>
 &lt;p>A buyer checking quantities on a small screen wants to put prices out of the way. Use &lt;strong>Hide / Show column&lt;/strong> to hide &lt;strong>Unit price&lt;/strong> and &lt;strong>Line total&lt;/strong> together. A second button can bring both back so the buyer can check the amounts.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/lines-column-example.gif">

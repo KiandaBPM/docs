@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Multiple rules | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A buyer looks up a supplier, then mistypes the next code. The previous supplier&rsquo;s name is still on the form. To prevent that, put …">
+Several rules can respond to the same event. When one rule supplies a value that the next rule needs, check the order in which they run. …">
 <meta property="og:title" content="Multiple rules">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@ A buyer looks up a supplier, then mistypes the next code. The previous supplier&
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -58,7 +58,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/rules/general/multiple-rules/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Multiple rules</h1><ul>
 </ul><div class=content>
-<h2 id=introduction>Introduction</h2><p>A buyer looks up a supplier, then mistypes the next code. The previous supplier&rsquo;s name is still on the form. To prevent that, put two rules on the code field. <strong>Reset the result first</strong>, then <strong>look up the new code</strong>. Only a match should replace the reset value.</p><picture>
+<h2 id=introduction>Introduction</h2><p>Several rules can respond to the same event. When one rule supplies a value that the next rule needs, check the order in which they run. A later rule can also replace a value set by an earlier one.</p><p>Check the trigger and the type of rule as well as its position. Validation can stop the action before ordinary rules run. Saving and closing take place after the ordinary rules.</p><p><strong>Example — clear before looking up a supplier</strong></p><p>A buyer looks up a supplier, then mistypes the next code. The previous supplier&rsquo;s name is still on the form. To prevent that, put two rules on the code field. <strong>Reset the result first</strong>, then <strong>look up the new code</strong>. Only a match should replace the reset value.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/rules-example.gif>
 <img src=/images/rules-example-still.png alt="The same form shows Alder Office Demo for SUP-001, No supplier matched for SUP-MISSING, then Birch AV Demo for SUP-002." style=max-width:100%;height:auto>
 </picture>

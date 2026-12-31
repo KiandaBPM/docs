@@ -1,5 +1,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Workflow rules</title><link>https://docs.kianda.com/platform/rules/workflow/</link><description>Recent content in Workflow rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/workflow/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Show, hide or disable</title><link>https://docs.kianda.com/platform/rules/workflow/hide-or-disable/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/hide-or-disable/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>Use &lt;strong>Hide or disable&lt;/strong> to change how a control, panel or form appears during a task. Hide information that is irrelevant to the current choice. Disable an input when the answer should remain visible but the person should not change it. Record security determines who can open the record.&lt;/p>
+&lt;p>Plan both outcomes. If a change reveals a panel, decide what should happen when the person clears or replaces the triggering value.&lt;/p>
+&lt;p>&lt;strong>Example — show a panel after a selection&lt;/strong>&lt;/p>
 &lt;p>Keep a purchase request short by showing &lt;strong>Supplier details&lt;/strong> only after someone selects a &lt;strong>Supplier&lt;/strong>. Clear the selection and the details disappear again. The &lt;strong>Supplier&lt;/strong> list stays visible throughout.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/supplier-panel.gif">
@@ -7,7 +10,6 @@
 &lt;/picture>
 &lt;p>&lt;em>Purchase request preview. A separate lookup supplies the code and payment terms.&lt;/em> &lt;a href="https://docs.kianda.com/images/supplier-panel.gif">Replay the GIF&lt;/a> · &lt;a href="https://docs.kianda.com/images/supplier-panel-still.jpg">View the still&lt;/a>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Use &lt;strong>Hide or disable&lt;/strong> to change what someone can see or edit. You can apply an action to a field, a panel or a form.&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
@@ -99,6 +101,8 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/workflow/make-required/">Make Supplier required for requests of €1,000 or more&lt;/a> or explore other &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Make required</title><link>https://docs.kianda.com/platform/rules/workflow/make-required/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/make-required/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>Select &lt;strong>Required&lt;/strong> in the field properties when everyone must answer a question. Use the &lt;strong>Make required&lt;/strong> rule when the answer becomes mandatory only under certain conditions. Decide how to make the field optional again when the condition stops applying.&lt;/p>
+&lt;p>&lt;strong>Example — require a supplier above a threshold&lt;/strong>&lt;/p>
 &lt;p>A purchase request needs a &lt;strong>Supplier&lt;/strong> when the &lt;strong>Estimated cost (EUR)&lt;/strong> reaches €1,000. If the requester reduces the cost, &lt;strong>Supplier&lt;/strong> becomes optional again. Use &lt;strong>Make required&lt;/strong> to set both outcomes in one rule.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/supplier-required.gif">
@@ -276,7 +280,10 @@
 &lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Assign form</title><link>https://docs.kianda.com/platform/rules/workflow/assign-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/assign-form/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Use &lt;strong>Assign form&lt;/strong> to choose who owns a form in a process instance. For example, a purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.&lt;/p>
+&lt;p>&lt;strong>Assign form&lt;/strong> sets who is responsible for a form on a particular process instance. Choose default owners in the form design when the same team handles every case. Use the rule when the owner depends on information entered on this record or needs to change as work progresses.&lt;/p>
+&lt;p>Check which form is current and who can open the record separately. Assigning a form does not by itself make that form the active stage.&lt;/p>
+&lt;p>&lt;strong>Example — choose an approval team by value&lt;/strong>&lt;/p>
+&lt;p>A purchase request can go to Procurement or Finance for approval depending on its value. Both groups use the same approval form.&lt;/p>
 &lt;p>The &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">form owners&lt;/a> can edit the current, unfinished form by default. To control who can open the record, check &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">Process security&lt;/a> separately.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can add this rule:&lt;/p>
@@ -465,6 +472,9 @@
 &lt;p>To find out more about other workflow rules go to &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow&lt;/a>.&lt;/p>
 &lt;p>To find out more about other rules go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Start a process</title><link>https://docs.kianda.com/platform/rules/workflow/start-a-process/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/start-a-process/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Start a process&lt;/strong> lets a rule in one record start a new process instance or work with an existing instance. The &lt;strong>source&lt;/strong> is the record where the rule runs. The &lt;strong>target&lt;/strong> is the record you want to create or locate.&lt;/p>
+&lt;p>Decide first whether the target already exists. For an existing record, identify it by its Process ID. Plan separately which values should go to the target and which results should come back to the source.&lt;/p>
+&lt;p>&lt;strong>Example — retrieve an existing supplier&lt;/strong>&lt;/p>
 &lt;p>A buyer selects a supplier on a purchase request. How do you bring that supplier&amp;rsquo;s payment terms into the request without creating a second supplier?&lt;/p>
 &lt;p>Use &lt;strong>Start a process&lt;/strong> with &lt;strong>Lookup existing process?&lt;/strong> set to &lt;strong>Yes&lt;/strong>. Identify the supplier record by its &lt;strong>Process ID&lt;/strong> and use &lt;strong>On success mapping&lt;/strong> to bring the terms back. To register a new supplier instead, &lt;a href="#create-a-new-supplier-and-keep-its-id">start a new instance&lt;/a>.&lt;/p>
 &lt;picture>
@@ -617,6 +627,8 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/workflow/hide-or-disable/">Show the supplier panel only when a supplier is selected&lt;/a> or explore other &lt;a href="https://docs.kianda.com/platform/rules/workflow/">Workflow rules&lt;/a>.&lt;/p></description></item><item><title>Platform: Schedule a rule</title><link>https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Schedule a rule&lt;/strong> arranges for a selected rule to run later, once or repeatedly. Choose the event that creates the scheduled task, the target rule that will run and when the schedule should end. If the action should happen during the same click, a sequence of ordinary rules may be enough.&lt;/p>
+&lt;p>&lt;strong>Example — send reminders every other Monday&lt;/strong>&lt;/p>
 &lt;p>A buyer wants to remind a reviewer every other Monday at 10:00 and stop after two reminders. Use &lt;strong>Schedule a rule&lt;/strong> on &lt;strong>Submit&lt;/strong> to set up the task. Select the reminder email as its target so the task runs just that rule.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/schedule-example.gif">

@@ -135,7 +135,10 @@
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Use &lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/#read-a-selected-reviewers-name">Get user property&lt;/a> to copy the selected reviewer&amp;rsquo;s name. Configure &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> separately if the reviewer needs to take action.&lt;/p></description></item><item><title>Platform: Invite partner</title><link>https://docs.kianda.com/platform/rules/users/invite-partner/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/invite-partner/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Use &lt;strong>Invite partner&lt;/strong> to invite an external organisation to a shared process. For example, a buyer can invite Birch Supplies to complete a supplier review. Kianda can email the invitation or store the invitation link in a form field for separate delivery.&lt;/p>
+&lt;p>&lt;strong>Invite partner&lt;/strong> gives an external organisation an invitation to a shared process. Decide which process the organisation should use and who should receive the invitation. Kianda can email the invitation or store the invitation link in a form field for separate delivery.&lt;/p>
+&lt;p>Check the share and its access settings before running the rule. Choosing separate delivery still creates an invitation link.&lt;/p>
+&lt;p>&lt;strong>Example — invite a supplier&lt;/strong>&lt;/p>
+&lt;p>A buyer invites Birch Supplies to complete a supplier review. The supplier contact receives the invitation for the share intended for that organisation.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Choose this rule when an approved contact needs an invitation. To select a partner who already has access, use a &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/users/lookup-user-by-property/">Lookup user by property&lt;/a>.&lt;/p>
 &lt;h2 id="before-getting-started">Before getting started&lt;/h2>

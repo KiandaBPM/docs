@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Add a user to a group | Kianda low-code platform for business process automation</title><meta name=description content="When to use
-Use Add a user to a group after a coordinator approves a reviewer for a project. The rule adds a SharePoint account to an existing …">
+Add a user to a group adds a SharePoint account to an existing SharePoint group. Choose it when the person should receive the access …">
 <meta property="og:title" content="Add a user to a group">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@ Use Add a user to a group after a coordinator approves a reviewer for a project.
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
@@ -58,7 +58,7 @@ This is the multi-page printable view of this section.
 <a href=/platform/rules/sharepoint/add-a-user-to-a-group/>Return to the regular view of this page</a>.
 </p></div><h1 class=title>Add a user to a group</h1><ul>
 </ul><div class=content>
-<h2 id=when-to-use>When to use</h2><p>Use <strong>Add a user to a group</strong> after a coordinator approves a reviewer for a project. The rule adds a SharePoint account to an existing SharePoint group. Check what access that group already gives its members before you proceed.</p><h2 id=before-you-get-started>Before you get started</h2><ul>
+<h2 id=when-to-use>When to use</h2><p><strong>Add a user to a group</strong> adds a SharePoint account to an existing SharePoint group. Choose it when the person should receive the access already associated with that group. Confirm the account, group and intended site before changing membership.</p><p><strong>Example — add a project reviewer</strong></p><p>After a coordinator approves a reviewer for a project, add the reviewer to the agreed project group. Check what that group can access first.</p><h2 id=before-you-get-started>Before you get started</h2><ul>
 <li>Use an isolated <a href=/platform/connectors/sharepoint/>SharePoint connection</a> with permission to manage the group. Have the site owner confirm the <strong>Atlas reviewers</strong> group and a test reviewer who is not a member. If required, <a href=/platform/rules/sharepoint/create-a-group/>create the group</a> separately.</li><li>For this workflow, the reviewer needs a Kianda account and a matching SharePoint account. Use the <strong>reviewer&rsquo;s Kianda username or email address</strong> to look up their account in SharePoint. The operator running the rule may be a different person.</li><li>In this example, set <a href=/platform/rules/sharepoint/find-a-user/>Find a user</a> to <strong>Email</strong> and supply the reviewer&rsquo;s Kianda email address. Check the returned <strong>SharePoint username</strong> and <strong>SharePoint user ID</strong> on the same site as the group. Clear both outputs and any previous approval if the reviewer changes.</li><li>In <strong>Administration > Designer</strong>, restrict the approval step to authorised operators. Supply <strong>Group title</strong> from the approved project settings. Keep the title and returned ID read-only. Add <strong>Decision</strong>, <strong>Membership result</strong>, <strong>Membership message</strong> and a dedicated <a href=/platform/controls/actions/button/>Add reviewer button</a>.</li></ul><h2 id=how-to-use>How to use</h2><ol>
 <li>Select <strong>Add reviewer</strong>, then <strong>Add a rule > SharePoint > Add a user to a group</strong>.</li><li>Set <strong>Title</strong> to <code>Add project reviewer</code> and choose the connection used for the lookup.</li><li>Select the two form fields shown below. For example, if a lookup for <code>reviewer@example.org</code> returns the SharePoint username <code>atlas-reviewer</code> and user ID <code>17</code>, pass the field containing <code>17</code> to <strong>Username or User Id field</strong>. Use the ID returned for your own test reviewer.</li></ol><table>
 <thead>

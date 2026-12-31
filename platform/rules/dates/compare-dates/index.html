@@ -17,7 +17,7 @@
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
 <title>Compare dates | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A delivery is late only if the supplier promises it after the deadline. Use Compare dates to write Late or On time into a field. For a …">
+Compare dates tests one date or time against another and lets you store a result for each outcome. Define what should happen when the two …">
 <meta property="og:title" content="Compare dates">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -44,14 +44,14 @@ A delivery is late only if the supplier promises it after the deadline. Use Comp
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -735,7 +735,7 @@ A delivery is late only if the supplier promises it after the deadline. Use Comp
 <a href=https://docs.kianda.com/platform/rules/dates/compare-dates/>Compare dates</a>
 </li></ol></nav><div class=td-content>
 <h1>Compare dates</h1><header class=article-meta>
-</header><h2 id=introduction>Introduction</h2><p>A delivery is late only if the supplier promises it <strong>after</strong> the deadline. Use <strong>Compare dates</strong> to write <strong>Late</strong> or <strong>On time</strong> into a field. For a 14:00 deadline, a promise of 14:00 is on time. A promise of 14:01 is late.</p><picture>
+</header><h2 id=introduction>Introduction</h2><p><strong>Compare dates</strong> tests one date or time against another and lets you store a result for each outcome. Define what should happen when the two values are equal. Include times if two events on the same day can lead to different decisions.</p><p><strong>Example — decide whether a delivery is late</strong></p><p>A buyer considers delivery late only <strong>after</strong> the deadline. For a 14:00 deadline, a promise of 14:00 should write <strong>On time</strong> and 14:01 should write <strong>Late</strong>.</p><picture>
 <source media="(prefers-reduced-motion: no-preference)" srcset=/images/delivery-deadline.gif>
 <img src=/images/delivery-deadline-still.png alt="Is after date returns false for 13:59 and 14:00 against a 14:00 deadline. It returns true for 14:01." style=max-width:100%;height:auto>
 </picture>

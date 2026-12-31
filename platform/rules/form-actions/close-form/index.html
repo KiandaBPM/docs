@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Close form | Kianda low-code platform for business process automation</title><meta name=description content="The Close form rule closes the form and allows users to navigate back to home page of Kianda platform or to another resource. This rule is …">
+<title>Close form | Kianda low-code platform for business process automation</title><meta name=description content="Close form ends the current view of a record and controls where the user goes next. Closing alone does not save the answers or complete the current …">
 <meta property="og:title" content="Close form">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.07d020fd86a93c965e2eec3b6152bb58.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.1ee00a93b3bfc5ba558f3409797a2edb.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -734,8 +734,8 @@
 <a href=https://docs.kianda.com/platform/rules/form-actions/close-form/>Close form</a>
 </li></ol></nav><div class=td-content>
 <h1>Close form</h1><header class=article-meta>
-</header><p>The <strong>Close form</strong> rule closes the form and allows users to navigate back to home page of Kianda platform or to another resource. This rule is automatically attached to <strong>Close</strong>, <strong>Submit</strong> and <strong>Save</strong> buttons which are added to forms by default.</p><h2 id=when-to-use>When to use</h2><p>Together with the <strong>Submit</strong>, and <strong>Save</strong> rules, the <strong>Close form</strong> rule forms the shutdown procedures for forms and should not be deleted from <strong>Submit</strong>, <strong>Save</strong> or <strong>Close</strong> buttons.</p><p>You can add this rule:</p><ul>
-<li><input checked disabled type=checkbox> to a field</li><li><input checked disabled type=checkbox> to a form</li><li><input checked disabled type=checkbox> to a process (the rule will run on load)</li></ul><h2 id=how-to-get-started>How to get started</h2><p>By default all forms come with a Close button, and therefore a <strong>Close form</strong> rule however, you can set a close rule yourself, and redirect the user anywhere. To do so:</p><ol>
+</header><p><strong>Close form</strong> ends the current view of a record and controls where the user goes next. Closing alone does not save the answers or complete the current stage. The default <strong>Close</strong>, <strong>Save</strong> and <strong>Submit</strong> buttons include a close action. Inspect the other rules on the selected button to see what happens before the form closes.</p><h2 id=when-to-use>When to use</h2><p>For a <strong>Save and exit</strong> action, use <strong>Save form</strong> followed by <strong>Close form</strong>. For a completed stage, use <strong>Submit form</strong>, <strong>Save form</strong> and <strong>Close form</strong> in that order. If users need to save and keep working, give them a separate button with <strong>Save form</strong> alone.</p><p>You can add this rule:</p><ul>
+<li><input checked disabled type=checkbox> to a field</li><li><input checked disabled type=checkbox> to a form</li><li><input checked disabled type=checkbox> to a process (the rule will run on load)</li></ul><h2 id=how-to-get-started>How to get started</h2><p>Check for an existing <strong>Close form</strong> rule before adding another one. Open its settings to review the destination or follow these steps to add the rule.</p><ol>
 <li>
 <p>Click on an existing process by going to <strong>Administration</strong> > <strong>Designer</strong> and decide which form, or field you will apply the rule to, by clicking on that item so that it is in <strong>edit mode</strong> so you can see the Edit/pen button, <strong>Pen</strong> button <img src=/images/penicon.png alt="Pen button">.</p></li><li>
 <p>Click on <strong>Add a rule</strong> > <strong>Form actions</strong> > <strong>Close form</strong>.</p></li><li>

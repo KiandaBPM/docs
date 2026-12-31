@@ -1,5 +1,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Date rules</title><link>https://docs.kianda.com/platform/rules/dates/</link><description>Recent content in Date rules on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/rules/dates/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Add time to date</title><link>https://docs.kianda.com/platform/rules/dates/add-time-to-date/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/add-time-to-date/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Add time to date&lt;/strong> calculates a new date from a starting value and an interval. Choose the unit of time and check which days count. A calendar deadline may include weekends, while a working-day deadline may exclude weekends and specified closure dates.&lt;/p>
+&lt;p>&lt;strong>Example — allow two working days&lt;/strong>&lt;/p>
 &lt;p>A buyer follows up two working days after an order is due. With &lt;strong>Needed by&lt;/strong> set to Friday 15 January 2027, the follow-up falls on &lt;strong>Tuesday 19 January&lt;/strong>. If the warehouse is closed on Monday, it moves to &lt;strong>Wednesday 20 January&lt;/strong>.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/delivery-follow-up.gif">
@@ -75,6 +77,8 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/dates/calculate-time/">Measure the delivery delay&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/">choose another Date rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Calculate time</title><link>https://docs.kianda.com/platform/rules/dates/calculate-time/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/calculate-time/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>&lt;strong>Calculate time&lt;/strong> measures the interval between a start and an end and writes the result to a numeric field. Choose the unit and decide whether the calculation should include all elapsed time or only business hours. If partial hours matter, check the setting for counting full hours.&lt;/p>
+&lt;p>&lt;strong>Example — measure a delay in hours&lt;/strong>&lt;/p>
 &lt;p>The buyer needs an order by 14:00. The supplier promises it for 15:45 on the same day. &lt;strong>Calculate time&lt;/strong> can put the difference, &lt;strong>1.75 hours&lt;/strong>, in a Number field. The 45 minutes are three quarters of an hour.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/delivery-duration.svg" alt="From Needed by at 14:00 to Promised for at 15:45 is one full hour plus 45 minutes, or 1.75 hours.">&lt;/p>
 &lt;p>&lt;em>Illustrated calculation. The decimal part of an hour is a fraction of 60 minutes.&lt;/em>&lt;/p>
@@ -169,7 +173,9 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/dates/compare-dates/">Flag late deliveries&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/">choose another Date rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Compare dates</title><link>https://docs.kianda.com/platform/rules/dates/compare-dates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/compare-dates/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>A delivery is late only if the supplier promises it &lt;strong>after&lt;/strong> the deadline. Use &lt;strong>Compare dates&lt;/strong> to write &lt;strong>Late&lt;/strong> or &lt;strong>On time&lt;/strong> into a field. For a 14:00 deadline, a promise of 14:00 is on time. A promise of 14:01 is late.&lt;/p>
+&lt;p>&lt;strong>Compare dates&lt;/strong> tests one date or time against another and lets you store a result for each outcome. Define what should happen when the two values are equal. Include times if two events on the same day can lead to different decisions.&lt;/p>
+&lt;p>&lt;strong>Example — decide whether a delivery is late&lt;/strong>&lt;/p>
+&lt;p>A buyer considers delivery late only &lt;strong>after&lt;/strong> the deadline. For a 14:00 deadline, a promise of 14:00 should write &lt;strong>On time&lt;/strong> and 14:01 should write &lt;strong>Late&lt;/strong>.&lt;/p>
 &lt;picture>
 &lt;source media="(prefers-reduced-motion: no-preference)" srcset="https://docs.kianda.com/images/delivery-deadline.gif">
 &lt;img src="https://docs.kianda.com/images/delivery-deadline-still.png" alt="Is after date returns false for 13:59 and 14:00 against a 14:00 deadline. It returns true for 14:01." style="max-width:100%;height:auto">
@@ -294,7 +300,9 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/rules/dates/format-date/">Format the deadline for the supplier&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/dates/">choose another Date rule&lt;/a>.&lt;/p></description></item><item><title>Platform: Format date</title><link>https://docs.kianda.com/platform/rules/dates/format-date/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/dates/format-date/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>A buyer needs the order on &lt;strong>15 January 2027&lt;/strong>. The supplier expects &lt;strong>01/15/2027&lt;/strong> on the purchase document. Use &lt;strong>Format date&lt;/strong> to write that text to a separate field. Keep the original Date field for comparisons and calculations.&lt;/p>
+&lt;p>&lt;strong>Format date&lt;/strong> turns a date or time into text using a pattern you choose. Use it when a document, message or destination field needs a particular representation. Keep the original Date field for comparisons and calculations.&lt;/p>
+&lt;p>&lt;strong>Example — match a supplier’s date format&lt;/strong>&lt;/p>
+&lt;p>A buyer needs the order on &lt;strong>15 January 2027&lt;/strong>. The supplier expects &lt;strong>01/15/2027&lt;/strong> on the purchase document. Write that text to a separate field.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/delivery-patterns.svg" alt="15 January 2027 written as 15/01/2027 with DD first and 01/15/2027 with MM first. The year stays last.">&lt;/p>
 &lt;p>&lt;em>Illustrated example. Choosing a day above 12 makes it easy to see which number is the month.&lt;/em>&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
