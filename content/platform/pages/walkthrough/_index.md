@@ -4,276 +4,131 @@ typora-root-url: ..\..\..\..\static
 weight: 8
 ---
 
-A dashboard **Walk-through widget** can be used to walk a user through the features of a dashboard or steps in a process by displaying a series of prompts. 
+A **Walk-through** guides a reader through a dashboard or a task in a process. It presents a sequence of steps. A step can explain something, point out a control, open a destination or click an element. A short tour can help someone find the right record or understand how several widgets work together.
 
-For example, if you have a Procurement dashboard page that displays key information relating to your procurement process (using [Chart widgets](/platform/pages/chart/), [Tile widgets](/platform/pages/tile/), a [Link widget](/platform/pages/link/) and a [List widget](/platform/pages/list/)), it could be useful to insert a Walk-through widget that can bring a new user through the various features of the page or through steps in the procurement process.
+Choose a Walk-through when the order matters or when the reader needs to see each control in context. For a reminder that should always be visible, use [Rich Text](/platform/pages/richtext/). For a single destination, use a [Link](/platform/pages/link/). Put required checks and routing in the [process](/platform/designer/) and its [rules](/platform/rules/). A reader can end a tour early.
 
+## Plan a route the reader can follow
 
+Start with one outcome. Walk through the task as a member of the audience and name the starting page, the controls they will see and the point where they should take over. Check what happens when the List is empty or a widget is hidden on a phone.
+
+| What should happen next? | Step type | What you supply |
+| --- | --- | --- |
+| Explain the current screen | **Popup** | A title and content. Leave the selector empty for a general introduction. |
+| Draw attention to a particular control | **Popup** | Content, an **Element selector** and an optional position. The reader decides whether to act. |
+| Take the reader to a known destination | **App Navigation** | The **Destination URL**. Check the destination with the reader's access. |
+| Operate an existing control as part of the tour | **Element click** | A selector that identifies one safe, available control. Consider the effect of clicking it. |
+
+Use the least intrusive step that teaches the task. For consequential actions such as submitting a form, deleting a record or sending a notification, explain the action in a Popup and leave the decision to the reader.
 
 ## How to get started
 
-To add a **Walk-through widget** to a dashboard:
+You need permission to edit the [dashboard](/platform/pages/). Check that readers can open the starting page, see each target widget and reach any other page or process in the tour. Setting **Visible to** on the tour cannot grant [access to those destinations](/security/process-level-security/).
 
-1. Open the relevant dashboard page. To learn how to create your first dashboard page, go to [How to create a dashboard page](/platform/pages#how-to-create-a-dashboard-page). 
+1. Choose **Edit current page** > **Walk-through**. Give the widget a title that describes the task. Readers use the widget to start an on-demand tour.
+2. Choose **Layout columns**, **Colour scheme** and **Show header**. Select a **Layout container** if available. Place the tour where a new reader can find it.
+3. Review **Visible to** for users and groups, and **Device visibility**. All device and connection options are initially selected. Compare these with the audience and device settings of the widgets you plan to explain.
+4. Select **OK** to open **Walk-through steps**. Check the tour title and select **Add step**. In **Edit step**, enter a short **Title**, select a **Step type** and complete its fields. Select **OK** to add it to the sequence.
 
-   For this example, we'll open a dashboard page called 'All Procurement' that has several widgets on it displaying various information relating to a procurement process.
-
-   ![Annual Leave dashboard page example 2](/images/dashboard-all-procurement-example.jpg)
-
-2. Click on the **Edit current page** button from the top dashboard menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png), **Bin/Trash** button ![Bin trash button](/images/bin.png) and **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) are available):
-
-   ![Click Edit current page button to go into Edit mode](/images/dashboard-edit-button.jpg)
-
-3. Click on the **Walk-through widget** button in the Dashboard **Widget menu**.
-
-   ![Select the Rich Text button in the Dashboard Widget menu](/images/dashboard-select-walkthrough.jpg)
-
-4. The **Add widget** dialog box opens with a range of options for your new **Walk-through widget**.
-
-   ![Dashboard Add widget dialog box](/images/dashboard-add-widget-walkthrough.jpg)
-
-   Choose the options you want:
-
-   - **Title** - You can insert the title you want for your **Walk-through widget** (instead of the default title shown). In our example, we'll call it 'Procurement Walk through'.
-
-   - **Layout columns** - You can choose how wide you want your **Walk-through widget** to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example click half-way across the blue bar to create a widget that is 6 columns wide, or click to the very end of the bar to create a column that is 12 columns wide.
-
-   - **Colour scheme** - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.
-
-   - **Show header** - You can choose whether or not you want the header of your Dashboard widget to be shown. This checkbox is *not* selected by default, so select it if you want the widget header to be displayed. 
-
-   - **Visible to** - You can choose who will be able to see the **Walk-through widget**. You can select single or multiple Users or Groups, or a combination of the two. Use the menu on the right to filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as the Walk-through widget, in this case).
-       
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-   - **Layout container**: This option will only display if you have already created layout containers for your Dashboard page. Here, you can select the layout container you want to place your new **Walk-through widget** in.
-
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages#how-to-add-layout-containers-to-a-dashboard-page).
-     
-     In this example, we can select to place our new Walk-through widget into one of three layout containers - Top, Middle or Bottom:
-
-		![Dashboard Add widget dialog box select Layout container](/images/dashboard-select-layout-container.jpg)
-     
-   - **Device visibility** - You can choose what devices and types of internet connections the dashboard **Walk-through widget** will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.
-
-     ![Device visibility](/images/devicevisibility.png)
-
-5. Click on **OK** when you've completed the **Add widget** dialog box.
-
-6. A **Walk-through steps** dialog box automatically opens showing the options for the Walk-through widget:
-
-   ![Dashboard Link widget Edit button links dialog box](/images/dashboard-walkthrough-steps.jpg)
-
-   Select the options you want for your **Walk-through widget**:
-
-   - **Title** - You can give your Walk-through a title. In our example, we'll call it 'Procurement Walk-through'.
-   
-   - **Walk-through steps** - This is where you can add all of the individual walk-through steps that you want to bring the user through.
-   
-     To add your first walk-through step:
-   
-     1. Click on the **Add step** ![Dashboard Walkthrough widget Add step button](/images/dashboard-walkthrough-add-step.jpg) button.
-   
-     2. The **Edit step** dialog box opens, allowing you to choose from a range of options for your walk-through step.
-	
-     3. Once you've completed the options in the **Edit step** dialog box, click **OK** to add the step to the **Walk-through steps** dialog box. 
-	
-		Repeat these three steps to add as many steps as you want to your Walk-through widget.
-   
-		![Dashboard Walkthrough widget Edit step dialog box](/images/dashboard-walkthrough-edit-step-dialog.jpg)
-   
-		The options for the first step in your Walk-through widget in the **Edit step** dialog box include:
-   
-     - **Title** - Insert a title for this walk-through step. In our example, we'll title our first step 'Welcome step'.
-   
-     - **Step type** - You have a choice of three step types: **Popup**, **App Navigation** and **Element click**. 
-   
-       a. A **Popup step** is a pop-up dialog box containing whatever content you choose to display (including texts, links or pictures).
-   
-       b. An **App Navigation step** brings the user to a new URL - for example, it could bring them into the first form of a process.
-   
-       c. An **Element click step** shows the result of clicking on one of the elements in the dashboard.
-   
-       #### **Popup Steps**
-   
-       If you choose **Popup** as the step type, you can then complete the **Popup content** box to insert the content you want to appear in the pop-up walk-through step, including text, images or links. 
-   
-       You can choose from an wide array of styles and formats, including: **Style**, **Colour**, **Bold**, **Underline**, **Remove font style**, **Font size**, **Font family**, **Unordered list**, **Ordered list**, **Paragraph**, **Table**, **Link**, **Picture**, **Code view** (which allows you to switch to a code view of the step content) and **Help** (which displays a range of shortcut keys for different formatting options). 
-   
-       In our example, we will make the first step of our walk-through a Popup and will insert the content we want to appear:
-   
-       ![Dashboard Walkthrough widget Popup step example](/images/dashboard-walkthrough-popup.jpg)
-   
-       ##### Example - Pop-up step
-   
-       This first Popup walk-through step could look like this to the end user when they click on the **Procurement Walk-through** widget:
-   
-       ![Dashboard Walkthrough widget Popup example](/images/dashboard-walkthrough-popup-example.jpg)
-   
-       The **Element selector** field at the bottom of the **Edit step** dialog box can be used if you want an element on the page to be highlighted, to show the user where they need to click. 
-   
-       We could add a second step in our walk-through to be another pop-up that explains that the user should click the '**New Procurement Process**' button to start a new procurement process. This time we can add an **Element selector** so that the button is highlighted during this step.
-   
-       ![Dashboard Walkthrough widget element selector example](/images/dashboard-walkthrough-element-selector.jpg)
-   
-       ##### How to find the name of an element to insert
-   
-       1. Right-click on the element on the page that you want to higlight.
-   
-          In our case, we right-click on the New Procurement Process link button on the dashboard (as this is what we want to highlight during this step of the walk-through).
-   
-          ![Dashboard Walkthrough widget Element selector inspect](/images/dashboard-walkthrough-element-inspect.jpg)
-   
-       2. Click **Inspect**.
-   
-       3. Copy the element you want to be highlighted in this walk-through step. In our case, we copy the element relating to the New Procurement Process link button:
-   
-          ![Dashboard Walkthrough widget element example](/images/dashboard-walkthrough-element-example.jpg)
-   
-       4. Paste the name of the element into the **Element selector** box in the **Edit step** dialog box. You can choose the position of the pop-up text in relation to the element being highlighted from the **Position** drop-down menu.
-   
-          ##### Example - Element Selector
-   
-          This Popup step that includes an **Element selector** could look like this to the end user as the second step in the walk-through:
-   
-          ![Dashboard Walkthrough widget Element selector example Step 2](/images/dashboard-walkthrough-element-example2.jpg)
-   
-       #### **App Navigation steps**
-   
-       If you choose **App Navigation** as the step type, complete the **Destination URL** field that appears.
-   
-       In our example, we will make the third step of our walk-through an App Navigation step type and will title it 'Go to Procurement form'. The URL inserted as the Destination URL will bring the user into the first form of the Procurement process.
-   
-       ![Dashboard Walkthrough widget App Navigation example](/images/dashboard-walkthrough-app-nav.jpg)
-   
-       ##### Example - App Navigation
-   
-       This third App Navigation step in our walk-through example could look like this to the end user - the user is brought to the website we insered as the '**Destination URL**':
-   
-       ![Dashboard Walkthrough App Navigation example](/images/dashboard-walkthrough-app-nav-example.jpg)
-   
-       #### **Element click steps**
-   
-       If you choose **Element click** as the step type, complete the **Element selector** field that appears - see [How to find the name of an element to insert](#how-to-find-the-name-of-an-element-to-insert) to find out how to find the code to insert in order to show different clickable elements of the dashboard or process.
-   
-   - **Auto-start** - Select **Yes** if you want the Walk-through widget to automatically launch when a user opens the dashboard page.
-   
-   - **On tour end return to starting page** - Select **Yes** if you want the user to be returned to the dashboard page once the Walk-through steps have been completed.
-   
-     You can **delete** any of the walk-through steps you added to the **Walkthrough steps** dialog box by simply clicking on the **Bin/Trash** button to the right of the step.
-   
-     ![Dashboard Walkthrough widget delete a walkthrough step](/images/dashboard-walkthrough-step-delete.jpg)
+### Popup Steps
 
+Write the instruction in **Popup content**. Put one idea in each popup. Use a short title, explain why the information matters and describe what to do next. Leave **Element selector** empty if the message applies to the whole page.
 
-7. Once you have completed the **Walk-through steps** dialog box - by choosing the options and adding the steps you want - click on **OK** (or click on **Close** to exit the dialog box without saving).
+To highlight a control, enter a selector. **Position** then offers **Top**, **Bottom**, **Right** or **Left**. Leave room for the text without covering the value or action the reader needs.
 
-   The completed **Walk-through steps** dialog box for our simplified example could look like this:
+#### How to find the name of an element to insert
 
-   ![Dashboard Walkthrough widget completed Walkthrough steps dialog box](/images/dashboard-walkthrough-steps-example.jpg)
+An element selector is a CSS expression that identifies part of the rendered page. A caption such as “Open requests” is what the person reads. The selector identifies the element on screen.
 
-8. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the insertion of the new Walk-through widget to the dashboard.
+1. Open the dashboard in View mode. Right-click the target and choose **Inspect** in your browser.
+2. Identify the element containing the control. Look for a stable, distinctive class or ID. A class selector starts with a dot and an ID selector starts with `#`. Avoid IDs that change on reload.
+3. Use the browser's Elements search to check that the selector matches exactly one intended element. A class shared by several buttons needs a more specific selector. If you cannot identify a reliable target, use an untargeted Popup.
+4. Paste the selector into **Element selector**, choose a position if needed and check the highlight after reloading the page. Repeat at a narrow width and with the intended audience.
 
-9. Your new **Walk-through widget** will now be shown on your dashboard. 
+### App Navigation steps
 
-   - Our '**Procurement walk-through** widget could look like this on our All Procurement dashboard:
+Choose **App Navigation** and enter **Destination URL**. Open the intended destination first and check the address. Prefer a stable page address. Avoid copying a personal record ID, a session value or a temporary link.
 
-	![Dashboard Walkthrough widget example](/images/dashboard-walkthrough-example.jpg)
+![Edit step with App Navigation selected shows the Destination URL field.](/images/widget-guide-tour-nav.jpg)
 
+*Use a navigation step for a known destination. Check access to that destination independently of the tour.*
 
+### Element click steps
 
-### How to edit Walk-through widgets
+Choose **Element click** and supply the selector for the control the tour should click. This can operate a control, so check the effect before including the step. A reversible action such as expanding a collapsed help section is easier to test than an action that changes data. Test what a second click does if the section is already open.
 
-To edit a **Walk-through widget** on a dashboard:
+![Element click uses an Element selector to identify the control to operate.](/images/widget-guide-tour-click.jpg)
 
-1. In the dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to view the page in [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png), **Bin/Trash** button ![Bin trash button](/images/bin.png) and **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) are available).
+### Choose when the tour starts and ends
 
-2. Click on the Walk-through widget's **Update configuration** (Edit) button ![Dashboard update configuration button](/images/dashboard-update-configuration.jpg).
+- **Auto start** defaults to **No**. Readers can launch the tour from the widget. Choose **Yes** to launch it when the dashboard opens. Consider how often people revisit the page.
+- With **Auto start** set to **Yes**, **Auto start for administrators only** appears. Use this to restrict automatic launch while checking a tour. Review the widget audience separately.
+- **On tour end return to starting page** defaults to **No**. Choose **Yes** to bring the reader back after completing a tour that moves between pages. Leave it off when the reader should continue at the destination.
 
-   ![Select Dashboard Walkthrough widget Update configuration button](/images/dashboard-walkthrough-update-config.jpg)
-
-3. The **Walk-through steps** dialog box opens, enabling you to make whatever changes you want to the Walk-through widget using the same range of options as outlined in Step 6 of [How to get started](#how-to-get-started) but also showing the walk-through steps you created.
-
-4. Making the changes you want and then click **OK**. 
-
-5. The updated **Walk-through widget** will be shown on the Dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
-
-### How to move Walk-through widgets
-
-To move a **Walk-through widget** on a dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-2. Select the widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-3. Drag and drop the widget where you want it to go on your dashboard. 
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-  In our example, we could move the new '**Procurement Walk-through** widget to the top right section of the dashboard:
-
-![Move a Dashboard Link widget](/images/dashboard-walkthrough-move.jpg)
-
-
-
-### How to delete Walk-through widgets
-
-To delete a **Walk-through widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-   ![Delete Dashboard Rich Text widget](/images/dashboard-walkthrough-delete.jpg)
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-   
-
-   
-
-
-### How to edit Walk-through widget settings
-
-To update or edit your **Walk-through widget** settings:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
-
-   ![Dashboard Update widget settings button](/images/dashboard-walkthrough-edit-widget-settings.jpg)
-
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Add widget** dialog box discussed in Step 4 of [How to get started](#how-to-get-started)).
-
-   ![Dashboard Link widget Edit widget dialog box](/images/dashboard-walkthrough-edit-widget.jpg)
-
-   In our example, we could change the width of the **Walk-through widget** to be 6 columns wide (the same width as the tiles beside and below it on the dashboard), by clicking on the blue bar.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **Walk-through widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+![Enabling Auto start reveals Auto start for administrators only. The return option is a separate setting.](/images/widget-guide-tour-auto.jpg)
 
 ### Saving changes
 
-Make sure to save any changes you make to your **Walk-through widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+Confirm each step with **OK**. Review the order, select **OK** in **Walk-through steps**, then **Save changes** in the dashboard toolbar. Use **Close** to leave a dialog without confirming its changes. Check the saved tour from View mode.
 
+## Worked example — explain a supplier dashboard
 
+A dashboard has three [Tiles](/platform/pages/tile/), a payment terms [Filter](/platform/pages/filter/) and a [List](/platform/pages/list/). Only the List follows the Filter. Build an optional two-step tour that explains the figures before asking the reader to try a selection.
 
-## What's next  ![Idea icon](/images/18.png)
+### Example - Pop-up step
 
-Now that you've learned about the **Dashboard Walk-through widget**, find out more about the other types of **Dashboard widgets** you can add to your Kianda dashboard:
+1. Add **Explore the supplier directory**. Leave **Auto start** and **On tour end return to starting page** at **No**.
+2. Add a **Popup** titled **Read the totals**. Enter “Total suppliers counts all supplier records you can see. The other tiles count records with each payment term.” Leave **Element selector** empty and select **OK**.
 
-- [Chart widget](/platform/pages/chart/)
-- [Filter widget](/platform/pages/filter/)
-- [Link widget](/platform/pages/link/)
-- [Rich Text widget](/platform/pages/richtext/)
-- [List widget](/platform/pages/list/)
-- [Tile widget](/platform/pages/tile/)
+![The first Popup contains a short explanation of the three totals and an empty Element selector.](/images/widget-guide-tour-step.jpg)
+
+3. Add a second **Popup** titled **Narrow the list**. Enter “After the tour, select 14 days to narrow the Supplier directory. The totals above stay the same.” Again leave the selector empty.
+4. Confirm the step, review the order, confirm the tour and save the page. In View mode, start the tour from its widget and advance through both messages.
+
+![Read the totals appears before Narrow the list. Auto start and return to the starting page are both No.](/images/widget-guide-tour.jpg)
+
+**Expected result.** The reader sees the two explanations in order. Neither step changes the selection. With one visible supplier on each term, choosing **14 days** after the tour narrows the List to one row. The three tiles still show **2**, **1** and **1**.
+
+### Optional variations for a procurement dashboard
+
+#### Example - Element Selector
+
+To point out a **New Procurement Process** link, use a Popup with a verified selector. This example uses `.widget-link-text`. This class can occur on several links, so check the match on your page before using it. Explain what starting the process will do and let the reader choose whether to proceed.
+
+![A procurement Popup has a selector for link text and a separate Position menu.](/images/dashboard-walkthrough-element-selector.jpg)
+
+#### Example - App Navigation
+
+To show readers where to find existing requests, first open the procurement dashboard in View mode. Copy its page address into **Destination URL** in an **App Navigation** step. Add a Popup there explaining how to find a request in the List. Check that the reader reaches the register and can return to the starting page when intended.
+
+## If a step does not work
+
+| Symptom | Check |
+| --- | --- |
+| A reader cannot start the tour | Check the page audience, widget visibility, device settings and whether the page was saved. |
+| Only an administrator sees the automatic launch | Check **Auto start for administrators only** and the general **Auto start** setting. |
+| The highlight is missing or on the wrong control | Inspect the target in View mode. Check for multiple matches, a hidden layout or an element that appears only after a prior action. |
+| A navigation step fails | Open the destination directly as the intended reader. Check the address and access before changing the tour. |
+| The tour finishes on an unexpected page | Check the last navigation step and the return setting. Test normal completion separately from ending early. |
+
+### How to edit Walk-through widgets
+
+Choose **Edit current page** > **Update configuration** (the pencil). Select a step title to edit it. Use the handle beside a step to change its order or the bin beside it to remove that step. Confirm the sequence, save the page and retest the steps that follow.
+
+### How to edit Walk-through widget settings
+
+Use **Update widget settings** (the cog) for the title, header, colour, layout or audience. Select **OK** and save.
+
+### How to move Walk-through widgets
+
+Use the widget's drag handle or **Move** to relocate the tour launcher. Save the dashboard and check that readers can find it on each supported device.
+
+### How to delete Walk-through widgets
+
+Use **Remove widget** on the launcher to remove the whole tour. Choose **OK** in **Delete widget** or **Cancel** to keep it. Save the dashboard.
+
+<a id="whats-next--idea-icon"></a>
+
+## What's next
+
+Use [Rich Text](/platform/pages/richtext/) for lasting instructions, [Link](/platform/pages/link/) for a shortcut or [Dashboard widgets](/platform/pages/#dashboard-widgets) to plan the reader's next task.

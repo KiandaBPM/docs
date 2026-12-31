@@ -4,240 +4,125 @@ typora-root-url: ..\..\..\..\static
 weight: 4
 ---
 
-A dashboard **Chart widget** enables you to create pie charts, bar charts or line charts on your dashboard page. These charts can be used to represent various conditions or values in a process.
+A **Chart** groups dashboard records so readers can compare categories, spot a trend or see how a total is divided. A [Tile](/platform/pages/tile/) gives you one number. A chart shows how a measure varies across groups. Use a [List](/platform/pages/list/) alongside the chart when readers need exact values or want to open individual records.
 
+Start by writing down the comparison. Decide which records belong in the chart, what each group represents and what you want to measure within it. Those decisions determine the data source, the **Labels field** and the **Values field**.
 
+## Choose a chart for the question
+
+| Chart type | When it helps | What to check |
+| --- | --- | --- |
+| **Bar chart** | Compare quantities across categories. Each bar starts from a common baseline. | Can readers identify each category and compare the heights? |
+| **Line chart** | Follow a measure through an ordered sequence, often dates. | Do adjacent points belong next to each other? Check dates across month and year boundaries. |
+| **Pie chart** | Show how a few categories contribute to one whole. | Do the categories cover the whole without overlap? Check that a total makes sense for the measure. |
+
+Choose [Chart v2](/platform/pages/chartv2/) for a dataset wizard, a comparison between separately configured datasets or a radar, doughnut or polar area chart.
 
 ## How to get started
 
-1. After creating a dashboard page, make sure you are in Edit mode, by clicking on the **Edit** button ![Edit button](/images/edit.png) at the top of the page, so the Widget menu with 7 widget types is available. Then click on the Chart widget ![Chart widget](/images/chart.png).
+You need permission to edit the [dashboard](/platform/pages/) and access to a source with enough records to compare. Identify one category whose answer you can calculate from the rows. If the chart should open a related List, configure that List on the page first.
 
-2. The **Add widget** dialog box opens.
-
-   ![Add chart widget](/images/dashboard-add-chart.jpg)
-
-   Choose the options you want for your new **Chart widget**:
-
-   - **Title** - You can insert the title you want for your **Chart widget** (instead of the default title that is shown). 
-
-   - **Layout columns** - You can choose how wide you want your **Chart widget** to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example, click half-way across the blue bar to create a widget that is 6 columns wide.
-
-   - **Colour scheme** - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White), if you choose to display it.
-
-   - **Show header** - You can choose whether or not you want the header of your Chart widget to be displayed in the dashboard. This checkbox is selected by default, so de-select it if you don't want the header to be displayed. 
-
-   - **Visible to** - You can choose who will be able to see the **Chart widget**. Select single or multiple Users or Groups, or a combination of the two. You can use the menu on the right to either filter the drop-down list by Users or Groups. To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as the Chart widget, in this case).
-
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-   - **Layout container**: This option will only display if you have already created layout containers for your Dashboard page. Here, you can select the layout container you want to place your new **Chart widget** in.
-
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages#how-to-add-layout-containers-to-a-dashboard-page).
-
-     In this example, we can select to place our new Chart widget into one of three layout containers - Top, Middle or Bottom:
-
-     ![Dashboard Add widget dialog box select Layout container](/images/dashboard-select-layout-container.jpg)
-
-   - **Device visibility** - You can choose what devices and types of internet connections the dashboard **Chart widget** will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.
-
-     ![Device visibility](/images/devicevisibility.png)
-
-3. Click on **OK** when you've completed the **Add widget** dialog box.
-
-4. An **Edit chart** dialog box automatically opens showing the options for your new Chart widget. To learn more about these options and how to complete the Edit chart dialog box so the Chart widget displays certain fields from your form, see Step 3 of [How to edit Chart widgets](#how-to-edit-chart-widgets).
-
-5. Once you have finished choosing the options you want in the **Edit chart** dialog box, click on the **OK** button (or click on **Close** to exit the dialog box without saving).
-
-6. Click on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the top dashboard menu to save the insertion of the new Chart widget.
-
-7. Your new **Chart widget** will now be displayed on your dashboard. 
-
-   Here is an example of how Chart widgets can look on a dashboard page:
-
-   ![Example of dashboard Chart widgets on a dashboard page](/images/dashboard-chart-examples.jpg)
-
-
+1. Choose **Edit current page** > **Chart**. Enter a **Title** that names the measure and grouping. Include the unit for amounts or durations.
+2. Set **Layout columns** on the 12-column grid. Leave room for the category names. Choose a **Colour scheme**, **Show header** and a **Layout container** if available.
+3. Review **Visible to** for users and groups, and **Device visibility**. All device and connection options are initially selected. The reader needs access to the page and the underlying records. [Widget visibility](/security/process-level-security/#widget-security) only controls who sees the widget on the page.
+4. Select **OK** to open **Edit chart**. Use **Update configuration** (the pencil) to reopen this dialog later.
 
 ## How to edit Chart widgets
 
-To edit a **Chart widget** on a dashboard:
-
-1. In the dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to view the page in [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png) and **Bin/Trash** button ![Bin trash button](/images/bin.png) are available).
-
-2. Click on the Chart widget's **Update configuration** (Edit) button ![Dashboard update configuration button](/images/dashboard-update-configuration.jpg).
-
-   ![Chart widget edit](/images/chartpen.png)
-
-3. The **Edit chart** dialog box opens, enabling you to choose from a range of options for your Chart widget. Filter options are shown in the left-hand pane, a **Conditions** button ![Conditions button](/images/conditions.png) in the middle of the dialog box, and chart edit fields in the right-hand pane. 
-
-   Go to [Conditions](/platform/pages/conditions/) to read more about conditions you can apply to data and go to [Chart view fields](#chart-view-fields) to read more about changing how a chart looks.
-
-   ![Editing a chart widget](/images/editchart.png)
-
-4. The first option on the left is to choose is where the data should originate from using the **Data from** radio buttons. Choose from a) Process b) Partner process or c) Data source. Depending on which option you choose go to the relevant area to read more on [Choosing data from a Process](#choosing-data-from-a-process), [Choosing data from a Partner process](#choosing-data-from-a-partner-process) and [Choosing data from a Data source](#choosing-data-from-a-data-source).
-
-5. The second option **Show processes** has 3 radio buttons associated with it a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user. 
-
-6. The third option **Connect to List Widget** allows you to choose if this widget should connect to List widgets you have created for this dashboard page. Choose from a) Yes or b) No if you want to connect the widgets. If you click on **Yes**, then click into the List Widget field, you can choose from previously created list widgets.
-
-   ![Connect to List widget](/images/connecttolist.png)
-
-7. Go to [Chart view fields](#chart-view-fields) to read about options in the right-hand pane of this dialog box to make changes to your chart like size, labels and adding a chart legend.
-
-8. When you are finished choosing options, click on the **OK** button to save your changes or click on **Close** to exit the dialog box without saving.
-
-9. Making the changes you want and then click **OK**. 
-
-10. The updated **Chart widget** will be shown on the Dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+Under **Data Source**, choose where the records come from. Set the scope before choosing fields. If you change source later, recheck every field and condition against the new source.
 
 ### Choosing data from a Process
 
-If you choose data from a Process, then the options below become available.
+Select **Process** and a **Business process**. Under **Show processes**, **Matching condition** includes accessible records that meet your criteria. Choose the assigned-to-current-user option to show the reader's work, or the created-by-current-user option to show records they started.
 
-![Choosing data from a Process](/images/processdata2.png)
-
-Choose from the following options:
-
-- **Business process** - click into the field to choose a process which will be the input for the dashboard.
-- **Show processes** - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.
-
-
+Use the funnel for [conditions](/platform/pages/conditions/) that apply each time the chart loads. A chart restricted to completed work and a List containing every stage can give different totals even with the same source.
 
 ### Choosing data from a Partner Process
 
-If you choose data from a Partner Process, then the options below become available.
+Where **Partner process** is available, choose the configured **Partner**, then the shared **Business process**. Set **Show processes** for the intended audience. Confirm which fields the partner process supplies.
 
-![Choosing data from a Process](/images/partnerprocess_resized.png)
+![Partner process adds a Partner selector above Business process and the three record scopes.](/images/partnerprocess_resized.png)
 
-Choose from the following options:
-
-- **Partner** - click into the field to choose from a pre-configured Partner who has created the process you are interested in.
-- **Business process** - click into the field to choose a process which will be the input for the dashboard.
-- **Show processes** - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.
-
-
+*The partner option appears in workspaces that offer a shared source.*
 
 ### Choosing data from a Data source
 
-If you choose data from a Data source, then click on the **Select data source** button.
-
-![Selecting a data source](/images/selectdatasource.png)
-
-You will be directed to different data sources where you can search in the **data source tree** search box or drill down to the data source you want. 
-
-![Select data source](/images/selectdatasource.png)
-
-Click on the **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-
+Choose **Data source**, then **Select data source**. Search or expand the source tree, choose the data and confirm with **OK**. Check what each row represents. A source with a row per item can give several counts for the same order.
 
 ### Chart view fields
 
-When you choose the Chart widget for your dashboard, there are a number of options to configure the chart to make it look the way you want. 
+Under **Chart Type & Fields**, choose the chart type. Open the field pickers to browse **Common fields**, such as status or creation date, or expand the form and any containing panel to reach a process field.
 
-1. Click on the **Pen** button ![Pen button](/images/pen.png) in the widget you have created, to see the fields used to **edit the chart**, visible in the right-hand pane.
+| Setting | How it affects the result |
+| --- | --- |
+| **Labels field** | Sets the groups. Repeated values belong together. A unique record ID gives a separate category for each record. |
+| **Values field 1** | Supplies the value to measure in each group. Choose **Count** for occurrences of a populated field, **Sum** for a numeric total or **Avg** for the arithmetic mean of a number field. |
+| **Values field 2** | Where appropriate, choose a second field and calculation using the same groups. Compare measures with compatible units and make each series clear in the legend. |
 
-   ![Chart edit fields](/images/charteditfields.png) 
+If one department has two requests for 2 and 6 hours, counting their populated request IDs gives **2**. Summing **Hours** gives **8**. Averaging **Hours** gives **4**. Check a group with several rows so a count of one cannot disguise an incorrect calculation.
 
-2. Choose from the edit options:
+### Size, labels and legend
 
-   - **Chart type** - choose from a) Pie chart b) Bar chart c) Line chart.
+**Chart Sizing** controls the plot inside the widget. With **Full Width**, the chart follows the available widget width. With **Fixed**, enter the size. For **Chart Height**, choose **Fixed** or **Viewport**. A viewport height of 40 uses 40% of the browser window height. Check the result in the space where it will be read.
 
-   - **Labels field** - click into the field to drill down to find what you want to use. You can use **Common fields** such as Status and Created, commonly used in dashboards, and use **design fields** that are part of processes attached to forms, for example fields within the forms Training Request and Training Approval below.
+In **Display Settings**, check these options.
 
-     ![labelsfield](/images/labelsfield.png)
+- **Limit label names?** shortens long text. Two labels can become indistinguishable if the differing words are at the end.
+- **Show values?** controls the numbers drawn on the chart. Turn it on when readers need to compare close values and there is room.
+- **Legend Visibility** shows or hides the key. Use **Sort legend?** to choose **Asc**, **Desc** or **Default**. Check the plotted order separately.
+- **Labels Data Type** offers **Text**, **Date US (MM/DD)** or **Date EU (DD/MM)**. Match the source format. Verify an unambiguous date, such as 23 April.
+- **Empty Label Value** gives an unnamed group a readable label. Investigate missing source values if a category should always be present.
 
-     
+### Connect a chart to a List
 
-   - **Values field** - choose from a) Count b) Sum c) Average and click into the field itself to drill down to the fields you want, as with the **Labels field**.
+Under **Interactivity**, set **Connect to List Widget** to **Enable** and select the target List. A reader can then select a chart group to investigate its records. Compare the source and conditions on both widgets. If a separate [Filter](/platform/pages/filter/) should update both, give it a connection to each.
 
-   - **Chart width** - use the arrow to choose a numeric value.
-
-   - **Chart height** - use the arrow to choose a numeric value.
-
-   - **Limit label names** - options are a) Yes or b) No 
-
-   - **Show values** - options are a) Yes or b) No 
-
-   - **Hide legend** - options are a) Yes or b) No 
-
-3. Click on the **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
-
-4. To change the chart settings, that is the way the chart looks, title and so on, click on the **Settings** button ![Settings button](/images/cog.png) and go to [How to edit Chart widget settings](#how-to-edit-chart-widget-settings) to find out more about edit options.
-
-5. When you are finished making edits to your widget, click on the **Save** button ![Save button](/images/save.png) in the top menu to ensure your dashboard changes are saved and you will see a pop-up message **Page saved successfully**.
-
-6. To make further changes later on, click on the **Edit** button ![Edit button](/images/edit-current-page.jpg) in the top menu and then click on the **Pen** button.
-
-   ![Pen button in a widget](/images/penbutton.png) 
-
-
-
-### How to move Chart widgets
-
-To move a **Chart widget** on a dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-2. Select the widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-3. Drag and drop the widget where you want it to go on your dashboard.
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made. 
-
-  
-
-### How to delete Chart widgets
-
-To delete a **Chart widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
-
-### How to edit Chart widget settings
-
-To update or edit your **Chart widget** settings:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
-
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Add widget** dialog box discussed in Step 2 of [How to get started](#how-to-get-started)).
-
-   For example, we could choose to reduce the width of the **Chart widget** by clicking to the left of the blue bar which denotes layout column width.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **Chart widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+![Enable under Connect to List Widget reveals the Select Widget menu.](/images/widget-guide-drill.jpg)
 
 ### Saving changes
 
-Make sure to save any changes you make to your **Chart widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+Select **OK** to confirm the chart, then **Save changes** in the page toolbar. If you use **Close**, recheck the chart configuration before saving the page. Check the saved chart in View mode with the intended reader's access.
 
+## Worked example — count suppliers by payment terms
 
+Suppose each supplier has one record with a **Supplier code** and **Payment terms**. Two suppliers are visible, one on `14 days` and one on `30 days`. You want to compare the number of suppliers on each term.
 
-## What's next  ![Idea icon](/images/18.png)
+1. Add **Chart** and enter **Suppliers by payment terms**. Choose **Supplier Directory**, **Matching condition** and **Bar chart**.
+2. In **Labels field**, expand **Supplier record** > **Supplier details** and select **Payment terms**. Suppliers with the same terms will share a bar.
+3. For **Values field 1**, choose **Count** and select **Supplier code** from the same panel. Each record in this example has a code. Leave the second field empty.
+4. Choose **Full Width**, a fixed height of **300** and **Text** labels. Keep the legend visible. Confirm the configuration and save the page.
 
-Now that you've learned about the **Dashboard Chart widget**, find out more about the other types of **Dashboard widgets** you can add to your Kianda dashboard:
+![Bar chart with Payment terms as the Labels field and Count of Supplier code as Values field 1.](/images/widget-guide-chart.jpg)
 
-- [Link widget](/platform/pages/link/)
-- [Rich Text widget](/platform/pages/richtext/)
-- [List widget](/platform/pages/list/)
-- [Tile widget](/platform/pages/tile/)
-- [Walk-through widget](/platform/pages/walkthrough/)
-- [Custom dashboard widget]( /platform/pages/custom/)
-- [Filter widget](/platform/pages/filter/)
+*Payment terms defines the categories. Supplier code supplies the value counted within each category.*
+
+![Two equal bars reach one for 30 days and 14 days. The legend reads Count of Supplier code.](/images/widget-guide-chart-bars.jpg)
+
+**Expected result.** Each bar reaches **1**. The two counts add up to **2**, matching the full List. Another supplier on `14 days` would raise that bar to **2** and leave the other at **1**.
+
+## If the chart is hard to interpret
+
+| Symptom | Check |
+| --- | --- |
+| There is a bar for every record | Look for a unique ID in **Labels field**. Choose a shared category. |
+| Values disagree with a Tile | Compare the process, scope, conditions and Filter connections. Check the field being counted for blanks and repeated rows. |
+| Dates look out of order | Check **Labels Data Type** against the stored dates. Use a bar chart for unordered labels. |
+| Selecting a group gives an unexpected List | Verify the selected List, its own conditions and any active search or column filters. |
+
+### How to edit Chart widget settings
+
+In Edit mode use **Update widget settings** (the cog) to change the title, header, colour, layout or audience. Select **OK** and save. Use the pencil for the data, plot and legend.
+
+### How to move Chart widgets
+
+Use the drag handle or **Move**, then save. Check the axis labels at the new width and keep the related List easy to find.
+
+### How to delete Chart widgets
+
+Check Filter connections. Use **Remove widget** on the chart, confirm **Delete widget** with **OK** or choose **Cancel**, then save the page.
+
+<a id="whats-next--idea-icon"></a>
+
+## What's next
+
+Use [Chart v2](/platform/pages/chartv2/) for more chart types, add [Rich Text](/platform/pages/richtext/) to explain a measure or see [Dashboard widgets](/platform/pages/#dashboard-widgets) for other choices.
