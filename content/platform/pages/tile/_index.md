@@ -4,216 +4,123 @@ typora-root-url: ..\..\..\..\static
 weight: 2
 ---
 
-A dashboard **Tile widget** allows you to display a count of instances. This is a really useful way to showcase whole numbers - for example, the total budget requested through Purchase Orders, the number of customer queries solved in a week or the number of training requests that have been approved.
+A **Tile** puts one number on a dashboard. Use it when readers need to know how much work is waiting, how much has been requested or what a typical request costs. The number can be a count of records, a total or an average. Give the tile a title that tells readers what the number measures and whose records it covers.
 
+A record is one instance of a process. If each request contains several items, counting requests answers a different question from counting items. Decide what one record represents before choosing an expression. Use a [Chart](/platform/pages/chart/) to compare groups and a [List](/platform/pages/list/) to let people inspect individual records.
 
+## Choose what to measure
+
+Kianda first finds the records in scope, then calculates a value. A condition on the data can change the number. A key performance indicator (KPI) can change how the resulting number looks.
+
+| Tile expression | What the tile shows | What you need |
+| --- | --- | --- |
+| **Count** | How many records match | A source and a scope. No measure field is required. |
+| **Sum** | The total of a numeric field across matching records | Select the number field in **Expression field**. Check that the values use the same unit. |
+| **Average** | The mean of the values in a numeric field | Select the number field and decide whether readers need decimals. |
+
+![Three requests for 2, 3 and 7 hours give a count of 3 requests, a sum of 12 hours and an average of 4 hours per request.](/images/widget-guide-measures.svg)
+
+*Illustration. The records stay the same. Changing the expression changes the question.*
 
 ## How to get started
 
-1. After creating a dashboard page, make sure you are in Edit mode, by clicking on the **Edit** button ![Edit button](/images/edit.png) at the top of the page, so the Widget menu with 7 widget types is available. Then click on the Tile widget ![Tile widget button](/images/tile.png).
+You need permission to edit the [dashboard](/platform/pages/) and access to the data. Check a few known records first. If readers should be able to inspect the result, add a List for the same source and give it a recognisable title.
 
-2. The **Add widget** dialog box opens.
-
-   ![Add tile widget](/images/dashboard-add-tile.jpg)
-
-   Choose from the edit options:
-
-   - **Title** - the dashboard title, for example Type of Training
-
-   - **Layout columns** - control the size of the dashboard, choose from 1 to 12 columns in width. For example click half-way across the blue bar to create a panel that is 6 columns wide, or click on the right of the blue bar to create a column that is 12 columns wide.
-
-   - **Colour scheme** - choose from Navy, Green, Blue, Amber, Red or White Colours for your dashboard.
-
-   - **Show header** checkbox - tick this checkbox if you wish to show a header on your dashboard.
-
-   - **Visible to** - You can determine who will be able to see the **Tile widget**. You can select single or multiple Users or Groups, or a combination of the two. You can select Users or Groups in the right-hand menu so that the options shown in the drop-down list are either individual users or Groups.
-
-     To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as the Tile widget, in this case).
-
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-
-   - **Layout container** - This option will only display if you have already created layout containers for your Dashboard page. Here, you can select which layout container you want your new **Tile widget** to be placed in.
-
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages#how-to-add-layout-containers-to-a-dashboard-page).
-     
-     In this example, we can select to place our new Tile widget into one of three layout containers - Top, Middle or Bottom:
-     
-     ![Dashboard Add widget dialog box select Layout container](/images/dashboard-select-layout-container.jpg)
-     
-   - **Device visibility** - choose from icons for deshtop, tablet, mobile, wifi and flightmode as to when the device can view the dashboards.
-
-     ![Device visibility](/images/devicevisibility.png)
-
-3. Click on the **OK** button when you are finished editing the dashboard to save your changes or click on **Close** to exit the dialog box without saving.
-
-4. You can then edit the widget to display certain fields from your form, that relates to the data you are interested in. Go to [Configure your widget](#configure-your-widget) to find out more.
-
-5. When you are finished making edits, click on the **Save** button ![Save button](/images/save.png) in the top menu to ensure your dashboard changes are saved and you see a pop-up message **Page saved successfully**.
-
-6. To make further changes later on, click on the **Edit** button ![Edit button](/images/edit.png) in the top menu and then click on the **Pen** button.
-
-   ![Pen button in a widget](/images/penbutton_frame.png) 
-
-   
-
-7. To re-edit the title, colour scheme or other options in Step 2, click on the **Settings** button ![Settings button](/images/cog.png)and the **Edit widget** dialog box options, allowing you to make changes.
-
-8. To delete the widget at any stage, click on the **Bin** icon ![Bin button](/images/bin.png) beside the cog button, and then click on **Ok** to confirm that you want to delete the dashboard page or click on **Cancel** if you wish to cancel the deletion.
-
-   
-
+1. Select **Edit current page** and choose **Tile**. Enter a **Title** that includes the unit for a total or average.
+2. Set **Layout columns** on the 12-column grid. Use four columns for each of three equal tiles. Choose a **Colour scheme**, decide whether to **Show header** and select a **Layout container** if you use one.
+3. Check **Visible to** for users and groups. **Device visibility** initially includes Desktop, Tablet, Mobile, Online and Offline. Keep the options that suit the tile and its data. The page audience limits who can see the widget. [Record permissions](/security/process-level-security/) determine what data the reader can access.
+4. Select **OK** to open **Edit Tile**. To return to it later, use the tile's **Update configuration** pencil.
 
 ## Configure your widget
 
-1. Click on the **Update configuration** or **Pen** button in a tile widget you have created.
-
-   ![Tile widget edit](/images/edittile.png)
-
-2. A dialog box opens with filter options in the left-hand pane,  a **Conditions** button ![Conditions](/images/conditions.png) in the middle of the box, and tile view fields and **Key performance indicators** in the right-hand pane. Go to [Conditions](/platform/pages/conditions/) to read more about conditions you can apply to dashboard widgets, and go to Tile view fields to read more about changing how a tile looks.
-
-   ![Editing a tile widget](/images/edittilebox2.png)
-
-3. The first option on the left is to choose is where the data should originate from using the **Data from** radio buttons. Choose from a) Process b) Partner process c) Data source. Depending on which option you choose go to the relevant area to read more on [Choosing data from a Process](#choosing-data-from-a-process), [Choosing data from a Partner process](#choosing-data-from-a-partner-process) and [Choosing data from a Data source](#choosing-data-from-a-data-source).
-
-4. The second option **Show processes** has 3 radio buttons associated with it a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.
-
-5. The third option **Show decimals** allows you to choose if a decimal point is used in the number displayed. Choose from a) Yes or b) No if you want to only show a whole number.
-
-6. The fourth option **Connect to List widget** allows you to choose if this widget should connect to List widgets you have created for this dashboard page. Choose from a) Yes or b) No if you want to connect the widgets. If you click on **Yes** then click into the List Widget field and choose from previously created list widgets.
-
-   ![Connect to List widget](/images/connecttolist.png)
-
-7. **Tile expression** allows you to select if the displayed number in the tile is a *count*, *sum*, or *average* of the data.
-
-8. **Tile icon** is where you can choose what icon will be displayed in the tile to suit your specific needs.
-
-9. **Change color or text of tile based on condition/s** - this section allows you to add key performance indicators (KPI) to your tile widget. For example, if the value you're monitoring rises above 10, the colour and icon can be changed to indicate. This can draw your attention to key indicators such as emergencies or unacceptable levels of non-conformance within your organisation. 
-
-   To create a KPI, click on the white **Plus** button <img src="/images/white-plus-btn.png" alt="White plus button image" style="zoom: 50%;" /> to bring up the **Add Tile KPI** screen.
-
-   <img src="/images/kpi.png" alt="KPI image" style="zoom:80%;" />
-
-   On the Add Tile KPI screen, fill out:
-
-   * **KPI condition** - choose an operator such as *greater than*, *equal to* - followed by a value. When this condition is met, the tile will change to the below properties:
-   * **Tile title** - the new title of the tile
-   * **Tile icon** - the new icon of the tile
-   * **Tile colour** - the new colour of the tile
-
-   When finished, click **OK** to save your changes, or click **Close** to cancel your changes.
-
-   All KPIS will be displayed in the modal dialog, and can be deleted by clicking on the Bin/Trash icon button ![Bin icon](/images/binicon.png). You can click on pen edit icon ![pen icon image](/images/edit-pen.png) to edit the associated KPI also.
-
-   ![KPIs all view image](/images/kpi-example2.png)
-
-10. When you are finished choosing options, click on the **OK** button to save your changes or click on **Close** to exit the dialog box without saving.
-
-
+Choose **Data from** first. The available sources depend on the workspace. Use the funnel to set [conditions](/platform/pages/conditions/) that should always apply to this tile.
 
 ### Choosing data from a Process
 
-If you choose data from a Process, then the options below become available.
+Select **Process** and choose the **Business process**. Set a specific process when you want its fields or a total for that process alone. A blank process selection can include records from multiple processes.
 
-![Choosing data from a Process](/images/processdata2.png)
+Under **Show processes**, choose the scope that matches the title.
 
-Choose from the following options:
+- **Matching condition** includes accessible records that meet the conditions.
+- **Matching condition and assigned to current user** narrows that set to the reader's assignments.
+- **Matching condition and created by current user** narrows it to records the reader created. A reader can create work that someone else handles.
 
-- **Business process** - click into the field to choose a process which will be the input for the dashboard.
-- **Show processes** - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user.
+![Edit Tile with Process, Matching condition and Count selected. Show decimals and Connect to List Widget are both set to No.](/images/widget-guide-tile.jpg)
 
-
+*Count is the starting expression. Check the source and scope before you change the calculation.*
 
 ### Choosing data from a Partner Process
 
-If you choose data from a Partner Process, then the options below become available.
-
-![Choosing data from a Process](/images/partnerprocess_resized.png)
-
-Choose from the following options:
-
-- **Partner** - click into the field to choose from a pre-configured Partner who has created the process you are interested in.
-- **Business process** - click into the field to choose a process which will be the input for the dashboard.
-- **Show processes** - choose from a) Matching condition b) Matching condition and assigned to current user c) Matching condition and created by current user
-
-
+If **Partner process** is available, choose the configured **Partner**, then the shared **Business process**. Check **Show processes** and the fields available from that partner before applying a condition.
 
 ### Choosing data from a Data source
 
-If you choose data from a Data source, then click on the **Select data source** button.
+Choose **Data source**, then **Select data source**. Search or expand the source tree, choose the relevant data and confirm with **OK**. Check what each row represents and which numeric fields the [connector](/platform/connectors/) supplies.
 
-![Selecting a data source](/images/selectdatasource.png)
+### Tile view fields
 
-You will be directed to different data sources where you can search in the **datasource tree** search box or drill down to the data source you want. 
+Choose the **Tile expression** and, for **Sum** or **Average**, set **Expression field**. If the field contains digits stored as text, choose a number field in the source for arithmetic. Set **Show decimals** to **Yes** when a fraction matters. Choose a **Tile icon** that reinforces the title.
 
-![Select data source](/images/selectdatasource.png)
+![Selecting Sum reveals the Expression field beneath the tile expression.](/images/widget-guide-measure.jpg)
 
-Click on the **OK** button when you are finished editing to save your changes or click on **Close** to exit the dialog box without saving.
+### Let readers inspect the records
 
+Set **Connect to List Widget** to **Yes** and select a **List Widget** on this page. In View mode, select the tile to inspect the matching records. Compare the List's own conditions with the tile's scope.
 
+A [Filter](/platform/pages/filter/#connect-a-filter-to-a-widget) has its own connections. To make a reader's selection change the tile, connect the Filter directly to the tile. Leave the tile independent if readers need a constant total for comparison.
 
-### How to move Tile widgets
+### Highlight a threshold
 
-To move a **Tile widget** on a dashboard:
+1. Under **Change color or text of tile based on condition/s**, select **+** to open **Add Tile KPI**.
+2. Choose **greater than**, **less than**, **equal to** or **between** and enter the comparison value or values. The KPI tests the calculated tile value.
+3. Choose a **Tile title**, **Tile icon** or **Tile colour** for the matching state. Use **Close** to cancel the KPI edit. Give the reader a text cue as well as a colour. Select **OK**. Use the pencil or bin beside a KPI to edit or remove that rule.
+4. Test values below, at and above the threshold. Avoid overlapping rules so each value has a clear meaning.
 
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-2. Select the widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-3. Drag and drop the widget where you want it to go on your dashboard.
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made. 
+![Add Tile KPI with a greater than 1 condition and the title Multiple suppliers.](/images/widget-guide-kpi.jpg)
 
-  
-
-### How to delete Tile widgets
-
-To delete a **Tile widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
-
-### How to edit Tile widget settings
-
-To update or edit your **Tile widget** settings:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
-
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Add widget** dialog box discussed in Step 2 of [How to get started](#how-to-get-started)).
-
-   For example, we could choose to reduce the width of the **Tile widget** by clicking to the left of the blue bar which denotes layout column width.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **Tile widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+*With this optional rule, a count of one keeps the ordinary title. A count of two meets the condition.*
 
 ### Saving changes
 
-Make sure to save any changes you make to your dashboard **Tile widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+Select **OK** in **Edit Tile**, then **Save changes** in the page toolbar. **Close** leaves the dialog without confirming the edit. Reopen the saved page in View mode and check the number as an intended reader.
 
+## Worked example — compare a directory with two subsets
 
+Use a directory with one record per supplier. One record has **Payment terms** of `14 days` and the other has `30 days`. Both are visible to the reader.
 
-### What's next  ![Idea icon](/images/18.png)
+1. Add **Total suppliers**. Choose **Supplier Directory**, **Matching condition** and **Count**. Leave the conditions empty.
+2. Add **14-day terms** with the same source and expression. Open the funnel, choose **Supplier details** > **Payment terms** and set **Equals** to the fixed value `14 days`.
+3. Add **30-day terms** using `30 days`. Save the page and compare each tile with the records in the List.
 
-Now that you've learned about **Dashboard Tile widgets**, find out more about the other types of **Dashboard widgets** you can add to your Kianda dashboard:
+![A fixed condition selects records with Payment terms equal to 14 days.](/images/page-guide-condition.jpg)
 
-- [Chart widget](/platform/pages/chart/)
-- [Filter widget](/platform/pages/filter/)
-- [Rich Text widget](/platform/pages/richtext/)
-- [Link widget](/platform/pages/link/)
-- [List widget](/platform/pages/list/)
-- [Walkthrough widget](/platform/pages/walkthrough/)
-- [Custom dashboard widget]( /platform/pages/custom/)
+![The three tiles display 2 total suppliers, 1 on 14-day terms and 1 on 30-day terms.](/images/widget-guide-totals.jpg)
+
+**Expected result.** The counts are **2**, **1** and **1**. A Filter connected only to the List can narrow it to one row while the tiles stay at those values. If a third record has different terms, the total will exceed the two subset counts combined.
+
+## If the number looks wrong
+
+| Symptom | Check |
+| --- | --- |
+| The tile counts more records than expected | Check the selected process, the current-user scope and the funnel conditions. Compare all matching rows across List pages. |
+| A total looks like a row count | Check **Sum**, the selected number field and its units. Add a few source values by hand. |
+| Two people see different totals | Check their record access, assignments and who created the records. |
+| The tile stays the same when the List changes | Check the Filter's targets. Decide whether this is an independent total. |
+
+### How to edit Tile widget settings
+
+Use **Edit current page** and the widget's **Update widget settings** cog for the title, colour, header, width and visibility. Select **OK** and save the page.
+
+### How to move Tile widgets
+
+Use the drag handle or **Move** in Edit mode. Keep related totals together, check their order on a narrow screen and save.
+
+### How to delete Tile widgets
+
+Check incoming Filter connections first. Use **Remove widget** on the tile, confirm **Delete widget** with **OK** or choose **Cancel**, then save the page. The bin beside a KPI removes only that rule.
+
+<a id="whats-next--idea-icon"></a>
+
+### What's next
+
+Use a [Chart](/platform/pages/chart/) to compare many categories, [Chart v2](/platform/pages/chartv2/) for multiple datasets or [Rich Text](/platform/pages/richtext/) to explain a measure. See [Dashboard widgets](/platform/pages/#dashboard-widgets) for other choices.

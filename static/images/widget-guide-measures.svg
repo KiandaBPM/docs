@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="420" viewBox="0 0 510 420" role="img" aria-labelledby="heading details">
+<title id="heading">Which expression answers your question?</title>
+<desc id="details">Three requests for two, three and seven hours give three records, twelve hours in total or an average of four hours per request.</desc>
+<rect width="510" height="420" rx="14" fill="#f3f6fc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#192f51">
+<text x="255" y="40" font-weight="bold" font-size="23" text-anchor="middle">One record per request</text>
+<g text-anchor="middle" font-size="18">
+<g transform="translate(19 61)"><rect width="152" height="80" fill="#204798" rx="8"/><text x="76" y="28" fill="#fff">Request 1</text><text x="76" y="59" font-size="23" font-weight="bold" fill="#fff">2 hours</text></g>
+<g transform="translate(179 61)"><rect width="152" height="80" fill="#204798" rx="8"/><text x="76" y="28" fill="#fff">Request 2</text><text x="76" y="59" font-size="23" font-weight="bold" fill="#fff">3 hours</text></g>
+<g transform="translate(339 61)"><rect width="152" height="80" fill="#204798" rx="8"/><text x="76" y="28" fill="#fff">Request 3</text><text x="76" y="59" font-size="23" font-weight="bold" fill="#fff">7 hours</text></g>
+</g>
+<path d="M95 141v16H415v-16 M255 141v35m-7-7 7 7 7-7" fill="none" stroke="#385177" stroke-width="2.5"/>
+<g transform="translate(19 186)"><rect rx="8" width="472" height="66" fill="white" stroke="#cbd7e8"/><text x="14" y="26" font-size="20" font-weight="bold">Count</text><text x="14" y="51" font-size="18">How many requests?</text><text x="456" y="41" font-weight="bold" fill="#006956" font-size="22" text-anchor="end">3 requests</text></g>
+<g transform="translate(19 260)"><rect rx="8" width="472" height="66" fill="white" stroke="#cbd7e8"/><text x="14" y="26" font-size="20" font-weight="bold">Sum</text><text x="14" y="51" font-size="18">How many hours in total?</text><text x="456" y="41" font-weight="bold" fill="#006956" font-size="22" text-anchor="end">12 hours</text></g>
+<g transform="translate(19 334)"><rect rx="8" width="472" height="66" fill="white" stroke="#cbd7e8"/><text x="14" y="26" font-size="20" font-weight="bold">Average</text><text x="14" y="51" font-size="18">How many hours per request?</text><text x="456" y="41" font-weight="bold" fill="#006956" font-size="22" text-anchor="end">4 hours</text></g>
+</g></svg>

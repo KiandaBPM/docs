@@ -5,186 +5,108 @@ typora-root-url: ..\..\..\..\static
 weight: 3
 ---
 
-A dashboard **Rich Text widget** can be used to create custom rich text content on a dashboard page, such as an attractive banner or heading. It can provide optimum formatting options, such as bold and italics and the option to insert images or links.
+The **HTML widget** is called **Rich Text** in the dashboard toolbar. Use it to put a heading, instructions, an image or a link next to the work it explains. You can format the content in a visual editor or work with the underlying HTML in **Code View**.
 
+The content stays as you wrote it until someone edits the widget. That makes it useful for explaining what a figure means, which records a filter affects or how to request help. Use a [Tile](/platform/pages/tile/) for a changing total and a [List](/platform/pages/list/) for current records. Typing today's figure into a paragraph creates a figure someone must maintain.
 
+## Decide where the guidance belongs
+
+| Reader's need | Suggested approach |
+| --- | --- |
+| Identify a group of related widgets | Place a short Rich Text heading immediately above the group. |
+| Understand a choice or exception | Put one or two sentences beside the relevant control. Keep important instructions visible. |
+| Start a process or open a page | Use a [Link widget](/platform/pages/link/) for a prominent action. Use an inline link for supporting material within a sentence. |
+| Learn an unfamiliar sequence | Use a [Walk-through](/platform/pages/walkthrough/) for guided steps. Keep any reminder people need every day on the page. |
+
+A dashboard heading organises widgets. A Rich Text field inside a form belongs to that form. Choose the surface where the reader needs the guidance.
 
 ## How to get started
 
-To add a **Rich Text widget** to a dashboard:
+You need permission to edit the [dashboard](/platform/pages/). Check who will read the content and whether they can open any links and images you intend to use.
 
-1. Open the relevant dashboard page. To learn how to create your first dashboard page, go to [How to create a dashboard page](/platform/pages#how-to-create-a-dashboard-page). 
+1. Choose **Edit current page** > **Rich Text**. Enter a useful **Title** even if you intend to hide the widget header.
+2. Set **Layout columns**. Choose 12 for a heading across the full row or a smaller width for guidance beside a List. Choose a **Layout container** if you have created one.
+3. Choose a **Colour scheme** and decide whether to **Show header**. The header displays the widget title by default. If the content already begins with the same heading, use it in one place. **Hide frame** removes the surrounding panel.
+4. Review **Visible to** for users and groups, and **Device visibility**. All device and connection modes are initially selected. The page audience takes precedence. The browser receives the page configuration, so keep confidential information out of hidden widgets. Check the [page and widget access settings](/security/process-level-security/#dashboard-security).
+5. Select **OK** to open **Edit content**.
 
-   For this example, we'll open a dashboard page called 'Annual Leave' that currently only has a [List widget](/platform/pages/list/) on it:
+![Add Widget Rich Text shows the title, a 12-column width, Custom class, colour scheme, header, audience and device visibility.](/images/widget-guide-rich-layout.jpg)
 
-   ![Annual Leave dashboard page example](/images/dashboard-annual-leave-example.jpg)
+*Use the widget settings for the panel and the content editor for the information inside it.*
 
-2. Click on the **Edit current page** button from the top dashboard menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png), **Bin/Trash** button ![Bin trash button](/images/bin.png) and **Add layout container** button ![Dashboard Add layout container button](/images/dashboard-add-layout-container.jpg) are available):
+## Write and format the content
 
-   ![Click Edit current page button to go into Edit mode](/images/dashboard-edit-button.jpg)
+Start with the action or decision the reader needs to make. Keep the guidance close to the control it describes. Refer to the control by its label so that the instruction still works if the layout changes.
 
-3. Click on the **Rich Text widget** button in the Dashboard **Widget menu**.
+- Use **Style** for headings and paragraph styles. Use **Bold**, **Underline**, font size, family and colour sparingly. **Remove Font Style** helps remove unwanted formatting from pasted text.
+- Use an ordered list for a sequence and an unordered list for alternatives. Use **Paragraph** to adjust alignment. Use **Table** for short comparisons and check that the columns fit on a phone.
+- Select descriptive words and choose **Link** to add a destination. Test the link as a member of the page audience.
 
-   ![Select the Rich Text button in the Dashboard Widget menu](/images/dashboard-select-richtext.jpg)
+### Add a picture
 
-4. The **Add widget** dialog box opens with a range of options for your new **Rich Text widget**.
+Choose **Select a picture** to open file storage. Search for an existing image first. If you have permission, create a folder or upload a file and select it. Check the file's location and intended audience before using it. A reader who can see the page may have different access to the file.
 
-   ![Dashboard Add widget dialog box](/images/dashboard-add-widget-dialog.jpg)
+Keep the instructions in text, including any information essential to understanding an image. Give meaningful images a text alternative. Size the image for the widget and check it on a narrow screen. When replacing a picture, check for other uses before deleting anything from storage.
 
-   Choose the options you want:
+### Work in Code View
 
-   - **Title** - You can insert the title you want for your **Rich Text widget**. In our example, we'll call it 'Information'.
+Select **Code View** to inspect or edit the HTML. You can paste a prepared HTML fragment here. Use simple headings, paragraphs, lists and links. Keep scripts out of the HTML widget. Switch back to the formatted view and check the result before confirming.
 
-   - **Layout columns** - You can choose how wide you want your **Rich Text widget** to be. You can choose from 1 to 12 columns in width by clicking on the blue bar. For example click half-way across the blue bar to create a widget that is 6 columns wide, or click on the right of the blue bar to create a column that is 12 columns wide.
+![Code View shows a paragraph wrapped in opening and closing HTML paragraph tags.](/images/widget-guide-html.jpg)
 
-   - **Colour scheme** - You can choose from six colour options for the header of the widget (Navy, Green, Blue, Amber, Red or White).
+*Code View and the visual editor describe the same content. A change in one affects the other.*
 
-   - **Show header** - You can choose whether or not you want the header of your Dashboard widget to be shown.
+### Create a dashboard section heading
 
-   - **Visible to** - You can determine who will be able to see the **Rich Text widget**. You can select single or multiple Users or Groups, or a combination of the two. You can select Users or Groups in the right-hand menu so that the options shown in the drop-down list are either individual users or Groups.
+For a section that spans several widgets, put a full-width Rich Text widget before the group. Use a short heading in the body and clear **Show header** if it would repeat the title.
 
-     To find out more about pre-defined Groups on Kianda, go to [Users & Groups](/platform/administration/users).
-
-     - **Note - Dashboard page security**: When a dashboard page is first created, the users(s)/group(s) who will be able to view the dashboard are selected in the '**Visible to**' option in the **Create dashboard page** dialog box (see Step 3 in [How to create a Dashboard page](/platform/pages#how-to-create-a-dashboard-page)). 
-
-       You can also edit or update this setting at any point to change who has permission to view a particular dashboard page. This higher dashboard-level security setting will take precedence over the security settings ('Visible to') that are applied to the *individual widgets* within the dashboard (such as the Rich Text widget, in this case).
-
-       See [Dashboard security](/security/process-level-security#dashboard-security) and [Widget security](/security/process-level-security#widget-security) for more information.
-   
-   - **Layout container** - This option will only display if you have already created layout containers for your Dashboard page. Here, you can select which layout container you want your new **Link widget** to be placed in.
-   
-     A layout container is a simple way to organise, arrange and move the widgets you add to your dashboard. To learn more about layout containers, go to [How to add layout containers to a Dashboard page](/platform/pages#how-to-add-layout-containers-to-a-dashboard-page).
-   
-     In this example, we can select to place our new Rich Text widget into one of three layout containers - Top, Middle or Bottom:
-
-		![Dashboard Add widget dialog box select Layout container](/images/dashboard-select-layout-container.jpg)
-		
-	- **Device visibility** - You can choose what devices and types of internet connections the dashboard **Rich Text widget** will be visible on - select all the options you want from Desktop, Tablet, Mobile, Wi-Fi and Flight mode as to when the device can view the dashboards. By default, all options are selected.
-
-![Device visibility](/images/devicevisibility.png)
-
-5. Click on **OK** when you've completed the **Add widget** dialog box.
-
-6. An **Edit content** dialog box automatically opens:
-
-   ![Dashboard Rich Text widget Edit content dialog box](/images/dashboard-richtext-edit-dialog.jpg)
-
-   - Insert the content you want to appear in your **Rich Text widget** by using the available options.
-
-   - Insert the text you want to appear in the body of the **Edit content** dialog box. You can choose from an wide array of styles and formats, including: **Style**, **Colour**, **Bold**, **Underline**, **Remove font style**, **Font size**, **Font family**, **Unordered list**, **Ordered list**, **Paragraph**, and **Table**. 
-
-   - You can also choose to insert a **Link** or **Picture** or to switch to **Code view** (if you click on **Code view** button ![Code view button](/images/code.png)you can copy HTML code directly into the text). 
-
-   - If you click on the **Picture** button ![Picture button](/images/picture-button.jpg)you will be redirected to the **File storage** area where you can search for existing images stored in the Kianda file system, you can also create a folder, upload or delete a file. 
-
-   ![Storage files management area](/images/storage-files-upload.jpg)
-
-   
-
-   For our example, we will insert text details relating to the Annual Leave dashboard, format them as we want, and also insert a suitable image:
-
-   ![Dashboard Rich Text widget Edit content dialog box example](/images/dashboard-richtext-edit-content.jpg)
-
-   
-
-7. Click on the **OK** button when you are finished inserting the content you want in your **Rich Text widget** or click on **Close** to exit the dialog box without saving. 
-
-8. Your **Rich Text widget** will now be displayed on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the insertion of the new widget.
-
-   ![Dashboard Rich Text widget example](/images/dashboard-richtext-example.jpg)
-
-
-
-### How to edit Rich Text widgets
-
-To edit a **Rich Text widget** on a dashboard:
-
-1. In the dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to view the page in [Dashboard Edit mode](/platform/pages#dashboards-edit-mode) (in which the **Widget menu**, **Settings** button ![Settings](/images/settings.png) and **Bin/Trash** button ![Bin trash button](/images/bin.png) are available).
-
-2. Click on the Rich Text widget's **Update configuration** (Edit) button ![Dashboard update configuration button](/images/dashboard-update-configuration.jpg).
-
-   ![Select Dashboard Rich Text widget Update configuration button](/images/dashboard-richtext-edit-example.jpg)
-
-3. The **Edit content** dialog box opens, enabling you to make whatever changes you want to the content of the Rich Text widget using the same range of options as outlined in Step 6 of [How to get started](/platform/pages/richtext#how-to-get-started).
-
-4.  Making the changes you want and then click **OK**. 
-
-5. The updated **Rich Text widget** will be shown on the Dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
-
-### How to move Rich Text widgets
-
-To move a **Rich Text widget** on a dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-2. Select the widget's **drag handle** button ![Dashboard widget drag handle button](/images/dashboard-widget-draghandle.jpg). 
-3. Drag and drop the widget where you want it to go on your dashboard. 
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-  In our example, we could move the new Rich Text widget to the left of the List widget:
-
-  ![Move a Dashboard Rich Text widget](/images/dashboard-richtext-move.jpg)
-
-
-
-### How to delete Rich Text widgets
-
-To delete a **Rich Text widget** from your dashboard:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the widget's **Remove widget** (Bin/Trash icon) button ![Bin icon](/images/binicon.png).
-
-   ![Delete Dashboard Rich Text widget](/images/dashboard-richtext-delete.jpg)
-
-3. A **Delete widget** dialog box will open. Click on **OK** to delete the widget (or click on **Cancel** if you wish to cancel the deletion).
-
-   ![Dashboard Delete widget dialog](/images/dashboard-delete-widget-dialog.jpg)
-
-4. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-   
-
-   
-
-
-### How to edit Rich Text widget settings
-
-To update or edit your **Rich Text widget** settings:
-
-1. On your dashboard, click on the **Edit current page** button ![Edit button](/images/edit-current-page.jpg) in the top menu to go into [Dashboard Edit mode](/platform/pages#dashboards-edit-mode).
-
-2. Click on the **Update widget settings** (Cog) button ![Dashboard Update widget settings button](/images/cog-shared-process.jpg).
-
-   ![Dashboard Update widget settings button](/images/dashboard-richtext-edit-widget-settings.jpg)
-
-3. The **Edit widget** dialog box will open, enabling you to make changes to any of the available options (the same options as were available in the **Create widget** dialog box discussed in Step 4 of [How to get started](/platform/pages/richtext#how-to-get-started)).
-
-   ![Dashboard Rich Text widget Edit widget dialog box](/images/dashboard-richtext-edit-widget-dialog.jpg)
-
-   In our example, we could choose to make increase the width of the **Rich Text widget** to be 7 columns wide, by clicking to the right of the existing blue bar.
-
-4. Click on **OK** to confirm the changes you've made to the widget settings (or click on **Close** if you don't want to retain any changes).
-
-5. The updated **Rich Text widget** will display on your dashboard. Click on **Save** ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu to save the changes you've made.
-
-
+With the default panel style, enter `widget-section-title` in **Custom class** for a subtle bottom divider and a clear background. Check the result with your [workspace styles](/low-code/global-css/). For the separate form pattern using `section-title` and `panel-card`, see [Panel controls](/platform/controls/layout/panel/).
 
 ### Saving changes
 
-Make sure to save any changes you make to your **Rich Text widget** by clicking on the **Save** button ![Dashboard Save button](/images/dashboard-save-button.jpg) in the dashboard top menu. If you leave the dashboard without saving the changes you have made to a widget, the next time you visit the dashboard it won't include any of the changes made to it since the dashboard page was last saved.
+Select **OK** in **Edit content** to return to the dashboard. Select **Save changes** in the top toolbar. **Close** leaves the dialog without confirming a change. Reopen the page in View mode to check formatting, links and placement.
 
+## Worked example — explain why a total stays the same
 
+A supplier dashboard has a **Total suppliers** tile, a payment terms [Filter](/platform/pages/filter/) and a **Supplier directory** List. The Filter is connected only to the List. Readers may wonder why the tile still shows two after they narrow the List to one supplier.
 
-## What's next  ![Idea icon](/images/18.png)
+1. Add **Rich Text** and enter **Reading the supplier dashboard** as the title. Keep **Show header** selected.
+2. In **Edit content**, write “Choose a payment term to narrow the Supplier directory. Total suppliers still counts everyone in the directory you can see.”
+3. Select **OK**. Move the note above the Filter, save the page and select a term.
 
-Now that you've learned about the **Dashboard Rich Text widget**, find out more about the other types of **Dashboard widget** you can add to your Kianda dashboard:
+![Edit content contains a two-sentence explanation of the payment term filter and Total suppliers.](/images/widget-guide-note.jpg)
 
-- [Chart widget](/platform/pages/chart/)
-- [Filter widget](/platform/pages/filter/)
-- [Link widget](/platform/pages/link/)
-- [List widget](/platform/pages/list/)
-- [Tile widget](/platform/pages/tile/)
-- [Walkthrough widget](/platform/pages/walkthrough/)
-- [Custom dashboard widget]( /platform/pages/custom/)
+![The heading Reading the supplier dashboard appears once, with the short note beneath it.](/images/widget-guide-reading.jpg)
+
+**Expected result.** The note stays visible when the List changes. It explains the independent total without repeating a value that can go out of date. If you later connect the Filter to the tile, update the wording at the same time.
+
+## If the guidance is difficult to use
+
+| Symptom | Check |
+| --- | --- |
+| The heading appears twice | Compare **Show header** with the first line of content. |
+| The image appears only for the designer | Check the file location and the reader's access. Check that the file still exists. |
+| A heading looks different on another page | Compare **Custom class**, the panel style, **Hide frame** and any workspace CSS. |
+| A phone user sees the instruction without its control | Compare device visibility and the order of the widgets on a narrow screen. |
+
+### How to edit Rich Text widgets
+
+Choose **Edit current page** and the **Update configuration** pencil. Edit the body in **Edit content**, select **OK** and save the dashboard.
+
+### How to edit Rich Text widget settings
+
+Use **Update widget settings** (the cog) to change the title, width, header, class or audience. Confirm with **OK** and save.
+
+### How to move Rich Text widgets
+
+Use the drag handle or **Move** in Edit mode. Keep a section heading before its widgets when the layout stacks, then save.
+
+### How to delete Rich Text widgets
+
+Use **Remove widget** on the note, then **OK** in **Delete widget** or **Cancel** to keep it. Save the page. Manage shared files separately in file storage.
+
+<a id="whats-next--idea-icon"></a>
+
+## What's next
+
+Explain a [Chart](/platform/pages/chart/), add a [Walk-through](/platform/pages/walkthrough/) or compare the other [Dashboard widgets](/platform/pages/#dashboard-widgets).
