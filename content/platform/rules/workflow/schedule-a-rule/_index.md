@@ -6,6 +6,10 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+**Schedule a rule** arranges for a selected rule to run later, once or repeatedly. Choose the event that creates the scheduled task, the target rule that will run and when the schedule should end. If the action should happen during the same click, a sequence of ordinary rules may be enough.
+
+**Example — send reminders every other Monday**
+
 A buyer wants to remind a reviewer every other Monday at 10:00 and stop after two reminders. Use **Schedule a rule** on **Submit** to set up the task. Select the reminder email as its target so the task runs just that rule.
 
 <picture>

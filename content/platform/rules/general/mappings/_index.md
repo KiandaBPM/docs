@@ -6,6 +6,12 @@ weight: 3
 
 ## Introduction
 
+A **mapping** pairs a value with the field that should receive it. Input mappings send values to an operation. Success or results mappings bring returned values into the form. An error mapping can capture a reported failure for diagnosis.
+
+Plan for a successful operation that returns no matching data as well as an operation that fails. An error mapping alone cannot tell you that a lookup found no rows.
+
+**Example — distinguish no match from an error**
+
 A buyer enters a new supplier code and the previous supplier's name stays on the form. What went wrong? **Find items** can finish without returning a row. In that case there is no new name to map, and the previous value can remain. Reset the result before each lookup and handle a reported error separately.
 
 <picture>
@@ -17,7 +23,7 @@ A buyer enters a new supplier code and the previous supplier's name stays on the
 
 ## When to use
 
-A mapping pairs a value with the field that should receive it. Read the arrow on the panel before selecting the fields.
+Read the arrow on the mapping panel before selecting the fields. Check which side supplies the value and which side receives it.
 
 ![Input mapping sends a form value to the data source. Results and error mappings put returned values or a message into form fields.](/images/mapping-value-direction.svg)
 

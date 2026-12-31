@@ -6,6 +6,10 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+**Calculate time** measures the interval between a start and an end and writes the result to a numeric field. Choose the unit and decide whether the calculation should include all elapsed time or only business hours. If partial hours matter, check the setting for counting full hours.
+
+**Example — measure a delay in hours**
+
 The buyer needs an order by 14:00. The supplier promises it for 15:45 on the same day. **Calculate time** can put the difference, **1.75 hours**, in a Number field. The 45 minutes are three quarters of an hour.
 
 ![From Needed by at 14:00 to Promised for at 15:45 is one full hour plus 45 minutes, or 1.75 hours.](/images/delivery-duration.svg)

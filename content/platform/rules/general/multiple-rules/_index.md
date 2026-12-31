@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+Several rules can respond to the same event. When one rule supplies a value that the next rule needs, check the order in which they run. A later rule can also replace a value set by an earlier one.
+
+Check the trigger and the type of rule as well as its position. Validation can stop the action before ordinary rules run. Saving and closing take place after the ordinary rules.
+
+**Example — clear before looking up a supplier**
+
 A buyer looks up a supplier, then mistypes the next code. The previous supplier's name is still on the form. To prevent that, put two rules on the code field. **Reset the result first**, then **look up the new code**. Only a match should replace the reset value.
 
 <picture>

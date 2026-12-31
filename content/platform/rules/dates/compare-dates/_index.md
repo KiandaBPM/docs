@@ -6,7 +6,11 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-A delivery is late only if the supplier promises it **after** the deadline. Use **Compare dates** to write **Late** or **On time** into a field. For a 14:00 deadline, a promise of 14:00 is on time. A promise of 14:01 is late.
+**Compare dates** tests one date or time against another and lets you store a result for each outcome. Define what should happen when the two values are equal. Include times if two events on the same day can lead to different decisions.
+
+**Example — decide whether a delivery is late**
+
+A buyer considers delivery late only **after** the deadline. For a 14:00 deadline, a promise of 14:00 should write **On time** and 14:01 should write **Late**.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/delivery-deadline.gif">

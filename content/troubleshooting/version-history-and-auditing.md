@@ -6,7 +6,13 @@ typora-root-url: ..\..\..\static
 
 ## Introduction
 
-A buyer asks why a purchase now shows **14 days** for payment when the original quote said **30 days**. Start with **Process history** on the saved request. It shows who saved each version and which values changed. If the question is when a designer added the payment terms field, open the design’s **Version history** instead.
+Kianda keeps separate histories for a process design and for each record created from it. **Version history** in Designer helps you trace changes to forms, fields and rules. **Process history** on a record shows who saved each version and which values changed.
+
+Choose the history that matches the question before comparing versions. You can inspect a change without restoring an earlier version.
+
+**Example — trace a change to payment terms**
+
+A buyer asks why a purchase now shows **14 days** for payment when the original quote said **30 days**. Compare the saved versions of that request in **Process history**. To find when a designer added the payment terms field, open the design's **Version history** instead.
 
 ![Designer version history shows fields added to a design. Process history shows fields modified on one saved request.](/images/audit-design-or-request.svg)
 

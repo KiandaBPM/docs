@@ -6,7 +6,13 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-Use the **Expression builder** to insert a field value into a message, calculate a result or add a link to the current record. For example, a reviewer needs to know what someone ordered. Write the sentence once and let each purchase request supply its own item.
+An **expression** combines values to produce a result when Kianda evaluates it. Fixed text and numbers are constants. A field reference supplies the value from the current record. Operators combine values, and functions perform calculations or format the result.
+
+Use the **Expression builder** to insert a field value into a message, calculate a result or add a link to the current record.
+
+**Example — include a purchase description in an email**
+
+A reviewer needs to know what someone ordered. Write the sentence once and let each purchase request supply its own item.
 
 ![The field label Item or service becomes the token [itemOrService] and displays Conference microphones in the example sentence.](/images/expression-label-to-value.svg)
 

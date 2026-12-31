@@ -4,7 +4,11 @@ typora-root-url: ..\..\..\..\..\static
 weight: 5
 ---
 
-Start with what you have. If a buyer uploads a quote, you can copy it to a second File field. If the quote is already in a storage folder, you can make it available on the form by its path. To let someone open a file without signing in, first check whether **anyone who receives the link** may see it.
+**File management rules** let a process generate, convert, combine, copy or share documents. Identify the source, the destination and who needs access to the result. A File field can receive a document for the current record. A link gives the recipient a way to open a file stored elsewhere.
+
+**Example — handle a supplier quote**
+
+A buyer can copy an uploaded quote to another File field or use an existing file's path to bring a stored quote into the form. Before sharing an anonymous link, check whether **anyone who receives the link** may see it.
 
 ![A file in a field can be copied to another field. A stored file can be selected by path. A file approved for anonymous access can be shared by link.](/images/file-rule-selection.svg)
 

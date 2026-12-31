@@ -4,7 +4,11 @@ typora-root-url: ..\..\..\..\..\static
 weight: 3
 ---
 
-Give a supplier access to a **Supplier response** form without a Kianda sign-in. **Anonymous form link** creates the link and writes it to a field. A separate **Send email** rule can deliver it.
+**Anonymous form link** creates a link to a selected form on an existing process instance. It lets the recipient work on that record without signing in to Kianda. The rule stores the link in a field. Check which form and information the recipient will see before sharing it.
+
+**Example — collect a supplier response**
+
+Give a supplier access to **Supplier response** on a purchase request. A separate **Send email** rule can deliver the stored link.
 
 ## When to use
 

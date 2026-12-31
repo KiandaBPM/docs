@@ -6,7 +6,11 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-A buyer needs the order on **15 January 2027**. The supplier expects **01/15/2027** on the purchase document. Use **Format date** to write that text to a separate field. Keep the original Date field for comparisons and calculations.
+**Format date** turns a date or time into text using a pattern you choose. Use it when a document, message or destination field needs a particular representation. Keep the original Date field for comparisons and calculations.
+
+**Example — match a supplier’s date format**
+
+A buyer needs the order on **15 January 2027**. The supplier expects **01/15/2027** on the purchase document. Write that text to a separate field.
 
 ![15 January 2027 written as 15/01/2027 with DD first and 01/15/2027 with MM first. The year stays last.](/images/delivery-patterns.svg)
 

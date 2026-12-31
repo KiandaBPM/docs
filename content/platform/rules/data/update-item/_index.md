@@ -7,6 +7,10 @@ weight: 4
 
 ## Introduction
 
+**Update item** writes values to an existing item in a connected data source. First identify the item, then map only the fields you intend to change. Use a stable identifier when several records can have the same display name. Choose **Create item** if the operation should add another record.
+
+**Example — rename one maintenance task**
+
 A maintenance team needs to change `Inspect pump` to `Inspect pump seal`. Another task has the same original title. Use **Update item** with the first task's ID to change just that task's title.
 
 <picture>

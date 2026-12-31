@@ -4,6 +4,12 @@ typora-root-url: ..\..\..\..\..\static
 weight: 1
 ---
 
+**Send email** sends a message when the event and conditions you configure occur. You can combine fixed wording with values from the current record and attach documents from File fields.
+
+Decide who should receive the message and when the information will be ready. If another rule generates an attachment, make sure it runs before the email rule. Check the recipient fields separately from any addresses mentioned in the message body.
+
+**Example — send a document to the reviewer**
+
 Send a reviewer the details of a purchase and the completed review document. The reviewer owns **Purchase approval**. The supplier’s contact address belongs in the message body. Putting it in **To** would send the review to the supplier.
 
 ![The Purchase approval owner is the recipient. The supplier contact goes in the body and Review document supplies the attachment.](/images/email-recipient-and-content.svg)

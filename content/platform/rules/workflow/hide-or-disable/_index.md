@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+Use **Hide or disable** to change how a control, panel or form appears during a task. Hide information that is irrelevant to the current choice. Disable an input when the answer should remain visible but the person should not change it. Record security determines who can open the record.
+
+Plan both outcomes. If a change reveals a panel, decide what should happen when the person clears or replaces the triggering value.
+
+**Example — show a panel after a selection**
+
 Keep a purchase request short by showing **Supplier details** only after someone selects a **Supplier**. Clear the selection and the details disappear again. The **Supplier** list stays visible throughout.
 
 <picture>
@@ -16,8 +22,6 @@ Keep a purchase request short by showing **Supplier details** only after someone
 *Purchase request preview. A separate lookup supplies the code and payment terms.* [Replay the GIF](/images/supplier-panel.gif) · [View the still](/images/supplier-panel-still.jpg)
 
 ## When to use
-
-Use **Hide or disable** to change what someone can see or edit. You can apply an action to a field, a panel or a form.
 
 | What you want to do | Action |
 | --- | --- |

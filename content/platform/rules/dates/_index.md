@@ -4,6 +4,12 @@ weight: 7
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Date rules** work with dates and times already available to a process. Choose by the result you need. **Add time to date** produces a date, **Calculate time** measures an interval, **Compare dates** distinguishes outcomes and **Format date** produces text for display or export.
+
+Keep a Date field for later calculations, even if a document needs a formatted copy.
+
+**Example — choose a delivery calculation**
+
 A supplier promises delivery at **15:45** on Friday 15 January 2027. The buyer needs the order by **14:00** that day. Choose a [rule](/platform/rules/) by what you want to put on the purchase request.
 
 | What the buyer needs | Choose | Result in this example |
