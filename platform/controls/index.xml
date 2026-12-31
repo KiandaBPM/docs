@@ -1,58 +1,96 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Controls</title><link>https://docs.kianda.com/platform/controls/</link><description>Recent content in Controls on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/controls/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Control properties</title><link>https://docs.kianda.com/platform/controls/properties/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/properties/</guid><description>
-&lt;p>Each process, form and control (field) will have the properties associated with it displayed in the right-hand pane of the &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a> view.&lt;/p>
+&lt;p>The right-hand pane in &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a> changes with your selection. To change the width of &lt;strong>Asset code&lt;/strong>, for example, select the text box itself. Selecting the surrounding panel changes the width of the whole card.&lt;/p>
+&lt;p>Open a test process in &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Start by checking the heading in the right-hand pane.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>To change…&lt;/th>
+&lt;th>Select…&lt;/th>
+&lt;th>Check for…&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The width of the entire process&lt;/td>
+&lt;td>The process when you open the design&lt;/td>
+&lt;td>&lt;strong>Process properties&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The Request tab or its information area&lt;/td>
+&lt;td>The &lt;strong>Request&lt;/strong> form&lt;/td>
+&lt;td>&lt;strong>Form properties&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A white card and all the space available to its inputs&lt;/td>
+&lt;td>The panel&amp;rsquo;s outer handle&lt;/td>
+&lt;td>&lt;strong>Field properties&lt;/strong> with &lt;strong>Field type&lt;/strong> set to &lt;strong>Panel&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>One input inside the card&lt;/td>
+&lt;td>The input&amp;rsquo;s own handle&lt;/td>
+&lt;td>&lt;strong>Field properties&lt;/strong> with &lt;strong>Field type&lt;/strong> set to &lt;strong>Text box&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The wording in a blue heading&lt;/td>
+&lt;td>The &lt;a href="https://docs.kianda.com/platform/controls/layout/richtext/">Richtext&lt;/a> above the panel, then its pencil&lt;/td>
+&lt;td>The &lt;strong>Richtext&lt;/strong> editor&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="process-properties">Process properties&lt;/h2>
-&lt;p>When you go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and then click on a process, you will see the &lt;strong>Process properties&lt;/strong> for that process in the right-hand pane.&lt;/p>
-&lt;p>The Process properties include:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Title&lt;/strong> - the title of the process, for example Quarterly Training Request&lt;/li>
-&lt;li>&lt;strong>Page layout&lt;/strong> - you can click on &lt;strong>Wide&lt;/strong> &lt;img src="https://docs.kianda.com/images/wide-resized.png" alt="Wide button">or &lt;strong>Narrow&lt;/strong> &lt;img src="https://docs.kianda.com/images/narrow-resized.png" alt="Narrow button"> to change the process layout.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/process-properties-trainingprocess.jpg" alt="Process and form properties">&lt;/p>
-&lt;p>In the example shown here, the &amp;lsquo;Training Process&amp;rsquo; has two forms: &amp;lsquo;Training Request&amp;rsquo; and &amp;lsquo;Training Approval&amp;rsquo;. When you open the process, the &lt;strong>Process properties&lt;/strong> are shown. If you click on one of the forms within the process, the &lt;a href="#form-properties">&lt;strong>Form properties&lt;/strong>&lt;/a> associated with that particular form will then be shown in the right-hand pane.&lt;/p>
+&lt;p>When you open a design, check &lt;strong>Title&lt;/strong> and &lt;strong>Page Layout&lt;/strong>. Use &lt;strong>Wide&lt;/strong> &lt;img src="https://docs.kianda.com/images/wide-resized.png" alt="Outward arrows"> or &lt;strong>Narrow&lt;/strong> &lt;img src="https://docs.kianda.com/images/narrow-resized.png" alt="Inward arrows"> to change the space available to the process. Use &lt;a href="#field-properties">field widths&lt;/a> if you only need to rearrange controls inside one section.&lt;/p>
 &lt;h2 id="form-properties">Form properties&lt;/h2>
-&lt;p>When you click on a form, the &lt;strong>Form properties&lt;/strong> appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/form-properties-trainingprocess.jpg" alt="Form properties">&lt;/p>
-&lt;p>The Form properties include:&lt;/p>
+&lt;p>Select the form tab, for example &lt;strong>Request&lt;/strong>. Expand &lt;strong>Form properties&lt;/strong> if the section is closed.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/layout-guide-form.jpg" alt="Form properties for Request with Visible selected, Show info clear and Form submit rules below.">&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - the form title, for example Training Request&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - click on this checkbox if you want the form to be visible to users&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Show info&lt;/strong> - click on this checkbox if you want details (such as the form owner, the design version and when the form was started and completed) to be displayed at the bottom of the form.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Title&lt;/strong> identifies the form. To change a section heading in the form, select its Richtext field instead.&lt;/li>
+&lt;li>&lt;strong>Visible&lt;/strong> controls whether the form appears. Check the workflow and ownership as well if a person cannot use it.&lt;/li>
+&lt;li>&lt;strong>Show info&lt;/strong> displays details at the bottom of the form, such as the owner, design version and start or completion information.&lt;/li>
 &lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/form-properties-show-info-version.jpg" alt="Form information">&lt;/p>
-&lt;p>Underneath the Form properties you will see &lt;strong>Form submit rules&lt;/strong> - go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> to find out more about the rules that can be applied to forms.&lt;/p>
-&lt;p>Click on one particular field (control) in the form - for example a text box - to see the &lt;a href="#field-properties">&lt;strong>Field properties&lt;/strong>&lt;/a> associated with that field.&lt;/p>
+&lt;p>&lt;strong>Form submit rules&lt;/strong> belong to this form. To check a rule that opens help when someone selects &lt;strong>View instructions&lt;/strong>, select the &lt;a href="https://docs.kianda.com/platform/controls/layout/dialog/#open-the-dialog-from-a-button">button&lt;/a> and expand its &lt;strong>Rules&lt;/strong>.&lt;/p>
 &lt;h2 id="field-properties">Field properties&lt;/h2>
-&lt;p>When you select any field within a form (by clicking on the field name or field drag handle button &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle button">) - such as User picker, list or text box - the &lt;strong>Field properties&lt;/strong> associated with that field will appear in the right-hand pane.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/field-properties-trainingprocess2.png" alt="Field properties">&lt;/p>
-&lt;p>In the example shown here, the Employee Name field has been selected and the &lt;strong>Field properties&lt;/strong> associated with it include the &lt;strong>Field type&lt;/strong> (&lt;strong>Text box&lt;/strong> in this case) and the &lt;strong>Title&lt;/strong> of the field.&lt;/p>
-&lt;p>The options within the Field properties menu are:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Show Title&lt;/strong> - show the title of the field&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Required&lt;/strong> - tick this checkbox to make this field mandatory for users to fill out (this will be denoted by an asterix beside the field name)&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enabled&lt;/strong> - tick this checkbox to make the field enabled for users to fill out&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Visible&lt;/strong> - tick this checkbox to make the field visible to users&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Layout&lt;/strong> - change the width of the field by clicking on the bar in the Layout box until you see the desired size. Click on the arrow beside Layout to see the Mobile Layout and click on the bar to change the width of the field when viewed on a mobile phone. The layout is split into 12 different bootstrap grid columns (a responsive CSS framework) - for example, a layout set to 6 columns would make the element span half of the screen/canvas.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/textboxsize-frame2.png" alt="Changing text box width">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>Underneath the Field properties menu, you will see &lt;strong>Rules&lt;/strong> - go to &lt;a href="https://docs.kianda.com/platform/rules/">Rules&lt;/a> to find out more about the rules that can be applied to fields.&lt;/p>
+&lt;p>Select a field by its label or handle. Check &lt;strong>Field type&lt;/strong> and &lt;strong>Title&lt;/strong> before making changes. The available settings depend on the control.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>What to check in the running form&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Show title&lt;/strong>&lt;/td>
+&lt;td>Does the field need a label? A &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/#build-two-sections-on-one-form">Richtext heading above a panel&lt;/a> already supplies the section title. Leave both extra titles off and keep the input labels visible.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Required&lt;/strong>&lt;/td>
+&lt;td>A mandatory input has an asterisk. Check the &lt;a href="https://docs.kianda.com/platform/controls/actions/button/#decide-when-to-submit-and-close">button&amp;rsquo;s validation settings&lt;/a> before relying on the check.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Enabled&lt;/strong>&lt;/td>
+&lt;td>Can the intended person change the answer? Clear this for a value they should only read.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Visible&lt;/strong>&lt;/td>
+&lt;td>Should the field appear at this point? If a rule changes visibility, try both outcomes.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Layout&lt;/strong>&lt;/td>
+&lt;td>How much of the available row should this field use? Expand the arrow to check &lt;strong>Mobile Layout&lt;/strong> separately.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use the pencil for settings specific to the control, including &lt;strong>Custom CSS class name&lt;/strong>. For a blue heading above a white card, put &lt;code>section-title&lt;/code> on the Richtext and choose its blue &lt;strong>Colour scheme&lt;/strong>. Put &lt;code>panel-card&lt;/code> on the Panel. The width bars set how much space each control uses.&lt;/p>
+&lt;h3 id="put-two-fields-side-by-side-on-desktop">Put two fields side by side on desktop&lt;/h3>
+&lt;ol>
+&lt;li>Place &lt;strong>Asset code&lt;/strong> and &lt;strong>Location&lt;/strong> inside a 12-column &lt;strong>Equipment details&lt;/strong> panel.&lt;/li>
+&lt;li>Select &lt;strong>Asset code&lt;/strong>. On the &lt;strong>Layout&lt;/strong> bar choose &lt;strong>6&lt;/strong>. Expand the layout options and choose &lt;strong>12&lt;/strong> on &lt;strong>Mobile Layout&lt;/strong>.&lt;/li>
+&lt;li>Repeat for &lt;strong>Location&lt;/strong>. Keep the panel at &lt;strong>12&lt;/strong> on both bars.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/layout-guide-widths.jpg" alt="Field properties for the Asset code text box. Layout uses 6 columns and Mobile Layout uses 12.">&lt;/p>
+&lt;p>&lt;em>Each field uses half the card on desktop. In Mobile preview, each uses a full row. If the whole card shrinks, check the selected field type and restore the panel to 12.&lt;/em>&lt;/p>
 &lt;h2 id="saving-changes-and-version-history">Saving changes and version history&lt;/h2>
-&lt;p>Make sure to save any changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save">. You will always have the option to revert back to previous versions of your form by clicking the &lt;strong>Design Version History&lt;/strong> &lt;img src="https://docs.kianda.com/images/version8.png" alt="Version button"> button in the top right corner.&lt;/p></description></item><item><title>Platform: Input controls</title><link>https://docs.kianda.com/platform/controls/input/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/</guid><description>
+&lt;p>Select &lt;strong>Save&lt;/strong> in Designer and choose &lt;strong>Run&lt;/strong>. Compare &lt;strong>Desktop preview&lt;/strong>, &lt;strong>Tablet preview&lt;/strong> and &lt;strong>Mobile preview&lt;/strong>. Use fictional data and exit the preview without saving or submitting the form to avoid creating a record. Use &lt;a href="https://docs.kianda.com/platform/designer/#version-history">Version History&lt;/a> to review earlier designs before reverting.&lt;/p></description></item><item><title>Platform: Input controls</title><link>https://docs.kianda.com/platform/controls/input/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/input/</guid><description>
 &lt;p>A purchase request has one delivery date, but it can have several items. Put &lt;strong>Needed by&lt;/strong> on the form. Put &lt;strong>Description&lt;/strong>, &lt;strong>Qty&lt;/strong> and &lt;strong>Unit price&lt;/strong> in a &lt;strong>Table&lt;/strong> so each item has its own values.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/input-purchase-layout.svg" alt="One supplier and one delivery date belong to the purchase. Each row has its own description, quantity and unit price.">&lt;/p>
 &lt;h2 id="getting-started-with-input-controls">Getting started with Input controls&lt;/h2>
@@ -124,7 +162,7 @@
 &lt;p>Use &lt;strong>Run&lt;/strong> in an isolated test process with notifications and external actions disabled. Check that the placeholder disappears when you type. If you added a table and a delivery date, add another row and confirm that the date appears only once. Stop before submitting unless you intend to create a record. A submission from Designer preview can create a real process instance.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Build &lt;a href="https://docs.kianda.com/platform/controls/input/table/">purchase lines&lt;/a>, &lt;a href="https://docs.kianda.com/platform/rules/tables/aggregate-table/">total the rows&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/input/number/#check-every-purchase-line">check each quantity and price&lt;/a>. For a conditional field, try &lt;a href="https://docs.kianda.com/platform/controls/input/toggle/">requiring an address for delivery&lt;/a>.&lt;/p></description></item><item><title>Platform: Layout controls</title><link>https://docs.kianda.com/platform/controls/layout/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/controls/layout/</guid><description>
-&lt;p>Use &lt;strong>Layout&lt;/strong> to group fields, show instructions or bring a separate record into a form. For example, use &lt;strong>Panel&lt;/strong> to group the subcontractor&amp;rsquo;s contact details and &lt;strong>Sub-Form&lt;/strong> to display a certificate with its own record.&lt;/p>
+&lt;p>Use &lt;strong>Layout&lt;/strong> to organise a form. On an equipment request, group the asset code and location under &lt;strong>Equipment details&lt;/strong>. Give the person arranging the visit a separate &lt;strong>Site access&lt;/strong> section.&lt;/p>
 &lt;h2 id="getting-started-with-layout-fields">Getting started with Layout fields&lt;/h2>
 &lt;p>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, open a test process you can edit. You need &lt;strong>Administrator&lt;/strong> or &lt;strong>Design business process&lt;/strong> access. Select the destination form and expand &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Layout&lt;/strong>.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/subform-menu.jpg" alt="Layout in Designer lists Panel, Dialog, Richtext, Field group and Sub-Form">&lt;/p>
@@ -161,17 +199,24 @@
 &lt;/table>
 &lt;h3 id="how-to-add-edit-move-and-delete-layout-fields">How to add, edit, move and delete Layout fields&lt;/h3>
 &lt;h4 id="how-to-add-layout-fields">How to add Layout fields&lt;/h4>
-&lt;p>Choose the control from &lt;strong>Layout&lt;/strong>. For a &lt;strong>Panel&lt;/strong>, select the new panel, give it a &lt;strong>Title&lt;/strong> and turn on &lt;strong>Show title&lt;/strong> if the heading should be visible. Select the panel before adding the fields that belong together.&lt;/p>
+&lt;p>To &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/#build-two-sections-on-one-form">build two sections&lt;/a>, repeat these steps for each part of the form.&lt;/p>
+&lt;ol>
+&lt;li>Select the &lt;strong>form&lt;/strong> and add &lt;strong>Richtext&lt;/strong>. Type the heading in the editor, enter &lt;code>section-title&lt;/code> in &lt;strong>Custom CSS class name&lt;/strong> and choose the dark blue &lt;strong>Colour scheme&lt;/strong>.&lt;/li>
+&lt;li>Select the &lt;strong>form&lt;/strong> again and add a &lt;strong>Panel&lt;/strong> directly below the heading. Use &lt;code>panel-card&lt;/code> in the panel&amp;rsquo;s &lt;strong>Custom CSS class name&lt;/strong> and keep the white background.&lt;/li>
+&lt;li>Select the &lt;strong>panel&lt;/strong> and add its inputs. Return to the &lt;strong>form&lt;/strong> before you start the next heading.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/layout-guide-sections.jpg" alt="Equipment details above a white card with Asset code and Location, then Site access above a second card with Access notes.">&lt;/p>
+&lt;p>&lt;em>Each blue heading sits outside its card. The first card also has a &lt;a href="https://docs.kianda.com/platform/controls/layout/richtext/#include-a-value-from-the-form">prompt that uses the asset code&lt;/a> and a &lt;a href="https://docs.kianda.com/platform/controls/layout/dialog/#open-the-dialog-from-a-button">help button&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>For a &lt;strong>Sub-Form&lt;/strong>, create the child process first. In the new field dialog, choose &lt;strong>Select a process design&lt;/strong> and select the fields to display. See &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/">Sub-Form&lt;/a> for a worked example.&lt;/p>
 &lt;h4 id="how-to-edit-layout-fields">How to edit Layout fields&lt;/h4>
 &lt;p>Select the field title or drag handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle">. Choose the pencil &lt;img src="https://docs.kianda.com/images/penicon.png" alt="Edit field"> to edit the field. Check the title in the dialog before making changes. Select &lt;strong>OK&lt;/strong> to keep your edits or &lt;strong>Close&lt;/strong> to leave the dialog.&lt;/p>
 &lt;h4 id="how-to-move-layout-fields">How to move Layout fields&lt;/h4>
-&lt;p>Drag the field by its handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle"> to the new position. If you move a panel, the fields inside it move together. Check the result on a narrow screen.&lt;/p>
+&lt;p>Drag the field by its handle &lt;img src="https://docs.kianda.com/images/draghandlewhite-frame.png" alt="Drag handle"> to the new position. The fields inside a panel move with it. Move a separate Richtext heading as well. Check the result on a narrow screen.&lt;/p>
 &lt;h4 id="how-to-delete-layout-fields">How to delete Layout fields&lt;/h4>
 &lt;p>Select the field, check which controls it contains and review rules that refer to it. Select the bin &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Delete field"> and confirm with &lt;strong>OK&lt;/strong> to remove the control from the design.&lt;/p>
 &lt;p>Deleting a parent record is a separate operation. Check &lt;a href="https://docs.kianda.com/platform/controls/layout/subform/#choose-how-the-child-form-opens">Cascade delete child records&lt;/a> before allowing anyone to delete records containing subforms.&lt;/p>
 &lt;h3 id="how-to-edit-layout-field-properties">How to edit Layout field properties&lt;/h3>
-&lt;p>Select a control to see &lt;strong>Field properties&lt;/strong> on the right. Check &lt;strong>Field type&lt;/strong> and &lt;strong>Title&lt;/strong> to confirm the selection. &lt;strong>Show title&lt;/strong> controls the heading. &lt;strong>Visible&lt;/strong> controls whether the field is shown and &lt;strong>Enabled&lt;/strong> controls interaction. Where available, &lt;strong>Required&lt;/strong> marks a value as mandatory.&lt;/p>
+&lt;p>Select a control to see &lt;strong>Field properties&lt;/strong> on the right. Check &lt;strong>Field type&lt;/strong> and &lt;strong>Title&lt;/strong> to confirm the selection. &lt;strong>Show title&lt;/strong> controls the field label. In the two-section example, leave it off for both Richtext and Panel so that only the heading in the Richtext editor appears. &lt;strong>Visible&lt;/strong> controls whether the field is shown and &lt;strong>Enabled&lt;/strong> controls interaction. Where available, &lt;strong>Required&lt;/strong> marks a value as mandatory.&lt;/p>
 &lt;p>Use the blue &lt;strong>Layout&lt;/strong> bar to set the width. Expand the layout options to check &lt;strong>Mobile Layout&lt;/strong>. For example, two fields that share a row on desktop can each use the full width on a phone. See &lt;a href="https://docs.kianda.com/platform/controls/properties/#field-properties">Field properties&lt;/a>.&lt;/p>
 &lt;h3 id="saving-changes-and-version-history">Saving changes and version history&lt;/h3>
 &lt;p>Choose &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/saveprocess.png" alt="Save the design"> in Designer. Use &lt;a href="https://docs.kianda.com/platform/designer/#version-history">Version History&lt;/a> to review earlier designs before reverting a change.&lt;/p>
