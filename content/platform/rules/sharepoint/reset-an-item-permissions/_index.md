@@ -3,85 +3,52 @@ title: "Reset permissions"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to reset permissions for a user/group within a SharePoint site/list/item using Kianda.
+Give a reviewer **Read** access to one inspection task. Use **Reset an item permissions** to target the task, then map the reviewer and the permission level. Check the target and the reviewer separately before the rule runs.
 
 ## When to use
 
-This rule should be used when you wish to alter permissions within Kianda to reflect within SharePoint. 
+Use this rule to change access to a SharePoint site, list or individual item. If the person should have the same access as an existing group, first check what that group can see. [Add a user to a group](/platform/rules/sharepoint/add-a-user-to-a-group/) changes membership across the group's resources.
 
-You can add this rule:
+## Before you get started
 
-- [x] to a field
-
-- [x] to a form 
-
-- [x] to a process (the rule will run on load)
-
- 
+- Use an isolated test site. Ask the site owner to confirm that the [SharePoint connection](/platform/connectors/sharepoint/) can manage permissions on the target. Record the current access and inheritance so the owner can check the result.
+- With **Administrator** or **Design business process** access, open the test process in **Administration > Designer**. Restrict the action to authorised operators. Use verified values for the target, recipient and permission level.
+- Look up the reviewer by their Kianda email address on the target SharePoint site. Prepare three fields for the permission rule. **List name** contains `Tasks`, **Task ID** contains `42` and **Reviewer ID** contains the SharePoint user ID returned by [Find a user](/platform/rules/sharepoint/find-a-user/) for the same site. Confirm the account before granting access.
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the user/group permissions to be reset. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Select the button for the approved access request. Choose **Add a rule > SharePoint > Reset an item permissions**. Give the rule a **Title** and select the SharePoint data source for the test site.
+2. Select **Item** under **Item type**. In **Item id field** choose **Task ID**. In **List title field** choose **List name**. Verify that item 42 in Tasks is the intended inspection.
+3. Choose **Add to existing** under **Existing permissions**. Leave **Replace existing** for a separately reviewed change. Replacing access could remove permissions that others rely on.
+4. Under **Input mapping**, select **Add mapping**. Set **User or Group id** to **Reviewer ID** and **Permission level** to **Read**. For a group, verify its SharePoint group ID and membership first.
+5. Use [Edit conditions](/platform/rules/general/conditions/) to require the approved request and populated fields. Use [On error mapping](/platform/rules/general/mappings/) to flag a failed request for review. Select **OK**.
 
-1. Select the field to attach the rule to.
+![Item type set to Item and Existing permissions set to Add to existing.](/images/sp-item-options.jpg)
 
-2. Click on **Add a rule** > **SharePoint** > **Reset an item permissions**.
+*Item limits the target to a single list entry. The recipient goes in Input mapping.*
 
-3. In the **Edit rule - Reset an item permissions** dialog box, give the rule a **Title**. Then select a SharePoint data source from the drop-down list.
+### Choose the scope
 
-    ![Reset an item permissions dialog box](/images/reset-permis-rule.jpg)
+| Item type | Fields shown | Check before running |
+| --- | --- | --- |
+| **Site** | **Site relative url field** | Confirm the intended site and the relative path accepted by your connection. |
+| **List** | **List relative url field** | Confirm the path for the whole list. This scope is wider than one task. |
+| **Item** | **Item id field** and **List title field** | Match the ID to the list on the selected site. The same number can identify a different item in another list. |
 
-4. You will be presented with three options:
-   - **Item type** is used to confirm what level the permissions are to be set, be it at a site level, list level or item level. Choose from the options:
-     - **Site** - When selecting the site option, a **Site relative url field** drop-down is presented which is used to select a field from your process. The field should contain the **full URL path** to the site that you want to reset permissions for.
-     - **List** - When selecting the list option, a **List relative url field** drop-down is presented which is used  to select a field from your process. The field should contain the **full URL path** to the list that you want to reset permissions for. 
-     - **Item** - When selecting the item option, an **Item id field** drop-down and **List title field** drop-down are presented. The **item id field** is used to specify which Kianda field contains the **Id** identifier for the item you want to change permissions for. The **List title field** is used to specify which Kianda field contains the title of the list that stores the item.
-   - **Existing permissions** allows you to either append or override the permissions of the user/group within SharePoint. Choose from the options: **Add to existing** or **Replace existing**. If it is set to **Add to existing** it will append the permissions and if it is set to **Replace existing** it will override the current permissions and only reflect the new permissions assigned via this rule. 
-   
-5. Under **Input mapping** section, click on **Add mapping**. This setting is used to determine what level of permissions the user/group will be assigned.
-   For **User or Group id**, select the field where the user is stored. This could be either a User Picker field or a text field.
-   Select the **Permission level** from the drop-down list.  
+If the site or list path is uncertain, stop and check a known working configuration with the site owner. Avoid guessing from the address of a list view.
 
-    ![Permissions in SharePoint dialog box](/images/permissions-rule.jpg)
+### Choose a permission level
 
-   There are 10 permissions:
+For this example, the reviewer only needs to read the task. The selector also offers **View Only**, **Contribute**, **Edit**, **Design**, **Full Control**, **Approve**, **Manage Hierarchy**, **Restricted Read** and **Restricted Interfaces for Translation**. Check the rights attached to the level on the target site. Use the least access that lets the person complete the task.
 
-   - **Full control** - enables users to have full control of the website
+### Check the result
 
-   - **Design** - enables users to view, add, update, delete, approve, and customize items or pages in the website.
-
-   - **Edit** -  enables users to manage lists.
-
-   - **Contribute** - enables users to manage personal views, edit items and user information, delete versions in existing lists and document libraries, and add, remove, and update personal Web Parts.
-
-   - **Read** -  enables users to view pages and list items, and to download documents.
-
-   - **View Only** - enables users to view application pages. The View Only permission level is used for the Excel Services Viewers group.
-
-   - **Approve** - enables users to edit and approve pages, list items, and documents. For publishing sites only.
-
-   - **Manage Hierarchy** - enables users to create sites; edit pages, list items, and documents, and change site permissions. For Publishing sites only.
-
-   - **Restricted Read** - enables users to view pages and documents. For publishing sites only.
-
-   - **Restricted Interfaces for Translation**  - enables users to view lists/libraries properties by remote interface (like REST API, Web Services).
-
-   For more on SharePoint permissions go to https://docs.microsoft.com/en-us/sharepoint/sites/user-permissions-and-permission-levels.
-
-6. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information. 
-
-7. The final two sections are optional: **On success mapping** and **Error mapping**. See [Success and Error Mapping](/platform/rules/general/success-error-mapping/) for more information. 
-
-8. Click on **OK** when complete.
-
-
+On the test site, compare the effective access for the reviewer, an existing member and an unrelated item before and after the authorised test. If the reviewer can already edit through a group, adding **Read** does not establish read-only access. Review [SharePoint permission levels and inheritance](https://learn.microsoft.com/en-us/sharePoint/understanding-permission-levels) with the site owner.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
+If access differs from the request, check the selected site, list title, item ID and recipient ID first. Ask the owner to check inherited and group access before changing the rule. Avoid switching to **Replace existing** as a troubleshooting step.
 
 ## What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Reset permissions**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
+Return to [SharePoint rules](/platform/rules/sharepoint/) or check [how to order multiple rules](/platform/rules/general/multiple-rules/) on the same button.

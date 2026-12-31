@@ -3,55 +3,42 @@ title: "Get List item attachments"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to retrieve an attachment from a SharePoint list for use in a Kianda process.
+Two tasks are called **Inspect pump**. Only task 42 has the photo you need. Use **Get attachments** to select the task by ID and bring its attachment into a Kianda **File** field.
 
 ## When to use
 
-This rule should be used when an attachment needs to be extracted from SharePoint and displayed within a Kianda process, for example a SharePoint list with attachment as seen in the image below.
+Use this rule for files attached to SharePoint **list items**. For a document stored in a **library**, use [Set existing file](/platform/rules/files/set-file-field/) with a path relative to the data source.
 
-![List attachment example](/images/list-attachment.jpg)
+![Illustration showing two tasks with the same title. ID 42 selects pump.jpg and leaves the attachment on task 43 out of the example.](/images/sp-task-attachment.svg)
 
+*Illustration of the filter. Both tasks have the same title, so a title match alone is too broad.*
 
+<a id="before-you-get-stared"></a>
 
-You can add this rule:
+## Before you get started
 
-- [x] to a field
-
-- [x] to a form 
-
-- [x] to a process (the rule will run on load)
-
-## Before you get stared
-
-In advance of using the **Get attachments** rule, in your process you need to have created at least one or more forms. The get attachments rule also requires one **file field** which is used to store the attachment that you want to **retrieve** from your SharePoint. To learn more about file field in Kianda, go to [File upload control](/platform/controls/input/file-upload/).
+- Confirm the [SharePoint connection](/platform/connectors/sharepoint/) can read the **Tasks** list and its attachments. Use an isolated test list with one fictional attachment on each task. Check the IDs in your own list.
+- With **Administrator** or **Design business process** access, open the process in **Administration > Designer**. Save a **Task ID** field for the selected SharePoint item and an empty [File](/platform/controls/input/file-upload/) field called **Inspection photo**. Check who can access the destination.
+- Use the ID from the selected task. If you need to look it up, see [Find items](/platform/rules/data/find-items/).
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you have your attachments from a list located. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Select the **Load photo** button. Choose **Add a rule > SharePoint > Get attachments**. Enter **Load the inspection photo** as the **Title**.
+2. Open **Edit conditions** and require **Task ID** to have a value. This [condition](/platform/rules/general/conditions/) decides whether the rule runs.
+3. Under **Select data source**, choose the SharePoint connection and the **Tasks** list. Check the selected source and item, then confirm with **OK**.
+4. Open **Data source filter**. Set the list column **ID** on the left, **Equals** as the comparison and the form field **Task ID** on the right. Select the field so the filter uses its current value. Confirm the filter.
+5. Under **Select a destination file input**, choose **Inspection photo**. Select **OK**.
 
-1. Select the field or other item to attach the rule to.
-2. Click on **Add a rule** > **SharePoint** > **Get attachments**.
-3. In the **Edit rule - Get attachments** dialog box, give the rule a **Title**.
-     ![Get attachments dialog box](/images/get-attachments-rule.jpg)
-4. If you want to add conditions for the rule, click on the **Edit conditions** button ![Edit conditions button](/images/editconditions.png). You create a condition for a rule if you want it to be triggered when a condition is true or false, see [Conditions](/platform/rules/general/add-conditions/) for more details.
-5. Under the **Action** section fill out the following:
-   - **Select data source** - this button when pressed is used to select a SharePoint datasource that you want to use when retrieving an attachment. 
-   - **Data source filter** - this is used to filter data within your datasource. It works on condition bases which allows you to pull wanted and unwanted data back into the process. To learn more about conditions go to [Conditions](/platform/rules/general/add-conditions/).
-   - **Select a destination file input** - this drop-down field is used to select a **file field** from your process. The selected file field will store the attachment retrieved from the datasource. 
-6. When you are finished editing the dialog box, click on **OK** or click on **Close** at any time to exit the dialog box.
+### Check the result
 
-This rule can then be run for example on a button which is manually triggered by a user, or automatically on load of the process. From here the file can be utilised to populate data fields, tables and so on. Go to the [Rules](/platform/rules/) page to navigate to other rules. 
+In a fresh test with **Task ID** set to `42`, choose **Load photo**. Expect `pump.jpg` from task 42. Check that the attachment from task 43 is absent. If the wrong photo appears, stop before using it in a document or message and review the list and the ID filter.
 
-
-
+If the field stays empty, check that the condition allows the rule to run, the selected ID exists in that list, the file is attached to that item and the connection can read it. Verify the destination field as well.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
-
+Use a fresh test for each task. An old attachment can make a failed lookup look successful. Before removing a file, check the [File field's removal settings](/platform/controls/input/file-upload/).
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Get attachments**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
+Check [Multiple rules](/platform/rules/general/multiple-rules/) if an earlier rule supplies **Task ID**, or return to [SharePoint rules](/platform/rules/sharepoint/).

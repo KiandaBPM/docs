@@ -3,60 +3,46 @@ title: "Create an anonymous link"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to create an anonymous link for a file within SharePoint from a Kianda form. This can be useful for example to share with contractors who don't need to be set up as SharePoint users, but may need access to a file in SharePoint. 
+A contractor needs the public access map for a site visit. Use **Create anonymous link** to put a temporary link to the SharePoint file in a Kianda field. Creating the link and giving it to the contractor are separate steps.
 
 ## When to use
 
-This rule should be used when a file within SharePoint should be shared with an individual via an anonymous link.
+Use this rule only for a file approved for anyone who receives the link, including someone who receives a forwarded copy. If access must be limited to a named reviewer, use authenticated sharing. If someone needs to complete a form, see [Anonymous form link](/platform/rules/communications/anonymous-form-link/).
 
-You can add this rule:
+![Illustration showing how a forwarded link can give a second person access to the same map.](/images/sp-link-audience.svg)
 
-- [x] to a field
-
-- [x] to a form 
-
-- [x] to a process (the rule will run on load)
+*Illustration of the audience for a valid anonymous link. Check the file and its sharing policy before generating a link.*
 
 ## Before you get started
 
-In advance of using the **Create anonymous link**, in your process you need to have created at least one or more forms. The create anonymous link rule also requires two control fields. A **file control** in order to store a file which you want to share and a **text box control** for storing the generated link. You can also create another text box or a number field to store the link duration, this field is optional but can be a good idea if you want to customise the duration of the link dynamically.
+Ask the site owner whether the [SharePoint connection](/platform/connectors/sharepoint/) can share this file and whether the organisation and site allow [unauthenticated sharing](https://learn.microsoft.com/en-us/microsoft-365/solutions/best-practices-anonymous-sharing). Use an isolated test library and a fictional map.
 
-- **File field** - used to store the file which you want to create a link to. To learn how to create a file field go to [File upload control](/platform/controls/input/file-upload/).
-- **Text box field** - used to store the generated anonymous link which can be shared with other users. To learn how to create a text box field go to [Text box control](/platform/controls/input/textbox/).
-- **Text box or Number field (optional)** - allows you to determine  the duration of the link in hours. To learn how to create a number field go to [Number control](/platform/controls/input/number/).
+With **Administrator** or **Design business process** access, open the process in **Administration > Designer**. Prepare and save these fields.
+
+| Form field | Purpose |
+| --- | --- |
+| **Visitor map** | A SharePoint-backed [File](/platform/controls/input/file-upload/) field holding one approved PDF. |
+| **Access hours** | An optional [Number](/platform/controls/input/number/) or Text box field for the requested duration in hours. Use `2` for this example. |
+| **Map link** | An empty [Text box](/platform/controls/input/textbox/) for the result. Limit access to the people authorised to handle the link. |
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to, for example a file field within a form in Kianda.
+1. Select the button that an authorised operator will use to generate the link. Choose **Add a rule > SharePoint > Create anonymous link**. Set **Title** to **Create visitor map link**.
+2. In **Select a file field with files to create anonymous link(s)**, choose **Visitor map**. Check that the field holds only the intended file.
+3. In **Link duration in hours**, select **Access hours**. The dialog shows a default of **6 hours**. Check the permitted duration with the site owner.
+4. In **Select a field to store resulting anonymous link(s)**, choose **Map link**. This field receives the result directly.
+5. Use [Edit conditions](/platform/rules/general/conditions/) to require approval for sharing and a populated source field. Select **OK**.
 
-1. Select a file field.
+### Check the result
 
-2. Click on **Add a rule** > **SharePoint** > **Create anonymous link**.
+In an authorised test, start with an empty **Map link**. Confirm that the new link opens the correct map without a sign-in and that access ends when expected. Keep real links out of screenshots, logs and support messages.
 
-3. In the **Edit rule - Create anonymous link** dialog box, give the rule a **Title**.
-
-   ![Create anonymous link dialog box](/images/create-anon-link-rule.jpg)
-
-4. Under **Select a file field with files to create anonymous link(s)** select the file field to link to the desired SharePoint file(s). 
-
-5. Under **Link duration in hours** type in a number value. By default the link duration is 6 hours, but this can be increased or decreased as needed. 
-
-6. Under **Select a field to store resulting anonymous link(s)** choose a field within Kianda to store this anonymous link, which can then be used to access the file. For example you could create a utility panel with a textbox for the anonymous link, where the panel and the textbox are not visible to users. This textbox is simply used to hold the system generated link.
-
-7. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information. 
-
-7. The final two sections are optional: **On success mapping** and **Error mapping**. See [Success and Error Mapping](/platform/rules/general/success-error-mapping/) for more information. 
-
-9. Click on **OK** when complete.
-
-   
+If there is no new link, check the file's storage location, the selected output field and the site's sharing restrictions. Stop before sending anything. A value left from an earlier request could point to a different file.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
+Hiding the output field only changes what appears on the form. Treat the URL itself as access to the file. If it reaches the wrong audience, contact the site owner to revoke access.
 
 ## What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Create anonymous link**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
+For a different file source, compare [Create a file anonymous link](/platform/rules/files/create-a-file-anonymous/). Return to [SharePoint rules](/platform/rules/sharepoint/).

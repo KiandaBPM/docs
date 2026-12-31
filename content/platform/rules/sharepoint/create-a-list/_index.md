@@ -3,62 +3,46 @@ title: "Create a list"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-This rule allows you to create a SharePoint List from within Kianda.
+Set up an **Atlas inspections** list when a new project is approved. Capture its SharePoint ID and relative URL so the coordinator can verify the result before anyone adds inspection records.
 
 ## When to use
 
-This rule should be used when within your Kianda process you wish to create a new SharePoint list, for example as part of a new project you want to create a list in SharePoint to store information pertaining to that project such as invoice numbers.
-
-You can add this rule:
-
-- [x] to a field
-- [x] to a form 
-- [x] to a process (the rule will run on load)
+Use **Create a list** once for a new collection. If the **Atlas inspections** list already exists and the coordinator wants to add a pump inspection, use [Create item](/platform/rules/data/create-item/).
 
 ## Before you get started
 
-In advance of using the **Create a list** rule, you need to have created one or more forms within your process and within the process you need to create three separate fields which will be used when setting up the rule:
+Ask the site owner to confirm that the [SharePoint connection](/platform/connectors/sharepoint/) can create lists on the test site. Agree an unused list address and confirm its format against a working example for that connection.
 
-- A field which will represent the **Name** of the list, for example a text box field. To learn more about a text box field, go to [Text box control](/platform/controls/input/textbox/).
-
-- A field which will represent the **Description** of the newly created list. This field can also be a text box field.
-- A field which will be used when creating the **URL** for the list. You can also use a text box field.
+With **Administrator** or **Design business process** access, open the test process in **Administration > Designer**. Save three [Text box](/platform/controls/input/textbox/) fields for the inputs and separate fields for **Created list ID** and **Created list address**.
 
 ## How to use
 
-To apply this rule, first choose an item to attach the rule to and have a SharePoint data source ready where you want the list to be located. This data source should be a predefined data connector created with **Data sources** under **Administration**. 
+1. Select the button for creating the approved project list. Choose **Add a rule > SharePoint > Create a list**. Set **Title** to **Create Atlas inspections**.
+2. Select the SharePoint data source for the test site. Under **List template**, choose **Custom List** if it is available. The selector offers templates such as **Custom List** and **Document Library**. If you need the same columns as another list, compare them before adding records.
+3. Map each input to its form field.
 
-1. Select a field or other item to attach the rule to.
+   | Rule setting | Form field | Example or check |
+   | --- | --- | --- |
+   | **List name field** | **List name** | Atlas inspections |
+   | **List url field** | **List address** | The unused address agreed with the site owner |
+   | **List description field** | **Purpose** | Inspection tasks for the Atlas project |
 
-2. Click on **Add a rule** > **SharePoint** > **Create a list**. 
+4. Choose **Yes** for **Quick Launch menu** if the list should appear in that navigation menu. Choose **No** to omit the shortcut.
+5. Under **On success mapping**, choose **Add mapping**. Select **Created list ID** under **Form field** and **List properties > List Id** under **Data source field or text**. Add a second mapping from **Relative Url** to **Created list address**. **List Name** is also available.
+6. Use [Edit conditions](/platform/rules/general/conditions/) to require approval, completed inputs and an empty **Created list ID**. Use [On error mapping](/platform/rules/general/mappings/) to flag a failed request. Select **OK**.
 
-3. In the **Edit rule - Create a list** dialog box, give the rule a **Title**. Then select a SharePoint data source from the drop-down list.
+![List template set to Custom List, with List url field and Quick Launch menu below it.](/images/sp-list-template.jpg)
 
-     ![Create a list rule dialog box](/images/create-a-list-rule.jpg)
+*Select the template, then choose the field that holds the new list address. Quick Launch controls the shortcut.*
 
-4. You will be presented with five options within the dialog box:
+### Check the result
 
-   - **List template** allows you to select an existing SharePoint list within the SharePoint data source to emulate the formatting and design of the list. 
-   - **List name field** allows you to create a name for the list. This field, **List url field** and **List description field** are all populated from a Kianda form. Choose a field from a Kianda form.
-   - **List url field** will be used in the creation of the URL within SharePoint. Choose a field from a Kianda form.
-   - **List description field** will be used for the SharePoint list description. Choose a field from a Kianda form.
-   - **Quick Launch menu** - options are **Yes** or **No**.
-
-5. Once these fields are set you can also set conditions for the rule, see [Conditions](/platform/rules/general/add-conditions/) for more information.
-
-6. The final two sections are optional: **On success mapping** and **Error mapping**. See [Success and Error Mapping](/platform/rules/general/success-error-mapping/) for more information. 
-
-7. Click on **OK** when complete.
-
-     
-
+After an authorised test, compare the returned ID and relative URL with the list on the intended site. Check the name, description and columns. If the shortcut is missing, look in the site's contents before trying again.
 
 ### User tip ![Target icon](/images/05.png)
 
-If you have multiple rules attached to the field or other item, you may wish to reorder the rules to change the order of rule execution. Go to [Multiple rules](/platform/rules/general/multiple-rules/)  to find out more. 
-
-
+If the result fields are empty, check SharePoint first. If the list exists, review the output mappings. If it is absent, check the address, template and permission to create lists. Avoid triggering creation each time a process loads.
 
 ## What's next  ![Idea icon](/images/18.png)
 
-Now that you've learned about **Create a list**, return to the [SharePoint rules](/platform/rules/sharepoint/) page to find out about other SharePoint rules. 
+Use [Find items](/platform/rules/data/find-items/) to read records from a list or return to [SharePoint rules](/platform/rules/sharepoint/).
