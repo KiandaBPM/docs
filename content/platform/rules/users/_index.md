@@ -6,6 +6,12 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+**User rules** connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person's profile. Inviting an external partner is a separate operation.
+
+Decide whether the next step needs the user selection itself or a value such as a name or email address.
+
+**Example — find a reviewer and display their name**
+
 A buyer knows a reviewer's email address. The purchase request needs a **User picker** to identify the reviewer and a **Text box** to print their name. Use **Lookup user by property** to find the account, then **Get user property** to copy its display name.
 
 | What do you need to do? | Choose under **Users** | Where does the result go? |

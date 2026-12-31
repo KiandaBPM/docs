@@ -4,6 +4,12 @@ weight: 9
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**SharePoint rules** let a Kianda process create sites or lists, work with documents and attachments, and manage users, groups or permissions through a configured connection. Choose a rule according to the object you need to change.
+
+For individual rows in an existing SharePoint list, use **Data** rules to create, find, update or delete items. Group membership and permissions are separate. Check which resources a group can access before adding people to it.
+
+**Example — give a project reviewer access**
+
 A project coordinator needs to give a reviewer access to the Atlas project's documents. First identify the person in SharePoint, then check the group and its permissions. Make adding or removing a member a separate, deliberate action.
 
 ## Before getting started

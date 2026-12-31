@@ -6,7 +6,11 @@ weight: 8
 
 ## Introduction
 
-A buyer looks up **Cables** and sees a unit price of **€7.25**. The next search is for **Chairs**, which the order does not contain. **Lookup value from table** leaves the previous result in place when no row matches. Clear the result before each lookup so the buyer can tell the difference.
+**Lookup value from table** searches a table on the form and returns values from the first row that matches the lookup conditions. Choose a key that identifies the intended row. If no row matches, the previous result can remain in the destination field. Clear it first when a blank should indicate no match.
+
+**Example — check a unit price**
+
+A buyer looks up **Cables** and sees a unit price of **€7.25**. The next search is for **Chairs**, which the order does not contain. Resetting the price before each lookup prevents the buyer seeing the Cables price for Chairs.
 
 ![Clear the result first. A search for Cables then writes 7.25. A search for Chairs finds no match and leaves the cleared result blank.](/images/lines-lookup-order.svg)
 

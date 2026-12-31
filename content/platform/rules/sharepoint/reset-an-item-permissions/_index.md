@@ -3,7 +3,13 @@ title: "Reset permissions"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-Give a reviewer **Read** access to one inspection task. Use **Reset an item permissions** to target the task, then map the reviewer and the permission level. Check the target and the reviewer separately before the rule runs.
+**Reset an item permissions** changes permissions on a selected SharePoint resource. Identify the scope first. A site, a list and a single list item cover different amounts of information. Then identify the user or group, the access level and whether existing permissions should remain.
+
+Use the smallest scope that meets the need. Verify the effect on existing permissions before considering a replacement operation.
+
+**Example — share a single task**
+
+Give one reviewer **Read** access to one inspection task. Target that item and check the recipient and access level separately before running the rule.
 
 ## When to use
 

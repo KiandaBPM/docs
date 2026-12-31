@@ -4,6 +4,12 @@ typora-root-url: ..\..\..\..\..\static
 weight: 6
 ---
 
+**Table rules** work with rows and columns in a Table control. Choose a rule by what should change. You can add or remove a row, apply an operation to matching rows, summarise a column into one value or change the way the table is displayed.
+
+Distinguish a condition that decides whether the rule runs from a row filter that decides which entries it affects. Before a bulk change, check the filter with rows that should match and rows that should stay untouched.
+
+**Example — choose what happens to small orders**
+
 A purchase request has two lines with fewer than three units. Should the buyer remove those lines or send a copy to a second team for review? Both rules can use the same test, **Qty Less than 3**. The choice of rule determines what happens to the original rows.
 
 ![Add creates one row. Remove uses the position of the trigger. Clear removes matching rows. Copy writes selected fields to a destination.](/images/rows-choose-rule.svg)

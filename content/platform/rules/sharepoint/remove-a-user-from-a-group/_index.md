@@ -5,7 +5,11 @@ typora-root-url: ..\..\..\..\..\static
 
 ## When to use
 
-At the end of the Atlas assignment, the coordinator needs to remove one reviewer from **Atlas reviewers**. **Remove a user from a group** ends that membership. The account still exists. Other memberships and direct permissions may still give the person access.
+**Remove a user from a group** ends one SharePoint group membership. The account still exists. Other group memberships and direct permissions may still give the person access. Check which group supplies the access you intend to change.
+
+**Example — end a project assignment**
+
+At the end of the Atlas assignment, remove one reviewer from **Atlas reviewers** and check access to the project separately.
 
 ## Before you get started
 

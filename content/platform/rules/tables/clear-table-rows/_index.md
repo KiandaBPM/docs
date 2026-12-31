@@ -6,9 +6,13 @@ weight: 7
 
 ## Introduction
 
-Use **Clear table rows** to remove every row that passes a test. In a purchase request, a buyer wants to keep orders of three units or more. Set **Criteria to delete rows** to **Qty Less than 3**. Cables and Stands are removed. Lamps stays because its quantity is exactly three.
+**Clear table rows** removes the rows that match the criteria you set on a table. Use it for a selection of rows defined by their values. If the user needs to remove the particular row they are working on, consider **Remove table row**. **Leaving the criteria empty clears the entire table.**
 
-**Leaving the row criteria empty clears the whole table when the rule runs.** Check the criteria before you try the button.
+**Example — remove small orders**
+
+A buyer wants to keep orders of three units or more. Set **Criteria to delete rows** to **Qty Less than 3**. Cables and Stands are removed. Lamps stays because its quantity is exactly three.
+
+**Check the criteria before you try the button.** Use a test table with rows that should stay and rows that should be removed.
 
 ## When to use
 

@@ -6,6 +6,12 @@ weight: 11
 
 ## Introduction
 
+**Aggregate table** summarises rows in a Table and places one result in a field. **Sum** adds the values of a numeric column. **Average** returns their mean. **Count** counts rows. Decide whether all rows contribute or only those that meet a filter.
+
+If the result drives a later decision, check that it updates when a row is added, edited or removed.
+
+**Example — calculate a purchase total**
+
 A purchase has two lines. Four lamps cost €79.80 and two cables cost €14.50. Use **Aggregate table** to add the two line totals and put **€94.30** in **Estimated cost (EUR)** on the form.
 
 ![For the same two lines, Sum gives 94.30, Average gives 47.15 and Count gives two rows.](/images/aggregate-three-operations.svg)

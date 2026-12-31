@@ -6,6 +6,10 @@ weight: 5
 
 ## Introduction
 
+**Export CSV** writes selected table columns to a text file in a **File** field. Each exported row becomes a record in the file. The separator divides the values, and an optional header identifies the columns. Choose the columns and separator to suit the person or system that will read the file.
+
+**Example — export only the requested columns**
+
 A buyer needs the item, quantity and unit price for each purchase line. The table also contains a calculated total and an internal check. Use **Export CSV** to put just the three requested columns in a file on the form.
 
 ## When to use

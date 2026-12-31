@@ -3,7 +3,11 @@ title: "Create an anonymous link"
 typora-root-url: ..\..\..\..\..\static
 ---
 
-A contractor needs the public access map for a site visit. Use **Create anonymous link** to put a temporary link to the SharePoint file in a Kianda field. Creating the link and giving it to the contractor are separate steps.
+**Create anonymous link** generates a link that someone can use to open a SharePoint file without signing in. The rule puts the link into a Kianda field so a later step can deliver it. Check the file, the intended audience and the expiry before sending it.
+
+**Example — share a site map**
+
+A contractor needs the public access map for a site visit. Create a temporary link for that map and check which message will deliver it.
 
 ## When to use
 

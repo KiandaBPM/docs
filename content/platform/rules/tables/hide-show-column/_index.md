@@ -6,6 +6,10 @@ weight: 12
 
 ## Introduction
 
+**Hide / Show column** changes the visibility of one or more columns across a table. Use it when the user needs a simpler view of the same rows. The values remain in the table. Use the appropriate access settings for confidential information.
+
+**Example — simplify the view on a phone**
+
 A buyer checking quantities on a small screen wants to put prices out of the way. Use **Hide / Show column** to hide **Unit price** and **Line total** together. A second button can bring both back so the buyer can check the amounts.
 
 <picture>

@@ -6,7 +6,11 @@ weight: 10
 
 ## Introduction
 
-A buyer wants the most expensive **unit** at the top of a purchase request. Use **Sort table** with **Unit price** set to **Desc**. Stands moves from the last row to the first, along with its quantity of one and its €30.00 price.
+**Sort table** orders the rows by the values in a column you select. Choose **Asc** for ascending order or **Desc** for descending order. With a numeric column, ascending puts the smallest value first. All the other values on each row move with it.
+
+**Example — show the highest unit price first**
+
+A buyer wants the highest price per unit first. Sort **Unit price** in descending order. The **Stands** row moves from last to first with its quantity of one and its €30.00 price.
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="/images/lines-sort-example.gif">

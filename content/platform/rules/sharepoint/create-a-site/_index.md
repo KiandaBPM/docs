@@ -3,6 +3,10 @@ title: "Create a site"
 typora-root-url: ..\..\..\..\..\static
 ---
 
+**Create a site** creates a SharePoint site under a parent site. Plan the parent, location, name and access requirements before choosing the trigger. A new site is appropriate when work needs its own space for lists or documents.
+
+**Example — set up a project site**
+
 Set up a SharePoint site for the Atlas project and record its address in the project request. Decide who should have access before creating the site.
 
 ## When to use
