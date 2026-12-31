@@ -2,10 +2,10 @@
 title: "Support"
 weight: 3
 typora-root-url: ..\..\..\..\static
-description: "Find an existing ticket, describe the impact of a problem and inspect Application Logs without losing evidence or repeating an action."
+description: "Send product suggestions as requests, track existing tickets, describe the impact of a problem and inspect Application Logs."
 ---
 
-Use **Support** to track a problem and, if you have access, investigate application errors. A ticket keeps the conversation about one issue together. A log entry records an event that may help explain it. For instructions on how to configure a feature, try [Help](/platform/general/help/) first.
+Use **Support** to [suggest a change to Kianda](#suggest-a-product-change), track a problem and, if you have access, investigate application errors. A ticket keeps the conversation about one issue together. A log entry records an event that may help explain it. For instructions on how to configure a feature, try [Help](/platform/general/help/) first.
 
 ## How to get started
 
@@ -25,9 +25,28 @@ Select the **Administration** cog at the top right of your workspace, then **Sup
 
 A proposed fix may appear under **Resolved Tickets**. Test the original steps safely. If you have the option to close the ticket, do so once you have confirmed the outcome. If the problem persists, reply with the result on the existing ticket where possible.
 
+### Suggest a product change
+
+Send all product suggestions through **Support**. If the option is missing, ask your workspace administrator to raise the request through Support on your behalf.
+
+1. Open **Administration** > **Support** and check for a ticket about the same idea. If one exists, add your example there when you can reply.
+2. For a new suggestion, select **New Ticket**. Give the change a short **Title** and set **Ticket Type** to **Request**.
+3. In **Description**, explain who is doing the work, what takes extra effort today and what they should be able to do. Choose **Priority** and **User Impact** to reflect the current effect on the team.
+4. Review the details. Select **Create Ticket** to send a real request and keep the **Ticket Number**. If you are practising, select **Close**.
+
+[![Ticket Type menu with Request highlighted between General Query and Bug Report.](/images/access-suggestion.jpg)](/images/access-suggestion.jpg)
+
+*Choose Request for a suggestion. Use Bug Report when an existing feature appears to be failing.*
+
+**Example suggestion**
+
+> **Title** — Compare two purchase requests side by side
+>
+> **Description** — Our buyers check for duplicate orders before approval. Today they switch between two requests to compare the supplier, items and amounts. We would like to select two requests in the register and compare those values in one view.
+
 ### To create a new ticket
 
-Check your organisation's support arrangements before sending a request. Have the time of the problem, your time zone, the relevant process and the steps you took ready. You can find **System version** in [your profile](/platform/general/quickaction/#user-profile).
+For a problem, note when it occurred, your time zone, the relevant process and the steps you took. You can find **System version** in [your profile](/platform/general/quickaction/#user-profile).
 
 1. Select **New Ticket**. In **Create Support Ticket**, describe the symptom in the **Title** field. Use up to 100 characters.
 2. Choose a **Ticket Type**. Use **General Query** for a question, **Request** for something you need or **Bug Report** for behaviour that appears incorrect.
@@ -83,4 +102,4 @@ If nothing matches, broaden the search and check the time zone. A missing log en
 
 ### What's next
 
-[Find the right guide](/platform/general/help/) · [Check a rule in preview](/troubleshooting/rule-debugger/) · [Report a documentation issue](/platform/general/help/#feedback)
+[Find the right guide](/platform/general/help/) · [Check a rule in preview](/troubleshooting/rule-debugger/) · [Report a documentation issue](/platform/general/help/#correct-a-documentation-error)

@@ -3,58 +3,58 @@ title: "Platform security"
 linkTitle: "Security"
 weight: 7
 typora-root-url: ..\..\..\static
+description: "Trace a sign-in, missing dashboard or read-only form. Test which people can see and update a purchase before a wider rollout."
 ---
 
-Kianda is committed to delivering a best-in class solution to our clients by placing security at the core of our offering. In terms of security and quality, Kianda’s services and solutions are **ISO27001:2013 certified and audited by external parties**, so you can be confident that we follow best practice for our clients’ data and information security.
+A buyer can start a purchase, an approver can review it and an unrelated colleague should be unable to read it. Each outcome depends on several settings. Start with **one person, one task and one record**. Find the first place the person gets stuck or sees more than intended.
 
-The Kianda Platform is a solution that is **SaaS cloud-based**, allows for integration to multiple third-party IT systems / siloed data sources, for example SharePoint Online Environment and Active Directory, SAP, SQL Server, O365, Oracle amongst others. Kianda employs the highest levels of security (as demonstrated by our ISO certification), and includes an extensive dashboard and reporting/audit trail functionality. 
+## Find the right access check
 
-## Kianda Quality Assurance Systems
+[![Access checks for a reviewer. Follow Yes down from sign-in to dashboard, record and form. Follow No to the settings to check at each step.](/images/access-checks.svg)](/images/access-checks.svg)
 
-Kianda uses the following methodologies to ensure the Kianda platform meets the highest quality assurance levels: 
+*Illustration for a reviewer who uses a dashboard. Select the image to enlarge it. Even when the dashboard is restricted, check access to the record independently.*
 
-- Kianda follows **agile** methodologies for the management of product development and project deliveries. Team members are certified in Agile Project Management and Scrum Framework, ensuring we deliver best practice project documentation and product development cycles. 
-- Kianda’s **ISMS** **(Information Security Management System)** **policy** is designed to protect Kianda’s information assets and our clients’ information from all threats, whether internal or external, deliberate or accidental. This provides a security approach that satisfies our clients, a solid understanding of security requirements and risk management practices, and effective security communication to all Kianda employees, contractors, partners, clients, and third parties. 
-- Kianda’s ‘Security in Development and Support Processes” Policy covers Patch Management Processes, Technical Review of Operating System Changes, Restrictions on Changes to Software Packages and Product Development stages. Kianda also details the regular backup copies and generations of all software, documentation and business information. Regular testing is carried out to ensure the quality and usability of backed-up resources.  
-- Kianda is **ISO 27001 ISMS certified** and audited by an external party every six months. Details may be accessed here: [**https://www.kianda.com/information-security**](https://www.kianda.com/information-security)**.**  
+1. **Can they reach the right workspace?** Check the [active account and licence](/platform/users-groups/#licenses) and the [sign-in provider](/security/sso/).
+2. **Can they open the dashboard?** Check the [page audience](/security/process-level-security/#dashboard-security) and the person's groups. If the page opens from its address, check whether it is hidden from navigation.
+3. **Can they open the record by ID?** Check the [process security mode](/security/process-level-security/#process-security-settings) and rules that have run on that record. If the record opens but the row is missing, check the [widget](/security/process-level-security/#widget-security) and list filters.
+4. **Can they enter an answer?** Check the [current owner](/platform/designer/forms/owners/), whether that stage is active, the form's display mode and the field's settings. For a missing action, check [button visibility](/security/process-level-security/#panel-and-button-security) and [quick actions](/security/workspace-security/#quick-actions-within-forms).
 
-The Kianda Platform fully complies with all GDPR requirements and is being continually improved, with a roadmap of enhancements planned for deployment in the near future.
+If the task is to **change the design**, check [Designer access and process administrators](/security/workspace-security/#process-administrators). A saved purchase is one instance of a design. Changing the design and working on the purchase require different permissions.
 
-## Security - Authentication
+<a id="security---authentication"></a>
 
-The Kianda platform provides **Single Sign-On** capability with SharePoint or OneLogin. This allows users to create/view/approve forms by first logging in with their Active Directory (AD) account. Security is provided by integration with the Clients Active Directory / O365 or other multi-factor authentication requirements. 
+## Authentication
 
-Kianda can synchronise users and their groups from SharePoint, O365 or AD. The platform provides the ability for external users to integrate with SSO and MFA authentication via guest users in O365. 
+Authentication establishes who is signing in. With [single sign-on](/security/sso/), the organisation's identity provider handles sign-in. Check its requirements, including any additional authentication steps, with the identity administrator. Confirm that the person reaches the expected Kianda account before diagnosing a missing dashboard.
 
-## Security - User Management
+<a id="security---user-management"></a>
 
-The Kianda platform allows for different users to have different security privileges, providing for easy administrative management of users and their access rights.  
+## User management
 
-Our platform allows the following user levels by default, in addition to the flexible and dynamic security access levels that can be added individually to a form, to a process, to a dashboard and to a data source connection: 
+Access to tools comes from [workspace roles](/security/workspace-security/#security-privileges-by-role). Use [groups](/platform/users-groups/#groups) for teams that share responsibility. Check what each group grants before adding a member or synchronising it from a [connected system](/platform/connectors/).
 
-- User (can only access what is assigned to them) 
+For each process, decide who can start a record, read it, update each stage and make corrections. Check what happens after a reassignment and after completion. For connected data, check which connection is used and what it can read or change in the other system.
 
-- Administrator (can access all) 
+## Worked example — test a private purchase
 
-- Manage partners/customers (can only access what is required to manage customer portals) 
+Use fictional data and authorised test accounts in a practice workspace. The [purchase security exercise](/security/process-level-security/#worked-example--a-private-purchase-review) shows how to configure the handover. At the review stage, compare the **same ID** from three perspectives.
 
-- Design business process (can only design business forms and workflows) 
+- **Buyer** — can still read the request and cannot make the decision.
+- **Approver** — can open the request and enter the decision on the active review.
+- **Outside colleague** — cannot read the record, including through its direct link.
 
-- Manage data sources (can only manage data sources and connections) 
+<details><summary>The colleague sees no menu entry but can read the purchase from a link. Did the test pass?</summary>
+<p>No. The requirement concerns the purchase itself. Check whether the security mode lets everyone else view it, a group includes the colleague or a rule has changed access. Repeat the direct link test before introducing real data.</p>
+</details>
 
-- Developer (can design new widgets within the platform) 
+## Kianda quality assurance systems
 
+Kianda describes its information security management system and ISO 27001:2022 certification on its [information security page](https://www.kianda.com/platform/information-security/). For a specific deployment, confirm the applicable hosting, backup, recovery and retention arrangements with the people responsible for the service.
 
-The platform allows for the creation of user groups and the ability to assign these user groups to processes or dashboards as needed. Dashboard levels or particular widgets can be configured to be visible to certain users or groups of users - plus, data source connections can be configured in the same way to ensure the highest access control levels. 
+Before releasing a process, review the data collected, where it is sent and who can open it. Keep a record of the tested version and the expected and actual results for each account. After a change, use [process history](/troubleshooting/version-history-and-auditing/) to check saved values and [rule diagnostics](/troubleshooting/rule-diagnostics/) to investigate the actions that ran.
 
-Our data classification system has been designed to support access to information based on the need to know so that information will be protected from unauthorised disclosure, use, modification, and deletion. 
+<a id="whats-next--idea-iconimages18png"></a>
 
-The Kianda platform ensures that data is never transmitted in clear text or stored in a DB or file solution and is hosted and secured in MS Azure with enterprise-grade security. All data generated is encrypted at rest and in transit. Data records are also masked from a GDPR point of view. We employ Microsoft security products to automatically mask and classify personal data - which is scheduled weekly.  
+## What's next
 
-Overall, Kianda Technologies follows ISO ISMS policies, GDPR best practices and OWASP guidelines for product development. Kianda Technologies will also adhere to Client security standards.  
-
-
-
-### What's next  ![Idea icon](/images/18.png)
-
-This page introduces security in Kianda, to read more about how levels of security are administered, please see the links below:
+[Manage workspace access](/security/workspace-security/) · [Choose a record security mode](/security/process-level-security/) · [Review sign-in settings](/security/sso/)

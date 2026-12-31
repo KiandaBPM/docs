@@ -3,285 +3,146 @@ title: "Users & Groups"
 linkTitle: "Users and groups"
 weight: 7
 typora-root-url: ..\..\..\..\static
+description: "Manage licences, user accounts and group membership. Check roles, bulk imports and the effect of synchronising a group before changing access."
 ---
 
 ## Introduction
 
-The **Users** function is available to users with the **Administrator** role and is found in the left-hand side menu, or on the top right toolbar depending on the [chosen orientation](/platform/administration/subscription/#general-settings), under **Administration**. This function allows you to manage users and groups in your Kianda workspace.
+A **user** is a person with a workspace account. A **group** lets you refer to a team in several places. For example, you can choose the same group as the audience for a purchasing dashboard and the owner of a review form. When someone joins the group, check both places.
 
+A **role** determines what tools someone can use. Someone who approves purchases can usually do that work with the **User** role. Give them access to the relevant records and assign the review to them or their group.
 
 ## How to get started
 
-To access the **Users** function:
+As a workspace administrator, select the **Administration** cog at the top right and open **Users & Groups**. Choose **Users** to check one account or **Groups** to check a whole team. You can inspect the settings and select **Close** without making a change.
 
-1. Click on **Administration** in the left-hand side pane and then click on **Users**. 
+[![Users and Groups tabs on the Users and groups page.](/images/access-tabs.jpg)](/images/access-tabs.jpg)
 
-2. You can view any existing users and groups that have been created in the main view pane. 
-
-   ![Users main view](/images/user-main-view5.jpg)
-
-   
-
-   The two main areas are 1. **Users** and 2. **Groups**. These two areas are explained in more detail below. 
-
-   
+| What do you need to do? | Start here |
+| --- | --- |
+| Give someone an account | Check [licences](#licenses), then [create a user](#create-a-new-user) or [import users](#importing-and-exporting-users). |
+| Find out why a tool is missing | Check the [user's role and groups](#view-and-edit-existing-user-details). |
+| Change who belongs to a team | Check [how the group is maintained](#viewing-and-editing-group-details) before editing [members](#viewing-and-editing-group-members). |
+| Let someone review a request | Check [record access](/security/process-level-security/) and the [current owner](/platform/designer/forms/owners/) of the review form. |
 
 ## Users
 
-Existing users appear within this section, showing the **name** of the user, **email**, **role** and whether they are **active** or not in the system.  
+Start with the person's **Email**. Two people can have the same **Name**. Check **Role** and **Active** before creating another account.
 
-![User management main user view](/images/user-view.jpg)
-
-From this main view, you can:
-
-* [Add and remove **licenses**](#licenses)
-* [**View and edit** existing user details](#view-and-edit-existing-user-details)
-* [**Create a new user**](#create-a-new-user)
-* [Create new **profile attributes**](#modify-profile-attributes)
-* [Bulk **import and export** users](#importing-and-exporting-users)
-* [**Add and remove users** to/from groups](#groups)
-
-Click on each of the links above to read more about each function. In addition to the above administrative functions, you can also set passwords and delete users from this main view as follows:
-
-- To **reset a password** for a user, click on the **Reset password/key** button ![Reset password/key button](/images/reset-password.jpg) beside a user name. This will open the **reset password** dialog box where you can type in a new password for the user.
-
-  ![Reset password dialog box](/images/reset-password-box.jpg)
-
-  When you are finished adding the new password, click on **OK**, or click on **Close** to exit the dialog box. 
-
-* To **view the user's platform history**, click on the **User History** button ![user history button](/images/user-history-btn.jpg) beside a user name. This will open up a dialog box displaying a list of all actions carried out by that user, as well as successful/unsuccessful login attempts, when an admin user changes what group they are in, and other useful information when debugging and auditing.
-
-  ![User history](/images/user-history-dialog.jpg)
-
-  As well as this, you can search the user's history by type or detail. Click on the **Close** button to return to the users and groups page.
-
-- To **delete an existing user**, click on the **Bin/Trash** button beside a user name. 
-
-  ![Delete an existing user](/images/delete-user-popup.jpg)
-
-- Then click on **OK**.
-
-
+[![Create new user, Bulk import users and Export CSV on the Users tab.](/images/access-user-tools.jpg)](/images/access-user-tools.jpg)
 
 ### Licenses
 
-Before managing the user accounts on your platform, you will need to understand the concept of **Licenses**.  Depending on your subscription type, you will be allocated a certain number of licenses, which allow your users to be active on your platform. 
+An active account uses one licence. **Total licenses** is the workspace allocation. **Remaining licenses** is the number still available. With 250 licences and 19 active users you have 231 left. Activating one more changes the remaining count to 230. The allocation stays at 250.
 
-A single license is used by each individual active user within your platform, for example if your platform has 250 total licenses and you have 19 activated accounts, you will have 231 remaining licenses. If a user license is **issued**, the total number of licenses will **decrease**, and if a user license is **revoked**, the total number of licenses will **increase**. If there are no more remaining licenses, new users will be deactivated. You can get more licenses by deactivating users or purchasing additional licenses.
+Check **Activate license** under **Account access**. If no licences remain, you may see a purchase prompt. Review the allocation with the subscription owner before proceeding.
 
-![Licenses image](/images/licenses.png)
-
-
+- To take someone off **one team**, remove their group membership.
+- To suspend **workspace access**, review their outstanding work before deactivating the licence. The account remains.
+- **Delete user** removes the account. First check assignments, responsibilities and your organisation's retention requirements. Never use deletion to test access.
 
 ### View and edit existing user details
 
-1. Click on the **name** of a user and the user details appear.
+1. Select the person's name to open **Edit user**. Check **User ID** and **Last active** if you need to distinguish accounts.
+2. Check the names, email and licence. Use **Browse** or **Picture URL** for a profile photo where required.
+3. Under **Primary role**, select **More roles** to see all the choices. Each circle selects **one** primary role. Choosing a different role replaces the current selection.
+4. Expand **Group membership** to review the teams the person belongs to. Check each group's role and where that team is used. Expand **Profile properties** for the person's additional details.
+5. Select **Save** for an intended change or **Close** to leave. Reopen the account to check any saved changes.
 
-   ![User details view](/images/user-profile3.png)
+![Primary role with User selected and More roles expanded to show Manage portals, Design business process, Manage datasources, Developer and Support.](/images/access-roles.jpg)
 
-2. In the details box you can edit a user's:
+*For portal administration, the user option is Manage portals. Compare the [group choices](#creating-new-groups) and [what each role is for](/security/workspace-security/#security-privileges-by-role).*
 
-   - **First name** - user's first name
-   - **Last name** - user's last name
-   - **Display name** - how their name will display in the system. The display name is autofilled based off of the user's entered first and last names, which can be changed if necessary.
-   - **License activation status** - Checking this box will create the user as active. This will consume a license from your subscription. If you are out of licenses you will be prompted to purchase an additional license.
-   - **Primary role** - click on **More roles** to see additional roles and choose from six system defined roles.
-     - **User** - lowest level of access where users with this role can access dashboards and forms, Help and Account details
-
-     - **Administrator** - highest level of access where users with this role can access all functions under **Administration** such as **Designer** and **Developer**.
-
-     - **Manage partners** - users with this role can access the same areas as **User** as well as the **Invite partners** function under **Administration** to create shared processes for business partners.
-
-     - **Design business process** - users with this role can access the same areas as **User** as well as the **Designer** function under **Administration** to create and manage processes and form designs.
-
-     - **Manage datasources** - users with this role can access the same areas as **User** as well as the **Data sources** function under **Administration** to create and manage data sources such as connections to SAP, Dropbox, SharePoint and Salesforce.
-
-     - **Developer** - users with this role can access the same areas as **User** as well as the **Developes** function under **Administration** to create custom widgets for fields/controls, rules and dashboards.
-   - **Profile picture URL** - click on **Browse** to browse for a profile picture on a laptop or network drive to add a profile photo for the user.
-   - **Profile properties** - click on this option to see additional properties that you can define, see [Modify profile attributes](#modify-profile-attributes).
-   - **Group membership** - click on this option to see the groups that a user is added to. Click on the red x button  ![Red x](/images/redx.jpg) to remove a user from a group. 
-
-   As well as this, you can view:
-
-   * **User Id** - this string is useful for applying user security and for low code development applications.
-
-   * **Last Active** - the date and time that this user was last active within the platform.
-
-3. When you are finished editing a user's details, click on **OK**, or click on **Close** to exit the dialog box. 
-
- 
+Use **Show user history** to investigate an account change or sign-in attempt. Check the time and event details. For password problems, establish whether the user signs in with Kianda or an [identity provider](/security/sso/). Use **Reset password** only where available for a local account. Follow the provider's recovery procedure for single sign-on.
 
 ### Create a new user
 
-1. Click on the **Create new user** button ![Create new user button](/images/create-new-user-button.jpg).
-
-2. Complete the fields as listed in Step 2 in [View and edit existing user details](#view-and-edit-existing-user-details) above. If additional profile properties have been set for the workspace, add in details for those properties. These properties can be set by clicking on the **Profile attributes** button, see [Modify profile attributes](#modify-profile-attributes) section.
-
-3. Check the **Send welcome email** check box if you wish to have a system generated email sent to the new user.
-
-4. Click on **Group membership** to view a user's group membership, see [Groups](#groups) for more details.
-
-5. When you are finished editing a user's details, click on **Save**, or click on **Close** to exit the dialog box.
-
-   ![User profile properties and group membership](/images/create-new-user2.png)
-
-
-
-6. When the user is created they will appear in the main Users view. 
-
-
+1. On **Users**, choose **Create new user**. Enter **First name**, **Last name**, **Display name** and **Email**. Check the address and how the name will appear to colleagues.
+2. Under **Account access**, check **Activate license** and **Send welcome email**. Both can be selected when the dialog opens. Confirm the licence and the recipient before saving.
+3. Start with **User**, the initial primary role. Choose a different role only when the person's duties require it. Complete any relevant profile properties.
+4. Select **Save** when the account and any email are authorised. Find the user by email and check **Active** and **Role**. Add the user to the required [groups](#viewing-and-editing-group-members).
 
 ### Modify profile attributes
 
-As an administrator you can set profile attributes for workspace users within your organisation. For example if your organisation uses particular grade levels for roles, then these can be set using this feature. To modify attributes:
+A property defines something you want to record across the workspace, such as **Department**. The value for one person might be **Procurement**.
 
-1. Click on the **Profile attributes** button in the main **Users** section.![Profile attributes button](/images/modify-user-attributes2.png)
-
-2. In the **Modify user attributes** dialog box, any existing attributes will be listed under **Property**. To remove an attribute, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin-shared-process.jpg). 
-
-   ![Modify user attributes](/images/modify-user-attributes.jpg)
-
-3. To add a new attribute, click on the **Add attribute** button ![Add attribute button](/images/add-attribute.jpg), then type in the name of the new attribute.
-
-4. When you are finished editing attributes, click on **OK**, or click on **Close** to exit the dialog box. 
-
-
+1. Open **Profile properties** on the management page. In **Modify user properties**, review **Common user properties** and the properties shown.
+2. Under **Custom properties**, select **Add property** if the property is missing. Name it and select **Save**. Check any forms or rules using a property before renaming or removing it.
+3. Open an individual user and expand **Profile properties** to enter that person's value. Save and reopen the user to verify it.
 
 ### Importing and exporting users
 
-In addition to clicking on the **Create new user** button ![Create new user button](/images/create-new-user-button.jpg), you can **import** users using an Excel file by clicking on the **Bulk import users** button ![Bulk import users](/images/bulk-import-users.jpg). The **Import users** dialog box opens.
+For several accounts, select **Bulk import users**. In **Import users**, select **Download Excel template**. Keep the template headings. Supply email, first name, last name and display name. Phone number is optional.
 
-![Import users dialog box](/images/import-users.jpg)
+Use **Choose user import file** to select the completed `.xlsx` workbook and preview the records. Check the row count, repeated addresses, existing accounts and available licences before confirming an import. Stop if the preview differs from the intended list.
 
-In the **Import users** dialog box you can:
-
-- Click on **Browse User Import Excel File** to browse for a file of users to add. 
-- Click on **Download sample user import Excel file** to see the file structure needed to import users. The key user fields here are: Email, First Name, Last Name, Display Name and optional is Telephone number.
-
-You can **export** a list of users by clicking on the **Export to csv** button ![Export to csv](/images/export-to-csv.jpg). The resulting file will list users by:
-
-* **Display name** 
-* **Email** 
-* **Primary role** 
-* **Groups** - they are members of
-* **Active** - if the user is active and is currently using a license
-* **Last active** - when the user was last active in the platform
-
-Seen below is an example CSV output in excel:
-
-![exported csv image](/images/csv-file-export.png)
-
-
+Use **Export CSV** for a membership review. The export includes display name, email, primary role, groups, active status and last activity. Store the file securely. For a new import, start with the Excel template.
 
 ## Groups
 
-When you create predefined **groups,** you can use these group names in a myriad of ways, for example to create a set of finance managers who can then be listed as [form owners](/platform/application-designer/forms/form-owners/) to edit forms in process instances for procurement, or a set of contractors in an [SSO bypass group](/security/sso/) who can go the workspace login page to login to Kianda.
-
-![Groups in User Management](/images/groups.jpg)
-
-Existing groups appear within the **Groups** section of the **User management page**, showing the **name** of the group and the **number of members**.
-
-From this main view you can:
-
-- [view and edit group members](#viewing-and-editing-group-members)
-- [view and edit group details](#viewing-and-editing-group-details)
-- [delete groups](#deleting-groups)
-- [create a new group](#creating-new-groups)
-
-
-
-
-### Viewing and editing group members
-
-1. Click on the radio button beside the **group name** in the main view to see the group members. 
-
-   ![Group membership](/images/group-members2.png)
-
-2. From this view, you can **remove a user from the group** by checking the checkbox beside a user name and click on **Remove user(s) from group**. 
-
-3. You can also change **users** from the current group **to another group** by clicking on the dropdown list of group names, by choosing a group, checking the checkbox beside the username.
-
-   ![Add user to group](/images/add-user-to-group2.png)
-
-4. Click on **Add user(s) to group**.
-   
-   **Note**: You can only add users to groups, if you yourself are an administrator for the group, see next section.
-
-
-
-### Viewing and editing group details
-
-1. Click on the **group name** in the main view to see details for a group.
-
-2. The **Edit group 'Name'** dialog box appears. 
-
-   ![Edit group dialog box](/images/edit-group2.png)
-
-3. In this dialog box you can edit:
-
-   - **Group name** - the name of the group
-
-   - **Primary role** - the primary role of the group. You can learn more about them [here](#view-and-edit-existing-user-details).
-
-   - **Group member sync** - options are **No** or **Yes**. By choosing **Yes** this allows synchronisation of the Kianda group with Active Directory or other databases connected to Kianda as data sources. As a result of choosing Yes, other parameters appear:
-
-     - **Create new user account** - If switched on new user accounts will be created for any users that are listed in the data source but not present in Kianda.
-
-       ![Group member synch](/images/group-sync3.png)
-
-     - **Override group members** - choose from **No** or **Yes**. By choosing **Yes**, a full synchronisation is enabled between the Kianda group and the data source of users. Any users that are not listed in the data source, will be removed from this group in Kianda.
-
-     - **Datasource** - choose a data source from the dropdown list. This data source must be already created, see [Data connectors](/platform/connectors/) for more details.
-
-     - **Group name** - choose a name for the group if desired.
-
-     - **Auto disable previously imported users that are missing on re-import** - choose from **No** or **Yes**. By choosing **Yes**, any previously imported users that no longer exist in the data source, will be disabled in Kianda when re-synchronisation is executed. Their account will still exist in the system, but they will no longer be able to login to Kianda. 
-
-     - **Auto remove previously imported users that are missing on re-import** - choose from **No** or **Yes**. By choosing **Yes**, any previously imported users that no longer exist in the data source, will be removed from Kianda when re-synchronisation is executed. They will no longer be able to login to Kianda as their account will be removed from the system. 
-
-       Note: When a group is synchronised, a **scheduled task** is created to import users from the data source group every one hour by default. This can be changed by going to **Administration** > **Scheduled tasks**. Go to [Scheduled tasks](/platform/administration/scheduledtasks/) to find out more about different schedules.
-
-   - **Group administrators** - only **Users** or **Groups** listed here can manage the group; if you leave the field blank then Kianda administrators can manage the group.
-
-   As well as this, you can view:
-
-   * **Group Id** - this string is useful for applying group security and for low code development applications.
-
-   * **Member Count** - the amount of current members within this group.
-
-   
-
-### Deleting groups
-
-1. To delete a group, click on the **Bin/Trash** button ![Bin/trash button](/images/bin.png) beside the name of the group.
-
-2. You will receive a popup asking you if you want to delete the particular team. Click on **OK** to delete the team, or **Cancel** to cancel the deletion.
-
-   
+Choose **Groups** to see the teams and their membership counts. A group's role, the people who manage it and the people who belong to it answer different questions.
 
 ### Creating new groups
 
-1. To create a new group, click on the **Create new group** button in the main view.
+1. Select **Create new group**. In **Add group**, give **Group name** a clear purpose, for example `Procurement approver`.
+2. Check **Group role**. Leave **User** selected for a team that just works on assigned forms. Expand **More roles** for specialist responsibilities. Review any group profile properties.
+3. Select **Save Changes**. Open the group to review its administrators, membership and sync settings.
 
-2. In the **Add group** dialog box, type in details for the group:
+![Group role menu with User selected and the additional choices including Manage partners and Design own business process.](/images/access-group-roles.jpg)
 
-   ![Add group dialog box](/images/create-group.jpg)
+*The group list includes Manage partners and Design own business process. Check the effect on everyone in the group before assigning a specialist role.*
 
-   - **Group name** - the name of the group
+### Viewing and editing group members
 
-   - **Primary role** - choose a role for the group from **User**, **Administrator**, **Manage partners**, **Design business process**, **Manage datasources** and **Developer** as before, see Role details in [Viewing and editing existing user details](#view-and-edit-existing-user-details). In addition there is another role, **Design own business process** that allows groups to design their own process.
+Select the group name to open **Manage group**. If the team comes from another system, check **Group sync** first. An import can undo a manual edit.
 
-     ![Group roles](/images/design-own-process.jpg)
+[![Manage group tabs for Members, Group sync and Edit properties.](/images/access-manage.jpg)](/images/access-manage.jpg)
 
-   - **Group administrators** - add **Users** and/or **Groups** to add people who can manage group membership. If you leave the field blank, any Kianda administrator can manage the group. If you specify administrators, as group creator you must add yourself as group administrator.
+*Select the image to enlarge it. Open Members to change the team and Edit properties to change who manages it.*
 
-3. When you are finished editing the dialog box click on **OK** to save changes, otherwise click on **Close** to exit at any time.
+As an administrator of a manually managed group, open **Members**.
 
+- Choose **Add members**. In **Add users to group**, select the intended accounts and choose **OK**. Reopen **Members** and verify the names.
+- To take someone off the team, select them and choose **Remove**. Check whether they still have access through another group or an individual assignment.
+- To move a person between teams, check the destination membership and the old membership separately. Plan the order to avoid unintended access or a gap in coverage.
 
+![Add members and Remove controls on the Members tab.](/images/access-members.jpg)
 
+### Viewing and editing group details
 
-## What's next  ![Idea icon](/images/18.png)
+Under **Edit properties**, check **Group name**, **Group role** and **Group administrators**. With the administrators box empty, workspace administrators can manage the group. If you limit management to listed users or groups, include yourself if you need to keep managing it. Select **Save Changes** for an intended change. Use **Show group history** to investigate a membership change.
 
-To read more about how to create processes and forms go to [Application Designer](/platform/application-designer/).
+Under **Group sync**, check **Group member sync**. With **No**, maintain the team manually. For a synchronised team, check the connected [data source](/platform/connectors/), source group and import schedule under [Scheduled tasks](/platform/automation/scheduled-tasks/). Check the actual schedule even if the task was initially set to run hourly.
 
-To find out about help and support, go to [Help](/platform/general/help/).
+**Before enabling synchronisation**, compare a complete source list with the current members. A filter that returns only one department can make everyone else appear to have left. Review these options where available.
+
+| Option | Effect to check on import |
+| --- | --- |
+| **Create new user account** | A person in the source who has no Kianda account can get one. Check available licences. |
+| **Override group members** | People absent from the source can lose membership of this group. |
+| **Auto disable previously imported users that are missing on re-import** | Missing accounts remain in Kianda but lose sign-in access. |
+| **Auto remove previously imported users that are missing on re-import** | Missing accounts can be removed from the workspace. This reaches beyond the group. |
+
+### Deleting groups
+
+Before using **Delete group**, check where the group is used. Replace references in form owners, security lists, dashboards, sync tasks and any [SSO bypass group](/security/sso/). Confirm that the replacement works. If only one member has left, use **Remove** on **Members** instead.
+
+## Worked example — check the next approver
+
+A colleague can sign in but cannot review a purchase. Use an existing practice group and fictional record. You can trace the problem without granting a role.
+
+1. On **Users**, find the colleague's test account and check **Active** and **Group membership**.
+2. On **Groups**, open **Procurement approver**. Check the account is in **Members**. Identify where to correct membership if the group is synchronised.
+3. On the purchase, check whether **Review** is active, whether the group owns it and whether the record's security permits the reviewer to update it.
+
+**Expected result.** A member with access should be able to work on the active review. An unrelated user should have only the access the process permits.
+
+<details><summary>The colleague is in the group, but only new reviews work. Where would you look?</summary>
+<p>Compare the current owner on an older purchase with the default owners in Designer. An existing review may still belong to a different person. Check the assignment on that record before changing the whole group.</p>
+</details>
+
+<a id="whats-next--idea-iconimages18png"></a>
+
+## What's next
+
+[Compare roles](/security/workspace-security/) · [Choose form owners](/platform/designer/forms/owners/) · [Investigate a sign-in problem](/security/sso/)

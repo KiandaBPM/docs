@@ -2,55 +2,80 @@
 title: "Workspace security"
 weight: 1
 typora-root-url: ..\..\..\static
+description: "Match a task to a workspace role, a process administrator, a form owner or a quick action. Trace who can design, open and change a purchase request."
 ---
 
-There are a number of different ways of setting security within your **Kianda workspace**. Security refers to both access to processes as a Designer, and access to process instances. 
+When someone says “I need to edit a process”, ask what they want to change. **Adding a question** changes the design for future use. **Answering a question** changes one record. **Correcting a submitted answer** may require a separate action. The same person can have permission for one task and be unable to do another.
 
 ## Security privileges by role
 
-The Kianda platform allows for **different security privileges to be set for different types of users**, making administration of users and their access rights easy to manage. The following are **the different roles** users can be assigned on Kianda – each has certain **default permissions**:
+As a workspace administrator, open **Administration** > **Users & Groups**. Check the person's **Primary role**, their **Group membership** and each relevant **Group role**. **More roles** expands the list of choices. Select a role for the work the person does.
 
-- **User** – can only access what is assigned to them. For example, forms and dashboards.
-- **Administrator** – can access (view and edit) all published processes. Can only edit draft processes that they have created themselves or for which they have been made Process Administrators.
-- **Manage partners/customers** – can only access the essentials to manage customer portals; that is, they can use the Invite partners function under the Administration menu.
-- **Design business process** – can only design business forms and workflows using Kianda Designer
-- **Manage data sources** – can only manage data sources and connections, namely the Data sources function
-- **Developer** – can design new widgets within the platform using the Developer function
+| Role in Kianda | When to consider it |
+| --- | --- |
+| **User** | Start requests, complete assigned work and use dashboards within the access granted. Start here for buyers and reviewers. |
+| **Administrator** | Manage the workspace, including settings and accounts. For a particular draft, also check who administers the process. |
+| **Design business process** | Build forms and workflows in [Designer](/platform/designer/). |
+| **Design own business process** | A group option for teams that design their own processes. Check access to any existing draft separately. |
+| **Manage portals** on a user or **Manage partners** on a group | Manage access for partner organisations through [Portals](/platform/portals/). |
+| **Manage datasources** | Manage [Data sources](/platform/connectors/) and connections. Check who maintains a connection separately from who uses the form. |
+| **Developer** | Build [custom widgets](/low-code/) for fields, rules or dashboards. |
+| **Support** | Work with [Support tickets](/platform/general/support/). |
 
-In addition to default permissions, you can also create user groups and assign ownership and/or access to processes or dashboards as needed. Security settings can be applied to dashboards or particular widgets within a dashboard so that they are only visible to certain users or groups of users; and data source connections can be configured in the same way to ensure the highest access control levels. We will now look at different ways of assigning access and controlling security.
+For a team that reviews purchases, use a [group](/platform/users-groups/#groups) as the form owner. Before adding someone, check other places that use the group. They might also gain access to a dashboard or to records from another process.
 
 ## Process administrators
 
-When an **Administrator** creates a new process in Kianda, they can set who they want the **Process Administrators** of that process to be (anyone chosen to be a Process Administrator needs to be someone who has an Administrator role, so that they have access to the Designer function to be able to edit the process). The **Process Administrators** can be individual users, groups or a combination of the two.
+A **process administrator** maintains a particular design. Check this when a colleague can open Designer but cannot edit a draft another person created.
 
-If you are an Administrator, you can edit a process you have created and set the Administrator role for that process by clicking on the **Edit process** button (Pen icon) in the main process view. Choose the user(s) and/or groups you want to be the Process Administrator(s) in the Edit process dialog box.
+1. Ask the author or an existing process administrator to open **Administration** > **Designer** and locate the process. Check its ID if several designs have similar titles.
+2. Select **Edit process** (pencil) in the process list. Review **Administrators**. Check named users and whether the colleague belongs to a listed group.
+3. For an approved handover, select the intended maintainer or group, keep any existing maintainers who still need access and confirm the change. Verify the colleague has Designer access and can open the intended draft.
 
-*Setting process administrators in the Edit process dialog box*
-
-![img](https://academy.kianda.com/wp-content/uploads/2022/04/process-administrator.gif)
-
-In the example above, Vikky was already a Workspace Administrator who had access to the Designer function in Kianda – now that she has been assigned to be the Process Administrator for the Maintenance Process, this means that she **can edit the draft process design**.
+If the colleague only needs to change an amount on one purchase, open that record and check the next two sections. Giving someone responsibility for a design can affect future versions of the whole application.
 
 ## Form ownership
 
-When you create a process in Kianda, you can then set a **default owner** for each form you create within that process. Only Form Owners can **edit individual** **process records**. For example, if a ‘Maintenance Request Process’ is initiated from a dashboard, then the default Form Owner, regardless of their role (that is, regardless of whether their ‘role’ on Kianda is ‘administrator’ or ‘user’ etc), will be able to edit information submitted in new process records from that form.
+A **form owner** is responsible for a stage on a record. In Designer, select the form tab and its pencil to open **Edit form**. Under **Default owner(s)** choose the intended users, groups or partners. Check **Activate with** to see whether this stage should run alongside another form. Confirm with **OK** and save the draft.
 
-If you are a Workspace Administrator and you’ve created a new process that contains a form, you can set the default owner for that form by opening the process in Kianda Designer, selecting the form and clicking the Edit form button (Pen icon). This opens the **Edit form** dialog box within which you can choose from individual users, groups or a combination of both under **Default owner(s)**.
+[![Default owners set to Procurement approver, with Groups selected and Activate with empty.](/images/designer-guide-owners.jpg)](/images/designer-guide-owners.jpg)
+
+*Here Procurement approver is responsible for a separate stage. Select the image to enlarge it.*
+
+The defaults tell you where new work starts. On an existing record, check the **current assignment**. An [Assign form rule](/platform/rules/workflow/assign-form/) or a manual reassignment may have changed it. Even the right owner needs [record access](/security/process-level-security/), an active stage and an editable form and field to enter a normal answer.
 
 ### Quick actions within forms
 
-Within the **Edit form** dialog box, you can select the **Enable quick actions** checkbox so that options to **Enable re-assign**, **Enable edit** and **Enable custom action** appear. From here, a Process Administrator or form designer can give individuals, groups or a combination of both, the ability to have **process instances** assigned to them, to enable them to **edit** **in process records** and **custom actions** of their choice.
+Use a [form quick action](/platform/designer/forms/quick-actions/) when someone needs a specific command on an open record. In **Edit form**, select **Enable quick actions**. Enable only the commands you intend to offer.
 
-*Edit form dialog box*
+[![Enable quick actions with individual settings buttons for re-assign, edit and custom action.](/images/designer-guide-quick.jpg)](/images/designer-guide-quick.jpg)
 
-![img](https://academy.kianda.com/wp-content/uploads/2022/04/edit-form-dialog-box.gif)
+- **Enable re-assign** lets an authorised person hand the form to someone else. The person allowed to hand it over chooses the recipient on the record.
+- **Enable edit** permits a correction. Inspect **Trigger rules on save** and the **Save action field** if saving a correction should run rules.
+- **Enable custom action** exposes an existing button's behaviour. Review its rules for submission, messages and other side effects.
 
-Select the **Enable quick actions** checkbox, then select one or more of the checkboxes for the three options that appear below it (as shown in the image). For each of the options you select, click on the ellipsis button ![ellipsis button used to select users and groups](https://academy.kianda.com/wp-content/uploads/2022/02/ellipsis-1.png) and select from Users, Groups and Partners, and/or check the box to **Allow form owners** the particular action – for example, re-assignment means the chosen users can click on the **quick action** button ![Quick action button on forms](https://academy.kianda.com/wp-content/uploads/2022/02/quick-action-1.png) in the form and **reassign** the form to someone else.
+Select **…** beside each chosen command. In the action's users box, choose **Users**, **Groups** or **Partners**. An empty list means administrators only. Check **Allow form owners** separately to decide whether ownership also grants that command. Confirm the settings and the form with **OK**, then save the design.
 
-### What's next  ![Idea icon](/images/18.png)
+[![Re-assign action settings with an empty users box and Allow form owners checked.](/images/designer-guide-reassign.jpg)](/images/designer-guide-reassign.jpg)
 
-Now that you've learned about **Workspace security**, find out more about other security access levels:
+*In this example, current owners can also reassign the form. Look for the command in the three-dot menu on the running form.*
 
-- [Process level security](/security/process-level-security/)
-- [Single Sign-On](/security/sso/)
-- [Data residency](/security/data-residency/)
+## Worked example — who can correct a purchase?
+
+A buyer has submitted a request. **Review** is now active and belongs to **Procurement approver**. The quantity is wrong. Use a fictional record and decide which of these three jobs needs doing before changing access.
+
+1. **Correct this quantity.** Check the buyer's access to the record and whether an authorised person has an **Edit** action on the submitted request. Check what saving it would trigger.
+2. **Hand this review to a colleague.** Check **Re-assign** on Review and confirm the new reviewer can open the record. Check the assignment afterwards.
+3. **Prevent the mistake next time.** A design maintainer can add [validation](/platform/rules/form-actions/validate-input/) to the quantity in a practice draft. Check that the intended value passes and the invalid value stops the submission.
+
+**Expected result.** A reviewer can work on the assigned stage without permission to change the design. A designer can improve the next version without taking ownership of this review.
+
+<details><summary>The reviewer can open the purchase but cannot type. Should you grant Administrator?</summary>
+<p>First check that Review is active and unfinished, the current assignment includes the reviewer and the record permits updates. Then check <a href="/platform/designer/forms/display-mode/">display mode</a> and the field's Enabled setting. A read-only field can affect the correct owner too.</p>
+</details>
+
+<a id="whats-next--idea-iconimages18png"></a>
+
+## What's next
+
+[Check the account and team](/platform/users-groups/) · [Choose a record security mode](/security/process-level-security/#process-security-settings) · [Test the handover](/platform/designer/forms/owners/#check-the-handover)

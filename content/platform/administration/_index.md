@@ -27,14 +27,14 @@ Select the **cog** in the top-right toolbar beside your profile. The **Administr
 ### Manage the workspace and access
 
 - **[Settings](/platform/settings/)** — manage workspace branding, login and mobile appearance, regional options and single sign-on. Use your [profile](/platform/general/quickaction/#user-profile) for personal preferences.
-- **[Users & Groups](/platform/users-groups/)** — manage accounts, profile details, roles and group membership. Check the user's **Primary role** and **More roles** before changing access.
+- **[Users & Groups](/platform/users-groups/)** — manage accounts, profile details, roles and group membership. Check the user's **Primary role** and group membership. **More roles** reveals the other choices for that role.
 - **[Portals](/platform/portals/)** — manage access for partner organisations working with shared processes. Check what each partner should be able to see and do.
 - **[Storage Files](/platform/settings/#storage-files)** — manage uploaded files. Check whether a file is public or private before sharing it.
 
 ### Investigate a problem
 
 - **Recycle bin** — look for a deleted process, task or record that can be restored. Confirm its type and ID first. For an earlier value on an existing record, use [Process history](/troubleshooting/version-history-and-auditing/).
-- **[Support](/platform/general/support/)** — find a ticket, describe a problem or inspect application logs if you have access.
+- **[Support](/platform/general/support/)** — [suggest a product change](/platform/general/support/#suggest-a-product-change), find a ticket, report a problem or inspect application logs if you have access.
 
 ## Worked example — a colleague needs to change Supplier
 
@@ -48,6 +48,6 @@ A colleague says, “I can see the purchases, but I can't change Supplier.” As
 
 ## If an entry is missing
 
-An administrator can check [the account's roles](/platform/users-groups/#view-and-edit-existing-user-details) and group membership. For example, **Design business process** provides access to Designer, **Manage datasources** covers connections, **Manage partners** covers partner administration and **Developer** covers custom widgets. Ask for the tool and task you need. If Designer opens but one draft is missing, check the [process administrators](/security/workspace-security/#process-administrators) for that design.
+An administrator can check [the account's primary role](/platform/users-groups/#view-and-edit-existing-user-details) and group membership. For example, **Design business process** provides access to Designer, **Manage datasources** covers connections, and **Developer** covers custom widgets. For portal administration, look for **Manage portals** on a user or **Manage partners** on a group. For tickets, check **Support**. See [workspace roles](/security/workspace-security/#security-privileges-by-role). Ask for the tool and task you need. If Designer opens but one draft is missing, check the [process administrators](/security/workspace-security/#process-administrators) for that design.
 
 [Find your workspace pages](/platform/general/) · [Open the Quick action menu](/platform/general/quickaction/) · [Get help](/platform/general/help/)
