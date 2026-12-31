@@ -37,14 +37,19 @@ Field widgets and [rule widgets](/low-code/rule-widget/) share Ember component t
 
 ## 1. Create a field widget
 
-You need access to **Administration > Developer**, normally through an Administrator or Developer role.
+Start by checking whether a standard [input control](/platform/controls/input/) already collects the answer. If several fields and rules must travel together, consider a [process component](/platform/designer/component/). Build a field widget when the interaction itself needs to change.
 
-1. Open **Administration > Developer** and click **New widget**.
-2. Enter a title, choose a unique ID and icon, and select **Field** as the widget type.
-3. Open the **Widget UI** and **Widget Code** editors.
-4. Add the template and JavaScript from the first example below.
-5. Click **Update** to compile the widget.
-6. Open a test process in **Administration > Designer**. Add the widget from **Controls > Custom** and configure it.
+You need Administrator or Developer access to **Developer** and a test process that you or a designer can edit. Agree what the field stores, what a reader should see when it is empty and when a dependent rule should run. Decide which settings a designer should be able to change without editing code.
+
+1. Open **Administration** > **Developer**. Choose **Widgets** on the Developer resources page, then **Add new**.
+2. In **Edit widget**, enter a **Title**, check **Unique Id**, choose a **Widget Icon** and select a **Group** if needed. Set **Widget type** to **Field** and select **OK**.
+3. Put the Handlebars template in **Widget UI** and the Ember module in **Widget Code**. The first example below supplies both.
+4. Select **Update** to compile the definition. Check the widget list for the title and type before handing it to the designer.
+5. In **Administration** > **Designer**, open the test process. Select the destination form or panel and add the field from **Controls** > **Custom**. Configure it and save the design.
+
+![Edit widget with Reference text as the title, reference-text as the unique ID and Field selected.](/images/component-guide-new-field.jpg)
+
+*The title identifies the widget in the designer's menu. A designer can give an individual field a different title on the form.*
 
 Author the JavaScript as an Ember component module. Kianda creates and renders the component; you do not need to instantiate it yourself.
 
@@ -60,7 +65,7 @@ Use normal method syntax for component methods so that `this` refers to the comp
 
 ## 2. Build a complete Reference text field
 
-This first widget stores the same string in `field.text` and `field.value`. Its settings let the designer choose a placeholder. It demonstrates the complete path from user input to field data and attached rules.
+**Worked example — Reference text.** This first widget stores the same string in `field.text` and `field.value`. Its settings let the designer choose a placeholder. It demonstrates the complete path from user input to field data and attached rules.
 
 ### Widget UI
 
@@ -159,6 +164,20 @@ The order of the setters is deliberate: **set the readable text first, then set 
 5. Make the field required. Clear the input and verify that the normal submission workflow detects the missing value.
 6. Disable the field through Designer or a rule. It should render its stored text through the `display` branch.
 7. Save the process instance through its normal workflow, reopen it, and confirm that the value is retained.
+
+### Check the handover to a form designer
+
+Give the designer the menu entry **Reference text**, the **Placeholder** setting and the [steps for adding a custom control](/platform/controls/custom/). Use fictional data in a test process with a known save path. A preview can run rules and create records.
+
+| Test | Expected result for this implementation |
+| --- | --- |
+| Open settings with no placeholder, then deliberately clear it and reopen settings | The initial default is `Enter a reference`. A saved empty string stays empty because the default applies only to `undefined`. |
+| Enter `PR-104` and leave the input | The change handler sets `text` and then `value` to `PR-104`. Check the attached rule at this point. |
+| Clear the optional field and leave it | Both properties become empty strings. The display view shows **No reference entered.** |
+| Send an edit event in display mode, with the field disabled or with it hidden | The handler returns without changing the model. |
+| Save an answer through the test process and reopen that record | The answer survives the save. Changing a placeholder in Designer should leave that answer intact. |
+
+If the value is correct after editing but absent on reopening, trace the process save separately. If it is already wrong when the input loses focus, inspect the event and field model first.
 
 ## 3. Understand the field model
 
@@ -1089,7 +1108,7 @@ Use classic Ember properties, computed properties, actions, observers where appr
 
 Keep styles scoped to the widget's root or a distinctive CSS class. Use component-instance IDs such as `this.elementId` when associating labels, inputs, or radio groups. Use escaped template expressions for text such as filenames and error messages; render intended rich content through the appropriate rich-text component and its sanitization options.
 
-The examples use Ember 2.18 component and template syntax. Do not assume that APIs from newer Ember applications, such as Octane-style tracked properties, are available in this environment. See the [Ember 2.18 component guide](https://guides.emberjs.com/v2.18.0/components/defining-a-component/) and [service guide](https://guides.emberjs.com/v2.18.0/applications/services/) for the corresponding framework conventions.
+The examples use Ember 2.18 component and template syntax. Do not assume that APIs from newer Ember applications, such as Octane-style tracked properties, are available in this environment. See the [Ember 2.18 component guide](https://guides.emberjs.com/v2.18.0/components/) and [service guide](https://guides.emberjs.com/v2.18.0/applications/services/) for the corresponding framework conventions.
 
 ## 12. Compile, debug, and verify the widget
 

@@ -18,16 +18,19 @@ This guide targets Kianda's **Ember.js** widget environment. It develops a compl
 
 ## 1. Create and place a page widget
 
-Use an account with the appropriate Administrator or Developer access. See [Users and groups](/platform/administration/users/) for access management.
+Start with the reader's task. A built-in [Tile](/platform/pages/tile/) may already show the total, and a [List](/platform/pages/list/) may already provide the route to a record. A custom widget is useful when the view, calculation or interaction needs behaviour beyond those settings. Agree what readers should see when there are no results and how the view should respond to filters.
 
-1. Open **Administration > Developer** and select **New widget**.
-2. Enter a title, unique identifier, and icon. Select **Widget** as the widget type.
-3. Save the definition. Use **Widget UI** for the Handlebars template and **Widget Code** for the JavaScript component.
-4. Use **Update** after changing the component source.
-5. Open the target page and select **Edit current page**. Add the custom widget from the widget menu.
-6. Configure its page placement, presentation, and component-specific settings, then save the page.
+Use an account with Administrator or Developer access, a test page you or a designer can edit and test records the intended audience can read. Check [Users and groups](/platform/users-groups/) and [dashboard access](/security/process-level-security/#dashboard-security). For a report, identify the process and indexed fields before starting the code.
 
-![The Developer interface for creating a dashboard widget.](/images/edit-dashboard-widget.jpg)
+1. Open **Administration** > **Developer**, choose **Widgets** and select **Add new**.
+2. In **Edit widget**, enter a **Title**, check **Unique Id**, choose a **Widget Icon** and select a **Group** if needed. Select **Dashboard Widget** under **Widget type** and confirm with **OK**.
+3. Put the Handlebars template in **Widget UI** and the JavaScript component in **Widget Code**. Select **Update** to compile the shared definition.
+4. On the test page choose **Edit current page**. Open the widget menu arrow and select the new title. Configure the placement and the settings specific to the component.
+5. Select **Save** in the page toolbar and reopen the dashboard in View mode. Check [the designer's steps](/platform/pages/custom/) with someone who will configure the widget.
+
+![Edit widget with Summary metric as the title, summary-metric as the unique ID and Dashboard Widget selected.](/images/component-guide-new-page.jpg)
+
+*The widget type determines where the designer can add it. Check Dashboard Widget before confirming.*
 
 The custom component type has the form `client-widget/<component-id>`. For example, a definition with the unique identifier `summary-metric` is referenced as `client-widget/summary-metric`.
 
@@ -97,7 +100,7 @@ This is an excerpt of the host template, **not code to paste into your custom wi
 
 ## 3. Build a complete summary metric
 
-The first example displays a count, sum, or average. It demonstrates the complete page-widget path:
+**Worked example — Summary metric.** This widget displays a count, sum, or average. Follow a choice in the settings dialog through to the value on the dashboard.
 
 1. The designer chooses a process, calculation, and conditions.
 2. Kianda binds the configuration to `widget.settings`.
@@ -107,7 +110,7 @@ The first example displays a count, sum, or average. It demonstrates the complet
 
 No charting library is needed. The surrounding frame already provides the widget title and Refresh control.
 
-Create a Widget named **Summary metric**, with the unique identifier `summary-metric`. Paste the following complete files into its UI and Code tabs. They are also available as [summary-metric.hbs](/downloads/page-widget/summary-metric.hbs) and [summary-metric.js](/downloads/page-widget/summary-metric.js).
+For this example, use the **Dashboard Widget** definition named **Summary metric** with the unique identifier `summary-metric`. Paste the following complete files into its UI and Code tabs. They are also available as [summary-metric.hbs](/downloads/page-widget/summary-metric.hbs) and [summary-metric.js](/downloads/page-widget/summary-metric.js).
 
 ### Widget UI
 
@@ -367,6 +370,20 @@ For a count, select a process and **Count**. For a sum or average, select a numb
 Add conditions through the conditions editor. Try a relative date condition, then connect a page filter to this widget. After updating configuration, use the widget's Refresh control. This introductory implementation reads changed settings on its next refresh; it does not issue a network request on every keystroke in the settings dialog.
 
 Keep the header visible for this example. If a design hides the standard header, provide an appropriate refresh control in the body or another deliberate trigger.
+
+### Check the handover to a page designer
+
+Give the designer the widget title, process, number field and expected results. Start with **All accessible**, no conditions and exactly three accessible test records. Use **2**, **3** and **7** as the hours. Put the first two in the same group so that a filter can select them together.
+
+| Check | Expected result |
+| --- | --- |
+| Select **Count** | **3** records. The query needs no number field. |
+| Select **Sum** and the hours field, then **Average** | **12** hours in total and **4** hours per record. Refresh after each change. |
+| Return to **Sum** and use a connected filter for the first group | **5** hours. Clearing the filter brings back **12**. |
+| Compare an aggregate response of numeric zero with one whose value is absent | Zero displays as **0**. An absent value produces **No aggregate value is available.** |
+| Place the widget twice and give each placement a different calculation | The two results stay independent. Check the placement IDs in the requests if one result replaces the other. |
+
+Recheck as a member of the target audience. If the total differs, compare accessible records, the record relationship and active conditions before changing the calculation.
 
 ### Why the implementation is structured this way
 
@@ -655,7 +672,7 @@ A present numerator of zero and a positive denominator produce zero. A missing i
 
 ### Complete chart example
 
-Download [accident-rate.js](/downloads/page-widget/accident-rate.js) and [accident-rate.hbs](/downloads/page-widget/accident-rate.hbs). Create a separate Widget definition and paste those files into its Code and UI tabs.
+Download [accident-rate.js](/downloads/page-widget/accident-rate.js) and [accident-rate.hbs](/downloads/page-widget/accident-rate.hbs). Create a separate **Dashboard Widget** definition and paste those files into its Code and UI tabs.
 
 The example offers configurable process and field names, a period count, and a scale factor. Its defaults match the two datasets above, use `processDate` for both date fields, and show twelve monthly UTC buckets including the current month. Replace those names with fields present in your workspace. The example accepts **1–24 months** to keep its request fan-out predictable; this is not a Summaries API limit. It queries each complete month, so the current month's total includes matching future-dated records already entered for that month.
 
