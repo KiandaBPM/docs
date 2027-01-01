@@ -55,6 +55,8 @@ Where **Partner process** is available, choose the configured **Partner**, then 
 
 Choose **Data source** > **Select data source**. Search or expand the source tree to select the required list or collection. Use **Data source filter** to limit the returned rows. Check the [connector](/platform/connectors/) and the returned fields. A row from an external system may have its own identifier and actions. Do not assume it opens a Kianda form.
 
+[Build a SQL materials register](/build-with-sql/materials-page/) to see how to include a hidden key in **List fields**, pass it to a new form from a custom column and use a separate **Link** widget above the List for new items.
+
 ### Filter options
 
 A designer sets the initial view. A reader can then narrow it using the tools you enable. Several controls can be active at once.

@@ -30,6 +30,15 @@ Use these guides to build applications in the visual designer, develop custom co
   <div class="col-lg-6 mb-4">
     <div class="card h-100">
       <div class="card-body d-flex flex-column">
+        <h3 class="h4 mt-0">Build an app with SQL Server</h3>
+        <p>Use Kianda to manage materials in an existing database. Create a material, reopen the same row and see which revision Production can use.</p>
+        <p class="mt-auto mb-0"><a href="/build-with-sql/">Try the materials app</a> &middot; <a href="/build-with-sql/database/">Get the SQL pilot</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 mb-4">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
         <h3 class="h4 mt-0">Develop custom components</h3>
         <p>Build field, rule and page widgets using JavaScript, Ember.js and Handlebars. Develop custom connectors to integrate additional data sources.</p>
         <p class="mt-auto mb-0"><a href="/low-code/">Explore development guides</a> &middot; <a href="/low-code/connector/">Build a connector</a></p>
@@ -45,7 +54,7 @@ Use these guides to build applications in the visual designer, develop custom co
       </div>
     </div>
   </div>
-  <div class="col-lg-6 mb-4">
+  <div class="col-12 mb-4">
     <div class="card h-100">
       <div class="card-body d-flex flex-column">
         <h3 class="h4 mt-0">Build dashboards and pages</h3>

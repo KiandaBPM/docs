@@ -16,6 +16,8 @@ Decide what each person needs to do. A buyer who picks a task needs to read a li
 - **The files or database are on our network.** Check [where the gateway needs to run](/platform/connectors/data-gateway/).
 - **The connection works for me but a colleague sees the wrong data.** Check [connection users and server-side filters](/platform/connectors/connection-security/) before changing the form.
 
+**Want a working database example?** [Build a materials app with SQL Server](/build-with-sql/). Use the sample tables, then connect a List, open a row and save changes to the same database.
+
 ## Predefined data connectors
 
 Open **Administration > Data sources > Add new** to see available types. In **Register a new datasource**, choose the type only when you are ready to create an entry.

@@ -8,6 +8,8 @@ typora-root-url: ..\..\..\..\..\static
 
 For connected data, choose the operation deliberately. **Create item** adds a record, **Find items** reads matches, **Update item** changes an existing record and **Delete item** removes one. Reading a value into the form leaves the source unchanged.
 
+**Try all four operations.** [Build a SQL materials app](/build-with-sql/) with a practice database. Capture the key returned by Create item, use it for the next update and practise deletion on a separate test row.
+
 **Example — read or change supplier details**
 
 A buyer selects a supplier and sees its payment terms. Use **Find items** to read the terms into the purchase request. If the buyer needs to change the supplier's terms in the directory, that is a separate **Update item** action.
