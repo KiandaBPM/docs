@@ -7,84 +7,56 @@ typora-root-url: ..\..\..\..\static
 
 ## Introduction
 
-Within the **B2B Portal** your client’s administrator will be able to create as many **Partner Profiles** (**users**) as they wish. By creating these **users**, they will have the ability to access the **B2B Portal** and interact with the **Dashboards** and **Processes** shared with them. For more information on how  **B2B Portal** users access shared data go to [Data access](/platform/b2b-portals/data-access/), [Shared processes](/platform/b2b-portals/shared-process/) for information on processes, as well as [Shared dashboards](/platform/b2b-portals/shared-process/#shared-dashboards) for information on dashboards.
+A **portal user** is a person with an account for a particular organisation's portal. A **portal** can serve several people at that organisation. Its pages and process access determine what work is available to them.
+
+The **Partner profile** name in earlier documentation referred to the person accessing shared work. In the current interface, manage these accounts in **Administration > Portals > Users** after selecting the portal.
 
 ## When to use
 
-Your client will need to add **Partner Profiles** in order for their employees to have access to the **B2B Portal**. At this point your subscription will need to have been created and Administrators created. If this has not happened yet, please get in touch with your Account Manager or [Kianda Support](mailto:support@kianda.com) to begin the process.
+Add an account when a new contact needs access to an existing portal. For a different organisation with separate records and access requirements, first decide whether to [create a separate portal](/platform/portals/b2b-portals/). Use [Users and Groups](/platform/users-groups/) for staff working in the main workspace.
+
+## Before adding an account
+
+- Confirm the person's organisation, approved responsibilities and email address. Use individual accounts so that assignment and activity can be associated with the right person.
+- Check the home page and [process access settings](/platform/portals/shared-process/). Decide whether the user should see all matching records for the organisation or a narrower set based on their involvement.
+- Check available user licences in the live portal. A subcontractor portal supports up to three subaccounts. Confirm capacity for the proposed user before creating another account.
 
 ## How to get started
 
-In order to begin a user with an **Administrator** role or **Manage partner** role will need to log into your subscription. Using one of these roles:
+This procedure is for an administrator with portal management access.
 
-1. Navigate to **Invite Partner** within the **Administration** section. 
+1. Open **Administration > Portals**. Search for the organisation, select its title and open **Users**.
+2. Check **Display name** and **Email** for an existing account. If the person is already listed, check that they have the right portal address before creating another account.
+3. Select **Add user**. In **Create portal user**, enter **First name** and **Last name**. Check the suggested **Display name**.
+4. Enter the person's **Email**. Set **Password** using the displayed **Password rules** and your organisation's account setup procedure. Keep credentials out of screenshots and shared notes.
+5. Check the portal and recipient once more. Select **Create user** when authorised. Reopen **Users** and verify the account details.
 
-2. Within this page click on the **Invite Partner** Button. 
+## Worked example — check a second contact
 
-3. In the **Invite partner** dialog box populate the fields with the details of the person you want to share your **Processes** and **Dashboards** with.
+Alder Engineering has a new certificate coordinator. Another employee already has access.
 
-   ![Invite partner dialog box](/images/invite-partner-dialog.jpg)
+1. Open **Alder Engineering** and check **Users** for the coordinator's email address.
+2. If the account is absent, choose **Add user** and enter **Alex** and **Example** in the name fields.
+3. Check that the suggested display name is **Alex Example**. For a practice run, select **Close** here without entering credentials.
 
-   The fields in this box are:
+![First name Alex and last name Example populate the display name Alex Example.](/images/portals-name.jpg)
 
-   - **Partner organisation** - provide the name of the partner organisation
+*Names help you identify the contact. Verify the email address independently.*
 
-   - **Contact first name** - provide the first name of a contact in the partner organisation
+**Expected result.** Closing the practice form leaves the user list unchanged. For an authorised new account, verify access using that user's own session. Check an allowed certificate and one that belongs only to another organisation.
 
-   - **Contact last name** - provide the surname of a contact in the partner organisation
+<a id="accepting-a-partner-invite-without-a-subscription"></a>
+<a id="accepting-a-partner-invite-with-a-subscription"></a>
 
-   - **Contact email** - provide the email of a contact
+## Resolve sign-in and licence questions
 
-   - **Shared process selection** - in the dropdown list choose a shared process created using the steps listed in [How to get started with shared processes](/platform/b2b-portals/shared-process/#how-to-get-started).
-
-   - Click on **More fields** to see more fields these include: **Partner country**, **Partner city**, and **Partner logo** which you can add by clicking on **Browse** and browsing your PC or network.
-
-4. When you are finished editing the dialog box, click on **OK**, or else click on **Close** to exit the dialog box at any stage. Clicking on **OK** will save the partner and will result in an invitation being sent to their email address, similar to the one below.
-
-      ![Invite partner email example](/images/invite-email.jpg) 
-
-5. As a partner click on the **Accept** button. Then you are linked to a greeting page asking you to sign up to Kianda if you don't have a login. Click on the **Sign up** button if you don’t have a subscription.
-
-      ![Accept invite example](/images/invite-partner-greenitr.jpg)
-
-
-
-### Accepting a partner invite without a subscription
-
-1. If you do have a subscription please continue to the section detailing what to do after when **login** is clicked [Accepting a partner invite with a subscription](#accepting-a-partner-invite-with-a-subscription), otherwise create a subscription, by entering your **Firstname**, **Lastname**, your **email**, a **password** and a **phone number**. Click **Next** when you are ready to continue.
-
-![Signin to Kianda as an invited partner example](/images/sign-in-partner.jpg)
-
-2. In the next page configure the name of the subscription for the **B2B Portal.** Enter your **Company name**, an **Identity** that will form the beginning of your URL, the **Company Size**, **Industry**, **Address**, **Country** and **City**. Click **Start Trial** when ready to proceed. This will create and automatically log you into your subscription.
-
-3. Return back to the email you received. Click on the **Accept Invite** button again. Now that your subscription is created and you are logged in the **invite** will be changed and will instead ask you to **Accept Invite**.
-
-	![Accept invite as a partner example](/images/accept-invite-2.jpg)
-
-4. Click on the **Accept Invite** button. You will be redirected to the Home page of the Subscription. You will now see the contents of the **Shared Process**.
-
-	​					![Shared process example](/images/see-shared-dashboard.jpg) 
-
-
-
-
-### Accepting a partner invite with a subscription
-
-If you **already have a subscription** you can choose to **Login** instead of Signing up. By logging in you can log into your subscription and you will be given the option to accept the invite. Please note that you will need to be an **administrator** in your portal in order to accept the invite.
-
-1. Click on the **Accept Invite** button. 
-
-    ![Accept invite example](/images/invite-partner-greenitr.jpg)
-
-2. You will be redirected to the Home page of the Subscription. You will now see the contents of the **Shared Process**.
-
-
+| Symptom | What to check |
+| --- | --- |
+| Someone is following an old partner invitation | Confirm which portal and account the administrator set up. Use **Copy URL** on the correct portal row to check the address before starting a separate subscription. |
+| **Manage Users** shows zero licences in **Preview** | Check the remaining user licences in the live portal. Preview can show zero even when capacity is available. The workspace's **Remaining licenses** counter tracks portals. |
+| The user signs in but cannot find the work | Check [the home page](/platform/portals/sharing-pages/), the process and its record conditions. Review assignment if the visibility mode depends on it. |
+| A user can see another organisation's information | Stop the rollout and have the administrator review [Secure Data Access](/platform/portals/data-access/). Record the affected page and test case without copying private data. |
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Within your subscription you will be able to see if an invited partner has accepted their **invitation** based on the **status**. **Pending** means they have not accepted the **invite**, **active** means they have accepted the **invite**.
-
-![Invite partner status](/images/pending-invites.jpg)
-
-Once an invite is accepted, your client’s/invited partner's employees can now access the B2B Portal and interact with the Dashboards and Processes that have been shared with them. For more information on how  **B2B Portal** users access shared data go to [Data access](/platform/b2b-portals/data-access/), as well as [Shared dashboards](/platform/b2b-portals/shared-process/#shared-dashboards) for information on dashboards, and [Shared processes](/platform/b2b-portals/shared-process/) for information on processes. 
-
+[Portal properties and attributes](/platform/portals/portal-attributes/) · [Portals overview](/platform/portals/)
