@@ -1,169 +1,287 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Platform security</title><link>https://docs.kianda.com/security/</link><description>Recent content in Platform security on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/security/index.xml" rel="self" type="application/rss+xml"/><item><title>Security: Workspace security</title><link>https://docs.kianda.com/security/workspace-security/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/workspace-security/</guid><description>
-&lt;p>There are a number of different ways of setting security within your &lt;strong>Kianda workspace&lt;/strong>. Security refers to both access to processes as a Designer, and access to process instances.&lt;/p>
+&lt;p>When someone says “I need to edit a process”, ask what they want to change. &lt;strong>Adding a question&lt;/strong> changes the design for future use. &lt;strong>Answering a question&lt;/strong> changes one record. &lt;strong>Correcting a submitted answer&lt;/strong> may require a separate action. The same person can have permission for one task and be unable to do another.&lt;/p>
 &lt;h2 id="security-privileges-by-role">Security privileges by role&lt;/h2>
-&lt;p>The Kianda platform allows for &lt;strong>different security privileges to be set for different types of users&lt;/strong>, making administration of users and their access rights easy to manage. The following are &lt;strong>the different roles&lt;/strong> users can be assigned on Kianda – each has certain &lt;strong>default permissions&lt;/strong>:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>User&lt;/strong> – can only access what is assigned to them. For example, forms and dashboards.&lt;/li>
-&lt;li>&lt;strong>Administrator&lt;/strong> – can access (view and edit) all published processes. Can only edit draft processes that they have created themselves or for which they have been made Process Administrators.&lt;/li>
-&lt;li>&lt;strong>Manage partners/customers&lt;/strong> – can only access the essentials to manage customer portals; that is, they can use the Invite partners function under the Administration menu.&lt;/li>
-&lt;li>&lt;strong>Design business process&lt;/strong> – can only design business forms and workflows using Kianda Designer&lt;/li>
-&lt;li>&lt;strong>Manage data sources&lt;/strong> – can only manage data sources and connections, namely the Data sources function&lt;/li>
-&lt;li>&lt;strong>Developer&lt;/strong> – can design new widgets within the platform using the Developer function&lt;/li>
-&lt;/ul>
-&lt;p>In addition to default permissions, you can also create user groups and assign ownership and/or access to processes or dashboards as needed. Security settings can be applied to dashboards or particular widgets within a dashboard so that they are only visible to certain users or groups of users; and data source connections can be configured in the same way to ensure the highest access control levels. We will now look at different ways of assigning access and controlling security.&lt;/p>
+&lt;p>As a workspace administrator, open &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Users &amp;amp; Groups&lt;/strong>. Check the person&amp;rsquo;s &lt;strong>Primary role&lt;/strong>, their &lt;strong>Group membership&lt;/strong> and each relevant &lt;strong>Group role&lt;/strong>. &lt;strong>More roles&lt;/strong> expands the list of choices. Select a role for the work the person does.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Role in Kianda&lt;/th>
+&lt;th>When to consider it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>User&lt;/strong>&lt;/td>
+&lt;td>Start requests, complete assigned work and use dashboards within the access granted. Start here for buyers and reviewers.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Administrator&lt;/strong>&lt;/td>
+&lt;td>Manage the workspace, including settings and accounts. For a particular draft, also check who administers the process.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Design business process&lt;/strong>&lt;/td>
+&lt;td>Build forms and workflows in &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Design own business process&lt;/strong>&lt;/td>
+&lt;td>A group option for teams that design their own processes. Check access to any existing draft separately.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Manage portals&lt;/strong> on a user or &lt;strong>Manage partners&lt;/strong> on a group&lt;/td>
+&lt;td>Manage access for partner organisations through &lt;a href="https://docs.kianda.com/platform/portals/">Portals&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Manage datasources&lt;/strong>&lt;/td>
+&lt;td>Manage &lt;a href="https://docs.kianda.com/platform/connectors/">Data sources&lt;/a> and connections. Check who maintains a connection separately from who uses the form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Developer&lt;/strong>&lt;/td>
+&lt;td>Build &lt;a href="https://docs.kianda.com/low-code/">custom widgets&lt;/a> for fields, rules or dashboards.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Support&lt;/strong>&lt;/td>
+&lt;td>Work with &lt;a href="https://docs.kianda.com/platform/general/support/">Support tickets&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For a team that reviews purchases, use a &lt;a href="https://docs.kianda.com/platform/users-groups/#groups">group&lt;/a> as the form owner. Before adding someone, check other places that use the group. They might also gain access to a dashboard or to records from another process.&lt;/p>
 &lt;h2 id="process-administrators">Process administrators&lt;/h2>
-&lt;p>When an &lt;strong>Administrator&lt;/strong> creates a new process in Kianda, they can set who they want the &lt;strong>Process Administrators&lt;/strong> of that process to be (anyone chosen to be a Process Administrator needs to be someone who has an Administrator role, so that they have access to the Designer function to be able to edit the process). The &lt;strong>Process Administrators&lt;/strong> can be individual users, groups or a combination of the two.&lt;/p>
-&lt;p>If you are an Administrator, you can edit a process you have created and set the Administrator role for that process by clicking on the &lt;strong>Edit process&lt;/strong> button (Pen icon) in the main process view. Choose the user(s) and/or groups you want to be the Process Administrator(s) in the Edit process dialog box.&lt;/p>
-&lt;p>&lt;em>Setting process administrators in the Edit process dialog box&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/04/process-administrator.gif" alt="img">&lt;/p>
-&lt;p>In the example above, Vikky was already a Workspace Administrator who had access to the Designer function in Kianda – now that she has been assigned to be the Process Administrator for the Maintenance Process, this means that she &lt;strong>can edit the draft process design&lt;/strong>.&lt;/p>
+&lt;p>A &lt;strong>process administrator&lt;/strong> maintains a particular design. Check this when a colleague can open Designer but cannot edit a draft another person created.&lt;/p>
+&lt;ol>
+&lt;li>Ask the author or an existing process administrator to open &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and locate the process. Check its ID if several designs have similar titles.&lt;/li>
+&lt;li>Select &lt;strong>Edit process&lt;/strong> (pencil) in the process list. Review &lt;strong>Administrators&lt;/strong>. Check named users and whether the colleague belongs to a listed group.&lt;/li>
+&lt;li>For an approved handover, select the intended maintainer or group, keep any existing maintainers who still need access and confirm the change. Verify the colleague has Designer access and can open the intended draft.&lt;/li>
+&lt;/ol>
+&lt;p>If the colleague only needs to change an amount on one purchase, open that record and check the next two sections. Giving someone responsibility for a design can affect future versions of the whole application.&lt;/p>
 &lt;h2 id="form-ownership">Form ownership&lt;/h2>
-&lt;p>When you create a process in Kianda, you can then set a &lt;strong>default owner&lt;/strong> for each form you create within that process. Only Form Owners can &lt;strong>edit individual&lt;/strong> &lt;strong>process records&lt;/strong>. For example, if a ‘Maintenance Request Process’ is initiated from a dashboard, then the default Form Owner, regardless of their role (that is, regardless of whether their ‘role’ on Kianda is ‘administrator’ or ‘user’ etc), will be able to edit information submitted in new process records from that form.&lt;/p>
-&lt;p>If you are a Workspace Administrator and you’ve created a new process that contains a form, you can set the default owner for that form by opening the process in Kianda Designer, selecting the form and clicking the Edit form button (Pen icon). This opens the &lt;strong>Edit form&lt;/strong> dialog box within which you can choose from individual users, groups or a combination of both under &lt;strong>Default owner(s)&lt;/strong>.&lt;/p>
+&lt;p>A &lt;strong>form owner&lt;/strong> is responsible for a stage on a record. In Designer, select the form tab and its pencil to open &lt;strong>Edit form&lt;/strong>. Under &lt;strong>Default owner(s)&lt;/strong> choose the intended users, groups or partners. Check &lt;strong>Activate with&lt;/strong> to see whether this stage should run alongside another form. Confirm with &lt;strong>OK&lt;/strong> and save the draft.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/designer-guide-owners.jpg">&lt;img src="https://docs.kianda.com/images/designer-guide-owners.jpg" alt="Default owners set to Procurement approver, with Groups selected and Activate with empty.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Here Procurement approver is responsible for a separate stage. Select the image to enlarge it.&lt;/em>&lt;/p>
+&lt;p>The defaults tell you where new work starts. On an existing record, check the &lt;strong>current assignment&lt;/strong>. An &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form rule&lt;/a> or a manual reassignment may have changed it. Even the right owner needs &lt;a href="https://docs.kianda.com/security/process-level-security/">record access&lt;/a>, an active stage and an editable form and field to enter a normal answer.&lt;/p>
 &lt;h3 id="quick-actions-within-forms">Quick actions within forms&lt;/h3>
-&lt;p>Within the &lt;strong>Edit form&lt;/strong> dialog box, you can select the &lt;strong>Enable quick actions&lt;/strong> checkbox so that options to &lt;strong>Enable re-assign&lt;/strong>, &lt;strong>Enable edit&lt;/strong> and &lt;strong>Enable custom action&lt;/strong> appear. From here, a Process Administrator or form designer can give individuals, groups or a combination of both, the ability to have &lt;strong>process instances&lt;/strong> assigned to them, to enable them to &lt;strong>edit&lt;/strong> &lt;strong>in process records&lt;/strong> and &lt;strong>custom actions&lt;/strong> of their choice.&lt;/p>
-&lt;p>&lt;em>Edit form dialog box&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/04/edit-form-dialog-box.gif" alt="img">&lt;/p>
-&lt;p>Select the &lt;strong>Enable quick actions&lt;/strong> checkbox, then select one or more of the checkboxes for the three options that appear below it (as shown in the image). For each of the options you select, click on the ellipsis button &lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/ellipsis-1.png" alt="ellipsis button used to select users and groups"> and select from Users, Groups and Partners, and/or check the box to &lt;strong>Allow form owners&lt;/strong> the particular action – for example, re-assignment means the chosen users can click on the &lt;strong>quick action&lt;/strong> button &lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/quick-action-1.png" alt="Quick action button on forms"> in the form and &lt;strong>reassign&lt;/strong> the form to someone else.&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Workspace security&lt;/strong>, find out more about other security access levels:&lt;/p>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/">form quick action&lt;/a> when someone needs a specific command on an open record. In &lt;strong>Edit form&lt;/strong>, select &lt;strong>Enable quick actions&lt;/strong>. Enable only the commands you intend to offer.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/designer-guide-quick.jpg">&lt;img src="https://docs.kianda.com/images/designer-guide-quick.jpg" alt="Enable quick actions with individual settings buttons for re-assign, edit and custom action.">&lt;/a>&lt;/p>
 &lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/security/process-level-security/">Process level security&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/security/sso/">Single Sign-On&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/security/data-residency/">Data residency&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Security: Process Level Security</title><link>https://docs.kianda.com/security/process-level-security/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/process-level-security/</guid><description>
+&lt;li>&lt;strong>Enable re-assign&lt;/strong> lets an authorised person hand the form to someone else. The person allowed to hand it over chooses the recipient on the record.&lt;/li>
+&lt;li>&lt;strong>Enable edit&lt;/strong> permits a correction. Inspect &lt;strong>Trigger rules on save&lt;/strong> and the &lt;strong>Save action field&lt;/strong> if saving a correction should run rules.&lt;/li>
+&lt;li>&lt;strong>Enable custom action&lt;/strong> exposes an existing button&amp;rsquo;s behaviour. Review its rules for submission, messages and other side effects.&lt;/li>
+&lt;/ul>
+&lt;p>Select &lt;strong>…&lt;/strong> beside each chosen command. In the action&amp;rsquo;s users box, choose &lt;strong>Users&lt;/strong>, &lt;strong>Groups&lt;/strong> or &lt;strong>Partners&lt;/strong>. An empty list means administrators only. Check &lt;strong>Allow form owners&lt;/strong> separately to decide whether ownership also grants that command. Confirm the settings and the form with &lt;strong>OK&lt;/strong>, then save the design.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/designer-guide-reassign.jpg">&lt;img src="https://docs.kianda.com/images/designer-guide-reassign.jpg" alt="Re-assign action settings with an empty users box and Allow form owners checked.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>In this example, current owners can also reassign the form. Look for the command in the three-dot menu on the running form.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--who-can-correct-a-purchase">Worked example — who can correct a purchase?&lt;/h2>
+&lt;p>A buyer has submitted a request. &lt;strong>Review&lt;/strong> is now active and belongs to &lt;strong>Procurement approver&lt;/strong>. The quantity is wrong. Use a fictional record and decide which of these three jobs needs doing before changing access.&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Correct this quantity.&lt;/strong> Check the buyer&amp;rsquo;s access to the record and whether an authorised person has an &lt;strong>Edit&lt;/strong> action on the submitted request. Check what saving it would trigger.&lt;/li>
+&lt;li>&lt;strong>Hand this review to a colleague.&lt;/strong> Check &lt;strong>Re-assign&lt;/strong> on Review and confirm the new reviewer can open the record. Check the assignment afterwards.&lt;/li>
+&lt;li>&lt;strong>Prevent the mistake next time.&lt;/strong> A design maintainer can add &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">validation&lt;/a> to the quantity in a practice draft. Check that the intended value passes and the invalid value stops the submission.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> A reviewer can work on the assigned stage without permission to change the design. A designer can improve the next version without taking ownership of this review.&lt;/p>
+&lt;details>&lt;summary>The reviewer can open the purchase but cannot type. Should you grant Administrator?&lt;/summary>
+&lt;p>First check that Review is active and unfinished, the current assignment includes the reviewer and the record permits updates. Then check &lt;a href="https://docs.kianda.com/platform/designer/forms/display-mode/">display mode&lt;/a> and the field's Enabled setting. A read-only field can affect the correct owner too.&lt;/p>
+&lt;/details>
+&lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
+&lt;h2 id="whats-next">What&amp;rsquo;s next&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/users-groups/">Check the account and team&lt;/a> · &lt;a href="https://docs.kianda.com/security/process-level-security/#process-security-settings">Choose a record security mode&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/#check-the-handover">Test the handover&lt;/a>&lt;/p></description></item><item><title>Security: Process Level Security</title><link>https://docs.kianda.com/security/process-level-security/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/process-level-security/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>In addition to &lt;a href="https://docs.kianda.com/security/workspace-security/">Workspace security&lt;/a> that is setting levels of access by role and form ownership, there are a multitude of ways to set access at a process, field and dashboard level. The following sections describe security at different levels.&lt;/p>
+&lt;p>A purchase can disappear from a dashboard while its direct link still works. A reviewer can open the same purchase and find the form read-only. To understand either result, ask three questions about the &lt;strong>same record&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Question&lt;/th>
+&lt;th>Where to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Who can create, view or update the record?&lt;/td>
+&lt;td>&lt;a href="#process-security-settings">Process settings&lt;/a> and any &lt;a href="#process-security-rule">Process security rule&lt;/a> that ran on it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Who can do this stage of the work?&lt;/td>
+&lt;td>The active form, &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">current owners&lt;/a>, display mode and any permitted &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/">quick actions&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Where does someone see the work?&lt;/td>
+&lt;td>The &lt;a href="#dashboard-security">dashboard&lt;/a>, &lt;a href="#widget-security">widget&lt;/a> and list filters. Within a form, check &lt;a href="#panel-and-button-security">panels and buttons&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use a practice design you can edit and fictional records. Work with a workspace administrator for account and page access. Before making a change, write down who should be able to start a request, read it and act at each stage. Include someone who should have no access.&lt;/p>
 &lt;h2 id="process-security-settings">Process security settings&lt;/h2>
-&lt;p>When you are creating or editing a process in Kianda Designer, you can set security settings for that process. This setting will &lt;strong>apply to every record (instance)&lt;/strong> created from that process. To do this, click on the process in Designer and then, in the right-hand pane, click on the &lt;strong>Settings&lt;/strong> button &lt;img src="https://academy.kianda.com/wp-content/uploads/2022/02/settings.png" alt="Process settings button"> and select the checkbox beside &lt;strong>Enable process security.&lt;/strong>&lt;/p>
-&lt;p>Choose an individual user, groups or partner or combination, to be ‘security users’ and then choose from one of three security modes, as shown in here.&lt;/p>
-&lt;p>&lt;em>Process security settings&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/04/process-security-settings.gif" alt="img">&lt;/p>
-&lt;p>The three available security levels are listed from lowest to highest. For example, if you choose &lt;strong>Security users only can create, view and update&lt;/strong> means that only the users listed as &lt;strong>Process security users&lt;/strong> – in the example shown here, Mike Balcoome and the Management Team – will be able to access and view process records. No other users will have access to the process records generated by this process.&lt;/p>
+&lt;p>In &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong>, open the process and go to &lt;strong>Settings&lt;/strong> &amp;gt; &lt;strong>Security&lt;/strong>. Select &lt;strong>Enable process security&lt;/strong>. Under &lt;strong>Process security users&lt;/strong>, choose the intended users, groups or partners. Choose the &lt;strong>Process security mode&lt;/strong> and save the draft when ready.&lt;/p>
+&lt;p>&lt;strong>Security users&lt;/strong> are the people or groups named in this access list. &lt;strong>Assignees&lt;/strong> are the people responsible for work on the record. A person can be both. All three modes restrict creation to security users. They differ in what happens once the record exists.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/process-security-settings.jpg">&lt;img src="https://docs.kianda.com/images/process-security-settings.jpg" alt="Process settings showing the security users box and all three modes. The selected first mode permits everyone else to view.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Select the image to enlarge it. Read the end of the selected option before deciding whether a record is private.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Process security mode&lt;/th>
+&lt;th>What to expect&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Security users can create, assign to can update, everyone else can view&lt;/strong>&lt;/td>
+&lt;td>Assignees can update the record. Everyone else can view it. Use this only where that wider reading access is appropriate.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Security users can create, assign to can view and update&lt;/strong>&lt;/td>
+&lt;td>Assignees can view and update the record. Choose this when access should follow the assignment. Check what happens to the previous owner after each handover.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Security users only can create, view and update&lt;/strong>&lt;/td>
+&lt;td>Only security users can create, view and update. An assignee outside the list needs to be included to gain access under this mode.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The process setting gives new records their starting point. For an existing purchase, check the version used and any later rule that changed the record. Permission to update a record still leaves the form&amp;rsquo;s ownership, stage and field settings to check. Review &lt;strong>Instance delete settings&lt;/strong> separately.&lt;/p>
 &lt;h2 id="process-security-rule">Process security rule&lt;/h2>
-&lt;p>Another way to set security is to use one of the &lt;strong>Workflow&lt;/strong> rules called &lt;strong>Process security&lt;/strong> to &lt;strong>dynamically change&lt;/strong> the security settings for a process record (instance). Using this rule allows you to set the same security modes shown in the process settings above, but this can happen based on a particular condition or trigger – for example, clicking the Submit button.&lt;/p>
-&lt;p>To add this rule, open your process in Kianda Designer and select the relevant form. Then, in the left-hand pane, go to &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Process security&lt;/strong>. In the Edit rule – Process security dialog box, create a condition if desired, and then choose from the type of users who will become security users. Choose from the options: &lt;strong>Override&lt;/strong> to override existing security, or &lt;strong>Append&lt;/strong> if you want to add a new level of access. Click the &lt;strong>Enable security&lt;/strong> checkbox to choose a Process security mode.&lt;/p>
-&lt;p>&lt;em>Edit rule – Process security dialog box&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/04/security-rule.jpg" alt="img">&lt;/p>
+&lt;p>Use the &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">Process security rule&lt;/a> when access needs to change on &lt;strong>one record&lt;/strong>. For example, a particular review team may only be known when the buyer submits a purchase. Use &lt;a href="https://docs.kianda.com/platform/rules/workflow/assign-form/">Assign form&lt;/a> to give the team the work. Use &lt;strong>Process security&lt;/strong> if the team&amp;rsquo;s record access must also change.&lt;/p>
+&lt;ol>
+&lt;li>Select the trigger, such as &lt;strong>Submit&lt;/strong> on the request. Choose &lt;strong>Add a rule&lt;/strong> &amp;gt; &lt;strong>Workflow&lt;/strong> &amp;gt; &lt;strong>Process security&lt;/strong>. Give the rule a title and set any conditions.&lt;/li>
+&lt;li>Under &lt;strong>Add to process security users&lt;/strong>, choose the source. For &lt;strong>Form owner(s)&lt;/strong>, select the approval form in &lt;strong>Select form field&lt;/strong>. Make sure the intended owners are already assigned when this rule runs.&lt;/li>
+&lt;li>Under &lt;strong>Existing user(s)&lt;/strong>, choose &lt;strong>Append&lt;/strong> to keep the current list and add the chosen people, or &lt;strong>Override&lt;/strong> to replace the list. Check who would lose access if replaced.&lt;/li>
+&lt;li>Set &lt;strong>Override security settings?&lt;/strong> to &lt;strong>No&lt;/strong> to keep the current mode. Confirm with &lt;strong>OK&lt;/strong> and save the draft.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/process-security-append-owners.jpg">&lt;img src="https://docs.kianda.com/images/process-security-append-owners.jpg" alt="Process security rule adding the owners of Purchase approval with Append selected and Override security settings set to No.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The first choice changes the list. The second keeps the current security settings.&lt;/em>&lt;/p>
+&lt;p>To change the mode as well, choose &lt;strong>Yes&lt;/strong> for &lt;strong>Override security settings?&lt;/strong>, tick &lt;strong>Enable security&lt;/strong> and select the intended mode. &lt;strong>Choosing Yes and leaving Enable security unticked disables process security for this record.&lt;/strong>&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/process-security-modes.jpg">&lt;img src="https://docs.kianda.com/images/process-security-modes.jpg" alt="Override security settings set to Yes and Enable security ticked. The selected mode allows everyone else to view.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>In this example, people outside the assignment can still read the record. Check this setting even if the list of security users is short.&lt;/em>&lt;/p>
 &lt;h2 id="panel-and-button-security">Panel and button security&lt;/h2>
-&lt;p>In addition to process and form level security, you can set panel and button security by clicking on a panel or button within a form. Click on the panel or button of choice, click the &lt;strong>Edit&lt;/strong> button (Pen icon) and choose &lt;strong>Yes&lt;/strong> beside &lt;strong>Enable security&lt;/strong>. Click on the &lt;strong>Add security&lt;/strong> button to add users or groups to enable access to the button or panel.&lt;/p>
-&lt;p>&lt;em>Panel security within the edit field dialog box&lt;/em>&lt;/p>
-&lt;p>&lt;img src="https://academy.kianda.com/wp-content/uploads/2022/04/panel-security.jpg" alt="img">&lt;/p>
+&lt;p>Use a panel to group information for a particular audience, or a button to show an action to the people who need it. In Designer, select the control and open its pencil. Set &lt;strong>Enable panel security&lt;/strong> or &lt;strong>Enable button security&lt;/strong> to &lt;strong>Yes&lt;/strong>, then choose &lt;strong>Add security&lt;/strong>.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/panel-add-security.jpg">&lt;img src="https://docs.kianda.com/images/panel-add-security.jpg" alt="Panel visibility with three Field security choices and Allow anonymous link set to No.">&lt;/a>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field security&lt;/th>
+&lt;th>Who should see this control?&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>User or group&lt;/strong>&lt;/td>
+&lt;td>A known person or team. Select them directly.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>User picker field&lt;/strong>&lt;/td>
+&lt;td>The person selected in a field on this record. Check who can change that field.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Form owner(s)&lt;/strong>&lt;/td>
+&lt;td>The owners of the form you select. Check the form name, particularly if it is a later stage.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/action-guide-owner.jpg">&lt;img src="https://docs.kianda.com/images/action-guide-owner.jpg" alt="Button visibility using Form owner(s) with Select a form still empty and Allow anonymous link set to No.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>For an Approve button, select the approval form here. Leave Allow anonymous link at No for an internal action.&lt;/em>&lt;/p>
+&lt;p>Check the &lt;a href="https://docs.kianda.com/platform/controls/layout/panel/">panel&lt;/a> and &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">button&lt;/a> separately. A title outside a hidden panel can still reveal its subject. Check any other route to an action, including a quick action, and review record access independently.&lt;/p>
 &lt;h2 id="dashboard-security">Dashboard security&lt;/h2>
-&lt;p>As an end user, when you login to Kianda, you are presented with dashboards and widgets for different processes. The dashboard is made of multiple widgets like tiles, charts, links and lists. Go to &lt;a href="https://docs.kianda.com/platform/pages/">Dashboard&lt;/a> to find out more about each widget type. You can set security at both a) dashboard level and b) widget level, see &lt;a href="#widget-security">Widget security&lt;/a> for more details. This section will deal with dashboard level security.&lt;/p>
-&lt;p>Dashboard level security can only be applied if you have the &lt;strong>Administrator&lt;/strong> role to allow visibility of &lt;strong>dashboards and widgets.&lt;/strong>&lt;/p>
-&lt;p>To apply security to dashboards:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Go to the existing dashboard page by clicking on &lt;strong>Dashboard&lt;/strong> and the page name in the left-hand side menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> visible in the top menu bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Now in &lt;strong>Edit mode&lt;/strong>, the &lt;strong>Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/settings2.png" alt="Settings button"> is visible. Click on the &lt;strong>Settings&lt;/strong> button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit dashboard page&lt;/strong> dialog box appears where you can find the &lt;strong>Visible to&lt;/strong> user picker with an option to select &lt;strong>Users&lt;/strong> and/or &lt;strong>Groups&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-dashboard-users.jpg" alt="Edit dashboard visible to parameter">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Select the correct &lt;strong>Users&lt;/strong> and/or &lt;strong>Groups&lt;/strong> using the dropdown menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Make any other changes you need to the dashboard, see &lt;a href="https://docs.kianda.com/platform/pages/">Dashboard&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when you are finished editing the dialog box or &lt;strong>Close&lt;/strong> to exit the dialog box at any time.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Save the changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save-dash.png" alt="Save button"> at the top of the page.&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>As an administrator, open the dashboard and select &lt;strong>Edit current page&lt;/strong> &amp;gt; &lt;strong>Page settings&lt;/strong>. Set &lt;strong>Visible to&lt;/strong> to the intended users or groups. Confirm with &lt;strong>OK&lt;/strong> and &lt;strong>Save&lt;/strong> the page.&lt;/p>
+&lt;p>&lt;strong>An empty page audience adds no restriction.&lt;/strong> People outside a restricted audience cannot open the page even with its address. &lt;strong>Hide from navigation?&lt;/strong> removes a menu entry while an authorised reader can still follow a link. Test the actual page address and the underlying record separately.&lt;/p>
 &lt;h3 id="widget-security">Widget security&lt;/h3>
-&lt;p>Similarly, you can set the visibility for an individual widget on the dashboard like a tile, chart, or list, for example, if you want the dashboard to be visible to everyone and a particular chart on the dashboard only visible to management. This can be achieved by setting the &lt;strong>visible to&lt;/strong> field to the management group as shown below.&lt;/p>
-&lt;p>To apply security to a dashboard widget:&lt;/p>
+&lt;p>In page edit mode, select the widget&amp;rsquo;s &lt;strong>Update widget settings&lt;/strong> cog. Set &lt;strong>Visible to&lt;/strong>, check &lt;strong>Device visibility&lt;/strong>, select &lt;strong>OK&lt;/strong> and &lt;strong>Save&lt;/strong> the page. A widget can narrow the audience within a page. It cannot grant access to the page.&lt;/p>
+&lt;p>The browser receives the page configuration. Keep confidential values out of hidden widgets. Use record permissions to protect records. If a reader sees the list but one row is missing, check the &lt;a href="https://docs.kianda.com/platform/pages/list/#decide-what-the-list-should-show">list&amp;rsquo;s selection and filters&lt;/a>.&lt;/p>
+&lt;h2 id="worked-example--a-private-purchase-review">Worked example — a private purchase review&lt;/h2>
+&lt;p>A buyer should be able to start a purchase and read it after submission. Only the assigned approver should enter the decision. A colleague outside both roles should be unable to open the record. Use three ordinary test accounts and a practice process without live notifications or integrations. If you have the single-form &lt;a href="https://docs.kianda.com/quick-start/">Quick start purchase&lt;/a>, first add a separate &lt;a href="https://docs.kianda.com/platform/designer/forms/#new-form-creation">approval form&lt;/a> with an editable decision field in a practice copy.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Go to the existing dashboard page by clicking on &lt;strong>Dashboard&lt;/strong> and the page name in the left-hand side menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click the &lt;strong>Edit&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit.png" alt="Edit button"> visible in the top menu bar.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Now in &lt;strong>Edit mode&lt;/strong>, click on the &lt;strong>Cog/settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/widget-cog.jpg" alt="Widget settings"> of the widget.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Edit widget&lt;/strong> dialog box appears where you can find the &lt;strong>Visible to&lt;/strong> user picker with an option to select &lt;strong>Users&lt;/strong> and/or &lt;strong>Groups&lt;/strong>. The example below shows the dialog box for a &lt;strong>List&lt;/strong> widget.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-widget-eg.jpg" alt="Edit widget dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Visible to&lt;/strong> field select the correct &lt;strong>Users&lt;/strong> and/or &lt;strong>Groups&lt;/strong> from the dropdown menu.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> when you are finished editing the dialog box or &lt;strong>Close&lt;/strong> to exit the dialog box at any time.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Save the changes you make by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save-dash.png" alt="Save button"> at the top of the page.&lt;/p>
-&lt;/li>
+&lt;li>In the practice design, choose &lt;strong>Security users only can create, view and update&lt;/strong>. Put only the test buyer in the starting list. Assign the approval form to the test approver. Keep the two stages separate.&lt;/li>
+&lt;li>On submission, after the approval owner is known and before saving the record, &lt;strong>Append&lt;/strong> the approval form&amp;rsquo;s owners using the rule above. Keep &lt;strong>Override security settings?&lt;/strong> at &lt;strong>No&lt;/strong>. Check no later rule replaces the list.&lt;/li>
+&lt;li>At the review stage, note the test record ID. In separate authorised sessions compare the same record link and the active form. Leave the decision unsubmitted.&lt;/li>
 &lt;/ol>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Now that you&amp;rsquo;ve learned about &lt;strong>Process level security&lt;/strong>, find out more about other security access levels:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://docs.kianda.com/security/workspace-security/">Workspace security&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/security/sso/">Single Sign-On&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://docs.kianda.com/security/data-residency/">Data residency&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Security: Single Sign On (SSO)</title><link>https://docs.kianda.com/security/sso/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/sso/</guid><description>
-&lt;p>Single Sign-On (SSO) is an authentication process that allows a user to log in with a single ID to any of several related, yet independent, software systems. Single sign-on allows the user to log in one time and access services without re-entering authentication factors.&lt;/p>
-&lt;p>On Kianda, Single-Sign-On allows the user to login via Single Sign-On connector. This connector for example could be SharePoint, Office365 or Salesforce.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Test account&lt;/th>
+&lt;th>Expected result at review&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Buyer&lt;/td>
+&lt;td>Can still read the purchase. Cannot enter the approver&amp;rsquo;s decision.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Approver&lt;/td>
+&lt;td>Can open the purchase and enter a decision on the active approval form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Outside colleague&lt;/td>
+&lt;td>Cannot open the record, even from its direct link.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;details>&lt;summary>The buyer lost access at handover. Which two settings would you check first?&lt;/summary>
+&lt;p>Check whether &lt;strong>Override&lt;/strong> replaced the buyer in the security users list. Then check whether a rule changed the mode to one that follows the assignment. Use the record's &lt;a href="https://docs.kianda.com/troubleshooting/rule-diagnostics/">rule diagnostics&lt;/a> to see which rules ran.&lt;/p>
+&lt;/details>
+&lt;p>&lt;strong>If the outside account can read the purchase&lt;/strong>, stop before using real data. Check for the first mode, a group that includes the colleague, or a rule that disabled security. Hiding the list would only change where the colleague finds it.&lt;/p>
+&lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
+&lt;h2 id="whats-next">What&amp;rsquo;s next&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/security/workspace-security/">Review workspace roles&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/forms/owners/">Check assignment&lt;/a> · &lt;a href="https://docs.kianda.com/platform/pages/#who-can-use-the-page">Check page access&lt;/a>&lt;/p></description></item><item><title>Security: Single Sign On (SSO)</title><link>https://docs.kianda.com/security/sso/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/sso/</guid><description>
+&lt;p>&lt;strong>Single sign-on (SSO)&lt;/strong> lets people use their organisation&amp;rsquo;s identity provider to sign in to Kianda. The provider verifies their identity. Kianda then uses the workspace account, roles and permissions to determine what they can do.&lt;/p>
+&lt;p>If someone already reaches their workspace but cannot find a dashboard or open a purchase, start with &lt;a href="https://docs.kianda.com/security/process-level-security/">access to the page and record&lt;/a>. A change to sign-in can affect everyone.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To enable Single-Sign-On, follow the steps below:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Login to Kianda with an &lt;strong>Administrator&lt;/strong> account.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>From the left-hand side pane, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Subscription&lt;/strong> &amp;gt; &lt;strong>Details&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Single Sign-On Details&lt;/strong> page, beside &lt;strong>Enable Single Sign-On&lt;/strong> click on &lt;strong>Yes&lt;/strong> to enable Single Sign-On. If Single-Sign-On is already enabled and if you wish to disable it, click on &lt;strong>No&lt;/strong> and then clear the cache memory and login to Kianda by entering your password first and then the username.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/single-sign-on.jpg" alt="Enable Single Sign-On">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Choose a &lt;strong>Single Sign-On Provider&lt;/strong> by choosing &lt;strong>Office 365&lt;/strong> or &lt;strong>SAML&lt;/strong>.&lt;/p>
-&lt;p>&lt;strong>Office 365&lt;/strong> allows Office enterprise users to Single Sign-On into their Office 365 account with a single username and password and from there to access web and Software as a Service (applications) like Kianda.&lt;/p>
-&lt;p>&lt;strong>Secure Assertion Markup Language (SAML) 2.0&lt;/strong> enables individuals to access numerous web applications using one set of login credentials. It works by passing authentication data between an identity provider (IdP) and a service provider such as Kianda.&lt;/p>
+&lt;p>As a workspace administrator, open the &lt;strong>Administration&lt;/strong> cog &amp;gt; &lt;strong>Settings&lt;/strong> &amp;gt; &lt;strong>Single Sign-On&lt;/strong>. The &lt;strong>Sign-in options&lt;/strong> page contains the provider and redirect settings. To inspect the current configuration, leave the switches as they are and select &lt;strong>Back&lt;/strong>.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/access-sso.jpg">&lt;img src="https://docs.kianda.com/images/access-sso.jpg" alt="Single Sign-On card in Settings for enterprise authentication and SSO providers.">&lt;/a>&lt;/p>
+&lt;p>Before changing sign-in, work with the identity administrator. Agree which accounts should sign in, what should happen for external users and how an administrator will recover access if the provider is unavailable. Use an approved test environment and a pilot account. Keep a working administrator session open while testing in a separate session.&lt;/p>
+&lt;h2 id="choose-a-sign-in-provider">Choose a sign-in provider&lt;/h2>
+&lt;p>For an approved setup, review &lt;strong>Enable single sign-on&lt;/strong> and &lt;strong>Sign-in provider&lt;/strong>. Prepare the required connection or identity provider details before enabling the service.&lt;/p>
+&lt;h3 id="microsoft-365">Microsoft 365&lt;/h3>
+&lt;p>Confirm the organisation and account you expect to authenticate. If prompted for an &lt;strong>Office 365 connector&lt;/strong>, choose the connection prepared for that organisation under &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>. The &lt;a href="https://docs.kianda.com/platform/connectors/office-365/">Office 365 connector guide&lt;/a> covers the permissions and authorisation needed to create one.&lt;/p>
+&lt;p>If the expected connection is absent, confirm its workspace and status with the connection administrator. Avoid selecting a similarly named connection to see whether it works.&lt;/p>
+&lt;h3 id="saml-20">SAML 2.0&lt;/h3>
+&lt;p>&lt;strong>Security Assertion Markup Language (SAML)&lt;/strong> lets an identity provider send a signed statement about the user to a service provider, in this case Kianda.&lt;/p>
 &lt;ul>
-&lt;li>
-&lt;p>If you choose &lt;strong>Office 365&lt;/strong>, you must choose an &lt;strong>Office 365 Connector&lt;/strong> from a dropdown list. This will show Office 365 datasources already created in the &lt;strong>Data sources&lt;/strong> function under &lt;strong>Administration&lt;/strong>. Go to &lt;a href="https://docs.kianda.com/platform/connectors/office-365/">Office 365 data connector&lt;/a> to learn how to create a data source if one doesn&amp;rsquo;t exist.&lt;/p>
-&lt;p>​ &lt;img src="https://docs.kianda.com/images/office365-signon.jpg" alt="Office 365 data connector">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you choose &lt;strong>SAML 2.0&lt;/strong>, you must provide the &lt;strong>SAML 2.0 Target URL&lt;/strong>. This is the identify provider (Idp ) URL. You can also provide the &lt;strong>SAML 2.0 Token Signing Certificate&lt;/strong> &lt;strong>(.cer)&lt;/strong> by clicking on &lt;strong>Browse&lt;/strong> to navigate, find and add the cert, a .cer file to the details page.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/saml.jpg" alt="SAML options">&lt;/p>
-&lt;/li>
+&lt;li>Get the service provider details for this workspace from its approved configuration or &lt;a href="https://docs.kianda.com/platform/general/support/">Support&lt;/a>. Use them when configuring the application at the identity provider.&lt;/li>
+&lt;li>For &lt;strong>SAML 2.0 Target URL&lt;/strong>, use the identity provider&amp;rsquo;s sign-in destination for this application.&lt;/li>
+&lt;li>Where &lt;strong>SAML 2.0 Token Signing Certificate&lt;/strong> is requested, use &lt;strong>Browse&lt;/strong> to supply the identity provider&amp;rsquo;s public signing certificate in the requested format, such as &lt;code>.cer&lt;/code>. Confirm its validity and who will coordinate renewal. Keep private keys with the identity provider.&lt;/li>
+&lt;li>Agree the account identifiers below with the identity administrator.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>For &lt;strong>Auto redirect to SSO&lt;/strong> choose from &lt;strong>No&lt;/strong> or &lt;strong>Yes&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong> then users cannot login with their Kianda username and password directly, and are automatically redirected to the configured SSO provider for authentication.&lt;/p>
-&lt;ul>
-&lt;li>However if you have an external set of users, for example contractor who need access to Kianda, you can set a &lt;strong>SSO bypass group.&lt;/strong> You must define a group of users in advance, using the group creation option within the &lt;a href="https://docs.kianda.com/platform/administration/users/">&lt;strong>Users&lt;/strong>&lt;/a> function under &lt;strong>Administration&lt;/strong>. From here you can define a group of users that can login using Kianda&amp;rsquo;s username and password. Use this option for users that are external for the configured SSO provider, so they can go directly to the workspace login page to login.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>For the option &lt;strong>Default &amp;ldquo;Remember Me&amp;rdquo; to false&lt;/strong> choose from &lt;strong>No&lt;/strong> or &lt;strong>Yes&lt;/strong>, to remember the login credentials.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you have completed your edits, click on &lt;strong>Save Changes&lt;/strong> or click on the &lt;strong>Back&lt;/strong> button at any time to exit the page without saving.&lt;/p>
-&lt;/li>
-&lt;/ol>
 &lt;h2 id="saml-assertion-attributes">SAML assertion attributes&lt;/h2>
-&lt;p>For successful authentication the following attributes must be passed to Kianda. Kianda will primarly validate the NameID and the UPN in second place while authentication a SAML 2.0 response.&lt;/p>
+&lt;p>Kianda checks &lt;strong>NameID&lt;/strong> first and &lt;strong>UPN&lt;/strong> second. Make sure both refer to the intended user. A person&amp;rsquo;s sign-in name and primary email address can differ.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Attribute&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>NameID&lt;/strong>&lt;/td>
+&lt;td>Required. Use the &lt;code>emailAddress&lt;/code> format and check the value against the intended Kianda account.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>UPN&lt;/strong>&lt;/td>
+&lt;td>Recommended. The user principal name is the second identifier checked.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>emailaddress&lt;/strong>&lt;/td>
+&lt;td>Recommended. Check the email value sent for the account.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Compare the mapping privately with the identity administrator. Keep assertions, tokens, credentials and personal information out of public issues and screenshots.&lt;/p>
+&lt;h2 id="decide-how-users-reach-sign-in">Decide how users reach sign-in&lt;/h2>
+&lt;p>&lt;strong>Automatically redirect to SSO&lt;/strong> sends people to the configured provider when they reach sign-in. Test the provider before enabling automatic redirection. Consider contractors or other people who have a Kianda account but cannot authenticate with that provider.&lt;/p>
+&lt;p>If approved local sign-in is required for a defined set of users, review the &lt;strong>SSO bypass group&lt;/strong> with the identity administrator. Prepare the &lt;a href="https://docs.kianda.com/platform/users-groups/#creating-new-groups">group&lt;/a> in advance and check every member. This exception lets members use their Kianda username and password. Review membership whenever responsibilities change.&lt;/p>
+&lt;p>&lt;strong>Leave “Remember me” unchecked by default&lt;/strong> controls the initial state of the checkbox. Review session duration and authentication requirements separately with the identity team.&lt;/p>
+&lt;p>Select &lt;strong>Save changes&lt;/strong> only for an approved configuration with a recovery plan. Use &lt;strong>Back&lt;/strong> to leave without saving.&lt;/p>
+&lt;h2 id="worked-example--a-buyer-can-sign-in-but-has-no-register">Worked example — a buyer can sign in but has no register&lt;/h2>
+&lt;p>A pilot buyer uses the company sign-in screen and reaches Kianda. The purchase register is missing. Trace the result without changing the provider.&lt;/p>
 &lt;ol>
-&lt;li>&lt;strong>NameID&lt;/strong> The existance of the NameID property with emailAddress format is required.&lt;/li>
-&lt;li>&lt;strong>UPN&lt;/strong> The upn (user principal name) is recommended.&lt;/li>
-&lt;li>&lt;strong>Emailaddress&lt;/strong> The emailaddress property is recommended&lt;/li>
-&lt;/ol></description></item><item><title>Security: Data residency</title><link>https://docs.kianda.com/security/data-residency/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/data-residency/</guid><description>
+&lt;li>In a separate session, check the signed-in account and workspace. Compare with the intended pilot account.&lt;/li>
+&lt;li>Open the authorised test dashboard by its address. If it opens, check &lt;strong>Hide from navigation?&lt;/strong>. If it does not, check the page&amp;rsquo;s &lt;strong>Visible to&lt;/strong> list and group membership.&lt;/li>
+&lt;li>If the dashboard opens but the buyer cannot find one purchase, compare the widget filters with access to that test record.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The expected buyer reaches the correct workspace and can see the permitted register and records. An account outside the audience should remain excluded.&lt;/p>
+&lt;details>&lt;summary>What changes if the buyer never reaches Kianda?&lt;/summary>
+&lt;p>Check whether the provider accepted the account and assigned it to the application. For SAML, check the destination, signing certificate and account identifiers. Then check the matching Kianda account and active licence. Page settings only become relevant once the correct user has signed in.&lt;/p>
+&lt;/details>
+&lt;h2 id="if-sign-in-fails">If sign-in fails&lt;/h2>
+&lt;p>Record where the attempt stopped, the time and time zone, the provider and a sanitised error message. Compare one failing account with the scope of the problem. If several people are affected, follow the agreed recovery plan with the identity administrator and &lt;a href="https://docs.kianda.com/platform/general/support/#to-create-a-new-ticket">contact Support&lt;/a>. Avoid changing workspace-wide sign-in settings to troubleshoot a single user.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/users-groups/">Check users and groups&lt;/a> · &lt;a href="https://docs.kianda.com/platform/settings/">Review workspace settings&lt;/a> · &lt;a href="https://docs.kianda.com/security/">Trace access to a record&lt;/a>&lt;/p></description></item><item><title>Security: Data residency</title><link>https://docs.kianda.com/security/data-residency/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/security/data-residency/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>&lt;strong>Data residency&lt;/strong> refers to the actual physical location where data is held or stored for an organisation. For example data could be submitted by a user in Australia to a cloud application, but the servers that hold and process the data are in Europe, so the data residency in this case refers to the European location.&lt;/p>
 &lt;p>Data residency is particularly important to ensure that local laws and regulations are upheld in the country/region where the data &lt;strong>resides&lt;/strong>. It is therefore important that customers using cloud applications are aware of their data&amp;rsquo;s physical location so that local laws are upheld. Knowing where a cloud provider&amp;rsquo;s data centres are will help to ensure that organisational data residency policies respect local laws.&lt;/p>

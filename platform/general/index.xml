@@ -69,7 +69,7 @@
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/pages/">Plan a dashboard&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Build a process&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/support/">Investigate a problem&lt;/a>&lt;/p></description></item><item><title>Platform: Help</title><link>https://docs.kianda.com/platform/general/help/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/help/</guid><description>
-&lt;p>Use this guide to find instructions, check an unexpected result or report a gap in the documentation. Start with what you were trying to do and where you were working. A field on a form and a widget on a dashboard can share a name.&lt;/p>
+&lt;p>Start with what you were trying to do and where you were working. A field on a form and a widget on a dashboard can share a name. To suggest a change to Kianda, &lt;a href="https://docs.kianda.com/platform/general/support/#suggest-a-product-change">send a request through Support&lt;/a>.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;p>Use &lt;strong>Search this site&lt;/strong> in the documentation. Search for the label you can see, such as &lt;code>Validate input&lt;/code>, or combine a control name with its location, such as &lt;code>List widget&lt;/code>. Check the guide&amp;rsquo;s purpose and expected result before changing a setting.&lt;/p>
 &lt;table>
@@ -113,18 +113,16 @@
 &lt;details>&lt;summary>What if Birch Audio is missing from the dropdown instead?&lt;/summary>
 &lt;p>Inspect the field on the form. In Quick start, check the &lt;a href="https://docs.kianda.com/quick-start/connect-your-data/">fixed supplier choices&lt;/a>. A connected list can depend on a source, a filter and the user's access. Changing the dashboard columns cannot add a choice to the form.&lt;/p>
 &lt;/details>
-&lt;h2 id="feedback">Feedback&lt;/h2>
-&lt;p>Choose a destination based on what you want to share.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>A documentation correction.&lt;/strong> On the affected guide, use the speech bubble labelled &lt;strong>Create a new documentation issue&lt;/strong>, where shown, or &lt;a href="https://github.com/KiandaBPM/docs/issues/new">open an issue on GitHub&lt;/a>. Include the public guide URL, the heading, what was confusing and the wording you expected. For example, “In Create a new page, please show when to use OK and when to use Save.”&lt;/li>
-&lt;li>&lt;strong>A feature idea or new FAQ.&lt;/strong> If your workspace offers &lt;strong>More&lt;/strong> &amp;gt; &lt;strong>Feedback&lt;/strong>, select &lt;strong>Submit new&lt;/strong>, give the suggestion a title and describe the task it would improve. Select &lt;strong>OK&lt;/strong> to submit or &lt;strong>Close&lt;/strong> to cancel. Otherwise ask your workspace administrator how your organisation collects requests.&lt;/li>
-&lt;li>&lt;strong>An issue with your workspace.&lt;/strong> Use your organisation&amp;rsquo;s private support route or &lt;a href="https://docs.kianda.com/platform/general/support/#support-tickets">Support tickets&lt;/a>. Include the steps and impact so the team can investigate.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>GitHub issues are public.&lt;/strong> Keep names, login details, workspace addresses, links to records, screenshots of business data and log entries out of public feedback. Use a fictional example to explain the problem.&lt;/p>
+&lt;h2 id="suggest-a-change-to-kianda">Suggest a change to Kianda&lt;/h2>
+&lt;p>Send product suggestions only through &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Support&lt;/strong> &amp;gt; &lt;strong>New Ticket&lt;/strong>. Choose &lt;strong>Request&lt;/strong> under &lt;strong>Ticket Type&lt;/strong>. &lt;a href="https://docs.kianda.com/platform/general/support/#suggest-a-product-change">See a sample suggestion&lt;/a>. If you cannot open Support, ask your workspace administrator to submit the suggestion there on your behalf.&lt;/p>
+&lt;p>For something that appears broken, &lt;a href="https://docs.kianda.com/platform/general/support/#to-create-a-new-ticket">report the problem&lt;/a> with the steps you took and what happened.&lt;/p>
+&lt;h2 id="correct-a-documentation-error">Correct a documentation error&lt;/h2>
+&lt;p>On the affected guide, select &lt;strong>Create a new documentation issue&lt;/strong> where shown, or &lt;a href="https://github.com/KiandaBPM/docs/issues/new">open a documentation issue on GitHub&lt;/a>. Include the public guide URL, the heading and a correction. For example, “In Create a new page, please show when to use OK and when to use Save.”&lt;/p>
+&lt;p>&lt;strong>GitHub issues are public.&lt;/strong> Use them only for the documentation. Leave out personal details, workspace addresses, credentials, record links, business data and log entries.&lt;/p>
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/general/support/#to-create-a-new-ticket">Prepare a support request&lt;/a> · &lt;a href="https://docs.kianda.com/platform/">Explore the platform&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Open Designer&lt;/a>&lt;/p></description></item><item><title>Platform: Support</title><link>https://docs.kianda.com/platform/general/support/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/support/</guid><description>
-&lt;p>Use &lt;strong>Support&lt;/strong> to track a problem and, if you have access, investigate application errors. A ticket keeps the conversation about one issue together. A log entry records an event that may help explain it. For instructions on how to configure a feature, try &lt;a href="https://docs.kianda.com/platform/general/help/">Help&lt;/a> first.&lt;/p>
+&lt;p>Use &lt;strong>Support&lt;/strong> to &lt;a href="#suggest-a-product-change">suggest a change to Kianda&lt;/a>, track a problem and, if you have access, investigate application errors. A ticket keeps the conversation about one issue together. A log entry records an event that may help explain it. For instructions on how to configure a feature, try &lt;a href="https://docs.kianda.com/platform/general/help/">Help&lt;/a> first.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;p>Select the &lt;strong>Administration&lt;/strong> cog at the top right of your workspace, then &lt;strong>Support&lt;/strong>. On &lt;strong>Support tickets&lt;/strong>, check for an existing report before creating another one. If the cog or Support is missing, use your organisation&amp;rsquo;s support contact. They can check the same problem on your behalf.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/workspace-support.jpg" alt="Application Logs and New Ticket buttons on the Support tickets page.">&lt;/p>
@@ -137,8 +135,23 @@
 &lt;li>Open the ticket and read the last response. If a reply is available, add what changed, when you retested and whether you still need help. Keep updates on the same ticket.&lt;/li>
 &lt;/ol>
 &lt;p>A proposed fix may appear under &lt;strong>Resolved Tickets&lt;/strong>. Test the original steps safely. If you have the option to close the ticket, do so once you have confirmed the outcome. If the problem persists, reply with the result on the existing ticket where possible.&lt;/p>
+&lt;h3 id="suggest-a-product-change">Suggest a product change&lt;/h3>
+&lt;p>Send all product suggestions through &lt;strong>Support&lt;/strong>. If the option is missing, ask your workspace administrator to raise the request through Support on your behalf.&lt;/p>
+&lt;ol>
+&lt;li>Open &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Support&lt;/strong> and check for a ticket about the same idea. If one exists, add your example there when you can reply.&lt;/li>
+&lt;li>For a new suggestion, select &lt;strong>New Ticket&lt;/strong>. Give the change a short &lt;strong>Title&lt;/strong> and set &lt;strong>Ticket Type&lt;/strong> to &lt;strong>Request&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Description&lt;/strong>, explain who is doing the work, what takes extra effort today and what they should be able to do. Choose &lt;strong>Priority&lt;/strong> and &lt;strong>User Impact&lt;/strong> to reflect the current effect on the team.&lt;/li>
+&lt;li>Review the details. Select &lt;strong>Create Ticket&lt;/strong> to send a real request and keep the &lt;strong>Ticket Number&lt;/strong>. If you are practising, select &lt;strong>Close&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/access-suggestion.jpg">&lt;img src="https://docs.kianda.com/images/access-suggestion.jpg" alt="Ticket Type menu with Request highlighted between General Query and Bug Report.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Choose Request for a suggestion. Use Bug Report when an existing feature appears to be failing.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Example suggestion&lt;/strong>&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Title&lt;/strong> — Compare two purchase requests side by side&lt;/p>
+&lt;p>&lt;strong>Description&lt;/strong> — Our buyers check for duplicate orders before approval. Today they switch between two requests to compare the supplier, items and amounts. We would like to select two requests in the register and compare those values in one view.&lt;/p>
+&lt;/blockquote>
 &lt;h3 id="to-create-a-new-ticket">To create a new ticket&lt;/h3>
-&lt;p>Check your organisation&amp;rsquo;s support arrangements before sending a request. Have the time of the problem, your time zone, the relevant process and the steps you took ready. You can find &lt;strong>System version&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/general/quickaction/#user-profile">your profile&lt;/a>.&lt;/p>
+&lt;p>For a problem, note when it occurred, your time zone, the relevant process and the steps you took. You can find &lt;strong>System version&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/general/quickaction/#user-profile">your profile&lt;/a>.&lt;/p>
 &lt;ol>
 &lt;li>Select &lt;strong>New Ticket&lt;/strong>. In &lt;strong>Create Support Ticket&lt;/strong>, describe the symptom in the &lt;strong>Title&lt;/strong> field. Use up to 100 characters.&lt;/li>
 &lt;li>Choose a &lt;strong>Ticket Type&lt;/strong>. Use &lt;strong>General Query&lt;/strong> for a question, &lt;strong>Request&lt;/strong> for something you need or &lt;strong>Bug Report&lt;/strong> for behaviour that appears incorrect.&lt;/li>
@@ -197,4 +210,4 @@
 &lt;p>&lt;strong>If an older view offers Clear errors, leave it alone during investigation.&lt;/strong> It permanently removes all existing log entries. To reset a search, remove the search text.&lt;/p>
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/general/help/">Find the right guide&lt;/a> · &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Check a rule in preview&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/help/#feedback">Report a documentation issue&lt;/a>&lt;/p></description></item></channel></rss>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/general/help/">Find the right guide&lt;/a> · &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Check a rule in preview&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/help/#correct-a-documentation-error">Report a documentation issue&lt;/a>&lt;/p></description></item></channel></rss>
