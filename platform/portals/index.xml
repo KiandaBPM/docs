@@ -390,7 +390,7 @@
 &lt;ul>
 &lt;li>Check &lt;strong>Connection administrators&lt;/strong> and &lt;strong>Connection users&lt;/strong> separately.&lt;/li>
 &lt;li>&lt;strong>Enable B2B&lt;/strong> allows external B2B users to query the connection. Review the need for external queries before enabling it.&lt;/li>
-&lt;li>Where available, review &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Check the relevant resource, operation and conditions for the connector. Older material may refer to partner default query parameters.&lt;/li>
+&lt;li>Where available, review &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Check the &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/#filter-queries-on-the-server">server-side mapping, Whitelist exceptions and handling of other queries&lt;/a>. A Read mapping for one resource leaves other operations to be checked separately.&lt;/li>
 &lt;/ul>
 &lt;p>Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.&lt;/p>
 &lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>

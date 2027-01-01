@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="428" height="498" viewBox="0 0 428 498" role="img" aria-labelledby="title description">
+ <title id="title">Which machine reads the file?</title>
+ <desc id="description">A request from the Certificate list reaches the named training connection, then Cloud Connect on the chosen host. The host reads the approved folder there and returns matching file details.</desc>
+ <style>
+  text {font:18px Arial,sans-serif;fill:#173655}
+  .h {font-size:21px;font-weight:bold}
+  .cap {font-size:16px;font-weight:bold;letter-spacing:1px;fill:#235786}
+  .draw {stroke:#215581;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+  .go {stroke:#12635f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .green {fill:#075653;font-size:17px;font-weight:bold}
+ </style>
+ <rect x="1" y="1" width="426" height="496" rx="18" fill="#f3f7fc" stroke="#bfd3e2"/>
+ <text x="20" y="30" class="cap">KIANDA WORKSPACE</text>
+ <rect x="18" y="45" width="348" height="76" rx="9" fill="#fff" stroke="#97b1ca"/>
+ <g class="draw" transform="translate(36 65)"><rect width="34" height="33" rx="3"/><path d="M7 9h1m6 0h13M7 17h1m6 0h13M7 25h1m6 0h13"/></g>
+ <text x="88" y="76" class="h">Certificate list</text><text x="88" y="101">Request file names</text>
+ <path d="M53 121v24m-6-7 6 7 6-7" class="draw"/>
+ <rect x="18" y="148" width="348" height="76" rx="9" fill="#fff" stroke="#97b1ca"/>
+ <g class="draw" transform="translate(35 167)"><ellipse cx="17" cy="7" rx="16" ry="6"/><path d="M1 7v24c0 8 32 8 32 0V7M1 19c0 8 32 8 32 0"/></g>
+ <text x="88" y="178" class="h">Training certificates</text><text x="88" y="203">Named data source</text>
+ <path d="M53 224v58m-6-7 6 7 6-7" class="draw"/>
+ <text x="88" y="262" class="cap">SELECTED HOST</text>
+ <rect x="18" y="285" width="348" height="76" rx="9" fill="#fff" stroke="#97b1ca"/>
+ <g class="draw" transform="translate(35 306)"><rect x="0" y="0" width="36" height="25" rx="3"/><path d="M18 25v8M9 33h18"/></g>
+ <text x="88" y="315" class="h">Cloud Connect</text><text x="88" y="340">Runs on the records server</text>
+ <path d="M53 361v24m-6-7 6 7 6-7" class="draw"/>
+ <rect x="18" y="388" width="348" height="70" rx="9" fill="#e1f3ee" stroke="#589f93"/>
+ <path d="M35 435v-27h13l5 6h19v21zm0-16h37" class="go"/>
+ <text x="88" y="417" class="h">Approved folder</text><text x="88" y="442">Read the matching PDFs</text>
+ <path class="go" d="M366 423h28V83h-24m6-6-6 6 6 6"/>
+ <path class="go" d="M394 438v43h-25" stroke-dasharray="3 5"/>
+ <text x="20" y="486" class="green">The list receives matching file details.</text>
+</svg>

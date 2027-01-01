@@ -1,4 +1,78 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Platform</title><link>https://docs.kianda.com/platform/</link><description>Recent content in Platform on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Active Directory Connector - Find users</title><link>https://docs.kianda.com/platform/connectors/active-directory/find-users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/active-directory/find-users/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Platform</title><link>https://docs.kianda.com/platform/</link><description>Recent content in Platform on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Secure a data source</title><link>https://docs.kianda.com/platform/connectors/connection-security/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/connection-security/</guid><description>
+&lt;p>A connection can work perfectly and still return the wrong records. &lt;strong>Connection security&lt;/strong> controls who can change the connection, who can query it and, where supported, which data the server returns for a particular user.&lt;/p>
+&lt;p>Suppose two site teams use the same inspection list. Both teams need the connection. Each should see only its own inspections. Add both groups as connection users, then compare the site on each inspection with the site in the requesting user&amp;rsquo;s profile.&lt;/p>
+&lt;h2 id="before-you-start">Before you start&lt;/h2>
+&lt;p>Identify the &lt;a href="https://docs.kianda.com/platform/connectors/">data source&lt;/a>, target system, table or operation, and account used to reach it. Check which forms, rules, pages and scheduled jobs use the connection. A change can affect several processes.&lt;/p>
+&lt;p>Use a training source and separate test accounts. Agree on a record each person should see, a record they must never see and an operation they must never perform. Ask the source administrator to limit the account in the external system too.&lt;/p>
+&lt;h2 id="choose-who-can-use-the-connection">Choose who can use the connection&lt;/h2>
+&lt;p>Open &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, select the connection name, then &lt;strong>Security&lt;/strong>. You need permission to edit this connection. The settings available can vary by connector.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/sources-security.jpg">&lt;img src="https://docs.kianda.com/images/sources-security.jpg" alt="Security settings for File system. Connection administrators and Connection users are empty, Enable B2B is checked and profile filtering is off.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>An unfinished example. Check the two empty lists and the external access option before using real data. Select the image to enlarge it.&lt;/em>&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Connection administrators&lt;/strong> controls who can edit connection settings. Select &lt;strong>Users&lt;/strong> or &lt;strong>Groups&lt;/strong> and add the people who maintain it. Leaving this list blank allows any Kianda administrator to edit the connection.&lt;/li>
+&lt;li>&lt;strong>Connection users&lt;/strong> controls who can query data. Select the intended users or groups. &lt;strong>Leaving this list blank allows any user through this check.&lt;/strong> Add a restricted group if only its members need the connection.&lt;/li>
+&lt;li>&lt;strong>Enable B2B&lt;/strong> allows external B2B users to query this connection. Check its state even on a new entry. In the File system example shown here it was already selected when the connection was created. Leave it off for an internal connection. For portal access, also review the &lt;a href="https://docs.kianda.com/platform/portals/data-access/">shared process and its record conditions&lt;/a>.&lt;/li>
+&lt;/ol>
+&lt;p>Someone who edits a connection may also need to query it. Check both jobs. A dashboard&amp;rsquo;s audience controls access to the page. A form&amp;rsquo;s conditions can narrow a list. Neither is a substitute for protecting the underlying data.&lt;/p>
+&lt;h2 id="filter-queries-on-the-server">Filter queries on the server&lt;/h2>
+&lt;p>Where available, select &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Kianda uses properties of the user who originated the query to apply the mapped conditions on the server. These parameters take precedence over design-time queries. Check which profile is used for each way the process runs.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/sources-mapping.jpg">&lt;img src="https://docs.kianda.com/images/sources-mapping.jpg" alt="Profile filter setup showing Whitelist, a Read row, Applies to, Select a table, Add mapping and Deny any queries not specified above set to No.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>This new mapping is unfinished. It still needs a resource and conditions. The blank Applies to field means all. Select the image to enlarge it.&lt;/em>&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Check Whitelist first.&lt;/strong> Kianda allows users, partners or groups on this list to query through the connection regardless of its security options. Keep it empty unless an exception has been approved. Check group membership before testing.&lt;/li>
+&lt;li>Select &lt;strong>Add mapping&lt;/strong>. Choose &lt;strong>Create&lt;/strong>, &lt;strong>Read&lt;/strong>, &lt;strong>Update&lt;/strong> or &lt;strong>Delete&lt;/strong> under &lt;strong>Query type&lt;/strong>. A new row can start on &lt;strong>Read&lt;/strong>. Map the operation the form or rule actually performs.&lt;/li>
+&lt;li>Under &lt;strong>Applies to&lt;/strong>, identify who should receive this mapping. Leaving it blank applies the mapping to everyone in scope. This field controls which mapping applies. Use &lt;strong>Connection users&lt;/strong> to control who can query.&lt;/li>
+&lt;li>Under &lt;strong>Table / Operation&lt;/strong>, choose &lt;strong>Select a table&lt;/strong> and select the target resource. For example, choose the inspection list used by the form. The choices depend on the connection.&lt;/li>
+&lt;li>Under &lt;strong>Query parameters&lt;/strong>, open &lt;strong>Filter conditions&lt;/strong> when offered. In &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>Add a conditions group&lt;/strong>. Choose the source field on the left, the comparison, then the matching profile property. Check the stored values and types on both sides. Review &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">And and Or conditions&lt;/a> before confirming.&lt;/li>
+&lt;li>Review &lt;strong>Deny any queries not specified above&lt;/strong>. Choose &lt;strong>Yes&lt;/strong> when only explicitly mapped queries should be allowed. First account for every legitimate operation and resource, including those used in other forms. &lt;strong>No&lt;/strong> leaves unspecified queries outside this denial. A single Read mapping alone does not establish read-only access.&lt;/li>
+&lt;li>Confirm the settings with &lt;strong>OK&lt;/strong>, then &lt;strong>Save&lt;/strong> the data source. Reopen &lt;strong>Security&lt;/strong> and check the saved lists, mapping, resource and choice for unspecified queries. Use &lt;strong>Close&lt;/strong> to leave an unfinished dialog without applying it.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sources-fallback.jpg" alt="Deny any queries not specified above with No selected.">&lt;/p>
+&lt;p>&lt;em>Check this choice after adding the last mapping. Test a query that has no mapping as well as a query that has one.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--restrict-an-inspection-list-by-site">Worked example — restrict an inspection list by site&lt;/h2>
+&lt;p>This example uses a source that supports a &lt;strong>Read&lt;/strong> mapping and a profile property maintained by the administrator. Replace &lt;strong>Site code&lt;/strong> with fields your connection actually exposes. If you cannot select a trusted value for the user, stop before sharing the connection. For a portal, first verify which profile properties are available to the connector.&lt;/p>
+&lt;ol>
+&lt;li>Create two fictional inspections in the training source. &lt;strong>Inspection 14&lt;/strong> belongs to &lt;strong>North&lt;/strong> and &lt;strong>Inspection 15&lt;/strong> to &lt;strong>South&lt;/strong>. Use &lt;strong>N01&lt;/strong> and &lt;strong>S02&lt;/strong> as their stored site codes.&lt;/li>
+&lt;li>Put Alex and Sam in &lt;strong>Inspection readers&lt;/strong>. Give Alex the profile code &lt;strong>N01&lt;/strong> and Sam &lt;strong>S02&lt;/strong>. Leave Jo outside the group. Check that none of the three is covered by &lt;strong>Whitelist&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Inspection readers&lt;/strong> under &lt;strong>Connection users&lt;/strong>. Keep &lt;strong>Enable B2B&lt;/strong> off. On this dedicated read-only source, add a &lt;strong>Read&lt;/strong> mapping for &lt;strong>Inspections&lt;/strong>. Leave &lt;strong>Applies to&lt;/strong> blank so the comparison applies to all readers.&lt;/li>
+&lt;li>Compare the source&amp;rsquo;s &lt;strong>Site code&lt;/strong> with the requesting user&amp;rsquo;s &lt;strong>Site code&lt;/strong> using &lt;strong>Equals&lt;/strong>. Choose the profile property as the value, so the comparison changes with the reader. A fixed &lt;code>N01&lt;/code> would give both readers the same comparison.&lt;/li>
+&lt;li>For this example, deny unspecified queries and give the external account read-only rights. Save and reopen the connection. Open the same &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List field&lt;/a> in each test session.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Test account&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Alex, N01&lt;/td>
+&lt;td>Only Inspection 14&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Sam, S02&lt;/td>
+&lt;td>Only Inspection 15&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Jo, outside the group&lt;/td>
+&lt;td>No inspection data through this connection&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Also test a reader with no site code and a record with a blank code. &lt;strong>Neither should expose unassigned data.&lt;/strong> If the connector treats two blanks as equal, correct the source data and require a populated, trusted value before release. Verify that readers cannot change their own site code to obtain other records.&lt;/p>
+&lt;p>Check a second read on an unmapped test resource. It should be denied. Review write permissions separately with the source owner. Do not use a destructive operation on real data to prove that it is blocked.&lt;/p>
+&lt;details>&lt;summary>Alex sees both sites. What should you check first?&lt;/summary>
+&lt;p>Verify the connection used by the list. Check Alex’s direct and group membership in &lt;strong>Whitelist&lt;/strong>, which mapping applies to Alex, its operation and table, and the saved comparison. Then compare Alex’s actual profile value with the source codes. Pause rollout until the excluded inspection stays hidden.&lt;/p>
+&lt;/details>
+&lt;h2 id="common-problems">Common problems&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>An administrator sees more than the test user.&lt;/strong> Compare their groups, exceptions and profile values. Repeat the check as the intended reader.&lt;/li>
+&lt;li>&lt;strong>The list is empty for everyone.&lt;/strong> Verify the credentials and resource in the external system, then the saved mapping and profile values. Confirm the rule uses the same operation as the mapping.&lt;/li>
+&lt;li>&lt;strong>A form works but a scheduled job fails.&lt;/strong> Identify the account responsible for the query. Verify its access and profile separately before expanding access.&lt;/li>
+&lt;li>&lt;strong>The current list is restricted but an old form still shows a value.&lt;/strong> A process can store a copy of a value. Review &lt;a href="https://docs.kianda.com/security/process-level-security/">record security&lt;/a> and any saved or cached data separately.&lt;/li>
+&lt;/ul>
+&lt;p>For subcontractors, compare &lt;a href="https://docs.kianda.com/platform/portals/data-access/#match-records-to-the-portal">portal record filtering&lt;/a> with the source mapping. Confirm that the connector offers the identifier you intend to compare. For storage and copies, review &lt;a href="https://docs.kianda.com/security/data-residency/">Data residency&lt;/a>.&lt;/p></description></item><item><title>Platform: Active Directory Connector - Find users</title><link>https://docs.kianda.com/platform/connectors/active-directory/find-users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/active-directory/find-users/</guid><description>
 &lt;p>The &lt;strong>Find Users&lt;/strong> remote procedure allows you to look for a user within your directory by defining a user attribute as a means of searching for them.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Having an AD connector will allow you to access information that is stored within your Kianda subscription. You will be able to use &lt;strong>User&lt;/strong> related AD functions which will allow you to use the connector when manipulating users within your AD. For example creating users, updating their permissions, moving them between groups or removing them from the directory. To use the AD functions, you can use the &lt;a href="https://docs.kianda.com/platform/rules/data/">Data&lt;/a> rules that are predefined within Kianda.&lt;/p>
@@ -1112,7 +1186,7 @@
 &lt;ul>
 &lt;li>Check &lt;strong>Connection administrators&lt;/strong> and &lt;strong>Connection users&lt;/strong> separately.&lt;/li>
 &lt;li>&lt;strong>Enable B2B&lt;/strong> allows external B2B users to query the connection. Review the need for external queries before enabling it.&lt;/li>
-&lt;li>Where available, review &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Check the relevant resource, operation and conditions for the connector. Older material may refer to partner default query parameters.&lt;/li>
+&lt;li>Where available, review &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Check the &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/#filter-queries-on-the-server">server-side mapping, Whitelist exceptions and handling of other queries&lt;/a>. A Read mapping for one resource leaves other operations to be checked separately.&lt;/li>
 &lt;/ul>
 &lt;p>Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.&lt;/p>
 &lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>

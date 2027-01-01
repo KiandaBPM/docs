@@ -1,4 +1,78 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Data connectors</title><link>https://docs.kianda.com/platform/connectors/</link><description>Recent content in Data connectors on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/connectors/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: SharePoint connector</title><link>https://docs.kianda.com/platform/connectors/sharepoint/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/sharepoint/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Data connectors</title><link>https://docs.kianda.com/platform/connectors/</link><description>Recent content in Data connectors on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/connectors/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Secure a data source</title><link>https://docs.kianda.com/platform/connectors/connection-security/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/connection-security/</guid><description>
+&lt;p>A connection can work perfectly and still return the wrong records. &lt;strong>Connection security&lt;/strong> controls who can change the connection, who can query it and, where supported, which data the server returns for a particular user.&lt;/p>
+&lt;p>Suppose two site teams use the same inspection list. Both teams need the connection. Each should see only its own inspections. Add both groups as connection users, then compare the site on each inspection with the site in the requesting user&amp;rsquo;s profile.&lt;/p>
+&lt;h2 id="before-you-start">Before you start&lt;/h2>
+&lt;p>Identify the &lt;a href="https://docs.kianda.com/platform/connectors/">data source&lt;/a>, target system, table or operation, and account used to reach it. Check which forms, rules, pages and scheduled jobs use the connection. A change can affect several processes.&lt;/p>
+&lt;p>Use a training source and separate test accounts. Agree on a record each person should see, a record they must never see and an operation they must never perform. Ask the source administrator to limit the account in the external system too.&lt;/p>
+&lt;h2 id="choose-who-can-use-the-connection">Choose who can use the connection&lt;/h2>
+&lt;p>Open &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, select the connection name, then &lt;strong>Security&lt;/strong>. You need permission to edit this connection. The settings available can vary by connector.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/sources-security.jpg">&lt;img src="https://docs.kianda.com/images/sources-security.jpg" alt="Security settings for File system. Connection administrators and Connection users are empty, Enable B2B is checked and profile filtering is off.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>An unfinished example. Check the two empty lists and the external access option before using real data. Select the image to enlarge it.&lt;/em>&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Connection administrators&lt;/strong> controls who can edit connection settings. Select &lt;strong>Users&lt;/strong> or &lt;strong>Groups&lt;/strong> and add the people who maintain it. Leaving this list blank allows any Kianda administrator to edit the connection.&lt;/li>
+&lt;li>&lt;strong>Connection users&lt;/strong> controls who can query data. Select the intended users or groups. &lt;strong>Leaving this list blank allows any user through this check.&lt;/strong> Add a restricted group if only its members need the connection.&lt;/li>
+&lt;li>&lt;strong>Enable B2B&lt;/strong> allows external B2B users to query this connection. Check its state even on a new entry. In the File system example shown here it was already selected when the connection was created. Leave it off for an internal connection. For portal access, also review the &lt;a href="https://docs.kianda.com/platform/portals/data-access/">shared process and its record conditions&lt;/a>.&lt;/li>
+&lt;/ol>
+&lt;p>Someone who edits a connection may also need to query it. Check both jobs. A dashboard&amp;rsquo;s audience controls access to the page. A form&amp;rsquo;s conditions can narrow a list. Neither is a substitute for protecting the underlying data.&lt;/p>
+&lt;h2 id="filter-queries-on-the-server">Filter queries on the server&lt;/h2>
+&lt;p>Where available, select &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Kianda uses properties of the user who originated the query to apply the mapped conditions on the server. These parameters take precedence over design-time queries. Check which profile is used for each way the process runs.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/sources-mapping.jpg">&lt;img src="https://docs.kianda.com/images/sources-mapping.jpg" alt="Profile filter setup showing Whitelist, a Read row, Applies to, Select a table, Add mapping and Deny any queries not specified above set to No.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>This new mapping is unfinished. It still needs a resource and conditions. The blank Applies to field means all. Select the image to enlarge it.&lt;/em>&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Check Whitelist first.&lt;/strong> Kianda allows users, partners or groups on this list to query through the connection regardless of its security options. Keep it empty unless an exception has been approved. Check group membership before testing.&lt;/li>
+&lt;li>Select &lt;strong>Add mapping&lt;/strong>. Choose &lt;strong>Create&lt;/strong>, &lt;strong>Read&lt;/strong>, &lt;strong>Update&lt;/strong> or &lt;strong>Delete&lt;/strong> under &lt;strong>Query type&lt;/strong>. A new row can start on &lt;strong>Read&lt;/strong>. Map the operation the form or rule actually performs.&lt;/li>
+&lt;li>Under &lt;strong>Applies to&lt;/strong>, identify who should receive this mapping. Leaving it blank applies the mapping to everyone in scope. This field controls which mapping applies. Use &lt;strong>Connection users&lt;/strong> to control who can query.&lt;/li>
+&lt;li>Under &lt;strong>Table / Operation&lt;/strong>, choose &lt;strong>Select a table&lt;/strong> and select the target resource. For example, choose the inspection list used by the form. The choices depend on the connection.&lt;/li>
+&lt;li>Under &lt;strong>Query parameters&lt;/strong>, open &lt;strong>Filter conditions&lt;/strong> when offered. In &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>Add a conditions group&lt;/strong>. Choose the source field on the left, the comparison, then the matching profile property. Check the stored values and types on both sides. Review &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">And and Or conditions&lt;/a> before confirming.&lt;/li>
+&lt;li>Review &lt;strong>Deny any queries not specified above&lt;/strong>. Choose &lt;strong>Yes&lt;/strong> when only explicitly mapped queries should be allowed. First account for every legitimate operation and resource, including those used in other forms. &lt;strong>No&lt;/strong> leaves unspecified queries outside this denial. A single Read mapping alone does not establish read-only access.&lt;/li>
+&lt;li>Confirm the settings with &lt;strong>OK&lt;/strong>, then &lt;strong>Save&lt;/strong> the data source. Reopen &lt;strong>Security&lt;/strong> and check the saved lists, mapping, resource and choice for unspecified queries. Use &lt;strong>Close&lt;/strong> to leave an unfinished dialog without applying it.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sources-fallback.jpg" alt="Deny any queries not specified above with No selected.">&lt;/p>
+&lt;p>&lt;em>Check this choice after adding the last mapping. Test a query that has no mapping as well as a query that has one.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--restrict-an-inspection-list-by-site">Worked example — restrict an inspection list by site&lt;/h2>
+&lt;p>This example uses a source that supports a &lt;strong>Read&lt;/strong> mapping and a profile property maintained by the administrator. Replace &lt;strong>Site code&lt;/strong> with fields your connection actually exposes. If you cannot select a trusted value for the user, stop before sharing the connection. For a portal, first verify which profile properties are available to the connector.&lt;/p>
+&lt;ol>
+&lt;li>Create two fictional inspections in the training source. &lt;strong>Inspection 14&lt;/strong> belongs to &lt;strong>North&lt;/strong> and &lt;strong>Inspection 15&lt;/strong> to &lt;strong>South&lt;/strong>. Use &lt;strong>N01&lt;/strong> and &lt;strong>S02&lt;/strong> as their stored site codes.&lt;/li>
+&lt;li>Put Alex and Sam in &lt;strong>Inspection readers&lt;/strong>. Give Alex the profile code &lt;strong>N01&lt;/strong> and Sam &lt;strong>S02&lt;/strong>. Leave Jo outside the group. Check that none of the three is covered by &lt;strong>Whitelist&lt;/strong>.&lt;/li>
+&lt;li>Select &lt;strong>Inspection readers&lt;/strong> under &lt;strong>Connection users&lt;/strong>. Keep &lt;strong>Enable B2B&lt;/strong> off. On this dedicated read-only source, add a &lt;strong>Read&lt;/strong> mapping for &lt;strong>Inspections&lt;/strong>. Leave &lt;strong>Applies to&lt;/strong> blank so the comparison applies to all readers.&lt;/li>
+&lt;li>Compare the source&amp;rsquo;s &lt;strong>Site code&lt;/strong> with the requesting user&amp;rsquo;s &lt;strong>Site code&lt;/strong> using &lt;strong>Equals&lt;/strong>. Choose the profile property as the value, so the comparison changes with the reader. A fixed &lt;code>N01&lt;/code> would give both readers the same comparison.&lt;/li>
+&lt;li>For this example, deny unspecified queries and give the external account read-only rights. Save and reopen the connection. Open the same &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List field&lt;/a> in each test session.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Test account&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Alex, N01&lt;/td>
+&lt;td>Only Inspection 14&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Sam, S02&lt;/td>
+&lt;td>Only Inspection 15&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Jo, outside the group&lt;/td>
+&lt;td>No inspection data through this connection&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Also test a reader with no site code and a record with a blank code. &lt;strong>Neither should expose unassigned data.&lt;/strong> If the connector treats two blanks as equal, correct the source data and require a populated, trusted value before release. Verify that readers cannot change their own site code to obtain other records.&lt;/p>
+&lt;p>Check a second read on an unmapped test resource. It should be denied. Review write permissions separately with the source owner. Do not use a destructive operation on real data to prove that it is blocked.&lt;/p>
+&lt;details>&lt;summary>Alex sees both sites. What should you check first?&lt;/summary>
+&lt;p>Verify the connection used by the list. Check Alex’s direct and group membership in &lt;strong>Whitelist&lt;/strong>, which mapping applies to Alex, its operation and table, and the saved comparison. Then compare Alex’s actual profile value with the source codes. Pause rollout until the excluded inspection stays hidden.&lt;/p>
+&lt;/details>
+&lt;h2 id="common-problems">Common problems&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>An administrator sees more than the test user.&lt;/strong> Compare their groups, exceptions and profile values. Repeat the check as the intended reader.&lt;/li>
+&lt;li>&lt;strong>The list is empty for everyone.&lt;/strong> Verify the credentials and resource in the external system, then the saved mapping and profile values. Confirm the rule uses the same operation as the mapping.&lt;/li>
+&lt;li>&lt;strong>A form works but a scheduled job fails.&lt;/strong> Identify the account responsible for the query. Verify its access and profile separately before expanding access.&lt;/li>
+&lt;li>&lt;strong>The current list is restricted but an old form still shows a value.&lt;/strong> A process can store a copy of a value. Review &lt;a href="https://docs.kianda.com/security/process-level-security/">record security&lt;/a> and any saved or cached data separately.&lt;/li>
+&lt;/ul>
+&lt;p>For subcontractors, compare &lt;a href="https://docs.kianda.com/platform/portals/data-access/#match-records-to-the-portal">portal record filtering&lt;/a> with the source mapping. Confirm that the connector offers the identifier you intend to compare. For storage and copies, review &lt;a href="https://docs.kianda.com/security/data-residency/">Data residency&lt;/a>.&lt;/p></description></item><item><title>Platform: SharePoint connector</title><link>https://docs.kianda.com/platform/connectors/sharepoint/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/sharepoint/</guid><description>
 &lt;h2 id="kianda-sharepoint-connector--developer-guide">Kianda SharePoint Connector — Developer Guide&lt;/h2>
 &lt;h3 id="overview">Overview&lt;/h3>
 &lt;p>The &lt;strong>SharePoint connector&lt;/strong> lets a Kianda process work with a SharePoint site. Configure the connection in &lt;strong>Data sources&lt;/strong>, then choose the operation in the form or rule. Check that the connection has access to the site and content involved.&lt;/p>
@@ -39,11 +113,11 @@
 &lt;h3 id="1-setup-adding-a-sharepoint-data-connector">1. Setup: Adding a SharePoint Data Connector&lt;/h3>
 &lt;p>If a site owner has already provided a test connection, confirm the site, list and libraries with them. Skip registration and use that connection in Designer. The names &lt;strong>SharePoint&lt;/strong>, &lt;strong>Tasks&lt;/strong>, &lt;strong>Documents&lt;/strong> and &lt;strong>Photos&lt;/strong> below are examples.&lt;/p>
 &lt;ol>
-&lt;li>In &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, select &lt;strong>Add new data source&lt;/strong>. In &lt;strong>Register a new datasource&lt;/strong>, choose &lt;strong>SharePoint&lt;/strong> for the settings shown here.&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, check for an existing connection before selecting &lt;strong>Add new&lt;/strong>. In &lt;strong>Register a new datasource&lt;/strong>, choose &lt;strong>SharePoint&lt;/strong> for the settings shown here.&lt;/li>
 &lt;li>In &lt;strong>SharePoint details&lt;/strong>, enter a recognisable &lt;strong>Display name&lt;/strong> and the &lt;strong>Site URL&lt;/strong>. Use the site that contains the list or library. A sharing link to a single file points to a different resource.&lt;/li>
 &lt;li>Choose the &lt;strong>SharePoint version&lt;/strong> that matches your site. The options shown are &lt;strong>SharePoint Online&lt;/strong>, &lt;strong>SharePoint 2016&lt;/strong> and &lt;strong>SharePoint 2013&lt;/strong>. For this single site, choose &lt;strong>Site&lt;/strong> under &lt;strong>Scope&lt;/strong>. Choose &lt;strong>Site Collection&lt;/strong> only if the connection needs that wider scope.&lt;/li>
 &lt;li>Ask the site administrator which &lt;strong>Authentication mode&lt;/strong> to use. Complete the settings for &lt;strong>Microsoft Entra&lt;/strong> or &lt;strong>System User Credentials&lt;/strong> as appropriate. For a private network, check whether you need &lt;a href="https://docs.kianda.com/platform/connectors/#kianda-cloud-connect">Kianda Cloud Connect&lt;/a>.&lt;/li>
-&lt;li>Select &lt;strong>Test connection&lt;/strong>. If it succeeds, select &lt;strong>Save&lt;/strong> and review &lt;strong>Security&lt;/strong>. Set &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Connection administrators and Connection users&lt;/a> to control who can edit or use this connection. Confirm permission for each intended operation in SharePoint separately.&lt;/li>
+&lt;li>Select &lt;strong>Test connection&lt;/strong>. If it succeeds, review &lt;strong>Security&lt;/strong> and &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">set the connection administrators and users&lt;/a> before allowing access. Check &lt;strong>Enable B2B&lt;/strong> and the query settings, save the connection and verify the saved choices. Confirm permission for each intended operation in SharePoint separately.&lt;/li>
 &lt;/ol>
 &lt;p>&lt;img src="https://docs.kianda.com/images/sp-guide-setup.jpg" alt="SharePoint details with SharePoint Online and Site selected. Microsoft Entra and System User Credentials are authentication choices.">&lt;/p>
 &lt;p>&lt;em>These settings belong to the SharePoint registration option. The separate SharePoint Online option opens Datasource details with Datasource Name, Site URL, Scope, Delegated Permissions and Authorize. Check which connection your administrator has provisioned before following these steps.&lt;/em>&lt;/p>
@@ -502,63 +576,116 @@
 &lt;/ol>
 &lt;p>&lt;img src="https://docs.kianda.com/images/mail-global-preference.jpg" alt="Use a custom email connector is set to No. The help text says Send platform email through your SMTP connector.">&lt;/p>
 &lt;p>&lt;em>This example shows the global preference off. Leave it unchanged when you only need to configure one rule.&lt;/em>&lt;/p></description></item><item><title>Platform: File system</title><link>https://docs.kianda.com/platform/connectors/file-system/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/file-system/</guid><description>
-&lt;p>A &lt;strong>File system&lt;/strong> data connector allows you to use your local file system as a data source for your Kianda forms or dashboards. This means that as your processes are running, they will use the information from the local file system or depending on the process, update or delete information at the local file system location. Kianda has the ability to extract files, navigate subfolders and write new files into the directory, this includes local file and internet file systems.&lt;/p>
-&lt;p>Using this type of datasource is useful when you want Kianda to have access to your directory, to extract and read files as well as writing files to the directory.&lt;/p>
+&lt;p>The &lt;strong>File system&lt;/strong> connector lets a Kianda form, rule or dashboard work with files in a folder that a &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">Kianda Cloud Connect&lt;/a> machine can reach. You can list file names and paths, read files or, where the operation and permissions allow it, write or delete them.&lt;/p>
+&lt;p>Use it when the files already live on a managed PC, server or network share. For a document library, consider the &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/">SharePoint connector&lt;/a>. If the person should choose a document from their device, consider a &lt;a href="https://docs.kianda.com/platform/controls/input/file-upload/">File field&lt;/a> instead.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Ask the folder owner for a dedicated training folder with fictional files and read-only access. Confirm the &lt;a href="https://docs.kianda.com/platform/connectors/data-gateway/">gateway machine&lt;/a> and the account that will access the folder. Check the share and folder permissions for that account. The person designing the form may have different access.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>+ Add new&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new data connector button"> and choose &lt;strong>File system&lt;/strong> from the list of data sources provided.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be automatically brought to the &lt;strong>File system details&lt;/strong> page, where you can start setting up the connection.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-system-details.jpg" alt="File system detail page">&lt;/p>
-&lt;p>Choose from the edit options:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Display name&lt;/strong> - type in the name for your file system connector. This is used to distinguish between different data connectors on your platform.&lt;/li>
-&lt;li>&lt;strong>Root folder path&lt;/strong> - type in manually the file path to the folder of your connector, for example C:\Documents\GreenITR. The connector will be able to access data only in this folder and folders within.&lt;/li>
-&lt;li>&lt;strong>File search pattern&lt;/strong> - this options can be used to limit the type of files for interaction, by using file extensions. For example typing in &lt;code>*.txt&lt;/code> will only output the .txt files within the folder path, it will ignore all other path endings and will not display them. To set pattern you need to type in &lt;code>*&lt;/code> followed by &lt;code>.extenstion&lt;/code> for example &lt;code>*.txt&lt;/code> , &lt;code>*.docx&lt;/code> or &lt;code>*.pdf&lt;/code>&lt;/li>
-&lt;li>&lt;strong>Search options&lt;/strong> - this only allows you to search the files of the top directory that is set in the &lt;strong>Root folder path&lt;/strong> or all other files of other directories within.
-&lt;ul>
-&lt;li>For example selecting if &lt;strong>Top Directory Only&lt;/strong> is selected, you will be able to see only the files that are in &lt;strong>Root folder path&lt;/strong> while ignoring folders, meaning that no subdirectories can be navigated.&lt;/li>
-&lt;li>If &lt;strong>All Directories&lt;/strong> is selected, you will be able to see files that are in &lt;strong>Root folder path&lt;/strong> and all files from within each folder, or subfolders.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;strong>Use Kianda Cloud Connect&lt;/strong> - by default this option is enabled and cannot be changed, the cloud connect is needed to &lt;strong>create a connection&lt;/strong> between the &lt;strong>local file system&lt;/strong> and &lt;strong>Kianda&lt;/strong> itself. This lightweight app will sit on the PC or server where the files reside. To learn more about &lt;strong>Kianda Cloud Connect&lt;/strong> and how to create a connection between Kianda and your PC, go to &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">Kianda Cloud Connect&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Connectors&lt;/strong> - displays all available connector PC&amp;rsquo;s that have a &lt;strong>connection established&lt;/strong> with your &lt;strong>Kianda&lt;/strong> website. You must choose the correct &lt;strong>PC connection&lt;/strong> which &lt;strong>contains the folder&lt;/strong> specified in the &lt;strong>Root folder path&lt;/strong>, otherwise the connection will fail.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you have added File system details, you are ready to test your connection and add security. At the bottom of the &lt;strong>File system details&lt;/strong> page, click on &lt;strong>Test connection&lt;/strong> button &lt;img src="https://docs.kianda.com/images/test-connection.jpg" alt="Test connection for REST Service"> and if the service has been correctly configured, then you should receive a notification saying &lt;strong>Connection test succeeded&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/save-connection.jpg" alt="Save connection button"> to save the connection and you will receive a notification saying &lt;strong>Details saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add Security settings by clicking on the &lt;strong>Security&lt;/strong> button, go to &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Setting security for data sources&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Close&lt;/strong> to close the details page and return to the data source management main view.&lt;/p>
-&lt;/li>
+&lt;li>In &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, look for an existing connection to the approved folder. Open its name if it is the one you need.&lt;/li>
+&lt;li>To create a connection, select &lt;strong>Add new &amp;gt; File system&lt;/strong>. &lt;strong>Selecting the tile creates an incomplete entry.&lt;/strong> If you leave before saving, return to that entry and check its fields before creating another.&lt;/li>
+&lt;li>In &lt;strong>File system details&lt;/strong>, enter a clear &lt;strong>Display name&lt;/strong>, such as &lt;strong>Training certificates&lt;/strong>. Enter the &lt;strong>Root folder path&lt;/strong> as seen by the gateway host. Examples include &lt;code>C:\Training\Certificates&lt;/code> on that machine and &lt;code>\\server\training\Certificates&lt;/code> on a network share.&lt;/li>
+&lt;li>To restrict the files returned by a search, enter a &lt;strong>File search pattern&lt;/strong> such as &lt;code>*.pdf&lt;/code>. For text documents, use &lt;code>*.txt&lt;/code>. This optional filter helps select files. Use the root folder and permissions to control access.&lt;/li>
+&lt;li>Under &lt;strong>Search options&lt;/strong>, choose &lt;strong>Top Directory Only&lt;/strong> to search the root folder or &lt;strong>All Directories&lt;/strong> to include its subfolders.&lt;/li>
 &lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/sources-path.jpg">&lt;img src="https://docs.kianda.com/images/sources-path.jpg" alt="File system details with C:\Training\Certificates as the root folder and *.pdf as the search pattern.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Select the image to enlarge it. Use a narrow root folder. A search pattern alone cannot protect a confidential file.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sources-options.jpg" alt="Search options with Top Directory Only selected and All Directories available.">&lt;/p>
+&lt;p>&lt;em>Start with Top Directory Only. Review the subfolders before widening the search.&lt;/em>&lt;/p>
+&lt;ol start="6">
+&lt;li>&lt;strong>Use Kianda Cloud Connect&lt;/strong> is selected and required for this connector. Under &lt;strong>Connectors&lt;/strong>, choose the machine that can read the specified path. Choose &lt;strong>Use any available&lt;/strong> only if every eligible machine reaches the same files. Check a machine marked &lt;strong>Offline&lt;/strong> with its administrator.&lt;/li>
+&lt;li>Open &lt;strong>Security&lt;/strong>. Set &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">connection administrators and users&lt;/a> and check &lt;strong>Enable B2B&lt;/strong>. Keep external access off for this internal example. Confirm the security settings.&lt;/li>
+&lt;li>Select &lt;strong>Test connection&lt;/strong>. If it succeeds, select &lt;strong>Save&lt;/strong>, check the confirmation and &lt;strong>Close&lt;/strong>. Open the saved name again to check the folder, pattern, machine and security settings.&lt;/li>
+&lt;/ol>
+&lt;h2 id="worked-example--list-training-certificates">Worked example — list training certificates&lt;/h2>
+&lt;p>Use this exercise to check the folder, search pattern and subfolder setting separately. Ask the folder owner to prepare three fictional files.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Location&lt;/th>
+&lt;th>File&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Root&lt;/td>
+&lt;td>&lt;code>Pump.pdf&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Root&lt;/td>
+&lt;td>&lt;code>Notes.txt&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Archive subfolder&lt;/td>
+&lt;td>&lt;code>Expired.pdf&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ol>
+&lt;li>Use the test connection above with &lt;code>*.pdf&lt;/code> and &lt;strong>Top Directory Only&lt;/strong>.&lt;/li>
+&lt;li>In &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, add a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List field&lt;/a> called &lt;strong>Certificate&lt;/strong> to a practice form. Set &lt;strong>List source&lt;/strong> to &lt;strong>Data source&lt;/strong>, then choose the &lt;strong>Training certificates&lt;/strong> connection.&lt;/li>
+&lt;li>Set &lt;strong>Display field&lt;/strong> to &lt;strong>Name&lt;/strong>, &lt;strong>Value field&lt;/strong> to &lt;strong>Path&lt;/strong> and &lt;strong>Sort by&lt;/strong> to &lt;strong>Name&lt;/strong>. Use &lt;strong>Path&lt;/strong> only when the process needs the full path and it is appropriate to store it on the record.&lt;/li>
+&lt;li>Open the list as an authorised test user. Expect &lt;strong>Pump.pdf&lt;/strong> only. &lt;strong>Notes.txt&lt;/strong> has the wrong extension and &lt;strong>Expired.pdf&lt;/strong> is in a subfolder.&lt;/li>
+&lt;li>On this dedicated test connection, change only &lt;strong>Search options&lt;/strong> to &lt;strong>All Directories&lt;/strong>. Save and reopen the form. Expect &lt;strong>Pump.pdf&lt;/strong> and &lt;strong>Expired.pdf&lt;/strong>. &lt;strong>Notes.txt&lt;/strong> should still be absent.&lt;/li>
+&lt;li>Restore &lt;strong>Top Directory Only&lt;/strong> and verify the single result. Check that an account outside &lt;strong>Connection users&lt;/strong> cannot read file details through the connection.&lt;/li>
+&lt;/ol>
+&lt;details>&lt;summary>Two files named Pump.pdf appear. How can you tell them apart?&lt;/summary>
+&lt;p>Check their &lt;strong>Path&lt;/strong> and &lt;strong>ParentFolderPath&lt;/strong> values. Choose a display value that lets the reader identify the correct file without revealing sensitive directory names. Restrict the search to the intended folder if only one file should qualify.&lt;/p>
+&lt;/details>
 &lt;h2 id="file-system-parameters">File system parameters&lt;/h2>
-&lt;p>When you use a &lt;strong>File system&lt;/strong> datasource, there are &lt;strong>default parameters&lt;/strong> invoked from the files. For example when you create a &lt;strong>list&lt;/strong> in a Kianda form using a File system datasource, these File system parameters will appear in &lt;strong>Display field&lt;/strong>, &lt;strong>Value field&lt;/strong> and &lt;strong>Sort by&lt;/strong> field in the &lt;strong>Edit field dialog box&lt;/strong>, see &lt;strong>Name&lt;/strong> for example in the image below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-system-parameters.jpg" alt="File system parameters">&lt;/p>
-&lt;p>The File system parameters that appear in those three dropdown fields are:&lt;/p>
+&lt;p>When you use the connection in a List, the &lt;strong>Display field&lt;/strong>, &lt;strong>Value field&lt;/strong> and &lt;strong>Sort by&lt;/strong> selectors offer file properties. Choose what people see separately from what the form retains.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Property&lt;/th>
+&lt;th>Meaning&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Name&lt;/strong>&lt;/td>
+&lt;td>Filename with extension&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>NameNoExtension&lt;/strong>&lt;/td>
+&lt;td>Filename without the extension&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Path&lt;/strong>&lt;/td>
+&lt;td>Full path to the file&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Extension&lt;/strong>&lt;/td>
+&lt;td>File extension&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Modified&lt;/strong>&lt;/td>
+&lt;td>Date and time of the last change&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Created&lt;/strong>&lt;/td>
+&lt;td>Date and time of creation&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>ParentFolderName&lt;/strong>&lt;/td>
+&lt;td>Name of the containing folder&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>ParentFolderPath&lt;/strong>&lt;/td>
+&lt;td>Path to the containing folder&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>A file can move or be renamed. If another rule uses a saved path later, check how the process handles a missing file. Include any retained file paths or copies in your &lt;a href="https://docs.kianda.com/security/data-residency/">data residency review&lt;/a>.&lt;/p>
+&lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>
 &lt;ul>
-&lt;li>&lt;strong>Name&lt;/strong> - name of the file including the extension.&lt;/li>
-&lt;li>&lt;strong>NameNoExtension&lt;/strong> - name of the file without the extension.&lt;/li>
-&lt;li>&lt;strong>Path&lt;/strong> - displays the full path to the file.&lt;/li>
-&lt;li>&lt;strong>Extension&lt;/strong> - displays just the extension of the file.&lt;/li>
-&lt;li>&lt;strong>Modified&lt;/strong> - displays the date and time when the file was last modified.&lt;/li>
-&lt;li>&lt;strong>Created&lt;/strong> - displays the date and time when the file was created.&lt;/li>
-&lt;li>&lt;strong>ParentFolderName&lt;/strong> - name of the folder that contains the file.&lt;/li>
-&lt;li>&lt;strong>ParentFolderPath&lt;/strong> - path of the folder that contains the file.&lt;/li>
+&lt;li>&lt;strong>No connectors configured or the host is offline.&lt;/strong> Check &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">Cloud Connect registration&lt;/a> and the workspace used by that machine.&lt;/li>
+&lt;li>&lt;strong>Test connection fails.&lt;/strong> Verify the root folder from the selected machine using the relevant account. Check the network share and local permissions separately.&lt;/li>
+&lt;li>&lt;strong>The test succeeds but the list is empty.&lt;/strong> Verify the extension, search scope, user access and any List conditions. Check the known file directly with the folder owner.&lt;/li>
+&lt;li>&lt;strong>Unexpected files appear.&lt;/strong> Check the selected machine, path and subfolders. Stop using the connection if it returns material the reader should not access.&lt;/li>
 &lt;/ul>
-&lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Your &lt;strong>File system service&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: FTP</title><link>https://docs.kianda.com/platform/connectors/ftp/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/ftp/</guid><description>
+&lt;p>&lt;a id="whats-next-idea-iconimages18png">&lt;/a>&lt;/p>
+&lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">Secure a data source&lt;/a> · &lt;a href="https://docs.kianda.com/platform/controls/input/list/">Choose List field values&lt;/a> · &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a>&lt;/p></description></item><item><title>Platform: FTP</title><link>https://docs.kianda.com/platform/connectors/ftp/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/ftp/</guid><description>
 &lt;p>One of the data connectors that you can connect to is &lt;strong>File Transfer Protocol (FTP)&lt;/strong>. &lt;strong>FTP&lt;/strong> is a standard communication protocol used for the transfer of computer files from one system to another over the internet.&lt;/p>
 &lt;p>The &lt;strong>FTP&lt;/strong> data connector allows you to use an &lt;strong>online&lt;/strong> file system as a data source for your Kianda forms or dashboards. This means that as your processes are running they will use the information from the online file system or depending on the process, update or delete information at in the online file system location. Kianda has the ability to &lt;strong>extract&lt;/strong> files, &lt;strong>navigate&lt;/strong> subfolders and &lt;strong>write&lt;/strong> new files into the online directory. Any operation performed using the FTP data connector will directly change files within the online file system.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
@@ -705,81 +832,7 @@
 &lt;li>&lt;strong>ParentFolderPath&lt;/strong> - path of the folder that contains the file.&lt;/li>
 &lt;/ul>
 &lt;h2 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Your &lt;strong>Dropbox connector&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Data gateway</title><link>https://docs.kianda.com/platform/connectors/data-gateway/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/data-gateway/</guid><description>
-&lt;p>&lt;strong>Kianda Cloud Connect&lt;/strong> is a piece of software that &lt;strong>establishes a connection&lt;/strong> between your &lt;strong>local machine&lt;/strong> and your &lt;strong>workspace&lt;/strong>. This lightweight service will sit on your PC or server where files reside that you need to use in processes. It allows the data to &lt;strong>travel&lt;/strong> from your local machine to the Kianda Cloud Connect service, and then the Kianda Cloud Connect service sends data to your subscription. This data transfer works both ways depending on what operation you are performing for example &lt;strong>Deleting&lt;/strong> a file or &lt;strong>Creating&lt;/strong> one.&lt;/p>
-&lt;p>Kianda Cloud Connect authenticates with a user created in Kianda, see &lt;a href="https://docs.kianda.com/platform/administration/users/">User management&lt;/a> for more details on users, and sends information to and from Kianda using port 443. See details below on how to set up the connection.&lt;/p>
-&lt;h2 id="downloading-kianda-cloud-connect">Downloading Kianda Cloud Connect&lt;/h2>
-&lt;p>You can download &lt;strong>Kianda Cloud Connect&lt;/strong> software in any details page of data source that might use it, for example in a &lt;strong>File system&lt;/strong> data connector:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>+ Add new&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new data connector button"> and choose &lt;strong>File system&lt;/strong> from the list of data sources provided.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be automatically brought to the &lt;strong>File system details&lt;/strong> page, where you can click on &lt;strong>Download Kianda Cloud Connect&lt;/strong> at the bottom of the screen.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-system-download-KCCjpg.jpg" alt="File system detail page">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Clicking on Download Kianda Cloud Connect will automatically download a zipped folder. Extract the contents of the folder and open the &lt;strong>Kianda Cloud Connect&lt;/strong> Windows Installer Package. You will need administrative privileges on your device in order to install the application.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/cloud-connector-msi.jpg" alt="Cloud Connect package">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the Windows Installer Package &lt;strong>CloudConnect.msi&lt;/strong> file.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Security on the device may prevent you from installing the app. If the below window appears click on the &lt;strong>More Info&lt;/strong> link and then click &lt;strong>Run Anyway&lt;/strong>.&lt;/p>
-&lt;p>In the &lt;strong>Welcome to Kianda Cloud Connect Setup Wizard&lt;/strong>, follow the installation wizard to install the application. Click &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Select Installation Folder&lt;/strong> window, pick a folder where you want to install the software. Click &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Confirm Installation&lt;/strong> window, click &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Yes&lt;/strong> in the administrator dialog box to give Kianda Cloud Connect access to your PC.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Installation Complete&lt;/strong> window click on &lt;strong>Close&lt;/strong>. Once installed the application will be available on your desktop as an app.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-app.jpg" alt="Kianda Cloud Connect app">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Double-click the icon to open the application, then follow the steps below to connect your PC to Kianda Cloud Connect.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h2 id="connecting-your-pc-to-kianda-cloud-connect">Connecting your PC to Kianda Cloud Connect&lt;/h2>
-&lt;p>To &lt;strong>establish a connection&lt;/strong> between your &lt;strong>Kianda subscription&lt;/strong> and your l&lt;strong>ocal machine&lt;/strong>, you need to login using a &lt;strong>Kianda&lt;/strong> &lt;strong>username&lt;/strong> (email) and &lt;strong>password&lt;/strong>. Note that the &lt;strong>user&lt;/strong> you are trying to establish a connection with &lt;strong>must be an administrator&lt;/strong> and needs to be a &lt;strong>unique username&lt;/strong> (email). The username you want to establish the connection with &lt;strong>&lt;u>cannot&lt;/u>&lt;/strong> be used in &lt;strong>more than one Kianda subscriptions&lt;/strong> as Kianda Cloud Connect will not be able to tell which subscription you want to connect to.&lt;/p>
-&lt;p>To &lt;strong>open&lt;/strong> Kianda Cloud Connect on your PC, open the &lt;strong>Kianda Cloud Connect app&lt;/strong> installed on your PC, and the dialog box below will open. Note the &lt;strong>version&lt;/strong> of Cloud Connect is visible in this dialog box, in this example 2.11.5.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-connect-app.jpg" alt="Kianda Cloud Connect">&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>To establish a connection fill out the following:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Machine Identity&lt;/strong> - automatically sets the identity using the name of your local PC or server that the application has been installed on. This field is an un-editable value that &lt;strong>cannot&lt;/strong> be changed.&lt;/li>
-&lt;li>&lt;strong>Kianda Username&lt;/strong> - type in the username/email of the user from your &lt;strong>Kianda subscription&lt;/strong> you want to establish a connection with. This username must be &lt;strong>unique across all Kianda subscriptions&lt;/strong> and must be an &lt;strong>administrator&lt;/strong>. For example you &lt;u>&lt;strong>cannot establish a connection&lt;/strong>&lt;/u> with a &lt;a href="mailto:connector@domain.com">connector@domain.com&lt;/a> &lt;strong>&lt;u>if this email is used in more than one subscription&lt;/u>&lt;/strong>, as Kianda Cloud Connect will not be able to determine which subscription to make a connection with. For more information on users go to &lt;a href="https://docs.kianda.com/platform/administration/users/">Users and groups&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Kianda Password&lt;/strong> - type in the password used to login, for the user in the &lt;strong>Kianda Username&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Status&lt;/strong> - the colour shown denotes if the connection is active, as a &lt;strong>green&lt;/strong> colour, or inactive as a &lt;strong>red&lt;/strong> colour.&lt;/li>
-&lt;li>&lt;strong>Enable Local Server&lt;/strong> - this allows Kianda to pass through the current server and connect to a local server or offline server/PC. Click the checkbox to enable this, followed by the ellipsis button to continue. Then add in the &lt;strong>Local URL&lt;/strong> and click on &lt;strong>OK&lt;/strong>.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Once the username and password have been entered, click on the &lt;strong>Login&lt;/strong> button to establish a connection. It is recommended to have a specific user account that is used solely for the purpose of connecting the data connector to the Kianda subscription.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If the connection succeeded, in the &lt;strong>Cloud Connection&lt;/strong> dialog box, click &lt;strong>OK&lt;/strong> to complete the connection. Once the connection has been made the log in the dialog box will be populated with messages confirming the login has occurred. A dialog box will open confirming that the connection has been successfully established. When the connection has been established successfully, Kianda Cloud Connect will automatically connect to your subscription when the PC is turned on therefore you do not need to login when the PC is turned on.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/cloud-connection-established.jpg" alt="Cloud connection established successfully">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Clear&lt;/strong> to clear the connection log in the body of the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>All established connections will be visible in the &lt;strong>Kianda Cloud Connect Connector&lt;/strong> section in any of the datasource connectors that use it, for example &lt;strong>File system&lt;/strong> or &lt;strong>SQL Server&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-connect-connector.jpg" alt="Kianda Cloud Connect Connectors section">&lt;/p>
-&lt;p>The connector is now established and can be used when designing processes.&lt;/p></description></item><item><title>Platform: DocuSign</title><link>https://docs.kianda.com/platform/connectors/docusign/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/docusign/</guid><description>
+&lt;p>Your &lt;strong>Dropbox connector&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: DocuSign</title><link>https://docs.kianda.com/platform/connectors/docusign/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/docusign/</guid><description>
 &lt;p>One of the data connectors within Kianda that you can connect to is &lt;strong>DocuSign&lt;/strong>. DocuSign enables organisations to manage electronic agreements by offering electronic signatures also know as &lt;strong>eSignatures&lt;/strong>. eSignatures are a way to sign different types of documents electronically on many different devices.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can use the DocuSign data connector when a process you have created requires you to send individual documents or envelopes to get them signed &lt;strong>electronically&lt;/strong>. With the connector, you can access different types of &lt;strong>templates&lt;/strong> that you have created within your DocuSign account, &lt;strong>download&lt;/strong> documents, and access already existing envelopes to see their &lt;strong>status&lt;/strong> or &lt;strong>summary&lt;/strong>.&lt;/p>
@@ -866,7 +919,74 @@
 &lt;/li>
 &lt;/ol>
 &lt;h2 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h2>
-&lt;p>Your &lt;strong>DocuSign service&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Dropbox</title><link>https://docs.kianda.com/platform/connectors/dropbox/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/dropbox/</guid><description>
+&lt;p>Your &lt;strong>DocuSign service&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Data gateway</title><link>https://docs.kianda.com/platform/connectors/data-gateway/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/data-gateway/</guid><description>
+&lt;p>A &lt;strong>data gateway&lt;/strong> lets a cloud process use a resource inside your network. &lt;strong>Kianda Cloud Connect&lt;/strong> is the Windows application that provides this route. It runs on a PC or server that can reach the folder, database or service. The data source tells Kianda which machine and resource to use.&lt;/p>
+&lt;p>For example, a buyer opens a form on a tablet and selects a certificate. The file lookup runs through the selected gateway. A path such as &lt;code>C:\Training\Certificates&lt;/code> refers to a folder on that machine. The buyer&amp;rsquo;s device can be somewhere else.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sources-route.svg" alt="A form requests certificates through a named data source. Cloud Connect on the chosen Windows machine reaches the folder. The result returns to the form.">&lt;/p>
+&lt;p>&lt;em>Illustration of a folder lookup. If the process also writes files, the account accessing that folder needs the corresponding permissions.&lt;/em>&lt;/p>
+&lt;h2 id="decide-whether-you-need-a-gateway">Decide whether you need a gateway&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>An existing connection already reaches the resource.&lt;/strong> Check its owner, scope and &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">security settings&lt;/a> before requesting another installation.&lt;/li>
+&lt;li>&lt;strong>A supported cloud service is reachable directly.&lt;/strong> Follow the service&amp;rsquo;s &lt;a href="https://docs.kianda.com/platform/connectors/">connector guide&lt;/a>. A gateway is only needed if the selected connection and network require it.&lt;/li>
+&lt;li>&lt;strong>A folder or service is available only on the local network.&lt;/strong> Use a supported connector and a machine that can reach it. The &lt;a href="https://docs.kianda.com/platform/connectors/file-system/">File system connector&lt;/a> requires Cloud Connect. For &lt;a href="https://docs.kianda.com/platform/connectors/sql-server/">SQL Server&lt;/a>, check the server address and authentication method.&lt;/li>
+&lt;/ul>
+&lt;h2 id="choose-a-machine-and-its-permissions">Choose a machine and its permissions&lt;/h2>
+&lt;p>Ask the workspace administrator and the person responsible for the local system to confirm three things.&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>Availability.&lt;/strong> Pick a managed machine that will be running when people and scheduled jobs need the data. A laptop that sleeps overnight can interrupt an early morning job.&lt;/li>
+&lt;li>&lt;strong>Network access.&lt;/strong> The machine needs HTTPS access to the intended workspace over port 443 and a route to the target system. Ask IT to verify the approved connection, proxy and firewall settings. The local service can have its own network requirements.&lt;/li>
+&lt;li>&lt;strong>Account access.&lt;/strong> Identify the account used to connect Cloud Connect to Kianda and the identity that accesses the local resource. A successful workspace login says nothing about whether the local account can open a folder. On a network share, check both share and folder permissions for that identity.&lt;/li>
+&lt;/ol>
+&lt;p>A gateway can carry data in both directions. A rule can read a list or, with the appropriate operation and permissions, create, change or remove information. Use a read-only test resource to start. Map any values and files that leave the network in your &lt;a href="https://docs.kianda.com/security/data-residency/">data residency review&lt;/a>.&lt;/p>
+&lt;h2 id="downloading-kianda-cloud-connect">Downloading Kianda Cloud Connect&lt;/h2>
+&lt;p>Check &lt;strong>Connectors&lt;/strong> on the data source first. If an approved host is already available, proceed to machine selection. For a new host, follow &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/#downloading-kianda-cloud-connect">Download and install Kianda Cloud Connect&lt;/a> on the intended Windows machine. You can use the download link on an existing compatible connection.&lt;/p>
+&lt;h2 id="connecting-your-pc-to-kianda-cloud-connect">Connecting your PC to Kianda Cloud Connect&lt;/h2>
+&lt;p>After the administrator &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/#connecting-your-pc-to-kianda-cloud-connect">connects the machine to the workspace&lt;/a>, open &lt;strong>Administration &amp;gt; Data sources&lt;/strong> and select the intended connection. Check &lt;strong>Use Kianda Cloud Connect&lt;/strong> and look under &lt;strong>Connectors&lt;/strong>.&lt;/p>
+&lt;ul>
+&lt;li>Select the machine that can reach the resource. Check its current status before testing.&lt;/li>
+&lt;li>If &lt;strong>Use any available&lt;/strong> is offered, use it only when every eligible machine can reach the same data with the intended permissions. Two machines can have folders with the same path and different contents.&lt;/li>
+&lt;li>If the required machine is missing or &lt;strong>Offline&lt;/strong>, check the application and workspace on that machine. Creating another data source will not bring a host online.&lt;/li>
+&lt;/ul>
+&lt;h2 id="worked-example--choose-the-right-certificate-folder">Worked example — choose the right certificate folder&lt;/h2>
+&lt;p>Two machines are online. Only the records server has the approved training folder. The office PC has an older copy with the same path.&lt;/p>
+&lt;ol>
+&lt;li>Ask the records administrator for a distinctive fictional filename in the approved folder, such as &lt;code>Training-14.pdf&lt;/code>.&lt;/li>
+&lt;li>On the &lt;a href="https://docs.kianda.com/platform/connectors/file-system/">File system data source&lt;/a>, select the records server explicitly. Check the root folder, PDF pattern and search scope.&lt;/li>
+&lt;li>Run &lt;strong>Test connection&lt;/strong>, review &lt;strong>Security&lt;/strong> and save the connection. In a practice form, open the list as an authorised reader and compare the results with the approved folder.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The list contains the known training file and excludes files found only on the office PC. If the test succeeds but the content is wrong, check the selected machine and path before changing permissions.&lt;/p>
+&lt;h2 id="where-a-connection-can-fail">Where a connection can fail&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>First check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Machine missing&lt;/td>
+&lt;td>Cloud Connect login and workspace&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Machine offline&lt;/td>
+&lt;td>Host availability and network&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Test fails&lt;/td>
+&lt;td>Resource address and local account&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Test passes, list empty&lt;/td>
+&lt;td>Search scope, profile filter and connection user&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Read works, write fails&lt;/td>
+&lt;td>Operation mapping and target permissions&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For help, record the time, the action, the status and the error without credentials or personal data. Share those details with the connection administrator or &lt;a href="https://docs.kianda.com/platform/general/support/">Support&lt;/a>.&lt;/p></description></item><item><title>Platform: Dropbox</title><link>https://docs.kianda.com/platform/connectors/dropbox/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/dropbox/</guid><description>
 &lt;p>A &lt;strong>Dropbox&lt;/strong> data system connector allows you to the Dropbox cloud file system as a data source for your Kianda forms or dashboards. Dropbox is a personal cloud based file system with many subscriptions including team subscriptions. This allows you to store files online and share them with your team or use it as a backup. This means that as your processes are running they will use the information from the cloud file system or depending on the process, update or delete information at the Dropbox cloud file system.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can use the Dropbox connector when you want a process within your Kianda subscription to have &lt;strong>access&lt;/strong> to your Dropbox cloud file directory. You can &lt;strong>extract&lt;/strong> files from Dropbox into Kianda by using a &lt;strong>List&lt;/strong> field control. Set the datasource of the List field to be your Dropbox connector allowing you to access files from you Dropbox account, to learn more about the List field go to &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List control&lt;/a>. You can also use the Dropbox data connector within the &lt;strong>Data&lt;/strong> set of rules, these rules allow you to perform &lt;strong>Create, Read, Update&lt;/strong> and &lt;strong>Delete&lt;/strong> (&lt;strong>CRUD&lt;/strong>) operations. To learn more about the Data rules, go to &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a>.&lt;/p>
@@ -1567,82 +1687,56 @@ Your browser does not support the video tag.
 &lt;/ol>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>Your &lt;strong>SOAP Service&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Kianda Cloud Connect</title><link>https://docs.kianda.com/platform/connectors/kianda-cloud-connect/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/kianda-cloud-connect/</guid><description>
-&lt;p>&lt;strong>Kianda Cloud Connect&lt;/strong> is a piece of software that &lt;strong>establishes a secure connection&lt;/strong> between your &lt;strong>local machine&lt;/strong> and your &lt;strong>Kianda workspace&lt;/strong>. This lightweight service works as a data gateway and will sit on your PC or server where data resides that you need to use in your processes. It allows the data to &lt;strong>travel&lt;/strong> from your local machine to the forms and processes without the need for opening firewalls.&lt;/p>
-&lt;p>Kianda Cloud Connect authenticates with a workspace admin user created in Kianda and typically runs with the service credentials locally to bridge the workspace to the local machine where it runs. All traffic between the machine and your workspace is performed over https and is encrypted with workspace RSA keys.&lt;/p>
-&lt;h2 id="downloading-kianda-cloud-connect">Downloading Kianda Cloud Connect&lt;/h2>
-&lt;p>You can download &lt;strong>Kianda Cloud Connect&lt;/strong> software in any details page of data source that can use the cloud connector:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>+ Add new&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new data connector button"> and choose &lt;strong>File system&lt;/strong> from the list of data sources provided.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be automatically brought to the &lt;strong>File system details&lt;/strong> page, where you can click on &lt;strong>Download Kianda Cloud Connect&lt;/strong> at the bottom of the screen.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/file-system-download-KCCjpg.jpg" alt="File system detail page">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Clicking on Download Kianda Cloud Connect will automatically download a zipped folder. Extract the contents of the folder and open the &lt;strong>Kianda Cloud Connect&lt;/strong> Windows Installer Package. You will need administrative privileges on your device in order to install the application.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/cloud-connector-msi.jpg" alt="Cloud Connect package">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the Windows Installer Package &lt;strong>CloudConnect.msi&lt;/strong> file.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Security on the device may prevent you from installing the app. If the below window appears click on the &lt;strong>More Info&lt;/strong> link and then click &lt;strong>Run Anyway&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Welcome to Kianda Cloud Connect Setup Wizard&lt;/strong>, follow the installation wizard to install the application. Click &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Select Installation Folder&lt;/strong> window, pick a folder where you want to install the software. Click &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Confirm Installation&lt;/strong> window, click &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Yes&lt;/strong> in the administrator dialog box to give Kianda Cloud Connect access to your PC.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Installation Complete&lt;/strong> window click on &lt;strong>Close&lt;/strong>. Once installed the application will be available on your desktop as an app.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-app.jpg" alt="Kianda Cloud Connect app">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Double-click the icon to open the application, then follow the steps below to connect your PC to Kianda Cloud Connect.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h2 id="connecting-your-pc-to-kianda-cloud-connect">Connecting your PC to Kianda Cloud Connect&lt;/h2>
-&lt;p>To &lt;strong>establish a connection&lt;/strong> between your &lt;strong>Kianda subscription&lt;/strong> and your l&lt;strong>ocal machine&lt;/strong>, you need to login using a &lt;strong>Kianda&lt;/strong> &lt;strong>username&lt;/strong> (email) and &lt;strong>password&lt;/strong>. Note that the &lt;strong>user&lt;/strong> you are trying to establish a connection with &lt;strong>must be an administrator&lt;/strong> and needs to be a &lt;strong>unique username&lt;/strong> (email). The username you want to establish the connection with &lt;strong>&lt;u>cannot&lt;/u>&lt;/strong> be used in &lt;strong>more than one Kianda subscriptions&lt;/strong> as Kianda Cloud Connect will not be able to tell which subscription you want to connect to.&lt;/p>
-&lt;p>To &lt;strong>open&lt;/strong> Kianda Cloud Connect on your PC, open the &lt;strong>Kianda Cloud Connect app&lt;/strong> installed on your PC, and the dialog box below will open. Note the &lt;strong>version&lt;/strong> of Cloud Connect is visible in this dialog box, in this example 2.11.5.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-connectv2.jpg" alt="Kianda Cloud Connect">&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>To establish a connection fill out the following:&lt;/p>
+&lt;p>&lt;strong>Kianda Cloud Connect&lt;/strong> links a Windows machine to your workspace so supported connectors can use resources on a private network. A workspace can have several connected machines. Each data source needs a route to the system it uses.&lt;/p>
+&lt;p>This guide is for the person responsible for the Windows host and workspace connection. If another administrator has already installed Cloud Connect, start with &lt;a href="https://docs.kianda.com/platform/connectors/data-gateway/#connecting-your-pc-to-kianda-cloud-connect">selecting the right machine&lt;/a>.&lt;/p>
+&lt;h2 id="before-installation">Before installation&lt;/h2>
 &lt;ul>
-&lt;li>&lt;strong>Machine Identity&lt;/strong> - automatically sets the identity using the name of your local PC or server that the application has been installed on. This field is an un-editable value that &lt;strong>cannot&lt;/strong> be changed.&lt;/li>
-&lt;li>&lt;strong>Kianda Username&lt;/strong> - type in the username/email of the user from your &lt;strong>Kianda subscription&lt;/strong> you want to establish a connection with. This username must be &lt;strong>unique across all Kianda subscriptions&lt;/strong> and must be an &lt;strong>administrator&lt;/strong>. For example you &lt;u>&lt;strong>cannot establish a connection&lt;/strong>&lt;/u> with a &lt;a href="mailto:connector@domain.com">connector@domain.com&lt;/a> &lt;strong>&lt;u>if this email is used in more than one subscription&lt;/u>&lt;/strong>, as Kianda Cloud Connect will not be able to determine which subscription to make a connection with. For more information on users go to &lt;a href="https://docs.kianda.com/docs/platform/administration/users/">Users and groups&lt;/a>.&lt;/li>
-&lt;li>&lt;strong>Kianda Password&lt;/strong> - type in the password used to login, for the user in the &lt;strong>Kianda Username&lt;/strong> field.&lt;/li>
-&lt;li>&lt;strong>Workspace URL&lt;/strong> - Type your workspace URL without the last forward slash. Example &lt;a href="https://company.ehswise.com">https://company.ehswise.com&lt;/a>&lt;/li>
-&lt;li>&lt;strong>Status&lt;/strong> - the colour shown denotes if the connection is active, as a &lt;strong>green&lt;/strong> colour, or inactive as a &lt;strong>red&lt;/strong> colour.&lt;/li>
+&lt;li>Use the &lt;a href="https://docs.kianda.com/platform/connectors/data-gateway/">gateway planning guide&lt;/a> to check the machine, availability and network route. Agree who will maintain the installation and what happens when the machine restarts.&lt;/li>
+&lt;li>Arrange administrator rights on the Windows machine for installation. Confirm the account under which the service will run and the access it needs to the local resource.&lt;/li>
+&lt;li>Have the intended &lt;strong>workspace URL&lt;/strong> and an approved Kianda administrator account for the connection. Use a dedicated account. For clients that identify the subscription by username, the email must be unique across subscriptions. If the same address belongs to multiple workspaces, confirm the supported sign-in method with the administrator first.&lt;/li>
+&lt;li>Identify an existing compatible data source or arrange a test connection with its owner. You need permission to open the connection details.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Login&lt;/strong> button to establish a connection. It is recommended to have a dedicated Kianda user account that is used solely for the purpose of connecting the data connector to the workspace.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If the connection succeeded, in the &lt;strong>Cloud Connection&lt;/strong> dialog box, click &lt;strong>OK&lt;/strong> to complete the connection. Once the connection has been made the log in the dialog box will be populated with messages confirming the login has occurred. A dialog box will open confirming that the connection has been successfully established. When the connection has been established successfully, Kianda Cloud Connect will automatically connect to your subscription when the PC is turned on therefore you do not need to login when the PC is turned on.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/cloud-connection-established.jpg" alt="Cloud connection established successfully">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Clear&lt;/strong> to clear the connection log in the body of the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>All established connections will be visible in the &lt;strong>Kianda Cloud Connect Connector&lt;/strong> section in any of the datasource connectors that use it, for example &lt;strong>File system&lt;/strong> or &lt;strong>SQL Server&lt;/strong>.&lt;/p>
-&lt;/li>
+&lt;h2 id="downloading-kianda-cloud-connect">Downloading Kianda Cloud Connect&lt;/h2>
+&lt;ol>
+&lt;li>On the intended machine, sign in to Kianda and open &lt;strong>Administration &amp;gt; Data sources&lt;/strong>. Open a compatible source such as &lt;strong>File system&lt;/strong>.&lt;/li>
+&lt;li>Locate &lt;strong>Download Kianda Cloud Connect&lt;/strong>. For an optional gateway, check whether &lt;strong>Use Kianda Cloud Connect&lt;/strong> needs to be selected. If you need a new entry, &lt;a href="https://docs.kianda.com/platform/connectors/#registering-a-datasource">read the registration steps&lt;/a> first. Selecting a connector can create an incomplete entry.&lt;/li>
+&lt;li>Download the package from the workspace. Extract the ZIP to an approved location and identify the Windows Installer package, &lt;strong>CloudConnect.msi&lt;/strong>.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-connect-connector.jpg" alt="Kianda Cloud Connect Connectors section">&lt;/p>
-&lt;p>The connector is now established and can be used when designing processes.&lt;/p></description></item><item><title>Platform: REST Web Service</title><link>https://docs.kianda.com/platform/connectors/rest/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/images/sources-buttons.jpg">&lt;img src="https://docs.kianda.com/images/sources-buttons.jpg" alt="Download Kianda Cloud Connect above the status and connection controls on File system details.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The download link appears above Status. Select the image to enlarge it.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/cloud-connector-msi.jpg" alt="Extracted package with CloudConnect identified as a Windows Installer Package and setup as an application.">&lt;/p>
+&lt;p>&lt;em>Windows can hide file extensions. Use the Type column to identify the installer.&lt;/em>&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>If Windows blocks the installer or shows an unexpected warning&lt;/strong>, stop. Ask IT to verify the download source, publisher and approved version before proceeding. Follow your organisation&amp;rsquo;s installation policy.&lt;/p>
+&lt;/blockquote>
+&lt;ol start="4">
+&lt;li>Start the verified installer. In the setup wizard, select &lt;strong>Next&lt;/strong>, check &lt;strong>Select Installation Folder&lt;/strong>, then continue to &lt;strong>Confirm Installation&lt;/strong>. Confirm the location before authorising installation.&lt;/li>
+&lt;li>On &lt;strong>Installation Complete&lt;/strong>, choose &lt;strong>Close&lt;/strong>. Open &lt;strong>Kianda Cloud Connect&lt;/strong> from Windows.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-app.jpg" alt="Kianda Cloud Connect application in Windows.">&lt;/p>
+&lt;h2 id="connecting-your-pc-to-kianda-cloud-connect">Connecting your PC to Kianda Cloud Connect&lt;/h2>
+&lt;ol>
+&lt;li>Check &lt;strong>Machine Identity&lt;/strong> in the application. This identifies the PC or server. Keep it available for the administrator selecting the machine in Kianda.&lt;/li>
+&lt;li>Enter &lt;strong>Kianda Username&lt;/strong> and &lt;strong>Kianda Password&lt;/strong> for the approved workspace account. If the client shows &lt;strong>Workspace URL&lt;/strong>, use your workspace address without a trailing slash, for example &lt;code>https://training.example.com&lt;/code>. Use the workspace root, leaving off dashboard and process paths.&lt;/li>
+&lt;li>Choose &lt;strong>Login&lt;/strong>. Review the &lt;strong>Cloud Connection&lt;/strong> message and select &lt;strong>OK&lt;/strong> when the application confirms success. Check the connection log and &lt;strong>Status&lt;/strong>. On clients with a colour indicator, green indicates an active connection and red an inactive one.&lt;/li>
+&lt;li>In the workspace, reopen the data source. Confirm the same machine appears under &lt;strong>Connectors&lt;/strong>. Select it for the intended resource, check &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">connection security&lt;/a> and test the connection before relying on it.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Client versions.&lt;/strong> Some earlier clients display &lt;strong>Enable Local Server&lt;/strong> and a &lt;strong>Local URL&lt;/strong>. Use these only for a deployment that requires a separately configured local server. Confirm the URL with the server administrator. If the client lacks &lt;strong>Workspace URL&lt;/strong>, check the account and subscription before signing in.&lt;/p>
+&lt;h2 id="worked-example--verify-the-installation">Worked example — verify the installation&lt;/h2>
+&lt;p>An administrator has installed the gateway for a training folder. The connection owner needs to know whether the application can reach that folder after the administrator leaves.&lt;/p>
+&lt;ol>
+&lt;li>Compare &lt;strong>Machine Identity&lt;/strong> on the host with the machine under &lt;strong>Connectors&lt;/strong>. Check &lt;strong>Status&lt;/strong> in both places.&lt;/li>
+&lt;li>Use the &lt;a href="https://docs.kianda.com/platform/connectors/file-system/#worked-example--list-training-certificates">File system exercise&lt;/a> to confirm a known PDF appears. Check the result with an authorised reader.&lt;/li>
+&lt;li>At the next planned restart, confirm that Cloud Connect reconnects automatically and repeat the same read. Record the time and result for the person maintaining the host.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The intended machine is connected and the same test file is available before and after the planned restart.&lt;/p>
+&lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>Login fails.&lt;/strong> Check the workspace address, account status, unique username requirements and network access. Keep passwords out of logs and support tickets.&lt;/li>
+&lt;li>&lt;strong>The host is connected but missing in Kianda.&lt;/strong> Confirm the workspace, selected connector and machine identity. Refresh the data source list and reopen the connection.&lt;/li>
+&lt;li>&lt;strong>The host is visible but the test fails.&lt;/strong> Verify that the identity accessing the resource can reach the path or server. An interactive Windows user can have different permissions from a service.&lt;/li>
+&lt;li>&lt;strong>The connection drops.&lt;/strong> Check for sleep, shutdown, password changes or a network interruption. Record the relevant log time and message before using &lt;strong>Clear&lt;/strong>, which clears the displayed log. Ask &lt;a href="https://docs.kianda.com/platform/general/support/">Support&lt;/a> for help if needed.&lt;/li>
+&lt;/ul></description></item><item><title>Platform: REST Web Service</title><link>https://docs.kianda.com/platform/connectors/rest/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/</guid><description>
 &lt;p>One of the datasources available in Kianda is a connector to a &lt;strong>REST API&lt;/strong>. Kianda has the ability to perform &lt;strong>GET, POST, PUT&lt;/strong> and &lt;strong>DELETE&lt;/strong> operations if they are supported by the webservice. The REST API datasource can support multiple REST methods, all of which can be called independently. Data from the webservice can be pulled into your Kianda workspace and manipulated, or data from Kianda can be pushed to the webservice to be used by other systems.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>You can create a REST API datasource when you want your Kianda processes and forms to have access to a REST API.&lt;/p>

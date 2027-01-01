@@ -24,7 +24,7 @@ The Kianda API recognises portal users and applies the configured process filter
 <meta itemprop=name content="Secure portal data access">
 <meta itemprop=description content="Introduction The portal account identifies the organisation. The subaccount identifies the person signed in. To protect worker profiles and certificates, match the subcontractor code on each record to the code inherited from the portal account. You can also require the person to be the creator, assignee or modifier.
 The Kianda API recognises portal users and applies the configured process filters on the server. These filters apply when a custom page requests the process records too.">
-<meta itemprop=wordCount content="1065">
+<meta itemprop=wordCount content="1070">
 <meta itemprop=keywords content><meta name=twitter:card content="summary">
 <meta name=twitter:title content="Secure portal data access">
 <meta name=twitter:description content="Introduction The portal account identifies the organisation. The subaccount identifies the person signed in. To protect worker profiles and certificates, match the subcontractor code on each record to the code inherited from the portal account. You can also require the person to be the creator, assignee or modifier.
@@ -47,14 +47,14 @@ The Kianda API recognises portal users and applies the configured process filter
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.04bd21919b103e3a17fe2fb62c1d90b8.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.636dfb2dd96204592241615b53cde3f3.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.04bd21919b103e3a17fe2fb62c1d90b8.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.636dfb2dd96204592241615b53cde3f3.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -472,7 +472,10 @@ The Kianda API recognises portal users and applies the configured process filter
 <input type=checkbox id=m-platformconnectors-check>
 <label for=m-platformconnectors-check><a href=/platform/connectors/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectors><span>Data connectors</span></a></label>
 <ul class="ul-3 foldable">
-<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorssharepoint-li>
+<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsconnection-security-li>
+<input type=checkbox id=m-platformconnectorsconnection-security-check>
+<label for=m-platformconnectorsconnection-security-check><a href=/platform/connectors/connection-security/ title="Secure a data source" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsconnection-security><span>Connection security</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorssharepoint-li>
 <input type=checkbox id=m-platformconnectorssharepoint-check>
 <label for=m-platformconnectorssharepoint-check><a href=/platform/connectors/sharepoint/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorssharepoint><span>SharePoint connector</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorssql-server-li>
@@ -499,12 +502,12 @@ The Kianda API recognises portal users and applies the configured process filter
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsgoogle-drive-li>
 <input type=checkbox id=m-platformconnectorsgoogle-drive-check>
 <label for=m-platformconnectorsgoogle-drive-check><a href=/platform/connectors/google-drive/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsgoogle-drive><span>Google Drive</span></a></label>
-</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsdata-gateway-li>
-<input type=checkbox id=m-platformconnectorsdata-gateway-check>
-<label for=m-platformconnectorsdata-gateway-check><a href=/platform/connectors/data-gateway/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsdata-gateway><span>Data gateway</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsdocusign-li>
 <input type=checkbox id=m-platformconnectorsdocusign-check>
 <label for=m-platformconnectorsdocusign-check><a href=/platform/connectors/docusign/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsdocusign><span>DocuSign</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsdata-gateway-li>
+<input type=checkbox id=m-platformconnectorsdata-gateway-check>
+<label for=m-platformconnectorsdata-gateway-check><a href=/platform/connectors/data-gateway/ title="Data gateway" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsdata-gateway><span>Plan a data gateway</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsdropbox-li>
 <input type=checkbox id=m-platformconnectorsdropbox-check>
 <label for=m-platformconnectorsdropbox-check><a href=/platform/connectors/dropbox/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsdropbox><span>Dropbox</span></a></label>
@@ -538,7 +541,7 @@ The Kianda API recognises portal users and applies the configured process filter
 <label for=m-platformconnectorssoap-check><a href=/platform/connectors/soap/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorssoap><span>SOAP</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorskianda-cloud-connect-li>
 <input type=checkbox id=m-platformconnectorskianda-cloud-connect-check>
-<label for=m-platformconnectorskianda-cloud-connect-check><a href=/platform/connectors/kianda-cloud-connect/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorskianda-cloud-connect><span>Kianda Cloud Connect</span></a></label>
+<label for=m-platformconnectorskianda-cloud-connect-check><a href=/platform/connectors/kianda-cloud-connect/ title="Kianda Cloud Connect" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorskianda-cloud-connect><span>Install Kianda Cloud Connect</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformconnectorsrest-li>
 <input type=checkbox id=m-platformconnectorsrest-check>
 <label for=m-platformconnectorsrest-check><a href=/platform/connectors/rest/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsrest><span>REST Web Service</span></a></label>
@@ -778,7 +781,7 @@ The Kianda API recognises portal users and applies the configured process filter
 <td><code>ALD-001</code>, assigned to Alex in error</td><td>Excluded in both modes. Assignment cannot override the organisation check.</td></tr><tr>
 <td>Blank code, assigned to Alex</td><td>Must remain inaccessible. Treat any exposure as a failed test.</td></tr></tbody></table><ol>
 <li>Sign in as Alex. Compare the list, total and authorised direct links to the test records. With only these four certificates and no further restrictions, Alex should see <strong>two</strong>, then <strong>one</strong>.</li><li>Repeat as Sam. With assignment required, Sam should see only Sam&rsquo;s certificate. Sign in with an Alder test user and confirm neither Kianda certificate opens.</li><li>In a separate creation test, let Alex upload a fictional certificate. Inspect the saved code as an administrator. Verify the record from Alex&rsquo;s session and check that the Alder user cannot open it. Check update and delete permissions separately.</li></ol><p>Use <strong>Preview</strong> for layout and separate signed-in sessions for access checks. If any excluded record opens, stop the rollout and review the process conditions, identifier mapping and security rules before proceeding.</p><h2 id=data-access-at-a-datasource-level>Data access at a datasource level</h2><p>For a page or process using a <a href=/platform/connectors/>data connection</a>, ask the connection administrator to review <strong>Administration > Data sources</strong>, select the connection and open <strong>Security</strong>.</p><ul>
-<li>Check <strong>Connection administrators</strong> and <strong>Connection users</strong> separately.</li><li><strong>Enable B2B</strong> allows external B2B users to query the connection. Review the need for external queries before enabling it.</li><li>Where available, review <strong>Enable data filtering based on user profile parameters</strong>. Check the relevant resource, operation and conditions for the connector. Older material may refer to partner default query parameters.</li></ul><p>Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.</p><h2 id=troubleshooting>Troubleshooting</h2><ul>
+<li>Check <strong>Connection administrators</strong> and <strong>Connection users</strong> separately.</li><li><strong>Enable B2B</strong> allows external B2B users to query the connection. Review the need for external queries before enabling it.</li><li>Where available, review <strong>Enable data filtering based on user profile parameters</strong>. Check the <a href=/platform/connectors/connection-security/#filter-queries-on-the-server>server-side mapping, Whitelist exceptions and handling of other queries</a>. A Read mapping for one resource leaves other operations to be checked separately.</li></ul><p>Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.</p><h2 id=troubleshooting>Troubleshooting</h2><ul>
 <li><strong>Everyone in one portal sees an empty list.</strong> Compare a known record&rsquo;s stored code with the identifier saved on the portal account. Check the <a href=/platform/portals/automate-onboarding/#check-the-result-before-retrying>onboarding result</a> and the right side of the condition.</li><li><strong>Only one person is missing a record.</strong> Compare the creator, assignment or modifier with the signed-in subaccount, then review any process security rules.</li><li><strong>An upload disappears after saving.</strong> Check the new record&rsquo;s code and the selected visibility mode. The creator might have assigned it to a colleague.</li><li><strong>A lookup fails.</strong> Check the connection&rsquo;s permitted users and query restrictions. Keep the organisation condition in place while investigating.</li></ul><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p><a href=/platform/portals/shared-process/>Shared processes</a> · <a href=/platform/portals/portal-attributes/>Portal properties and attributes</a> · <a href=/platform/rules/general/conditions/>Conditions</a></p></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 <a class="btn btn-outline-primary" href=/platform/portals/partner-profile/>
