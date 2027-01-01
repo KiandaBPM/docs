@@ -1,7 +1,7 @@
 ---
-title: "Shared processes"
+title: "Share a process and choose record access"
 linkTitle: "Shared processes"
-weight: 1
+weight: 4
 typora-root-url: ..\..\..\..\static
 ---
 
@@ -9,7 +9,9 @@ typora-root-url: ..\..\..\..\static
 
 A **shared process** makes a business process available through a portal. You choose which existing records qualify for the portal user and which actions they can take. A shared page gives the user a way to reach that work.
 
-Plan these decisions separately. A subcontractor might need to see all its current certificates, submit new certificates and have no reason to delete one.
+Plan these decisions separately. For example, a subcontractor might need to see all its current certificates and submit new ones. You can leave deletion disabled.
+
+The portal account represents the organisation. Each [subaccount](/platform/portals/partner-profile/) inherits its identifiers. A record condition can use the organisation's subcontractor code, while the visibility mode can also check the person signed in.
 
 ## When to use
 
@@ -31,9 +33,9 @@ The condition identifies eligible records. Three of the choices add a requiremen
 
 | Show process records | Additional requirement for a matching record |
 | --- | --- |
-| **Matching conditions** | The configured match is the selection criterion in this control. Check other applicable security settings separately. |
+| **Matching conditions** | No additional test for personal involvement. Other security settings still apply. |
 | **Matching conditions and assigned to portal user** | The record must also be assigned to that user. |
-| **Matching conditions and created by portal user** | The user must also have created the record. |
+| **Matching conditions and created by portal user** | The user must also have created the record. Use this when each person should see their own uploads. |
 | **Matching conditions and modified by portal user** | The user must also meet the modification criterion. Test what happens when another person edits the record. |
 
 ![Four Show process records choices with Matching conditions selected and the Process filter conditions button underneath.](/images/portals-visibility.jpg)
@@ -42,8 +44,8 @@ The condition identifies eligible records. Three of the choices add a requiremen
 
 ## Choose the actions
 
-- **Allow Create Records?** controls whether users can start new records. Check how a new record acquires the correct organisation value.
-- **Allow Update Records?** controls whether users can change records. Check which fields and workflow stages should be editable.
+- **Allow Create Records?** controls whether users can start new records. For new workers and certificates, set `processSubcontractorCode` from the trusted organisation identifier. Check the saved value after each upload.
+- **Allow Update Records?** controls whether users can change records. Check which fields and workflow stages should be editable. Protect the organisation code from changes by a portal user.
 - **Allow Delete Records?** controls removal. Leave this off unless removal is an explicit requirement.
 
 ![Import example showing Yes for Create and Update and No for Delete.](/images/portals-record-actions.jpg)
@@ -54,12 +56,16 @@ The condition identifies eligible records. Three of the choices add a requiremen
 
 A subcontractor has two coordinators. Both work for the same organisation, but each should see only their own assigned reviews.
 
-1. Prepare two fictional certificates for the organisation and assign one to each coordinator. Add a third certificate belonging only to a different organisation.
-2. In the test portal, select the certificate process and set the organisation match. Choose **Matching conditions and assigned to portal user**.
+1. Give two test certificates the same `processSubcontractorCode` value, `KIA-001`. Assign one to each coordinator. Give a third certificate a different organisation code, `ALD-001`.
+2. In the `KIA-001` portal, select the certificate process. [Match the code on the record to the code on the portal](/platform/portals/data-access/#match-records-to-the-portal). Choose **Matching conditions and assigned to portal user**.
 3. For a read-only review, set all three record actions to **No**. Check the configuration before importing.
 4. [Share the review page](/platform/portals/sharing-pages/) and check with each test account separately.
 
 **Expected result.** Each coordinator should see only their assigned certificate. Neither should be able to open the other organisation's certificate. If both same-organisation certificates appear, check the visibility mode and assignments. If an unrelated certificate appears, stop and review the organisation filter immediately.
+
+### Let coordinators upload certificates
+
+For a submission process, keep the same organisation condition. Choose **Matching conditions** if the whole team needs to see each other's uploads, or **Matching conditions and created by portal user** for personal lists. Set **Allow Create Records?** to **Yes**. Check update and delete independently. A new upload should carry the right code and be visible to the people you intended after saving.
 
 ### Shared dashboards
 

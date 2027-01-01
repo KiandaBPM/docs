@@ -1,6 +1,6 @@
 ---
 title: "Portal properties and attributes"
-weight: 4
+weight: 2
 typora-root-url: ..\..\..\..\static
 ---
 
@@ -10,9 +10,9 @@ Use **Portal attributes** on the portal list to define the property once. Use **
 
 ## When to add an attribute
 
-Use a custom attribute for a characteristic such as a service region. If you already have the value you need in **Portal title** or **Portal path**, check whether it serves the intended purpose before creating another property.
+Use a custom attribute for information that varies by portal, such as a service region. A title names the portal and a path forms its address. If two subcontractors work in the same province, matching the province could return both companies' records.
 
-A descriptive value can be shared by several organisations. A province alone cannot distinguish two subcontractors operating in the same province. Choose a separate, verified organisation identifier when the task requires that distinction.
+For private data, use a unique identifier from [subcontractor onboarding](/platform/portals/automate-onboarding/). In that design, **Update user property** writes the subcontractor code to the **portal account**. All its subaccounts inherit the identifier. Defining a field in **Portal attributes** alone leaves the value empty. Confirm that the value available to your process filter matches the saved account identifier.
 
 ## Define the property
 

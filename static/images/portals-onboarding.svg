@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="488" height="546" viewBox="0 0 488 546" role="img" aria-labelledby="name detail">
+  <title id="name">Which account receives the subcontractor code?</title>
+  <desc id="detail">The approved record supplies KIA-001. Portal Rule returns Kianda's portal account. Update user property puts KIA-001 on this account. Both Alex and Sam inherit the same code and use their own sign-ins.</desc>
+  <style>
+    text{font:19px Arial,sans-serif;fill:#173655;text-anchor:middle}
+    .label{font-size:21px;font-weight:bold}
+    .teal{fill:#075956;font-weight:bold}
+    .line{stroke:#236364;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+    .box{stroke:#94afc8;fill:#fff}
+  </style>
+  <rect x="1" y="1" width="486" height="544" rx="16" stroke="#b4c7d7" fill="#f6f9fc"/>
+  <text x="244" y="34" class="label">Approved subcontractor</text>
+  <text x="244" y="61" class="teal">Kianda  ·  KIA-001</text>
+  <path class="line" d="M244 74v26m-7-8 7 8 7-8"/>
+  <rect class="box" x="27" y="105" width="434" height="84" rx="10"/>
+  <text x="244" y="139" class="label">Portal Rule</text>
+  <text x="244" y="167">Create from the standard template</text>
+  <path class="line" d="M244 189v57m-7-8 7 8 7-8"/>
+  <text x="127" y="222" class="teal">Returns the account</text>
+  <rect x="27" y="250" width="434" height="91" rx="10" stroke="#87a2bd" fill="#e7f0fa"/>
+  <text x="244" y="286" class="label">Update user property</text>
+  <text x="244" y="315">Save KIA-001 on Kianda’s portal account</text>
+  <path class="line" d="M244 341v22H130v35m-7-8 7 8 7-8M244 363h114v35m-7-8 7 8 7-8"/>
+  <g stroke="#409088" fill="#dff5ee">
+    <rect x="27" y="402" width="206" height="93" rx="10"/>
+    <rect x="255" y="402" width="206" height="93" rx="10"/>
+  </g>
+  <text x="130" y="437" class="label">Alex</text>
+  <text x="130" y="467" class="teal">KIA-001</text>
+  <text x="358" y="437" class="label">Sam</text>
+  <text x="358" y="467" class="teal">KIA-001</text>
+  <text x="244" y="525">Both subaccounts inherit the same code.</text>
+</svg>

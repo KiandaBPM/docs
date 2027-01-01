@@ -1,6 +1,6 @@
 ---
-title: "B2B Portals"
-weight: 8
+title: "Create a portal"
+weight: 1
 typora-root-url: ..\..\..\..\static
 ---
 
@@ -53,7 +53,7 @@ Use a test workspace with an available portal licence and approval to create a p
 
 Open the portal by title. Under **Pages**, use [Import page](/platform/portals/sharing-pages/) and designate a home page. Under **Processes**, [choose a process](/platform/portals/shared-process/), configure record matching and review the allowed actions. Reopen each tab to check what the portal contains.
 
-Use **Preview** on the portal row to check navigation. A preview cannot establish what an individual portal account can read or change. Verify [record access](/platform/portals/data-access/) before making access available.
+Use **Preview** on the portal row to check navigation. Use a separate session signed in with a test subaccount to check which records a person can read or change. Verify [record access](/platform/portals/data-access/) before making access available.
 
 <a id="partners"></a>
 <a id="to-invite-partners"></a>
@@ -61,13 +61,17 @@ Use **Preview** on the portal row to check navigation. A preview cannot establis
 
 ## Check the organisation and its users
 
-Select the portal title and open **Users**. Check the list before choosing [Add user](/platform/portals/partner-profile/). An account belongs to a person. A new person joining an existing organisation usually needs an account in its portal.
+Select the portal title and open **Users**. Check the list before choosing [Add user](/platform/portals/partner-profile/). Each subcontractor has one portal account. A new contact at the same organisation needs a personal subaccount under it. Check the existing users and the remaining places in the live portal before adding someone.
 
 <a id="partner-properties"></a>
 
 ## Maintain portal details
 
-Open **Properties** to check the selected organisation's title, URL, description and [attribute values](/platform/portals/portal-attributes/). Review references to the title, path and attributes in process filters before changing them. Use **Save Changes** only for the intended updates.
+Open **Properties** to check the selected organisation's title, URL, description and [attribute values](/platform/portals/portal-attributes/). Review references to the title, path and attributes in process filters before changing them. Choose **Save Changes**, reopen **Properties** and verify the saved values.
+
+## Reuse a standard setup
+
+If several subcontractors need the same starting page and processes, prepare a source portal with those settings. Make its conditions refer to each destination's own subcontractor code. Check each copy before granting access. See [Automate subcontractor onboarding](/platform/portals/automate-onboarding/) to create a portal after approval.
 
 ### What's next  ![Idea icon](/images/18.png)
 

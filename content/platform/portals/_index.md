@@ -1,13 +1,21 @@
 ---
-title: "Kianda B2B Portals"
-linkTitle: "B2B Portals"
+title: "Portals"
+linkTitle: "Portals"
 weight: 7
 typora-root-url: ..\..\..\..\static
 ---
 
-A **portal** gives people outside your organisation a place to work with selected Kianda pages, processes and records. A subcontractor can maintain worker profiles and provide certificates while your team manages the review process in your workspace.
+A **portal** gives an external organisation a place to work with selected Kianda pages, processes and records. For example, a subcontractor can add workers and upload training certificates while your team reviews them in the workspace.
 
-Use **Administration > Portals** for this feature. Older guides and links call it **B2B Portals**. The [subscription owner portal](/portal/) serves a different purpose. It manages workspace environments and transfers assets between them.
+Kianda creates **one portal account** for the organisation. Up to **three people** can sign in with their own **subaccounts**. Each inherits the organisation's identifiers. You can show a person all records that match the organisation or narrow the list to the work that person created, modified or was assigned.
+
+Open **Administration > Portals**. Older links may say **B2B Portals**. The [subscription owner portal](/portal/) is for managing workspace environments and transferring assets between them.
+
+## Choose a starting point
+
+- **Setting up your first portal?** [Create a portal](/platform/portals/b2b-portals/) and give it a [home page](/platform/portals/sharing-pages/).
+- **Sharing worker profiles or certificates?** [Choose record permissions](/platform/portals/shared-process/) and [test with two organisations](/platform/portals/data-access/#worked-example--check-the-organisation-boundary).
+- **Onboarding several subcontractors?** [Follow an approved request from template to first upload](/platform/portals/automate-onboarding/).
 
 ## What makes up a portal?
 
@@ -16,7 +24,7 @@ Use **Administration > Portals** for this feature. Older guides and links call i
 | **Properties** | How to identify the organisation, which address to use and which attributes describe it. |
 | **Pages** | Where people land and what they can navigate to. You can share custom pages too. |
 | **Processes** | Which records qualify for access, and whether users can create, update or delete records. |
-| **Users** | Which individuals have accounts for this portal. |
+| **Users** | Which people sign in with their own subaccounts. |
 
 ![Illustration showing how the portal, a page, a process and the matching records fit together.](/images/portals-relationships.svg)
 
@@ -32,11 +40,11 @@ Start with the task. Identify the page the person needs, the processes behind it
 
 ### Worked example — a subcontractor's certificates
 
-1. Plan one portal for **Alder Engineering**. Its coordinator needs a list of workers and their current certificates.
-2. Use a **Worker records** home page with links to the relevant processes. Decide who may update a worker profile and who may supply a certificate.
-3. Check access with two fictional organisations. An Alder user should be able to open an authorised Alder certificate. A certificate belonging only to the other organisation must remain inaccessible, even through a direct link.
+1. Give **Alder Engineering** the code `ALD-001` during onboarding. Both of its coordinators inherit that code from the portal account.
+2. Share a **Worker records** home page. Let both coordinators see matching worker profiles and upload certificates. For certificate reviews, require a matching organisation **and** assignment to the signed-in person.
+3. Give the first coordinator a review. The second coordinator should still see the worker but should have no access to that review. Neither should see a worker or certificate for a different subcontractor.
 
-The expected result is a useful starting page and access limited to the agreed records and actions. Use [Secure Data Access](/platform/portals/data-access/) to check each layer before onboarding real users.
+Check the result in each person's session. [Secure portal data access](/platform/portals/data-access/) shows how to verify the organisation and assignment checks separately.
 
 ### What's next  ![Idea icon](/images/18.png)
 

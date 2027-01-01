@@ -1,6 +1,6 @@
 ---
-title: "Sharing pages"
-weight: 5
+title: "Share a page"
+weight: 3
 typora-root-url: ..\..\..\..\static
 ---
 
@@ -25,7 +25,7 @@ You need portal management access, an existing [portal](/platform/portals/b2b-po
 | **Page ID** | Check the read-only identifier to distinguish pages with similar titles. |
 | **Page icon** | Choose a recognisable icon and keep the title meaningful without it. |
 | **Make home page** | Choose **Yes** for the intended landing page. Use **No** for an additional page. Check this choice during import. |
-| **Folder** | Check the suggested navigation folder. Use a short name that groups related work. |
+| **Folder** | For an additional page, choose a short folder name to group related work. The folder field can disappear when you choose a home page. |
 
 ![Make home page set to No in the import dialog.](/images/portals-home.jpg)
 
@@ -34,7 +34,7 @@ You need portal management access, an existing [portal](/platform/portals/b2b-po
 ## Worked example — give a contractor a starting page
 
 1. Choose a test portal and a page prepared for worker records. Check that its links lead to the intended worker and certificate processes.
-2. Set **Page title** to **Worker records**. Choose **Yes** for **Make home page**, check the folder and complete the import.
+2. Set **Page title** to **Worker records**. Choose **Yes** for **Make home page** and complete the import.
 3. To review a page already in the list, select its title. **Edit portal page** shows the title, ID, icon and home-page setting. Choose **Save changes** only if you intend to change the page settings.
 4. Return to the portal list and choose **Preview** on the correct row. Check the landing page and navigation without starting a record.
 
@@ -42,11 +42,11 @@ You need portal management access, an existing [portal](/platform/portals/b2b-po
 
 *Saved example. Check the home-page marker in the Pages list as well.*
 
-**Expected result.** The intended page opens first. A user with the appropriate record access should be able to follow the links to their work. Check this separately with an authorised portal account.
+**Expected result.** The intended page opens first. A user with the appropriate record access should be able to follow the links to their work. Sign in with an authorised test subaccount. Check that the **Worker records** list, certificate count and links all reflect the same subcontractor. A custom page can use several processes. Check [each process filter](/platform/portals/data-access/#match-records-to-the-portal) individually.
 
 ## Troubleshooting
 
-- **No starting page.** Check that a page has been imported and that the correct row carries the home-page marker.
+- **No starting page or Preview shows “Portal not found”.** Verify the portal and its URL. Check that a page has been imported and that the correct row carries the home-page marker.
 - **The page opens with an empty list.** Check the list's source, the imported process, matching conditions and the user's role in the record. Test with one known eligible record.
 - **A custom page shows unexpected information.** Pause access to the affected workflow through your administrator. Review the page's data requests and the server-side access configuration. Hiding a widget alone cannot secure its data.
 
