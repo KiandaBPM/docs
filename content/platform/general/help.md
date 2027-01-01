@@ -2,10 +2,10 @@
 title: "Help"
 weight: 2
 typora-root-url: ..\..\..\..\static
-description: "Choose a guide, trace an unexpected result and send documentation feedback or a private support request to the right place."
+description: "Choose a guide, trace an unexpected result and send a product suggestion through Support."
 ---
 
-Use this guide to find instructions, check an unexpected result or report a gap in the documentation. Start with what you were trying to do and where you were working. A field on a form and a widget on a dashboard can share a name.
+Start with what you were trying to do and where you were working. A field on a form and a widget on a dashboard can share a name. To suggest a change to Kianda, [send a request through Support](/platform/general/support/#suggest-a-product-change).
 
 ## How to get started
 
@@ -33,15 +33,17 @@ A buyer can select **Birch Audio** on the purchase form. After submitting, they 
 <p>Inspect the field on the form. In Quick start, check the <a href="/quick-start/connect-your-data/">fixed supplier choices</a>. A connected list can depend on a source, a filter and the user's access. Changing the dashboard columns cannot add a choice to the form.</p>
 </details>
 
-## Feedback
+## Suggest a change to Kianda
 
-Choose a destination based on what you want to share.
+Send product suggestions only through **Administration** > **Support** > **New Ticket**. Choose **Request** under **Ticket Type**. [See a sample suggestion](/platform/general/support/#suggest-a-product-change). If you cannot open Support, ask your workspace administrator to submit the suggestion there on your behalf.
 
-- **A documentation correction.** On the affected guide, use the speech bubble labelled **Create a new documentation issue**, where shown, or [open an issue on GitHub](https://github.com/KiandaBPM/docs/issues/new). Include the public guide URL, the heading, what was confusing and the wording you expected. For example, “In Create a new page, please show when to use OK and when to use Save.”
-- **A feature idea or new FAQ.** If your workspace offers **More** > **Feedback**, select **Submit new**, give the suggestion a title and describe the task it would improve. Select **OK** to submit or **Close** to cancel. Otherwise ask your workspace administrator how your organisation collects requests.
-- **An issue with your workspace.** Use your organisation's private support route or [Support tickets](/platform/general/support/#support-tickets). Include the steps and impact so the team can investigate.
+For something that appears broken, [report the problem](/platform/general/support/#to-create-a-new-ticket) with the steps you took and what happened.
 
-**GitHub issues are public.** Keep names, login details, workspace addresses, links to records, screenshots of business data and log entries out of public feedback. Use a fictional example to explain the problem.
+## Correct a documentation error
+
+On the affected guide, select **Create a new documentation issue** where shown, or [open a documentation issue on GitHub](https://github.com/KiandaBPM/docs/issues/new). Include the public guide URL, the heading and a correction. For example, “In Create a new page, please show when to use OK and when to use Save.”
+
+**GitHub issues are public.** Use them only for the documentation. Leave out personal details, workspace addresses, credentials, record links, business data and log entries.
 
 <a id="whats-next--idea-iconimages18png"></a>
 

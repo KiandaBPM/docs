@@ -2,48 +2,78 @@
 title: "Single Sign On (SSO)"
 weight: 4
 typora-root-url: ..\..\..\static
+description: "Review Microsoft 365 and SAML 2.0 sign-in options, plan a pilot and tell an authentication problem from missing access to a page or record."
 ---
 
-Single Sign-On (SSO) is an authentication process that allows a user to log in with a single ID to any of several related, yet independent, software systems. Single sign-on allows the user to log in one time and access services without re-entering authentication factors.
+**Single sign-on (SSO)** lets people use their organisation's identity provider to sign in to Kianda. The provider verifies their identity. Kianda then uses the workspace account, roles and permissions to determine what they can do.
 
-On Kianda, Single-Sign-On allows the user to login via Single Sign-On connector. This connector for example could be SharePoint, Office365 or Salesforce. 
+If someone already reaches their workspace but cannot find a dashboard or open a purchase, start with [access to the page and record](/security/process-level-security/). A change to sign-in can affect everyone.
 
 ## How to get started
 
-To enable Single-Sign-On, follow the steps below:
+As a workspace administrator, open the **Administration** cog > **Settings** > **Single Sign-On**. The **Sign-in options** page contains the provider and redirect settings. To inspect the current configuration, leave the switches as they are and select **Back**.
 
-1. Login to Kianda with an **Administrator** account.
+[![Single Sign-On card in Settings for enterprise authentication and SSO providers.](/images/access-sso.jpg)](/images/access-sso.jpg)
 
-2. From the left-hand side pane, click on **Administration** > **Subscription** > **Details**. 
+Before changing sign-in, work with the identity administrator. Agree which accounts should sign in, what should happen for external users and how an administrator will recover access if the provider is unavailable. Use an approved test environment and a pilot account. Keep a working administrator session open while testing in a separate session.
 
-3. In the **Single Sign-On Details** page, beside **Enable Single Sign-On** click on **Yes** to enable Single Sign-On. If Single-Sign-On is already enabled and if you wish to disable it, click on **No** and then clear the cache memory and login to Kianda by entering your password first and then the username.
+## Choose a sign-in provider
 
-   ![Enable Single Sign-On](/images/single-sign-on.jpg)
+For an approved setup, review **Enable single sign-on** and **Sign-in provider**. Prepare the required connection or identity provider details before enabling the service.
 
-4. Choose a **Single Sign-On Provider** by choosing **Office 365** or **SAML**. 
+### Microsoft 365
 
-   **Office 365** allows Office enterprise users to Single Sign-On into their Office 365 account with a single username and password and from there to access web and Software as a Service (applications) like Kianda. 
+Confirm the organisation and account you expect to authenticate. If prompted for an **Office 365 connector**, choose the connection prepared for that organisation under **Administration** > **Data sources**. The [Office 365 connector guide](/platform/connectors/office-365/) covers the permissions and authorisation needed to create one.
 
-   **Secure Assertion Markup Language (SAML) 2.0** enables individuals to access numerous web applications using one set of login credentials. It works by passing authentication data between an identity provider (IdP) and a service provider such as Kianda.
+If the expected connection is absent, confirm its workspace and status with the connection administrator. Avoid selecting a similarly named connection to see whether it works.
 
-   - If you choose **Office 365**, you must choose an **Office 365 Connector** from a dropdown list. This will show Office 365 datasources already created in the **Data sources** function under **Administration**. Go to [Office 365 data connector](/platform/connectors/office-365/) to learn how to create a data source if one doesn't exist.
+### SAML 2.0
 
-     ​     ![Office 365 data connector](/images/office365-signon.jpg)
+**Security Assertion Markup Language (SAML)** lets an identity provider send a signed statement about the user to a service provider, in this case Kianda.
 
-   - If you choose **SAML 2.0**, you must provide the **SAML 2.0 Target URL**. This is the identify provider (Idp ) URL. You can also provide the **SAML 2.0 Token Signing Certificate** **(.cer)** by clicking on **Browse** to navigate, find and add the cert, a .cer file to the details page.
-
-     ![SAML options](/images/saml.jpg)
-
-5. For **Auto redirect to SSO** choose from **No** or **Yes**. If you choose **Yes** then users cannot login with their Kianda username and password directly, and are automatically redirected to the configured SSO provider for authentication.
-
-   - However if you have an external set of users, for example contractor who need access to Kianda, you can set a **SSO bypass group.** You must define a group of users in advance, using the group creation option within the [**Users**](/platform/administration/users/) function under **Administration**. From here you can define a group of users that can login using Kianda's username and password. Use this option for users that are external for the configured SSO provider, so they can go directly to the workspace login page to login.
-
-6. For the option **Default "Remember Me" to false** choose from **No** or **Yes**, to remember the login credentials.
-
-7. When you have completed your edits, click on **Save Changes** or click on the **Back** button at any time to exit the page without saving. 
+- Get the service provider details for this workspace from its approved configuration or [Support](/platform/general/support/). Use them when configuring the application at the identity provider.
+- For **SAML 2.0 Target URL**, use the identity provider's sign-in destination for this application.
+- Where **SAML 2.0 Token Signing Certificate** is requested, use **Browse** to supply the identity provider's public signing certificate in the requested format, such as `.cer`. Confirm its validity and who will coordinate renewal. Keep private keys with the identity provider.
+- Agree the account identifiers below with the identity administrator.
 
 ## SAML assertion attributes
-For successful authentication the following attributes must be passed to Kianda. Kianda will primarly validate the NameID and the UPN in second place while authentication a SAML 2.0 response.
-1. **NameID** The existance of the NameID property with emailAddress format is required.
-2. **UPN** The upn (user principal name) is recommended.
-3. **Emailaddress** The emailaddress property is recommended 
+
+Kianda checks **NameID** first and **UPN** second. Make sure both refer to the intended user. A person's sign-in name and primary email address can differ.
+
+| Attribute | What to check |
+| --- | --- |
+| **NameID** | Required. Use the `emailAddress` format and check the value against the intended Kianda account. |
+| **UPN** | Recommended. The user principal name is the second identifier checked. |
+| **emailaddress** | Recommended. Check the email value sent for the account. |
+
+Compare the mapping privately with the identity administrator. Keep assertions, tokens, credentials and personal information out of public issues and screenshots.
+
+## Decide how users reach sign-in
+
+**Automatically redirect to SSO** sends people to the configured provider when they reach sign-in. Test the provider before enabling automatic redirection. Consider contractors or other people who have a Kianda account but cannot authenticate with that provider.
+
+If approved local sign-in is required for a defined set of users, review the **SSO bypass group** with the identity administrator. Prepare the [group](/platform/users-groups/#creating-new-groups) in advance and check every member. This exception lets members use their Kianda username and password. Review membership whenever responsibilities change.
+
+**Leave “Remember me” unchecked by default** controls the initial state of the checkbox. Review session duration and authentication requirements separately with the identity team.
+
+Select **Save changes** only for an approved configuration with a recovery plan. Use **Back** to leave without saving.
+
+## Worked example — a buyer can sign in but has no register
+
+A pilot buyer uses the company sign-in screen and reaches Kianda. The purchase register is missing. Trace the result without changing the provider.
+
+1. In a separate session, check the signed-in account and workspace. Compare with the intended pilot account.
+2. Open the authorised test dashboard by its address. If it opens, check **Hide from navigation?**. If it does not, check the page's **Visible to** list and group membership.
+3. If the dashboard opens but the buyer cannot find one purchase, compare the widget filters with access to that test record.
+
+**Expected result.** The expected buyer reaches the correct workspace and can see the permitted register and records. An account outside the audience should remain excluded.
+
+<details><summary>What changes if the buyer never reaches Kianda?</summary>
+<p>Check whether the provider accepted the account and assigned it to the application. For SAML, check the destination, signing certificate and account identifiers. Then check the matching Kianda account and active licence. Page settings only become relevant once the correct user has signed in.</p>
+</details>
+
+## If sign-in fails
+
+Record where the attempt stopped, the time and time zone, the provider and a sanitised error message. Compare one failing account with the scope of the problem. If several people are affected, follow the agreed recovery plan with the identity administrator and [contact Support](/platform/general/support/#to-create-a-new-ticket). Avoid changing workspace-wide sign-in settings to troubleshoot a single user.
+
+[Check users and groups](/platform/users-groups/) · [Review workspace settings](/platform/settings/) · [Trace access to a record](/security/)
