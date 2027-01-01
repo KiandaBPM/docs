@@ -30,11 +30,11 @@ A buyer requests a pump inspection. The maintenance team needs a task, the buyer
 
 If a site owner has already provided a test connection, confirm the site, list and libraries with them. Skip registration and use that connection in Designer. The names **SharePoint**, **Tasks**, **Documents** and **Photos** below are examples.
 
-1. In **Administration > Data sources**, select **Add new data source**. In **Register a new datasource**, choose **SharePoint** for the settings shown here.
+1. In **Administration > Data sources**, check for an existing connection before selecting **Add new**. In **Register a new datasource**, choose **SharePoint** for the settings shown here.
 2. In **SharePoint details**, enter a recognisable **Display name** and the **Site URL**. Use the site that contains the list or library. A sharing link to a single file points to a different resource.
 3. Choose the **SharePoint version** that matches your site. The options shown are **SharePoint Online**, **SharePoint 2016** and **SharePoint 2013**. For this single site, choose **Site** under **Scope**. Choose **Site Collection** only if the connection needs that wider scope.
 4. Ask the site administrator which **Authentication mode** to use. Complete the settings for **Microsoft Entra** or **System User Credentials** as appropriate. For a private network, check whether you need [Kianda Cloud Connect](/platform/connectors/#kianda-cloud-connect).
-5. Select **Test connection**. If it succeeds, select **Save** and review **Security**. Set [Connection administrators and Connection users](/platform/connectors/#setting-security-for-data-sources) to control who can edit or use this connection. Confirm permission for each intended operation in SharePoint separately.
+5. Select **Test connection**. If it succeeds, review **Security** and [set the connection administrators and users](/platform/connectors/connection-security/) before allowing access. Check **Enable B2B** and the query settings, save the connection and verify the saved choices. Confirm permission for each intended operation in SharePoint separately.
 
 ![SharePoint details with SharePoint Online and Site selected. Microsoft Entra and System User Credentials are authentication choices.](/images/sp-guide-setup.jpg)
 

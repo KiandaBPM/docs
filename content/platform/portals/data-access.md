@@ -80,7 +80,7 @@ For a page or process using a [data connection](/platform/connectors/), ask the 
 
 - Check **Connection administrators** and **Connection users** separately.
 - **Enable B2B** allows external B2B users to query the connection. Review the need for external queries before enabling it.
-- Where available, review **Enable data filtering based on user profile parameters**. Check the relevant resource, operation and conditions for the connector. Older material may refer to partner default query parameters.
+- Where available, review **Enable data filtering based on user profile parameters**. Check the [server-side mapping, Whitelist exceptions and handling of other queries](/platform/connectors/connection-security/#filter-queries-on-the-server). A Read mapping for one resource leaves other operations to be checked separately.
 
 Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.
 

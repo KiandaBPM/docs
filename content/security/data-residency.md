@@ -2,52 +2,63 @@
 title: "Data residency"
 weight: 5
 typora-root-url: ..\..\..\static
+description: "Trace a process record, its attachments and its copies. Check which locations and retention arrangements apply to your deployment."
 ---
 
 ## Introduction
 
-**Data residency** refers to the actual physical location where data is held or stored for an organisation. For example data could be submitted by a user in Australia to a cloud application, but the servers that hold and process the data are in Europe, so the data residency in this case refers to the European location. 
+**Data residency** describes where an organisation's data is stored. The country where someone submits a form can differ from the country where the record is stored. The same form can also send a document to a separate system with its own storage location.
 
-Data residency is particularly important to ensure that local laws and regulations are upheld in the country/region where the data **resides**. It is therefore important that customers using cloud applications are aware of their data's physical location so that local laws are upheld. Knowing where a cloud provider's data centres are will help to ensure that organisational data residency policies respect local laws. 
+Start with the workspace, then follow each item beyond it. Record the locations of the original, any copies and backups. Check where processing and support access occur separately. A list of storage locations is only part of a data protection review.
 
-The Kianda platform is a **SaaS (Software as a Service) cloud-based** solution, and allows for integration to multiple third-party IT systems / siloed data sources, for example SharePoint Online Environment and Active Directory, SAP, SQL Server, O365, Oracle and so on. The platform is hosted and secured in **Microsoft Azure**. This allows Kianda to specify the region where customer data will be stored and processed. The datacenter region for Kianda is North Europe, and therefore the location for data storage and processing is Ireland, see https://azure.microsoft.com/en-us/global-infrastructure/data-residency/#select-geography. This means that data residency for Kianda, is Europe, and therefore European laws like General Data Protection Regulations (GDPR) must be upheld. 
+## Where is my workspace hosted?
 
+The standard EU cloud arrangement described here uses **Microsoft Azure North Europe (Ireland)**, with geographic replication to **West Europe (the Netherlands)**. In this arrangement, the platform's backup and test data are also stored in the EU. See [Microsoft's Azure region list](https://learn.microsoft.com/en-us/azure/reliability/regions-list) to look up region names and locations.
 
+Check the deployment and service terms for your workspace before using this information in a customer response. A private cloud or on-premises deployment can have different locations, recovery arrangements and backup policies. Ask the deployment owner to confirm the actual configuration.
+
+A [data source](/platform/connectors/) points to another system. For example, a connected SharePoint tenant can store a certificate while the Kianda record holds its name and other details. Confirm the tenant's location and retention policy with its administrator. The workspace region alone cannot tell you where that document is held.
+
+## Worked example — trace a subcontractor certificate
+
+A subcontractor signs in to a [portal](/platform/portals/), uploads a certificate and receives a renewal reminder. The designer has configured a [File field](/platform/controls/input/file-upload/) to store the PDF in a [SharePoint library](/platform/connectors/sharepoint/). The record includes a certificate number and expiry date.
+
+1. Trace one fictional upload. Check the saved record and the File field's destination. Identify which values Kianda retains, including any file references or names.
+2. Ask the SharePoint administrator where the library, versions and recovery copies reside. Confirm the actual destination of the test PDF.
+3. Inspect the reminder rule and template. A link, a file attachment and a date in the message body each disclose different information. Include the mail service and relevant copies in the review.
+4. Check for exports, downloaded reports, offline records or test copies. Include any servers used by a [data gateway](/platform/connectors/data-gateway/) and identify what, if anything, they store.
+5. Record an owner, evidence and retention arrangements for each location. Mark anything you cannot verify as **unconfirmed**.
+
+![A certificate upload can leave record details in Kianda, the document in SharePoint and reminder content in a mail system. Check each system and its copies.](/images/sources-residency.svg)
+
+*Illustration of this example. The chosen file destination and the reminder settings determine what each system receives.*
+
+**Expected result.** The review identifies where the record, PDF and reminder content go. If only the workspace region is known, the locations of the PDF and message are still open questions.
 
 ## Kianda Security and GDPR
 
-Kianda Technologies confirm that the data for Kianda Platform (including backup and test data) are stored within the EU. For optimal performance our platform is deployed to Microsoft Azure Ireland with geo replication to Azure Netherlands. 
+Review the applicable service agreement and data processing terms with your organisation's privacy lead. For a deployment subject to the [General Data Protection Regulation](https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en), consider the purpose, personal data involved, access, retention and any transfers as well as storage. Use the actual process design when preparing a data protection impact assessment (DPIA).
 
-The Kianda platform is also available to be deployed and hosted on private cloud or on premises in client’s preferred geographical location. This setup will include its own backup policy and system. Our platform allows for data, including backup and test data, to be stored wherever it is most desirable for the Client for example SharePoint tenant. 
+| Check | Evidence to collect |
+| --- | --- |
+| Production and test | Region, owner and test data controls |
+| Backups and replicas | Locations, retention and restore procedure |
+| Logs | Personal data such as IP addresses, access and retention |
+| External systems | Destination, provider and data sent |
+| End of service | Export request deadline, delivery terms and deletion process |
 
-Users’ IP addresses are stored in system logs for security and data protection purposes. We comply with our obligations under Data Protection Legislation by providing an adequate level of protection to any Personal Data. 
+- **Responsibilities.** Identify the controller and processors for this use. Confirm who manages the customer data, responds to access requests and handles notifications. Keep the agreed contacts and response deadlines with the review.
+- **Test data and logs.** Use fictional records in training. Keep test data separate from live data. Check masking or classification, who looks after each environment and how long each type of log is kept.
+- **Return and deletion.** Check the signed terms for any written request, notice period, fees, backup delivery and disposal requirements before ending the service. Arrange the export with the service owner in time and account for copies in connected systems.
 
-In addition, the data is encrypted at rest and in transit. Data records are also masked from a GDPR point of view. We employ Microsoft security products to mask automatically, classify personal data which is scheduled on a weekly basis. 
+<a id="iso270012013-certification"></a>
 
-Personal data such as IP addresses is retained for a period of 12 months. 
+### Information security certification
 
+Kianda's [information security page](https://www.kianda.com/platform/information-security/) describes its ISO 27001:2022 certified information security management system and encryption in transit and at rest. Use the current certificate to check scope. For a particular workspace, use the deployment record and service terms to confirm locations.
 
+## When a location is uncertain
 
-### ISO27001:2013 Certification
+Ask the workspace administrator or [Support](/platform/general/support/) for the missing deployment details. Include the environment, type of data, destination and question. For example, “Which regions hold the production record and its recovery copies?” Keep personal records, uploaded documents and credentials out of the request.
 
-In terms of security and quality, all Kianda services and solutions are **ISO27001:2013 Certified**, and as part of that are audited by an external party every 6 months. Details may be accessed here: https://www.kianda.com/information-security. 
-
-Kianda employs the highest levels of security as demonstrated by our ISO certifications, and includes extensive dashboard and reporting/audit trail functionality. 
-
-Kianda Technologies comply with all applicable laws and regulations regarding the protection of personal data. We provide separate production and test environments. Responsibility for maintaining test data is with data controllers, and in that regard, we treat both test and production environments as managed by the customer.  
-
-On termination of contract, as per our customer service level agreement we will destroy or otherwise dispose of any customer data in our possession unless we receive, no later than ten days after the effective date of the termination of this agreement, a written request for the delivery to the customer of the then most recent back-up of the customer data. We shall use reasonable commercial endeavours to deliver the back-up to the customer within 30 days of our receipt of such a written request, provided that the customer has, at that time, paid all fees and charges outstanding at and resulting from termination (whether or not due at the date of termination). 
-
-The Customer (data controller) shall own all right, title and interest in and to all of the Customer Data and shall have sole responsibility for the legality, reliability, integrity, accuracy and quality of all such Customer Data. 
-
-If we, as data processor, receive any request by any person to access all data, we shall within five (5) business days provide the Data Controller with the full details of that request. 
-
-Kianda would be pleased to participate in a Data Protection Impact Assessment (DPIA) at the client’s request. Furthermore, we confirm that our solution conforms with the principles of Data Privacy by Design and Default. 
-
-
-
-
-
-
-
- 
+Repeat the review when a form gains an attachment, a new connector, an export or a different notification. Review [who can access the records](/security/process-level-security/) alongside where the data is held.

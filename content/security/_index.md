@@ -33,7 +33,7 @@ Authentication establishes who is signing in. With [single sign-on](/security/ss
 
 Access to tools comes from [workspace roles](/security/workspace-security/#security-privileges-by-role). Use [groups](/platform/users-groups/#groups) for teams that share responsibility. Check what each group grants before adding a member or synchronising it from a [connected system](/platform/connectors/).
 
-For each process, decide who can start a record, read it, update each stage and make corrections. Check what happens after a reassignment and after completion. For connected data, check which connection is used and what it can read or change in the other system.
+For each process, decide who can start a record, read it, update each stage and make corrections. Check what happens after a reassignment and after completion. For connected data, check [who can query the connection](/platform/connectors/connection-security/) and what it can read or change in the other system.
 
 ## Worked example — test a private purchase
 
@@ -49,7 +49,7 @@ Use fictional data and authorised test accounts in a practice workspace. The [pu
 
 ## Kianda quality assurance systems
 
-Kianda describes its information security management system and ISO 27001:2022 certification on its [information security page](https://www.kianda.com/platform/information-security/). For a specific deployment, confirm the applicable hosting, backup, recovery and retention arrangements with the people responsible for the service.
+Kianda describes its information security management system and ISO 27001:2022 certification on its [information security page](https://www.kianda.com/platform/information-security/). For a specific deployment, [confirm the applicable hosting, backup, recovery and retention arrangements](/security/data-residency/) with the people responsible for the service.
 
 Before releasing a process, review the data collected, where it is sent and who can open it. Keep a record of the tested version and the expected and actual results for each account. After a change, use [process history](/troubleshooting/version-history-and-auditing/) to check saved values and [rule diagnostics](/troubleshooting/rule-diagnostics/) to investigate the actions that ran.
 
