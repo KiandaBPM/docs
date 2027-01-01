@@ -325,16 +325,17 @@
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
 &lt;p>See &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">Mappings&lt;/a> for field pairs and &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">Multiple rules&lt;/a> for a worked example with a missing supplier code.&lt;/p></description></item><item><title>Platform: User rules</title><link>https://docs.kianda.com/platform/rules/users/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/users/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>&lt;strong>User rules&lt;/strong> connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person&amp;rsquo;s profile. Inviting an external partner is a separate operation.&lt;/p>
+&lt;p>&lt;strong>User rules&lt;/strong> connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person&amp;rsquo;s profile.&lt;/p>
+&lt;p>For &lt;a href="https://docs.kianda.com/platform/portals/automate-onboarding/">subcontractor onboarding&lt;/a>, use &lt;strong>Update user property&lt;/strong> to store the organisation’s identifiers on the portal account returned by the portal rule.&lt;/p>
 &lt;p>Decide whether the next step needs the user selection itself or a value such as a name or email address.&lt;/p>
 &lt;p>&lt;strong>Example — find a reviewer and display their name&lt;/strong>&lt;/p>
 &lt;p>A buyer knows a reviewer&amp;rsquo;s email address. The purchase request needs a &lt;strong>User picker&lt;/strong> to identify the reviewer and a &lt;strong>Text box&lt;/strong> to print their name. Use &lt;strong>Lookup user by property&lt;/strong> to find the account, then &lt;strong>Get user property&lt;/strong> to copy its display name.&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
-&lt;th>What do you need to do?&lt;/th>
-&lt;th>Choose under &lt;strong>Users&lt;/strong>&lt;/th>
-&lt;th>Where does the result go?&lt;/th>
+&lt;th>Task&lt;/th>
+&lt;th>Rule&lt;/th>
+&lt;th>Result&lt;/th>
 &lt;/tr>
 &lt;/thead>
 &lt;tbody>
@@ -346,17 +347,17 @@
 &lt;tr>
 &lt;td>Show a profile value for someone you already know&lt;/td>
 &lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/get-user-property/">Get user property&lt;/a>&lt;/td>
-&lt;td>A form field, such as &lt;strong>Requested by&lt;/strong>&lt;/td>
+&lt;td>A field on the form&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>Change a phone number on an account&lt;/td>
 &lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/update-user-property/">Update user property&lt;/a>&lt;/td>
-&lt;td>Your own profile, or any user&amp;rsquo;s profile if you are an administrator&lt;/td>
+&lt;td>Your own profile, or any profile for admins&lt;/td>
 &lt;/tr>
 &lt;tr>
-&lt;td>Invite a supplier to a shared process&lt;/td>
+&lt;td>Invite a supplier in an existing partner flow&lt;/td>
 &lt;td>&lt;a href="https://docs.kianda.com/platform/rules/users/invite-partner/">Invite partner&lt;/a>&lt;/td>
-&lt;td>An invitation email or a link stored in a field&lt;/td>
+&lt;td>An email or a link stored in a field&lt;/td>
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>

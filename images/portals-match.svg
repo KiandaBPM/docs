@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="488" height="370" viewBox="0 0 488 370" role="img" aria-labelledby="name detail">
+  <title id="name">Two checks for assigned records</title>
+  <desc id="detail">Compare processSubcontractorCode on the record with the code inherited from the portal account. A match also needs assignment to the current user. Failing either check excludes the record from this example.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 19px; fill: #173655 }
+    .heading { font-size: 23px; font-weight: bold }
+    .num { font-weight: bold; fill: #fff; text-anchor: middle }
+    .label { font-weight: bold; fill: #075956 }
+    .path { stroke: #236364; stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round }
+    .small { font-size: 18px }
+  </style>
+  <rect x="1" y="1" width="486" height="368" rx="16" stroke="#b4c7d7" fill="#f6f9fc"/>
+  <text x="20" y="35" class="heading">Match the portal, then the person</text>
+  <rect x="17" y="54" width="293" height="76" rx="10" stroke="#87a2bd" fill="#e7f0fa"/>
+  <text x="163" y="86" text-anchor="middle" font-weight="bold">Record code</text>
+  <text x="163" y="111" text-anchor="middle">equals portal code?</text>
+  <path class="path" d="M163 130v56m-8-9 8 9 8-9"/>
+  <text x="175" y="164" class="label">Yes</text>
+  <rect x="17" y="190" width="293" height="76" rx="10" stroke="#87a2bd" fill="#e7f0fa"/>
+  <text x="163" y="220" text-anchor="middle" font-weight="bold">Assigned to the</text>
+  <text x="163" y="245" text-anchor="middle">signed-in person?</text>
+  <path class="path" d="M310 92h101v38m-8-9 8 9 8-9 M310 228h101v-38m-8 9 8-9 8 9"/>
+  <text x="331" y="82" font-weight="bold">No</text>
+  <text x="331" y="251" font-weight="bold">No</text>
+  <rect x="342" y="134" width="132" height="52" rx="10" stroke="#935119" fill="#fff0dc"/>
+  <text x="408" y="167" text-anchor="middle" font-weight="bold">Excluded</text>
+  <path class="path" d="M163 266v35m-8-9 8 9 8-9"/>
+  <text x="175" y="290" class="label">Yes</text>
+  <rect x="17" y="305" width="293" height="48" rx="10" stroke="#116b66" fill="#dff5ee"/>
+  <text x="163" y="336" text-anchor="middle" class="label">Passes these two checks</text>
+</svg>

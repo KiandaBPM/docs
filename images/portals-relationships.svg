@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="488" height="395" viewBox="0 0 488 395" role="img" aria-labelledby="name detail">
+  <title id="name">Plan portal access</title>
+  <desc id="detail">Check the signed-in person and organisation, the page they use, the records matched by the process and each allowed action.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 19px; fill: #173655 }
+    .heading { font-size: 23px; font-weight: bold }
+    .num { font-weight: bold; fill: #fff; text-anchor: middle }
+    .label { font-weight: bold; fill: #075956 }
+    .path { stroke: #236364; stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round }
+    .small { font-size: 18px }
+  </style>
+  <rect x="1" y="1" width="486" height="393" rx="16" stroke="#b4c7d7" fill="#f6f9fc"/>
+  <text class="heading" x="22" y="36">Four checks for a portal</text>
+  <g transform="translate(0 54)">
+    <rect x="16" y="0" width="456" height="73" rx="9" stroke="#c6d5e0" fill="#fff"/>
+    <circle cx="45" cy="36" r="18" fill="#076660"/>
+    <text class="num" x="45" y="43">1</text>
+    <text class="label" x="78" y="28">Portal user</text>
+    <text class="small" x="78" y="55">Who is signed in, and for which organisation?</text>
+  </g>
+  <g transform="translate(0 137)">
+    <rect x="16" y="0" width="456" height="73" rx="9" stroke="#c6d5e0" fill="#fff"/>
+    <circle cx="45" cy="36" r="18" fill="#076660"/>
+    <text class="num" x="45" y="43">2</text>
+    <text class="label" x="78" y="28">Page</text>
+    <text class="small" x="78" y="55">Where does the user start work?</text>
+  </g>
+  <g transform="translate(0 220)">
+    <rect x="16" y="0" width="456" height="73" rx="9" stroke="#c6d5e0" fill="#fff"/>
+    <circle cx="45" cy="36" r="18" fill="#076660"/>
+    <text class="num" x="45" y="43">3</text>
+    <text class="label" x="78" y="28">Process</text>
+    <text class="small" x="78" y="55">Which records match for this user?</text>
+  </g>
+  <g transform="translate(0 303)">
+    <rect x="16" y="0" width="456" height="73" rx="9" stroke="#c6d5e0" fill="#fff"/>
+    <circle cx="45" cy="36" r="18" fill="#076660"/>
+    <text class="num" x="45" y="43">4</text>
+    <text class="label" x="78" y="28">Record actions</text>
+    <text class="small" x="78" y="55">Can the user create, update or delete?</text>
+  </g>
+</svg>

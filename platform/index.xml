@@ -240,7 +240,62 @@
 &lt;/ol>
 &lt;p>You can apply the create item rule to a button, for example, the submit button. This will result in a user being created in your AD whenever the submit button will be clicked.&lt;/p>
 &lt;h3 id="whats-next-idea-iconimages18png">What’s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Your &lt;strong>Active Directory connector&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Quick action menu</title><link>https://docs.kianda.com/platform/general/quickaction/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/quickaction/</guid><description>
+&lt;p>Your &lt;strong>Active Directory connector&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a portal</title><link>https://docs.kianda.com/platform/portals/b2b-portals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/b2b-portals/</guid><description>
+&lt;p>Use &lt;strong>Portals&lt;/strong> to create and manage a separate place for a partner organisation to work with your Kianda application. A new portal has a title and an address. Its management screen brings together the people, pages, processes and properties for that organisation.&lt;/p>
+&lt;p>The current entry is &lt;strong>Administration &amp;gt; Portals&lt;/strong>. If an older procedure starts at &lt;strong>Invite partners&lt;/strong>, use the portal list below for the current setup.&lt;/p>
+&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>Ask a workspace administrator to confirm that you have portal management access. In &lt;a href="https://docs.kianda.com/platform/users-groups/">Users and Groups&lt;/a>, the relevant role labels are &lt;strong>Manage portals&lt;/strong> for a user and &lt;strong>Manage partners&lt;/strong> for a group.&lt;/p>
+&lt;ol>
+&lt;li>Open the &lt;strong>Administration&lt;/strong> cog and select &lt;strong>Portals&lt;/strong>.&lt;/li>
+&lt;li>Check &lt;strong>Total licenses&lt;/strong>, &lt;strong>Portals in use&lt;/strong> and &lt;strong>Remaining licenses&lt;/strong>. These counters refer to portals. User capacity within a portal is a separate check.&lt;/li>
+&lt;li>Use &lt;strong>Search portals&lt;/strong> to look for an existing organisation. Select its title to manage it. Use &lt;strong>New portal&lt;/strong> only when you need another portal.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-start.jpg" alt="New portal and Portal attributes on the Portals screen.">&lt;/p>
+&lt;p>&lt;em>New portal starts setup for one organisation. Portal attributes manages the properties available across portals.&lt;/em>&lt;/p>
+&lt;h2 id="choose-a-starting-point">Choose a starting point&lt;/h2>
+&lt;p>The &lt;strong>Create portal&lt;/strong> dialog asks for &lt;strong>Portal title&lt;/strong>, &lt;strong>Portal URL&lt;/strong> and an optional &lt;strong>Description&lt;/strong>. Entering a title suggests a URL path. Check the full address shown under the field before continuing. Choose a stable, recognisable path.&lt;/p>
+&lt;p>Leave &lt;strong>Clone from another portal&lt;/strong> clear to start empty. To use an existing portal as a starting point, select the checkbox and choose &lt;strong>Source portal&lt;/strong>. Review the resulting properties, pages, process filters and users before giving anyone access. Check every organisation-specific value.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-clone.jpg" alt="Clone from another portal selected, revealing Source portal.">&lt;/p>
+&lt;p>&lt;em>Choose a source only if you intend to reuse a portal setup.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--create-an-empty-portal">Worked example — create an empty portal&lt;/h2>
+&lt;p>Use a test workspace with an available portal licence and approval to create a portal. If you only want to explore the form, stop before step 4.&lt;/p>
+&lt;ol>
+&lt;li>
+&lt;p>Select &lt;strong>New portal&lt;/strong>. Enter &lt;strong>Alder Engineering&lt;/strong> in &lt;strong>Portal title&lt;/strong>.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Check the suggested &lt;strong>Portal URL&lt;/strong> path, &lt;code>alder-engineering&lt;/code>. If a portal already uses that path, check whether you should manage the existing portal.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Enter &lt;strong>Worker profiles and training certificates&lt;/strong> in &lt;strong>Description&lt;/strong>. Leave cloning off.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-clean-title.jpg" alt="Alder Engineering entered as the title with alder-engineering suggested as the URL path.">&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>Select Next only when ready to create the portal.&lt;/strong> This creates the portal and uses a portal licence. The next screen is &lt;strong>Manage portal&lt;/strong>. Closing that screen leaves the portal in place.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Check the &lt;strong>Users&lt;/strong>, &lt;strong>Pages&lt;/strong> and &lt;strong>Processes&lt;/strong> tabs. An empty portal starts without users, imported pages or imported processes. Check the title, path and description under &lt;strong>Properties&lt;/strong>.&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Close the management screen and find the new title in the list. If the licence counters appear unchanged, reopen &lt;strong>Portals&lt;/strong> and check them again before retrying. Use &lt;strong>Copy URL&lt;/strong> on the correct row when you need its address.&lt;/p>
+&lt;p>&lt;a id="shared-processes">&lt;/a>
+&lt;a id="to-share-a-process">&lt;/a>
+&lt;a id="to-view-details-of-an-existing-shared--process">&lt;/a>&lt;/p>
+&lt;h2 id="give-the-portal-a-starting-page-and-a-task">Give the portal a starting page and a task&lt;/h2>
+&lt;p>Open the portal by title. Under &lt;strong>Pages&lt;/strong>, use &lt;a href="https://docs.kianda.com/platform/portals/sharing-pages/">Import page&lt;/a> and designate a home page. Under &lt;strong>Processes&lt;/strong>, &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">choose a process&lt;/a>, configure record matching and review the allowed actions. Reopen each tab to check what the portal contains.&lt;/p>
+&lt;p>Use &lt;strong>Preview&lt;/strong> on the portal row to check navigation. Use a separate session signed in with a test subaccount to check which records a person can read or change. Verify &lt;a href="https://docs.kianda.com/platform/portals/data-access/">record access&lt;/a> before making access available.&lt;/p>
+&lt;p>&lt;a id="partners">&lt;/a>
+&lt;a id="to-invite-partners">&lt;/a>
+&lt;a id="to-view-details-of-existing-partners">&lt;/a>&lt;/p>
+&lt;h2 id="check-the-organisation-and-its-users">Check the organisation and its users&lt;/h2>
+&lt;p>Select the portal title and open &lt;strong>Users&lt;/strong>. Check the list before choosing &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Add user&lt;/a>. Each subcontractor has one portal account. A new contact at the same organisation needs a personal subaccount under it. Check the existing users and the remaining places in the live portal before adding someone.&lt;/p>
+&lt;p>&lt;a id="partner-properties">&lt;/a>&lt;/p>
+&lt;h2 id="maintain-portal-details">Maintain portal details&lt;/h2>
+&lt;p>Open &lt;strong>Properties&lt;/strong> to check the selected organisation&amp;rsquo;s title, URL, description and &lt;a href="https://docs.kianda.com/platform/portals/portal-attributes/">attribute values&lt;/a>. Review references to the title, path and attributes in process filters before changing them. Choose &lt;strong>Save Changes&lt;/strong>, reopen &lt;strong>Properties&lt;/strong> and verify the saved values.&lt;/p>
+&lt;h2 id="reuse-a-standard-setup">Reuse a standard setup&lt;/h2>
+&lt;p>If several subcontractors need the same starting page and processes, prepare a source portal with those settings. Make its conditions refer to each destination&amp;rsquo;s own subcontractor code. Check each copy before granting access. See &lt;a href="https://docs.kianda.com/platform/portals/automate-onboarding/">Automate subcontractor onboarding&lt;/a> to create a portal after approval.&lt;/p>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>Return to the &lt;a href="https://docs.kianda.com/platform/portals/">Portals overview&lt;/a> or &lt;a href="https://docs.kianda.com/platform/portals/data-access/">check the portal&amp;rsquo;s data access&lt;/a>.&lt;/p></description></item><item><title>Platform: Quick action menu</title><link>https://docs.kianda.com/platform/general/quickaction/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/quickaction/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>The &lt;strong>Quick action menu&lt;/strong> is the toolbar at the top right of your workspace. On &lt;strong>Home&lt;/strong> or a dashboard, the controls you see depend on your permissions and the page. The three dots on a running form open &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/">form quick actions&lt;/a> for that record.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/workspace-page-controls.jpg" alt="The plus creates a page, the pencil edits the current page and the circular arrows refresh the online session.">&lt;/p>
@@ -310,107 +365,7 @@
 &lt;/ul>
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/">Plan a dashboard&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Build a process&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/support/">Investigate a problem&lt;/a>&lt;/p></description></item><item><title>Platform: Shared processes</title><link>https://docs.kianda.com/platform/portals/shared-process/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/shared-process/</guid><description>
-&lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>A &lt;strong>Shared Process&lt;/strong> is a &lt;strong>process&lt;/strong> which you create within your own subscription with the intention to share with your B2B Portal. This &lt;strong>process&lt;/strong>, as with all &lt;strong>processes&lt;/strong>, can be used to review data, create new instances, update or delete instances.&lt;/p>
-&lt;p>Within a shared process, you can also create a &lt;strong>Shared Dashboard&lt;/strong> which is a dashboard created within your own subscription with the intention to share with your B2B Portal. This &lt;strong>dashboard&lt;/strong>, as with all dashboards, can be used to review data, access &lt;strong>Shared Processes&lt;/strong> by creating new instances, updating or deleting instances.&lt;/p>
-&lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Using the &lt;strong>Shared Process&lt;/strong> feature will allow users within the &lt;strong>B2B Portal&lt;/strong> to have access to a process you have created. By sharing this &lt;strong>process&lt;/strong> you will give your &lt;strong>partner&lt;/strong> the opportunity to work on the process by updating, creating and deleting instances.&lt;/p>
-&lt;p>It terms of dashboards, it is necessary to share your &lt;strong>dashboard&lt;/strong> with your &lt;strong>B2B&lt;/strong> &lt;strong>Portal&lt;/strong> when sharing &lt;strong>processes&lt;/strong> and &lt;strong>dashboard&lt;/strong> &lt;strong>widgets&lt;/strong> with your Client. Before you can share a &lt;strong>dashboard&lt;/strong> you must first create one. This &lt;strong>dashboard&lt;/strong> can be one that you have already created, however, we recommend creating a unique dashboard that will be used specifically for sharing with B2B Portals. Go to &lt;a href="https://docs.kianda.com/platform/pages/">Dashboards&lt;/a> to learn more about how to create dashboards.&lt;/p>
-&lt;p>The following sections will step through how to share a process (steps 1-3) and share a dashboard (step 4) and how to conclude and update partners (steps 5-6).&lt;/p>
-&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>Log into your subscription and navigate to the &lt;strong>Invite Partner&lt;/strong> section located within &lt;strong>Administration.&lt;/strong> Your role needs to be &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage partner&lt;/strong> to view &lt;strong>Invite Partner&lt;/strong>. Using one of these roles:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Navigate to &lt;strong>Invite Partner&lt;/strong> within the &lt;strong>Administration&lt;/strong> section.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-function.jpg" alt="Invite partner function">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Shared processes&lt;/strong> section, click on the &lt;strong>Share a process&lt;/strong> button &lt;img src="https://docs.kianda.com/images/share-a-process.jpg" alt="Share a process button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Create a Shared Process&lt;/strong> dialog box opens.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-shared-process.jpg" alt="Edit Shared Process dialog box">&lt;/p>
-&lt;p>Populate the fields as desired:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - provide a title for the shared process&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Instructions for partner&lt;/strong> - provide instructions for the selected partner&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>plus symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/add-process.jpg" alt="Add shared process"> to add a selected process design to share. Then click on the dropdown list to search for a process to share.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>tick symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/edit-selected-process.jpg" alt="Edit selected shared process"> to add the selected shared process. To change the selected shared process properties by clicking on the &lt;strong>Cog/Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Edit selected shared process properties"> or delete the selected shared process by clicking on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/change-selected-prop.jpg" alt="Edit selected shared process properties">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>If you click on the &lt;strong>Cog/Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Edit selected shared process properties"> a &lt;strong>Process properties&lt;/strong> dialog box appears, as shown above, for example Training Request properties. You can check radio buttons for:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Allow partner to create a new process instance&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong>, then you are allowing invited partner(s) to create new process instances from the chosen shared process design.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>A field &lt;strong>Partner user group allowed to create new instances&lt;/strong> appears, where you can define the group(s) in the partner organisation, that can create these new process instances. This is the first level of security for processes and dashboards. If you leave the field blank, then anyone in the partner organisation can create process instances.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Allow partner delete a process instance&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong>, then you are allowing invited partner(s) to delete new process instances from the chosen shared process design.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Partner process form visibility mode - choose from &lt;strong>Assigned&lt;/strong> or &lt;strong>All forms&lt;/strong>. If you choose &lt;strong>Assigned&lt;/strong>, then the invited partner(s) can view only assigned form versus all forms, if &lt;strong>All forms&lt;/strong> is chosen.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> then a pop-up appears to &lt;strong>Confirm removal&lt;/strong>, choose from &lt;strong>OK&lt;/strong> or &lt;strong>Cancel&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/confirm-removal.jpg" alt="Confirm removal of selected shared process">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Click on the &lt;strong>Tick symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/edit-selected-process.jpg" alt="Edit selected shared process"> to add further selected processes to share.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add partner group&lt;/strong> button to add one or more partner groups. Click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> to delete partner groups.&lt;/p>
-&lt;p>Information on dashboard parameters under &lt;strong>Add partner group&lt;/strong> is found under the heading below.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="shared-dashboards">Shared dashboards&lt;/h3>
-&lt;p>There are a set of dashboard parameters under the field &lt;strong>Add partner group&lt;/strong>. These are:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Under &lt;strong>Dashboard template&lt;/strong> click on the dropdown list to select an existing dashboards to share with the selected processes. If you choose to share a dashboard then you can select parameters:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Dashboard name in partner&lt;/strong> - choose from &lt;strong>Use your company name &amp;lsquo;Name of your organisation&amp;rsquo;&lt;/strong> or &lt;strong>Same as selected dashboard&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Make welcome page&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong> then the selected dashboard becomes the welcome page for the partner if no other welcome page is configured.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Dashboard security&lt;/strong> - choose from created partner groups within this field to ensure that &lt;strong>only users&lt;/strong> in these partner groups can access the dashboard. This is the method to set security on the dashboard specifically.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Once you have completed configuring or modifying the &lt;strong>Shared Process&lt;/strong> you will need to send the shared process to your partner. To do this press the &lt;strong>Send Update&lt;/strong> button which appears in the main view of the &lt;strong>Shared processes&lt;/strong> section.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/send-update-partner.jpg" alt="Send Update">&lt;/p>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Once you have successfully creating a shared process and dashboard, these will be available in the B2B Portal for partners, for example when your partner users log into the B2B Portal they will be able to see the newly shared dashboard. From here they will be able to see the widgets within the dashboard and interact with the Processes. Go to the &lt;a href="https://docs.kianda.com/platform/b2b-portals/data-access/">Secure Data Access&lt;/a> to read more about security in shared processes and data sources.&lt;/p></description></item><item><title>Platform: Text Analysis</title><link>https://docs.kianda.com/platform/rules/kianda-ai/text-analysis/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/kianda-ai/text-analysis/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/">Plan a dashboard&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Build a process&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/support/">Investigate a problem&lt;/a>&lt;/p></description></item><item><title>Platform: Text Analysis</title><link>https://docs.kianda.com/platform/rules/kianda-ai/text-analysis/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/rules/kianda-ai/text-analysis/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>The &lt;strong>Text analysis&lt;/strong> rule allows you to analyse small or large amounts of text. There are &lt;strong>two functions&lt;/strong> for analysis with the &lt;strong>Text analysis&lt;/strong> rule:&lt;/p>
 &lt;ul>
@@ -731,247 +686,102 @@
 &lt;p>&lt;strong>GitHub issues are public.&lt;/strong> Use them only for the documentation. Leave out personal details, workspace addresses, credentials, record links, business data and log entries.&lt;/p>
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/general/support/#to-create-a-new-ticket">Prepare a support request&lt;/a> · &lt;a href="https://docs.kianda.com/platform/">Explore the platform&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Open Designer&lt;/a>&lt;/p></description></item><item><title>Platform: Partner profile</title><link>https://docs.kianda.com/platform/portals/partner-profile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/partner-profile/</guid><description>
-&lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Within the &lt;strong>B2B Portal&lt;/strong> your client’s administrator will be able to create as many &lt;strong>Partner Profiles&lt;/strong> (&lt;strong>users&lt;/strong>) as they wish. By creating these &lt;strong>users&lt;/strong>, they will have the ability to access the &lt;strong>B2B Portal&lt;/strong> and interact with the &lt;strong>Dashboards&lt;/strong> and &lt;strong>Processes&lt;/strong> shared with them. For more information on how &lt;strong>B2B Portal&lt;/strong> users access shared data go to &lt;a href="https://docs.kianda.com/platform/b2b-portals/data-access/">Data access&lt;/a>, &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/">Shared processes&lt;/a> for information on processes, as well as &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/#shared-dashboards">Shared dashboards&lt;/a> for information on dashboards.&lt;/p>
-&lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>Your client will need to add &lt;strong>Partner Profiles&lt;/strong> in order for their employees to have access to the &lt;strong>B2B Portal&lt;/strong>. At this point your subscription will need to have been created and Administrators created. If this has not happened yet, please get in touch with your Account Manager or &lt;a href="mailto:support@kianda.com">Kianda Support&lt;/a> to begin the process.&lt;/p>
-&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>In order to begin a user with an &lt;strong>Administrator&lt;/strong> role or &lt;strong>Manage partner&lt;/strong> role will need to log into your subscription. Using one of these roles:&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/general/support/#to-create-a-new-ticket">Prepare a support request&lt;/a> · &lt;a href="https://docs.kianda.com/platform/">Explore the platform&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Open Designer&lt;/a>&lt;/p></description></item><item><title>Platform: Portal properties and attributes</title><link>https://docs.kianda.com/platform/portals/portal-attributes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/portal-attributes/</guid><description>
+&lt;p>A &lt;strong>portal property&lt;/strong> describes one portal. The title helps administrators recognise it, the URL path identifies its address and the description explains its purpose. A &lt;strong>custom attribute&lt;/strong> adds a named property that can hold a different value for each portal.&lt;/p>
+&lt;p>Use &lt;strong>Portal attributes&lt;/strong> on the portal list to define the property once. Use &lt;strong>Properties&lt;/strong> inside an individual portal to set its value. This distinction matters when two organisations use the same process.&lt;/p>
+&lt;h2 id="when-to-add-an-attribute">When to add an attribute&lt;/h2>
+&lt;p>Use a custom attribute for information that varies by portal, such as a service region. A title names the portal and a path forms its address. If two subcontractors work in the same province, matching the province could return both companies&amp;rsquo; records.&lt;/p>
+&lt;p>For private data, use a unique identifier from &lt;a href="https://docs.kianda.com/platform/portals/automate-onboarding/">subcontractor onboarding&lt;/a>. In that design, &lt;strong>Update user property&lt;/strong> writes the subcontractor code to the &lt;strong>portal account&lt;/strong>. All its subaccounts inherit the identifier. Defining a field in &lt;strong>Portal attributes&lt;/strong> alone leaves the value empty. Confirm that the value available to your process filter matches the saved account identifier.&lt;/p>
+&lt;h2 id="define-the-property">Define the property&lt;/h2>
+&lt;p>You need portal management access. Before changing a shared definition, check which portals and filters use it.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Navigate to &lt;strong>Invite Partner&lt;/strong> within the &lt;strong>Administration&lt;/strong> section.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Within this page click on the &lt;strong>Invite Partner&lt;/strong> Button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Invite partner&lt;/strong> dialog box populate the fields with the details of the person you want to share your &lt;strong>Processes&lt;/strong> and &lt;strong>Dashboards&lt;/strong> with.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-dialog.jpg" alt="Invite partner dialog box">&lt;/p>
-&lt;p>The fields in this box are:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Partner organisation&lt;/strong> - provide the name of the partner organisation&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact first name&lt;/strong> - provide the first name of a contact in the partner organisation&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact last name&lt;/strong> - provide the surname of a contact in the partner organisation&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact email&lt;/strong> - provide the email of a contact&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Shared process selection&lt;/strong> - in the dropdown list choose a shared process created using the steps listed in &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/#how-to-get-started">How to get started with shared processes&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>More fields&lt;/strong> to see more fields these include: &lt;strong>Partner country&lt;/strong>, &lt;strong>Partner city&lt;/strong>, and &lt;strong>Partner logo&lt;/strong> which you can add by clicking on &lt;strong>Browse&lt;/strong> and browsing your PC or network.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage. Clicking on &lt;strong>OK&lt;/strong> will save the partner and will result in an invitation being sent to their email address, similar to the one below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-email.jpg" alt="Invite partner email example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>As a partner click on the &lt;strong>Accept&lt;/strong> button. Then you are linked to a greeting page asking you to sign up to Kianda if you don&amp;rsquo;t have a login. Click on the &lt;strong>Sign up&lt;/strong> button if you don’t have a subscription.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-greenitr.jpg" alt="Accept invite example">&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration &amp;gt; Portals&lt;/strong> and choose &lt;strong>Portal attributes&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Portal custom attributes&lt;/strong>, check the &lt;strong>Property&lt;/strong> column for an existing definition. Reuse it if it represents the same information.&lt;/li>
+&lt;li>If a new definition is needed, select &lt;strong>Add attribute&lt;/strong>. Enter a &lt;strong>Property name&lt;/strong> in &lt;strong>Create property&lt;/strong> and select &lt;strong>OK&lt;/strong>. Close the list when finished.&lt;/li>
 &lt;/ol>
-&lt;h3 id="accepting-a-partner-invite-without-a-subscription">Accepting a partner invite without a subscription&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-attribute.jpg" alt="Province listed as a property above the Add attribute button.">&lt;/p>
+&lt;p>&lt;em>The name in this list defines what administrators can record.&lt;/em>&lt;/p>
+&lt;h2 id="set-a-value-for-one-portal">Set a value for one portal&lt;/h2>
 &lt;ol>
-&lt;li>If you do have a subscription please continue to the section detailing what to do after when &lt;strong>login&lt;/strong> is clicked &lt;a href="#accepting-a-partner-invite-with-a-subscription">Accepting a partner invite with a subscription&lt;/a>, otherwise create a subscription, by entering your &lt;strong>Firstname&lt;/strong>, &lt;strong>Lastname&lt;/strong>, your &lt;strong>email&lt;/strong>, a &lt;strong>password&lt;/strong> and a &lt;strong>phone number&lt;/strong>. Click &lt;strong>Next&lt;/strong> when you are ready to continue.&lt;/li>
+&lt;li>Select the portal title and open &lt;strong>Properties&lt;/strong>. Check &lt;strong>Portal title&lt;/strong> and &lt;strong>Portal URL&lt;/strong> to confirm the organisation.&lt;/li>
+&lt;li>Expand &lt;strong>Portal attributes&lt;/strong> and enter the value in the named field.&lt;/li>
+&lt;li>Select &lt;strong>Save Changes&lt;/strong>. Reopen the same portal and check the value before using it in a condition.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sign-in-partner.jpg" alt="Signin to Kianda as an invited partner example">&lt;/p>
-&lt;ol start="2">
-&lt;li>
-&lt;p>In the next page configure the name of the subscription for the &lt;strong>B2B Portal.&lt;/strong> Enter your &lt;strong>Company name&lt;/strong>, an &lt;strong>Identity&lt;/strong> that will form the beginning of your URL, the &lt;strong>Company Size&lt;/strong>, &lt;strong>Industry&lt;/strong>, &lt;strong>Address&lt;/strong>, &lt;strong>Country&lt;/strong> and &lt;strong>City&lt;/strong>. Click &lt;strong>Start Trial&lt;/strong> when ready to proceed. This will create and automatically log you into your subscription.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Return back to the email you received. Click on the &lt;strong>Accept Invite&lt;/strong> button again. Now that your subscription is created and you are logged in the &lt;strong>invite&lt;/strong> will be changed and will instead ask you to &lt;strong>Accept Invite&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/accept-invite-2.jpg" alt="Accept invite as a partner example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Accept Invite&lt;/strong> button. You will be redirected to the Home page of the Subscription. You will now see the contents of the &lt;strong>Shared Process&lt;/strong>.&lt;/p>
-&lt;p>​ &lt;img src="https://docs.kianda.com/images/see-shared-dashboard.jpg" alt="Shared process example">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="accepting-a-partner-invite-with-a-subscription">Accepting a partner invite with a subscription&lt;/h3>
-&lt;p>If you &lt;strong>already have a subscription&lt;/strong> you can choose to &lt;strong>Login&lt;/strong> instead of Signing up. By logging in you can log into your subscription and you will be given the option to accept the invite. Please note that you will need to be an &lt;strong>administrator&lt;/strong> in your portal in order to accept the invite.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-attribute-value.jpg" alt="A blank Province field under Portal attributes in the Properties tab.">&lt;/p>
+&lt;p>&lt;em>The field can exist while its value is still empty.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--record-a-service-area">Worked example — record a service area&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>Click on the &lt;strong>Accept Invite&lt;/strong> button.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-greenitr.jpg" alt="Accept invite example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You will be redirected to the Home page of the Subscription. You will now see the contents of the &lt;strong>Shared Process&lt;/strong>.&lt;/p>
-&lt;/li>
+&lt;li>Define &lt;strong>Province&lt;/strong> once, or reuse the existing property.&lt;/li>
+&lt;li>Open &lt;strong>Alder Engineering&lt;/strong> and set &lt;strong>Province&lt;/strong> to &lt;strong>Leinster&lt;/strong>.&lt;/li>
+&lt;li>Open a second test portal and check its own value separately.&lt;/li>
 &lt;/ol>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Within your subscription you will be able to see if an invited partner has accepted their &lt;strong>invitation&lt;/strong> based on the &lt;strong>status&lt;/strong>. &lt;strong>Pending&lt;/strong> means they have not accepted the &lt;strong>invite&lt;/strong>, &lt;strong>active&lt;/strong> means they have accepted the &lt;strong>invite&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/pending-invites.jpg" alt="Invite partner status">&lt;/p>
-&lt;p>Once an invite is accepted, your client’s/invited partner&amp;rsquo;s employees can now access the B2B Portal and interact with the Dashboards and Processes that have been shared with them. For more information on how &lt;strong>B2B Portal&lt;/strong> users access shared data go to &lt;a href="https://docs.kianda.com/platform/b2b-portals/data-access/">Data access&lt;/a>, as well as &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/#shared-dashboards">Shared dashboards&lt;/a> for information on dashboards, and &lt;a href="https://docs.kianda.com/platform/b2b-portals/shared-process/">Shared processes&lt;/a> for information on processes.&lt;/p></description></item><item><title>Platform: Secure Data Access</title><link>https://docs.kianda.com/platform/portals/data-access/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/data-access/</guid><description>
-&lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>Access to the B2B Portal is controlled through standard user and group creation, dashboard security and through how the Shared Processes and Dashboards are defined.&lt;/p>
-&lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>B2B Portals are a means of connecting your clients to your Kianda subscription through their own subscription. This provides a means of allowing your clients to interface with processes you have already created, be it through updating existing processes, deleting processes or creating processes. Access to the B2B Portal can be controlled by your own administrator and each B2B portal can have multiple users for your clients.&lt;/p>
-&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To share data with B2B portal users, there are a number of steps involved starting with:&lt;/p>
-&lt;p>a) &lt;a href="#create-users-and-groups-for-the-B2B-portal">Creating users and groups&lt;/a>&lt;/p>
-&lt;p>b) &lt;a href="#create-dashboards-to-share">Create dashboards to share&lt;/a>&lt;/p>
-&lt;p>c) &lt;a href="#create-shared-processes-and-attach-dashboards-to-share">Create shared processes and attach dashboards to share&lt;/a>&lt;/p>
-&lt;p>These steps are covered within the headings below. In addition you can manage &lt;a href="#data-access-at-a-datasource-level">data access at a datasource level&lt;/a>, click on the link to see more details.&lt;/p>
-&lt;h3 id="create-users-and-groups-for-the-b2b-portal">Create users and groups for the B2B portal&lt;/h3>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The same field is available on both portals. Each organisation&amp;rsquo;s value should reflect its own service area. If the second organisation also operates in Leinster, a province match alone would be too broad for private worker records.&lt;/p>
+&lt;h2 id="use-attributes-in-a-process-filter">Use attributes in a process filter&lt;/h2>
+&lt;p>In &lt;strong>Processes&lt;/strong>, open the process configuration and choose &lt;strong>Process filter conditions&lt;/strong>. Compare the relevant record field with the corresponding portal value. For example, a regional directory can compare a record&amp;rsquo;s &lt;strong>Service area&lt;/strong> with &lt;strong>Province&lt;/strong> when regional sharing is intended.&lt;/p>
+&lt;p>If the field is missing, check the shared definition. If it is blank, check the selected portal&amp;rsquo;s saved value. If a change could broaden access, review the affected filters and run the &lt;a href="https://docs.kianda.com/platform/portals/data-access/">two-organisation checks&lt;/a> before using live records.&lt;/p>
+&lt;h2 id="related-guides">Related guides&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">Build a first portal&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Shared processes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Portal users&lt;/a>&lt;/p></description></item><item><title>Platform: Share a page</title><link>https://docs.kianda.com/platform/portals/sharing-pages/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/sharing-pages/</guid><description>
+&lt;p>A &lt;strong>portal page&lt;/strong> gives external users a starting point for their work. It can contain instructions, lists and links to processes. You can share an existing Kianda page, including a custom page. Design the page for the people who will use it and review each link and data source.&lt;/p>
+&lt;p>A page controls navigation and presentation. Configure the &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">processes&lt;/a> behind it separately. A list can be visible on a page while the current user has no matching records.&lt;/p>
+&lt;h2 id="before-you-import">Before you import&lt;/h2>
+&lt;p>You need portal management access, an existing &lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">portal&lt;/a> and a suitable &lt;a href="https://docs.kianda.com/platform/pages/">page&lt;/a>. Check that its headings, widgets, files and links are appropriate for the external audience. Keep internal-only information off the page. Check &lt;strong>Pages remaining&lt;/strong> in the portal&amp;rsquo;s &lt;strong>Pages&lt;/strong> tab.&lt;/p>
+&lt;h2 id="import-a-page">Import a page&lt;/h2>
 &lt;ol>
-&lt;li>
-&lt;p>To begin create &lt;strong>Users&lt;/strong> and &lt;strong>Groups&lt;/strong> for the B2B portal. If you are an &lt;strong>administrator,&lt;/strong> navigate to the &lt;strong>Administration&lt;/strong> section in the left-hand side menu and click on &lt;strong>Users&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Within this page you will be able to view all existing &lt;strong>Users&lt;/strong> and &lt;strong>Groups&lt;/strong> in the portal. In the left-hand side, under &lt;strong>Users&lt;/strong> you can see user names, emails, role and if they are active or not. All existing &lt;strong>Groups&lt;/strong> can be seen in the right-hand side of the screen. Here you can see group names and the number of members.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/user-main-view.jpg" alt="Users main view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>For full details on how to create, edit and delete users and groups go to &lt;a href="https://docs.kianda.com/platform/administration/users/">Users&lt;/a>.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration &amp;gt; Portals&lt;/strong> and select the organisation by title.&lt;/li>
+&lt;li>Open &lt;strong>Pages&lt;/strong> and select &lt;strong>Import page&lt;/strong>. In &lt;strong>Import portal page&lt;/strong>, use &lt;strong>Select a page&lt;/strong> to choose an existing page.&lt;/li>
+&lt;li>Review the settings below. Select &lt;strong>Import page&lt;/strong> in the dialog when the choices are correct.&lt;/li>
+&lt;li>Check the page list for the expected title, folder and ID. Look for the &lt;strong>Home page&lt;/strong> marker on the intended starting page.&lt;/li>
 &lt;/ol>
-&lt;h3 id="create-dashboards-to-share">Create dashboards to share&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Page title&lt;/strong>&lt;/td>
+&lt;td>Use words the portal user will recognise. A title such as &lt;strong>Worker records&lt;/strong> tells the user what to expect.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Page ID&lt;/strong>&lt;/td>
+&lt;td>Check the read-only identifier to distinguish pages with similar titles.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Page icon&lt;/strong>&lt;/td>
+&lt;td>Choose a recognisable icon and keep the title meaningful without it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Make home page&lt;/strong>&lt;/td>
+&lt;td>Choose &lt;strong>Yes&lt;/strong> for the intended landing page. Use &lt;strong>No&lt;/strong> for an additional page. Check this choice during import.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Folder&lt;/strong>&lt;/td>
+&lt;td>For an additional page, choose a short folder name to group related work. The folder field can disappear when you choose a home page.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-home.jpg" alt="Make home page set to No in the import dialog.">&lt;/p>
+&lt;p>&lt;em>Import example. The additional page is not selected as the home page.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--give-a-contractor-a-starting-page">Worked example — give a contractor a starting page&lt;/h2>
 &lt;ol>
-&lt;li>Within your own portal you may then wish to create &lt;strong>Dashboards&lt;/strong> to share. Dashboards provide a convenient way to gain insights into how your business processes are performing. They offer easy reporting, permissions management, quick build, condition-based filtering amongst other features. For details on how to get started with dashboards go to &lt;a href="https://docs.kianda.com/platform/pages/">Dashboards&lt;/a>.&lt;/li>
+&lt;li>Choose a test portal and a page prepared for worker records. Check that its links lead to the intended worker and certificate processes.&lt;/li>
+&lt;li>Set &lt;strong>Page title&lt;/strong> to &lt;strong>Worker records&lt;/strong>. Choose &lt;strong>Yes&lt;/strong> for &lt;strong>Make home page&lt;/strong> and complete the import.&lt;/li>
+&lt;li>To review a page already in the list, select its title. &lt;strong>Edit portal page&lt;/strong> shows the title, ID, icon and home-page setting. Choose &lt;strong>Save changes&lt;/strong> only if you intend to change the page settings.&lt;/li>
+&lt;li>Return to the portal list and choose &lt;strong>Preview&lt;/strong> on the correct row. Check the landing page and navigation without starting a record.&lt;/li>
 &lt;/ol>
-&lt;h3 id="create-shared-processes-and-attach-dashboards-to-share">Create shared processes and attach dashboards to share&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>When the dashboard that you want to share within your &lt;strong>B2B portal&lt;/strong> has been created, then you can control access by two means: a) Using the &lt;strong>Shared Processes&lt;/strong> feature within &lt;strong>Invite partner&lt;/strong> within &lt;strong>Administration&lt;/strong> and b) within the B2B portal itself.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To implement a) go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Invite partner&lt;/strong> and within the &lt;strong>Shared processes&lt;/strong> section, click on &lt;strong>Share a process&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Type in a &lt;strong>Title&lt;/strong> and &lt;strong>Instructions for partner&lt;/strong>, click on the &lt;strong>plus symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/add-process.jpg" alt="Add shared process"> to add a selected process design to share.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then click on the dropdown list to search for a process to share.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>tick symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/edit-selected-process.jpg" alt="Edit selected shared process"> to add the selected shared process.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add partner group&lt;/strong> button to add a group from step 3 and click on &lt;strong>Dashboard template&lt;/strong> to add the desired Dashboard (from step 4) to share. Security can be set on this dashboard so that only a defined group can see the dashboard - click on the field under &lt;strong>Dashboard security&lt;/strong> to add in a named &amp;lsquo;partner group&amp;rsquo; to enable access to this group only.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-shared-process.jpg" alt="Edit Shared Process dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add as many shared dashboards and partner groups as needed using the previous instructions. In addition the level of access for each shared process can be controlled through system settings. Click on the on the &lt;strong>tick symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/edit-selected-process.jpg" alt="Edit selected shared process"> to change the shared processes details, and then click on the &lt;strong>Cog/Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Edit selected shared process properties"> and edit the details within the &lt;strong>Process properties&lt;/strong> dialog box, for example as shown for a Training Request process below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/change-selected-prop.jpg" alt="Edit selected shared process properties">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Within the &lt;strong>Process properties&lt;/strong> dialog box you can check radio buttons for:&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-home-saved.jpg" alt="Make home page set to Yes in the settings of a saved page.">&lt;/p>
+&lt;p>&lt;em>Saved example. Check the home-page marker in the Pages list as well.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The intended page opens first. A user with the appropriate record access should be able to follow the links to their work. Sign in with an authorised test subaccount. Check that the &lt;strong>Worker records&lt;/strong> list, certificate count and links all reflect the same subcontractor. A custom page can use several processes. Check &lt;a href="https://docs.kianda.com/platform/portals/data-access/#match-records-to-the-portal">each process filter&lt;/a> individually.&lt;/p>
+&lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>
 &lt;ul>
-&lt;li>&lt;strong>Allow partner to create a new process instance&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong>, then you are allowing invited partner(s) to create new process instances from the chosen shared process design. A field &lt;strong>Partner user group allowed to create new instances&lt;/strong> appears, where you can define the group(s) in the partner organisation, that can create these new process instances. If you leave the field blank, then anyone in the partner organisation can create process instances.&lt;/li>
-&lt;li>&lt;strong>Allow partner delete a process instance&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong>, then you are allowing invited partner(s) to delete new process instances from the chosen shared process design.&lt;/li>
-&lt;li>&lt;strong>Partner user group allowed to create new instances&lt;/strong>- choose from the &lt;strong>Partner user groups&lt;/strong> that you created previously. By selecting a group here this dictates who can enter the process. Thus, defining a sub set of your B2B Portal users which can interact with that specific process.&lt;/li>
-&lt;li>&lt;strong>Partner process form visibility mode&lt;/strong> - choose from &lt;strong>Assigned&lt;/strong> or &lt;strong>All forms&lt;/strong>. If you choose &lt;strong>Assigned&lt;/strong>, then the invited partner(s) can view only assigned form versus all forms, if &lt;strong>All forms&lt;/strong> is chosen.&lt;/li>
+&lt;li>&lt;strong>No starting page or Preview shows “Portal not found”.&lt;/strong> Verify the portal and its URL. Check that a page has been imported and that the correct row carries the home-page marker.&lt;/li>
+&lt;li>&lt;strong>The page opens with an empty list.&lt;/strong> Check the list&amp;rsquo;s source, the imported process, matching conditions and the user&amp;rsquo;s role in the record. Test with one known eligible record.&lt;/li>
+&lt;li>&lt;strong>A custom page shows unexpected information.&lt;/strong> Pause access to the affected workflow through your administrator. Review the page&amp;rsquo;s data requests and the server-side access configuration. Hiding a widget alone cannot secure its data.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h2 id="data-access-at-a-datasource-level">Data access at a datasource level&lt;/h2>
-&lt;p>When a &lt;strong>process&lt;/strong> is shared within the B2B portal, you may choose to include one or more of your datasources. You may not wish to share all records from the datasource within the B2B portal, so you can limit access within the datasource itself. B2B Security can be enabled with the following datasources:&lt;/p>
-&lt;ul>
-&lt;li>Active Directory&lt;/li>
-&lt;li>Docusign&lt;/li>
-&lt;li>Dropbox&lt;/li>
-&lt;li>Email&lt;/li>
-&lt;li>File system&lt;/li>
-&lt;li>FTP&lt;/li>
-&lt;li>Global Payments&lt;/li>
-&lt;li>Google Drive&lt;/li>
-&lt;li>MySQL&lt;/li>
-&lt;li>Office 365&lt;/li>
-&lt;li>Oracle&lt;/li>
-&lt;li>PowerShell&lt;/li>
-&lt;li>REST Service&lt;/li>
-&lt;li>Salesforce&lt;/li>
-&lt;li>SAP&lt;/li>
-&lt;li>SharePoint&lt;/li>
-&lt;li>SQL Server&lt;/li>
-&lt;li>SOAP Service&lt;/li>
-&lt;/ul>
-&lt;ol>
-&lt;li>
-&lt;p>Go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>From the Datasource management main view, click on a data source that has already been created with a status of &lt;strong>ready&lt;/strong>, by clicking on the &lt;strong>name&lt;/strong> of the data source, or create a new Data source by clicking on &lt;strong>Add new&lt;/strong>, see &lt;a href="https://docs.kianda.com/platform/administration/datasources/">Data sources&lt;/a> for more details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/datasource-management.jpg" alt="Datasource management view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Data source details&lt;/strong> screen, click on the &lt;strong>Security&lt;/strong> button &lt;img src="https://docs.kianda.com/images/security-button.jpg" alt="Security button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Security settings&lt;/strong> dialog box, complete the fields as shown on screen, starting with &lt;strong>Connection administrators&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/security-settings.jpg" alt="Security settings dialog box">&lt;/p>
-&lt;p>&lt;strong>Connection administrators&lt;/strong> - only users or groups listed here are allowed to modify the connection settings. Click on the dropdown list to choose &lt;strong>Users&lt;/strong> and/or &lt;strong>Groups&lt;/strong>. If you leave the field blank, all &lt;strong>Administrators&lt;/strong> and those users with the &lt;strong>Manage datasources&lt;/strong> role can edit the connection.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Complete the field for &lt;strong>Connection users&lt;/strong>. Only users or groups listed here are allowed to query data using this connection. Click on the dropdown list to choose &lt;strong>Users&lt;/strong> and/or &lt;strong>Groups&lt;/strong>. If you leave the field blank, any user can query data within the datasource.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Check/Uncheck &lt;strong>Enable B2B&lt;/strong>. If you check the checkbox, this allows B2B external users to query the connection. The &lt;strong>Enable partner default query parameters&lt;/strong> checkbox appears.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Check/Uncheck &lt;strong>Enable partner default query parameters&lt;/strong>. If you check the checkbox, you can define default query parameters that are applied to any partner originated query. Parameters defined here take precedence over any design time queries. Click on &lt;strong>Add mapping&lt;/strong> to choose a query type and table/operation as follows:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Query type&lt;/strong> - choose from &lt;strong>Create, Read, Update, Delete&lt;/strong> (CRUD). These CRUD operations allow you to create, read, update and delete records within your datasource.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Table/Operation&lt;/strong> - click on &lt;strong>Select a table&lt;/strong> to select a resource within the data connector. Click on &lt;strong>OK&lt;/strong> when you are finished editing, or &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Query parameters&lt;/strong> - when a datasource resource is chosen, for example a SharePoint list called &amp;lsquo;Countries&amp;rsquo; below, then you will have an option to set conditions for filtering data.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/query-parameters-security.jpg" alt="Query parameters">&lt;/p>
-&lt;p>Click on &lt;strong>Filter conditions&lt;/strong> to open an &lt;strong>Edit conditions&lt;/strong> dialog box and from there click on &lt;strong>Add a conditions group&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>If you choose to set conditions using the steps above, then in the &lt;strong>Edit conditions&lt;/strong> dialog box, you can set conditions based on data source parameters, operators and form fields.&lt;/p>
-&lt;ul>
-&lt;li>The parameter on the left comes from the &lt;strong>data source&lt;/strong>, for example for SharePoint, there are 18 possible values listed in &lt;a href="https://docs.kianda.com/platform/connectors/sharepoint/#sharepoint-parameters">SharePoint parameters&lt;/a>. See &lt;a href="https://docs.kianda.com/platform/connectors/">Data sources&lt;/a> for information about other data connectors.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-conditions.jpg" alt="Edit conditions dialog box in Security settings">&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Within this dialog box you can also use different operators, for example &lt;strong>Equals&lt;/strong> as shown above. See &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a> for more details on using conditions in Kianda.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The right-most field relates to the B2B Portal and B2B User. There are standard options listed below:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Main Contact Name –&lt;/strong> the first name and last name of the Partner&lt;/li>
-&lt;li>&lt;strong>Main Contact Email –&lt;/strong> the email of the Partner&lt;/li>
-&lt;li>&lt;strong>Partner Company Name –&lt;/strong> the Partner organisation of the Partner&lt;/li>
-&lt;li>&lt;strong>Partner Current User Name –&lt;/strong> the user within the B2B Portal that is accessing the datasource&lt;/li>
-&lt;li>&lt;strong>Partner Current User Email –&lt;/strong> the user&amp;rsquo;s email within the B2B Portal that is accessing the datasource&lt;/li>
-&lt;/ul>
-&lt;p>&lt;img src="https://docs.kianda.com/images/b2b-parameters.jpg" alt="B2B form parameters">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you have added conditions click on &lt;strong>OK&lt;/strong>, or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the security settings dialog box, click on &lt;strong>OK&lt;/strong>, or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about User and group management, go to &lt;a href="https://docs.kianda.com/platform/administration/users/">Users&lt;/a>.&lt;/p>
-&lt;p>To read more about Dashboards, go to &lt;a href="https://docs.kianda.com/platform/pages/">Dashboards&lt;/a>.&lt;/p>
-&lt;p>To read more about Conditions, go to &lt;a href="https://docs.kianda.com/platform/rules/general/add-conditions/">Conditions&lt;/a>.&lt;/p>
-&lt;p>To read more about data source parameters, go to &lt;a href="https://docs.kianda.com/platform/connectors/">Connectors&lt;/a> and from there navigate to the different predefined data connectors.&lt;/p></description></item><item><title>Platform: Support</title><link>https://docs.kianda.com/platform/general/support/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/support/</guid><description>
+&lt;h2 id="related-guides">Related guides&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/pages/">Build a page&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Shared processes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a>&lt;/p></description></item><item><title>Platform: Support</title><link>https://docs.kianda.com/platform/general/support/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/general/support/</guid><description>
 &lt;p>Use &lt;strong>Support&lt;/strong> to &lt;a href="#suggest-a-product-change">suggest a change to Kianda&lt;/a>, track a problem and, if you have access, investigate application errors. A ticket keeps the conversation about one issue together. A log entry records an event that may help explain it. For instructions on how to configure a feature, try &lt;a href="https://docs.kianda.com/platform/general/help/">Help&lt;/a> first.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
 &lt;p>Select the &lt;strong>Administration&lt;/strong> cog at the top right of your workspace, then &lt;strong>Support&lt;/strong>. On &lt;strong>Support tickets&lt;/strong>, check for an existing report before creating another one. If the cog or Support is missing, use your organisation&amp;rsquo;s support contact. They can check the same problem on your behalf.&lt;/p>
@@ -1060,196 +870,382 @@
 &lt;p>&lt;strong>If an older view offers Clear errors, leave it alone during investigation.&lt;/strong> It permanently removes all existing log entries. To reset a search, remove the search text.&lt;/p>
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/general/help/">Find the right guide&lt;/a> · &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Check a rule in preview&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/help/#correct-a-documentation-error">Report a documentation issue&lt;/a>&lt;/p></description></item><item><title>Platform: B2B Portals</title><link>https://docs.kianda.com/platform/portals/b2b-portals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/b2b-portals/</guid><description>
-&lt;p>&lt;strong>B2B Portals&lt;/strong> is available within the &lt;strong>Invite partners&lt;/strong> function and available to administrators and those users with the role &lt;strong>Manage partners&lt;/strong>. &lt;strong>Invite partners&lt;/strong> is found in the left-hand side pane, or on the top right toolbar depending on the &lt;a href="https://docs.kianda.com/platform/administration/subscription/#general-settings">chosen orientation&lt;/a>, under &lt;strong>Administration&lt;/strong>. The function allows you to share business processes processes to select business partners as external links.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/general/help/">Find the right guide&lt;/a> · &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Check a rule in preview&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/help/#correct-a-documentation-error">Report a documentation issue&lt;/a>&lt;/p></description></item><item><title>Platform: Share a process and choose record access</title><link>https://docs.kianda.com/platform/portals/shared-process/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/shared-process/</guid><description>
+&lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>A &lt;strong>shared process&lt;/strong> makes a business process available through a portal. You choose which existing records qualify for the portal user and which actions they can take. A shared page gives the user a way to reach that work.&lt;/p>
+&lt;p>Plan these decisions separately. For example, a subcontractor might need to see all its current certificates and submit new ones. You can leave deletion disabled.&lt;/p>
+&lt;p>The portal account represents the organisation. Each &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">subaccount&lt;/a> inherits its identifiers. A record condition can use the organisation&amp;rsquo;s subcontractor code, while the visibility mode can also check the person signed in.&lt;/p>
+&lt;h2 id="when-to-use">When to use&lt;/h2>
+&lt;p>Use &lt;strong>Processes&lt;/strong> when a partner needs to work with records. For an instructions page with no process data, start with &lt;a href="https://docs.kianda.com/platform/portals/sharing-pages/">Sharing pages&lt;/a>. For people working inside your workspace, check &lt;a href="https://docs.kianda.com/security/process-level-security/">process-level security&lt;/a>.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To access B2B portals:&lt;/p>
+&lt;p>You need portal management access, a &lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">portal&lt;/a> and an existing process. Identify the record field that reliably associates each record with the correct organisation. Check that the corresponding portal value exists, is unique for that purpose and is controlled by an authorised administrator.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>Click on &lt;strong>Administration&lt;/strong> in the left-hand side pane and then click on &lt;strong>Invite partners&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>You can view any shared processes or invited partners in the main view.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-main.jpg" alt="Invite partner main view">&lt;/p>
-&lt;p>There are two main areas: &lt;strong>Partners&lt;/strong> and &lt;strong>Shared processes&lt;/strong>, these are explained in more detail below.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration &amp;gt; Portals&lt;/strong> and select the organisation. Open &lt;strong>Processes&lt;/strong>. Check &lt;strong>Processes remaining&lt;/strong> and whether the process is already listed.&lt;/li>
+&lt;li>Choose &lt;strong>Import process&lt;/strong>. In &lt;strong>Import portal process&lt;/strong>, choose &lt;strong>Select a process to import&lt;/strong>. Check &lt;strong>Process title&lt;/strong> and &lt;strong>Process ID&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Show process records&lt;/strong>, choose the scope below. Open &lt;strong>Process filter conditions&lt;/strong> and configure the organisation match. &lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a> explains how to check both sides.&lt;/li>
+&lt;li>Review the three action choices individually. If the record match or action scope is uncertain, select &lt;strong>Close&lt;/strong> and resolve it before importing.&lt;/li>
+&lt;li>For an authorised setup, select &lt;strong>Import process&lt;/strong> in the dialog. Check the &lt;strong>Process title&lt;/strong>, &lt;strong>Allow create&lt;/strong> and &lt;strong>Visibility mode&lt;/strong> columns on the portal. Test record access with the intended user before release.&lt;/li>
 &lt;/ol>
-&lt;h2 id="shared-processes">Shared processes&lt;/h2>
-&lt;p>Existing shared processes appear within this section in the right-hand side of the main view. Before you invite a partner you must choose a process to share from within this section first.&lt;/p>
-&lt;h3 id="to-share-a-process">To share a process&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>To share a process with a business partner, click on the &lt;strong>Share a process&lt;/strong> button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Edit Shared Process&lt;/strong> dialog box, fill out the fields.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-shared-process.jpg" alt="Edit Shared Process dialog box">&lt;/p>
-&lt;p>The fields in this box are:&lt;/p>
+&lt;h2 id="choose-a-visibility-mode">Choose a visibility mode&lt;/h2>
+&lt;p>The condition identifies eligible records. Three of the choices add a requirement for the individual portal user.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Show process records&lt;/th>
+&lt;th>Additional requirement for a matching record&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Matching conditions&lt;/strong>&lt;/td>
+&lt;td>No additional test for personal involvement. Other security settings still apply.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Matching conditions and assigned to portal user&lt;/strong>&lt;/td>
+&lt;td>The record must also be assigned to that user.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Matching conditions and created by portal user&lt;/strong>&lt;/td>
+&lt;td>The user must also have created the record. Use this when each person should see their own uploads.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Matching conditions and modified by portal user&lt;/strong>&lt;/td>
+&lt;td>The user must also meet the modification criterion. Test what happens when another person edits the record.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-visibility.jpg" alt="Four Show process records choices with Matching conditions selected and the Process filter conditions button underneath.">&lt;/p>
+&lt;p>&lt;em>The last three choices narrow the match by the user&amp;rsquo;s involvement. A colleague in the same portal may see a different list.&lt;/em>&lt;/p>
+&lt;h2 id="choose-the-actions">Choose the actions&lt;/h2>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Title&lt;/strong> - provide a title for the shared process&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Instructions for partner&lt;/strong> - provide instructions for the selected partner&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>plus symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/add-process.jpg" alt="Add shared process"> to add a selected process design to share. Then click on the dropdown list to search for a process to share.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>tick symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/edit-selected-process.jpg" alt="Edit selected shared process"> to add the selected shared process. To change the selected shared process properties by clicking on the &lt;strong>Cog/Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Edit selected shared process properties"> or delete the selected shared process by clicking on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/change-selected-prop.jpg" alt="Edit selected shared process properties">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you click on the &lt;strong>Cog/Settings&lt;/strong> button &lt;img src="https://docs.kianda.com/images/cog-shared-process.jpg" alt="Edit selected shared process properties"> a &lt;strong>Process properties&lt;/strong> dialog box appears, as shown above, for example Training Request properties. You can check radio buttons for:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Allow partner to create a new process instance&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong>, then you are allowing invited partner(s) to create new process instances from the chosen shared process design. A field &lt;strong>Partner user group allowed to create new instances&lt;/strong> appears, where you can define the group(s) in the partner organisation, that can create these new process instances. If you leave the field blank, then anyone in the partner organisation can create process instances.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Allow partner delete a process instance&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong>, then you are allowing invited partner(s) to delete new process instances from the chosen shared process design.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Partner process form visibility mode - choose from &lt;strong>Assigned&lt;/strong> or &lt;strong>All forms&lt;/strong>. If you choose &lt;strong>Assigned&lt;/strong>, then the invited partner(s) can view only assigned form versus all forms, if &lt;strong>All forms&lt;/strong> is chosen.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Allow Create Records?&lt;/strong> controls whether users can start new records. For new workers and certificates, set &lt;code>processSubcontractorCode&lt;/code> from the trusted organisation identifier. Check the saved value after each upload.&lt;/li>
+&lt;li>&lt;strong>Allow Update Records?&lt;/strong> controls whether users can change records. Check which fields and workflow stages should be editable. Protect the organisation code from changes by a portal user.&lt;/li>
+&lt;li>&lt;strong>Allow Delete Records?&lt;/strong> controls removal. Leave this off unless removal is an explicit requirement.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>If you click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> then a pop-up appears to &lt;strong>Confirm removal&lt;/strong>, choose from &lt;strong>OK&lt;/strong> or &lt;strong>Cancel&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/confirm-removal.jpg" alt="Confirm removal of selected shared process">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Tick symbol&lt;/strong> &lt;img src="https://docs.kianda.com/images/edit-selected-process.jpg" alt="Edit selected shared process"> to add further selected processes to share.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Add partner group&lt;/strong> button to add one or more partner groups. Click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> to delete partner groups.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Dashboard template&lt;/strong> click on the dropdown list to select an existing dashboards to share with the selected processes. If you choose to share a dashboard then you can select parameters:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Dashboard name in partner&lt;/strong> - choose from &lt;strong>Use your company name &amp;lsquo;Name of your organisation&amp;rsquo;&lt;/strong> or &lt;strong>Same as selected dashboard&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Make welcome page&lt;/strong> - choose from &lt;strong>Yes&lt;/strong> or &lt;strong>No&lt;/strong>. If you choose &lt;strong>Yes&lt;/strong> then the selected dashboard becomes the welcome page for the partner if no other welcome page is configured.&lt;/li>
-&lt;li>&lt;strong>Dashboard security&lt;/strong> - choose from created partner groups within this field to ensure that only users in these partner groups can access the dashboard.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;ol start="3">
-&lt;li>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/li>
-&lt;/ol>
-&lt;h3 id="to-view-details-of-an-existing-shared--process">To view details of an existing shared process&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-record-actions.jpg" alt="Import example showing Yes for Create and Update and No for Delete.">&lt;/p>
+&lt;p>&lt;em>Initial settings observed in one import dialog. Check all three before importing. A read-only design calls for No on each.&lt;/em>&lt;/p>
+&lt;h2 id="worked-example--assigned-certificate-reviews">Worked example — assigned certificate reviews&lt;/h2>
+&lt;p>A subcontractor has two coordinators. Both work for the same organisation, but each should see only their own assigned reviews.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>From the main shared processes view, click on the &lt;strong>name&lt;/strong> of a shared process.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/shared-processes.jpg" alt="Shared processes view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>An &lt;strong>Edit Shared Process&lt;/strong> dialog box appears with the same parameters as described in the &lt;a href="#to-share-a-process">To share a process&lt;/a> section.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/edit-shared-process.jpg" alt="Edit shared process dialog box">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>From the main shared processes view click on the &lt;strong>Send Update&lt;/strong> button if you want to send an update to your partner dashboard. Then in the &lt;strong>Confirm shared process update&lt;/strong> dialog box click on &lt;strong>Yes proceed&lt;/strong> to send the update or &lt;strong>Cancel&lt;/strong> to cancel sending the update.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/confirm-process-update.jpg" alt="Confirm shared process update">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> to delete a shared process.&lt;/p>
-&lt;/li>
+&lt;li>Give two test certificates the same &lt;code>processSubcontractorCode&lt;/code> value, &lt;code>KIA-001&lt;/code>. Assign one to each coordinator. Give a third certificate a different organisation code, &lt;code>ALD-001&lt;/code>.&lt;/li>
+&lt;li>In the &lt;code>KIA-001&lt;/code> portal, select the certificate process. &lt;a href="https://docs.kianda.com/platform/portals/data-access/#match-records-to-the-portal">Match the code on the record to the code on the portal&lt;/a>. Choose &lt;strong>Matching conditions and assigned to portal user&lt;/strong>.&lt;/li>
+&lt;li>For a read-only review, set all three record actions to &lt;strong>No&lt;/strong>. Check the configuration before importing.&lt;/li>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/portals/sharing-pages/">Share the review page&lt;/a> and check with each test account separately.&lt;/li>
 &lt;/ol>
-&lt;p>To invite partners to shared processes go to the &lt;a href="#partners">Partners&lt;/a> section.&lt;/p>
-&lt;h2 id="partners">Partners&lt;/h2>
-&lt;p>Existing partners appear within this section in the left-hand side of the main view. Before you invite a partner create a shared process as demonstrated in the section &lt;a href="#to-share-a-process">To share a process&lt;/a>.&lt;/p>
-&lt;h3 id="to-invite-partners">To invite partners&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>To invite partners to view shared processes, click on the &lt;strong>Invite partner&lt;/strong> button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Invite partner&lt;/strong> dialog box, fill out the fields.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-dialog.jpg" alt="Invite partner dialog box">&lt;/p>
-&lt;p>​ The fields in this box are:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Partner organisation&lt;/strong> - provide the name of the partner organisation&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact first name&lt;/strong> - provide the first name of a contact in the partner organisation&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact last name&lt;/strong> - provide the surname of a contact in the partner organisation&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Contact email&lt;/strong> - provide the email of a contact&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Shared process selection&lt;/strong> - in the dropdown list choose a shared process created using the steps listed in &lt;a href="#to-share-a-process">To share a process&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>More fields&lt;/strong> to see more fields these include: &lt;strong>Partner country&lt;/strong>, &lt;strong>Partner city&lt;/strong>, and &lt;strong>Partner logo&lt;/strong> which you can add by clicking on &lt;strong>Browse&lt;/strong> and browsing your PC or network.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;ol start="3">
-&lt;li>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/li>
-&lt;/ol>
-&lt;h3 id="to-view-details-of-existing-partners">To view details of existing partners&lt;/h3>
-&lt;ol>
-&lt;li>
-&lt;p>From the main partners view, click on the &lt;strong>name&lt;/strong> of an existing partner from the list of partners or type in the name of a partner in the &lt;strong>Search partner&lt;/strong> search box.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/invite-partner-main-view.jpg" alt="Partners view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Partner account details&lt;/strong> dialog box appears and details can be edited.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/partner-account-details.jpg" alt="Partner account details">&lt;/p>
-&lt;p>This dialog box contains same parameters as described in the &lt;a href="#to-invite-partners">To invite partners&lt;/a> section, in addition to:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Partner attributes&lt;/strong> - any additional partner attributes are listed here. See &lt;a href="#partner-properties">Partner properties&lt;/a> section.&lt;/li>
-&lt;li>&lt;strong>Processes shared with partner&lt;/strong> - any processes shared with the partner organisation, following the steps in the &lt;a href="#to-invite-partners">To invite partners&lt;/a> section, are listed here.&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/confirm-process-update.jpg" alt="Confirm shared process update">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>From the main shared processes view click on the &lt;strong>New invite&lt;/strong> button if you want to invite a partner to a different shared process from the original one. Click on the dropdown list under &lt;strong>Shared process selection&lt;/strong> and select one of the listed shared processes. When you have made your choice, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/shared-process-selection.jpg" alt="Shared process selection">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Clicking on &lt;strong>OK&lt;/strong> results in an email invite being sent and the status in the Partners main view for the partner will be &lt;strong>Pending&lt;/strong> until the partner clicks on &lt;strong>Accept&lt;/strong> in the email, as shown in the example below, following by &lt;strong>Accept invite&lt;/strong> in a further screen.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/shared-process-email.jpg" alt="Invite partner email example">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> to delete a shared process, Then in the &lt;strong>Remove partner&lt;/strong> dialog box click on &lt;strong>OK&lt;/strong> to remove the partner, or &lt;strong>Cancel&lt;/strong> to cancel the removal.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/remove-partner.jpg" alt="Remove partner">&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>To edit existing partner properties, go to the &lt;a href="#partner-properties">Partner properties&lt;/a> section.&lt;/p>
-&lt;h3 id="partner-properties">Partner properties&lt;/h3>
-&lt;p>To add new partner properties click on the &lt;strong>Partner properties&lt;/strong> button in the main Partners view.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>When you click on the button, the &lt;strong>Partner account custom attributes&lt;/strong> dialog box opens.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add attribute&lt;/strong> and type in a property, for example Partner region as shown in the example below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/partner-account-custom.jpg" alt="Partner account custom attributes">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add attribute&lt;/strong> to add further properties, or click on the &lt;strong>Bin/trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/bin-shared-process.jpg" alt="Bin button for shared processes"> to delete a property.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box, click on &lt;strong>OK&lt;/strong>, or else click on &lt;strong>Close&lt;/strong> to exit the dialog box at any stage.&lt;/p>
-&lt;p>When a new property has been added you will receive a notification &lt;strong>Global settings updated&lt;/strong> and the attribute can be edited for partners when you click on the partner &lt;strong>name&lt;/strong> in the main view and edit the &lt;strong>Partner attributes&lt;/strong> details.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/partner-account-details-attribute.jpg" alt="Partner account details attributes">&lt;/p>
-&lt;/li>
-&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Each coordinator should see only their assigned certificate. Neither should be able to open the other organisation&amp;rsquo;s certificate. If both same-organisation certificates appear, check the visibility mode and assignments. If an unrelated certificate appears, stop and review the organisation filter immediately.&lt;/p>
+&lt;h3 id="let-coordinators-upload-certificates">Let coordinators upload certificates&lt;/h3>
+&lt;p>For a submission process, keep the same organisation condition. Choose &lt;strong>Matching conditions&lt;/strong> if the whole team needs to see each other&amp;rsquo;s uploads, or &lt;strong>Matching conditions and created by portal user&lt;/strong> for personal lists. Set &lt;strong>Allow Create Records?&lt;/strong> to &lt;strong>Yes&lt;/strong>. Check update and delete independently. A new upload should carry the right code and be visible to the people you intended after saving.&lt;/p>
+&lt;h3 id="shared-dashboards">Shared dashboards&lt;/h3>
+&lt;p>Open &lt;strong>Pages&lt;/strong> for the same portal. Confirm the page uses the intended process and that its links and filters support the task. An empty list can reflect a correct access restriction. Compare a known matching record with the current assignment before widening access.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>To read more about creating process designs in Designer and how to use the interface to create forms go to &lt;a href="https://docs.kianda.com/platform/application-designer/">Application Designer&lt;/a>.&lt;/p>
-&lt;p>To find out about help and support, go to &lt;a href="https://docs.kianda.com/platform/general/help/">Help&lt;/a>.&lt;/p></description></item><item><title>Platform: Conditions</title><link>https://docs.kianda.com/platform/pages/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/conditions/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Portal users&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/">Portals overview&lt;/a>&lt;/p></description></item><item><title>Platform: Portal accounts and subaccounts</title><link>https://docs.kianda.com/platform/portals/partner-profile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/partner-profile/</guid><description>
+&lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>A &lt;strong>portal account&lt;/strong> represents one external organisation. Each person signs in with an individual &lt;strong>subaccount&lt;/strong> under that portal. A subcontractor portal supports &lt;strong>up to three subaccounts&lt;/strong> in total. The portal account itself represents the organisation and does not take one of those three places.&lt;/p>
+&lt;p>Kianda uses an account identity, also called a &lt;em>principal&lt;/em>, to refer to a workspace user, a group or a partner organisation. If a rule returns a &lt;strong>partner account&lt;/strong>, that is the portal account for the organisation. The first contact, sometimes labelled &lt;strong>Primary User&lt;/strong>, is a person with a subaccount.&lt;/p>
+&lt;h2 id="which-details-belong-where">Which details belong where?&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Where&lt;/th>
+&lt;th>Example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Portal account&lt;/td>
+&lt;td>Kianda has the code &lt;code>KIA-001&lt;/code>. All its subaccounts inherit this identifier.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Subaccount&lt;/td>
+&lt;td>Alex has a personal display name, email and sign-in. Kianda can check which records Alex created, modified or was assigned.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Record&lt;/td>
+&lt;td>Each of Kianda&amp;rsquo;s worker profiles and certificates carries &lt;code>KIA-001&lt;/code>. The process can compare this value with the portal&amp;rsquo;s code.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If two people upload certificates, the organisation code can match both records while the creator differs. See &lt;a href="https://docs.kianda.com/platform/portals/shared-process/#choose-a-visibility-mode">Choose a visibility mode&lt;/a> to decide whether both people should see both uploads.&lt;/p>
+&lt;h2 id="when-to-use">When to use&lt;/h2>
+&lt;p>Add a subaccount when another person at the same organisation needs access. For a different organisation with separate records and access requirements, first decide whether to &lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">create a separate portal&lt;/a>. Use &lt;a href="https://docs.kianda.com/platform/users-groups/">Users and Groups&lt;/a> for staff working in the main workspace.&lt;/p>
+&lt;h2 id="before-adding-an-account">Before adding an account&lt;/h2>
+&lt;ul>
+&lt;li>Confirm the person&amp;rsquo;s organisation, approved responsibilities and email address. Give each person their own sign-in. Never share credentials.&lt;/li>
+&lt;li>Check the home page and &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">process access settings&lt;/a>. Decide whether the user should see all matching records for the organisation or a narrower set based on their involvement.&lt;/li>
+&lt;li>Check &lt;strong>Manage Users&lt;/strong> in the running portal for the remaining user licences. &lt;strong>Preview&lt;/strong> can show zero even when places are available. For example, two existing subaccounts leave one place in a three-user portal.&lt;/li>
+&lt;/ul>
+&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>This procedure is for an administrator with portal management access.&lt;/p>
+&lt;ol>
+&lt;li>Open &lt;strong>Administration &amp;gt; Portals&lt;/strong>. Search for the organisation, select its title and open &lt;strong>Users&lt;/strong>.&lt;/li>
+&lt;li>Check &lt;strong>Display name&lt;/strong> and &lt;strong>Email&lt;/strong> for an existing account. If the person is already listed, check that they have the right portal address before creating another account.&lt;/li>
+&lt;li>Select &lt;strong>Add user&lt;/strong>. In &lt;strong>Create portal user&lt;/strong>, enter &lt;strong>First name&lt;/strong> and &lt;strong>Last name&lt;/strong>. Check the suggested &lt;strong>Display name&lt;/strong>.&lt;/li>
+&lt;li>Enter the person&amp;rsquo;s &lt;strong>Email&lt;/strong>. Set &lt;strong>Password&lt;/strong> using the displayed &lt;strong>Password rules&lt;/strong> and your organisation&amp;rsquo;s account setup procedure. Keep credentials out of screenshots and shared notes.&lt;/li>
+&lt;li>Check the portal and recipient once more. Select &lt;strong>Create user&lt;/strong> when authorised. Reopen &lt;strong>Users&lt;/strong> and verify the account details.&lt;/li>
+&lt;/ol>
+&lt;h2 id="worked-example--check-a-second-contact">Worked example — check a second contact&lt;/h2>
+&lt;p>Kianda has a new certificate coordinator. Sam already has access.&lt;/p>
+&lt;ol>
+&lt;li>Open the &lt;strong>Kianda&lt;/strong> portal and check &lt;strong>Users&lt;/strong> for the coordinator&amp;rsquo;s email address.&lt;/li>
+&lt;li>If the account is absent, choose &lt;strong>Add user&lt;/strong> and enter &lt;strong>Alex&lt;/strong> and &lt;strong>Example&lt;/strong> in the name fields.&lt;/li>
+&lt;li>Check that the suggested display name is &lt;strong>Alex Example&lt;/strong>. For a practice run, select &lt;strong>Close&lt;/strong> here without entering credentials.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-name.jpg" alt="First name Alex and last name Example populate the display name Alex Example.">&lt;/p>
+&lt;p>&lt;em>Names help you identify the contact. Verify the email address independently.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Expected result.&lt;/strong> Closing the practice form leaves the user list unchanged. After creating an authorised subaccount, sign in separately as the new user. Check an allowed certificate and one that belongs only to another organisation. If Alex and Sam have different assignments, check a colleague&amp;rsquo;s certificate too.&lt;/p>
+&lt;p>To check users from inside the portal, open &lt;strong>Manage Users&lt;/strong> if it is available to your account. Review the names, email addresses and active status. Check the remaining places before using &lt;strong>Create&lt;/strong>.&lt;/p>
+&lt;p>&lt;a id="accepting-a-partner-invite-without-a-subscription">&lt;/a>
+&lt;a id="accepting-a-partner-invite-with-a-subscription">&lt;/a>&lt;/p>
+&lt;h2 id="resolve-sign-in-and-licence-questions">Resolve sign-in and licence questions&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Someone is following an old partner invitation&lt;/td>
+&lt;td>Confirm which portal and account the administrator set up. Use &lt;strong>Copy URL&lt;/strong> on the correct portal row and follow the sign-in instructions for the assigned subaccount.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Manage Users&lt;/strong> shows zero licences in &lt;strong>Preview&lt;/strong>&lt;/td>
+&lt;td>Check the remaining user licences in the live portal. Preview can show zero even when capacity is available. The workspace&amp;rsquo;s &lt;strong>Remaining licenses&lt;/strong> counter tracks portals.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The user signs in but cannot find the work&lt;/td>
+&lt;td>Check &lt;a href="https://docs.kianda.com/platform/portals/sharing-pages/">the home page&lt;/a>, the process and its record conditions. Review assignment if the visibility mode depends on it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A user can see another organisation&amp;rsquo;s information&lt;/td>
+&lt;td>Stop the rollout and have the administrator review &lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a>. Record the affected page and test case without copying private data.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/automate-onboarding/#update-the-portal-account">Set identifiers on the portal account&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/portal-attributes/">Portal properties and attributes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/">Portals overview&lt;/a>&lt;/p></description></item><item><title>Platform: Secure portal data access</title><link>https://docs.kianda.com/platform/portals/data-access/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/data-access/</guid><description>
+&lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>The &lt;strong>portal account&lt;/strong> identifies the organisation. The &lt;strong>subaccount&lt;/strong> identifies the person signed in. To protect worker profiles and certificates, match the subcontractor code on each record to the code inherited from the portal account. You can also require the person to be the creator, assignee or modifier.&lt;/p>
+&lt;p>The Kianda API recognises portal users and applies the configured process filters on the server. These filters apply when a custom page requests the process records too. A page filter can help a person find a certificate. Hiding a link or a widget cannot restrict access to the underlying record.&lt;/p>
+&lt;h2 id="when-to-use">When to use&lt;/h2>
+&lt;p>Plan access before sharing a process or page. Repeat the checks when you clone a portal, change a matching value, add a new source or change who is responsible for a record.&lt;/p>
+&lt;h2 id="prepare-the-two-values">Prepare the two values&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Where&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Portal account&lt;/td>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/portals/automate-onboarding/#update-the-portal-account">Onboarding&lt;/a> assigns a unique code, such as &lt;code>KIA-001&lt;/code>, to the organisation. Its subaccounts inherit this identifier.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Process record&lt;/td>
+&lt;td>Each worker profile and certificate stores the owning organisation&amp;rsquo;s code in a protected field.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>In this example, both processes use a field called &lt;code>processSubcontractorCode&lt;/code>. Use an approved source for its value. For a new portal upload, populate it from the portal&amp;rsquo;s verified identifier. For a record created internally, use the approved subcontractor associated with the work. Prevent a user from changing the owning organisation through a form or update. Check existing records for missing, incorrect or duplicate organisation mappings before sharing the process.&lt;/p>
+&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>&lt;a id="create-users-and-groups-for-the-b2b-portal">&lt;/a>&lt;/p>
+&lt;h3 id="identify-the-person-and-organisation">Identify the person and organisation&lt;/h3>
+&lt;p>Use &lt;strong>Administration &amp;gt; Portals&lt;/strong> and open the intended organisation. Check &lt;strong>Users&lt;/strong> and &lt;strong>Properties&lt;/strong>. Identify the &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">subaccounts&lt;/a> you will test, their common portal account and each person’s tasks. Use fictional records and separate authorised test identities.&lt;/p>
+&lt;p>&lt;a id="create-dashboards-to-share">&lt;/a>&lt;/p>
+&lt;h3 id="check-the-page-and-its-sources">Check the page and its sources&lt;/h3>
+&lt;p>Under &lt;strong>Pages&lt;/strong>, identify the &lt;a href="https://docs.kianda.com/platform/portals/sharing-pages/">page&lt;/a> that leads to the work. Check the source behind each list, count and link. A custom page can present data from several sources. Review each source even if the page itself opens correctly.&lt;/p>
+&lt;p>&lt;a id="create-shared-processes-and-attach-dashboards-to-share">&lt;/a>&lt;/p>
+&lt;h3 id="match-records-to-the-portal">Match records to the portal&lt;/h3>
+&lt;ol>
+&lt;li>Under &lt;strong>Processes&lt;/strong>, open the &lt;a href="https://docs.kianda.com/platform/portals/shared-process/#how-to-get-started">process import configuration&lt;/a>. Check the process ID and select the intended visibility mode.&lt;/li>
+&lt;li>Select &lt;strong>Process filter conditions&lt;/strong>. In &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>Add a conditions group&lt;/strong>.&lt;/li>
+&lt;li>On the left, choose the record field that holds the code, &lt;code>processSubcontractorCode&lt;/code> in this example. Set the operator to &lt;strong>Equals&lt;/strong>.&lt;/li>
+&lt;li>On the right, select the current portal&amp;rsquo;s corresponding code property. Confirm that it resolves to the identifier saved during onboarding. A portal whose account has &lt;code>KIA-001&lt;/code> should match records for &lt;code>KIA-001&lt;/code>. Use a property reference so that the same template works for the next subcontractor.&lt;/li>
+&lt;li>Check every group. If a second condition is required, use &lt;strong>And&lt;/strong>. Check that no &lt;strong>Or&lt;/strong> branch allows a record from another organisation. Choose &lt;strong>OK&lt;/strong>, then check the &lt;a href="https://docs.kianda.com/platform/portals/shared-process/#choose-a-visibility-mode">visibility mode and permitted actions&lt;/a> before importing.&lt;/li>
+&lt;li>Repeat for each process used on the page. For example, set the filter on both &lt;strong>Worker profiles&lt;/strong> and &lt;strong>Certificates&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;blockquote>
+&lt;p>&lt;strong>If the code is missing&lt;/strong>, pause setup. The choices can include &lt;strong>Portal title&lt;/strong>, &lt;strong>Portal path&lt;/strong> and &lt;a href="https://docs.kianda.com/platform/portals/portal-attributes/">custom attributes&lt;/a>. Verify the definition, saved value and mapping for the code property. Substituting a title, URL or a fixed &lt;code>KIA-001&lt;/code> in a reusable template could expose the wrong records.&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-match.svg" alt="The flow first compares the record code with the portal code. A matching record must also be assigned to the signed-in person. Failing either check excludes it.">&lt;/p>
+&lt;p>&lt;em>Illustration of Matching conditions and assigned to portal user. Other process security rules can further restrict access.&lt;/em>&lt;/p>
+&lt;p>A process may also use automatic rules to restrict record access. Review &lt;a href="https://docs.kianda.com/platform/rules/workflow/process-security/">process security&lt;/a> with the designer and check the combined result.&lt;/p>
+&lt;h2 id="worked-example--check-the-organisation-boundary">Worked example — check the organisation boundary&lt;/h2>
+&lt;p>Use two test portals, &lt;strong>Kianda&lt;/strong> (&lt;code>KIA-001&lt;/code>) and &lt;strong>Alder Engineering&lt;/strong> (&lt;code>ALD-001&lt;/code>). Alex and Sam are different subaccounts under Kianda. Give both the same permissions for this exercise. Test the same certificates first with &lt;strong>Matching conditions&lt;/strong>, then with &lt;strong>Matching conditions and assigned to portal user&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Test certificate&lt;/th>
+&lt;th>What Alex should see&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>KIA-001&lt;/code>, assigned to Alex&lt;/td>
+&lt;td>Visible in both modes.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>KIA-001&lt;/code>, assigned to Sam&lt;/td>
+&lt;td>Visible with the code match alone. Excluded when assignment is required.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>ALD-001&lt;/code>, assigned to Alex in error&lt;/td>
+&lt;td>Excluded in both modes. Assignment cannot override the organisation check.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Blank code, assigned to Alex&lt;/td>
+&lt;td>Must remain inaccessible. Treat any exposure as a failed test.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ol>
+&lt;li>Sign in as Alex. Compare the list, total and authorised direct links to the test records. With only these four certificates and no further restrictions, Alex should see &lt;strong>two&lt;/strong>, then &lt;strong>one&lt;/strong>.&lt;/li>
+&lt;li>Repeat as Sam. With assignment required, Sam should see only Sam&amp;rsquo;s certificate. Sign in with an Alder test user and confirm neither Kianda certificate opens.&lt;/li>
+&lt;li>In a separate creation test, let Alex upload a fictional certificate. Inspect the saved code as an administrator. Verify the record from Alex&amp;rsquo;s session and check that the Alder user cannot open it. Check update and delete permissions separately.&lt;/li>
+&lt;/ol>
+&lt;p>Use &lt;strong>Preview&lt;/strong> for layout and separate signed-in sessions for access checks. If any excluded record opens, stop the rollout and review the process conditions, identifier mapping and security rules before proceeding.&lt;/p>
+&lt;h2 id="data-access-at-a-datasource-level">Data access at a datasource level&lt;/h2>
+&lt;p>For a page or process using a &lt;a href="https://docs.kianda.com/platform/connectors/">data connection&lt;/a>, ask the connection administrator to review &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, select the connection and open &lt;strong>Security&lt;/strong>.&lt;/p>
+&lt;ul>
+&lt;li>Check &lt;strong>Connection administrators&lt;/strong> and &lt;strong>Connection users&lt;/strong> separately.&lt;/li>
+&lt;li>&lt;strong>Enable B2B&lt;/strong> allows external B2B users to query the connection. Review the need for external queries before enabling it.&lt;/li>
+&lt;li>Where available, review &lt;strong>Enable data filtering based on user profile parameters&lt;/strong>. Check the relevant resource, operation and conditions for the connector. Older material may refer to partner default query parameters.&lt;/li>
+&lt;/ul>
+&lt;p>Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.&lt;/p>
+&lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>Everyone in one portal sees an empty list.&lt;/strong> Compare a known record&amp;rsquo;s stored code with the identifier saved on the portal account. Check the &lt;a href="https://docs.kianda.com/platform/portals/automate-onboarding/#check-the-result-before-retrying">onboarding result&lt;/a> and the right side of the condition.&lt;/li>
+&lt;li>&lt;strong>Only one person is missing a record.&lt;/strong> Compare the creator, assignment or modifier with the signed-in subaccount, then review any process security rules.&lt;/li>
+&lt;li>&lt;strong>An upload disappears after saving.&lt;/strong> Check the new record&amp;rsquo;s code and the selected visibility mode. The creator might have assigned it to a colleague.&lt;/li>
+&lt;li>&lt;strong>A lookup fails.&lt;/strong> Check the connection&amp;rsquo;s permitted users and query restrictions. Keep the organisation condition in place while investigating.&lt;/li>
+&lt;/ul>
+&lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Shared processes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/portal-attributes/">Portal properties and attributes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Conditions&lt;/a>&lt;/p></description></item><item><title>Platform: Automate subcontractor onboarding</title><link>https://docs.kianda.com/platform/portals/automate-onboarding/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/automate-onboarding/</guid><description>
+&lt;p>When a subcontractor passes its final approval, you can give its team a portal where they maintain worker profiles and upload certificates. A &lt;strong>template portal&lt;/strong> supplies the starting page and shared processes. A unique &lt;strong>subcontractor code&lt;/strong> determines which organisation&amp;rsquo;s records those processes return.&lt;/p>
+&lt;p>This guide follows one approved subcontractor from &lt;strong>Create Portal&lt;/strong> to its first certificate. Use it to plan your process and check your rule mappings. For a single organisation you can also &lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">create a portal manually&lt;/a>.&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>Rule availability.&lt;/strong> This example uses a custom &lt;strong>Portal Rule&lt;/strong>. A native &lt;strong>Portal Rule&lt;/strong> is planned for the next release. Check the inputs and outputs of the version installed in your workspace before building the automation.&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="prepare-a-reusable-template">Prepare a reusable template&lt;/h2>
+&lt;ol>
+&lt;li>Set up a &lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/#choose-a-starting-point">source portal&lt;/a> with a &lt;a href="https://docs.kianda.com/platform/portals/sharing-pages/">home page&lt;/a> that leads to &lt;strong>Worker profiles&lt;/strong> and &lt;strong>Certificates&lt;/strong>. You can use a custom page as the home page.&lt;/li>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Share each process&lt;/a>. In each one, compare the code on the record with the code of the &lt;strong>current portal&lt;/strong>. Keep individual companies&amp;rsquo; codes out of the template. The same condition must work for every subcontractor.&lt;/li>
+&lt;li>Permit the actions each team needs. For example, allow people to create certificates and update worker profiles. Leave deletion off if only your internal team can remove records.&lt;/li>
+&lt;li>Confirm that the destination will have a unique URL and that a portal licence is available. Check who can create portals and who can update another account&amp;rsquo;s properties. Use test identities and fictional documents for practice.&lt;/li>
+&lt;/ol>
+&lt;h2 id="inspect-the-create-portal-example">Inspect the Create Portal example&lt;/h2>
+&lt;p>Open &lt;strong>Create Portal&lt;/strong> in Designer if the sample is installed. Select the &lt;strong>Create Portal&lt;/strong> button and open &lt;strong>Portal Rule&lt;/strong> in its rules. You can trace the mappings without running the button. Running it can create a portal and user accounts.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Sample setting&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>New Portal title&lt;/strong> and &lt;strong>New Portal path&lt;/strong>&lt;/td>
+&lt;td>The form suggests a path from &lt;strong>Portal Title&lt;/strong>. Check &lt;strong>Portal Path&lt;/strong> separately. This is the address of the portal.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Template Portal&lt;/strong>&lt;/td>
+&lt;td>The example uses &lt;code>subcontractor&lt;/code>. Confirm that the intended source portal exists in your workspace. Check the home page, pages and shared processes that the rule will copy.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Primary User&lt;/strong> and &lt;strong>Add secondary user&lt;/strong>&lt;/td>
+&lt;td>These details describe people. Check the first name, last name, display name, email and password mappings for each requested user. Missing information can leave the second person without a subaccount. Keep passwords out of shared records, screenshots and logs.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Status&lt;/strong> and &lt;strong>Error Message&lt;/strong>&lt;/td>
+&lt;td>Check for success or failure on this attempt. Verify the actual user list as well.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The sample demonstrates the creation step. Its button validates the form and runs the custom rule. The full onboarding design below adds approval, a code input, a returned &lt;strong>partner account&lt;/strong> and a separate property update. If your rule exposes only status and error outputs, stop at the creation example. A status message cannot identify the account to update.&lt;/p>
+&lt;h2 id="worked-example--onboard-kianda-after-approval">Worked example — onboard Kianda after approval&lt;/h2>
+&lt;p>Suppose Kianda has been approved as a subcontractor. Alex and Sam will manage its certificates. They need separate sign-ins and the same organisation identifier.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/portals-onboarding.svg" alt="One approved code, KIA-001, goes into Portal Rule. The rule returns the Kianda portal account. Update user property stores the code on that account. Alex and Sam inherit it through separate subaccounts.">&lt;/p>
+&lt;p>&lt;em>Illustration of the account and value used by the two rules. The portal account represents Kianda. Alex and Sam each sign in as themselves.&lt;/em>&lt;/p>
+&lt;h3 id="calculate-the-code-and-create-the-portal">Calculate the code and create the portal&lt;/h3>
+&lt;ol>
+&lt;li>Put creation on the &lt;strong>approved&lt;/strong> path after the final required decision. A request still under review, returned for changes or rejected must leave the portal list unchanged.&lt;/li>
+&lt;li>Check the approved subcontractor record for an existing code and portal. For a new organisation, calculate a unique, readable code and save it once. In this example Kianda receives &lt;code>KIA-001&lt;/code>. Check uniqueness against the subcontractor register. Two companies can have the same initials.&lt;/li>
+&lt;li>Pass the saved code to &lt;strong>Portal Rule&lt;/strong> together with the approved title, URL path, template and contact details. Capture the returned &lt;strong>partner account&lt;/strong> in an account field. Keep the result separate from the primary contact and the person who approved the request.&lt;/li>
+&lt;li>Require a successful result from &lt;strong>this attempt&lt;/strong> and a returned account for the intended organisation before the next rule runs. Clear temporary results from previous attempts first. Preserve the approved code and any verified link to an existing portal.&lt;/li>
+&lt;/ol>
+&lt;h3 id="update-the-portal-account">Update the portal account&lt;/h3>
+&lt;p>Add &lt;strong>Users &amp;gt; Update user property&lt;/strong> after &lt;strong>Portal Rule&lt;/strong>. The update needs &lt;a href="https://docs.kianda.com/platform/rules/users/update-user-property/#before-getting-started">permission to change another account&lt;/a>. An end user can only change their own profile. If the rule returns the partner into a single &lt;a href="https://docs.kianda.com/platform/controls/input/user-picker/">User picker&lt;/a> called &lt;strong>Created portal account&lt;/strong>, use these mappings.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Value for this example&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>User profile source&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>User picker field&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Pick a user field&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Created portal account&lt;/strong>, containing the returned Kianda organisation account&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Field or text&lt;/strong>&lt;/td>
+&lt;td>The saved subcontractor code field containing &lt;code>KIA-001&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>User property to update&lt;/strong>&lt;/td>
+&lt;td>The property your workspace uses for the subcontractor code&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;strong>+&lt;/strong> for each additional identifier and map its approved value separately. Choosing &lt;strong>Current user&lt;/strong> would update the operator. Selecting Alex would target one person. Verify the saved code on the &lt;strong>portal account&lt;/strong> before making access available.&lt;/p>
+&lt;p>The two &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">subaccounts&lt;/a> inherit &lt;code>KIA-001&lt;/code>. They use two of the three places. If a third person joins, add a subaccount to the same portal and keep the original code.&lt;/p>
+&lt;h3 id="check-the-first-upload">Check the first upload&lt;/h3>
+&lt;ol>
+&lt;li>Verify the destination home page, both processes and the expected people in &lt;strong>Users&lt;/strong>. Sign in as Alex using a test subaccount.&lt;/li>
+&lt;li>Add a test worker and upload a fictional certificate. The processes should populate &lt;code>processSubcontractorCode&lt;/code> on both records from the trusted portal identifier. Check the saved records as an administrator.&lt;/li>
+&lt;li>With &lt;strong>Matching conditions&lt;/strong>, Sam should also see the certificate if other permissions allow it. With &lt;strong>Matching conditions and created by portal user&lt;/strong>, only Alex should see that upload.&lt;/li>
+&lt;li>Check the same records with a test subaccount for Alder Engineering (&lt;code>ALD-001&lt;/code>). Neither record should open. &lt;a href="https://docs.kianda.com/platform/portals/data-access/#worked-example--check-the-organisation-boundary">Test the server-side conditions&lt;/a> before sharing access.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> One approved organisation has one portal account, two personal sign-ins and a consistent code across both record types. A different organisation can use the same template while seeing only its own records.&lt;/p>
+&lt;h2 id="check-the-result-before-retrying">Check the result before retrying&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What happened&lt;/th>
+&lt;th>What to do&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The path is already in use&lt;/td>
+&lt;td>Search &lt;strong>Administration &amp;gt; Portals&lt;/strong> for the organisation. Check the existing account and approved code before deciding whether creation is still needed.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Creation stopped while copying the template&lt;/td>
+&lt;td>Check for a partially created portal first. The custom rule can create the destination before it reads the template. Verify the source, home page and processes before recovery.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The result is missing or no account was returned&lt;/td>
+&lt;td>Skip the property update and any access notification. Check the rule version, result fields and conditions. Never substitute the approver or a previous result.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The rule succeeded but one person cannot sign in&lt;/td>
+&lt;td>Check &lt;strong>Users&lt;/strong>, the person&amp;rsquo;s complete mappings and the address. Check remaining user places in the live portal. Preview can show zero.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The subcontractor is approved again&lt;/td>
+&lt;td>Look up the existing code and portal. Review the current people and access instead of creating duplicates.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Review &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">rule order and conditions&lt;/a> and &lt;a href="https://docs.kianda.com/platform/portals/data-access/">secure portal data access&lt;/a> before enabling the approval action.&lt;/p></description></item><item><title>Platform: Conditions</title><link>https://docs.kianda.com/platform/pages/conditions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/pages/conditions/</guid><description>
 &lt;p>A dashboard &lt;strong>condition&lt;/strong> decides which records a widget includes. In a List it determines which rows appear. In a Tile it determines which records contribute to the figure. In a chart it changes the data behind the visual. The records themselves stay unchanged.&lt;/p>
 &lt;p>Use a &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">rule condition&lt;/a> when you want to decide whether an action runs in a process.&lt;/p>
 &lt;h2 id="choose-where-the-condition-belongs">Choose where the condition belongs&lt;/h2>

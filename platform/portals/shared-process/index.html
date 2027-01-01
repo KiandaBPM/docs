@@ -14,21 +14,24 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Shared processes | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
-A Shared Process is a process which you create within your own subscription with the intention to share with your B2B Portal. This …">
-<meta property="og:title" content="Shared processes">
-<meta property="og:description" content="Introduction A Shared Process is a process which you create within your own subscription with the intention to share with your B2B Portal. This process, as with all processes, can be used to review data, create new instances, update or delete instances.
-Within a shared process, you can also create a Shared Dashboard which is a dashboard created within your own subscription with the intention to share with your B2B Portal.">
+<title>Share a process and choose record access | Kianda low-code platform for business process automation</title><meta name=description content="Introduction
+A shared process makes a business process available through a portal. You choose which existing records qualify for the portal user and …">
+<meta property="og:title" content="Share a process and choose record access">
+<meta property="og:description" content="Introduction A shared process makes a business process available through a portal. You choose which existing records qualify for the portal user and which actions they can take. A shared page gives the user a way to reach that work.
+Plan these decisions separately. For example, a subcontractor might need to see all its current certificates and submit new ones. You can leave deletion disabled.
+The portal account represents the organisation.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.kianda.com/platform/portals/shared-process/"><meta property="article:section" content="platform">
-<meta itemprop=name content="Shared processes">
-<meta itemprop=description content="Introduction A Shared Process is a process which you create within your own subscription with the intention to share with your B2B Portal. This process, as with all processes, can be used to review data, create new instances, update or delete instances.
-Within a shared process, you can also create a Shared Dashboard which is a dashboard created within your own subscription with the intention to share with your B2B Portal.">
-<meta itemprop=wordCount content="944">
+<meta itemprop=name content="Share a process and choose record access">
+<meta itemprop=description content="Introduction A shared process makes a business process available through a portal. You choose which existing records qualify for the portal user and which actions they can take. A shared page gives the user a way to reach that work.
+Plan these decisions separately. For example, a subcontractor might need to see all its current certificates and submit new ones. You can leave deletion disabled.
+The portal account represents the organisation.">
+<meta itemprop=wordCount content="789">
 <meta itemprop=keywords content><meta name=twitter:card content="summary">
-<meta name=twitter:title content="Shared processes">
-<meta name=twitter:description content="Introduction A Shared Process is a process which you create within your own subscription with the intention to share with your B2B Portal. This process, as with all processes, can be used to review data, create new instances, update or delete instances.
-Within a shared process, you can also create a Shared Dashboard which is a dashboard created within your own subscription with the intention to share with your B2B Portal.">
+<meta name=twitter:title content="Share a process and choose record access">
+<meta name=twitter:description content="Introduction A shared process makes a business process available through a portal. You choose which existing records qualify for the portal user and which actions they can take. A shared page gives the user a way to reach that work.
+Plan these decisions separately. For example, a subcontractor might need to see all its current certificates and submit new ones. You can leave deletion disabled.
+The portal account represents the organisation.">
 <link rel=preload href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css as=style>
 <link href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css rel=stylesheet integrity>
 <script src=https://code.jquery.com/jquery-3.5.1.min.js integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
@@ -47,14 +50,14 @@ Within a shared process, you can also create a Shared Dashboard which is a dashb
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4c8fa88fdb5ea835735159b29e3b09ab.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.04bd21919b103e3a17fe2fb62c1d90b8.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4c8fa88fdb5ea835735159b29e3b09ab.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.04bd21919b103e3a17fe2fb62c1d90b8.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -548,20 +551,29 @@ Within a shared process, you can also create a Shared Dashboard which is a dashb
 <label for=m-platformconnectorsrestrest-access-token-check><a href=/platform/connectors/rest/rest-access-token/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestrest-access-token><span>REST Service and Access Token refresh</span></a></label>
 </li></ul></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id=m-platformportals-li>
 <input type=checkbox id=m-platformportals-check checked>
-<label for=m-platformportals-check><a href=/platform/portals/ title="Kianda B2B Portals" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformportals><span>B2B Portals</span></a></label>
+<label for=m-platformportals-check><a href=/platform/portals/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformportals><span>Portals</span></a></label>
 <ul class="ul-3 foldable">
-<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id=m-platformportalsshared-process-li>
+<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalsb2b-portals-li>
+<input type=checkbox id=m-platformportalsb2b-portals-check>
+<label for=m-platformportalsb2b-portals-check><a href=/platform/portals/b2b-portals/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalsb2b-portals><span>Create a portal</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalsportal-attributes-li>
+<input type=checkbox id=m-platformportalsportal-attributes-check>
+<label for=m-platformportalsportal-attributes-check><a href=/platform/portals/portal-attributes/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalsportal-attributes><span>Portal properties and attributes</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalssharing-pages-li>
+<input type=checkbox id=m-platformportalssharing-pages-check>
+<label for=m-platformportalssharing-pages-check><a href=/platform/portals/sharing-pages/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalssharing-pages><span>Share a page</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id=m-platformportalsshared-process-li>
 <input type=checkbox id=m-platformportalsshared-process-check checked>
-<label for=m-platformportalsshared-process-check><a href=/platform/portals/shared-process/ class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id=m-platformportalsshared-process><span class=td-sidebar-nav-active-item>Shared processes</span></a></label>
+<label for=m-platformportalsshared-process-check><a href=/platform/portals/shared-process/ title="Share a process and choose record access" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id=m-platformportalsshared-process><span class=td-sidebar-nav-active-item>Shared processes</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalspartner-profile-li>
 <input type=checkbox id=m-platformportalspartner-profile-check>
-<label for=m-platformportalspartner-profile-check><a href=/platform/portals/partner-profile/ title="Partner profile" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalspartner-profile><span>Partner Profile</span></a></label>
+<label for=m-platformportalspartner-profile-check><a href=/platform/portals/partner-profile/ title="Portal accounts and subaccounts" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalspartner-profile><span>Portal users</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalsdata-access-li>
 <input type=checkbox id=m-platformportalsdata-access-check>
-<label for=m-platformportalsdata-access-check><a href=/platform/portals/data-access/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalsdata-access><span>Secure Data Access</span></a></label>
-</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalsb2b-portals-li>
-<input type=checkbox id=m-platformportalsb2b-portals-check>
-<label for=m-platformportalsb2b-portals-check><a href=/platform/portals/b2b-portals/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalsb2b-portals><span>B2B Portals</span></a></label>
+<label for=m-platformportalsdata-access-check><a href=/platform/portals/data-access/ title="Secure portal data access" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalsdata-access><span>Secure data access</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformportalsautomate-onboarding-li>
+<input type=checkbox id=m-platformportalsautomate-onboarding-check>
+<label for=m-platformportalsautomate-onboarding-check><a href=/platform/portals/automate-onboarding/ title="Automate subcontractor onboarding" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformportalsautomate-onboarding><span>Automate onboarding</span></a></label>
 </li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformusers-groups-li>
 <input type=checkbox id=m-platformusers-groups-check>
 <label for=m-platformusers-groups-check><a href=/platform/users-groups/ title="Users & Groups" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformusers-groups><span>Users and groups</span></a></label>
@@ -727,7 +739,7 @@ Within a shared process, you can also create a Shared Dashboard which is a dashb
 <a href=https://github.com/KiandaBPM/docs/tree/main/content/platform/portals/shared-process.md class="btn btn-default" title="View on github" target=_blank rel=noopener>
 <i class="fa fa-edit fa-lg"></i>
 </a>
-<a href="https://github.com/KiandaBPM/docs/issues/new?title=Shared%20processes" class="btn btn-default" title="Create a new documentation issue" target=_blank rel=noopener>
+<a href="https://github.com/KiandaBPM/docs/issues/new?title=Share%20a%20process%20and%20choose%20record%20access" class="btn btn-default" title="Create a new documentation issue" target=_blank rel=noopener>
 <i class="fa fa-comment-dots fa-lg"></i>
 </a>
 <a id=print class="btn btn-default" href=https://docs.kianda.com/platform/portals/_print/>
@@ -736,53 +748,39 @@ Within a shared process, you can also create a Shared Dashboard which is a dashb
 </div><hr>
 <div class=td-toc><nav id=TableOfContents>
 <ul>
-<li><a href=#introduction>Introduction</a></li><li><a href=#when-to-use>When to use</a></li><li><a href=#how-to-get-started>How to get started</a>
+<li><a href=#introduction>Introduction</a></li><li><a href=#when-to-use>When to use</a></li><li><a href=#how-to-get-started>How to get started</a></li><li><a href=#choose-a-visibility-mode>Choose a visibility mode</a></li><li><a href=#choose-the-actions>Choose the actions</a></li><li><a href=#worked-example--assigned-certificate-reviews>Worked example — assigned certificate reviews</a>
 <ul>
-<li><a href=#shared-dashboards>Shared dashboards</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#let-coordinators-upload-certificates>Let coordinators upload certificates</a></li><li><a href=#shared-dashboards>Shared dashboards</a></li><li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
 <a href=https://docs.kianda.com/platform/>Platform</a>
 </li><li class=breadcrumb-item>
-<a href=https://docs.kianda.com/platform/portals/>B2B Portals</a>
+<a href=https://docs.kianda.com/platform/portals/>Portals</a>
 </li><li class="breadcrumb-item active" aria-current=page>
 <a href=https://docs.kianda.com/platform/portals/shared-process/>Shared processes</a>
 </li></ol></nav><div class=td-content>
-<h1>Shared processes</h1><header class=article-meta>
-</header><h2 id=introduction>Introduction</h2><p>A <strong>Shared Process</strong> is a <strong>process</strong> which you create within your own subscription with the intention to share with your B2B Portal. This <strong>process</strong>, as with all <strong>processes</strong>, can be used to review data, create new instances, update or delete instances.</p><p>Within a shared process, you can also create a <strong>Shared Dashboard</strong> which is a dashboard created within your own subscription with the intention to share with your B2B Portal. This <strong>dashboard</strong>, as with all dashboards, can be used to review data, access <strong>Shared Processes</strong> by creating new instances, updating or deleting instances.</p><h2 id=when-to-use>When to use</h2><p>Using the <strong>Shared Process</strong> feature will allow users within the <strong>B2B Portal</strong> to have access to a process you have created. By sharing this <strong>process</strong> you will give your <strong>partner</strong> the opportunity to work on the process by updating, creating and deleting instances.</p><p>It terms of dashboards, it is necessary to share your <strong>dashboard</strong> with your <strong>B2B</strong> <strong>Portal</strong> when sharing <strong>processes</strong> and <strong>dashboard</strong> <strong>widgets</strong> with your Client. Before you can share a <strong>dashboard</strong> you must first create one. This <strong>dashboard</strong> can be one that you have already created, however, we recommend creating a unique dashboard that will be used specifically for sharing with B2B Portals. Go to <a href=/platform/pages/>Dashboards</a> to learn more about how to create dashboards.</p><p>The following sections will step through how to share a process (steps 1-3) and share a dashboard (step 4) and how to conclude and update partners (steps 5-6).</p><h2 id=how-to-get-started>How to get started</h2><p>Log into your subscription and navigate to the <strong>Invite Partner</strong> section located within <strong>Administration.</strong> Your role needs to be <strong>Administrator</strong> or <strong>Manage partner</strong> to view <strong>Invite Partner</strong>. Using one of these roles:</p><ol>
+<h1>Share a process and choose record access</h1><header class=article-meta>
+</header><h2 id=introduction>Introduction</h2><p>A <strong>shared process</strong> makes a business process available through a portal. You choose which existing records qualify for the portal user and which actions they can take. A shared page gives the user a way to reach that work.</p><p>Plan these decisions separately. For example, a subcontractor might need to see all its current certificates and submit new ones. You can leave deletion disabled.</p><p>The portal account represents the organisation. Each <a href=/platform/portals/partner-profile/>subaccount</a> inherits its identifiers. A record condition can use the organisation&rsquo;s subcontractor code, while the visibility mode can also check the person signed in.</p><h2 id=when-to-use>When to use</h2><p>Use <strong>Processes</strong> when a partner needs to work with records. For an instructions page with no process data, start with <a href=/platform/portals/sharing-pages/>Sharing pages</a>. For people working inside your workspace, check <a href=/security/process-level-security/>process-level security</a>.</p><h2 id=how-to-get-started>How to get started</h2><p>You need portal management access, a <a href=/platform/portals/b2b-portals/>portal</a> and an existing process. Identify the record field that reliably associates each record with the correct organisation. Check that the corresponding portal value exists, is unique for that purpose and is controlled by an authorised administrator.</p><ol>
+<li>Open <strong>Administration > Portals</strong> and select the organisation. Open <strong>Processes</strong>. Check <strong>Processes remaining</strong> and whether the process is already listed.</li><li>Choose <strong>Import process</strong>. In <strong>Import portal process</strong>, choose <strong>Select a process to import</strong>. Check <strong>Process title</strong> and <strong>Process ID</strong>.</li><li>Under <strong>Show process records</strong>, choose the scope below. Open <strong>Process filter conditions</strong> and configure the organisation match. <a href=/platform/portals/data-access/>Secure Data Access</a> explains how to check both sides.</li><li>Review the three action choices individually. If the record match or action scope is uncertain, select <strong>Close</strong> and resolve it before importing.</li><li>For an authorised setup, select <strong>Import process</strong> in the dialog. Check the <strong>Process title</strong>, <strong>Allow create</strong> and <strong>Visibility mode</strong> columns on the portal. Test record access with the intended user before release.</li></ol><h2 id=choose-a-visibility-mode>Choose a visibility mode</h2><p>The condition identifies eligible records. Three of the choices add a requirement for the individual portal user.</p><table>
+<thead>
+<tr>
+<th>Show process records</th><th>Additional requirement for a matching record</th></tr></thead><tbody>
+<tr>
+<td><strong>Matching conditions</strong></td><td>No additional test for personal involvement. Other security settings still apply.</td></tr><tr>
+<td><strong>Matching conditions and assigned to portal user</strong></td><td>The record must also be assigned to that user.</td></tr><tr>
+<td><strong>Matching conditions and created by portal user</strong></td><td>The user must also have created the record. Use this when each person should see their own uploads.</td></tr><tr>
+<td><strong>Matching conditions and modified by portal user</strong></td><td>The user must also meet the modification criterion. Test what happens when another person edits the record.</td></tr></tbody></table><p><img src=/images/portals-visibility.jpg alt="Four Show process records choices with Matching conditions selected and the Process filter conditions button underneath."></p><p><em>The last three choices narrow the match by the user&rsquo;s involvement. A colleague in the same portal may see a different list.</em></p><h2 id=choose-the-actions>Choose the actions</h2><ul>
+<li><strong>Allow Create Records?</strong> controls whether users can start new records. For new workers and certificates, set <code>processSubcontractorCode</code> from the trusted organisation identifier. Check the saved value after each upload.</li><li><strong>Allow Update Records?</strong> controls whether users can change records. Check which fields and workflow stages should be editable. Protect the organisation code from changes by a portal user.</li><li><strong>Allow Delete Records?</strong> controls removal. Leave this off unless removal is an explicit requirement.</li></ul><p><img src=/images/portals-record-actions.jpg alt="Import example showing Yes for Create and Update and No for Delete."></p><p><em>Initial settings observed in one import dialog. Check all three before importing. A read-only design calls for No on each.</em></p><h2 id=worked-example--assigned-certificate-reviews>Worked example — assigned certificate reviews</h2><p>A subcontractor has two coordinators. Both work for the same organisation, but each should see only their own assigned reviews.</p><ol>
+<li>Give two test certificates the same <code>processSubcontractorCode</code> value, <code>KIA-001</code>. Assign one to each coordinator. Give a third certificate a different organisation code, <code>ALD-001</code>.</li><li>In the <code>KIA-001</code> portal, select the certificate process. <a href=/platform/portals/data-access/#match-records-to-the-portal>Match the code on the record to the code on the portal</a>. Choose <strong>Matching conditions and assigned to portal user</strong>.</li><li>For a read-only review, set all three record actions to <strong>No</strong>. Check the configuration before importing.</li><li><a href=/platform/portals/sharing-pages/>Share the review page</a> and check with each test account separately.</li></ol><p><strong>Expected result.</strong> Each coordinator should see only their assigned certificate. Neither should be able to open the other organisation&rsquo;s certificate. If both same-organisation certificates appear, check the visibility mode and assignments. If an unrelated certificate appears, stop and review the organisation filter immediately.</p><h3 id=let-coordinators-upload-certificates>Let coordinators upload certificates</h3><p>For a submission process, keep the same organisation condition. Choose <strong>Matching conditions</strong> if the whole team needs to see each other&rsquo;s uploads, or <strong>Matching conditions and created by portal user</strong> for personal lists. Set <strong>Allow Create Records?</strong> to <strong>Yes</strong>. Check update and delete independently. A new upload should carry the right code and be visible to the people you intended after saving.</p><h3 id=shared-dashboards>Shared dashboards</h3><p>Open <strong>Pages</strong> for the same portal. Confirm the page uses the intended process and that its links and filters support the task. An empty list can reflect a correct access restriction. Compare a known matching record with the current assignment before widening access.</p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p><a href=/platform/portals/data-access/>Secure Data Access</a> · <a href=/platform/portals/partner-profile/>Portal users</a> · <a href=/platform/portals/>Portals overview</a></p></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
-<p>Navigate to <strong>Invite Partner</strong> within the <strong>Administration</strong> section.</p><p><img src=/images/invite-partner-function.jpg alt="Invite partner function"></p></li><li>
-<p>In the <strong>Shared processes</strong> section, click on the <strong>Share a process</strong> button <img src=/images/share-a-process.jpg alt="Share a process button">.</p></li><li>
-<p>The <strong>Create a Shared Process</strong> dialog box opens.</p><p><img src=/images/edit-shared-process.jpg alt="Edit Shared Process dialog box"></p><p>Populate the fields as desired:</p><ul>
-<li>
-<p><strong>Title</strong> - provide a title for the shared process</p></li><li>
-<p><strong>Instructions for partner</strong> - provide instructions for the selected partner</p></li><li>
-<p>Click on the <strong>plus symbol</strong> <img src=/images/add-process.jpg alt="Add shared process"> to add a selected process design to share. Then click on the dropdown list to search for a process to share.</p></li><li>
-<p>Click on the <strong>tick symbol</strong> <img src=/images/edit-selected-process.jpg alt="Edit selected shared  process"> to add the selected shared process. To change the selected shared process properties by clicking on the <strong>Cog/Settings</strong> button <img src=/images/cog-shared-process.jpg alt="Edit selected shared process properties"> or delete the selected shared process by clicking on the <strong>Bin/trash</strong> button <img src=/images/bin-shared-process.jpg alt="Bin button for shared processes">.</p><p><img src=/images/change-selected-prop.jpg alt="Edit selected shared process properties"></p><ul>
-<li>
-<p>If you click on the <strong>Cog/Settings</strong> button <img src=/images/cog-shared-process.jpg alt="Edit selected shared process properties"> a <strong>Process properties</strong> dialog box appears, as shown above, for example Training Request properties. You can check radio buttons for:</p><ul>
-<li>
-<p><strong>Allow partner to create a new process instance</strong> - choose from <strong>Yes</strong> or <strong>No</strong>. If you choose <strong>Yes</strong>, then you are allowing invited partner(s) to create new process instances from the chosen shared process design.</p></li><li>
-<p>A field <strong>Partner user group allowed to create new instances</strong> appears, where you can define the group(s) in the partner organisation, that can create these new process instances. This is the first level of security for processes and dashboards. If you leave the field blank, then anyone in the partner organisation can create process instances.</p></li><li>
-<p><strong>Allow partner delete a process instance</strong> - choose from <strong>Yes</strong> or <strong>No</strong>. If you choose <strong>Yes</strong>, then you are allowing invited partner(s) to delete new process instances from the chosen shared process design.</p></li><li>
-<p>Partner process form visibility mode - choose from <strong>Assigned</strong> or <strong>All forms</strong>. If you choose <strong>Assigned</strong>, then the invited partner(s) can view only assigned form versus all forms, if <strong>All forms</strong> is chosen.</p></li><li>
-<p>When you are finished editing the dialog box, click on <strong>OK</strong>, or else click on <strong>Close</strong> to exit the dialog box at any stage.</p></li><li>
-<p>If you click on the <strong>Bin/trash</strong> button <img src=/images/bin-shared-process.jpg alt="Bin button for shared processes"> then a pop-up appears to <strong>Confirm removal</strong>, choose from <strong>OK</strong> or <strong>Cancel</strong>.</p></li></ul><p><img src=/images/confirm-removal.jpg alt="Confirm removal of selected shared process"></p><ul>
-<li>
-<p>Click on the <strong>Tick symbol</strong> <img src=/images/edit-selected-process.jpg alt="Edit selected shared  process"> to add further selected processes to share.</p></li><li>
-<p>Click on the <strong>Add partner group</strong> button to add one or more partner groups. Click on the <strong>Bin/trash</strong> button <img src=/images/bin-shared-process.jpg alt="Bin button for shared processes"> to delete partner groups.</p><p>Information on dashboard parameters under <strong>Add partner group</strong> is found under the heading below.</p></li></ul></li></ul></li></ul></li></ol><h3 id=shared-dashboards>Shared dashboards</h3><p>There are a set of dashboard parameters under the field <strong>Add partner group</strong>. These are:</p><ol>
-<li>
-<p>Under <strong>Dashboard template</strong> click on the dropdown list to select an existing dashboards to share with the selected processes. If you choose to share a dashboard then you can select parameters:</p><ul>
-<li>
-<p><strong>Dashboard name in partner</strong> - choose from <strong>Use your company name &lsquo;Name of your organisation&rsquo;</strong> or <strong>Same as selected dashboard</strong></p></li><li>
-<p><strong>Make welcome page</strong> - choose from <strong>Yes</strong> or <strong>No</strong>. If you choose <strong>Yes</strong> then the selected dashboard becomes the welcome page for the partner if no other welcome page is configured.</p></li><li>
-<p><strong>Dashboard security</strong> - choose from created partner groups within this field to ensure that <strong>only users</strong> in these partner groups can access the dashboard. This is the method to set security on the dashboard specifically.</p></li></ul></li><li>
-<p>When you are finished editing the dialog box, click on <strong>OK</strong>, or else click on <strong>Close</strong> to exit the dialog box at any stage.</p></li><li>
-<p>Once you have completed configuring or modifying the <strong>Shared Process</strong> you will need to send the shared process to your partner. To do this press the <strong>Send Update</strong> button which appears in the main view of the <strong>Shared processes</strong> section.</p></li></ol><p><img src=/images/send-update-partner.jpg alt="Send Update"></p><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Once you have successfully creating a shared process and dashboard, these will be available in the B2B Portal for partners, for example when your partner users log into the B2B Portal they will be able to see the newly shared dashboard. From here they will be able to see the widgets within the dashboard and interact with the Processes. Go to the <a href=/platform/b2b-portals/data-access/>Secure Data Access</a> to read more about security in shared processes and data sources.</p></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
-<li>
+<a class="btn btn-outline-primary" href=/platform/portals/sharing-pages/>
+<span class=mr-1>←</span>
+Share a page
+</a>
 </li><li>
 <a class="btn btn-outline-primary" href=/platform/portals/partner-profile/>
-Partner Profile <span class=ml-1>→</span>
+Portal users <span class=ml-1>→</span>
 </a>
 </li></ul></main></div></div></div><script src=https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js integrity=sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN crossorigin=anonymous></script>
 <script src=https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js integrity="sha512-UR25UO94eTnCVwjbXozyeVd6ZqpaAE9naiEUBK/A+QDbfSTQFhPGj5lOR6d8tsgbBk84Ggb5A3EkjsOgPRPcKA==" crossorigin=anonymous></script>
