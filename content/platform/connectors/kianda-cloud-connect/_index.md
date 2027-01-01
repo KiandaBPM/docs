@@ -1,74 +1,65 @@
 ---
 title: "Kianda Cloud Connect"
+linkTitle: "Install Kianda Cloud Connect"
 weight: 21
 typora-root-url: ..\..\..\..\static
+description: "Install Cloud Connect on the Windows host, sign in to the intended workspace and verify the host from a data source."
 ---
 
-**Kianda Cloud Connect** is a piece of software that **establishes a secure connection** between your **local machine** and your **Kianda workspace**. This lightweight service works as a data gateway and will sit on your PC or server where data resides that you need to use in your  processes. It allows the data to **travel** from your local machine to the forms and processes without the need for opening firewalls. 
+**Kianda Cloud Connect** links a Windows machine to your workspace so supported connectors can use resources on a private network. A workspace can have several connected machines. Each data source needs a route to the system it uses.
 
-Kianda Cloud Connect authenticates with a workspace admin user created in Kianda and typically runs with the service credentials locally to bridge the workspace to the local machine where it runs. All traffic between the machine and your workspace is performed over https and is encrypted with workspace RSA keys.
+This guide is for the person responsible for the Windows host and workspace connection. If another administrator has already installed Cloud Connect, start with [selecting the right machine](/platform/connectors/data-gateway/#connecting-your-pc-to-kianda-cloud-connect).
+
+## Before installation
+
+- Use the [gateway planning guide](/platform/connectors/data-gateway/) to check the machine, availability and network route. Agree who will maintain the installation and what happens when the machine restarts.
+- Arrange administrator rights on the Windows machine for installation. Confirm the account under which the service will run and the access it needs to the local resource.
+- Have the intended **workspace URL** and an approved Kianda administrator account for the connection. Use a dedicated account. For clients that identify the subscription by username, the email must be unique across subscriptions. If the same address belongs to multiple workspaces, confirm the supported sign-in method with the administrator first.
+- Identify an existing compatible data source or arrange a test connection with its owner. You need permission to open the connection details.
 
 ## Downloading Kianda Cloud Connect
 
-You can download **Kianda Cloud Connect** software in any details page of data source that can  use the cloud connector:
+1. On the intended machine, sign in to Kianda and open **Administration > Data sources**. Open a compatible source such as **File system**.
+2. Locate **Download Kianda Cloud Connect**. For an optional gateway, check whether **Use Kianda Cloud Connect** needs to be selected. If you need a new entry, [read the registration steps](/platform/connectors/#registering-a-datasource) first. Selecting a connector can create an incomplete entry.
+3. Download the package from the workspace. Extract the ZIP to an approved location and identify the Windows Installer package, **CloudConnect.msi**.
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+[![Download Kianda Cloud Connect above the status and connection controls on File system details.](/images/sources-buttons.jpg)](/images/sources-buttons.jpg)
 
-2. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and choose **File system** from the list of data sources provided.
+*The download link appears above Status. Select the image to enlarge it.*
 
-3. You will be automatically brought to the **File system details** page, where you can click on **Download Kianda Cloud Connect** at the bottom of the screen.
+![Extracted package with CloudConnect identified as a Windows Installer Package and setup as an application.](/images/cloud-connector-msi.jpg)
 
-   ![File system detail page](/images/file-system-download-KCCjpg.jpg)
+*Windows can hide file extensions. Use the Type column to identify the installer.*
 
-4. Clicking on Download Kianda Cloud Connect will automatically download a zipped folder. Extract the contents of the folder and open the **Kianda Cloud Connect** Windows Installer Package. You will need administrative privileges on your device in order to install the application.
+> **If Windows blocks the installer or shows an unexpected warning**, stop. Ask IT to verify the download source, publisher and approved version before proceeding. Follow your organisation's installation policy.
 
-   ![Cloud Connect package](/images/cloud-connector-msi.jpg)
+4. Start the verified installer. In the setup wizard, select **Next**, check **Select Installation Folder**, then continue to **Confirm Installation**. Confirm the location before authorising installation.
+5. On **Installation Complete**, choose **Close**. Open **Kianda Cloud Connect** from Windows.
 
-5. Click on the Windows Installer Package **CloudConnect.msi** file.
-
-6. Security on the device may prevent you from installing the app. If the below window appears click on the **More Info** link and then click **Run Anyway**.
-
-7. In the **Welcome to Kianda Cloud Connect Setup Wizard**, follow the installation wizard to install the application. Click **Next**.
-
-8. In the **Select Installation Folder** window, pick a folder where you want to install the software. Click **Next**.
-
-9. In the **Confirm Installation** window, click **Next**.
-
-10. Click on **Yes** in the administrator dialog box to give Kianda Cloud Connect access to your PC.
-
-11. In the **Installation Complete** window click on **Close**. Once installed the application will be available on your desktop as an app.
-
-    ![Kianda Cloud Connect app](/images/kianda-cloud-app.jpg)
-
-12. Double-click the icon to open the application, then follow the steps below to connect your PC to Kianda Cloud Connect.
-
-    
+![Kianda Cloud Connect application in Windows.](/images/kianda-cloud-app.jpg)
 
 ## Connecting your PC to Kianda Cloud Connect
 
-To **establish a connection** between your **Kianda subscription** and your l**ocal machine**, you need to login using a **Kianda** **username** (email) and **password**. Note that the **user** you are trying to establish a connection with **must be an administrator** and needs to be a **unique username** (email). The username you want to establish the connection with **<u>cannot</u>** be used in **more than one Kianda subscriptions** as Kianda Cloud Connect will not be able to tell which subscription you want to connect to.
+1. Check **Machine Identity** in the application. This identifies the PC or server. Keep it available for the administrator selecting the machine in Kianda.
+2. Enter **Kianda Username** and **Kianda Password** for the approved workspace account. If the client shows **Workspace URL**, use your workspace address without a trailing slash, for example `https://training.example.com`. Use the workspace root, leaving off dashboard and process paths.
+3. Choose **Login**. Review the **Cloud Connection** message and select **OK** when the application confirms success. Check the connection log and **Status**. On clients with a colour indicator, green indicates an active connection and red an inactive one.
+4. In the workspace, reopen the data source. Confirm the same machine appears under **Connectors**. Select it for the intended resource, check [connection security](/platform/connectors/connection-security/) and test the connection before relying on it.
 
-To **open** Kianda Cloud Connect on your PC, open the **Kianda Cloud Connect app** installed on your PC, and the dialog box below will open. Note the **version** of Cloud Connect is visible in this dialog box, in this example 2.11.5.
+**Client versions.** Some earlier clients display **Enable Local Server** and a **Local URL**. Use these only for a deployment that requires a separately configured local server. Confirm the URL with the server administrator. If the client lacks **Workspace URL**, check the account and subscription before signing in.
 
-![Kianda Cloud Connect](/images/kianda-cloud-connectv2.jpg)
+## Worked example — verify the installation
 
-1. To establish a connection fill out the following:
-   - **Machine Identity** - automatically sets the identity using the name of your local PC or server that the application has been installed on. This field is an un-editable value that **cannot** be changed.
-   - **Kianda Username** - type in the username/email of the user from your **Kianda subscription** you want to establish a connection with. This username must be **unique across all Kianda subscriptions** and must be an **administrator**. For example you <u>**cannot establish a connection**</u> with a connector@domain.com **<u>if this email is used in more than one subscription</u>**, as Kianda Cloud Connect will not be able to determine which subscription to make a connection with. For more information on users go to [Users and groups](/docs/platform/administration/users/).
-   - **Kianda Password** - type in the password used to login, for the user in the **Kianda Username** field.
-   - **Workspace URL** - Type your workspace URL without the last forward slash. Example https://company.ehswise.com
-   - **Status** - the colour shown denotes if the connection is active, as a **green** colour, or inactive as a **red** colour.
+An administrator has installed the gateway for a training folder. The connection owner needs to know whether the application can reach that folder after the administrator leaves.
 
-2. Click on the **Login** button to establish a connection. It is recommended to have a dedicated Kianda user account that is used solely for the purpose of connecting the data connector to the workspace.
+1. Compare **Machine Identity** on the host with the machine under **Connectors**. Check **Status** in both places.
+2. Use the [File system exercise](/platform/connectors/file-system/#worked-example--list-training-certificates) to confirm a known PDF appears. Check the result with an authorised reader.
+3. At the next planned restart, confirm that Cloud Connect reconnects automatically and repeat the same read. Record the time and result for the person maintaining the host.
 
-3. If the connection succeeded, in the **Cloud Connection** dialog box, click **OK** to complete the connection. Once the connection has been made the log in the dialog box will be populated with messages confirming the login has occurred. A dialog box will open confirming that the connection has been successfully established. When the connection has been established successfully, Kianda Cloud Connect will automatically connect to your subscription when the PC is turned on therefore you do not need to login when the PC is turned on.
+**Expected result.** The intended machine is connected and the same test file is available before and after the planned restart.
 
-   ![Cloud connection established successfully](/images/cloud-connection-established.jpg)
+## Troubleshooting
 
-4. Click on **Clear** to clear the connection log in the body of the dialog box.
-
-5. All established connections will be visible in the **Kianda Cloud Connect Connector** section in any of the datasource connectors that use it, for example **File system** or **SQL Server**.
-
-![Kianda Cloud Connect Connectors section](/images/kianda-cloud-connect-connector.jpg)
-
-The connector is now established and can be used when designing processes. 
+- **Login fails.** Check the workspace address, account status, unique username requirements and network access. Keep passwords out of logs and support tickets.
+- **The host is connected but missing in Kianda.** Confirm the workspace, selected connector and machine identity. Refresh the data source list and reopen the connection.
+- **The host is visible but the test fails.** Verify that the identity accessing the resource can reach the path or server. An interactive Windows user can have different permissions from a service.
+- **The connection drops.** Check for sleep, shutdown, password changes or a network interruption. Record the relevant log time and message before using **Clear**, which clears the displayed log. Ask [Support](/platform/general/support/) for help if needed.

@@ -2,164 +2,77 @@
 title: "Data connectors"
 weight: 6
 typora-root-url: ..\..\..\..\static
-description: "Guides on available data connectors and their options"
+description: "Choose a connector, reuse or register a data source and check what a form can read before giving people access."
 ---
 
-The **Data sources** function is found under **Administration** in the left-hand side menu, and provides an easy way to create connections to ERP, CRM and IT systems. These connections allow you to combine multiple sources of data in one place and from there Kianda processes can use and update the data to creative effective workflows. 
+A **connector** tells Kianda how to work with a particular system. A **data source** is a named connection that uses that connector. For example, two SharePoint data sources could point to a training site and a production site. The same form might read tasks from one list, store documents in a library and display the results on a dashboard.
+
+Decide what each person needs to do. A buyer who picks a task needs to read a list. A rule that changes the task needs permission to update it too. Check which connection, account and resource each action uses.
+
+## Choose a starting point
+
+- **I need choices on a form.** For a short list that rarely changes, enter the choices in a [List field](/platform/controls/input/list/). For records already in Kianda, select the existing process as the data source. For an external list, look for a suitable connection first.
+- **I need to use another system.** [Find an existing connection](#viewing-existing-data-sources) or [register one](#registering-a-datasource) with your administrator.
+- **The files or database are on our network.** Check [where the gateway needs to run](/platform/connectors/data-gateway/).
+- **The connection works for me but a colleague sees the wrong data.** Check [connection users and server-side filters](/platform/connectors/connection-security/) before changing the form.
 
 ## Predefined data connectors
 
-Connecting to data in Kianda is a breeze. You can quickly connect to a data source, for example data in Salesforce, and use this data in Kianda forms and dashboards. The connection is called a **data connector** and Kianda comes with a predefined set of data connectors, these include:
+Open **Administration > Data sources > Add new** to see available types. In **Register a new datasource**, choose the type only when you are ready to create an entry.
 
-- [Active Directory](active-directory/)
-- [DocuSign](docusign/)
-- [Dropbox](dropbox/)
-- [Email](email/)
-- [File system](file-system/) 
-- [FTP](ftp/) 
-- [Google Drive](google-drive/) 
-- [MySQL](mysql/) 
-- [Office 365](office-365/) 
-- [Oracle](oracle-database/) 
-- [PowerShell](powershell/) 
-- [REST Service](/platform/connectors/rest/)
-- [Salesforce](salesforce/)
-- [SAP](sap/)
-- [SharePoint](sharepoint/)
-- [SQL Server](sql-server/) 
+[![A section of the connector picker showing SOAP Service, REST Service, File system, Email, FTP and Dropbox.](/images/sources-choices.jpg)](/images/sources-choices.jpg)
 
-Click on each of the links above to find out more about each data connector. 
+*Select the image to enlarge it. Open an existing data source by name if you only need to use one.*
 
-If you have a data source that is not on the list above, you can use SOAP or REST to easily connect to your data source, go to [SOAP](/platform/connectors/soap) or [REST](https://docs.kianda.com/platform/connectors/rest/) for more information.
+- **Sites, documents and signing** — [SharePoint](/platform/connectors/sharepoint/), [Office 365](/platform/connectors/office-365/), [File system](/platform/connectors/file-system/), [Google Drive](/platform/connectors/google-drive/), [Dropbox](/platform/connectors/dropbox/), [FTP](/platform/connectors/ftp/) and [DocuSign](/platform/connectors/docusign/).
+- **Databases** — [SQL Server](/platform/connectors/sql-server/), [MySQL](/platform/connectors/mysql/) and [Oracle](/platform/connectors/oracle-database/).
+- **Business applications** — [Salesforce](/platform/connectors/salesforce/), [SAP](/platform/connectors/sap/) and [Procore](/platform/connectors/procore/).
+- **Accounts, communications and administration** — [Active Directory](/platform/connectors/active-directory/), [Email](/platform/connectors/email/) and [PowerShell](/platform/connectors/powershell/).
+- **Other services** — check the provider's interface before choosing [REST Service](/platform/connectors/rest/) or [SOAP Service](/platform/connectors/soap/). For a [custom connector](/low-code/connector/), a developer first [registers the definition](/low-code/connector/steps-to-create/). You then configure a named connection.
 
-Use a [custom connector](/low-code/connector/) when the service needs its own settings, metadata or query handling. A connector defines how to reach a system. A data source is a named connection that uses it.
+**SharePoint** and **SharePoint Online** can appear as separate tiles. They have different setup screens. Check the [SharePoint guide](/platform/connectors/sharepoint/) for the option that matches your site's authentication method. Your workspace may also show options such as **ACC / BIM360** and **Stripe**.
 
 ## Viewing existing data sources
 
-Only those with the role **Administrator** or **Manage data sources** have access to the **Datasource management** function. To view any existing data sources:
+1. Open **Administration > Data sources**. If the tool is missing, ask your administrator to check **Administrator** or **Manage datasources** under [workspace roles](/security/workspace-security/#security-privileges-by-role).
+2. Search by name or type. Compare **Name**, **Type and icon**, **Modified**, **Modified By** and **Status**. Use **Refresh data** to update the list.
+3. Open the **name** to inspect the details. Confirm the site, server, database or root folder and which environment it belongs to. A familiar name alone can be misleading.
 
-1. Go to **Administration** > **Data sources** in the left-hand side menu. 
+[![Data sources toolbar with Add new, search, refresh and the five list headings.](/images/sources-header.jpg)](/images/sources-header.jpg)
 
-2. Any existing data sources that have been created for your workspace are shown in the main view under **Datasource management**. 
+*Select the image to enlarge it. Open an existing name to continue setup. Add new starts another registration.*
 
-   ![Existing data connectors](/images/datasource-list.jpg)
+An **incomplete** entry can have missing settings or an unfinished registration. **Ready** indicates the connection has passed its connection check. Verify the operation and the person who will use it, especially before allowing changes to records.
 
-   Data sources are listed by: **Name**, **Type and icon**, **Modified** (as in the date the connector was last modified), **Modified By** (the person who last made changes) and the **Status**, for example **ready** means the connection has been tested and is working, while **incomplete** means that more details still need to be added. 
-
-3. To **search** for a data source, type in the name or type of data source in the **search box**.
-
-4. To **delete** a data source, click on the **Bin/Trash** button ![Bin/Trash button](/images/bin-shared-process.jpg) beside the name of the datasource. You will receive a popup asking to you to confirm deletion by clicking **OK**, or you can exit the deletion by clicking on **Cancel**.
-
-5. To **see the details** of a data source, click on the **name** of the Data source and from there you are brought to the **Data source details** page:
-
-   ![Data source details example](/images/datasource-details-eg.jpg)
-
-6. The details will vary depending on the data source, but there are some common elements:
-
-   - **Display name** - the name of the data source as it will display in your system. Choose something meaningful, as you will use this name in process design to connect your forms to your data source.
-   - **Information about the data source** - this could be a URL, Server name, Client ID, root folder path etc. 
-   - **Authentication details** - this could be a username, password, client secret etc.
-   - Option to use **[Kianda Cloud Connect](#kianda-cloud-connect)**. This software allows you to connect a local system for example a file system, to Kianda. If you enable this feature and download a zip file, you can install the software on your server, allowing the Kianda system to reach your server and get access to data, for example SQL Server, making system integration quick and efficient. 
-   - **Test connection** - all data source detail pages will allow you to test your connection using this button to ensure data exchange can happen.
-   - **Save** - at any time you can save details, even if some parameters need to be completed, allowing you to return to the configuration at any point.
-   - **Security** - all data sources can have different levels of security set up, including administrators for the connection, and users of the connection, see [Setting security for data sources](#setting-security-for-data-sources) for more details.
-   - **Close** - allows you to exit from the data source details page.
-
-   
+**Before changing or removing a connection**, identify its forms, rules, pages and [scheduled tasks](/platform/automation/scheduled-tasks/). Agree how to move those uses first. **Change data source type** and **Delete** affect the connection. For deletion, check the name in the confirmation and cancel if uncertain.
 
 ## Registering a datasource
 
-The video below demonstrates how to create or register a datasource for SharePoint. The procedure shown is similar for other data connectors. Click on the links in [Predefined data connectors](#predefined-data-connectors) to read more on how to connect to different data sources.
+> **Check for an existing entry before choosing a tile.** Selecting **File system** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
 
-**Connecting to SharePoint Data (On-premises or Online) example**
-
-<video width="100%" style="width:100%" controls>
-    <source src="/videos/SharePoint connection.mp4">
-    Your browser does not support the video tag.
-    </source>
-</video>
-
-
-For a custom connector, [register the definition in Developer](/low-code/connector/steps-to-create/) first. Then return to **Administration** > **Data sources** and select **Add new** to configure the connection.
+1. Ask the system owner for the correct environment, authentication method, resource and minimum actions needed. Use a test resource with fictional data for your first check.
+2. Select **Add new**, then the connector. Set a meaningful **Display name**, such as **Training certificates**. Complete the connector's address, authentication and resource settings. Keep credentials out of names, screenshots and process fields.
+3. If the target is on a private network, check **Use Kianda Cloud Connect** and the selected machine. Some types require this option.
+4. Review **Security** before making the connection available. If you have to save first, keep the target restricted to practice data while you finish setup.
+5. Where offered, choose **Test connection**. Check any error against the connector guide. Select **Save**, then **Close**. Reopen the saved connection and verify the target and restrictions.
 
 ### Kianda Cloud Connect
 
-Kianda Cloud Connect (KCC) is available with the following data sources, allowing you to streamline data system integration:
-
-- Active Directory
-- Email
-- File System
-- FTP
-- MySQL
-- Oracle
-- PowerShell
-- REST
-- SAP
-- SharePoint
-- SQL Server
-- SOAP
-
-You can enable KCC when you **add a new** data source from the main by datasource management page:
-
-1. Fill out details for your data source in the **data source details** page.
-2. Check the checkbox beside **Kianda Cloud Connect**.
-3. A link appears to **Download Kianda Cloud Connect**. Click on this link to download the software.
-4. Click on the **setup file** in the zip package and step through the wizard to install Kianda Cloud Connect.
-
-​	For more information go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/).
+Use [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/) when a supported connection needs a machine with local access. **File system** requires it. Other connectors, including SQL Server, MySQL, Oracle, SharePoint, Active Directory, Email, FTP, PowerShell, SAP, REST and SOAP, can offer it depending on configuration. Check the actual details page before installing anything.
 
 ### Setting security for data sources
 
-All data sources can have security added at different levels, for example at a role level and even database query level.
+Open the connection and select **Security**. Set **Connection administrators** for editing and **Connection users** for queries. An empty users list allows any user through that setting. Check **Enable B2B** explicitly. For a restricted source, review the profile filters, exceptions and handling of other queries. Follow [Secure a data source](/platform/connectors/connection-security/) to test the result.
 
-To enable security for datasources:
+## Worked example — use a task from SharePoint
 
-1. From the left-hand side menu, go to **Administration** > **Data sources**.
+A buyer needs to select a maintenance task. The administrator has already connected a training site that contains a **Tasks** list.
 
-2. Click on an existing data source **name** or click on **Add new** to create a new data source.
+1. Confirm the training connection and ask the list owner for a fictional task with a known **ID** and **Title**.
+2. In [Designer](/platform/designer/), add a [List field](/platform/controls/input/list/) called **Task**. Set **List source** to **Data source**, then choose the training connection and **Tasks**.
+3. Use **Title** for **Display field**, **ID** for **Value field** and **Title** for **Sort by**. In the test form, pick the task and compare the selected value with its known ID.
+4. If the form needs more details, use [Find items](/platform/rules/data/find-items/) to read by that ID. Clear previous results before a new lookup so an unsuccessful match cannot leave the previous task on screen.
 
-3. In the data source details screen, click on the **Security** button.
+**Expected result.** The buyer sees the task title and the form uses its ID. Two tasks can share a title. Use a more descriptive display column if the buyer cannot tell them apart. Verify with a second account that should have no access.
 
-4. The **Security settings** dialog box opens. 
-
-   ![Security settings for data sources](/images/security-settings-datasource.jpg)
-
-5. Fill out the details:
-
-   - **Connection administrators** - click on the dropdown list to choose from **Users** and/or **Groups** who can edit the connection settings. If left blank any user with the role **Administrator** can edit the connection. See [Users and groups](/platform/administration/users/) for more details on how to add users and groups to the workspace.
-   - **Connection users** - click on the dropdown list to choose from **Users** and/or **Groups** who are allowed to query data using this connection. If left blank any user can query data using the datasource.
-   - **Enable B2B** - if you check the checkbox, this allows B2B external users to query the connection. The **Enable partner default query parameters** checkbox appears.
-
-6. Check/Uncheck **Enable partner default query parameters**. If you check the checkbox, you can define default query parameters that are applied to any partner originated query. Parameters defined here take precedence over any design time queries. Click on **Add mapping** to choose a query type and table/operation as follows:
-
-   - **Query type** - choose from **Create, Read, Update, Delete** (CRUD). These CRUD operations allow you to create, read, update and delete records within your datasource.
-
-   - **Table/Operation** - click on **Select a table** to select a resource within the data connector. Click on **OK** when you are finished editing, or **Close** at any time to exit the dialog box.
-
-   - **Query parameters** - when a datasource resource is chosen, for example a SharePoint list called 'Countries' below, then you will have an option to set conditions for filtering data. 
-
-     ![Query parameters](/images/query-parameters-security.jpg)
-
-     Click on **Filter conditions** to open an **Edit conditions** dialog box and from there click on **Add a conditions group**.
-
-7. If you choose to set conditions using the steps above, then in the **Edit conditions** dialog box, you can set conditions based on data source parameters, operators and form fields.
-
-   - The parameter on the left comes from the **data source**, for example for SharePoint, there are 18 possible values listed in [SharePoint parameters](/platform/connectors/sharepoint/#sharepoint-parameters). See [Data sources](/platform/connectors/) for information about other data connectors.
-
-   ![Edit conditions dialog box in Security settings](/images/edit-conditions.jpg)
-
-   - Within this dialog box you can also use different operators, for example **Equals** as shown above. See [Conditions](/platform/rules/general/add-conditions/) for more details on using conditions in Kianda. 
-
-   - The right-most field relates to the B2B Portal and B2B User. There are standard options listed below:
-
-     - **Main Contact Name –** the first name and last name of the Partner
-     - **Main Contact Email –** the email of the Partner
-     - **Partner Company Name –** the Partner organisation of the Partner  
-     - **Partner Current User Name –** the user within the B2B Portal that is accessing the datasource
-     - **Partner Current User Email –** the user's email within the B2B Portal that is accessing the datasource
-
-     ![B2B form parameters](/images/b2b-parameters.jpg)
-
-   - When you have added conditions click on **OK**, or click on **Close** at any time to exit the dialog box.
-
-8. When you are finished editing the security settings dialog box, click on **OK**, or click on **Close** at any time to exit the dialog box.
+If the connection test succeeds but the list is empty, check the selected site and resource, the account used in the other system, the user's [connection access](/platform/connectors/connection-security/) and any field conditions. If the list works but updating fails, check the **Update** operation separately.
