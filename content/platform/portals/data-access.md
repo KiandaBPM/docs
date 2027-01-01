@@ -1,156 +1,96 @@
 ---
-title: "Secure Data Access"
-linkTitle: "Secure Data Access"
-weight: 3
+title: "Secure portal data access"
+linkTitle: "Secure data access"
+weight: 6
 typora-root-url: ..\..\..\..\static
 ---
 
 ## Introduction
 
-Access to the B2B Portal is controlled through standard user and group creation, dashboard security and through how the Shared Processes and Dashboards are defined.
+The **portal account** identifies the organisation. The **subaccount** identifies the person signed in. To protect worker profiles and certificates, match the subcontractor code on each record to the code inherited from the portal account. You can also require the person to be the creator, assignee or modifier.
+
+The Kianda API recognises portal users and applies the configured process filters on the server. These filters apply when a custom page requests the process records too. A page filter can help a person find a certificate. Hiding a link or a widget cannot restrict access to the underlying record.
 
 ## When to use
 
-B2B Portals are a means of connecting your clients to your Kianda subscription through their own subscription. This provides a means of allowing your clients to interface with processes you have already created, be it through updating existing processes, deleting processes or creating processes. Access to the B2B Portal can be controlled by your own administrator and each B2B portal can have multiple users for your clients.
+Plan access before sharing a process or page. Repeat the checks when you clone a portal, change a matching value, add a new source or change who is responsible for a record.
+
+## Prepare the two values
+
+| Where | What to check |
+| --- | --- |
+| Portal account | [Onboarding](/platform/portals/automate-onboarding/#update-the-portal-account) assigns a unique code, such as `KIA-001`, to the organisation. Its subaccounts inherit this identifier. |
+| Process record | Each worker profile and certificate stores the owning organisation's code in a protected field. |
+
+In this example, both processes use a field called `processSubcontractorCode`. Use an approved source for its value. For a new portal upload, populate it from the portal's verified identifier. For a record created internally, use the approved subcontractor associated with the work. Prevent a user from changing the owning organisation through a form or update. Check existing records for missing, incorrect or duplicate organisation mappings before sharing the process.
 
 ## How to get started
 
-To share data with B2B portal users, there are a number of steps involved starting with:
+<a id="create-users-and-groups-for-the-b2b-portal"></a>
 
-a) [Creating users and groups](#create-users-and-groups-for-the-B2B-portal) 
+### Identify the person and organisation
 
-b) [Create dashboards to share](#create-dashboards-to-share)
+Use **Administration > Portals** and open the intended organisation. Check **Users** and **Properties**. Identify the [subaccounts](/platform/portals/partner-profile/) you will test, their common portal account and each person’s tasks. Use fictional records and separate authorised test identities.
 
-c) [Create shared processes and attach dashboards to share](#create-shared-processes-and-attach-dashboards-to-share)
+<a id="create-dashboards-to-share"></a>
 
-These steps are covered within the headings below. In addition you can manage [data access at a datasource level](#data-access-at-a-datasource-level), click on the link to see more details. 
+### Check the page and its sources
 
-### Create users and groups for the B2B portal
+Under **Pages**, identify the [page](/platform/portals/sharing-pages/) that leads to the work. Check the source behind each list, count and link. A custom page can present data from several sources. Review each source even if the page itself opens correctly.
 
-1. To begin create **Users** and **Groups** for the B2B portal. If you are an **administrator,** navigate to the **Administration** section in the left-hand side menu and click on **Users**.
+<a id="create-shared-processes-and-attach-dashboards-to-share"></a>
 
-2. Within this page you will be able to view all existing **Users** and **Groups**  in the portal. In the left-hand side, under **Users** you can see user names,  emails, role and if they are active or not. All existing **Groups** can be seen in the right-hand side of the screen. Here you can see group names and the number of members.
+### Match records to the portal
 
-      ![Users main view](/images/user-main-view.jpg)
+1. Under **Processes**, open the [process import configuration](/platform/portals/shared-process/#how-to-get-started). Check the process ID and select the intended visibility mode.
+2. Select **Process filter conditions**. In **Edit conditions**, select **Add a conditions group**.
+3. On the left, choose the record field that holds the code, `processSubcontractorCode` in this example. Set the operator to **Equals**.
+4. On the right, select the current portal's corresponding code property. Confirm that it resolves to the identifier saved during onboarding. A portal whose account has `KIA-001` should match records for `KIA-001`. Use a property reference so that the same template works for the next subcontractor.
+5. Check every group. If a second condition is required, use **And**. Check that no **Or** branch allows a record from another organisation. Choose **OK**, then check the [visibility mode and permitted actions](/platform/portals/shared-process/#choose-a-visibility-mode) before importing.
+6. Repeat for each process used on the page. For example, set the filter on both **Worker profiles** and **Certificates**.
 
-3. For full details on how to create, edit and delete users and groups go to [Users](/platform/administration/users/).
+> **If the code is missing**, pause setup. The choices can include **Portal title**, **Portal path** and [custom attributes](/platform/portals/portal-attributes/). Verify the definition, saved value and mapping for the code property. Substituting a title, URL or a fixed `KIA-001` in a reusable template could expose the wrong records.
 
-### Create dashboards to share
+![The flow first compares the record code with the portal code. A matching record must also be assigned to the signed-in person. Failing either check excludes it.](/images/portals-match.svg)
 
-1. Within your own portal you may then wish to create **Dashboards** to share. Dashboards provide a convenient way to gain insights into how your business processes are performing. They offer easy reporting, permissions management, quick build, condition-based filtering amongst other features. For details on how to get started with dashboards go to [Dashboards](/platform/pages/). 
+*Illustration of Matching conditions and assigned to portal user. Other process security rules can further restrict access.*
 
-### Create shared processes and attach dashboards to share
+A process may also use automatic rules to restrict record access. Review [process security](/platform/rules/workflow/process-security/) with the designer and check the combined result.
 
-1. When the dashboard that you want to share within your **B2B portal** has been created, then you can control access by two means: a) Using the **Shared Processes** feature within **Invite partner** within **Administration** and b) within the B2B portal itself. 
+## Worked example — check the organisation boundary
 
-2. To implement a) go to **Administration** > **Invite partner** and within the **Shared processes** section, click on **Share a process**.
+Use two test portals, **Kianda** (`KIA-001`) and **Alder Engineering** (`ALD-001`). Alex and Sam are different subaccounts under Kianda. Give both the same permissions for this exercise. Test the same certificates first with **Matching conditions**, then with **Matching conditions and assigned to portal user**.
 
-3. Type in a **Title** and **Instructions for partner**, click on the **plus symbol** ![Add shared process](/images/add-process.jpg) to add a selected process design to share.
+| Test certificate | What Alex should see |
+| --- | --- |
+| `KIA-001`, assigned to Alex | Visible in both modes. |
+| `KIA-001`, assigned to Sam | Visible with the code match alone. Excluded when assignment is required. |
+| `ALD-001`, assigned to Alex in error | Excluded in both modes. Assignment cannot override the organisation check. |
+| Blank code, assigned to Alex | Must remain inaccessible. Treat any exposure as a failed test. |
 
-4. Then click on the dropdown list to search for a process to share.	
+1. Sign in as Alex. Compare the list, total and authorised direct links to the test records. With only these four certificates and no further restrictions, Alex should see **two**, then **one**.
+2. Repeat as Sam. With assignment required, Sam should see only Sam's certificate. Sign in with an Alder test user and confirm neither Kianda certificate opens.
+3. In a separate creation test, let Alex upload a fictional certificate. Inspect the saved code as an administrator. Verify the record from Alex's session and check that the Alder user cannot open it. Check update and delete permissions separately.
 
-5. Click on the **tick symbol** ![Edit selected shared  process](/images/edit-selected-process.jpg) to add the selected shared process.
-
-6. Click on the **Add partner group** button to add a group from step 3 and click on **Dashboard template** to add the desired Dashboard (from step 4) to share. Security can be set on this dashboard so that only a defined group can see the dashboard - click on the field under **Dashboard security** to add in a named 'partner group' to enable access to this group only. 
-
-   ![Edit Shared Process dialog box](/images/edit-shared-process.jpg)
-
-7. Add as many shared dashboards and partner groups as needed using the previous instructions. In addition the level of access for each shared process can be controlled through system settings. Click on the on the **tick symbol** ![Edit selected shared  process](/images/edit-selected-process.jpg) to change the shared processes details, and then click on the **Cog/Settings** button ![Edit selected shared process properties](/images/cog-shared-process.jpg) and edit the details within the **Process properties** dialog box, for example as shown for a Training Request process below.
-
-   ![Edit selected shared process properties](/images/change-selected-prop.jpg)
-
-8. Within the **Process properties** dialog box you can check radio buttons for:
-
-   - **Allow partner to create a new process instance** - choose from **Yes** or **No**. If you choose **Yes**, then you are allowing invited partner(s) to create new process instances from the chosen shared process design. A field **Partner user group allowed to create new instances** appears, where you can define the group(s) in the partner organisation, that can create these new process instances. If you leave the field blank, then anyone in the partner organisation can create process instances.
-   - **Allow partner delete a process instance** - choose from **Yes** or **No**. If you choose **Yes**, then you are allowing invited partner(s) to delete new process instances from the chosen shared process design.
-   - **Partner user group allowed to create new instances**- choose from the **Partner user groups** that you created previously. By selecting a group here this dictates who can enter the process. Thus, defining a sub set of your B2B Portal users which can interact with that specific process.
-   - **Partner process form visibility mode** - choose from **Assigned** or **All forms**. If you choose **Assigned**, then the invited partner(s) can view only assigned form versus all forms, if **All forms** is chosen.
-
-9. When you are finished editing the dialog box, click on **OK**, or else click on **Close** to exit the dialog box at any stage.
-
-   
+Use **Preview** for layout and separate signed-in sessions for access checks. If any excluded record opens, stop the rollout and review the process conditions, identifier mapping and security rules before proceeding.
 
 ## Data access at a datasource level
-When a **process** is shared within the B2B portal, you may choose to include one or more of your datasources. You may not wish to share all records from the datasource within the B2B portal, so you can limit access within the datasource itself. B2B Security can be enabled with the following datasources:
 
-- Active Directory
-- Docusign
-- Dropbox
-- Email
-- File system
-- FTP
-- Global Payments
-- Google Drive
-- MySQL
-- Office 365
-- Oracle
-- PowerShell
-- REST Service
-- Salesforce
-- SAP
-- SharePoint
-- SQL Server
-- SOAP Service
+For a page or process using a [data connection](/platform/connectors/), ask the connection administrator to review **Administration > Data sources**, select the connection and open **Security**.
 
-1. Go to **Administration** > **Data sources**. 
+- Check **Connection administrators** and **Connection users** separately.
+- **Enable B2B** allows external B2B users to query the connection. Review the need for external queries before enabling it.
+- Where available, review **Enable data filtering based on user profile parameters**. Check the relevant resource, operation and conditions for the connector. Older material may refer to partner default query parameters.
 
-2. From the Datasource management main view, click on a data source that has already been created with a status of **ready**, by clicking on the **name** of the data source, or create a new Data source by clicking on **Add new**, see [Data sources](/platform/administration/datasources/) for more details.
+Check read, create, update and delete requirements separately. Record which table or operation each condition protects. Do not assume that a filter for one read operation covers other operations or that a user profile value is the same as a portal attribute. If the expected options are missing, have the connection administrator verify the connector and its access model before sharing data.
 
-   ![Datasource management view](/images/datasource-management.jpg)
+## Troubleshooting
 
-3. In the **Data source details** screen, click on the **Security** button ![Security button](/images/security-button.jpg).
-
-4. In the **Security settings** dialog box, complete the fields as shown on screen, starting with **Connection administrators**.
-
-   ![Security settings dialog box](/images/security-settings.jpg)
-
-   **Connection administrators** - only users or groups listed here are allowed to modify the connection settings. Click on the dropdown list to choose **Users** and/or **Groups**. If you leave the field blank, all **Administrators** and those users with the **Manage datasources** role can edit the connection.
-
-5. Complete the field for **Connection users**. Only users or groups listed here are allowed to query data using this connection. Click on the dropdown list to choose **Users** and/or **Groups**. If you leave the field blank, any user can query data within the datasource.
-
-6. Check/Uncheck **Enable B2B**. If you check the checkbox, this allows B2B external users to query the connection. The **Enable partner default query parameters** checkbox appears.
-
-7. Check/Uncheck **Enable partner default query parameters**. If you check the checkbox, you can define default query parameters that are applied to any partner originated query. Parameters defined here take precedence over any design time queries. Click on **Add mapping** to choose a query type and table/operation as follows:
-
-   - **Query type** - choose from **Create, Read, Update, Delete** (CRUD). These CRUD operations allow you to create, read, update and delete records within your datasource.
-
-   - **Table/Operation** - click on **Select a table** to select a resource within the data connector. Click on **OK** when you are finished editing, or **Close** at any time to exit the dialog box.
-
-   - **Query parameters** - when a datasource resource is chosen, for example a SharePoint list called 'Countries' below, then you will have an option to set conditions for filtering data. 
-
-     ![Query parameters](/images/query-parameters-security.jpg)
-
-     Click on **Filter conditions** to open an **Edit conditions** dialog box and from there click on **Add a conditions group**.
-
-8. If you choose to set conditions using the steps above, then in the **Edit conditions** dialog box, you can set conditions based on data source parameters, operators and form fields.
-
-   - The parameter on the left comes from the **data source**, for example for SharePoint, there are 18 possible values listed in [SharePoint parameters](/platform/connectors/sharepoint/#sharepoint-parameters). See [Data sources](/platform/connectors/) for information about other data connectors.
-
-   ![Edit conditions dialog box in Security settings](/images/edit-conditions.jpg)
-
-   - Within this dialog box you can also use different operators, for example **Equals** as shown above. See [Conditions](/platform/rules/general/add-conditions/) for more details on using conditions in Kianda. 
-
-   - The right-most field relates to the B2B Portal and B2B User. There are standard options listed below:
-     - **Main Contact Name –** the first name and last name of the Partner
-     - **Main Contact Email –** the email of the Partner
-     -  **Partner Company Name –** the Partner organisation of the Partner  
-     - **Partner Current User Name –** the user within the B2B Portal that is accessing the datasource
-     - **Partner Current User Email –** the user's email within the B2B Portal that is accessing the datasource
-
-     ![B2B form parameters](/images/b2b-parameters.jpg)
-     
-   - When you have added conditions click on **OK**, or click on **Close** at any time to exit the dialog box.
-
-9. When you are finished editing the security settings dialog box, click on **OK**, or click on **Close** at any time to exit the dialog box.
-
-
+- **Everyone in one portal sees an empty list.** Compare a known record's stored code with the identifier saved on the portal account. Check the [onboarding result](/platform/portals/automate-onboarding/#check-the-result-before-retrying) and the right side of the condition.
+- **Only one person is missing a record.** Compare the creator, assignment or modifier with the signed-in subaccount, then review any process security rules.
+- **An upload disappears after saving.** Check the new record's code and the selected visibility mode. The creator might have assigned it to a colleague.
+- **A lookup fails.** Check the connection's permitted users and query restrictions. Keep the organisation condition in place while investigating.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-To read more about User and group management, go to [Users](/platform/administration/users/).
-
-To read more about Dashboards, go to [Dashboards](/platform/pages/).
-
-To read more about Conditions, go to [Conditions](/platform/rules/general/add-conditions/).
-
-To read more about data source parameters, go to [Connectors](/platform/connectors/) and from there navigate to the different predefined data connectors.
+[Shared processes](/platform/portals/shared-process/) · [Portal properties and attributes](/platform/portals/portal-attributes/) · [Conditions](/platform/rules/general/conditions/)

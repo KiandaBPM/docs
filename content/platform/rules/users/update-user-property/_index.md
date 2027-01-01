@@ -59,6 +59,10 @@ For example, Avery selects Casey in the picker. If Avery is an end user, Avery c
 
 Use **+** for another property and give it a separate source field. The bin beside a row removes the mapping. Check the choices in **User property to update** for your workspace. A property available to Get may be absent from Update.
 
+### Set identifiers after portal creation
+
+In [subcontractor onboarding](/platform/portals/automate-onboarding/#update-the-portal-account), the portal rule returns the organisation's **partner account**. Use that result as the target and the approved subcontractor code as the value. Run the update with the required permissions after confirming successful creation and a valid returned account. Choosing **Current user** would target the person running the rule. The organisation's subaccounts inherit the identifiers from the portal account.
+
 ### Editing, deleting or duplicating rules
 
 Select the button and open **Rules**. Select the rule title to edit it. Use the switch to disable it, the copy icon to duplicate it or the bin to delete it. Keep copies disabled until you have checked the target account, property and conditions.

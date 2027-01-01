@@ -140,7 +140,9 @@ Select the field or button that triggers the rule and find the rule under **Rule
 
 ### User tip ![Target icon](/images/05.png)
 
-For a partner process, confirm that the [partner profile](/platform/portals/partner-profile/) and [shared process](/platform/portals/shared-process/) are configured. The partner organisation must enable [process security](/security/process-level-security/#process-security-settings) on the target. Where **Process source** is available, choose **Partner process**, select the partner and verify the target design before mapping fields.
+Where **Process source** offers **Partner process**, select the partner and verify the target design before mapping fields. Confirm that the partner organisation has enabled [process security](/security/process-level-security/#process-security-settings) on the target.
+
+To let subcontractors work on records through their own portal, [share the process](/platform/portals/shared-process/) and [match records to the portal account](/platform/portals/data-access/#match-records-to-the-portal).
 
 ### What's next  ![Idea icon](/images/18.png)
 

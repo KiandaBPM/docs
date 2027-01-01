@@ -6,6 +6,8 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
+Use this guide if you maintain an existing workflow that uses **Invite partner**. For a new subcontractor portal, start with [Administration > Portals](/platform/portals/b2b-portals/) or [create a portal from a template after approval](/platform/portals/automate-onboarding/).
+
 **Invite partner** gives an external organisation an invitation to a shared process. Decide which process the organisation should use and who should receive the invitation. Kianda can email the invitation or store the invitation link in a form field for separate delivery.
 
 Check the share and its access settings before running the rule. Choosing separate delivery still creates an invitation link.
@@ -20,7 +22,7 @@ Choose this rule when an approved contact needs an invitation. To select a partn
 
 ## Before getting started
 
-1. Confirm the [B2B portal](/platform/portals/) is set up. Ask an **Administrator** or someone with **Manage partners** to check the [shared process](/platform/portals/shared-process/) under **Administration > Invite partners** and review the [access granted](/platform/portals/data-access/).
+1. Ask the administrator to confirm that the workspace supports this invitation workflow, that the share already exists and that the intended organisation has the right access. If the task is to add a person to an existing portal, [add a subaccount](/platform/portals/partner-profile/#how-to-get-started).
 2. Copy the **Title** of the shared process. If the design is **Supplier review** and the share is **Supplier review - Birch**, the value for **Shared process name** must be **Supplier review - Birch**.
 3. With permission to edit the test process, open **Administration > Designer**. Add [Text box](/platform/controls/input/textbox/) fields for the seven values below and a separate [Button](/platform/controls/actions/button/) called **Invite supplier**. For link delivery, add an **Invite link** Text box and restrict who can see it.
 
@@ -64,7 +66,7 @@ The address is fictional. Confirm the approved recipient and the exact share wit
 
 *No adds a destination for the link. Treat the link as private.*
 
-If you have set up a partner account in advance, select the User picker that holds it under **Partner account**. Confirm that it identifies the intended partner. See [Partner profile](/platform/portals/partner-profile/) for the acceptance process.
+If you have set up a partner account in advance, select the User picker that holds it under **Partner account**. Confirm that it identifies the intended partner. For the distinction between an organisation and the people who sign in, see [Portal accounts and subaccounts](/platform/portals/partner-profile/).
 
 > **Choosing No changes delivery. The rule still generates an invitation link when it runs.** To inspect the settings without inviting anyone, select **Close** and leave the rule unapplied. Select **OK** only when you want to keep the configuration.
 

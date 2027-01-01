@@ -6,7 +6,9 @@ typora-root-url: ..\..\..\..\..\static
 
 ## Introduction
 
-**User rules** connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person's profile. Inviting an external partner is a separate operation.
+**User rules** connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person's profile.
+
+For [subcontractor onboarding](/platform/portals/automate-onboarding/), use **Update user property** to store the organisation’s identifiers on the portal account returned by the portal rule.
 
 Decide whether the next step needs the user selection itself or a value such as a name or email address.
 
@@ -14,12 +16,12 @@ Decide whether the next step needs the user selection itself or a value such as 
 
 A buyer knows a reviewer's email address. The purchase request needs a **User picker** to identify the reviewer and a **Text box** to print their name. Use **Lookup user by property** to find the account, then **Get user property** to copy its display name.
 
-| What do you need to do? | Choose under **Users** | Where does the result go? |
+| Task | Rule | Result |
 | --- | --- | --- |
 | Find an account from an email address | [Lookup user by property](/platform/rules/users/lookup-user-by-property/) | A User picker on the form |
-| Show a profile value for someone you already know | [Get user property](/platform/rules/users/get-user-property/) | A form field, such as **Requested by** |
-| Change a phone number on an account | [Update user property](/platform/rules/users/update-user-property/) | Your own profile, or any user's profile if you are an administrator |
-| Invite a supplier to a shared process | [Invite partner](/platform/rules/users/invite-partner/) | An invitation email or a link stored in a field |
+| Show a profile value for someone you already know | [Get user property](/platform/rules/users/get-user-property/) | A field on the form |
+| Change a phone number on an account | [Update user property](/platform/rules/users/update-user-property/) | Your own profile, or any profile for admins |
+| Invite a supplier in an existing partner flow | [Invite partner](/platform/rules/users/invite-partner/) | An email or a link stored in a field |
 
 ![Get copies Display Name from a profile to Requested by on the form. Update writes New phone from the form to Phone number on a profile.](/images/user-rule-direction.svg)
 
