@@ -8,6 +8,8 @@ description: "Low-code development guides. Developers start here"
 
 Kianda is a low-code development platform designed for web developers who want to create robust business process applications without getting bogged down in complex coding tasks. Because Kianda is built on open web technologies—primarily **CSS**, **JavaScript**, and micro-services—you can put your existing skills to work right away. Instead of grappling with proprietary systems, you’ll find familiar tools and frameworks, making it straightforward to build and customize applications to meet your organization’s needs.
 
+**Taking a form to a site with poor coverage?** [Install Kianda as a PWA](/low-code/pwa/), prepare the device and check a submission when you reconnect.
+
 ## Key Technologies Under the Hood
 
 Kianda’s front-end leverages established, open-source tools including **Ember.js**, **Bootstrap**, and features like web sockets and AJAX for real-time, responsive interfaces. This front-end stack lets you quickly create modern, dynamic user experiences using the same skills you apply every day in web development.
