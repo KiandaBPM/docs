@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="312" viewBox="0 0 424 312" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Which system makes the request?</title>
+  <desc id="description">An instance event sends a GET request from Kianda to a receiver. To run an on-demand task, an external caller sends a POST request to Kianda.</desc>
+  <rect x="1" y="1" width="422" height="310" rx="14" fill="#f3f7fc" stroke="#bfd0e3"/>
+  <g fill="#163659" font-weight="bold">
+    <text x="20" y="32" font-size="21">Which system makes the request?</text>
+    <text x="20" y="67" font-size="17">A record changes in Kianda</text>
+    <text x="20" y="188" font-size="17">Another system calls a task</text>
+  </g>
+  <g fill="#fff" stroke="#9bb6d2">
+    <rect x="20" y="83" width="110" height="49" rx="8"/>
+    <rect x="293" y="83" width="111" height="49" rx="8"/>
+    <rect x="20" y="204" width="110" height="49" rx="8"/>
+    <rect x="293" y="204" width="111" height="49" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#153454" font-size="18" font-weight="bold">
+    <text x="75" y="114">Kianda</text>
+    <text x="348" y="114">Receiver</text>
+    <text x="75" y="235">Kianda</text>
+    <text x="348" y="235">Caller</text>
+    <text x="212" y="103" fill="#00685f">GET</text>
+    <text x="212" y="224" fill="#154e9c">POST</text>
+  </g>
+  <path d="M142 115H280m-11 -9L280 115l-11 9" fill="none" stroke="#00685f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M281 236H143m11 -9L143 236l11 9" fill="none" stroke="#154e9c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="16" fill="#244568">
+    <text x="20" y="155">Destination · The service’s callback URL</text>
+    <text x="20" y="278">Destination · The generated task URL</text>
+  </g>
+</svg>
