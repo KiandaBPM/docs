@@ -27,7 +27,7 @@ Request an access token The request below uses Kianda&rsquo;s existing password-
 Use your workspace&rsquo;s HTTPS URL for token and API requests.
 Request an access token The request below uses Kianda&rsquo;s existing password-grant interface.
  OAuth security guidance: RFC 9700, section 2.4 states that the resource owner password credentials grant must not be used.">
-<meta itemprop=wordCount content="406">
+<meta itemprop=wordCount content="407">
 <meta itemprop=keywords content><meta name=twitter:card content="summary">
 <meta name=twitter:title content="Authentication">
 <meta name=twitter:description content="Kianda REST APIs use OAuth 2.0 bearer tokens. Requests run with the authenticated user&rsquo;s permissions, so the user must have access to the data and operations your integration requires.
@@ -52,14 +52,14 @@ Request an access token The request below uses Kianda&rsquo;s existing password-
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8e325919788e1f8f7b001955ccaac536.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.b759513a0824a6a8f5bc9db7572499ba.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8e325919788e1f8f7b001955ccaac536.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.b759513a0824a6a8f5bc9db7572499ba.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -829,7 +829,7 @@ Request an access token The request below uses Kianda&rsquo;s existing password-
 <td><code>grant_type</code></td><td><code>password</code></td></tr><tr>
 <td><code>username</code></td><td>The Kianda user&rsquo;s username.</td></tr><tr>
 <td><code>password</code></td><td>The Kianda user&rsquo;s password.</td></tr><tr>
-<td><code>scope</code></td><td>The target workspace&rsquo;s subscription ID.</td></tr></tbody></table><p>For this request, <code>scope</code> identifies the Kianda subscription. Find it under <strong>Administration > Subscription > Subscription Details > Subscription Id</strong>.</p><p>The following example reads credentials and the subscription ID from environment variables. Set <code>KIANDA_USERNAME</code>, <code>KIANDA_PASSWORD</code>, and <code>KIANDA_SUBSCRIPTION_ID</code>, and replace the workspace URL before running it.</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-bash data-lang=bash><span style=display:flex><span>curl --request POST <span style=color:#4e9a06>\
+<td><code>scope</code></td><td>The target workspace&rsquo;s subscription ID.</td></tr></tbody></table><p>For this request, <code>scope</code> identifies the Kianda subscription. Open <strong>Administration > Settings > General Settings</strong>. Under <strong>Company details</strong>, find <strong>Subscription ID</strong>.</p><p>The following example reads credentials and the subscription ID from environment variables. Set <code>KIANDA_USERNAME</code>, <code>KIANDA_PASSWORD</code>, and <code>KIANDA_SUBSCRIPTION_ID</code>, and replace the workspace URL before running it.</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-bash data-lang=bash><span style=display:flex><span>curl --request POST <span style=color:#4e9a06>\
 </span></span></span><span style=display:flex><span><span style=color:#4e9a06></span>  <span style=color:#4e9a06>&#39;https://your-workspace.kianda.com/token&#39;</span> <span style=color:#4e9a06>\
 </span></span></span><span style=display:flex><span><span style=color:#4e9a06></span>  --header <span style=color:#4e9a06>&#39;Content-Type: application/x-www-form-urlencoded&#39;</span> <span style=color:#4e9a06>\
 </span></span></span><span style=display:flex><span><span style=color:#4e9a06></span>  --data-urlencode <span style=color:#4e9a06>&#39;grant_type=password&#39;</span> <span style=color:#4e9a06>\

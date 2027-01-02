@@ -35,7 +35,7 @@
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
-&lt;p>For this request, &lt;code>scope&lt;/code> identifies the Kianda subscription. Find it under &lt;strong>Administration &amp;gt; Subscription &amp;gt; Subscription Details &amp;gt; Subscription Id&lt;/strong>.&lt;/p>
+&lt;p>For this request, &lt;code>scope&lt;/code> identifies the Kianda subscription. Open &lt;strong>Administration &amp;gt; Settings &amp;gt; General Settings&lt;/strong>. Under &lt;strong>Company details&lt;/strong>, find &lt;strong>Subscription ID&lt;/strong>.&lt;/p>
 &lt;p>The following example reads credentials and the subscription ID from environment variables. Set &lt;code>KIANDA_USERNAME&lt;/code>, &lt;code>KIANDA_PASSWORD&lt;/code>, and &lt;code>KIANDA_SUBSCRIPTION_ID&lt;/code>, and replace the workspace URL before running it.&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-bash" data-lang="bash">&lt;span style="display:flex;">&lt;span>curl --request POST &lt;span style="color:#4e9a06">\
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#4e9a06">&lt;/span> &lt;span style="color:#4e9a06">&amp;#39;https://your-workspace.kianda.com/token&amp;#39;&lt;/span> &lt;span style="color:#4e9a06">\

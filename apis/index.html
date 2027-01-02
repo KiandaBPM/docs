@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>REST APIs | Kianda low-code platform for business process automation</title><meta name=description content="Kianda&rsquo;s REST Application Programming Interface (API) can be used to perform operations or methods such as create, update and get/retrieve items …">
+<title>REST APIs | Kianda low-code platform for business process automation</title><meta name=description content="Use Kianda’s REST APIs to work with process records in a workspace. A process design defines the forms, fields and rules. Each saved or submitted …">
 <meta property="og:title" content="REST APIs">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8e325919788e1f8f7b001955ccaac536.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.b759513a0824a6a8f5bc9db7572499ba.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8e325919788e1f8f7b001955ccaac536.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.b759513a0824a6a8f5bc9db7572499ba.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -803,8 +803,8 @@
 <a href=https://docs.kianda.com/apis/>REST APIs</a>
 </li></ol></nav><div class=td-content>
 <h1>REST APIs</h1><header class=article-meta>
-</header><p>Kianda&rsquo;s REST Application Programming Interface (API) can be used to perform operations or methods such as create, update and get/retrieve items on a number of key areas that include:</p><ul>
-<li><strong>Processes</strong> - namely process designs created by <strong>administrators</strong> or <strong>designers</strong> in <a href=/platform/application-designer/designer/>Kianda Designer</a></li><li><strong>Instances</strong> - namely instances of processes or records created by <strong>form users</strong> who have <strong>saved</strong> or <strong>submitted</strong> details in a <a href=/platform/application-designer/process/process-instance/>process instance</a></li><li><strong>Tasks</strong> - namely scheduled tasks created by <strong>administrators</strong> or instigated by processes, as seen in the <a href=/platform/administration/scheduledtasks/>Scheduled tasks</a> function within <strong>Administration</strong></li></ul><p>The following pages introduce APIs for the above. In all cases <a href=/apis/authentication/>Authentication</a> is required for requests.</p><div class=section-index>
+</header><p>Use Kianda’s REST APIs to work with process records in a workspace. A <a href=/platform/designer/>process design</a> defines the forms, fields and rules. Each saved or submitted record is a <a href=/platform/designer/#process-instances>process instance</a>.</p><ul>
+<li><a href=/apis/authentication/>Authentication</a> explains how to obtain a bearer token. Requests use the permissions of the authenticated user.</li><li><a href=/apis/instances/>Instances</a> lets you create, retrieve, update or delete records. Use the instance name for routes containing <code>{name}</code>.</li><li><a href=/apis/summaries/>Summaries</a> lets you search indexed fields, page through matching records and calculate totals or chart series.</li></ul><p>For example, use Summaries to find open inspections, then pass the selected result’s <code>name</code> to Instances to retrieve the full record. If a change triggers a <a href=/platform/automation/scheduled-tasks/>scheduled task</a>, the task can still be running when the API request returns.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>
