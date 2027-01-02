@@ -31,6 +31,8 @@ Start with the person's **Email**. Two people can have the same **Name**. Check 
 
 [![Create new user, Bulk import users and Export CSV on the Users tab.](/images/access-user-tools.jpg)](/images/access-user-tools.jpg)
 
+If your organisation uses [automatic provisioning from Office 365](/platform/connectors/office-365/#check-automatic-user-provisioning), check the latest import before creating a user manually. Kianda maintains the link to the Microsoft account using internal user IDs. Ask the administrator to check that link if you find two possible accounts.
+
 ### Licenses
 
 An active account uses one licence. **Total licenses** is the workspace allocation. **Remaining licenses** is the number still available. With 250 licences and 19 active users you have 231 left. Activating one more changes the remaining count to 230. The allocation stays at 250.

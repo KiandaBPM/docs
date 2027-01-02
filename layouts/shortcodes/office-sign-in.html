@@ -1,0 +1,38 @@
+<style>
+.k-office-check{max-width:43rem;margin:1.2rem auto 1.8rem;border:1px solid #cadaeb;border-radius:12px;background:#fff;color:#152f4c;overflow-wrap:anywhere;line-height:1.5}
+.k-office-check .ko-heading{padding:.8rem 1rem;background:#173654;color:#fff;border-radius:11px 11px 0 0}
+.k-office-check details{padding:0;margin:.65rem}
+.k-office-check summary{cursor:pointer;line-height:1.45;display:list-item;padding:.68rem .85rem;color:#164e8a;background:#f3f7fd;border:1px solid #c9daef;border-radius:.45rem;font-weight:600}
+.k-office-check summary:hover,.k-office-check details[open] summary{color:#112e4c;background:#e6f0fb}
+.k-office-check summary:focus-visible{outline:3px solid #1265ae;outline-offset:2px}
+.k-office-check details p{margin:.65rem .3rem 1rem;padding:.3rem 0 .3rem .8rem;border-left:4px solid #008273}
+.k-office-check details p strong{color:#006052}
+@media print{.k-office-check details{break-inside:avoid}.k-office-check details>p{display:block}}
+</style>
+<section class="k-office-check" aria-label="Microsoft 365 sign-in troubleshooting">
+  <div class="ko-heading"><strong>Find the next check</strong></div>
+  <details>
+    <summary>Microsoft asks for approval during authorisation</summary>
+    <p><strong>Check consent.</strong> Give the tenant administrator the application name and requested permissions for review. Leave the existing provider in place. Enabling directory writes will not resolve a consent request.</p>
+  </details>
+  <details>
+    <summary>The connector list is empty</summary>
+    <p><strong>Check the saved connection.</strong> In this workspace, reopen the Office 365 entry. Check its status, test result and OpenID Connect option. If it is ready but still missing, ask the connection owner to investigate before creating a second entry.</p>
+  </details>
+  <details>
+    <summary>The connection is ready but Microsoft rejects the buyer</summary>
+    <p><strong>Check the Microsoft sign-in attempt.</strong> Ask the identity administrator to find the account, application and time in the <a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors">Microsoft Entra sign-in logs</a>. Use the error code and failure reason to check assignment or policy. Keep security controls in place.</p>
+  </details>
+  <details>
+    <summary>Microsoft accepts the account but Kianda does not open as the buyer</summary>
+    <p><strong>Check the account and workspace.</strong> Compare the tenant and signed-in identity with the intended Kianda user. Ask the administrator to verify the user’s Kianda licence and the link between the accounts. If provisioning is enabled, check the latest import. Resolve any mismatch before creating a user or granting access.</p>
+  </details>
+  <details>
+    <summary>Kianda opens but the register is missing</summary>
+    <p><strong>Check the page.</strong> Open the approved test page by its link. If it opens, review <b>Hide from navigation?</b> and the menu. If access is denied, review <b>Visible to</b> and group membership.</p>
+  </details>
+  <details>
+    <summary>The register opens but the buyer cannot find Request 104</summary>
+    <p><strong>Check the record.</strong> Open the authorised test link. If the record opens, check the List filters and refresh its results. Otherwise review the buyer’s assignment and process permissions. Keep Request 105 private while testing.</p>
+  </details>
+</section>

@@ -23,9 +23,11 @@ For an approved setup, review **Enable single sign-on** and **Sign-in provider**
 
 ### Microsoft 365
 
-Confirm the organisation and account you expect to authenticate. If prompted for an **Office 365 connector**, choose the connection prepared for that organisation under **Administration** > **Data sources**. The [Office 365 connector guide](/platform/connectors/office-365/) covers the permissions and authorisation needed to create one.
+Prepare the [Office 365 connection](/platform/connectors/office-365/) in **Administration > Data sources**. Check the tenant, saved name, OpenID Connect option and connection test with the connection administrator.
 
-If the expected connection is absent, confirm its workspace and status with the connection administrator. Avoid selecting a similarly named connection to see whether it works.
+In **Sign-in options**, choose **Microsoft 365** under **Sign-in provider**. Select the matching **Microsoft 365 connector**. If it is absent, check the saved connection in this workspace before proceeding. Follow the [Microsoft 365 sign-in pilot](/platform/connectors/office-365/sign-in-pilot/) to test the account, page and record access before enabling automatic redirection.
+
+Kianda maintains the link between Kianda users and Office 365 users using internal user IDs. If your organisation uses [automatic user provisioning](/platform/connectors/office-365/#check-automatic-user-provisioning), check which account was provisioned before investigating sign-in.
 
 ### SAML 2.0
 
@@ -56,7 +58,7 @@ If approved local sign-in is required for a defined set of users, review the **S
 
 **Leave “Remember me” unchecked by default** controls the initial state of the checkbox. Review session duration and authentication requirements separately with the identity team.
 
-Select **Save changes** only for an approved configuration with a recovery plan. Use **Back** to leave without saving.
+Select **Save changes** only for an approved configuration with a recovery plan. Use **Back** to leave without saving. If you tried a selection, reload the page before checking the saved settings. Reopening the screen can still show the unsaved choice.
 
 ## Worked example — a buyer can sign in but has no register
 
