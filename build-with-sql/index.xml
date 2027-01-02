@@ -1,8 +1,8 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Build a materials app with SQL Server</title><link>https://docs.kianda.com/build-with-sql/</link><description>Recent content in Build a materials app with SQL Server on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/build-with-sql/index.xml" rel="self" type="application/rss+xml"/><item><title>Build-With-Sql: Connect the PLM pilot database</title><link>https://docs.kianda.com/build-with-sql/database/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/database/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Build a materials app with SQL</title><link>https://docs.kianda.com/build-with-sql/</link><description>Recent content in Build a materials app with SQL on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/build-with-sql/index.xml" rel="self" type="application/rss+xml"/><item><title>Build-With-Sql: Connect the PLM pilot database</title><link>https://docs.kianda.com/build-with-sql/database/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/database/</guid><description>
 &lt;p>Use a SQL table when you need to change a specific row. Use a view to give readers the columns they need from several tables. For example, a material holds a category number. A register can show the category name and the released revision alongside it.&lt;/p>
-&lt;p>&lt;strong>Already connected?&lt;/strong> Skip the installation and go to &lt;a href="#inspect-the-source-in-designer">Inspect the source in Designer&lt;/a>. Keep existing pilot edits. The initial counts apply to a fresh seed.&lt;/p>
+&lt;p>&lt;strong>Already connected?&lt;/strong> Keep existing pilot edits and &lt;a href="#inspect-the-source-in-designer">inspect the source in Designer&lt;/a>. For &lt;strong>MySQL&lt;/strong> or &lt;strong>Oracle&lt;/strong>, skip the scripts and &lt;a href="#use-mysql-or-oracle">match your objects to the example&lt;/a>.&lt;/p>
 &lt;h2 id="set-up-an-empty-pilot">Set up an empty pilot&lt;/h2>
-&lt;p>&lt;a href="https://docs.kianda.com/downloads/kianda-plm-pilot.zip">Download the four SQL scripts together (ZIP)&lt;/a>&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/downloads/kianda-plm-pilot.zip">Download the SQL Server pilot scripts (ZIP)&lt;/a>&lt;/p>
 &lt;p>The scripts target SQL Server 2019 or later and Azure SQL Database. Extract the archive. Run each complete file separately with autocommit enabled. Use a &lt;strong>dedicated empty database&lt;/strong>. The account used to install the schema can be different from the one Kianda uses.&lt;/p>
 &lt;table>
 &lt;thead>
@@ -36,6 +36,33 @@
 &lt;/tbody>
 &lt;/table>
 &lt;p>If your database has a different name, set &lt;code>@ExpectedDatabase&lt;/code> in files &lt;strong>01, 02 and 03&lt;/strong> to match before running them. For example, if it is called &lt;code>PLM&lt;/code>, use &lt;code>N'PLM'&lt;/code>. Connect to the matching database too. Changing the variable does not change the active connection. The scripts do not create logins, grant permissions or send notifications.&lt;/p>
+&lt;h2 id="use-mysql-or-oracle">Use MySQL or Oracle&lt;/h2>
+&lt;p>Connect a practice database using &lt;a href="https://docs.kianda.com/platform/connectors/mysql/">MySQL&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/oracle-database/">Oracle Database&lt;/a>. The download uses SQL Server syntax. Use your own tables and test rows for the following lessons. Wherever the examples show &lt;strong>Kianda PLM Pilot&lt;/strong> or &lt;code>dbo&lt;/code>, choose your own connection and objects.&lt;/p>
+&lt;p>You can build the editor in lessons 2–5 with just two tables. Check these against the &lt;a href="#read-the-diagram">diagram&lt;/a>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Pilot object&lt;/th>
+&lt;th>What to use in your database&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>MaterialCategories&lt;/code>&lt;/td>
+&lt;td>A category key and name. Add a practice category such as &lt;strong>Paper and board&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Materials&lt;/code>&lt;/td>
+&lt;td>A generated positive integer key, unique material code, name, category key and unit of measure. Include a practice row with a known key.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>vwMaterialRegister&lt;/code> (optional)&lt;/td>
+&lt;td>A view that includes the material key, or use the materials table directly. Omit the category name and revision columns if your source lacks them.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use the names and case returned by the picker. For example, if the key appears as &lt;code>MATERIAL_ID&lt;/code>, use &lt;code>row.properties.MATERIAL_ID&lt;/code> in &lt;strong>both&lt;/strong> the condition and the link in the &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/#add-open-to-each-row">Open template&lt;/a>. Keep the URL parameter &lt;code>materialId&lt;/code> so the &lt;a href="https://docs.kianda.com/build-with-sql/load-material/#1-read-the-address">on-load rule&lt;/a> can read it.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/save-material/#2-add-create-item-second">Check the key returned by Create item&lt;/a> before trying a second save. Add the remaining tables and views when you reach &lt;a href="https://docs.kianda.com/build-with-sql/safety-actions/">Safety and Actions&lt;/a> and &lt;a href="https://docs.kianda.com/build-with-sql/approvals/">approvals&lt;/a>. Use your own expected counts and sample codes throughout.&lt;/p>
 &lt;h2 id="read-the-diagram">Read the diagram&lt;/h2>
 &lt;p>&lt;a href="https://docs.kianda.com/images/plm-schema.svg">&lt;img src="https://docs.kianda.com/images/plm-schema.svg" alt="Ten pilot tables. Materials link to categories, suppliers, revisions and actions. Each revision has its own specifications, safety assessment and approval tasks. Each decision belongs to a task.">&lt;/a>&lt;/p>
 &lt;p>&lt;em>Select the diagram to enlarge it. Arrows run from a parent to a dependent table. PK means primary key, FK foreign key and UQ unique. The dashed line is optional.&lt;/em>&lt;/p>
@@ -72,12 +99,15 @@
 &lt;/table>
 &lt;p>Use &lt;code>MaterialCode&lt;/code> to recognise a material, for example &lt;code>MAT-00124&lt;/code>. SQL generates &lt;code>MaterialID&lt;/code>. The number in the code and the primary key can be different. Even &lt;strong>revision 2&lt;/strong> only has meaning within a particular material.&lt;/p>
 &lt;h2 id="inspect-the-source-in-designer">Inspect the source in Designer&lt;/h2>
+&lt;p>Choose your own object names if you are following the &lt;a href="#use-mysql-or-oracle">MySQL or Oracle setup&lt;/a>. The paths below show the SQL Server pilot.&lt;/p>
 &lt;ol>
-&lt;li>Ask the administrator for the pilot’s &lt;a href="https://docs.kianda.com/platform/connectors/sql-server/">SQL Server data source&lt;/a> or register it as &lt;strong>Kianda PLM Pilot&lt;/strong>. The display name in Kianda can differ from the database name. Allow the practice account to read the required data and to insert and update &lt;code>dbo.Materials&lt;/code>. The first five lessons need no delete rights.&lt;/li>
+&lt;li>Ask the administrator for the practice source or register the &lt;a href="https://docs.kianda.com/platform/connectors/sql-server/">SQL Server pilot&lt;/a> as &lt;strong>Kianda PLM Pilot&lt;/strong>. The display name in Kianda can differ from the database name. Allow the practice account to read the required data and to insert and update the materials table. The first five lessons need no delete rights.&lt;/li>
 &lt;li>In &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, open a practice design. Select &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>. Choose &lt;strong>Select data source &amp;gt; Kianda PLM Pilot&lt;/strong> and expand the database. Its name may be &lt;strong>PLM&lt;/strong> or &lt;strong>KiandaPLMPilot&lt;/strong>.&lt;/li>
-&lt;li>Expand &lt;strong>Tables &amp;gt; dbo.Materials&lt;/strong>. Confirm that &lt;code>MaterialID&lt;/code>, &lt;code>MaterialCode&lt;/code>, &lt;code>MaterialName&lt;/code>, &lt;code>CategoryID&lt;/code> and &lt;code>UnitOfMeasure&lt;/code> are available for mapping. Under &lt;strong>Views&lt;/strong>, find &lt;code>dbo.vwMaterialRegister&lt;/code>. Close the inspection rule without saving an unfiltered query.&lt;/li>
-&lt;li>Run the check script or have the database owner confirm the baseline below. If a table is missing, verify the database, schema and the connected account’s access before changing any mappings.&lt;/li>
+&lt;li>Expand &lt;strong>Tables &amp;gt; dbo.Materials&lt;/strong>. Confirm that &lt;code>MaterialID&lt;/code>, &lt;code>MaterialCode&lt;/code>, &lt;code>MaterialName&lt;/code>, &lt;code>CategoryID&lt;/code> and &lt;code>UnitOfMeasure&lt;/code> are available for mapping. If using the register view, find &lt;code>dbo.vwMaterialRegister&lt;/code> under &lt;strong>Views&lt;/strong>. Close the inspection rule without saving an unfiltered query.&lt;/li>
+&lt;li>Ask the database owner for one material code and its key. In &lt;a href="https://docs.kianda.com/build-with-sql/load-material/#2-read-the-row">lesson 4&lt;/a>, you will use &lt;strong>Find items&lt;/strong> to check that this key returns the expected material. If a table is missing, verify the database, schema and the connected account’s access before changing any mappings.&lt;/li>
 &lt;/ol>
+&lt;h3 id="check-the-sql-server-sample-data">Check the SQL Server sample data&lt;/h3>
+&lt;p>Run &lt;code>03_Check_Pilot.sql&lt;/code> or have the database owner confirm the baseline below. These counts apply to a fresh seed.&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
@@ -121,7 +151,7 @@
 &lt;/table>
 &lt;p>&lt;strong>Check your starting point.&lt;/strong> Look up &lt;code>MAT-00124&lt;/code>. You should see &lt;strong>Packaging film&lt;/strong>, released revision &lt;strong>1&lt;/strong> and latest revision &lt;strong>2&lt;/strong> with status &lt;strong>Under review&lt;/strong>. Write down the returned &lt;code>MaterialID&lt;/code> for your own database. You will use it to check the links.&lt;/p>
 &lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/material-form/">Next, build the General form&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Build a form that edits SQL data</title><link>https://docs.kianda.com/build-with-sql/material-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/material-form/</guid><description>
-&lt;p>A user needs to create a carton sleeve and later correct its name. Give them one editor for both tasks. Opening the editor starts a fresh form. The values last for that visit unless a rule sends them to SQL Server.&lt;/p>
+&lt;p>A user needs to create a carton sleeve and later correct its name. Give them one editor for both tasks. Opening the editor starts a fresh form. The values last for that visit unless a rule sends them to the database.&lt;/p>
 &lt;p>Use this pattern when the business already manages its records in a database. Choose a &lt;a href="https://docs.kianda.com/quick-start/">Kianda workflow&lt;/a> when you want to resume a saved form or use native process assignments and history.&lt;/p>
 &lt;p>&lt;a href="https://docs.kianda.com/images/plm-general.jpg">&lt;img src="https://docs.kianda.com/images/plm-general.jpg" alt="General shows Packaging film, Flexible films and kg, with Save material and Close below. Safety and Actions appear as tabs.">&lt;/a>&lt;/p>
 &lt;p>&lt;em>The finished editor with a material loaded. Start with General. You will add Safety and Actions after the first successful write.&lt;/em>&lt;/p>
@@ -400,7 +430,7 @@
 &lt;/table>
 &lt;p>If every link loads the first material, stop before enabling any writes. Check the &lt;strong>Data source filter&lt;/strong>. &lt;strong>Edit conditions&lt;/strong> determines when a rule runs. It cannot narrow the result set.&lt;/p>
 &lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/save-material/">Next, make Save material choose one write&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Create a material and update it on the next save</title><link>https://docs.kianda.com/build-with-sql/save-material/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/save-material/</guid><description>
-&lt;p>A user saves a new sleeve, spots a spelling mistake and saves again without closing the form. SQL Server should now contain one sleeve with the corrected name. The first click must return its generated key to the open form. &lt;a href="https://docs.kianda.com/build-with-sql/#try-it-here">Try both clicks in the simulation&lt;/a> before editing the design.&lt;/p>
+&lt;p>A user saves a new sleeve, spots a spelling mistake and saves again without closing the form. The database should now contain one sleeve with the corrected name. To edit again in the same form, the first click must return its generated key. &lt;a href="https://docs.kianda.com/build-with-sql/#try-it-here">Try both clicks in the simulation&lt;/a> before editing the design.&lt;/p>
 &lt;p>Start with the &lt;a href="https://docs.kianda.com/build-with-sql/load-material/">two ID fields and the lookup&lt;/a>. Put the following rules on &lt;strong>General &amp;gt; Save material&lt;/strong>. Keep &lt;strong>Perform validation&lt;/strong> selected. Leave &lt;strong>Save form&lt;/strong>, &lt;strong>Submit form&lt;/strong> and automatic closing off this button.&lt;/p>
 &lt;h2 id="choose-the-branch">Choose the branch&lt;/h2>
 &lt;table>
@@ -479,6 +509,7 @@
 &lt;li>Under &lt;strong>On success mapping&lt;/strong>, choose &lt;strong>General &amp;gt; Material ID&lt;/strong> on the left. Select the returned data source field &lt;code>MaterialID&lt;/code> on the right. Select the column from the picker so you get its value. Leave &lt;strong>Requested ID&lt;/strong> alone.&lt;/li>
 &lt;/ol>
 &lt;p>&lt;a href="https://docs.kianda.com/images/plm-create-output.jpg">&lt;img src="https://docs.kianda.com/images/plm-create-output.jpg" alt="Create item has two blank-ID conditions and maps the returned MaterialID to the form’s hidden Material ID on success.">&lt;/a>&lt;/p>
+&lt;p>&lt;strong>Check the returned key on your connection.&lt;/strong> In a private test, temporarily show &lt;strong>Material ID&lt;/strong> as read-only and unhide the key in the register. Compare them after one insert. If your setup cannot return the key, add a blank &lt;strong>Created&lt;/strong> field, map the text &lt;code>Yes&lt;/code> to it on create success and add &lt;strong>Created Is blank&lt;/strong> to the create conditions. This prevents a second insert in the same form. Reopen the confirmed row from the register to edit it. Never infer a key from the highest ID.&lt;/p>
 &lt;p>&lt;strong>Why this order?&lt;/strong> On the first click, Update sees an empty key and skips. Create supplies the key. If Update came later it could see that new key and run on the same click. The next click starts with the key already filled, so Update runs and Create skips. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">running multiple rules&lt;/a>.&lt;/p>
 &lt;h2 id="3-make-the-outcome-visible">3. Make the outcome visible&lt;/h2>
 &lt;p>For a working editor, add a read-only &lt;strong>Save message&lt;/strong> field. Reset it before each write attempt with &lt;strong>Set form field&lt;/strong>. Add a text mapping under &lt;strong>On success mapping&lt;/strong> on each rule, such as &lt;code>Material created&lt;/code> or &lt;code>Update sent. Refresh the register to check it.&lt;/code> Map a recovery message under &lt;strong>On error mapping&lt;/strong>. Leave the entered values on screen.&lt;/p>
@@ -487,7 +518,7 @@
 &lt;ol>
 &lt;li>Save and test the design. Note the register count. Choose &lt;strong>New material&lt;/strong>. Try &lt;strong>Save material&lt;/strong> with empty fields. Expect validation and no new row.&lt;/li>
 &lt;li>Enter &lt;code>MAT-TEST-01&lt;/code>, &lt;strong>Pilot carton sleeve&lt;/strong>, &lt;strong>Paper and board&lt;/strong>, &lt;strong>each&lt;/strong>. If the code exists, choose another unused practice code. Select &lt;strong>Save material&lt;/strong> once. Keep the form open.&lt;/li>
-&lt;li>Refresh the register in a separate tab or run the last query in &lt;code>03_Check_Pilot.sql&lt;/code> with your code. Note the generated ID. The count should increase by one. Empty revision columns are expected.&lt;/li>
+&lt;li>Refresh the register in a separate tab or, for the SQL Server pilot, run the last query in &lt;code>03_Check_Pilot.sql&lt;/code> with your code. The count should increase by one. Empty revision columns are expected. Continue in the open form only if its &lt;strong>Material ID&lt;/strong> matches the generated key.&lt;/li>
 &lt;li>In the still-open form, change the name to &lt;strong>Pilot carton sleeve - revised&lt;/strong>. Save again. Refresh the register. Expect the &lt;strong>same ID&lt;/strong>, a changed name and &lt;strong>no further increase&lt;/strong> in the count.&lt;/li>
 &lt;li>Close the editor. Choose &lt;strong>Open&lt;/strong> on the new row. Check the name, category and unit. If another insert was attempted, check the &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">success mapping&lt;/a> and the conditions before retrying.&lt;/li>
 &lt;/ol>
@@ -894,7 +925,7 @@ root.querySelector('.pt-ui').hidden=false
 &lt;li>If the result is uncertain, check the database before retrying. Re-running the seed script will not restore a deleted row. Remove the practice action and any temporary delete access through your normal administration process.&lt;/li>
 &lt;/ol>
 &lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/checks/">Next, check the app end to end&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Test the app from link to database</title><link>https://docs.kianda.com/build-with-sql/checks/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/checks/</guid><description>
-&lt;p>An editor can display the right name even if a save reached the wrong row. Check the register in a second tab or use the read-only &lt;code>03_Check_Pilot.sql&lt;/code> from the &lt;a href="https://docs.kianda.com/build-with-sql/database/">pilot download&lt;/a>. Compare keys as well as labels. Run the tests on fictional data with notifications disabled.&lt;/p>
+&lt;p>An editor can display the right name even if a save reached the wrong row. Check the register in a second tab or, for the SQL Server pilot, use the read-only &lt;code>03_Check_Pilot.sql&lt;/code> from the &lt;a href="https://docs.kianda.com/build-with-sql/database/">pilot download&lt;/a>. Compare keys as well as labels. Run the tests on fictional data with notifications disabled.&lt;/p>
 &lt;h2 id="a-five-minute-check-of-the-editor">A five-minute check of the editor&lt;/h2>
 &lt;p>Record the starting count and pick an unused code. Use the same code throughout. If your team has already edited the pilot, expect a change relative to your starting count.&lt;/p>
 &lt;table>
@@ -941,7 +972,8 @@ root.querySelector('.pt-ui').hidden=false
 &lt;/table>
 &lt;p>If your design also creates a Kianda record, inspect every button, form and process rule, including the other tabs. Check the design version opened by each link. A &lt;strong>Save process&lt;/strong> or &lt;strong>Submit process&lt;/strong> rule left on an old button can change the behaviour. Compare the process records before and after the test with an account that can see them.&lt;/p>
 &lt;h2 id="confirm-the-sql-result">Confirm the SQL result&lt;/h2>
-&lt;p>In a query window connected to the dedicated pilot, replace the example code with your test value. Run this after each save. The first result should keep the same ID. The second should contain one row for that code with the count &lt;code>1&lt;/code>.&lt;/p>
+&lt;p>The queries below use SQL Server syntax. With &lt;a href="https://docs.kianda.com/build-with-sql/database/#use-mysql-or-oracle">MySQL or Oracle&lt;/a>, filter the register by your unique code and compare the key, name and number of matches after each save. If you have no register view, check the materials table directly.&lt;/p>
+&lt;p>In a query window connected to the dedicated SQL Server pilot, replace the example code with your test value. Run this after each save. The first result should keep the same ID. The second should contain one row for that code with the count &lt;code>1&lt;/code>.&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-sql" data-lang="sql">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">SELECT&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialID&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialCode&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialName&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">CategoryName&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">UnitOfMeasure&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">ReleasedRevisionNumber&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">LatestRevisionNumber&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">FROM&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">dbo&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">vwMaterialRegister&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
