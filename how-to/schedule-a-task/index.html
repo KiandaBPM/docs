@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://docs.kianda.com/how-to/schedule-a-task/"><meta property="article:section" content="how-to">
 <meta itemprop=name content="How to schedule a task">
 <meta itemprop=description content="Learn how to automate process tasks with the Kianda platform">
-<meta itemprop=wordCount content="28">
+<meta itemprop=wordCount content="191">
 <meta itemprop=keywords content><meta name=twitter:card content="summary">
 <meta name=twitter:title content="How to schedule a task">
 <meta name=twitter:description content="Learn how to automate process tasks with the Kianda platform">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4a1c911bed9edf32d153734526e112cc.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.5904a3ef3c8ce23088367052c18d7631.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4a1c911bed9edf32d153734526e112cc.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.5904a3ef3c8ce23088367052c18d7631.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -788,12 +788,13 @@
 <a href=https://docs.kianda.com/how-to/schedule-a-task/>How to schedule a task</a>
 </li></ol></nav><div class=td-content>
 <h1>How to schedule a task</h1><div class=lead>Learn how to automate process tasks with the Kianda platform</div><header class=article-meta>
-</header><p>The video introduces how to schedule tasks and show options for regular or on-demand scheduling.</p><video width=100% style=width:100% controls>
-<source src=/videos/schedulingtasks.mp4>
-Your browser does not support the video tag.
-</source>
-</video>
-<p>Back to <a href=../>How to videos</a></p></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
+</header><p>Use this walkthrough to practise setting a weekly limit before creating a task. You need administrator access. The three stills show the current settings. You can finish the exercise without saving or running anything.</p><h2 id=schedule-three-weekly-checks>Schedule three weekly checks</h2><ol>
+<li>
+<p>Open the <strong>Administration</strong> cog and choose <strong>Scheduled tasks</strong>. Check <strong>All Tasks</strong> and search for an existing schedule first. Select <strong>Schedule a task</strong> and name it <strong>Review overdue inspections</strong>.</p><p><img src=/images/task-list-controls.jpg alt="Schedule a task and All Tasks on the task toolbar."></p></li><li>
+<p>Select <strong>Weekly</strong>. Set <strong>Week day</strong> to <strong>Monday</strong>, <strong>At</strong> to <strong>09:00</strong> and <strong>Every</strong> to <strong>1</strong>.</p><p><img src=/images/task-weekly-at.jpg alt="The check is scheduled every Monday at 09:00."></p></li><li>
+<p>Select <strong>Expire</strong>, choose <strong>After</strong> and enter <strong>3</strong>.</p><p><img src=/images/task-stop-after.jpg alt="After limits the schedule to three occurrences."></p></li><li>
+<p>Select a test <strong>Process design</strong>. For one existing inspection, enter its <strong>Process ID</strong>. Leaving this field empty is for a new instance. Expand the relevant field and <strong>Rules</strong> to select only the check you intend to run.</p></li><li>
+<p>Choose <strong>Close</strong> to finish the exercise without creating the task.</p></li></ol><p><strong>Check your settings.</strong> The interval is one week and the limit is three runs. Setting <strong>Every</strong> to <strong>3</strong> would space the checks three weeks apart. To create a real schedule, first <a href=/platform/automation/scheduled-tasks/#choose-the-record-and-action>check the target, save and verify the next run</a>.</p><p>For a request from another application, see <a href=/platform/automation/scheduled-tasks/#run-a-task-on-demand>Run a task on demand</a>.</p><p>Back to <a href=../>How to videos</a></p></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 <a class="btn btn-outline-primary" href=/how-to/control-form-user-security/>
 <span class=mr-1>←</span>

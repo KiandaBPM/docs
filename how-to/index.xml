@@ -20,12 +20,30 @@ Your browser does not support the video tag.
 &lt;/source>
 &lt;/video>
 &lt;p>Back to &lt;a href="../">How to videos&lt;/a>&lt;/p></description></item><item><title>How-To: How to schedule a task</title><link>https://docs.kianda.com/how-to/schedule-a-task/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/how-to/schedule-a-task/</guid><description>
-&lt;p>The video introduces how to schedule tasks and show options for regular or on-demand scheduling.&lt;/p>
-&lt;video width="100%" style="width:100%" controls>
-&lt;source src="https://docs.kianda.com/videos/schedulingtasks.mp4">
-Your browser does not support the video tag.
-&lt;/source>
-&lt;/video>
+&lt;p>Use this walkthrough to practise setting a weekly limit before creating a task. You need administrator access. The three stills show the current settings. You can finish the exercise without saving or running anything.&lt;/p>
+&lt;h2 id="schedule-three-weekly-checks">Schedule three weekly checks&lt;/h2>
+&lt;ol>
+&lt;li>
+&lt;p>Open the &lt;strong>Administration&lt;/strong> cog and choose &lt;strong>Scheduled tasks&lt;/strong>. Check &lt;strong>All Tasks&lt;/strong> and search for an existing schedule first. Select &lt;strong>Schedule a task&lt;/strong> and name it &lt;strong>Review overdue inspections&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-list-controls.jpg" alt="Schedule a task and All Tasks on the task toolbar.">&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Select &lt;strong>Weekly&lt;/strong>. Set &lt;strong>Week day&lt;/strong> to &lt;strong>Monday&lt;/strong>, &lt;strong>At&lt;/strong> to &lt;strong>09:00&lt;/strong> and &lt;strong>Every&lt;/strong> to &lt;strong>1&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-weekly-at.jpg" alt="The check is scheduled every Monday at 09:00.">&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Select &lt;strong>Expire&lt;/strong>, choose &lt;strong>After&lt;/strong> and enter &lt;strong>3&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-stop-after.jpg" alt="After limits the schedule to three occurrences.">&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Select a test &lt;strong>Process design&lt;/strong>. For one existing inspection, enter its &lt;strong>Process ID&lt;/strong>. Leaving this field empty is for a new instance. Expand the relevant field and &lt;strong>Rules&lt;/strong> to select only the check you intend to run.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Choose &lt;strong>Close&lt;/strong> to finish the exercise without creating the task.&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Check your settings.&lt;/strong> The interval is one week and the limit is three runs. Setting &lt;strong>Every&lt;/strong> to &lt;strong>3&lt;/strong> would space the checks three weeks apart. To create a real schedule, first &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/#choose-the-record-and-action">check the target, save and verify the next run&lt;/a>.&lt;/p>
+&lt;p>For a request from another application, see &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/#run-a-task-on-demand">Run a task on demand&lt;/a>.&lt;/p>
 &lt;p>Back to &lt;a href="../">How to videos&lt;/a>&lt;/p></description></item><item><title>How-To: Connecting to on-premises data</title><link>https://docs.kianda.com/how-to/connect-to-onpremises/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/how-to/connect-to-onpremises/</guid><description>
 &lt;div class="pageinfo pageinfo-primary">
 &lt;p>Page under construction&lt;/p>

@@ -711,12 +711,12 @@
 &lt;/tbody>
 &lt;/table>
 &lt;h3 id="check-the-task">Check the task&lt;/h3>
-&lt;p>In an isolated test process, check every action on &lt;strong>Submit&lt;/strong> before using it. After a successful test submission, ask an administrator to open &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/">Administration &amp;gt; Scheduled tasks&lt;/a> and select &lt;strong>Show All&lt;/strong> to include tasks created by process rules.&lt;/p>
+&lt;p>In an isolated test process, check every action on &lt;strong>Submit&lt;/strong> before using it. After a successful test submission, ask an administrator to open &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/">Administration &amp;gt; Scheduled tasks&lt;/a> and check &lt;strong>All Tasks&lt;/strong>. Use &lt;strong>Search tasks&lt;/strong> to find the reminder by name. Compare &lt;strong>Process&lt;/strong>, &lt;strong>Instance&lt;/strong> and &lt;strong>Run As&lt;/strong> with the intended request and account.&lt;/p>
 &lt;ul>
 &lt;li>&lt;strong>No task appears.&lt;/strong> Check the process and instance, whether validation stopped submission and whether the scheduling rule&amp;rsquo;s conditions were met.&lt;/li>
 &lt;li>&lt;strong>The next run looks wrong.&lt;/strong> Compare the displayed next run with the intended first Monday and time. Check &lt;strong>Every&lt;/strong> before changing &lt;strong>After&lt;/strong>.&lt;/li>
 &lt;li>&lt;strong>An email arrives on submission.&lt;/strong> Look for a separate email rule on &lt;strong>Submit&lt;/strong>. Check the scheduled target as well.&lt;/li>
-&lt;li>&lt;strong>A reminder is missing.&lt;/strong> Check the last run, status and &lt;strong>Show task history&lt;/strong>. Check the recipient and mailbox separately. &lt;strong>Trigger task manually&lt;/strong> can run the action again.&lt;/li>
+&lt;li>&lt;strong>A reminder is missing.&lt;/strong> Check the last run, status and &lt;strong>Show task history&lt;/strong> where available. Check the recipient and mailbox separately. &lt;strong>Trigger task manually&lt;/strong> can run the action again.&lt;/li>
 &lt;/ul>
 &lt;h3 id="editing-deleting-or-duplicating-rules">Editing, deleting or duplicating rules&lt;/h3>
 &lt;p>Select &lt;strong>Submit&lt;/strong> and find the scheduling rule under &lt;strong>Rules&lt;/strong>. Select the title to edit it, use the slider to disable it, or use &lt;strong>Duplicate&lt;/strong> or the bin icon to copy or delete it. Check existing tasks separately in &lt;strong>Scheduled tasks&lt;/strong>. See &lt;a href="https://docs.kianda.com/platform/rules/general/#working-with-rules">Working with rules&lt;/a>.&lt;/p>

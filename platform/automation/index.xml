@@ -1,88 +1,109 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Task Automation</title><link>https://docs.kianda.com/platform/automation/</link><description>Recent content in Task Automation on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/automation/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Scheduled tasks</title><link>https://docs.kianda.com/platform/automation/scheduled-tasks/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/automation/scheduled-tasks/</guid><description>
-&lt;p>The &lt;strong>Scheduled tasks&lt;/strong> function is available to &lt;strong>administrators&lt;/strong> and is found in the left-hand side pane, or on the top right toolbar depending on the &lt;a href="https://docs.kianda.com/platform/administration/subscription/#general-settings">chosen orientation&lt;/a>, under &lt;strong>Administration&lt;/strong>. The Scheduled tasks function allows you to schedule a task, that could be a process or a rule for example to send reminder emails.&lt;/p>
+&lt;p>Use &lt;strong>Scheduled Tasks&lt;/strong> to run an action in the background at a particular time, at regular intervals or when another system calls Kianda. For example, you can start a weekly inspection or run one check on an existing inspection.&lt;/p>
+&lt;p>A task combines a &lt;strong>schedule&lt;/strong>, a &lt;strong>process design&lt;/strong>, a choice of &lt;strong>record&lt;/strong> and a &lt;strong>field or rule&lt;/strong> to trigger. If the timing should begin when someone submits a particular record, consider &lt;a href="https://docs.kianda.com/platform/rules/workflow/schedule-a-rule/">Schedule a rule&lt;/a> in Designer instead.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>To use the Scheduled tasks function:&lt;/p>
+&lt;p>Use an administrator account with access to &lt;strong>Administration &amp;gt; Scheduled tasks&lt;/strong>. Ask the designer which process and action to use. Check the account and permissions needed for the action, especially if it sends mail or writes to a data source.&lt;/p>
+&lt;ol>
+&lt;li>Open the &lt;strong>Administration&lt;/strong> cog and choose &lt;strong>Scheduled tasks&lt;/strong>.&lt;/li>
+&lt;li>Search by name in &lt;strong>Search tasks&lt;/strong>. Select &lt;strong>All Tasks&lt;/strong> if the task is missing from the initial list, including a task created by a process rule. Clear the search and use &lt;strong>Refresh data&lt;/strong> before creating a replacement.&lt;/li>
+&lt;li>Compare &lt;strong>Schedule&lt;/strong>, &lt;strong>Next run time&lt;/strong>, &lt;strong>Last run time&lt;/strong> and &lt;strong>Status&lt;/strong>. Check &lt;strong>Process&lt;/strong>, &lt;strong>Instance&lt;/strong> and &lt;strong>Run As&lt;/strong> to distinguish similar tasks. The account under &lt;strong>Run As&lt;/strong> matters when diagnosing access problems.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-list-controls.jpg" alt="Schedule a task, Workers and the selected All Tasks control.">&lt;/p>
+&lt;p>&lt;em>The toolbar includes Workers and All Tasks. Older instructions call the latter Show All.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Total Tasks&lt;/strong> and &lt;strong>Running Now&lt;/strong> give an overview. &lt;strong>Completed (Last 7 Days)&lt;/strong> and &lt;strong>Failed (Last 7 Days)&lt;/strong> cover a recent period. Check the individual task before concluding that a particular record was processed.&lt;/p>
+&lt;h2 id="scheduling-a-task">Scheduling a task&lt;/h2>
+&lt;p>Select &lt;strong>Schedule a task&lt;/strong> and enter a descriptive &lt;strong>Task Name&lt;/strong>. Include the purpose so another administrator can tell a weekly check from a one-off correction. You can explore the settings and select &lt;strong>Close&lt;/strong> without creating a task.&lt;/p>
+&lt;h3 id="choose-the-timing">Choose the timing&lt;/h3>
+&lt;p>The dialog opens with &lt;strong>One time&lt;/strong> and &lt;strong>Absolute&lt;/strong> selected. Changing the schedule changes the available settings.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Schedule&lt;/th>
+&lt;th>What to set&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>One time&lt;/strong>&lt;/td>
+&lt;td>Use &lt;strong>Absolute&lt;/strong> for a date and time. Choose &lt;strong>Relative from now&lt;/strong> for a delay in &lt;strong>Days&lt;/strong>, &lt;strong>Hours&lt;/strong> and &lt;strong>Min&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Minutes&lt;/strong>&lt;/td>
+&lt;td>Enter the number of minutes between runs in &lt;strong>Every&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Hourly&lt;/strong>&lt;/td>
+&lt;td>Set &lt;strong>Minutes of hour&lt;/strong> for the minute past the hour and &lt;strong>Every&lt;/strong> for the interval in hours. For a run at 15 minutes past each hour, enter &lt;strong>15&lt;/strong> and &lt;strong>1&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Daily&lt;/strong>&lt;/td>
+&lt;td>Set &lt;strong>At&lt;/strong> and the interval in days. Select &lt;strong>Week days only&lt;/strong> to exclude weekends.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Weekly&lt;/strong>&lt;/td>
+&lt;td>Choose &lt;strong>Week day&lt;/strong>, &lt;strong>At&lt;/strong> and the interval in weeks. &lt;strong>Every&lt;/strong> set to &lt;strong>2&lt;/strong> means alternate weeks.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Monthly&lt;/strong>&lt;/td>
+&lt;td>Choose &lt;strong>Day&lt;/strong> for a date or &lt;strong>The&lt;/strong> for a pattern such as the last Friday. Set &lt;strong>At&lt;/strong> and the interval in months.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>On demand&lt;/strong>&lt;/td>
+&lt;td>A caller sends a POST request to the &lt;a href="#run-a-task-on-demand">task webhook URL&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-last-friday.jpg" alt="Monthly schedule with The, Last, Friday, 16:00 and Every 1 selected.">&lt;/p>
+&lt;p>&lt;em>Monthly example. The last Friday can fall on a different date each month.&lt;/em>&lt;/p>
+&lt;p>For a timed task, select &lt;strong>Expire&lt;/strong> to set an end point. Use &lt;strong>By&lt;/strong> for a deadline or &lt;strong>After&lt;/strong> for a number of occurrences. Check the intended local time with the administrator and compare it with &lt;strong>Next run time&lt;/strong> after saving.&lt;/p>
+&lt;h3 id="choose-the-record-and-action">Choose the record and action&lt;/h3>
+&lt;ol>
+&lt;li>Select &lt;strong>Process design&lt;/strong>. The design determines which fields and rules are available.&lt;/li>
+&lt;li>Read &lt;strong>Process ID (Leave empty for new)&lt;/strong> carefully. Leave it empty when the action needs a new instance. For one existing instance, enter that record’s Process ID. Check it against the record in the selected process. A design name or a key from an external database identifies something different.&lt;/li>
+&lt;li>Open &lt;strong>Select the field or rule to trigger on schedule&lt;/strong>. Expand the form and locate the field. For one rule, expand the field, then &lt;strong>Rules&lt;/strong>, and select the rule by name.&lt;/li>
+&lt;li>Check the complete target. A button can include submission, save and close actions. Selecting it to run just one check can run more than intended. Look for any inputs that the chosen rule normally gets from earlier rules.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-process-id.jpg" alt="Process ID with the instruction Leave empty for new.">&lt;/p>
+&lt;p>&lt;em>Decide which record the action needs before saving. A blank ID can lead to another record on a later run.&lt;/em>&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-action-picker.jpg" alt="The field or rule selector appears after choosing a process design.">&lt;/p>
+&lt;p>&lt;em>Select the action explicitly. Choosing a process design alone leaves this field empty.&lt;/em>&lt;/p>
+&lt;h3 id="worked-example--check-one-inspection-for-three-mondays">Worked example — check one inspection for three Mondays&lt;/h3>
+&lt;p>Suppose an administrator needs a short follow-up on an existing training inspection. Use a test process with a known record and a rule called &lt;strong>Check due date&lt;/strong> that works on its saved values. Confirm that the rule is safe to repeat and has no external effects. These names are examples.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Click on &lt;strong>Administration&lt;/strong> in the left-hand side pane and then click on &lt;strong>Scheduled tasks&lt;/strong>.&lt;/p>
+&lt;p>Select &lt;strong>Schedule a task&lt;/strong>. Enter &lt;strong>Review overdue inspections&lt;/strong> in &lt;strong>Task Name&lt;/strong>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>You can view scheduled tasks via this function in the &lt;strong>Task automation&lt;/strong> main tasks view. The current tasks listed is a subset of all tasks, see Step 4 below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-tasks-view.jpg" alt="Scheduled tasks view">&lt;/p>
-&lt;p>In this main view you can see:&lt;/p>
-&lt;ul>
-&lt;li>the &lt;strong>Name&lt;/strong> of the task&lt;/li>
-&lt;li>the &lt;strong>Schedule&lt;/strong> for example weekly or monthly&lt;/li>
-&lt;li>when the task was &lt;strong>last run&lt;/strong>&lt;/li>
-&lt;li>when the task will &lt;strong>next run&lt;/strong>&lt;/li>
-&lt;li>the &lt;strong>status&lt;/strong> of the task such as &amp;lsquo;Complete&amp;rsquo;&lt;/li>
-&lt;li>the name of the associated &lt;strong>process&lt;/strong> and process &lt;strong>instance&lt;/strong> where relevant, and&lt;/li>
-&lt;li>&lt;strong>who&lt;/strong> is the administrator of the task/who has created the task.&lt;/li>
-&lt;/ul>
-&lt;p>The buttons beside each task are:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Trigger task manually&lt;/strong> &lt;img src="https://docs.kianda.com/images/trigger-task-manually.jpg" alt="Trigger task manually"> - clicking on this button instantly creates a new process instance/record by executing the task or process. This process instance can be viewed in a list widget in a dashboard.&lt;/li>
-&lt;li>&lt;strong>Show task history&lt;/strong> &lt;img src="https://docs.kianda.com/images/show-task-history.jpg" alt="Show task history"> - when you click on this button, a dialog box opens showing a list of all the past executions of the task, listed by date and time and status, for example if there was an error or if the task completed.&lt;/li>
-&lt;li>&lt;strong>Delete task&lt;/strong> &lt;img src="https://docs.kianda.com/images/delete-task.jpg" alt="Delete task"> - to delete a task from the list, click on this button. A popup will appear asking you to confirm if you want to remove the task or not. To continue with the deletion click on &lt;strong>OK&lt;/strong>, otherwise click on &lt;strong>Cancel&lt;/strong>.&lt;/li>
-&lt;/ul>
+&lt;p>Choose &lt;strong>Weekly&lt;/strong>, set &lt;strong>Week day&lt;/strong> to &lt;strong>Monday&lt;/strong>, &lt;strong>At&lt;/strong> to &lt;strong>09:00&lt;/strong> and &lt;strong>Every&lt;/strong> to &lt;strong>1&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-weekly-at.jpg" alt="Weekly settings for Monday at 09:00 every week.">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on the name of a task to see the details of the task.&lt;/p>
+&lt;p>Select &lt;strong>Expire&lt;/strong>, choose &lt;strong>After&lt;/strong> and enter &lt;strong>3&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-stop-after.jpg" alt="Expire selected with After set to three occurrences.">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>To see a complete list of scheduled tasks click on &lt;strong>Show All&lt;/strong> &lt;img src="https://docs.kianda.com/images/show-all.jpg" alt="Show All button">. This list will include all tasks that are running as a result of processes, for example scheduled reminders that are running as a result of rules in a process. Each item listed is a process instance related to a process, for example as shown in the image below. The process instances can be viewed in a &lt;a href="https://docs.kianda.com/platform/pages/list/">list widget&lt;/a> in a dashboard.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/scheduled-tasks.jpg" alt="Scheduled tasks list">&lt;/p>
-&lt;p>To see the shorter list again of tasks created via this function, click on &lt;strong>Show All&lt;/strong> again.&lt;/p>
+&lt;p>Select the inspection design and enter the test record’s &lt;strong>Process ID&lt;/strong>. Expand the relevant field and its &lt;strong>Rules&lt;/strong> group. Choose &lt;strong>Check due date&lt;/strong>.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>For a walkthrough, select &lt;strong>Close&lt;/strong>. To create an authorised test schedule, review the settings and select &lt;strong>OK&lt;/strong>. Find the task in the list and check the instance, account and next run.&lt;/p>
 &lt;/li>
 &lt;/ol>
-&lt;h2 id="scheduling-a-task">Scheduling a task&lt;/h2>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The plan is for three weekly checks on the same inspection. After the first run, verify the expected change on that record and check that another inspection was not created. &lt;strong>Every&lt;/strong> controls the gap between checks. &lt;strong>After&lt;/strong> limits their number.&lt;/p>
+&lt;h3 id="run-a-task-on-demand">Run a task on demand&lt;/h3>
+&lt;p>Use &lt;strong>On demand&lt;/strong> when an external application decides when to run the task. Configure the process, record and target as above. &lt;strong>Task Webhook URL&lt;/strong> initially shows &lt;strong>Click OK to generate the URL&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-webhook-url.jpg" alt="Empty Task Webhook URL with the prompt to click OK to generate the URL.">&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To schedule a new task, click on the &lt;strong>Schedule a task&lt;/strong> button &lt;img src="https://docs.kianda.com/images/schedule-a-task.jpg" alt="Schedule a task button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the &lt;strong>Schedule a task&lt;/strong> dialog box, select a &lt;strong>Task name&lt;/strong> for the task and then a &lt;strong>schedule&lt;/strong> choosing from &lt;strong>One time&lt;/strong>, or a periodic schedule from: &lt;strong>Minutes&lt;/strong>, &lt;strong>Hourly&lt;/strong>, &lt;strong>Daily&lt;/strong>, &lt;strong>Weekly&lt;/strong>, &lt;strong>Monthly&lt;/strong> or &lt;strong>On demand&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-tasks-box.jpg" alt="Scheduled tasks view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Depending on which option you choose, different &lt;strong>time modes&lt;/strong> or ways of scheduling the task will be presented:&lt;/p>
+&lt;li>Select &lt;strong>OK&lt;/strong> only when ready to create the task and generate its URL. Keep the generated address private.&lt;/li>
+&lt;li>Configure the authorised caller to send an HTTP &lt;strong>POST&lt;/strong> to that URL. Generating the URL and calling it are separate steps.&lt;/li>
+&lt;li>To specify a particular instance, the caller can pass the optional query parameter &lt;code>instanceID&lt;/code>. Verify the intended record first. Avoid specifying conflicting IDs in the task and the request.&lt;/li>
+&lt;/ol>
+&lt;p>An outgoing &lt;a href="https://docs.kianda.com/low-code/webhooks/">instance callback&lt;/a> travels in the opposite direction. Kianda sends a &lt;strong>GET&lt;/strong> to another application when a record changes.&lt;/p>
+&lt;h2 id="check-a-run-before-retrying">Check a run before retrying&lt;/h2>
 &lt;ul>
-&lt;li>
-&lt;p>&lt;strong>One time&lt;/strong> - choose from &lt;strong>Absolute&lt;/strong> or &lt;strong>Relative from now&lt;/strong> as shown in the image above. Choosing &lt;strong>Absolute&lt;/strong> means the time starts at the date and time entered into the date and time field, choosing &lt;strong>Relative from now&lt;/strong> means you can choose that the schedule starts in X number of &lt;strong>days&lt;/strong>, &lt;strong>hours&lt;/strong> and &lt;strong>mins&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Minutes&lt;/strong> - enter a numeric value into the minutes box&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Hourly&lt;/strong> - enter a numeric value into the minutes and &lt;strong>Every&lt;/strong> field, to set a recurring schedule, see image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/hours-schedule.jpg" alt="Hourly schedule option">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Daily&lt;/strong> - enter a time in the &lt;strong>At&lt;/strong> field, a numeric value in the &lt;strong>Every&lt;/strong> field, to set a recurring schedule and check the checkbox for &lt;strong>Week days&lt;/strong> &lt;strong>only&lt;/strong> to only schedule the task on weekdays.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Weekly&lt;/strong> - enter a day of the week in the &lt;strong>Week day&lt;/strong> field, a time in the &lt;strong>At&lt;/strong> field, and a numeric value in the &lt;strong>Every&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Monthly&lt;/strong> - enter a numeric value in the &lt;strong>Day&lt;/strong> field to set what day of the month, or choose values to set when the task should happen for example, the &lt;strong>First&lt;/strong> &lt;strong>Monday&lt;/strong> of a month, as shown in the image below. Also select a time in the &lt;strong>At&lt;/strong> field, and a numeric value in the &lt;strong>Every&lt;/strong> field.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/schedule-monthly.jpg" alt="Monthly schedule option">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>On demand&lt;/strong> - if you choose this option then a &lt;strong>Task Webhook URL&lt;/strong> field will appear. If you click on &lt;strong>OK&lt;/strong> the URL is generated by the system. This will send a POST request to the generated URL to trigger the task on demand. If you add an optional instanceID parameter you can run the task on a specific instance.&lt;/p>
-&lt;/li>
+&lt;li>&lt;strong>Task missing.&lt;/strong> Clear the search, check &lt;strong>All Tasks&lt;/strong> and refresh. For a task created by a rule, check that the event happened and its conditions were met.&lt;/li>
+&lt;li>&lt;strong>Unexpected time or frequency.&lt;/strong> Open the task by name. Compare the schedule, time, interval and expiry with the next run shown in the list.&lt;/li>
+&lt;li>&lt;strong>No visible result.&lt;/strong> Check the last run and status. Where available, open &lt;strong>Show task history&lt;/strong> and compare the execution time and outcome with the intended record in a &lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a>. Check the destination separately for an email or data update.&lt;/li>
+&lt;li>&lt;strong>Considering a retry.&lt;/strong> &lt;strong>Trigger task manually&lt;/strong> can run the configured action again. Check what already happened first. A retry can repeat an email or create a duplicate record.&lt;/li>
+&lt;li>&lt;strong>Removing a schedule.&lt;/strong> Verify the task, instance and owner before using &lt;strong>Delete task&lt;/strong> where available. In the confirmation, choose &lt;strong>OK&lt;/strong> only for the intended removal or &lt;strong>Cancel&lt;/strong> to leave the schedule in place. Check existing records separately.&lt;/li>
 &lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>For each time mode chosen, you can check the &lt;strong>Expire&lt;/strong> checkbox, and from there set if you want the schedule to end &lt;strong>By&lt;/strong> a particular date and time or &lt;strong>After&lt;/strong> a set number of occurrences.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/task-expiry.jpg" alt="Set task expiry">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>For each time mode chosen, select a process from the &lt;strong>Process design&lt;/strong> dropdown list.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>For each time mode chosen, for &lt;strong>Process ID&lt;/strong> leave the field empty if it is a new task or enter the process ID for a given record/process instance.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you have finished editing the &lt;strong>Schedule a task&lt;/strong> dialog box, click on &lt;strong>OK&lt;/strong> or click on &lt;strong>Close&lt;/strong> at any time to exit the dialog box.&lt;/p>
-&lt;/li>
-&lt;/ol></description></item></channel></rss>
+&lt;p>Return to &lt;a href="https://docs.kianda.com/platform/automation/">Task Automation&lt;/a> to compare scheduled work with field and process rules.&lt;/p></description></item></channel></rss>

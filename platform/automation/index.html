@@ -16,7 +16,7 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>Task Automation | Kianda low-code platform for business process automation</title><meta name=description content="Automation in Kianda happens at various levels and in various ways, all of which you can control using the click of a button, or configuring a …">
+<title>Task Automation | Kianda low-code platform for business process automation</title><meta name=description content="A task tells Kianda what to run. A schedule tells it when to run. The same inspection process might need a new checklist each Monday, a reminder for …">
 <meta property="og:title" content="Task Automation">
 <meta property="og:description" content>
 <meta property="og:type" content="website">
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4a1c911bed9edf32d153734526e112cc.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.5904a3ef3c8ce23088367052c18d7631.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.4a1c911bed9edf32d153734526e112cc.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.5904a3ef3c8ce23088367052c18d7631.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -783,7 +783,9 @@
 <ul>
 <li><a href=#process-level-automation>Process level automation</a>
 <ul>
-<li><a href=#scheduled-tasks-function>Scheduled tasks function</a></li></ul></li><li><a href=#re-occurrence>Re-occurrence</a></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#scheduled-tasks-function>Scheduled tasks function</a></li></ul></li><li><a href=#field-level-automation>Field level automation</a></li><li><a href=#re-occurrence>Re-occurrence</a>
+<ul>
+<li><a href=#worked-example--two-different-inspection-tasks>Worked example — two different inspection tasks</a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class=breadcrumb-item>
@@ -792,17 +794,16 @@
 <a href=https://docs.kianda.com/platform/automation/>Task Automation</a>
 </li></ol></nav><div class=td-content>
 <h1>Task Automation</h1><header class=article-meta>
-</header><p>Automation in Kianda happens at various levels and in various ways, all of which you can control using the click of a button, or configuring a parameter. To help you recognise how automation can happen, we&rsquo;ve broken it down for you into different sections:</p><ol>
-<li><a href=#process-level-automation>Process level automation</a></li><li>Field level automation</li></ol><h2 id=process-level-automation>Process level automation</h2><p>Process level automation, means that new <strong>process instances are created automatically</strong> without requiring a user action to initiate the process.</p><p>This can happen in a number of ways:</p><ul>
-<li><a href=#scheduled-tasks-function>Scheduled tasks function</a></li><li><a href=/platform/rules/workflow/start-a-process/>Start a process rule</a></li><li><a href=/platform/rules/workflow/schedule-a-rule/>Schedule a Rule rule</a></li></ul><h3 id=scheduled-tasks-function>Scheduled tasks function</h3><p>As an <strong>administrator</strong> you can use Kianda to automate any tasks in few simple steps. Tasks could be something like sending reminder emails, having a background check, action with respect data source or scheduling a sub-process.</p><p><img src=/images/kianda-schedule-tasks.JPG alt="Scheduled tasks list"></p><p>Scheduling a task from the left navigation panel in a few simple steps:</p><ol>
-<li>
-<p>Click on &lsquo;Scheduled tasks&rsquo; and click &lsquo;Schedule a task&rsquo; to create a new task.</p><p><img src=/images/kianda-schedule-new-task.JPG alt="Scheduled task settings"></p></li><li>
-<p>Type in a task name.</p></li><li>
-<p>Schedule: This field defines when does the schedule run.</p></li><li>
-<p>Time mode: Choose an Absolute time or define a Relative time from now.</p></li><li>
-<p>Process design: The process we are looking to automate.</p></li><li>
-<p>Process ID: If we want to restrict the scheduled task on one particular instance of the process, then we could define the unique process ID of the instance in the Process ID field.</p></li><li>
-<p>Select the field or rule: Selecting which rule or field to automate.</p></li></ol><h2 id=re-occurrence>Re-occurrence</h2><p>The Kianda schedule tasks can be triggered for re-occurrence. The re-occurrence could be by minutes, hours, days, weeks or months. Further, the schedule tasks could be configured easily to run at a specific minute of the hour, weekdays only, specific day of the week or specific day of the month.</p><div class=section-index>
+</header><p>A <strong>task</strong> tells Kianda what to run. A <strong>schedule</strong> tells it when to run. The same inspection process might need a new checklist each Monday, a reminder for one overdue inspection, or a calculation as soon as an inspector changes a value. Start with the event that should cause the work.</p><h2 id=process-level-automation>Process level automation</h2><p>A process <strong>design</strong> defines the forms, fields and rules. An <strong>instance</strong> is one record created from that design. Before automating an action, decide whether it needs a new record or should work with one that already exists.</p><table>
+<thead>
+<tr>
+<th>What starts the work?</th><th>Where to configure it</th></tr></thead><tbody>
+<tr>
+<td>A time, a repeating interval or a request from another system</td><td>An administrator can <a href=#scheduled-tasks-function>schedule a task</a> and select the target in a process design.</td></tr><tr>
+<td>A step in one process needs to start or look up another record</td><td>Use <a href=/platform/rules/workflow/start-a-process/>Start a process</a>. Choose whether to create a record or look up an existing one.</td></tr><tr>
+<td>An event in a record needs to arrange a later action, such as a reminder after submission</td><td>In Designer, use <a href=/platform/rules/workflow/schedule-a-rule/>Schedule a rule</a>. Decide when to create the task and when reminders should stop.</td></tr><tr>
+<td>An external application needs to know that an instance was created, updated or deleted</td><td>Configure an outgoing <a href=/low-code/webhooks/>webhook</a>. The receiving application handles the notification.</td></tr></tbody></table><h3 id=scheduled-tasks-function>Scheduled tasks function</h3><p>Open <strong>Administration > Scheduled tasks</strong> to check existing tasks before adding another. For a new task, choose <strong>Schedule a task</strong>, enter its name and set the timing. Select the <strong>Process design</strong>, check the <strong>Process ID</strong> and choose the field or rule to run.</p><p><img src=/images/task-list-controls.jpg alt="Schedule a task, Workers and All Tasks on the Scheduled Tasks page."></p><p><em>All Tasks is selected here. Use Search tasks to look for an existing schedule.</em></p><p>Try the <a href=/how-to/schedule-a-task/>three-step timing walkthrough</a>. The <a href=/platform/automation/scheduled-tasks/>Scheduled tasks guide</a> covers the timing options, selecting a single action and checking the next run. For an outside caller, choose <strong>On demand</strong> and arrange for the caller to send a POST request to the task URL.</p><h2 id=field-level-automation>Field level automation</h2><p>A field can already have rules that run when someone uses it. For example, changing a supplier can look up its address and selecting a button can validate a form, save it and close it. For work that belongs to the same interaction, review the <a href=/platform/rules/general/>rules on the field</a> and their <a href=/platform/rules/general/multiple-rules/>execution order</a>.</p><p>When scheduling an action, distinguish the field from a rule attached to it. Targeting a button can run several rules. Expand the button and its <strong>Rules</strong> group to choose just one. Check what values the rule needs if the earlier actions on the button will no longer run first.</p><h2 id=re-occurrence>Re-occurrence</h2><p>Choose a repeating schedule when the same action should run regularly. <strong>Every</strong> sets the interval. Use <strong>Expire</strong> to limit the run count or choose an end date. A reminder tied to one record may need to stop when that record reaches a particular status. See <a href=/platform/rules/workflow/schedule-a-rule/#stop-when-the-request-is-complete>Stop when the request is complete</a>.</p><h3 id=worked-example--two-different-inspection-tasks>Worked example — two different inspection tasks</h3><ol>
+<li><strong>Start a new checklist each Monday.</strong> Choose a weekly task in <strong>Scheduled tasks</strong>. Check the inspection design and its starting action. Leave <strong>Process ID</strong> empty for a new instance.</li><li><strong>Remind a reviewer about one checklist.</strong> In Designer, attach <strong>Schedule a rule</strong> to the step that requests review. Select only the reminder rule and set an expiry condition for the end of the review.</li><li><strong>Check the difference.</strong> Compare the intended records, target actions and stop conditions before enabling either schedule.</li></ol><p><strong>Expected result.</strong> The weekly plan starts separate inspections. The reminder concerns the inspection already awaiting review. If the plan would open another inspection just to send a reminder, revisit the record choice before continuing.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>
