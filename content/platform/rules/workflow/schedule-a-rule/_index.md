@@ -82,12 +82,12 @@ Choose **By** for a deadline. Enter a date and time or select a field containing
 
 ### Check the task
 
-In an isolated test process, check every action on **Submit** before using it. After a successful test submission, ask an administrator to open [Administration > Scheduled tasks](/platform/automation/scheduled-tasks/) and select **Show All** to include tasks created by process rules.
+In an isolated test process, check every action on **Submit** before using it. After a successful test submission, ask an administrator to open [Administration > Scheduled tasks](/platform/automation/scheduled-tasks/) and check **All Tasks**. Use **Search tasks** to find the reminder by name. Compare **Process**, **Instance** and **Run As** with the intended request and account.
 
 - **No task appears.** Check the process and instance, whether validation stopped submission and whether the scheduling rule's conditions were met.
 - **The next run looks wrong.** Compare the displayed next run with the intended first Monday and time. Check **Every** before changing **After**.
 - **An email arrives on submission.** Look for a separate email rule on **Submit**. Check the scheduled target as well.
-- **A reminder is missing.** Check the last run, status and **Show task history**. Check the recipient and mailbox separately. **Trigger task manually** can run the action again.
+- **A reminder is missing.** Check the last run, status and **Show task history** where available. Check the recipient and mailbox separately. **Trigger task manually** can run the action again.
 
 ### Editing, deleting or duplicating rules
 
