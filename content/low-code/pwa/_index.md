@@ -104,7 +104,9 @@ Repeat the exercise with a different note and a harmless test picture. A success
 
 ![Site photo shows training-card.jpg with a warning triangle beside the remove button after a failed upload.](/images/pwa-warning.jpg)
 
-**If you see `QuotaExceededError`**, the app could not store the file during that attempt. Keep the form and original file available. Check available device storage and ask your administrator to check browser storage limits. Avoid clearing site data while work is pending. In a browser test, even a small image showed this warning offline with both destinations. The same image opened correctly from both destinations online. This result alone cannot identify the cause or predict how another device will behave.
+**If you see `QuotaExceededError` while adding a file offline**, the browser could not store the file locally in IndexedDB. Keep the form open and retain the original file securely. Check available device space and ask your administrator to review the browser’s [site storage limits](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) and policies. Avoid clearing site data or signing out while work is pending.
+
+Check the original record after reconnecting. To investigate a possible browser restriction, repeat the exercise with the same test file on another approved device using a separate training record. A local storage warning alone cannot tell you whether the destination will accept the file online.
 
 ## If a submission is missing
 

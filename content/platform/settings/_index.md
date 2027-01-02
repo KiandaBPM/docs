@@ -63,7 +63,7 @@ Return to **Administration** > **Storage Files**. On **Storage**, check whether 
 
 ## Single Sign-On (SSO)
 
-Open **Single Sign-On** to review **Sign-in options**. Provider choice and automatic redirection affect access to the workspace. Follow the [SSO guide](/security/sso/) to plan a pilot and recovery route before saving a change. To change only the login logo, use **Login Branding**.
+Open **Single Sign-On** to review **Sign-in options**. Provider choice and automatic redirection affect access to the workspace. Follow the [SSO guide](/security/sso/) to plan a pilot and recovery route before saving a change. For Microsoft 365, [select the connection and test sign-in](/platform/connectors/office-365/sign-in-pilot/) with an ordinary user. To change only the login logo, use **Login Branding**.
 
 ## General Settings
 

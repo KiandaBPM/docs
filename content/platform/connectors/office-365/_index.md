@@ -2,97 +2,114 @@
 title: "Office 365"
 weight: 3
 typora-root-url: ..\..\..\..\static
+description: "Set up Office 365 for Microsoft 365 single sign-on, check automatic user provisioning and review directory permissions."
 ---
 
-One of the datasources available in Kianda is a connector to Office 365. Kianda has the ability to read users’ profiles, extract data, update users and groups and enable Single Sign-On (SSO). The Office 365 datasource can be used for example to automatically import users using a scheduled task within Kianda or with individual Kianda processes to update the configuration of users and groups within Office 365.
+Use the **Office 365** connection to let people sign in to Kianda with their Microsoft work account and to provision workspace users automatically.
+
+- **Single sign-on (SSO)** lets Microsoft verify who is signing in. Prepare the **Office 365** connection in **Data sources**, then select it under **Microsoft 365** in **Sign-in options**.
+- **Automatic user provisioning** brings people from your Microsoft directory into Kianda. Kianda maintains the link between each workspace account and its corresponding Office 365 account using internal user IDs.
+
+A **ready** connection is the first checkpoint. [Test Microsoft 365 sign-in](/platform/connectors/office-365/sign-in-pilot/) with an ordinary workspace user before considering automatic redirection.
 
 ## When to use
 
-If you have an Office 365 subscription, you can create an Office 365 data connector so that Kianda can access data and manipulate data at that data source.
-
-Note: To create this datasource you need to have an **Administrator** or **Manage datasources** role in Kianda. You also need to be an **administrator in Office 365**.
+| I want to… | Where to start |
+| --- | --- |
+| Let people sign in with their Microsoft work account | Enable OpenID Connect on this connection and configure the workspace [sign-in provider](/security/sso/#microsoft-365). |
+| Find a user or group, update membership or assign a Microsoft licence | Review the [directory operations](#office-365-parameters) and agree which ones the process may run. |
+| Provision workspace users automatically | [Check a scheduled import](#check-automatic-user-provisioning) using the connection. For a file import, see [Importing and exporting users](/platform/users-groups/#importing-and-exporting-users). |
+| Send a message from a Microsoft mailbox | Use the [Email connector for Office 365](/platform/connectors/email/#connect-office-365). |
 
 ## How to get started
 
-An Office 365 data connector can be configured by users with the role **Administrator** or **Manage datasources**. These users can access the datasource management function, found under **Administration** > **Data sources**.
+You need the Kianda **Administrator** or **Manage datasources** role to set up a data source. Arrange for a workspace administrator to manage sign-in and a Microsoft administrator authorised to review the requested permissions for the correct organisation (tenant).
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+**Review profile access first.** On a new connection, **Read all users' full profiles** is selected and cannot be cleared. Even if you only want SSO, discuss this access with the Microsoft administrator before authorising. If it exceeds your approved scope, stop and review the [sign-in options](/security/sso/).
 
-   ![Opening data sources from Administration](/images/open-data-sources.jpg)
+1. Open **Administration > Data sources**. Look for an existing **Office 365** connection. Select its name to inspect it. Check the tenant with its owner and identify any processes, scheduled tasks or sign-in settings that depend on it before making a change.
 
-2. In the main view you will see any existing data sources that have been created. From this view, you can click on the **name** of a data source to see details or **delete** a data source by clicking on the **Bin/Trash** button ![Bin/trash button](/images/binicon.png). 
+   ![An Office 365 entry in the data sources list. Select the name to reopen it.](/images/office365-entry.jpg)
 
-3. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and a range of data source connectors will appear.
+2. If a new connection is required, select **Add new**. In **Register a new datasource**, choose **Office 365**.
 
-      ![Data source list](/images/datasource-range.jpg)
+   ![Office 365 tile in the connector picker.](/images/office365-tile.jpg)
 
-4. Click on **Office 365**.
+3. In **Office 365 data connector**, give **Display name** a distinctive name. Include the organisation and purpose so the workspace administrator can recognise it later.
 
-5. The **Office 365 data connector** screen opens.
+   [![New connection with full profile access selected and both write access and OpenID Connect clear.](/images/office365-defaults.jpg)](/images/office365-defaults.jpg)
 
-   ![Office365 data connector](/images/office365-data-connector.jpg)
+4. For SSO, select **Enable Azure OpenID Connect Single-Sign-On**. This enables the connection to be used for authentication. Leave **Read and write users & groups** clear. Enable it only for separately approved directory changes such as adding people to groups.
 
-6. Fill in the first set of fields:
+> **Closed the screen before saving?** Choosing the tile creates an incomplete entry immediately. After a reload, the entry can be listed under its default name, **Office 365**, with unsaved choices lost. Check the list and reopen the entry before adding another one.
 
-      - **Display name –** this is the name of the data source. Use an appropriate name, as this will be used within your process(es). 
+### Check who can use the connection
 
-      - **Read all users' full profiles –** by default, this is enabled and cannot be disabled. This allows Kianda processes to read all user profiles that exist in Office 365.
+Open **Security**. Microsoft consent determines the access granted to the application. These Kianda settings control who can edit or query the connection.
 
-      - **Read and write users & groups** - by checking this option it will allow Kianda the rights to read users and group information and update information, performing 'write operations' in Office 365, such as assigning a user license and adding users to groups. 
+[![Security settings showing empty Connection administrators and Connection users lists.](/images/office365-security.jpg)](/images/office365-security.jpg)
 
-      - **Enable Azure OpenID Connect Single-Sign-On** - checking this checkbox enables a user to sign into Kianda using their Office 365 login. For more details see the [SSO page](/security/sso/).
+- **Connection administrators** — a blank list lets any Kianda administrator edit the connection.
+- **Connection users** — a blank list allows any user through this query check. Review who needs directory data, including processes that already use this connection.
+- **Enable B2B** — this was selected on the new connection in this example. It allows external B2B users to query the connection. Leave it off for an internal connection.
 
-      After these details have been completed, you will need to [Authorize the connection](#authorize-the-connection) as the datasource will have a **status** of **incomplete** until authorised. When authorized for use, the status will be **ready**.
+Confirm approved settings with **OK**. Review [connection security](/platform/connectors/connection-security/#choose-who-can-use-the-connection) before sharing the connection. Manage access to the workspace separately in **Sign-in options**.
 
 ### Authorize the connection
 
-1. Before the datasource can be used it will need to be authorised. Click on the **Authorize** button ![Authorize button](/images/authorize.jpg).
+![Authorize beside Status incomplete, with Test connection, Save, Security and Close below.](/images/office365-status.jpg)
 
-2. A pop up appears asking you to sign in to your Office365 account. You must be an **administrator in Office 365** to complete authorization.
+1. Select **Authorize**. In the Microsoft window, check the organisation and account. Follow your organisation's sign-in and multifactor authentication requirements. If asked whether to stay signed in, follow its policy for this device.
+2. Have the Microsoft administrator check the application, publisher, requested permissions and who will be affected. If approval is required or anything differs from the agreed scope, stop and follow the organisation's [Microsoft Entra consent process](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent).
+3. Return to Kianda and check **Status**. Run **Test connection**. Look for **ready** and **Connection test succeeded**. If the status remains **incomplete**, resolve the authorisation problem before changing workspace sign-in.
+4. Select **Save**, wait for confirmation, then **Close**. Reopen the entry by name and check the saved options, security and status.
 
-   ![Office 365 Login](/images/office365-login.jpg)
+### When to reauthorise
 
-3. Enter your **email** and click on **Next**.
+Kianda runs a scheduled task that uses the refresh token to renew the connection's authorisation automatically. You do not need to reauthorise the connection manually every six months.
 
-4. Then enter your **password** and click on **Sign in**.
+If the connection stops working, check **Status** and run **Test connection**. Ask the administrator to check the scheduled refresh and whether Microsoft access has been revoked. Microsoft explains how [refresh tokens can expire or be revoked](https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens).
 
-   ![Office365 password](/images/password-office365.jpg)
+If a fresh authorisation is required, review the tenant and permissions again. With approval, select **Re-Authorize** on the existing connection, complete the Microsoft prompts, test and save. Repeat the sign-in pilot if the workspace relies on this connection.
 
-5. Click on **Yes** to Stay signed in.
+## Worked example — prepare a connection for buyers
 
-6. If your details are correct and you are an administrator, then you should receive a notification saying **Connection test succeeded** and the status changes to **ready**.
+Northwind wants buyers to sign in to a training workspace. The purchasing process has no reason to change a Microsoft group or assign a licence.
 
-   ![Office 365 connector ready](/images/office365-ready.jpg)
+1. With approval for the profile access, name the connection **Northwind Training SSO**. Select the OpenID Connect option and leave directory writes off.
 
-   The **Authorize** button changes to **Re-Authorize**. If authorization is removed from within Office 365, the datasource will need to be re-authorized from within Kianda. In addition, Microsoft security policy requires the connection to Office 365 to be re-authorized every 6 months. To re-authorize, click on the **Re-Authorize** button and repeat steps 2 to 5 above.
+   [![Northwind Training SSO with OpenID Connect selected, write access clear and status still incomplete.](/images/office365-training.jpg)](/images/office365-training.jpg)
 
-7. Click on **Save** ![Save connection button](/images/save-connection.jpg)to save the connection and you will receive a notification saying **Details saved successfully**. 
+2. Review **Security**, authorise the connection in the training tenant, test and save it.
+3. Give the workspace administrator the saved name and agreed tenant. Ask them to verify both before selecting the connection in the [buyer sign-in pilot](/platform/connectors/office-365/sign-in-pilot/).
 
-8. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
+**Expected result.** The saved connection is ready, OpenID Connect is selected and directory writes remain off. The picture shows the step before authorisation.
 
-9. Click on **Close** to close the details page and return to the datasource management main view.
+## Check automatic user provisioning
 
+For example, a new buyer joins the purchasing team. Your organisation already runs a scheduled import from Office 365. Before creating the buyer manually, check whether provisioning has already supplied the account.
 
+1. Ask the administrator responsible for the import to confirm the source tenant, the users included and when the task last ran. Check that the training buyer is in scope.
+2. After the approved import runs, open **Administration > Users & Groups > Users**. Find the buyer and [open the user details](/platform/users-groups/#view-and-edit-existing-user-details). Check **User ID**, **Active**, the licence, role and groups.
+3. Confirm that there is one intended Kianda account. If it is missing, duplicated or linked to the wrong person, review the provisioning result and the link to the Microsoft account with the administrator. A matching name or email alone cannot confirm the internal link.
+4. Test sign-in with that user. Check the buyer can open the permitted register and cannot read another team's private request.
 
-
+**Expected result.** The buyer signs in to the intended workspace account and has the agreed access. If the account exists but the register is missing, check the page audience and group membership before rerunning an import.
 
 ## Office 365 parameters
 
-When you use an Office 365 datasource, there are **default options** that can be passed as parameters, for example when using conditions with Office 365 data connectors. These are:
+When a rule or condition uses Office 365 as its data source, choose the operation that fits the request. You can skip these operations for an SSO setup.
 
-- **User List**
-- **Group List**
-- **Find Users**
-- **Find Groups**
-- **Create Group**
-- **Add User to Group**
-- **Remove User From Group**
-- **Licence Plan List**
-- **Assign Licence to User**
-- **Remove Licence from User**
+| Purpose | Operation names |
+| --- | --- |
+| List or look up people | **User List**, **Find Users** |
+| List or look up groups | **Group List**, **Find Groups** |
+| Check available Microsoft licence plans | **Licence Plan List** |
+| Create a group or change its membership | **Create Group**, **Add User to Group**, **Remove User From Group** |
+| Change a user's Microsoft licence | **Assign Licence to User**, **Remove Licence from User** |
 
-
+For a process that changes a directory, verify the intended person, group or plan with a read first. Stop if the result is missing or ambiguous. Test with designated training accounts and confirm the result in Microsoft. Manage [Kianda licences](/platform/users-groups/#licenses) separately.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Your **Office 365 connector** is now set up and ready to be used in your **processes**. To find out more about how to design processes go to [Designer](/platform/application-designer/designer/).
+[Test Microsoft 365 sign-in](/platform/connectors/office-365/sign-in-pilot/) · [Compare sign-in providers](/security/sso/) · [Design a process](/platform/designer/)

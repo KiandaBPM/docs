@@ -11,6 +11,7 @@ Decide what each person needs to do. A buyer who picks a task needs to read a li
 
 ## Choose a starting point
 
+- **People need to sign in with a Microsoft work account.** Prepare an [Office 365 connection](/platform/connectors/office-365/) and [test Microsoft 365 sign-in](/platform/connectors/office-365/sign-in-pilot/).
 - **I need choices on a form.** For a short list that rarely changes, enter the choices in a [List field](/platform/controls/input/list/). For records already in Kianda, select the existing process as the data source. For an external list, look for a suitable connection first.
 - **I need to check an employee’s group.** Use [Active Directory](/platform/connectors/active-directory/) to check a directory group or [Users & Groups](/platform/users-groups/#groups) to check a Kianda group.
 - **I need to use another system.** [Find an existing connection](#viewing-existing-data-sources) or [register one](#registering-a-datasource) with your administrator.
@@ -55,7 +56,7 @@ An **incomplete** entry can have missing settings or an unfinished registration.
 
 ## Registering a datasource
 
-> **Check for an existing entry before choosing a tile.** Selecting **Active Directory**, **File system**, **MySQL** or **Oracle** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
+> **Check for an existing entry before choosing a tile.** Selecting **Active Directory**, **File system**, **MySQL**, **Office 365** or **Oracle** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
 
 1. Ask the system owner for the correct environment, authentication method, resource and minimum actions needed. Use a test resource with fictional data for your first check.
 2. Select **Add new**, then the connector. Set a meaningful **Display name**, such as **Training certificates**. Complete the connector's address, authentication and resource settings. Keep credentials out of names, screenshots and process fields.
