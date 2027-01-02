@@ -228,8 +228,9 @@
 &lt;h2 id="choose-a-sign-in-provider">Choose a sign-in provider&lt;/h2>
 &lt;p>For an approved setup, review &lt;strong>Enable single sign-on&lt;/strong> and &lt;strong>Sign-in provider&lt;/strong>. Prepare the required connection or identity provider details before enabling the service.&lt;/p>
 &lt;h3 id="microsoft-365">Microsoft 365&lt;/h3>
-&lt;p>Confirm the organisation and account you expect to authenticate. If prompted for an &lt;strong>Office 365 connector&lt;/strong>, choose the connection prepared for that organisation under &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>. The &lt;a href="https://docs.kianda.com/platform/connectors/office-365/">Office 365 connector guide&lt;/a> covers the permissions and authorisation needed to create one.&lt;/p>
-&lt;p>If the expected connection is absent, confirm its workspace and status with the connection administrator. Avoid selecting a similarly named connection to see whether it works.&lt;/p>
+&lt;p>Prepare the &lt;a href="https://docs.kianda.com/platform/connectors/office-365/">Office 365 connection&lt;/a> in &lt;strong>Administration &amp;gt; Data sources&lt;/strong>. Check the tenant, saved name, OpenID Connect option and connection test with the connection administrator.&lt;/p>
+&lt;p>In &lt;strong>Sign-in options&lt;/strong>, choose &lt;strong>Microsoft 365&lt;/strong> under &lt;strong>Sign-in provider&lt;/strong>. Select the matching &lt;strong>Microsoft 365 connector&lt;/strong>. If it is absent, check the saved connection in this workspace before proceeding. Follow the &lt;a href="https://docs.kianda.com/platform/connectors/office-365/sign-in-pilot/">Microsoft 365 sign-in pilot&lt;/a> to test the account, page and record access before enabling automatic redirection.&lt;/p>
+&lt;p>Kianda maintains the link between Kianda users and Office 365 users using internal user IDs. If your organisation uses &lt;a href="https://docs.kianda.com/platform/connectors/office-365/#check-automatic-user-provisioning">automatic user provisioning&lt;/a>, check which account was provisioned before investigating sign-in.&lt;/p>
 &lt;h3 id="saml-20">SAML 2.0&lt;/h3>
 &lt;p>&lt;strong>Security Assertion Markup Language (SAML)&lt;/strong> lets an identity provider send a signed statement about the user to a service provider, in this case Kianda.&lt;/p>
 &lt;ul>
@@ -267,7 +268,7 @@
 &lt;p>&lt;strong>Automatically redirect to SSO&lt;/strong> sends people to the configured provider when they reach sign-in. Test the provider before enabling automatic redirection. Consider contractors or other people who have a Kianda account but cannot authenticate with that provider.&lt;/p>
 &lt;p>If approved local sign-in is required for a defined set of users, review the &lt;strong>SSO bypass group&lt;/strong> with the identity administrator. Prepare the &lt;a href="https://docs.kianda.com/platform/users-groups/#creating-new-groups">group&lt;/a> in advance and check every member. This exception lets members use their Kianda username and password. Review membership whenever responsibilities change.&lt;/p>
 &lt;p>&lt;strong>Leave “Remember me” unchecked by default&lt;/strong> controls the initial state of the checkbox. Review session duration and authentication requirements separately with the identity team.&lt;/p>
-&lt;p>Select &lt;strong>Save changes&lt;/strong> only for an approved configuration with a recovery plan. Use &lt;strong>Back&lt;/strong> to leave without saving.&lt;/p>
+&lt;p>Select &lt;strong>Save changes&lt;/strong> only for an approved configuration with a recovery plan. Use &lt;strong>Back&lt;/strong> to leave without saving. If you tried a selection, reload the page before checking the saved settings. Reopening the screen can still show the unsaved choice.&lt;/p>
 &lt;h2 id="worked-example--a-buyer-can-sign-in-but-has-no-register">Worked example — a buyer can sign in but has no register&lt;/h2>
 &lt;p>A pilot buyer uses the company sign-in screen and reaches Kianda. The purchase register is missing. Trace the result without changing the provider.&lt;/p>
 &lt;ol>

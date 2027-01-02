@@ -276,100 +276,142 @@
 &lt;/table>
 &lt;h2 id="best-practices-for-developers">Best Practices for Developers&lt;/h2>
 &lt;p>Use distinct connection names for test and production. Keep the primary key available even when &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">hiding a List column&lt;/a>. After changing the database, gateway or authentication method, repeat both an allowed operation and one that should be denied. If a form needs to update multiple tables together, &lt;a href="https://docs.kianda.com/build-with-sql/release/">plan the transaction and recovery&lt;/a> with the database owner.&lt;/p></description></item><item><title>Platform: Office 365</title><link>https://docs.kianda.com/platform/connectors/office-365/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/office-365/</guid><description>
-&lt;p>One of the datasources available in Kianda is a connector to Office 365. Kianda has the ability to read users’ profiles, extract data, update users and groups and enable Single Sign-On (SSO). The Office 365 datasource can be used for example to automatically import users using a scheduled task within Kianda or with individual Kianda processes to update the configuration of users and groups within Office 365.&lt;/p>
+&lt;p>Use the &lt;strong>Office 365&lt;/strong> connection to let people sign in to Kianda with their Microsoft work account and to provision workspace users automatically.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Single sign-on (SSO)&lt;/strong> lets Microsoft verify who is signing in. Prepare the &lt;strong>Office 365&lt;/strong> connection in &lt;strong>Data sources&lt;/strong>, then select it under &lt;strong>Microsoft 365&lt;/strong> in &lt;strong>Sign-in options&lt;/strong>.&lt;/li>
+&lt;li>&lt;strong>Automatic user provisioning&lt;/strong> brings people from your Microsoft directory into Kianda. Kianda maintains the link between each workspace account and its corresponding Office 365 account using internal user IDs.&lt;/li>
+&lt;/ul>
+&lt;p>A &lt;strong>ready&lt;/strong> connection is the first checkpoint. &lt;a href="https://docs.kianda.com/platform/connectors/office-365/sign-in-pilot/">Test Microsoft 365 sign-in&lt;/a> with an ordinary workspace user before considering automatic redirection.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>If you have an Office 365 subscription, you can create an Office 365 data connector so that Kianda can access data and manipulate data at that data source.&lt;/p>
-&lt;p>Note: To create this datasource you need to have an &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong> role in Kianda. You also need to be an &lt;strong>administrator in Office 365&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>I want to…&lt;/th>
+&lt;th>Where to start&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Let people sign in with their Microsoft work account&lt;/td>
+&lt;td>Enable OpenID Connect on this connection and configure the workspace &lt;a href="https://docs.kianda.com/security/sso/#microsoft-365">sign-in provider&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Find a user or group, update membership or assign a Microsoft licence&lt;/td>
+&lt;td>Review the &lt;a href="#office-365-parameters">directory operations&lt;/a> and agree which ones the process may run.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Provision workspace users automatically&lt;/td>
+&lt;td>&lt;a href="#check-automatic-user-provisioning">Check a scheduled import&lt;/a> using the connection. For a file import, see &lt;a href="https://docs.kianda.com/platform/users-groups/#importing-and-exporting-users">Importing and exporting users&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Send a message from a Microsoft mailbox&lt;/td>
+&lt;td>Use the &lt;a href="https://docs.kianda.com/platform/connectors/email/#connect-office-365">Email connector for Office 365&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>An Office 365 data connector can be configured by users with the role &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong>. These users can access the datasource management function, found under &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
+&lt;p>You need the Kianda &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong> role to set up a data source. Arrange for a workspace administrator to manage sign-in and a Microsoft administrator authorised to review the requested permissions for the correct organisation (tenant).&lt;/p>
+&lt;p>&lt;strong>Review profile access first.&lt;/strong> On a new connection, &lt;strong>Read all users&amp;rsquo; full profiles&lt;/strong> is selected and cannot be cleared. Even if you only want SSO, discuss this access with the Microsoft administrator before authorising. If it exceeds your approved scope, stop and review the &lt;a href="https://docs.kianda.com/security/sso/">sign-in options&lt;/a>.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/open-data-sources.jpg" alt="Opening data sources from Administration">&lt;/p>
+&lt;p>Open &lt;strong>Administration &amp;gt; Data sources&lt;/strong>. Look for an existing &lt;strong>Office 365&lt;/strong> connection. Select its name to inspect it. Check the tenant with its owner and identify any processes, scheduled tasks or sign-in settings that depend on it before making a change.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/office365-entry.jpg" alt="An Office 365 entry in the data sources list. Select the name to reopen it.">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>In the main view you will see any existing data sources that have been created. From this view, you can click on the &lt;strong>name&lt;/strong> of a data source to see details or &lt;strong>delete&lt;/strong> a data source by clicking on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin/trash button">.&lt;/p>
+&lt;p>If a new connection is required, select &lt;strong>Add new&lt;/strong>. In &lt;strong>Register a new datasource&lt;/strong>, choose &lt;strong>Office 365&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/office365-tile.jpg" alt="Office 365 tile in the connector picker.">&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>+ Add new&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new data connector button"> and a range of data source connectors will appear.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/datasource-range.jpg" alt="Data source list">&lt;/p>
+&lt;p>In &lt;strong>Office 365 data connector&lt;/strong>, give &lt;strong>Display name&lt;/strong> a distinctive name. Include the organisation and purpose so the workspace administrator can recognise it later.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/office365-defaults.jpg">&lt;img src="https://docs.kianda.com/images/office365-defaults.jpg" alt="New connection with full profile access selected and both write access and OpenID Connect clear.">&lt;/a>&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Click on &lt;strong>Office 365&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>Office 365 data connector&lt;/strong> screen opens.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/office365-data-connector.jpg" alt="Office365 data connector">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Fill in the first set of fields:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Display name –&lt;/strong> this is the name of the data source. Use an appropriate name, as this will be used within your process(es).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Read all users&amp;rsquo; full profiles –&lt;/strong> by default, this is enabled and cannot be disabled. This allows Kianda processes to read all user profiles that exist in Office 365.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Read and write users &amp;amp; groups&lt;/strong> - by checking this option it will allow Kianda the rights to read users and group information and update information, performing &amp;lsquo;write operations&amp;rsquo; in Office 365, such as assigning a user license and adding users to groups.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable Azure OpenID Connect Single-Sign-On&lt;/strong> - checking this checkbox enables a user to sign into Kianda using their Office 365 login. For more details see the &lt;a href="https://docs.kianda.com/security/sso/">SSO page&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>After these details have been completed, you will need to &lt;a href="#authorize-the-connection">Authorize the connection&lt;/a> as the datasource will have a &lt;strong>status&lt;/strong> of &lt;strong>incomplete&lt;/strong> until authorised. When authorized for use, the status will be &lt;strong>ready&lt;/strong>.&lt;/p>
+&lt;p>For SSO, select &lt;strong>Enable Azure OpenID Connect Single-Sign-On&lt;/strong>. This enables the connection to be used for authentication. Leave &lt;strong>Read and write users &amp;amp; groups&lt;/strong> clear. Enable it only for separately approved directory changes such as adding people to groups.&lt;/p>
 &lt;/li>
 &lt;/ol>
+&lt;blockquote>
+&lt;p>&lt;strong>Closed the screen before saving?&lt;/strong> Choosing the tile creates an incomplete entry immediately. After a reload, the entry can be listed under its default name, &lt;strong>Office 365&lt;/strong>, with unsaved choices lost. Check the list and reopen the entry before adding another one.&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="check-who-can-use-the-connection">Check who can use the connection&lt;/h3>
+&lt;p>Open &lt;strong>Security&lt;/strong>. Microsoft consent determines the access granted to the application. These Kianda settings control who can edit or query the connection.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/office365-security.jpg">&lt;img src="https://docs.kianda.com/images/office365-security.jpg" alt="Security settings showing empty Connection administrators and Connection users lists.">&lt;/a>&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Connection administrators&lt;/strong> — a blank list lets any Kianda administrator edit the connection.&lt;/li>
+&lt;li>&lt;strong>Connection users&lt;/strong> — a blank list allows any user through this query check. Review who needs directory data, including processes that already use this connection.&lt;/li>
+&lt;li>&lt;strong>Enable B2B&lt;/strong> — this was selected on the new connection in this example. It allows external B2B users to query the connection. Leave it off for an internal connection.&lt;/li>
+&lt;/ul>
+&lt;p>Confirm approved settings with &lt;strong>OK&lt;/strong>. Review &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/#choose-who-can-use-the-connection">connection security&lt;/a> before sharing the connection. Manage access to the workspace separately in &lt;strong>Sign-in options&lt;/strong>.&lt;/p>
 &lt;h3 id="authorize-the-connection">Authorize the connection&lt;/h3>
+&lt;p>&lt;img src="https://docs.kianda.com/images/office365-status.jpg" alt="Authorize beside Status incomplete, with Test connection, Save, Security and Close below.">&lt;/p>
+&lt;ol>
+&lt;li>Select &lt;strong>Authorize&lt;/strong>. In the Microsoft window, check the organisation and account. Follow your organisation&amp;rsquo;s sign-in and multifactor authentication requirements. If asked whether to stay signed in, follow its policy for this device.&lt;/li>
+&lt;li>Have the Microsoft administrator check the application, publisher, requested permissions and who will be affected. If approval is required or anything differs from the agreed scope, stop and follow the organisation&amp;rsquo;s &lt;a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent">Microsoft Entra consent process&lt;/a>.&lt;/li>
+&lt;li>Return to Kianda and check &lt;strong>Status&lt;/strong>. Run &lt;strong>Test connection&lt;/strong>. Look for &lt;strong>ready&lt;/strong> and &lt;strong>Connection test succeeded&lt;/strong>. If the status remains &lt;strong>incomplete&lt;/strong>, resolve the authorisation problem before changing workspace sign-in.&lt;/li>
+&lt;li>Select &lt;strong>Save&lt;/strong>, wait for confirmation, then &lt;strong>Close&lt;/strong>. Reopen the entry by name and check the saved options, security and status.&lt;/li>
+&lt;/ol>
+&lt;h3 id="when-to-reauthorise">When to reauthorise&lt;/h3>
+&lt;p>Kianda runs a scheduled task that uses the refresh token to renew the connection&amp;rsquo;s authorisation automatically. You do not need to reauthorise the connection manually every six months.&lt;/p>
+&lt;p>If the connection stops working, check &lt;strong>Status&lt;/strong> and run &lt;strong>Test connection&lt;/strong>. Ask the administrator to check the scheduled refresh and whether Microsoft access has been revoked. Microsoft explains how &lt;a href="https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens">refresh tokens can expire or be revoked&lt;/a>.&lt;/p>
+&lt;p>If a fresh authorisation is required, review the tenant and permissions again. With approval, select &lt;strong>Re-Authorize&lt;/strong> on the existing connection, complete the Microsoft prompts, test and save. Repeat the sign-in pilot if the workspace relies on this connection.&lt;/p>
+&lt;h2 id="worked-example--prepare-a-connection-for-buyers">Worked example — prepare a connection for buyers&lt;/h2>
+&lt;p>Northwind wants buyers to sign in to a training workspace. The purchasing process has no reason to change a Microsoft group or assign a licence.&lt;/p>
 &lt;ol>
 &lt;li>
-&lt;p>Before the datasource can be used it will need to be authorised. Click on the &lt;strong>Authorize&lt;/strong> button &lt;img src="https://docs.kianda.com/images/authorize.jpg" alt="Authorize button">.&lt;/p>
+&lt;p>With approval for the profile access, name the connection &lt;strong>Northwind Training SSO&lt;/strong>. Select the OpenID Connect option and leave directory writes off.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/office365-training.jpg">&lt;img src="https://docs.kianda.com/images/office365-training.jpg" alt="Northwind Training SSO with OpenID Connect selected, write access clear and status still incomplete.">&lt;/a>&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>A pop up appears asking you to sign in to your Office365 account. You must be an &lt;strong>administrator in Office 365&lt;/strong> to complete authorization.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/office365-login.jpg" alt="Office 365 Login">&lt;/p>
+&lt;p>Review &lt;strong>Security&lt;/strong>, authorise the connection in the training tenant, test and save it.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Enter your &lt;strong>email&lt;/strong> and click on &lt;strong>Next&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then enter your &lt;strong>password&lt;/strong> and click on &lt;strong>Sign in&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/password-office365.jpg" alt="Office365 password">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Yes&lt;/strong> to Stay signed in.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If your details are correct and you are an administrator, then you should receive a notification saying &lt;strong>Connection test succeeded&lt;/strong> and the status changes to &lt;strong>ready&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/office365-ready.jpg" alt="Office 365 connector ready">&lt;/p>
-&lt;p>The &lt;strong>Authorize&lt;/strong> button changes to &lt;strong>Re-Authorize&lt;/strong>. If authorization is removed from within Office 365, the datasource will need to be re-authorized from within Kianda. In addition, Microsoft security policy requires the connection to Office 365 to be re-authorized every 6 months. To re-authorize, click on the &lt;strong>Re-Authorize&lt;/strong> button and repeat steps 2 to 5 above.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/save-connection.jpg" alt="Save connection button">to save the connection and you will receive a notification saying &lt;strong>Details saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add Security settings by clicking on the &lt;strong>Security&lt;/strong> button, go to &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Setting security for data sources&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Close&lt;/strong> to close the details page and return to the datasource management main view.&lt;/p>
+&lt;p>Give the workspace administrator the saved name and agreed tenant. Ask them to verify both before selecting the connection in the &lt;a href="https://docs.kianda.com/platform/connectors/office-365/sign-in-pilot/">buyer sign-in pilot&lt;/a>.&lt;/p>
 &lt;/li>
 &lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The saved connection is ready, OpenID Connect is selected and directory writes remain off. The picture shows the step before authorisation.&lt;/p>
+&lt;h2 id="check-automatic-user-provisioning">Check automatic user provisioning&lt;/h2>
+&lt;p>For example, a new buyer joins the purchasing team. Your organisation already runs a scheduled import from Office 365. Before creating the buyer manually, check whether provisioning has already supplied the account.&lt;/p>
+&lt;ol>
+&lt;li>Ask the administrator responsible for the import to confirm the source tenant, the users included and when the task last ran. Check that the training buyer is in scope.&lt;/li>
+&lt;li>After the approved import runs, open &lt;strong>Administration &amp;gt; Users &amp;amp; Groups &amp;gt; Users&lt;/strong>. Find the buyer and &lt;a href="https://docs.kianda.com/platform/users-groups/#view-and-edit-existing-user-details">open the user details&lt;/a>. Check &lt;strong>User ID&lt;/strong>, &lt;strong>Active&lt;/strong>, the licence, role and groups.&lt;/li>
+&lt;li>Confirm that there is one intended Kianda account. If it is missing, duplicated or linked to the wrong person, review the provisioning result and the link to the Microsoft account with the administrator. A matching name or email alone cannot confirm the internal link.&lt;/li>
+&lt;li>Test sign-in with that user. Check the buyer can open the permitted register and cannot read another team&amp;rsquo;s private request.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Expected result.&lt;/strong> The buyer signs in to the intended workspace account and has the agreed access. If the account exists but the register is missing, check the page audience and group membership before rerunning an import.&lt;/p>
 &lt;h2 id="office-365-parameters">Office 365 parameters&lt;/h2>
-&lt;p>When you use an Office 365 datasource, there are &lt;strong>default options&lt;/strong> that can be passed as parameters, for example when using conditions with Office 365 data connectors. These are:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>User List&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Group List&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Find Users&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Find Groups&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Create Group&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Add User to Group&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Remove User From Group&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Licence Plan List&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Assign Licence to User&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Remove Licence from User&lt;/strong>&lt;/li>
-&lt;/ul>
+&lt;p>When a rule or condition uses Office 365 as its data source, choose the operation that fits the request. You can skip these operations for an SSO setup.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Purpose&lt;/th>
+&lt;th>Operation names&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>List or look up people&lt;/td>
+&lt;td>&lt;strong>User List&lt;/strong>, &lt;strong>Find Users&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>List or look up groups&lt;/td>
+&lt;td>&lt;strong>Group List&lt;/strong>, &lt;strong>Find Groups&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Check available Microsoft licence plans&lt;/td>
+&lt;td>&lt;strong>Licence Plan List&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Create a group or change its membership&lt;/td>
+&lt;td>&lt;strong>Create Group&lt;/strong>, &lt;strong>Add User to Group&lt;/strong>, &lt;strong>Remove User From Group&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change a user&amp;rsquo;s Microsoft licence&lt;/td>
+&lt;td>&lt;strong>Assign Licence to User&lt;/strong>, &lt;strong>Remove Licence from User&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For a process that changes a directory, verify the intended person, group or plan with a read first. Stop if the result is missing or ambiguous. Test with designated training accounts and confirm the result in Microsoft. Manage &lt;a href="https://docs.kianda.com/platform/users-groups/#licenses">Kianda licences&lt;/a> separately.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Your &lt;strong>Office 365 connector&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: MySQL connector</title><link>https://docs.kianda.com/platform/connectors/mysql/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/mysql/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/office-365/sign-in-pilot/">Test Microsoft 365 sign-in&lt;/a> · &lt;a href="https://docs.kianda.com/security/sso/">Compare sign-in providers&lt;/a> · &lt;a href="https://docs.kianda.com/platform/designer/">Design a process&lt;/a>&lt;/p></description></item><item><title>Platform: MySQL connector</title><link>https://docs.kianda.com/platform/connectors/mysql/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/mysql/</guid><description>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Use the &lt;strong>MySQL&lt;/strong> connector when your records already live in MySQL. A &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List field&lt;/a> can show category names from a table. &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> can read, create, update or delete rows where the account has permission.&lt;/p>
 &lt;p>In the &lt;a href="https://docs.kianda.com/build-with-sql/">PLM materials app&lt;/a>, Kianda opens a material, lets the user edit it and writes changes directly to the database. If you already have a connection, go straight to &lt;a href="https://docs.kianda.com/build-with-sql/database/#use-mysql-or-oracle">using your own tables with the example&lt;/a>.&lt;/p>

@@ -1,1 +1,88 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Office 365</title><link>https://docs.kianda.com/platform/connectors/office-365/</link><description>Recent content in Office 365 on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/connectors/office-365/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Office 365</title><link>https://docs.kianda.com/platform/connectors/office-365/</link><description>Recent content in Office 365 on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/platform/connectors/office-365/index.xml" rel="self" type="application/rss+xml"/><item><title>Platform: Test Microsoft 365 single sign-on in Kianda</title><link>https://docs.kianda.com/platform/connectors/office-365/sign-in-pilot/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/office-365/sign-in-pilot/</guid><description>
+&lt;p>A sign-in pilot answers three questions. Can a person authenticate with Microsoft? Do they reach the intended Kianda account? Can they see exactly the work they should see?&lt;/p>
+&lt;p>Run this exercise in an approved training workspace. &lt;strong>Sign-in options apply to the workspace.&lt;/strong> Using a pilot account does not limit the effect of a saved change to that account.&lt;/p>
+&lt;h2 id="prepare-a-safe-test">Prepare a safe test&lt;/h2>
+&lt;ul>
+&lt;li>Ask the connection administrator for the name and tenant of a &lt;a href="https://docs.kianda.com/platform/connectors/office-365/#authorize-the-connection">ready Office 365 connection&lt;/a> with &lt;strong>Enable Azure OpenID Connect Single-Sign-On&lt;/strong> selected.&lt;/li>
+&lt;li>Choose an ordinary test user. Confirm the intended Microsoft work account and the corresponding Kianda account, &lt;a href="https://docs.kianda.com/platform/users-groups/">licence and groups&lt;/a> with their administrators. Prepare a page and two fictional records with different access permissions.&lt;/li>
+&lt;li>Agree how an administrator will recover access if Microsoft sign-in fails. Verify that route first. Record the original provider, connection and redirect settings privately. Keep an administrator session open and use a separate browser profile for the pilot.&lt;/li>
+&lt;li>If the workspace already uses another provider or automatic redirection, arrange a separate test environment. Switching a live provider can interrupt access for existing users.&lt;/li>
+&lt;/ul>
+&lt;p>If your organisation &lt;a href="https://docs.kianda.com/platform/connectors/office-365/#check-automatic-user-provisioning">provisions users automatically&lt;/a>, check the result of the import before testing. Kianda maintains the link between the two accounts using internal user IDs. Confirm the intended user exists even if the display names and email addresses look right.&lt;/p>
+&lt;h2 id="select-the-microsoft-365-connector">Select the Microsoft 365 connector&lt;/h2>
+&lt;ol>
+&lt;li>
+&lt;p>As a workspace administrator, open &lt;strong>Administration &amp;gt; Settings &amp;gt; Single Sign-On&lt;/strong>.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>On &lt;strong>Sign-in options&lt;/strong>, set &lt;strong>Enable single sign-on&lt;/strong> to &lt;strong>Yes&lt;/strong>. For &lt;strong>Sign-in provider&lt;/strong>, choose &lt;strong>Microsoft 365&lt;/strong>.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Under &lt;strong>Microsoft 365 connector&lt;/strong>, select the connection prepared in &lt;strong>Data sources&lt;/strong>. Match the exact name, for example &lt;strong>Northwind Training SSO&lt;/strong>. If the list only shows &lt;strong>Select a connector&lt;/strong>, stop here and check the connection with its owner.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>For this new pilot, leave &lt;strong>Automatically redirect to SSO&lt;/strong> set to &lt;strong>No&lt;/strong>.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/office365-pilot.jpg">&lt;img src="https://docs.kianda.com/images/office365-pilot.jpg" alt="Microsoft 365 is selected. The connector still needs to be chosen and automatic redirection is set to No.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>This screen is still waiting for a connector. Choose the approved connection before saving.&lt;/em>&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Review the settings against the plan, then select &lt;strong>Save changes&lt;/strong>. Reload the page and reopen &lt;strong>Single Sign-On&lt;/strong> to confirm the saved provider, connector and redirect choice.&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Just inspecting?&lt;/strong> Use &lt;strong>Back&lt;/strong> without saving. If you changed a selection, reopening the screen in the same session can still show that choice. Reload the page before checking what was saved.&lt;/p>
+&lt;h2 id="worked-example--sign-in-as-a-buyer">Worked example — sign in as a buyer&lt;/h2>
+&lt;p>In the Northwind training workspace, a buyer should see the &lt;strong>Purchase register&lt;/strong> and &lt;strong>Request 104&lt;/strong>. &lt;strong>Request 105&lt;/strong> belongs to another team and must stay private. Confirm the test data and permissions before starting.&lt;/p>
+&lt;ol>
+&lt;li>Open the training workspace in the separate browser profile. Choose the Microsoft sign-in option, use the buyer&amp;rsquo;s work account and complete any Microsoft checks. If an existing session selects a different account, stop and start again in the correct profile.&lt;/li>
+&lt;li>Check the workspace and the signed-in Kianda account. Compare them with the planned buyer account. An administrator&amp;rsquo;s existing session can hide a permissions problem.&lt;/li>
+&lt;li>Find &lt;strong>Purchase register&lt;/strong> in the menu and open &lt;strong>Request 104&lt;/strong>. Check a known detail such as its description.&lt;/li>
+&lt;li>Look for &lt;strong>Request 105&lt;/strong> in the register. In this authorised test, also open its prearranged record link as the buyer. A filter can hide a row while the underlying record remains accessible.&lt;/li>
+&lt;li>Sign out of the &lt;strong>pilot session&lt;/strong> and repeat the sign-in. Keep the administrator session available.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Pass condition.&lt;/strong> The same buyer reaches the correct workspace on both attempts. The register opens, Request 104 is readable and Request 105 stays inaccessible, including through its link. If the wrong account opens or a private record is exposed, stop the pilot and review access before continuing.&lt;/p>
+&lt;h2 id="where-did-the-test-stop">Where did the test stop?&lt;/h2>
+&lt;p>Open the symptom that matches your test. Start with the first step that failed.&lt;/p>
+&lt;style>
+.k-office-check{max-width:43rem;margin:1.2rem auto 1.8rem;border:1px solid #cadaeb;border-radius:12px;background:#fff;color:#152f4c;overflow-wrap:anywhere;line-height:1.5}
+.k-office-check .ko-heading{padding:.8rem 1rem;background:#173654;color:#fff;border-radius:11px 11px 0 0}
+.k-office-check details{padding:0;margin:.65rem}
+.k-office-check summary{cursor:pointer;line-height:1.45;display:list-item;padding:.68rem .85rem;color:#164e8a;background:#f3f7fd;border:1px solid #c9daef;border-radius:.45rem;font-weight:600}
+.k-office-check summary:hover,.k-office-check details[open] summary{color:#112e4c;background:#e6f0fb}
+.k-office-check summary:focus-visible{outline:3px solid #1265ae;outline-offset:2px}
+.k-office-check details p{margin:.65rem .3rem 1rem;padding:.3rem 0 .3rem .8rem;border-left:4px solid #008273}
+.k-office-check details p strong{color:#006052}
+@media print{.k-office-check details{break-inside:avoid}.k-office-check details>p{display:block}}
+&lt;/style>
+&lt;section class="k-office-check" aria-label="Microsoft 365 sign-in troubleshooting">
+&lt;div class="ko-heading">&lt;strong>Find the next check&lt;/strong>&lt;/div>
+&lt;details>
+&lt;summary>Microsoft asks for approval during authorisation&lt;/summary>
+&lt;p>&lt;strong>Check consent.&lt;/strong> Give the tenant administrator the application name and requested permissions for review. Leave the existing provider in place. Enabling directory writes will not resolve a consent request.&lt;/p>
+&lt;/details>
+&lt;details>
+&lt;summary>The connector list is empty&lt;/summary>
+&lt;p>&lt;strong>Check the saved connection.&lt;/strong> In this workspace, reopen the Office 365 entry. Check its status, test result and OpenID Connect option. If it is ready but still missing, ask the connection owner to investigate before creating a second entry.&lt;/p>
+&lt;/details>
+&lt;details>
+&lt;summary>The connection is ready but Microsoft rejects the buyer&lt;/summary>
+&lt;p>&lt;strong>Check the Microsoft sign-in attempt.&lt;/strong> Ask the identity administrator to find the account, application and time in the &lt;a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors">Microsoft Entra sign-in logs&lt;/a>. Use the error code and failure reason to check assignment or policy. Keep security controls in place.&lt;/p>
+&lt;/details>
+&lt;details>
+&lt;summary>Microsoft accepts the account but Kianda does not open as the buyer&lt;/summary>
+&lt;p>&lt;strong>Check the account and workspace.&lt;/strong> Compare the tenant and signed-in identity with the intended Kianda user. Ask the administrator to verify the user’s Kianda licence and the link between the accounts. If provisioning is enabled, check the latest import. Resolve any mismatch before creating a user or granting access.&lt;/p>
+&lt;/details>
+&lt;details>
+&lt;summary>Kianda opens but the register is missing&lt;/summary>
+&lt;p>&lt;strong>Check the page.&lt;/strong> Open the approved test page by its link. If it opens, review &lt;b>Hide from navigation?&lt;/b> and the menu. If access is denied, review &lt;b>Visible to&lt;/b> and group membership.&lt;/p>
+&lt;/details>
+&lt;details>
+&lt;summary>The register opens but the buyer cannot find Request 104&lt;/summary>
+&lt;p>&lt;strong>Check the record.&lt;/strong> Open the authorised test link. If the record opens, check the List filters and refresh its results. Otherwise review the buyer’s assignment and process permissions. Keep Request 105 private while testing.&lt;/p>
+&lt;/details>
+&lt;/section>
+&lt;p>If you need &lt;a href="https://docs.kianda.com/platform/general/support/#to-create-a-new-ticket">Support&lt;/a>, share the failed step, time and time zone, a sanitised message and the number of people affected. Provide a Microsoft correlation ID privately if requested. Keep passwords, tokens and personal details out of screenshots.&lt;/p>
+&lt;h2 id="before-enabling-automatic-redirection">Before enabling automatic redirection&lt;/h2>
+&lt;p>&lt;strong>Automatically redirect to SSO&lt;/strong> sends people to the configured provider at sign-in. Check the route for contractors and other users who cannot use that provider. If approved users need local sign-in, review the &lt;a href="https://docs.kianda.com/security/sso/#decide-how-users-reach-sign-in">SSO bypass group&lt;/a> and test its membership and behaviour before rollout.&lt;/p>
+&lt;p>&lt;strong>Leave “Remember me” unchecked by default&lt;/strong> controls a Kianda checkbox. The Microsoft prompt about staying signed in belongs to the Microsoft session. Follow your organisation&amp;rsquo;s device policy for both.&lt;/p>
+&lt;p>Agree a change window and who can restore the recorded settings. Repeat the buyer, restricted record and administrator recovery checks after any approved redirect change. If access fails, use the agreed recovery route to restore the previous settings and verify access again before retrying.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/office-365/">Prepare the Office 365 connection&lt;/a> · &lt;a href="https://docs.kianda.com/security/sso/">Review workspace sign-in&lt;/a> · &lt;a href="https://docs.kianda.com/security/process-level-security/">Trace record access&lt;/a>&lt;/p></description></item></channel></rss>
