@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.7a5fe5341139bc4e9df159eef62efa0a.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8d7fc72964dbed83c82c4bf7864842db.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.7a5fe5341139bc4e9df159eef62efa0a.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8d7fc72964dbed83c82c4bf7864842db.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -542,9 +542,21 @@
 <input type=checkbox id=m-platformconnectorsrest-check>
 <label for=m-platformconnectorsrest-check><a href=/platform/connectors/rest/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsrest><span>REST Web Service</span></a></label>
 <ul class="ul-4 foldable">
-<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestrest-access-token-li>
+<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-tests-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-tests-check>
+<label for=m-platformconnectorsrestlaboratory-tests-check><a href=/platform/connectors/rest/laboratory-tests/ title="Request a laboratory test from a Kianda form" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-tests><span>1. Set up laboratory tests</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-request-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-request-check>
+<label for=m-platformconnectorsrestlaboratory-request-check><a href=/platform/connectors/rest/laboratory-request/ title="Create a test request and read it back" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-request><span>2. Create and read</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-amend-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-amend-check>
+<label for=m-platformconnectorsrestlaboratory-amend-check><a href=/platform/connectors/rest/laboratory-amend/ title="Amend a request and remove the practice copy" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-amend><span>3. Amend and delete</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-revision-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-revision-check>
+<label for=m-platformconnectorsrestlaboratory-revision-check><a href=/platform/connectors/rest/laboratory-revision/ title="Link a lab request to one material revision" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-revision><span>4. Link a SQL revision</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestrest-access-token-li>
 <input type=checkbox id=m-platformconnectorsrestrest-access-token-check>
-<label for=m-platformconnectorsrestrest-access-token-check><a href=/platform/connectors/rest/rest-access-token/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestrest-access-token><span>REST Service and Access Token refresh</span></a></label>
+<label for=m-platformconnectorsrestrest-access-token-check><a href=/platform/connectors/rest/rest-access-token/ title="Refresh access for a protected REST service" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestrest-access-token><span>OAuth token refresh</span></a></label>
 </li></ul></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformportals-li>
 <input type=checkbox id=m-platformportals-check>
 <label for=m-platformportals-check><a href=/platform/portals/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformportals><span>Portals</span></a></label>
@@ -783,7 +795,7 @@
 <ul>
 <li><a href=#try-it-here>Try it here</a></li><li><a href=#where-does-the-work-go>Where does the work go?</a></li><li><a href=#build-the-app>Build the app</a>
 <ul>
-<li><a href=#create-a-material-and-reopen-it>Create a material and reopen it</a></li><li><a href=#then-follow-a-real-change>Then follow a real change</a></li><li><a href=#finish-in-a-test-database>Finish in a test database</a></li></ul></li><li><a href=#before-you-start>Before you start</a></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
+<li><a href=#create-a-material-and-reopen-it>Create a material and reopen it</a></li><li><a href=#then-follow-a-real-change>Then follow a real change</a></li><li><a href=#finish-in-a-test-database>Finish in a test database</a></li></ul></li><li><a href=#extend-the-app-with-rest>Extend the app with REST</a></li><li><a href=#before-you-start>Before you start</a></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
 <li class="breadcrumb-item active" aria-current=page>
@@ -814,7 +826,7 @@
 <td>Return to an approval</td><td>Store the task, assignee and decision in SQL. Use a page to find pending work.</td></tr></tbody></table><p>Saving the <strong>design</strong> in Designer is still necessary. The runtime buttons in this example omit <strong>Save form</strong> and <strong>Submit form</strong>. A Kianda instance ID, draft, assignment history or process inbox is therefore not the basis for finding work. If the team needs those features, consider keeping a Kianda process record and linking it to the external material.</p><h2 id=build-the-app>Build the app</h2><h3 id=create-a-material-and-reopen-it>Create a material and reopen it</h3><ol>
 <li><a href=/build-with-sql/database/>Connect the pilot database</a>. Use the diagram to identify the keys. The SQL Server pilot starts with 50 materials and six views.</li><li><a href=/build-with-sql/material-form/>Build the General form</a>. Show category names while storing category IDs. Remove default saving behaviour.</li><li><a href=/build-with-sql/materials-page/>Create the Materials page</a>. Put the Link widget first and add an <strong>Open</strong> column to the List.</li><li><a href=/build-with-sql/load-material/>Load one material</a>. Distinguish a new form from a link to a missing row.</li><li><a href=/build-with-sql/save-material/>Create and update</a>. Save a carton sleeve twice and prove you added just one row.</li></ol><h3 id=then-follow-a-real-change>Then follow a real change</h3><ol start=6>
 <li><a href=/build-with-sql/safety-actions/>Add Safety and Actions</a>. Fill two related tables in the same <strong>Activate with</strong> group.</li><li><a href=/build-with-sql/revisions/>Compare revisions and suppliers</a>. Find the specification behind each price and practise adding a draft.</li><li><a href=/build-with-sql/approvals/>Build the approval inbox</a>. Reconcile one outstanding review with five earlier decisions.</li><li><a href=/build-with-sql/release/>Check what Production can use</a>. Trace a decision through to release and plan the checks needed before automating it.</li></ol><h3 id=finish-in-a-test-database>Finish in a test database</h3><ol start=10>
-<li><a href=/build-with-sql/delete-material/>Delete a practice row</a>. Keep a confirmed deletion separate from normal editing.</li><li><a href=/build-with-sql/checks/>Test and troubleshoot</a>. Check missing IDs, duplicate codes, stale tabs, permissions and failed writes.</li></ol><h2 id=before-you-start>Before you start</h2><p>Use a practice workspace where you can design processes, edit pages and limit access to testers. For the hands-on build, ask an administrator for a Kianda connection to a dedicated test database. Use the supplied SQL Server scripts or prepare equivalent practice data in your own system. <strong>Preview can write real rows.</strong> Keep notifications off and use fictional records throughout. The approval exercise starts with read-only views. The scripts provide example states. You decide how to implement approval routing.</p><div class=section-index>
+<li><a href=/build-with-sql/delete-material/>Delete a practice row</a>. Keep a confirmed deletion separate from normal editing.</li><li><a href=/build-with-sql/checks/>Test and troubleshoot</a>. Check missing IDs, duplicate codes, stale tabs, permissions and failed writes.</li></ol><h2 id=extend-the-app-with-rest>Extend the app with REST</h2><p><a href=/platform/connectors/rest/laboratory-tests/>Try the laboratory exercise</a> to order a tensile test for the proposed 55 µm film. Read it back, change its priority and remove your practice request. Then <a href=/platform/connectors/rest/laboratory-revision/>add a Laboratory tab</a> that keeps the test tied to the selected revision. You can practise the REST calls without installing the pilot.</p><h2 id=before-you-start>Before you start</h2><p>Use a practice workspace where you can design processes, edit pages and limit access to testers. For the hands-on build, ask an administrator for a Kianda connection to a dedicated test database. Use the supplied SQL Server scripts or prepare equivalent practice data in your own system. <strong>Preview can write real rows.</strong> Keep notifications off and use fictional records throughout. The approval exercise starts with read-only views. The scripts provide example states. You decide how to implement approval routing.</p><div class=section-index>
 <hr class=panel-line>
 <div class=entry>
 <h5>

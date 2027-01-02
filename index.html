@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.7a5fe5341139bc4e9df159eef62efa0a.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8d7fc72964dbed83c82c4bf7864842db.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.7a5fe5341139bc4e9df159eef62efa0a.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8d7fc72964dbed83c82c4bf7864842db.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -542,9 +542,21 @@
 <input type=checkbox id=m-platformconnectorsrest-check>
 <label for=m-platformconnectorsrest-check><a href=/platform/connectors/rest/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorsrest><span>REST Web Service</span></a></label>
 <ul class="ul-4 foldable">
-<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestrest-access-token-li>
+<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-tests-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-tests-check>
+<label for=m-platformconnectorsrestlaboratory-tests-check><a href=/platform/connectors/rest/laboratory-tests/ title="Request a laboratory test from a Kianda form" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-tests><span>1. Set up laboratory tests</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-request-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-request-check>
+<label for=m-platformconnectorsrestlaboratory-request-check><a href=/platform/connectors/rest/laboratory-request/ title="Create a test request and read it back" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-request><span>2. Create and read</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-amend-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-amend-check>
+<label for=m-platformconnectorsrestlaboratory-amend-check><a href=/platform/connectors/rest/laboratory-amend/ title="Amend a request and remove the practice copy" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-amend><span>3. Amend and delete</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestlaboratory-revision-li>
+<input type=checkbox id=m-platformconnectorsrestlaboratory-revision-check>
+<label for=m-platformconnectorsrestlaboratory-revision-check><a href=/platform/connectors/rest/laboratory-revision/ title="Link a lab request to one material revision" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestlaboratory-revision><span>4. Link a SQL revision</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsrestrest-access-token-li>
 <input type=checkbox id=m-platformconnectorsrestrest-access-token-check>
-<label for=m-platformconnectorsrestrest-access-token-check><a href=/platform/connectors/rest/rest-access-token/ class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestrest-access-token><span>REST Service and Access Token refresh</span></a></label>
+<label for=m-platformconnectorsrestrest-access-token-check><a href=/platform/connectors/rest/rest-access-token/ title="Refresh access for a protected REST service" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsrestrest-access-token><span>OAuth token refresh</span></a></label>
 </li></ul></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformportals-li>
 <input type=checkbox id=m-platformportals-check>
 <label for=m-platformportals-check><a href=/platform/portals/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformportals><span>Portals</span></a></label>
@@ -796,7 +808,7 @@
 <h3 class="h4 mt-0">Develop custom components</h3><p>Build field, rule and page widgets using JavaScript, Ember.js and Handlebars. Develop custom connectors to integrate additional data sources.</p><p class="mt-auto mb-0"><a href=/low-code/>Explore development guides</a> &#183; <a href=/low-code/connector/>Build a connector</a></p></div></div></div><div class="col-lg-6 mb-4">
 <div class="card h-100">
 <div class="card-body d-flex flex-column">
-<h3 class="h4 mt-0">Integrate through REST APIs</h3><p>Use the Instances API to create, retrieve, update and delete process records. Use the Summaries API to search indexed instance data, retrieve paged results and calculate aggregates.</p><p class="mt-auto mb-0"><a href=/apis/authentication/>Authentication</a> &#183; <a href=/apis/instances/>Instances</a> &#183; <a href=/apis/summaries/>Summaries</a></p></div></div></div><div class="col-12 mb-4">
+<h3 class="h4 mt-0">Integrate through REST APIs</h3><p>Call an external service from a Kianda form. <a href=/platform/connectors/rest/laboratory-tests/>Try a laboratory request</a> and change its priority. To work with Kianda from another system, use Instances for individual records and Summaries for searches, pages of results and aggregates.</p><p class="mt-auto mb-0"><a href=/apis/authentication/>Authentication</a> &#183; <a href=/apis/instances/>Instances</a> &#183; <a href=/apis/summaries/>Summaries</a></p></div></div></div><div class="col-12 mb-4">
 <div class="card h-100">
 <div class="card-body d-flex flex-column">
 <h3 class="h4 mt-0">Build dashboards and pages</h3><p>Give users access to applications and relevant process data. Combine list, tile, chart and filter widgets to display records, totals and trends.</p><p class="mt-auto mb-0"><a href=/platform/pages/>Explore Pages and widgets</a></p></div></div></div></div><h2 id=understand-the-core-concepts>Understand the core concepts</h2><div class=table-responsive>

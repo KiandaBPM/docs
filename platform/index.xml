@@ -153,7 +153,258 @@
 &lt;p>If a required identifier is missing, check the selected procedure, search scope, account permissions and &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/#how-to-get-started">Global Catalog limitations&lt;/a>. Retrieve the missing identifier from the directory before proceeding. Never construct a DN from a display name.&lt;/p>
 &lt;p>&lt;a id="whats-next-idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What’s next&lt;/h3>
-&lt;p>Use the verified row to &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/is-member-of/">check group membership&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/update-user/">update an approved attribute&lt;/a>. To practise the decision first, &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/#try-a-review-request">try the review request&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a portal</title><link>https://docs.kianda.com/platform/portals/b2b-portals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/b2b-portals/</guid><description>
+&lt;p>Use the verified row to &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/is-member-of/">check group membership&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/update-user/">update an approved attribute&lt;/a>. To practise the decision first, &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/#try-a-review-request">try the review request&lt;/a>.&lt;/p></description></item><item><title>Platform: Request a laboratory test from a Kianda form</title><link>https://docs.kianda.com/platform/connectors/rest/laboratory-tests/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/laboratory-tests/</guid><description>
+&lt;p>Quality needs a tensile strength test on a proposed &lt;strong>55 µm packaging film&lt;/strong>. Production still uses the approved &lt;strong>60 µm film&lt;/strong>. Both share the code &lt;code>MAT-00124&lt;/code>. How can you change the priority of one test without changing the material or ordering a second test?&lt;/p>
+&lt;p>Give the laboratory the &lt;strong>material code&lt;/strong> and &lt;strong>revision number&lt;/strong>. When the lab accepts the request, keep the &lt;strong>lab request ID&lt;/strong> it returns. Use that ID to read or change the same request. The laboratory can run several tests on a single revision.&lt;/p>
+&lt;h2 id="try-it-here">Try it here&lt;/h2>
+&lt;p>This exercise simulates a service in your browser. It sends nothing and uses a short fictional ID. Start with &lt;strong>Request test&lt;/strong>. Watch the difference between the priority on the form and the one held by the lab.&lt;/p>
+&lt;style>
+.k-lab{--kl-ink:#122f50;--kl-blue:#1a4d95;--kl-line:#c9d9eb;--kl-teal:#006751;border:1px solid var(--kl-line);border-radius:14px;color:var(--kl-ink);background:#fff;font:normal 1rem/1.48 system-ui,sans-serif;max-width:48rem;margin:1.15rem auto 1.65rem;overflow-wrap:anywhere}
+.k-lab *{box-sizing:border-box}
+.k-lab [hidden]{display:none!important}
+.k-lab .kl-top,.k-lab .kl-bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.k-lab .kl-top{justify-content:space-between;background:#132f52;color:#fff;padding:.72rem 1rem;border-radius:13px 13px 0 0}
+.k-lab .kl-label{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:720}
+.k-lab .kl-main,.k-lab .kl-static{padding:1rem}
+.k-lab .kl-product{font-size:1.08rem;font-weight:670;margin-bottom:.85rem}
+.k-lab .kl-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.66rem}
+.k-lab .kl-card{background:#f1f6fc;border:1px solid var(--kl-line);border-radius:9px;padding:.85rem}
+.k-lab .kl-lab{border-color:#b9dcd4;background:#edf8f6}
+.k-lab .kl-card span,.k-lab label,.k-lab .kl-detail{display:block;color:#385372;font-size:.87rem;font-weight:560}
+.k-lab .kl-lab span,.k-lab .kl-lab strong{color:#045a4b}
+.k-lab select,.k-lab button{background:#fff;border:1px solid #8da7c4;border-radius:7px;min-height:44px;max-width:100%;margin:0;color:var(--kl-blue);padding:.55rem .72rem;font:630 .94rem/1.34 system-ui,sans-serif;cursor:pointer;white-space:normal}
+.k-lab button:hover{background:#edf5ff;border-color:#4879ae}
+.k-lab select{margin-top:.35rem;width:100%;color:var(--kl-ink)}
+.k-lab .kl-card strong{display:flex;align-items:center;min-height:44px;font-size:1.18rem;margin-top:.35rem}
+.k-lab .kl-bar{margin-top:.9rem}
+.k-lab button.kl-primary{background:var(--kl-blue);border-color:var(--kl-blue);color:#fff}
+.k-lab button.kl-primary:hover{background:#102e52}
+.k-lab button.kl-remove{color:#8f2d2a;border-color:#bf8484}
+.k-lab button.kl-remove:hover{background:#fff3f1}
+.k-lab .kl-top button{color:#fff;background:transparent;text-decoration:underline;text-underline-offset:.2em;border:0;padding:0 .2rem;min-height:36px;font-weight:560}
+.k-lab .kl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.5rem;margin:.9rem 0 0}
+.k-lab .kl-facts b{display:block;font-weight:640}
+.k-lab .kl-log{border-top:1px solid var(--kl-line);padding:.7rem 0 0;margin-top:.95rem;font-size:.9rem}
+.k-lab .kl-path{font:650 .91rem/1.48 ui-monospace,monospace;color:#173c6b;margin:0 0 .4rem}
+.k-lab .kl-tip{margin:.65rem 0 0;background:#eaf5f3;border-left:4px solid var(--kl-teal);color:#064d41;padding:.7rem .85rem}
+.k-lab .kl-tip.kl-warn{background:#fff2db;color:#754112;border-color:#a05614}
+.k-lab :focus-visible{outline:3px solid #b46508;outline-offset:3px}
+.k-lab .kl-top :focus-visible{outline-color:#ffbf62}
+@media(max-width:500px){.k-lab .kl-main{padding:.75rem}.k-lab .kl-bar>button{flex:1 1 43%}.k-lab .kl-card{padding:.6rem}.k-lab .kl-card strong{min-height:0}}
+@media print{.k-lab .kl-main,.k-lab .kl-top button{display:none!important}.k-lab .kl-static[hidden]{display:block!important}}
+&lt;/style>
+&lt;div class="k-lab" role="group" aria-label="Practise a laboratory request">
+&lt;div class="kl-top">&lt;span class="kl-label">Lab simulation · offline&lt;/span>&lt;button hidden type="button" data-do="reset">Reset&lt;/button>&lt;/div>
+&lt;div class="kl-static">
+&lt;strong>Follow one request through six calls&lt;/strong>
+&lt;ol>
+&lt;li>POST creates a Normal request. Keep the returned ID.&lt;/li>
+&lt;li>Change the local priority to High. GET restores Normal and returns the same ID.&lt;/li>
+&lt;li>Choose High again. PUT sends the full request and returns an update time.&lt;/li>
+&lt;li>Change the local value to Normal. GET restores High and confirms the ID.&lt;/li>
+&lt;li>DELETE removes that practice request once you confirm it.&lt;/li>
+&lt;li>GET on the original path reports that the request is missing.&lt;/li>
+&lt;/ol>
+&lt;/div>
+&lt;div class="kl-main" hidden>
+&lt;div class="kl-product">MAT-00124 · Revision 2 · Tensile strength&lt;/div>
+&lt;div class="kl-compare">
+&lt;div class="kl-card">&lt;label>Priority on this form
+&lt;select>&lt;option>Normal&lt;/option>&lt;option>High&lt;/option>&lt;/select>
+&lt;/label>&lt;/div>
+&lt;div class="kl-card kl-lab">&lt;span>Priority at the lab&lt;/span>&lt;strong data-out="stored">No request&lt;/strong>&lt;/div>
+&lt;/div>
+&lt;div class="kl-facts">
+&lt;div>&lt;span class="kl-detail">Lab request ID&lt;/span>&lt;b data-out="id">Empty&lt;/b>&lt;/div>
+&lt;div>&lt;span class="kl-detail">Service reply&lt;/span>&lt;b data-out="reply">Empty&lt;/b>&lt;/div>
+&lt;/div>
+&lt;div class="kl-bar">
+&lt;button type="button" data-do="create" class="kl-primary">Request test&lt;/button>
+&lt;button type="button" data-do="read">Read test&lt;/button>
+&lt;button type="button" data-do="amend">Amend test&lt;/button>
+&lt;button type="button" data-do="delete" class="kl-remove">Delete practice test&lt;/button>
+&lt;/div>
+&lt;div class="kl-log" role="status" aria-live="polite" aria-atomic="true">
+&lt;div class="kl-path" data-out="call">&lt;/div>
+&lt;div data-out="result">&lt;/div>
+&lt;div class="kl-tip" data-out="hint">&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;script>
+(function(){
+const root=document.currentScript.closest('.k-lab')
+const pick=s=>root.querySelector(s)
+const form=pick('select'),del=pick('[data-do="delete"]')
+const output=key=>pick('[data-out="'+key+'"]')
+let id,reply,stored,confirming
+function cancel(){
+confirming=false
+del.textContent='Delete practice test'
+}
+function render(call,result,hint,warning){
+output('stored').textContent=stored||(id?'Removed':'No request')
+output('id').textContent=id||'Empty'
+output('reply').textContent=reply||'Empty'
+output('call').textContent=call
+output('result').textContent=result
+output('hint').textContent=hint
+output('hint').classList.toggle('kl-warn',!!warning)
+}
+function reset(){
+id=reply=stored=''
+form.value='Normal'
+cancel()
+render('Ready to create','No request has been sent.','Select Request test to create one Normal priority request.')
+}
+function change(){
+cancel()
+if(!id)return render('Local change','Only the form has changed.','Select Request test to send the chosen priority.')
+if(!stored)return render('Local change','The practice request has been removed.','Read the original ID once more, then reset.')
+const same=form.value===stored
+render('Local change',same?'The two priorities agree.':'The lab still has '+stored+'.',reply!==id?'Choose Read test to retrieve the stored value and confirm the ID.':same?'Choose another priority to prepare an amendment.':'Choose Amend test to send the change, or Read test to discard it.')
+}
+function operate(action){
+if(action!=='delete')cancel()
+if(action==='reset')return reset()
+if(action==='create'){
+if(id)return render('No call made','This form already has a lab ID.','Use Read test for the existing ID or Reset to start the exercise again.',true)
+id='LAB-17'
+stored=form.value
+return render('POST /objects','Create item put '+id+' in Lab request ID.','Change the form priority to '+(stored==='Normal'?'High':'Normal')+', then select Read test. Which value will come back?')
+}
+if(!id)return render('No call made','The form has no lab request ID.','Choose Request test first. A material code cannot identify a lab request.',true)
+const path='/objects/'+id
+if(action==='read'){
+if(!stored){
+reply='NotFound Not Found'
+form.selectedIndex=-1
+return render('GET '+path,'The missing object triggered On error mapping.','The same ID now returns no request. Select Reset to try again.')
+}
+const edited=stored!==form.value
+reply=id
+form.value=stored
+return render('GET '+path,'Find items '+(edited?'restored ':'confirmed ')+stored+' and returned the matching ID.',stored==='Normal'?'Choose High, then select Amend test to change the value at the lab.':'High is stored at the lab. You can now delete this practice request.')
+}
+if(reply!==id||!stored)return render('No call made','The ID must match a fresh service reply.','Select Read test first. A timestamp or an error cannot confirm the ID.',true)
+if(action==='amend'){
+if(stored===form.value)return render('No call made','The priority is unchanged.','Choose a different priority before amending this practice test.',true)
+stored=form.value
+reply='10:15 UTC'
+return render('PUT '+path,'Update item sent the complete body. The reply is now an update time.','Choose '+(stored==='High'?'Normal':'High')+' locally and read again to check the saved priority.')
+}
+if(action==='delete'&amp;&amp;!confirming){
+confirming=true
+del.textContent='Confirm deletion'
+return render('Check '+path,'This will remove only the simulated test '+id+'.','Select Confirm deletion to continue. Read test cancels this step.',true)
+}
+if(action==='delete'){
+cancel()
+stored=''
+reply='Deleted '+id
+return render('DELETE '+path,'The method returned a deletion message. The material and its release stay unchanged.','Select Read test again to check the original path.')
+}
+}
+root.querySelectorAll('button[data-do]').forEach(button=>button.addEventListener('click',()=>operate(button.dataset.do)))
+form.addEventListener('change',change)
+reset()
+pick('.kl-static').hidden=true
+pick('.kl-main').hidden=false
+pick('[data-do="reset"]').hidden=false
+})()
+&lt;/script>
+&lt;/div>
+&lt;h2 id="build-the-example-in-kianda">Build the example in Kianda&lt;/h2>
+&lt;p>You can complete the first three lessons with a Kianda practice workspace and the public &lt;a href="https://restful-api.dev/">RESTful-API.dev&lt;/a> endpoints. No SQL installation or provider account is needed. The service stores example objects. It does not perform tests or make approval decisions.&lt;/p>
+&lt;ol>
+&lt;li>On this page, define four REST methods on one data source.&lt;/li>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/">Build the form, create a request and read it back&lt;/a>.&lt;/li>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-amend/">Amend the priority and remove your practice request&lt;/a>.&lt;/li>
+&lt;li>If you have the materials app, &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-revision/">connect a request to one SQL revision&lt;/a>.&lt;/li>
+&lt;/ol>
+&lt;blockquote>
+&lt;p>&lt;strong>Run in Designer calls the real service.&lt;/strong> Use only the invented values below. Keep names, files, credentials, internal IDs and real specifications out of the public service. Change or remove only the object returned by your own create operation. The provider sets usage limits. Use the exercise above for repeat practice.&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="set-up-the-connection">Set up the connection&lt;/h2>
+&lt;p>Use an &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong> account. In &lt;strong>Administration &amp;gt; Data sources&lt;/strong>, check whether a suitable training source exists. For a new one, select &lt;strong>Add new &amp;gt; REST Service&lt;/strong>. Set &lt;strong>Display name&lt;/strong> to &lt;code>PLM Laboratory REST&lt;/code> and &lt;strong>REST server base URL&lt;/strong> to &lt;code>https://api.restful-api.dev&lt;/code>. Leave certificate authentication and Cloud Connect off. In the provider&amp;rsquo;s documentation select &lt;strong>Public&lt;/strong>. The authenticated collections examples use different addresses and credentials.&lt;/p>
+&lt;p>Choose &lt;strong>Add REST Method&lt;/strong> once for each row. Enter &lt;code>/objects&lt;/code> in &lt;strong>Url Path&lt;/strong> for all four. For the last three rules, you will supply the complete path to one object through &lt;strong>Input mapping &amp;gt; urlPath&lt;/strong>. Keep the methods separate even though their initial paths are the same.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Display Name&lt;/th>
+&lt;th>HTTP Method&lt;/th>
+&lt;th>Path used when the rule runs&lt;/th>
+&lt;th>Value to read from the reply&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Request test&lt;/td>
+&lt;td>POST&lt;/td>
+&lt;td>&lt;code>/objects&lt;/code>&lt;/td>
+&lt;td>&lt;code>id&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Read test&lt;/td>
+&lt;td>GET&lt;/td>
+&lt;td>&lt;code>/objects/{id}&lt;/code>&lt;/td>
+&lt;td>&lt;code>id&lt;/code>, &lt;code>data.materialCode&lt;/code> and &lt;code>data.priority&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Amend test&lt;/td>
+&lt;td>PUT&lt;/td>
+&lt;td>&lt;code>/objects/{id}&lt;/code>&lt;/td>
+&lt;td>&lt;code>updatedAt&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Delete practice test&lt;/td>
+&lt;td>DELETE&lt;/td>
+&lt;td>&lt;code>/objects/{id}&lt;/code>&lt;/td>
+&lt;td>&lt;code>message&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Here &lt;code>{id}&lt;/code> stands for the returned ID. Do not enter the braces in the method editor. Leave request and response headers empty for this exercise. Select &lt;strong>JSON&lt;/strong> for the bodies. Use &lt;strong>OK&lt;/strong> to confirm each method, then &lt;strong>Save&lt;/strong> the connection. Check &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">Security&lt;/a> before sharing it with testers.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-source.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-source.jpg" alt="Four methods named Request test, Read test, Amend test and Delete practice test share the path /objects. Each has a different HTTP method.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Check both columns. The path identifies the resource and the HTTP method tells the service what to do.&lt;/em>&lt;/p>
+&lt;h2 id="define-the-bodies">Define the bodies&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/downloads/kianda-rest-laboratory.zip">Download the five JSON examples and the mapping checklist (ZIP)&lt;/a>. Open the files as text and copy each example into the indicated box. The files are templates for the method editor. They contain no live IDs and do not install a connector.&lt;/p>
+&lt;h3 id="request-test-and-amend-test">Request test and Amend test&lt;/h3>
+&lt;p>Use this &lt;strong>Request body&lt;/strong> for both &lt;strong>POST&lt;/strong> and &lt;strong>PUT&lt;/strong>. Keep &lt;code>revision&lt;/code> as a number. The form will supply the values for each call.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;name&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Material laboratory test&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;data&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#000;font-weight:bold">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;materialCode&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;MAT-00124&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;revision&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#0000cf;font-weight:bold">2&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;testType&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Tensile strength&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;status&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Requested&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;priority&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Normal&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-method.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-method.jpg" alt="Request test in the REST Method editor. The JSON body contains name and a nested data object with five properties.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Only name sits outside data. Expand data when choosing the other five inputs.&lt;/em>&lt;/p>
+&lt;p>Set the &lt;strong>Response body&lt;/strong> of &lt;strong>Request test&lt;/strong> to include the returned identifier. This and the other short replies below contain just the properties the rules use.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;id&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;sample-id&amp;#34;&lt;/span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Set the &lt;strong>Response body&lt;/strong> of &lt;strong>Amend test&lt;/strong> to include the update time.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;updatedAt&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;2026-01-15T10:15:00.000Z&amp;#34;&lt;/span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="read-test">Read test&lt;/h3>
+&lt;p>Leave &lt;strong>Request body&lt;/strong> empty. Use this &lt;strong>Response body&lt;/strong>. This shape lets you select the returned ID and inspect the nested properties separately.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;id&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;sample-id&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;name&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Material laboratory test&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;data&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#000;font-weight:bold">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;materialCode&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;MAT-00124&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;revision&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#0000cf;font-weight:bold">2&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;testType&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Tensile strength&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;status&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Requested&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;priority&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Normal&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="delete-practice-test">Delete practice test&lt;/h3>
+&lt;p>Leave &lt;strong>Request body&lt;/strong> empty. Put the acknowledgement in &lt;strong>Response body&lt;/strong>.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;message&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Example deletion acknowledgement&amp;#34;&lt;/span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="check-the-connection-before-you-write">Check the connection before you write&lt;/h2>
+&lt;p>Reopen the saved connection. Compare all four verbs, names and paths to the table. On a test button in Designer, check that selecting &lt;strong>Request test&lt;/strong> exposes &lt;strong>requestBody &amp;gt; data &amp;gt; priority&lt;/strong> and &lt;strong>responseBody &amp;gt; id&lt;/strong> in the appropriate mapping panels. If a property is missing, check the JSON and the selected method. Save the connection and reopen the rule before trying to call it.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/">Next, create a request and prove which values the lab stored&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a portal</title><link>https://docs.kianda.com/platform/portals/b2b-portals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/b2b-portals/</guid><description>
 &lt;p>Use &lt;strong>Portals&lt;/strong> to create and manage a separate place for a partner organisation to work with your Kianda application. A new portal has a title and an address. Its management screen brings together the people, pages, processes and properties for that organisation.&lt;/p>
 &lt;p>The current entry is &lt;strong>Administration &amp;gt; Portals&lt;/strong>. If an older procedure starts at &lt;strong>Invite partners&lt;/strong>, use the portal list below for the current setup.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
@@ -537,7 +788,151 @@
 &lt;p>If membership changes are part of your process, use a separate restricted action after approval. &lt;strong>AddUserToGroup&lt;/strong> and &lt;strong>RemoveUserFromGroup&lt;/strong> take the group name and the user’s &lt;code>sAMAccountName&lt;/code> and &lt;code>distinguishedName&lt;/code>. Confirm the target again before the change, then run &lt;strong>IsMemberOf&lt;/strong> to verify the result. A form field alone cannot authorise the operation.&lt;/p>
 &lt;p>&lt;a id="whats-next-idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What’s next&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/active-directory/#try-a-review-request">Practise the decision&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/update-user/">update an approved user attribute&lt;/a>.&lt;/p></description></item><item><title>Platform: Excel workbook add-in</title><link>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/active-directory/#try-a-review-request">Practise the decision&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/update-user/">update an approved user attribute&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a test request and read it back</title><link>https://docs.kianda.com/platform/connectors/rest/laboratory-request/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/laboratory-request/</guid><description>
+&lt;p>A value on a form can come from typing or from a lookup. To prove that a service stored the value, change the local copy and read the record back. A successful read should restore the saved value and return the ID you asked for.&lt;/p>
+&lt;p>Use the &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-tests/#set-up-the-connection">four laboratory methods&lt;/a> and a practice process you can edit. The POST call creates a real object on a public test service. Use fictional data and keep the form open until you &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-amend/#remove-only-the-practice-request">remove your practice object&lt;/a>.&lt;/p>
+&lt;h2 id="build-a-test-form">Build a test form&lt;/h2>
+&lt;ol>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, choose &lt;strong>Add new process&lt;/strong>. Name it &lt;strong>PLM Laboratory&lt;/strong> and call its first form &lt;strong>Laboratory testing&lt;/strong>.&lt;/li>
+&lt;li>Add the controls below under &lt;strong>Controls &amp;gt; Input&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> except for &lt;strong>Revision&lt;/strong>, which uses &lt;a href="https://docs.kianda.com/platform/controls/input/number/">Number&lt;/a>. Keep the last three fields visible and clear &lt;strong>Enabled&lt;/strong> on each. Let rules and the expression supply their values.&lt;/li>
+&lt;li>Add four &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Buttons&lt;/a> under &lt;strong>Controls &amp;gt; Actions&lt;/strong>. Name them &lt;strong>Request test&lt;/strong>, &lt;strong>Read test&lt;/strong>, &lt;strong>Amend test&lt;/strong> and &lt;strong>Delete practice test&lt;/strong>. For footer buttons set &lt;strong>Show in form body&lt;/strong> to &lt;strong>No&lt;/strong>. Keep &lt;strong>Close&lt;/strong> separate. Hide or remove the default Save and Submit buttons in this practice design.&lt;/li>
+&lt;li>Save the &lt;strong>design&lt;/strong>. The four buttons need no &lt;strong>Save form&lt;/strong> or &lt;strong>Submit form&lt;/strong> rule. The service stores the request. The practice form holds its ID only for this visit.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field&lt;/th>
+&lt;th>Practice value or purpose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Request name&lt;/td>
+&lt;td>&lt;code>Material laboratory test&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material code&lt;/td>
+&lt;td>&lt;code>MAT-00124&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Revision&lt;/td>
+&lt;td>&lt;code>2&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Test type&lt;/td>
+&lt;td>&lt;code>Tensile strength&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Status&lt;/td>
+&lt;td>&lt;code>Requested&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Priority&lt;/td>
+&lt;td>&lt;code>Normal&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lab request ID&lt;/td>
+&lt;td>Initially blank. Set &lt;strong>Name (Unique)&lt;/strong> to &lt;code>labRequestID&lt;/code> for the expression below. Keep this value as text.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Service reply&lt;/td>
+&lt;td>Initially blank. Shows the latest read ID, update time, deletion message or error.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Request path&lt;/td>
+&lt;td>A calculated text box for calls to an existing request.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="calculate-the-path">Calculate the path&lt;/h3>
+&lt;p>Edit &lt;strong>Request path&lt;/strong> with the pencil. Open &lt;strong>Expression&lt;/strong> using the ellipsis. Use the &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> to insert the &lt;strong>Lab request ID&lt;/strong> field after the plus sign. Check the unique name and preserve the quotes around the path prefix.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>&amp;#39;/objects/&amp;#39; + [labRequestID]
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-expression.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-expression.jpg" alt="Expression on Request path with the quoted /objects/ prefix followed by a plus sign and the labRequestID field.">&lt;/a>&lt;/p>
+&lt;p>When the returned ID is &lt;code>LAB-17&lt;/code> in the simulation, the result is &lt;code>/objects/LAB-17&lt;/code>. In Kianda use the actual value returned to your form. &lt;strong>Before creation, the prefix alone is incomplete.&lt;/strong> Check the ID in the rule condition, since the path can already contain text.&lt;/p>
+&lt;p>In the tested lookup, entering the expression directly in &lt;strong>Input mapping&lt;/strong> failed to resolve the address. Calculating it in the text box and selecting that field for &lt;code>urlPath&lt;/code> worked. Supply the entire relative path, including &lt;code>/objects/&lt;/code>, exactly once.&lt;/p>
+&lt;h2 id="request-test-with-post">Request test with POST&lt;/h2>
+&lt;p>Select &lt;strong>Request test &amp;gt; Add a rule &amp;gt; Data &amp;gt; Create item&lt;/strong>. Choose &lt;strong>Select data source &amp;gt; PLM Laboratory REST &amp;gt; Request test&lt;/strong>. In &lt;strong>Input mapping&lt;/strong>, select a form field on the left and expand &lt;strong>requestBody&lt;/strong> on the right. Use &lt;strong>Add mapping&lt;/strong> for each further pair.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field or text&lt;/th>
+&lt;th>Data source field&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Request name&lt;/td>
+&lt;td>&lt;code>requestBody &amp;gt; name&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material code&lt;/td>
+&lt;td>&lt;code>requestBody &amp;gt; data &amp;gt; materialCode&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Revision&lt;/td>
+&lt;td>&lt;code>requestBody &amp;gt; data &amp;gt; revision&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Test type&lt;/td>
+&lt;td>&lt;code>requestBody &amp;gt; data &amp;gt; testType&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Status&lt;/td>
+&lt;td>&lt;code>requestBody &amp;gt; data &amp;gt; status&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Priority&lt;/td>
+&lt;td>&lt;code>requestBody &amp;gt; data &amp;gt; priority&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ol>
+&lt;li>Keep the method&amp;rsquo;s &lt;code>/objects&lt;/code> path. Leave &lt;code>urlPath&lt;/code> unmapped on this create.&lt;/li>
+&lt;li>Under &lt;strong>On success mapping&lt;/strong>, choose &lt;strong>Lab request ID&lt;/strong> on the left and &lt;strong>responseBody &amp;gt; id&lt;/strong> on the right. An identifier can contain letters and leading zeroes.&lt;/li>
+&lt;li>Under &lt;strong>On error mapping&lt;/strong>, choose &lt;strong>Service reply&lt;/strong> and &lt;strong>Error message&lt;/strong> for this isolated test. Confirm with &lt;strong>OK&lt;/strong>. In a shared app, show people a safe message and keep technical details restricted.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-created.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-created.jpg" alt="On success mapping pairs the Lab request ID form field on the left with id on the right.">&lt;/a>&lt;/p>
+&lt;p>&lt;strong>Recommended checks.&lt;/strong> Set the six inputs to &lt;strong>Required&lt;/strong> and enable &lt;strong>Perform validation&lt;/strong> on &lt;strong>Request test&lt;/strong> and &lt;strong>Amend test&lt;/strong>. Under &lt;strong>Edit conditions&lt;/strong> on the create rule, require &lt;strong>Lab request ID Is blank&lt;/strong>. This prevents a second create after a successful response. If the first response is lost, the service may already have created a request. Check the service before retrying.&lt;/p>
+&lt;h2 id="read-test-with-get">Read test with GET&lt;/h2>
+&lt;ol>
+&lt;li>On &lt;strong>Read test&lt;/strong>, use &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>. Choose &lt;strong>PLM Laboratory REST &amp;gt; Read test&lt;/strong>. Require &lt;strong>Lab request ID Not blank&lt;/strong> in &lt;a href="https://docs.kianda.com/platform/rules/general/conditions/">Edit conditions&lt;/a>. Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. Use an online read.&lt;/li>
+&lt;li>In &lt;strong>Input mapping&lt;/strong>, choose &lt;strong>Request path&lt;/strong> on the left and &lt;strong>urlPath&lt;/strong> on the right. Select the top-level field alongside &lt;strong>requestBody&lt;/strong>. The path identifies the single object.&lt;/li>
+&lt;li>In &lt;strong>Results mapping&lt;/strong>, select the following destinations and response properties. Use &lt;strong>On error mapping&lt;/strong> to put &lt;strong>Error message&lt;/strong> into &lt;strong>Service reply&lt;/strong>. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field&lt;/th>
+&lt;th>Data source field or text&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Service reply&lt;/td>
+&lt;td>&lt;code>responseBody &amp;gt; id&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material code&lt;/td>
+&lt;td>&lt;code>responseBody &amp;gt; data &amp;gt; materialCode&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Priority&lt;/td>
+&lt;td>&lt;code>responseBody &amp;gt; data &amp;gt; priority&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-results.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-results.jpg" alt="Results mapping sends id to Service reply, materialCode to Material code and priority to Priority.">&lt;/a>&lt;/p>
+&lt;p>The requested ID stays in &lt;strong>Lab request ID&lt;/strong>. Only a fresh match in &lt;strong>Service reply&lt;/strong> confirms which record came back. This short example refreshes two business fields. &lt;strong>Revision&lt;/strong>, &lt;strong>Status&lt;/strong>, &lt;strong>Test type&lt;/strong> and &lt;strong>Request name&lt;/strong> remain as entered. Add result mappings for those fields if you need to reload the entire request.&lt;/p>
+&lt;p>&lt;strong>Prevent stale results.&lt;/strong> Add a &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> rule before &lt;strong>Find items&lt;/strong> to clear &lt;strong>Service reply&lt;/strong>, &lt;strong>Material code&lt;/strong> and &lt;strong>Priority&lt;/strong>. Leave the values on the right empty. Keep the ID intact and &lt;strong>Perform validation&lt;/strong> off for &lt;strong>Read test&lt;/strong> so it can restore a missing value. A service can return an empty result without triggering an &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">error mapping&lt;/a>.&lt;/p>
+&lt;h2 id="prove-the-read">Prove the read&lt;/h2>
+&lt;p>Configure &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-amend/">Amend test and Delete practice test&lt;/a> before running the live exercise. Then save the design and select &lt;strong>Run&lt;/strong>.&lt;/p>
+&lt;ol>
+&lt;li>Enter the six practice values. Select &lt;strong>Request test&lt;/strong> once. Check for a new ID and a path ending with that ID. Keep the ID available until cleanup. If it is blank, stop.&lt;/li>
+&lt;li>Change &lt;strong>Material code&lt;/strong> to &lt;code>LOCAL&lt;/code> and &lt;strong>Priority&lt;/strong> to &lt;code>High&lt;/code> on the form. Leave &lt;strong>Amend test&lt;/strong> alone.&lt;/li>
+&lt;li>Select &lt;strong>Read test&lt;/strong>. Expect &lt;code>MAT-00124&lt;/code> and &lt;code>Normal&lt;/code> to return. Compare &lt;strong>Service reply&lt;/strong> with &lt;strong>Lab request ID&lt;/strong>. Both must show the same non-empty ID.&lt;/li>
+&lt;/ol>
+&lt;p>If the service returns a list, check the last part of the path. If a value stays blank, check the &lt;strong>responseBody &amp;gt; data&lt;/strong> branch. Do not send an update until the returned ID, material and priority agree with the request you created.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-amend/">Next, change the priority at the service and verify it independently&lt;/a>.&lt;/p></description></item><item><title>Platform: Excel workbook add-in</title><link>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/document-generation/excel-workbook-add-in/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>The &lt;strong>Kianda add-in for Excel&lt;/strong> lets you design a reusable workbook template. A smart tag marks the cell where a value from a process record should appear. Plan separate cells for values that occur once and a table for repeated rows.&lt;/p>
 &lt;p>The &lt;a href="https://docs.kianda.com/platform/rules/files/generate-excel-document/">Generate excel workbook rule&lt;/a> uses the template to create the output workbook for a record.&lt;/p>
@@ -699,7 +1094,76 @@
 &lt;p>In &lt;strong>Processes&lt;/strong>, open the process configuration and choose &lt;strong>Process filter conditions&lt;/strong>. Compare the relevant record field with the corresponding portal value. For example, a regional directory can compare a record&amp;rsquo;s &lt;strong>Service area&lt;/strong> with &lt;strong>Province&lt;/strong> when regional sharing is intended.&lt;/p>
 &lt;p>If the field is missing, check the shared definition. If it is blank, check the selected portal&amp;rsquo;s saved value. If a change could broaden access, review the affected filters and run the &lt;a href="https://docs.kianda.com/platform/portals/data-access/">two-organisation checks&lt;/a> before using live records.&lt;/p>
 &lt;h2 id="related-guides">Related guides&lt;/h2>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">Build a first portal&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Shared processes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Portal users&lt;/a>&lt;/p></description></item><item><title>Platform: Share a page</title><link>https://docs.kianda.com/platform/portals/sharing-pages/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/sharing-pages/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/b2b-portals/">Build a first portal&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">Shared processes&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Portal users&lt;/a>&lt;/p></description></item><item><title>Platform: Amend a request and remove the practice copy</title><link>https://docs.kianda.com/platform/connectors/rest/laboratory-amend/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/laboratory-amend/</guid><description>
+&lt;p>An update needs two things. The &lt;strong>address&lt;/strong> tells the lab which request to change. The &lt;strong>body&lt;/strong> tells it what the request should contain afterwards. In this example you will change the priority to &lt;strong>High&lt;/strong> and prove the same lab request still belongs to the same material.&lt;/p>
+&lt;p>Use the &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-tests/">laboratory methods&lt;/a> and the &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/">form with Request path&lt;/a>. Configure both actions before you run the form. Keep this exercise in an isolated design with fictional data. Sending a request from &lt;strong>Run&lt;/strong> can change the external service immediately.&lt;/p>
+&lt;h2 id="amend-test-with-put">Amend test with PUT&lt;/h2>
+&lt;ol>
+&lt;li>Select &lt;strong>Amend test &amp;gt; Add a rule &amp;gt; Data &amp;gt; Update item&lt;/strong>. Choose &lt;strong>PLM Laboratory REST &amp;gt; Amend test&lt;/strong>. Check that the saved method uses &lt;strong>PUT&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Input mapping&lt;/strong>, pair &lt;strong>Request path&lt;/strong> with &lt;strong>urlPath&lt;/strong>. Add the &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/#request-test-with-post">same six body mappings as Request test&lt;/a>. This service uses PUT for replacement. Sending only the priority risks losing other properties.&lt;/li>
+&lt;li>Under &lt;strong>On success mapping&lt;/strong>, choose &lt;strong>Service reply&lt;/strong> on the left and &lt;strong>responseBody &amp;gt; updatedAt&lt;/strong> on the right. Under &lt;strong>On error mapping&lt;/strong>, put &lt;strong>Error message&lt;/strong> in &lt;strong>Service reply&lt;/strong> for this exercise. Select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-replace.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-replace.jpg" alt="Seven input mappings for Amend test. Request path goes to urlPath above name, materialCode, revision, testType, status and priority.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Check the first row separately. It supplies the address. The six remaining rows supply the complete body.&lt;/em>&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-ack.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-ack.jpg" alt="On success mapping puts updatedAt in Service reply.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The reply now holds a timestamp. Read the object again to check the saved value.&lt;/em>&lt;/p>
+&lt;h2 id="remove-only-the-practice-request">Remove only the practice request&lt;/h2>
+&lt;p>For a normal list or table, use &lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a> with a unique filter. This REST service requires a &lt;strong>path&lt;/strong> such as &lt;code>/objects/LAB-17&lt;/code>. In the rule editor used for this example, &lt;strong>Delete item&lt;/strong> did not expose the input for that path. The following configuration was tested with this connector.&lt;/p>
+&lt;ol>
+&lt;li>Select &lt;strong>Delete practice test &amp;gt; Add a rule &amp;gt; Data &amp;gt; Update item&lt;/strong>. Give the rule a clear title such as &lt;strong>Delete the verified practice request&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Select data source&lt;/strong>, choose &lt;strong>PLM Laboratory REST &amp;gt; Delete practice test&lt;/strong>. Check &lt;strong>DELETE&lt;/strong> on the method itself. &lt;strong>Update item&lt;/strong> supplies the input mapping here. The selected REST method sends the HTTP request.&lt;/li>
+&lt;li>Map &lt;strong>Request path&lt;/strong> to &lt;strong>urlPath&lt;/strong>. This method has no request body. Under &lt;strong>On success mapping&lt;/strong>, set &lt;strong>Service reply&lt;/strong> from &lt;strong>responseBody &amp;gt; message&lt;/strong>. Under &lt;strong>On error mapping&lt;/strong>, put &lt;strong>Error message&lt;/strong> in &lt;strong>Service reply&lt;/strong>.&lt;/li>
+&lt;li>Use &lt;strong>Edit conditions&lt;/strong> to require &lt;strong>Lab request ID Equals Service reply&lt;/strong> &lt;strong>And&lt;/strong> &lt;strong>Lab request ID Not blank&lt;/strong>. Select the two fields from the form. Confirm the group and the rule with &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-path-rule.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-path-rule.jpg" alt="Update item with Delete practice test selected. The input mapping passes Request path to urlPath.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Verify the method name and the path together. An update rule pointing to Amend test would send PUT.&lt;/em>&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-guard.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-guard.jpg" alt="Two conditions joined by And require the requested ID to equal the service reply and to contain a value.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Two blank fields can be equal. The second condition rules out that case.&lt;/em>&lt;/p>
+&lt;p>&lt;strong>Recommended checks for both actions.&lt;/strong> Apply the same two conditions to &lt;strong>Amend test&lt;/strong>. Clear &lt;strong>Service reply&lt;/strong> before every read and whenever the target changes. Keep the matched ID until the write rule has checked it. If you add a confirmation field, require an explicit choice and reset it on every new lookup. Keep all writes off the form&amp;rsquo;s load event.&lt;/p>
+&lt;p>Matching IDs prevent some mistakes. They cannot establish ownership on a public service. Always use the ID returned to this form by &lt;strong>Request test&lt;/strong>. Keep the practice deletion out of a production workflow. A real lab may require a cancellation reason and a retained history.&lt;/p>
+&lt;h2 id="run-one-complete-check">Run one complete check&lt;/h2>
+&lt;p>Save the design and select &lt;strong>Run&lt;/strong>. Use one visit for the entire check. Each read replaces the material code and priority on screen.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>1. &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/#prove-the-read">Request a test&lt;/a> at &lt;strong>Normal&lt;/strong> priority&lt;/td>
+&lt;td>A new &lt;strong>Lab request ID&lt;/strong> appears. Keep it throughout.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>2. Change the local priority to &lt;strong>High&lt;/strong>, then select &lt;strong>Read test&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Normal&lt;/strong> returns. Check &lt;code>MAT-00124&lt;/code> and matching IDs.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>3. Change &lt;strong>Priority&lt;/strong> to &lt;strong>High&lt;/strong> again. Select &lt;strong>Amend test&lt;/strong> once&lt;/td>
+&lt;td>&lt;strong>Service reply&lt;/strong> changes to the update time. The lab ID stays the same. The delete condition should now be false.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>4. Set the local priority to &lt;strong>Normal&lt;/strong>. Select &lt;strong>Read test&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>High&lt;/strong> returns. The new read puts the matching ID back in &lt;strong>Service reply&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>5. Confirm this is your disposable request. Select &lt;strong>Delete practice test&lt;/strong> once&lt;/td>
+&lt;td>A deletion message replaces the returned ID.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>6. Keep the ID and select &lt;strong>Read test&lt;/strong> again&lt;/td>
+&lt;td>In the tested run, &lt;strong>On error mapping&lt;/strong> showed &lt;code>NotFound Not Found&lt;/code>. Check the original path and the preceding acknowledgement before treating this as evidence of removal.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="if-the-result-differs">If the result differs&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>An action does nothing.&lt;/strong> Inspect the two conditions. A timestamp, a previous error or an empty reply cannot identify the record. Select &lt;strong>Read test&lt;/strong> again and check the returned fields.&lt;/li>
+&lt;li>&lt;strong>The wrong properties change.&lt;/strong> Inspect the six PUT inputs. In a shared app, fetch the complete current record and check for a newer version before replacing it. The two-field practice read proves only those two values.&lt;/li>
+&lt;li>&lt;strong>The service is unavailable or the result is uncertain.&lt;/strong> Stop writing. Check the connection, provider limits and original ID. A timeout alone cannot tell you whether a write happened. When the service recovers, read the same object before deciding how to continue.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-revision/">Next, link the test to a revision in the materials app&lt;/a>.&lt;/p></description></item><item><title>Platform: Share a page</title><link>https://docs.kianda.com/platform/portals/sharing-pages/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/sharing-pages/</guid><description>
 &lt;p>A &lt;strong>portal page&lt;/strong> gives external users a starting point for their work. It can contain instructions, lists and links to processes. You can share an existing Kianda page, including a custom page. Design the page for the people who will use it and review each link and data source.&lt;/p>
 &lt;p>A page controls navigation and presentation. Configure the &lt;a href="https://docs.kianda.com/platform/portals/shared-process/">processes&lt;/a> behind it separately. A list can be visible on a page while the current user has no matching records.&lt;/p>
 &lt;h2 id="before-you-import">Before you import&lt;/h2>
@@ -849,7 +1313,66 @@
 &lt;p>&lt;strong>If an older view offers Clear errors, leave it alone during investigation.&lt;/strong> It permanently removes all existing log entries. To reset a search, remove the search text.&lt;/p>
 &lt;p>&lt;a id="whats-next--idea-iconimages18png">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/general/help/">Find the right guide&lt;/a> · &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Check a rule in preview&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/help/#correct-a-documentation-error">Report a documentation issue&lt;/a>&lt;/p></description></item><item><title>Platform: Update a user in Active Directory</title><link>https://docs.kianda.com/platform/connectors/active-directory/update-user/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/active-directory/update-user/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/general/help/">Find the right guide&lt;/a> · &lt;a href="https://docs.kianda.com/troubleshooting/rule-debugger/">Check a rule in preview&lt;/a> · &lt;a href="https://docs.kianda.com/platform/general/help/#correct-a-documentation-error">Report a documentation issue&lt;/a>&lt;/p></description></item><item><title>Platform: Link a lab request to one material revision</title><link>https://docs.kianda.com/platform/connectors/rest/laboratory-revision/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/laboratory-revision/</guid><description>
+&lt;p>Two films in the &lt;a href="https://docs.kianda.com/build-with-sql/">materials app&lt;/a> share one material code. Revision 1 is released at &lt;strong>60 µm&lt;/strong>. Revision 2 is under review at &lt;strong>55 µm&lt;/strong>. A tensile test on the thinner film belongs to revision 2 even if someone changes which revision appears first in the register.&lt;/p>
+&lt;p>This optional extension uses the pilot&amp;rsquo;s existing read view and the &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/">laboratory form&lt;/a>. The four REST calls were tested on a separate practice form. The integrated tab and a permanent link to a lab system are design steps for your own app. The SQL pilot does not include a laboratory table.&lt;/p>
+&lt;h2 id="keep-the-keys-separate">Keep the keys separate&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Value&lt;/th>
+&lt;th>What it identifies&lt;/th>
+&lt;th>Where to use it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>MaterialID&lt;/code>&lt;/td>
+&lt;td>One material across all revisions&lt;/td>
+&lt;td>Filter the revision choices for the open material.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>RevisionID&lt;/code>&lt;/td>
+&lt;td>A particular revision row&lt;/td>
+&lt;td>Identify the revision inside the PLM database.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>MaterialCode&lt;/code> and &lt;code>RevisionNumber&lt;/code>&lt;/td>
+&lt;td>The business reference, such as &lt;code>MAT-00124&lt;/code> and &lt;code>2&lt;/code>&lt;/td>
+&lt;td>Display it to Quality. Use these two fictional values in the practice request.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lab request ID&lt;/td>
+&lt;td>One test ordered from the lab&lt;/td>
+&lt;td>Address the specific test for a read or a change.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>A second test on revision 2 has its own lab ID. Storing one lab ID on the material would lose that distinction.&lt;/p>
+&lt;h2 id="add-a-laboratory-tab">Add a Laboratory tab&lt;/h2>
+&lt;p>Work in a training copy of &lt;strong>PLM Material&lt;/strong>. Use only a fictional pilot database. For other data, use a private, approved laboratory service with its own access controls. Never connect live material data to the public example.&lt;/p>
+&lt;ol>
+&lt;li>Use the &lt;a href="https://docs.kianda.com/build-with-sql/safety-actions/">General, Safety and Actions pattern&lt;/a>. Choose &lt;strong>Add form&lt;/strong>, name it &lt;strong>Laboratory&lt;/strong> and set &lt;strong>Activate with&lt;/strong> to &lt;strong>General&lt;/strong>. Remove the new form&amp;rsquo;s default Save and Submit actions. Keep the existing material buttons on General unchanged.&lt;/li>
+&lt;li>Add &lt;strong>Choose revision&lt;/strong> as a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List&lt;/a>. Select &lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Views &amp;gt; dbo.vwMaterialRevisions&lt;/strong>. Filter &lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>General &amp;gt; Material ID&lt;/strong>, the key &lt;a href="https://docs.kianda.com/build-with-sql/load-material/#2-read-the-row">returned by SQL&lt;/a>. Display &lt;code>RevisionNumber&lt;/code> and store &lt;code>RevisionID&lt;/code> as the value. Leave the initial selection empty.&lt;/li>
+&lt;li>Create separate read-only fields &lt;strong>Verified revision ID&lt;/strong>, &lt;strong>Lab material code&lt;/strong> and &lt;strong>Lab revision number&lt;/strong>. Prefix the laboratory controls&amp;rsquo; unique names to avoid collisions with fields on other forms. Add the other request inputs and the three response and path fields from &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/#build-a-test-form">the practice form&lt;/a>.&lt;/li>
+&lt;li>When &lt;strong>Choose revision&lt;/strong> changes, first use &lt;strong>Set form field&lt;/strong> to clear the previous verified fields, external ID and reply. Let the request path recalculate. Require both the loaded material and the selection before calling &lt;strong>Find items&lt;/strong> on the same view. Leave &lt;strong>Map results to table&lt;/strong> at &lt;strong>No&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Data source filter&lt;/strong>, join &lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>General &amp;gt; Material ID&lt;/strong> and &lt;code>RevisionID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>Choose revision&lt;/strong> with &lt;strong>And&lt;/strong>. Map &lt;code>RevisionID&lt;/code>, &lt;code>MaterialCode&lt;/code> and &lt;code>RevisionNumber&lt;/code> into the three verified fields. A failed lookup must leave the order action unavailable.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-general.jpg">&lt;img src="https://docs.kianda.com/images/plm-general.jpg" alt="General, Safety and Actions on the existing materials editor, with one packaging film loaded.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The existing editor before the extension. Laboratory joins the same group so Quality can check the selected material while requesting a test.&lt;/em>&lt;/p>
+&lt;h2 id="use-the-verified-values">Use the verified values&lt;/h2>
+&lt;p>For a public practice run, keep a single visit open and configure &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-amend/#remove-only-the-practice-request">the cleanup action&lt;/a> before writing. On &lt;strong>Request test&lt;/strong>, require a populated &lt;strong>Verified revision ID&lt;/strong> equal to &lt;strong>Choose revision&lt;/strong>, a populated material key and an empty lab ID. Map &lt;strong>Lab material code&lt;/strong> to &lt;code>requestBody &amp;gt; data &amp;gt; materialCode&lt;/code> and &lt;strong>Lab revision number&lt;/strong> to &lt;code>requestBody &amp;gt; data &amp;gt; revision&lt;/code>. Keep the &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/#request-test-with-post">other four inputs&lt;/a>. Capture the returned lab ID separately.&lt;/p>
+&lt;p>When reading a test in this version, map the returned code and revision to &lt;strong>Returned code&lt;/strong> and &lt;strong>Returned revision&lt;/strong>. Compare these with the verified SQL values and compare the two lab IDs. Leave the SQL fields intact. A mismatch should stop changes and prompt a fresh lookup. A lab status of &lt;strong>Requested&lt;/strong> says nothing about whether &lt;a href="https://docs.kianda.com/build-with-sql/release/">Production can use the film&lt;/a>.&lt;/p>
+&lt;h2 id="reopen-a-request-later">Reopen a request later&lt;/h2>
+&lt;p>The pilot editor opens a fresh form on every visit. Before relying on that pattern for repeat work, plan where the relationship will live. One option is a separate SQL table with a key for each link, a foreign key to &lt;code>RevisionID&lt;/code>, the laboratory service, its external ID and the test type. Make the pair of service and external ID unique. Allow more than one test per revision.&lt;/p>
+&lt;ul>
+&lt;li>After a successful POST, use a separate &lt;strong>Create item&lt;/strong> on the link table only when the returned ID and verified revision are present. If this write fails, preserve the returned ID for reconciliation. Repeating the POST could order a second test.&lt;/li>
+&lt;li>On a later visit, look up links for the verified revision. Let Quality choose a test. Read the chosen external ID and compare the returned business reference before enabling an amendment. Keep unavailable or unresolved links visible for investigation.&lt;/li>
+&lt;li>When switching revisions in the single-visit exercise, clean up your practice object first. Clearing the form cannot remove an external request.&lt;/li>
+&lt;/ul>
+&lt;h2 id="check-the-result">Check the result&lt;/h2>
+&lt;p>Open &lt;code>MAT-00124&lt;/code> from the register. Compare &lt;a href="https://docs.kianda.com/build-with-sql/revisions/">the two revisions&lt;/a>. Select revision 2 and expect the lab inputs to show &lt;code>MAT-00124&lt;/code> and &lt;code>2&lt;/code>. With no outstanding practice request, switch to revision 1. The previous lab reply should disappear. The released thickness must remain &lt;strong>60 µm&lt;/strong> throughout. Try a material with no revisions. It should offer no test until a revision exists.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/">Return to the materials app&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-tests/#try-it-here">practise the four REST calls again&lt;/a>.&lt;/p></description></item><item><title>Platform: Update a user in Active Directory</title><link>https://docs.kianda.com/platform/connectors/active-directory/update-user/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/active-directory/update-user/</guid><description>
 &lt;p>&lt;strong>UpdateUser&lt;/strong> changes attributes on an existing directory account. Suppose Alex Murphy moves from Quality Analyst to Senior Quality Analyst. The approved request changes one job title. The email address, group memberships and directory location should stay as they are.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>Use this procedure when Active Directory owns the value. To change only the person’s Kianda profile, see &lt;a href="https://docs.kianda.com/platform/rules/users/update-user-property/">Update user property&lt;/a>. To change team membership, first &lt;a href="https://docs.kianda.com/platform/connectors/active-directory/is-member-of/">check the group&lt;/a>. Use &lt;strong>MoveUser&lt;/strong> for a change of directory location.&lt;/p>
@@ -1020,7 +1543,80 @@
 &lt;h3 id="shared-dashboards">Shared dashboards&lt;/h3>
 &lt;p>Open &lt;strong>Pages&lt;/strong> for the same portal. Confirm the page uses the intended process and that its links and filters support the task. An empty list can reflect a correct access restriction. Compare a known matching record with the current assignment before widening access.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Portal users&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/">Portals overview&lt;/a>&lt;/p></description></item><item><title>Platform: Portal accounts and subaccounts</title><link>https://docs.kianda.com/platform/portals/partner-profile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/partner-profile/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/portals/data-access/">Secure Data Access&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/partner-profile/">Portal users&lt;/a> · &lt;a href="https://docs.kianda.com/platform/portals/">Portals overview&lt;/a>&lt;/p></description></item><item><title>Platform: Refresh access for a protected REST service</title><link>https://docs.kianda.com/platform/connectors/rest/rest-access-token/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/rest-access-token/</guid><description>
+&lt;h2 id="introduction">Introduction&lt;/h2>
+&lt;p>An &lt;strong>access token&lt;/strong> lets an application call a protected service for a limited time. Some providers also issue a &lt;strong>refresh token&lt;/strong>. An authorised client can present it to the provider&amp;rsquo;s token endpoint to request a new access token. A scheduled Kianda action can start that work before the current access expires.&lt;/p>
+&lt;p>Use this pattern when a connection must keep working between visits and the provider supports refresh. If a managed connector already renews access, use its renewal mechanism. The &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-tests/">public laboratory exercise&lt;/a> needs no credentials. Keep it separate from any protected service.&lt;/p>
+&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
+&lt;p>First establish who can use the integration, which provider account it represents and where credentials will be held. Agree who handles reauthorisation when access is revoked. Ask the provider for its current token endpoint, client authentication method, request encoding, lifetime, scope and refresh token rotation policy.&lt;/p>
+&lt;p>&lt;strong>Protect the credentials.&lt;/strong> Use a protected integration service or approved secret store for client secrets and tokens. A hidden or disabled form control only changes the interface. Do not copy tokens from a developer console, paste credentials into method samples or expose them through process history, logs or error messages.&lt;/p>
+&lt;p>The worked example below uses an &lt;strong>illustrative private service&lt;/strong> that handles credentials on the server. Kianda requests a renewal and receives a status and lifetime. You need to supply this service and its access controls. It is not a built-in endpoint. Practise with a mock that returns only fictional values.&lt;/p>
+&lt;h3 id="create-a-datasource">Create a datasource&lt;/h3>
+&lt;p>An administrator can register a &lt;a href="https://docs.kianda.com/platform/connectors/rest/#how-to-get-started">REST Service&lt;/a> or use a restricted existing one. Define separate methods for the renewal and the business operation. Review &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">connection permissions&lt;/a> for both. The renewal service must authorise which connection the caller may refresh.&lt;/p>
+&lt;p>Check the contract before choosing &lt;strong>Content type&lt;/strong>. In the standard &lt;a href="https://www.rfc-editor.org/rfc/rfc6749.html#section-6">OAuth refresh grant&lt;/a>, the client sends a POST with an &lt;code>application/x-www-form-urlencoded&lt;/code> body. Confirm the actual encoding supported by the client. A JSON sample or a setting labelled &lt;strong>Form Data&lt;/strong> alone cannot establish compatibility.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Provider value&lt;/th>
+&lt;th>How the protected client should handle it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>grant_type&lt;/code> and &lt;code>refresh_token&lt;/code>&lt;/td>
+&lt;td>Send &lt;code>refresh_token&lt;/code> as the grant type and the current refresh credential as the second value.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>client_id&lt;/code> and &lt;code>client_secret&lt;/code>&lt;/td>
+&lt;td>Use the provider&amp;rsquo;s required client authentication method. A secret in the request body is not a universal requirement.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>scope&lt;/code> and redirect settings&lt;/td>
+&lt;td>Request only an allowed scope. A redirect URL used during initial authorisation is usually absent from a refresh grant.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>access_token&lt;/code>, &lt;code>token_type&lt;/code> and &lt;code>expires_in&lt;/code>&lt;/td>
+&lt;td>Validate the response before replacing working access. Where supplied, &lt;code>expires_in&lt;/code> is a lifetime in seconds. Use a trustworthy issue or receipt time. Some providers supply &lt;code>created_at&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Returned &lt;code>refresh_token&lt;/code>&lt;/td>
+&lt;td>If a replacement is issued, store the replacement securely and retire the previous value. If omitted on success, preserve the current refresh token in accordance with the provider&amp;rsquo;s policy.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/select-data-source-field.jpg">&lt;img src="https://docs.kianda.com/images/select-data-source-field.jpg" alt="Input mapping with grant_type selected under requestBody alongside a separate urlPath option.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>An example of the method picker. The list depends on the saved method definition. In the following design the private service handles the provider fields.&lt;/em>&lt;/p>
+&lt;p>For the mock, define a &lt;strong>POST&lt;/strong> method called &lt;strong>Renew connection&lt;/strong> at an agreed path such as &lt;code>/connections/renew&lt;/code>. The &lt;strong>Request body&lt;/strong> below uses a fictional reference. This example service accepts JSON.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;connectionRef&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;lab-training&amp;#34;&lt;/span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Define the &lt;strong>Response body&lt;/strong> with non-sensitive fields.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;status&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;renewed&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;expiresInSeconds&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#0000cf;font-weight:bold">3600&lt;/span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="create-a-process">Create a process&lt;/h3>
+&lt;p>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, create a restricted process with a &lt;strong>Connection reference&lt;/strong> text box, &lt;strong>Last attempt&lt;/strong> text box, &lt;strong>Lifetime in seconds&lt;/strong> number field and &lt;strong>Refresh&lt;/strong> button. Keep the two outputs read-only. Use one saved instance for the training connection. This process needs to retain its status between runs, unlike the single-visit laboratory form.&lt;/p>
+&lt;h4 id="form-rules">Form rules&lt;/h4>
+&lt;ol>
+&lt;li>On &lt;strong>Refresh&lt;/strong>, use &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> to reset &lt;strong>Last attempt&lt;/strong> to &lt;code>Unconfirmed&lt;/code> and clear the displayed lifetime. Keep working credentials in the protected service until it validates the replacement.&lt;/li>
+&lt;li>Add &lt;strong>Data &amp;gt; Create item&lt;/strong>, choose &lt;strong>Renew connection&lt;/strong> and map &lt;strong>Connection reference&lt;/strong> to &lt;strong>requestBody &amp;gt; connectionRef&lt;/strong>. The POST calls the named method.&lt;/li>
+&lt;li>In &lt;strong>On success mapping&lt;/strong>, set &lt;strong>Last attempt&lt;/strong> from &lt;strong>responseBody &amp;gt; status&lt;/strong> and &lt;strong>Lifetime in seconds&lt;/strong> from &lt;strong>responseBody &amp;gt; expiresInSeconds&lt;/strong>. In &lt;strong>On error mapping&lt;/strong>, display a safe message such as &lt;code>Renewal could not be confirmed&lt;/code>. Check the returned status as well as transport success.&lt;/li>
+&lt;li>Add &lt;a href="https://docs.kianda.com/platform/rules/form-actions/save-form/">Save form&lt;/a> for the non-sensitive status. Test the success and failure paths separately. Verify what was actually saved if an earlier rule failed. Check scheduled task history independently.&lt;/li>
+&lt;li>Save the design. Run against the mock with &lt;code>lab-training&lt;/code>, then reopen the saved record. Check for &lt;code>renewed&lt;/code> and &lt;code>3600&lt;/code>. Record that instance&amp;rsquo;s &lt;strong>Process ID&lt;/strong> for the schedule. Verify that only the authorised audience can open it.&lt;/li>
+&lt;/ol>
+&lt;h2 id="create-the-scheduled-task">Create the scheduled task&lt;/h2>
+&lt;p>A one-hour lifetime gives you less than an hour to finish the next renewal. For a test with a freshly issued 3,600-second token, a 55-minute interval leaves a nominal five-minute margin. Account for the age of the token at the first run, service delays, clock differences and any retries. Use the actual provider lifetime in a live integration.&lt;/p>
+&lt;ol>
+&lt;li>Open &lt;strong>Administration &amp;gt; Scheduled tasks&lt;/strong>. Check &lt;strong>All Tasks&lt;/strong> for an existing renewal first. Choose &lt;strong>Schedule a task&lt;/strong> and name it &lt;strong>Check training renewal&lt;/strong>.&lt;/li>
+&lt;li>For the mock, choose &lt;strong>Minutes&lt;/strong>, enter &lt;code>55&lt;/code> in &lt;strong>Every&lt;/strong> and use &lt;strong>Expire &amp;gt; After&lt;/strong> to limit the test to two runs. For a single check use &lt;strong>One time&lt;/strong> instead.&lt;/li>
+&lt;li>Choose the &lt;strong>Process design&lt;/strong> and enter the saved instance&amp;rsquo;s &lt;strong>Process ID&lt;/strong>. Leaving this blank can start a new record each time.&lt;/li>
+&lt;li>In &lt;strong>Select the field or rule to trigger on schedule&lt;/strong>, select &lt;strong>Refresh&lt;/strong> so the whole button sequence can run. Check for unintended actions on that button. Choose &lt;strong>OK&lt;/strong> only when ready to create the test task.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/task-process-id.jpg" alt="The Process ID control explicitly says Leave empty for new.">&lt;/p>
+&lt;p>&lt;em>Use the ID of the saved Kianda status record here. The lab request ID belongs to a different system.&lt;/em>&lt;/p>
+&lt;h2 id="check-renewal-and-recovery">Check renewal and recovery&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>Routine renewal.&lt;/strong> Verify &lt;strong>Run As&lt;/strong>, the next run and the &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/">scheduled task history&lt;/a>. Check the same record after both runs. For an approved integration, confirm that a harmless protected read succeeds.&lt;/li>
+&lt;li>&lt;strong>Rotation.&lt;/strong> Let only one worker renew a credential at a time. Test two successive renewals to prove the second used the current refresh token. Follow the &lt;a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14">OAuth security guidance on refresh tokens&lt;/a>.&lt;/li>
+&lt;li>&lt;strong>Failure.&lt;/strong> Test an expired or revoked grant in a controlled environment. Stop repeated retries on a rejected grant and arrange reauthorisation. A previous success or a completed task alone cannot prove access is still valid. Check for failures without printing secrets.&lt;/li>
+&lt;/ul>
+&lt;p>Before leaving a recurring task without an expiry, assign an owner, agree how failures will be reported and verify that retired connections no longer have an active task. A later business process should call the authorised service using its connection reference. Avoid distributing a shared token to other forms.&lt;/p></description></item><item><title>Platform: Portal accounts and subaccounts</title><link>https://docs.kianda.com/platform/portals/partner-profile/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/partner-profile/</guid><description>
 &lt;h2 id="introduction">Introduction&lt;/h2>
 &lt;p>A &lt;strong>portal account&lt;/strong> represents one external organisation. Each person signs in with an individual &lt;strong>subaccount&lt;/strong> under that portal. A subcontractor portal supports &lt;strong>up to three subaccounts&lt;/strong> in total. The portal account itself represents the organisation and does not take one of those three places.&lt;/p>
 &lt;p>Kianda uses an account identity, also called a &lt;em>principal&lt;/em>, to refer to a workspace user, a group or a partner organisation. If a rule returns a &lt;strong>partner account&lt;/strong>, that is the portal account for the organisation. The first contact, sometimes labelled &lt;strong>Primary User&lt;/strong>, is a person with a subaccount.&lt;/p>
@@ -1470,88 +2066,4 @@
 &lt;/ul>
 &lt;p>&lt;a id="whats-next--idea-icon">&lt;/a>&lt;/p>
 &lt;h3 id="whats-next">What&amp;rsquo;s next&lt;/h3>
-&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a> when a reader should choose a value, or return to &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">dashboard widgets&lt;/a> to decide where to present the results.&lt;/p></description></item><item><title>Platform: REST Service and Access Token refresh</title><link>https://docs.kianda.com/platform/connectors/rest/rest-access-token/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/rest-access-token/</guid><description>
-&lt;h2 id="introduction">Introduction&lt;/h2>
-&lt;p>When creating a &lt;strong>REST Service datasource&lt;/strong> that uses OAuth for authentication, you may want to create a &amp;lsquo;refresh functionality&amp;rsquo; within Kianda. This is achieved by creating a &lt;strong>process&lt;/strong> and scheduling the process to run before the Access Token expires.&lt;/p>
-&lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;h3 id="create-a-datasource">Create a datasource&lt;/h3>
-&lt;p>First you will need to create the &lt;strong>datasource&lt;/strong> to connect to the application, for example, creating a &lt;strong>REST Service&lt;/strong> with &lt;strong>two REST Methods&lt;/strong>. The method titled &lt;strong>Get/Refresh Auth Token&lt;/strong> will be used to refresh the Access Token with the scheduled task. For more information on how to create &lt;strong>REST Services&lt;/strong> go to the &lt;a href="docs/platform/connectors/rest/">REST Service page&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sample-rest-service.gif" alt="Sample REST service">&lt;/p>
-&lt;p>There are five parameters to pass into the request body: &lt;code>grant_type&lt;/code>, &lt;code>client_id&lt;/code>, &lt;code>client_secret&lt;/code>, &lt;code>redirect_url&lt;/code> and &lt;code>refresh token&lt;/code>, shown below as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/refresh-token-body.jpg" alt="Get/Refresh Auth Token">&lt;/p>
-&lt;p>These parameters need to be &amp;lsquo;held&amp;rsquo; in a process, see &lt;a href="#create-a-process">Create a process&lt;/a> below.&lt;/p>
-&lt;h3 id="create-a-process">Create a process&lt;/h3>
-&lt;p>Once a datasource is created, a process is created which will contain fields for the parameters for the request body, and will hold fields from the response parameters.&lt;/p>
-&lt;p>As shown in the image above there are five parameters in the request body which need to be populated, and &lt;strong>each of these parameters must correspond to a field&lt;/strong> in a process.&lt;/p>
-&lt;p>In the response body there are five parameters : &lt;code>access_token&lt;/code>, &lt;code>token_type&lt;/code>, &lt;code>expires_in&lt;/code>, &lt;code>refresh_token&lt;/code> and &lt;code>created_at&lt;/code>, although only &lt;code>access_token&lt;/code>, &lt;code>expires_in&lt;/code> and &lt;code>created_at&lt;/code> is needed. You can obtain the Access Token via the Developer console so details can be entered into Designer directly.&lt;/p>
-&lt;p>A form is created using &lt;a href="docs/platform/application-designer/designer/">Kianda Designer&lt;/a> with &lt;strong>textbox fields&lt;/strong> as well as a button called &lt;strong>Refresh&lt;/strong> as follows:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/parameters-as-fields.jpg" alt="Response parameters corresponding to form fields to hold values">&lt;/p>
-&lt;p>Form rules are applied to fields in the form in the next section.&lt;/p>
-&lt;h4 id="form-rules">Form rules&lt;/h4>
-&lt;p>Rules are applied to both the AccessToken textbox field and the Refresh button as follows:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>On the &lt;strong>Refresh button&lt;/strong> add a &lt;strong>Data rule&lt;/strong> &amp;gt; &lt;strong>Set Form Field&lt;/strong> which will be used to clear the AccessToken field. Give the rule a title for example &amp;lsquo;Clear Access Token&amp;rsquo; and map a &amp;lsquo;blank&amp;rsquo; value to the Access Token field by &amp;lsquo;pressing space bar key&amp;rsquo; as shown below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/clear-access-token.jpg" alt="Set form field rule to Clear Access Token field">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>On the &lt;strong>Refresh button&lt;/strong> add a &lt;strong>Data rule&lt;/strong> &amp;gt; &lt;strong>Create item&lt;/strong> which will be used to invoke the REST Service to get a new token and map the response back to the process.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>Within the rule, click on &lt;strong>Select data source&lt;/strong> and select the datasource created within &lt;a href="#create-a-datasource">Create a datasource&lt;/a>, in the example on this page, &amp;lsquo;Sample Rest Service&amp;rsquo;.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Then select the &amp;lsquo;Get/Refresh Auth Token REST Method&amp;rsquo; as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/select-rest-method.jpg" alt="Selecting Get/Refresh Auth Token REST Method in Sample REST Service data source">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Input mapping&lt;/strong> map the values from the process into the request body. The left-hand column, &lt;strong>Form field or text&lt;/strong>, represents the fields within the process or hard coded values. The right-hand column, &lt;strong>Data source field&lt;/strong>, represents the values within the &lt;strong>REST Service,&lt;/strong> be it the request header, request body, response header or response body**.** For example choose the form field such as grant_type and then in the data source field drill down to the value you want from the REST method.&lt;/p>
-&lt;img src="https://docs.kianda.com/images/select-data-source-field.jpg" alt="Selecting data source field" style="zoom:80%;" />
-&lt;/li>
-&lt;li>
-&lt;p>In addition to the parameters defined with the &lt;strong>REST Service&lt;/strong> the &lt;strong>urlPath&lt;/strong> can be defined in the process and passed into the datasource. Map the form fields &lt;code>grant_type&lt;/code>, &lt;code>client_id&lt;/code>, &lt;code>client_secret&lt;/code>, &lt;code>redirect_url&lt;/code> and &lt;code>refresh token&lt;/code>, into the form fields.&lt;/p>
-&lt;img src="https://docs.kianda.com/images/get-new-token.jpg" alt="Create item rule to get a new token and map response back to a Kianda process" style="zoom:80%;" />
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>On Success Mapping section&lt;/strong> is used to &lt;strong>map the result from the API call back into the process&lt;/strong>. Map &lt;code>access_token&lt;/code>, &lt;code>refresh_token&lt;/code>, &lt;code>expires_in&lt;/code> and &lt;code>created_at&lt;/code>, to the relative form fields.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>In addition to the parameters defined with the &lt;strong>REST Service&lt;/strong> the &lt;strong>urlPath&lt;/strong> can be defined in the process and passed into the datasource.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>On the &lt;strong>Refresh button&lt;/strong> add a &lt;strong>Form action rule&lt;/strong> &amp;gt; &lt;strong>Save form&lt;/strong> so that the details from the process are saved to the system database. The rule order then is as follows:&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>Finally; run the Process in preview mode, ensure the details you want to pass into the &lt;strong>REST Service&lt;/strong> are correct and save the process. Take note of the Process ID as this will be needed for setting up the Scheduled Task&lt;/p>
-&lt;p>&lt;strong>Create the Scheduled Task&lt;/strong>&lt;/p>
-&lt;p>The final step will be to create the scheduled task that will run before the refresh token expires. Navigate to the &lt;strong>Scheduled tasks&lt;/strong> within the &lt;strong>Administration&lt;/strong> section in the site. Click on the &lt;strong>Schedule a task&lt;/strong> button and fill in the dialog box.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Enter a name for the task in the &lt;strong>Task Name&lt;/strong> field.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Schedule&lt;/strong> select the &lt;strong>Minutes&lt;/strong> option. In the &lt;strong>Every&lt;/strong> &lt;strong>Minutes&lt;/strong> field enter a numerical value. For example, if the Access Token expires every 60 minutes, enter 55, meaning the schedule will run every 55 minutes.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Leave the &lt;strong>Expire&lt;/strong> checkbox blank as this schedule should never stop.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Process Design&lt;/strong> select the name of the process that you created in the step above. This will expose a new field called &lt;strong>Select the field or rule to trigger on schedule.&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In &lt;strong>Process ID&lt;/strong> enter the ID of the process that you created in preview mode.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In &lt;strong>Select the field or rule to trigger on schedule&lt;/strong> select the &lt;strong>Refresh&lt;/strong> button.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click &lt;strong>OK&lt;/strong> to save.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>The Schedule is now set up and will refresh the access token as frequently as the time entered in the minutes field.&lt;/p>
-&lt;p>&lt;strong>Next Steps&lt;/strong>&lt;/p>
-&lt;p>The Schedule is now set up and will refresh the access token as frequently as the time entered in the minutes field. This will run indefinitely until a user chooses to delete the schedule.&lt;/p>
-&lt;p>The datasource is now available to used and the Access Token is being kept current. The Access Token can be pulled into different &lt;strong>Processes&lt;/strong> and used to send further &lt;strong>REST APIs&lt;/strong>. Check out the articles below on how to build processes:&lt;/p>
-&lt;p>&lt;strong>[Using Kianda Designer]&lt;/strong>(/platform/administration/users/#view-and-edit-existing-user-details)&lt;/p></description></item></channel></rss>
+&lt;p>Use a &lt;a href="https://docs.kianda.com/platform/pages/filter/">Filter widget&lt;/a> when a reader should choose a value, or return to &lt;a href="https://docs.kianda.com/platform/pages/#dashboard-widgets">dashboard widgets&lt;/a> to decide where to present the results.&lt;/p></description></item></channel></rss>

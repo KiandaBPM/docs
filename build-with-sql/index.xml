@@ -638,6 +638,7 @@
 &lt;/tbody>
 &lt;/table>
 &lt;p>Use &lt;code>MaterialID&lt;/code> to find both revisions. To inspect just &lt;strong>one&lt;/strong>, take its &lt;code>RevisionID&lt;/code>. The number &lt;code>2&lt;/code> is a label within this material. Other materials can also have a revision 2.&lt;/p>
+&lt;p>&lt;strong>What if Quality orders a test?&lt;/strong> &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-revision/">Link a lab request to revision 2&lt;/a>. The lab returns its own ID for each test. Keep it separate from the SQL revision key so that two tests on the same film can be tracked independently.&lt;/p>
 &lt;h2 id="show-the-selected-specification">Show the selected specification&lt;/h2>
 &lt;p>Try this extension on &lt;strong>Safety&lt;/strong>, leaving the review table read-only.&lt;/p>
 &lt;ol>

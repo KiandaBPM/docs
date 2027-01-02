@@ -1911,207 +1911,112 @@ find('live').hidden=false;
 &lt;li>&lt;strong>The host is visible but the test fails.&lt;/strong> Verify that the identity accessing the resource can reach the path or server. An interactive Windows user can have different permissions from a service.&lt;/li>
 &lt;li>&lt;strong>The connection drops.&lt;/strong> Check for sleep, shutdown, password changes or a network interruption. Record the relevant log time and message before using &lt;strong>Clear&lt;/strong>, which clears the displayed log. Ask &lt;a href="https://docs.kianda.com/platform/general/support/">Support&lt;/a> for help if needed.&lt;/li>
 &lt;/ul></description></item><item><title>Platform: REST Web Service</title><link>https://docs.kianda.com/platform/connectors/rest/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/rest/</guid><description>
-&lt;p>One of the datasources available in Kianda is a connector to a &lt;strong>REST API&lt;/strong>. Kianda has the ability to perform &lt;strong>GET, POST, PUT&lt;/strong> and &lt;strong>DELETE&lt;/strong> operations if they are supported by the webservice. The REST API datasource can support multiple REST methods, all of which can be called independently. Data from the webservice can be pulled into your Kianda workspace and manipulated, or data from Kianda can be pushed to the webservice to be used by other systems.&lt;/p>
+&lt;p>A &lt;strong>REST Service&lt;/strong> data source lets a Kianda process call another system over HTTP. A form can look up an order, send a laboratory request or change its priority. You can define several &lt;strong>REST Methods&lt;/strong> on one connection and call each one separately.&lt;/p>
+&lt;p>Three settings work together. The &lt;strong>data source&lt;/strong> identifies the server. A &lt;strong>method&lt;/strong> describes one operation, including the path and the shape of the data. A &lt;strong>Data rule&lt;/strong> decides when to call that method and which form fields supply or receive values.&lt;/p>
+&lt;p>&lt;strong>Try it first.&lt;/strong> &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-tests/">Send a practice test to a laboratory&lt;/a>. Change a value on the form, read the saved value back and see why the next call needs the ID from the first one. The simulation runs in your browser without an account.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You can create a REST API datasource when you want your Kianda processes and forms to have access to a REST API.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Who starts the request?&lt;/th>
+&lt;th>Where to start&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A person selects &lt;strong>Check stock&lt;/strong> on a Kianda form&lt;/td>
+&lt;td>Use &lt;strong>REST Service&lt;/strong> and a &lt;strong>Find items&lt;/strong> rule to call the stock service.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Another system needs to create or read a Kianda record&lt;/td>
+&lt;td>Use the &lt;a href="https://docs.kianda.com/apis/">Kianda APIs&lt;/a>, including &lt;a href="https://docs.kianda.com/apis/instances/">Instances&lt;/a> and &lt;a href="https://docs.kianda.com/apis/summaries/">Summaries&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Another system needs to trigger a prepared action in Kianda&lt;/td>
+&lt;td>Consider an &lt;a href="https://docs.kianda.com/platform/automation/scheduled-tasks/#run-a-task-on-demand">on-demand scheduled task&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A form needs rows in an existing database&lt;/td>
+&lt;td>Check the &lt;a href="https://docs.kianda.com/platform/connectors/#predefined-data-connectors">database connectors&lt;/a> and the &lt;a href="https://docs.kianda.com/build-with-sql/">materials app&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For an outbound call, get the provider&amp;rsquo;s test address, supported operations, authentication requirements and sample requests and responses. Decide what to do if a call fails or returns no data. A provider can accept a change before a user closes the form.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>A REST API data connector can be configured by users with the role &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong>. These users can access the datasource management function, found under &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>In the left-hand side menu, go to &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources.&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the main view you will see any existing data sources that have been created. From this view, you can click on the &lt;strong>name&lt;/strong> of a data source to see details or &lt;strong>delete&lt;/strong> a data source by clicking on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin/trash button">.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/datasource-main-view.jpg" alt="Data sources main view">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To create a new data source, click on the &lt;strong>Add new&lt;/strong> in the main view. A range of data source connectors will appear.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/datasource-range.jpg" alt="Data source list">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To add a REST Service data source click on &lt;strong>REST Service&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>The &lt;strong>REST Service details&lt;/strong> screen opens.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration &amp;gt; Data sources&lt;/strong> with &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong> access. &lt;a href="https://docs.kianda.com/platform/connectors/#viewing-existing-data-sources">Check for an existing connection&lt;/a> by name. Check where its methods are used before editing or removing them.&lt;/li>
+&lt;li>For a new connection, select &lt;strong>Add new &amp;gt; REST Service&lt;/strong>. Enter a &lt;strong>Display name&lt;/strong> that distinguishes the service and environment. Designers select this name in their rules.&lt;/li>
+&lt;li>In &lt;strong>REST server base URL&lt;/strong>, enter the common address, for example &lt;code>https://api.restful-api.dev&lt;/code>. End it before the leading slash of the method path. Using &lt;code>/objects/7&lt;/code> as the path gives &lt;code>https://api.restful-api.dev/objects/7&lt;/code>.&lt;/li>
+&lt;li>Leave &lt;strong>Enable Certificate Authentication&lt;/strong> at &lt;strong>No&lt;/strong> for the public exercise. If your provider requires a client certificate, choose &lt;strong>Yes&lt;/strong> and use the approved &lt;a href="https://docs.kianda.com/images/rest-cert-authentication.jpg">Certificate (.pfx) and Certificate password fields&lt;/a>. Handle both through your organisation&amp;rsquo;s credential procedures.&lt;/li>
+&lt;li>&lt;a href="#how-to-add-a-new-rest-method">Define the methods&lt;/a>. Use &lt;strong>Kianda Cloud Connect&lt;/strong> if the service requires a route through your network. Follow the &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">gateway setup&lt;/a> for the machine that can reach it. The public example uses a direct connection.&lt;/li>
+&lt;li>Select &lt;strong>Test connection&lt;/strong>, review any error and select &lt;strong>Save&lt;/strong>. Open &lt;strong>Security&lt;/strong>, review &lt;strong>Connection administrators&lt;/strong> and &lt;strong>Connection users&lt;/strong>, and &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">check access&lt;/a> with the intended user. Reopen the source to check the saved methods.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-service-details.jpg" alt="REST Service details">&lt;/p>
-&lt;ol start="6">
-&lt;li>
-&lt;p>Fill in the first set of fields:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Display name –&lt;/strong> This is the name of the data source. Use an appropriate name, as this will be used within your process(es).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Rest server base URL –&lt;/strong> This is the base URL of the REST API. Ensure there are no trailing characters, for example &amp;ldquo;(https:)//api.mywebsite.com&amp;rdquo;&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Enable Certificate Authentication –&lt;/strong> By default this option is set to &lt;strong>No&lt;/strong>. By Selecting &lt;strong>Yes&lt;/strong> this will display two new fields:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Certificate (.pfx) –&lt;/strong> This is a file field which you can use to upload your authentication certificate.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Certificate password –&lt;/strong> Enter the password of the certificate here so the Kianda platform will be able to use it.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-cert-authentication.jpg" alt="Enable Certificate Authentication">&lt;/p>
-&lt;ol start="7">
-&lt;li>
-&lt;p>Under the Service details section, is a the &lt;strong>REST Methods&lt;/strong> section. If there are any existing methods created, for example to find and retrieve particular information using HTTP GET, the method will be listed here. Go to &lt;a href="#rest-methods">REST Methods&lt;/a> to find out more about how to add a method. To find out more about Kianda REST APIs, go to &lt;a href="https://docs.kianda.com/apis/">APIs&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under the REST Methods on the REST Service details page, there is a check box to &lt;strong>Use Kianda Cloud Connect?&lt;/strong> If you check this checkbox it gives you an option to Download Kianda Cloud Connect. Click on &lt;strong>Download Kianda Cloud Connect&lt;/strong> to download a zip file.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/kianda-cloud-connect.jpg" alt="Kianda Cloud Connect">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>When you have added REST Service details, you are ready to test your connection and add security. At the bottom of the &lt;strong>REST Service details&lt;/strong> page, click on &lt;strong>Test connection&lt;/strong> button &lt;img src="https://docs.kianda.com/images/test-connection.jpg" alt="Test connection for REST Service"> and if the service has been correctly configured, then you should receive a notification saying &lt;strong>Connection test succeeded&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/connection-test-succeeded.jpg" alt="Connection test succeeded message">&lt;/p>
-&lt;p>In the event of an error, you will receive a message that relates to the error, for example a null or incorrect URL as shown in the example below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-connection-error.jpg" alt="REST test connection error">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/save-connection.jpg" alt="Save connection button">to save the connection and you will receive a notification saying &lt;strong>Details saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add Security settings by clicking on the &lt;strong>Security&lt;/strong> button, go to &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Setting security for data sources&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>Here is an example of a data connector for a REST Service called &amp;lsquo;Cat facts&amp;rsquo;. We will use this example to create a &lt;a href="#rest-methods">REST method&lt;/a>, see section below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-service-example-catfacts.jpg" alt="REST Service example">&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-lab-source.jpg">&lt;img src="https://docs.kianda.com/images/rest-lab-source.jpg" alt="REST Service details showing the base URL, four methods and the Test connection, Save and Security controls.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>All four methods share one server. In this example the process supplies the path to one object when it needs an existing request.&lt;/em>&lt;/p>
+&lt;p>A successful connection test is a starting point. Run a read with a known result from a test form. Check each write separately against a disposable record. If the connection fails, check the address, network route, certificate requirements and service access before changing a rule.&lt;/p>
 &lt;h2 id="rest-methods">REST Methods&lt;/h2>
-&lt;p>A list of current REST Methods that have been created in Kianda will appear, listed by &lt;strong>Name&lt;/strong>, &lt;strong>Path&lt;/strong> and &lt;strong>HTTP Method&lt;/strong>, where:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Name&lt;/strong> - is the name of the method, for example to get a list of course attendees, which could be called &amp;lsquo;Course Attendees&amp;rsquo;&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Path&lt;/strong> - is the address that allows you to access the API, also called &lt;strong>endpoints&lt;/strong>, for example &lt;strong>/instances&lt;/strong> or &lt;strong>/processes&lt;/strong> are endpoints for Kianda REST APIs that allow you to perform methods on process instances and process designs respectively.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>HTTP Method&lt;/strong> - is the type of operation that can be performed on the data, namely &lt;strong>POST&lt;/strong> (create), &lt;strong>GET&lt;/strong> (read). &lt;strong>PUT&lt;/strong> (update). &lt;strong>PATCH&lt;/strong> (partial update) and &lt;strong>DELETE&lt;/strong> (delete).&lt;/p>
-&lt;p>These details are shown in the example below, a data connector called &amp;lsquo;REST Service for HR&amp;rsquo;.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-method-example.jpg" alt="Existing REST Methods">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;p>You can edit details of the existing REST Methods by clicking on the &lt;strong>Edit/Pen&lt;/strong> button &lt;img src="https://docs.kianda.com/images/edit-method.jpg" alt="Edit REST Methods"> or delete a method by clicking on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/delete-method.jpg" alt="Delete REST Method">.&lt;/p>
+&lt;p>The list shows &lt;strong>Name&lt;/strong>, &lt;strong>Path&lt;/strong> and &lt;strong>HTTP Method&lt;/strong>. Use the pencil to inspect a method. The bin beside it removes its definition. A call to an HTTP &lt;code>DELETE&lt;/code> method can remove data at the provider. Check the target carefully before either action.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>HTTP method&lt;/th>
+&lt;th>Typical use&lt;/th>
+&lt;th>Check with the provider&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>GET&lt;/code>&lt;/td>
+&lt;td>Read one item or a collection&lt;/td>
+&lt;td>Does the response contain an object, an array or a page of results?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>POST&lt;/code>&lt;/td>
+&lt;td>Create a request or start an operation&lt;/td>
+&lt;td>Which value identifies the new request? Can a retry create a duplicate?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>PUT&lt;/code>&lt;/td>
+&lt;td>Replace the representation at a known address&lt;/td>
+&lt;td>Which properties must you send again to preserve them?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>PATCH&lt;/code>&lt;/td>
+&lt;td>Change part of a resource&lt;/td>
+&lt;td>Does the endpoint support it, and which patch format does it expect?&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DELETE&lt;/code>&lt;/td>
+&lt;td>Remove one resource&lt;/td>
+&lt;td>How do you identify the target and confirm removal?&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="how-to-add-a-new-rest-method">How to add a new REST Method&lt;/h3>
 &lt;ol>
-&lt;li>Click on the &lt;strong>+Add REST Method&lt;/strong> button. The &lt;strong>REST Method editor&lt;/strong> dialog box appears.&lt;/li>
+&lt;li>Select &lt;strong>Add REST Method&lt;/strong>. In the &lt;strong>REST Method editor&lt;/strong>, enter a &lt;strong>Display Name&lt;/strong> such as &lt;strong>Read test&lt;/strong>. Choose the &lt;strong>HTTP Method&lt;/strong> and enter the &lt;strong>Url Path&lt;/strong> relative to the base URL.&lt;/li>
+&lt;li>Under &lt;strong>Request headers&lt;/strong>, use &lt;strong>Add header&lt;/strong> for any header the provider expects. A method can supply a fixed value or expose an input for the rule. Keep credentials out of examples, screenshots and ordinary form fields.&lt;/li>
+&lt;li>If the method sends a &lt;strong>Request body&lt;/strong>, select the correct &lt;strong>Content type&lt;/strong>. Check &lt;strong>JSON&lt;/strong> or &lt;strong>Form Data&lt;/strong> against the provider&amp;rsquo;s requirements. Enter representative fields, including any nested objects. For a read that takes only a path, leave the body empty.&lt;/li>
+&lt;li>Add any &lt;strong>Response headers&lt;/strong> you want to capture. Under &lt;strong>Response body&lt;/strong>, describe the returned fields the rule needs. Use the spelling, nesting and value types in the provider&amp;rsquo;s response. A sample here makes fields available to map. Running the method supplies their values.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong> to return to the methods list, then &lt;strong>Save&lt;/strong> the data source. Use &lt;strong>Close&lt;/strong> to leave the editor without confirming an edit. If you change a field name, check the existing mappings in every rule that uses the method.&lt;/li>
 &lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-method-editor.jpg" alt="REST Method editor">&lt;/p>
-&lt;ol start="2">
-&lt;li>
-&lt;p>Fill out the fields:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Display Name –&lt;/strong> this is the name you want to attribute to the REST Method.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>HTTP Method –&lt;/strong> this is the HTTP Method of the REST Method.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Url Path –&lt;/strong> this is the rest of the URL that will be concatenated with the &lt;strong>Rest server base URL&lt;/strong>. For example /rest/GetUserDetails.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Request headers –&lt;/strong> Request headers can be manually added here that need to be sent as part of the request, for example, Authorization. These values can be hard coded or passed into the &lt;strong>Request header&lt;/strong> from the &lt;strong>process.&lt;/strong> Click on &lt;strong>Add header&lt;/strong> to add a request header.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Request body –&lt;/strong> This section is for the &lt;strong>Request body&lt;/strong> that will be used during the request. These values can be hard coded or passed into the &lt;strong>Request body&lt;/strong> from the &lt;strong>process.&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Content type –&lt;/strong> Here you can define the &lt;strong>Content type&lt;/strong> of the body. The options are &lt;strong>JSON&lt;/strong> and &lt;strong>Form Data&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Response headers –&lt;/strong> Here you can define any response headers you wish to capture in the response that you want to use in Kianda. Click on &lt;strong>Add header&lt;/strong> to add a response header.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Response body –&lt;/strong> Here you can define the response body that the request will receive. Include or remove fields as needed.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you are finished editing the dialog box click on &lt;strong>OK&lt;/strong> to save your changes, or click on &lt;strong>Close&lt;/strong> at any time to exit.&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;p>See &lt;a href="#example-of-rest-method-use-in-kianda">Example of REST Method use in Kianda&lt;/a> below which can be used as a service with the connection.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/rest-method-editor.jpg">&lt;img src="https://docs.kianda.com/images/rest-method-editor.jpg" alt="REST Method editor with separate request and response sections and a content type selector.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The two bodies can differ. A create request can send a name and receive a new ID.&lt;/em>&lt;/p>
 &lt;h3 id="example-of-rest-method-use-in-kianda">Example of REST Method use in Kianda&lt;/h3>
-&lt;p>Take an example of &lt;a href="https://catfact.ninja/fact">https://catfact.ninja/fact&lt;/a> a well-known API that provides an endpoint to retrieve random facts about cats.&lt;/p>
-&lt;p>If a simple &lt;strong>GET&lt;/strong> method is used to retrieve facts using an API client, then parameters are returned showing the &amp;lsquo;fact&amp;rsquo; and the &amp;rsquo;length&amp;rsquo; of the fact as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/catfact-ninja-send.jpg" alt="Catninja GET example">&lt;/p>
-&lt;p>Knowing what parameters are available we can use the steps in &lt;a href="#how-to-add-a-new-rest-method">How to add a new REST Method&lt;/a>,:&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>Click on &lt;strong>+Add REST Method&lt;/strong> &lt;img src="https://docs.kianda.com/images/add-rest-method.jpg" alt="Add REST Method"> from the &lt;strong>REST Service details&lt;/strong> page, and add in details using the &lt;strong>REST Method editor&lt;/strong> where:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Display Name&lt;/strong> - this is the name of your method that will be called upon in a process, for example &amp;lsquo;Cat fact&amp;rsquo;&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>HTTP Method&lt;/strong> - &lt;strong>GET&lt;/strong> is used to retrieve values&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Url Path&lt;/strong> - the path that is attached to the base URL, for example &lt;strong>/fact&lt;/strong>&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Add Header&lt;/strong> &lt;img src="https://docs.kianda.com/images/add-header.jpg" alt="Add Header button"> to add request headers, for example for authentication.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Request body&lt;/strong> - this is the part of the request that is sent to a function where a function processes the request and sends back the &lt;strong>Response body&lt;/strong>. For our &amp;lsquo;catfact ninja&amp;rsquo; example we will use the parameters &amp;lsquo;fact&amp;rsquo; and &amp;rsquo;length&amp;rsquo; for &lt;strong>mapping values to form fields&lt;/strong> in Kianda processes:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/catfact-ninja-response-body.jpg" alt="Catfact ninja response body">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> to save the details and then click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/save-button.jpg" alt="Save button"> in the &lt;strong>REST Service details&lt;/strong> screen to save the connection.&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ol>
-&lt;p>The method will appear under &lt;strong>REST Methods&lt;/strong> in the details screen.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/rest-method-get-catfact.jpg" alt="REST Method example">&lt;/p>
-&lt;p>The next section shows how data at the data source can be used in a Kianda process.&lt;/p>
+&lt;p>Try a &lt;strong>read-only lookup&lt;/strong> before adding write operations. In &lt;a href="https://restful-api.dev/">RESTful-API.dev&lt;/a>, choose &lt;strong>Public&lt;/strong> and inspect the example for one object. Use the base URL above. Add &lt;strong>Read sample&lt;/strong>, choose &lt;strong>GET&lt;/strong> and set &lt;strong>Url Path&lt;/strong> to &lt;code>/objects/7&lt;/code>. Leave request inputs empty. Include these two fields in &lt;strong>Response body&lt;/strong>.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;id&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;7&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;name&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Apple MacBook Pro 16&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Save the method and the source. The provider may also return a &lt;code>data&lt;/code> object. You can omit it from this mapping exercise. Keep the provider&amp;rsquo;s sample read-only.&lt;/p>
 &lt;h3 id="using-a-rest-method-in-a-kianda-process">Using a REST Method in a Kianda process&lt;/h3>
-&lt;p>To see how &amp;lsquo;catfacts&amp;rsquo; are mapped into Kianda processes, create a new process, add fields and a rule that uses the REST Method created above.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>To create a new process by going to the left-hand side menu &amp;gt; &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Designer&lt;/strong> and click on &lt;strong>Add new&lt;/strong> &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new button"> and fill out details for the process, such as a &lt;strong>Title&lt;/strong> and &lt;strong>Description&lt;/strong>. Click on &lt;strong>OK&lt;/strong> when complete.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Kianda Designer opens and in the first form, &lt;strong>form1&lt;/strong>, add in a new text box by going to the left-hand pane and click on &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Input&lt;/strong> &amp;gt; &lt;strong>Text box&lt;/strong>. This field will hold the value of the &amp;lsquo;fact&amp;rsquo; from catfacts. To read more about Input controls go to &lt;a href="https://docs.kianda.com/platform/controls/input/">Input controls&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add a button to initiate the call from catfacts by going to the left-hand pane &lt;strong>Controls&lt;/strong> &amp;gt; &lt;strong>Actions&lt;/strong> &amp;gt; &lt;strong>Button&lt;/strong>. Give the button a &lt;strong>title&lt;/strong> for example &amp;lsquo;Get Cat Fact&amp;rsquo;, and choose &lt;strong>No&lt;/strong> for &lt;strong>Show in form body&lt;/strong> so the button appears at the bottom of the form. To read more about Action controls go to &lt;a href="https://docs.kianda.com/platform/controls/actions/">Actions&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/get-cat-fact-button.jpg" alt="Get cat fact button">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>To dynamically populate the textbox with a fact, we need a rule. Click on &amp;lsquo;Get cat fact&amp;rsquo; button to add a rule. Then go to &lt;strong>Rules&lt;/strong> &amp;gt; &lt;strong>Data&lt;/strong> &amp;gt; &lt;strong>Find items&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Give the rule a title, and under &lt;strong>Action&lt;/strong>, click on &lt;strong>Select data source&lt;/strong> to select the data source created using the steps in &lt;a href="how-to-get-started">How to get started&lt;/a>. Select the method &amp;lsquo;Cat fact&amp;rsquo; created using the steps above in &lt;a href="#example-of-rest-method-use-in-kianda">Example of REST Method use in Kianda&lt;/a>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/select-datasource-catfacts.jpg" alt="Selecting datasource example catfact">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>OK&lt;/strong> to close the dialog box.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>If you want to add headers to the request use the &lt;strong>Input mapping&lt;/strong> for example requests headers for authentication, otherwise click on the &lt;strong>Bin/Trash&lt;/strong> button to delete the input mapping fields.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Under &lt;strong>Results mapping&lt;/strong> select the textbox from your form for the &lt;strong>Form field&lt;/strong> and under &lt;strong>Data source field or text&lt;/strong> navigate to &amp;lsquo;fact&amp;rsquo; from the &lt;strong>responseBody&lt;/strong> as shown below.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/results-mapping-example.jpg" alt="Results mapping example for &amp;amp;lsquo;facts&amp;amp;rsquo;">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add Error mapping if desired. Click on the links to read more about &lt;a href="https://docs.kianda.com/platform/rules/general/success-error-mapping/">Error mapping&lt;/a> and &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items rule&lt;/a>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Save the process by clicking on the &lt;strong>Save&lt;/strong> button &lt;img src="https://docs.kianda.com/images/save-button.jpg" alt="Save button"> and preview the process by clicking on &lt;strong>Preview&lt;/strong> &lt;img src="https://docs.kianda.com/images/preview.png" alt="Preview button">. In the previewed instance, click on the &amp;lsquo;Get Cat Fact&amp;rsquo; button to populate the textbox.&lt;/p>
-&lt;/li>
+&lt;li>With process design access, open &lt;strong>Administration &amp;gt; Designer&lt;/strong> and create a test process. Add two &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text boxes&lt;/a> called &lt;strong>Returned ID&lt;/strong> and &lt;strong>Product name&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong> on both so the user can read the results.&lt;/li>
+&lt;li>Add &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong> called &lt;strong>Read sample&lt;/strong>. Set &lt;strong>Show in form body&lt;/strong> to &lt;strong>No&lt;/strong> to put it in the footer. Select the button and choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Select data source&lt;/strong>, choose your connection and &lt;strong>Read sample&lt;/strong>. Set &lt;strong>Map results to table&lt;/strong> to &lt;strong>No&lt;/strong>. This method has a fixed path and needs no &lt;strong>Input mapping&lt;/strong>. Remove any unused empty input row.&lt;/li>
+&lt;li>Under &lt;strong>Results mapping&lt;/strong>, select &lt;strong>Returned ID&lt;/strong> on the left and &lt;strong>responseBody &amp;gt; id&lt;/strong> on the right. Add &lt;strong>Product name&lt;/strong> from &lt;strong>responseBody &amp;gt; name&lt;/strong>. Use &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">On error mapping&lt;/a> to show a suitable message in a separate field.&lt;/li>
+&lt;li>Select &lt;strong>OK&lt;/strong>, save the design and choose &lt;strong>Run&lt;/strong>. Select &lt;strong>Read sample&lt;/strong>. Expect &lt;code>7&lt;/code> and the name for object 7. Compare with the provider&amp;rsquo;s current example. If a picker is missing a value, check the selected method and its saved &lt;strong>Response body&lt;/strong>.&lt;/li>
 &lt;/ol>
+&lt;p>When the identifier varies, &lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/#calculate-the-path">calculate the path on the form&lt;/a> and map it to &lt;code>urlPath&lt;/code>. Keep a request ID separate from the ID returned by a read. Reset old outputs before a new search.&lt;/p>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Your &lt;strong>REST Service&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. Check out the following article on how to implement a &lt;strong>REST Service&lt;/strong> in order to &lt;a href="https://docs.kianda.com/platform/connectors/rest/rest-access-token/">refresh an Access token&lt;/a>.&lt;/p>
-&lt;p>To read more about APIs, go to &lt;a href="https://docs.kianda.com/apis/">APIs&lt;/a>.&lt;/p>
-&lt;p>To read more about processes and forms, go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Application designer&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-tests/#set-up-the-connection">Build the four laboratory methods&lt;/a> or &lt;a href="https://docs.kianda.com/platform/connectors/rest/rest-access-token/">plan token refresh&lt;/a> for a protected service. See &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> for other operations on connected records.&lt;/p></description></item></channel></rss>
