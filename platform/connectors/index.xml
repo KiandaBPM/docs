@@ -1795,72 +1795,126 @@ find('live').hidden=false;
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>(&amp;amp;(objectCategory=person)(objectClass=user)(department=IT*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The &lt;a href="https://learn.microsoft.com/en-us/windows/win32/adsi/search-filter-syntax">bitwise test&lt;/a> checks the &lt;a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties">disabled flag&lt;/a> even when other flags are set. The &lt;code>!&lt;/code> excludes those accounts. Compare an enabled IT user, a disabled IT user and a user in another department. Only the first should match.&lt;/p>
 &lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/active-directory/find-users/">Start with a directory lookup&lt;/a>.&lt;/p></description></item><item><title>Platform: SOAP</title><link>https://docs.kianda.com/platform/connectors/soap/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/soap/</guid><description>
-&lt;p>One of the datasources available in Kianda is a connector to Simple Object Access Protocol (SOAP) messaging services. Kianda has the ability to execute a command within the service whatever the function may be.&lt;/p>
+&lt;p>A &lt;strong>SOAP Service&lt;/strong> data source lets a Kianda process call a named operation in another system. For example, a buyer can enter a supplier code and check its status before placing an order. The supplier system owns the status. The form only needs to send the code and display the reply.&lt;/p>
+&lt;p>SOAP (Simple Object Access Protocol) carries the request and response as XML messages. The provider publishes a &lt;strong>WSDL&lt;/strong> (Web Services Description Language) document that describes the operations and the data they exchange. Kianda uses that description to present the available operations and fields in the rule editor.&lt;/p>
+&lt;p>&lt;strong>Try a lookup.&lt;/strong> &lt;a href="https://docs.kianda.com/platform/connectors/soap/country-lookup/">Check a supplier’s country&lt;/a> from a two-letter code. The exercise includes a local simulation and a public practice service.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
-&lt;p>You will want to create a SOAP Service datasource when you want Kianda to have access to your SOAP Service operations and execute them.&lt;/p>
+&lt;ul>
+&lt;li>Choose &lt;strong>SOAP Service&lt;/strong> when the provider gives you a service address, a WSDL and an operation to call. Confirm what the operation does before running it. Some operations change data.&lt;/li>
+&lt;li>If the provider gives you HTTP methods and paths to configure, see &lt;a href="https://docs.kianda.com/platform/connectors/rest/">REST Web Service&lt;/a>.&lt;/li>
+&lt;li>To read rows from a table or list directly, look for the appropriate &lt;a href="https://docs.kianda.com/platform/connectors/#predefined-data-connectors">data connector&lt;/a>.&lt;/li>
+&lt;/ul>
+&lt;p>Ask the provider for both addresses for the same environment, the authentication method and one safe test input with a known result. Prefer a read-only operation for the first check.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>
-&lt;p>A SOAP Service data connector can be configured by users with the role &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong>. These users can access the datasource management function, found under &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
 &lt;ol>
-&lt;li>
-&lt;p>From the Kianda home page, click on &lt;strong>Administration&lt;/strong> &amp;gt; &lt;strong>Data sources&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/open-data-sources.jpg" alt="Opening data sources from Administration">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>In the main view you will see any existing data sources that have been created. From this view, you can click on the &lt;strong>name&lt;/strong> of a data source to see details or &lt;strong>delete&lt;/strong> a data source by clicking on the &lt;strong>Bin/Trash&lt;/strong> button &lt;img src="https://docs.kianda.com/images/binicon.png" alt="Bin/trash button">.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>+ Add new&lt;/strong> button &lt;img src="https://docs.kianda.com/images/addnew.png" alt="Add new data connector button"> and a range of data source connectors will appear.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/datasource-range.jpg" alt="Data source list">&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>SOAP Service&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Fill out the details in the &lt;strong>SOAP Service details&lt;/strong> page:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/soap-detail.jpg" alt="SOAP service detais">&lt;/p>
-&lt;p>Note: The &lt;strong>status&lt;/strong> of the datasource will be &lt;strong>incomplete&lt;/strong> until it has been fully configured. When set up it will be &lt;strong>ready&lt;/strong>.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Display name&lt;/strong> - this is the name of the data source. Use an appropriate name, as this will be used within your process(es).&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Service URL&lt;/strong> - this will be the URL of the service.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Service WSDL URL&lt;/strong> - this will be the URL of the service including the Web Services Description Language (WSDL). WSDL describes the structure, contents and limitations of the elements of XML passed between the web service and client.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Authentication Mode&lt;/strong> - there are three options available:&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>&lt;strong>Anonymous&lt;/strong> - the message initiator is anonymous and the responder is authenticated, no credentials needed.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Basic&lt;/strong> - provides basic authentication and requires credentials to be entered.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>&lt;strong>Windows&lt;/strong> - provides authentication using Windows login and requires credentials to be entered.&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/windows-authentication.jpg" alt="Windows authentication">&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>When you have added SOAP service details, you are ready to test your connection and add security. At the bottom of the &lt;strong>SOAP service details&lt;/strong> page, click on &lt;strong>Test connection&lt;/strong> button &lt;img src="https://docs.kianda.com/images/test-connection.jpg" alt="Test connection for REST Service"> and if the service has been correctly configured, then you should receive a notification saying &lt;strong>Connection test succeeded&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Save&lt;/strong> &lt;img src="https://docs.kianda.com/images/save-connection.jpg" alt="Save connection button">to save the connection and you will receive a notification saying &lt;strong>Details saved successfully&lt;/strong>.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Add Security settings by clicking on the &lt;strong>Security&lt;/strong> button, go to &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Setting security for data sources&lt;/a> for more details.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Click on &lt;strong>Close&lt;/strong> to close the details page and return to the datasource management main view.&lt;/p>
-&lt;/li>
+&lt;li>Open &lt;strong>Administration &amp;gt; Data sources&lt;/strong>. You need &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong> access to configure a source. &lt;a href="https://docs.kianda.com/platform/connectors/#viewing-existing-data-sources">Search for an existing connection&lt;/a> and open its name to check the details. Before editing a shared source or using its bin icon to delete it, check which processes depend on it.&lt;/li>
+&lt;li>To register a connection, choose &lt;strong>Add new &amp;gt; SOAP Service&lt;/strong>. On &lt;strong>SOAP service details&lt;/strong>, enter a &lt;strong>Display name&lt;/strong> that designers can recognise. Include the environment if you have several connections to the same system.&lt;/li>
+&lt;li>Enter both URLs from the provider or use the &lt;a href="#example-connection">example connection&lt;/a>. The &lt;strong>Service Url&lt;/strong> receives the operation request. &lt;strong>Service WSDL Url&lt;/strong> points to the description used to discover operations. Use the addresses supplied by the provider. Only add &lt;code>?wsdl&lt;/code> when the provider specifies it.&lt;/li>
+&lt;li>Choose &lt;strong>Authentication mode&lt;/strong>. For a service on a private network, check whether you need &lt;strong>Use Kianda Cloud Connect?&lt;/strong> and which &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">Cloud Connect machine&lt;/a> can reach the service and its WSDL.&lt;/li>
+&lt;li>The initial status is &lt;strong>incomplete&lt;/strong>. Select &lt;strong>Test connection&lt;/strong>. Look for &lt;strong>Connection test succeeded&lt;/strong> and &lt;strong>Status ready&lt;/strong>. Select &lt;strong>Save&lt;/strong> and check for &lt;strong>Details saved successfully&lt;/strong>.&lt;/li>
+&lt;li>Open &lt;strong>Security&lt;/strong>. Review who can edit the source under &lt;strong>Connection administrators&lt;/strong> and who can query it under &lt;strong>Connection users&lt;/strong>. Follow &lt;a href="https://docs.kianda.com/platform/connectors/#setting-security-for-data-sources">Setting security for data sources&lt;/a> and &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">check access&lt;/a> with the intended user role. Select &lt;strong>Close&lt;/strong> to return to the list.&lt;/li>
 &lt;/ol>
+&lt;h3 id="example-connection">Example connection&lt;/h3>
+&lt;p>To follow the &lt;a href="https://docs.kianda.com/platform/connectors/soap/country-lookup/#build-the-form">country lookup exercise&lt;/a>, use the public &lt;a href="https://testingapis.com/docs/soap/countries-service/">Testing APIs countries service&lt;/a>. Follow the &lt;a href="#how-to-get-started">registration steps&lt;/a> with these settings. Use only the example codes. Keep internal data and credentials out of public test services.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Practice value&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Display name&lt;/td>
+&lt;td>&lt;code>PLM Country Lookup&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Service Url&lt;/td>
+&lt;td>&lt;code>https://api.testingapis.com/api/soap/countries&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Service WSDL Url&lt;/td>
+&lt;td>&lt;code>https://api.testingapis.com/api/soap/countries?wsdl&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Authentication mode&lt;/td>
+&lt;td>&lt;strong>Anonymous&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Use Kianda Cloud Connect?&lt;/td>
+&lt;td>Leave unchecked&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/soap-ready.jpg">&lt;img src="https://docs.kianda.com/images/soap-ready.jpg" alt="SOAP service details with two different addresses, Anonymous selected, Cloud Connect off and Status ready.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Select the screenshot to enlarge it. Only the WSDL address in this example ends in &lt;code>?wsdl&lt;/code>.&lt;/em>&lt;/p>
+&lt;h3 id="authentication-mode">Authentication mode&lt;/h3>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Option&lt;/th>
+&lt;th>When to select it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Anonymous&lt;/strong>&lt;/td>
+&lt;td>The service accepts a request without a user name or password. This is the initial selection on a new connection.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Basic authentication&lt;/strong>&lt;/td>
+&lt;td>The provider requires HTTP Basic authentication. Enter the approved &lt;strong>User&lt;/strong> and &lt;strong>Password&lt;/strong> and use HTTPS.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Windows authentication&lt;/strong>&lt;/td>
+&lt;td>The provider uses Windows authentication. Enter &lt;strong>User&lt;/strong> in the format the provider requires and the corresponding &lt;strong>Password&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;img src="https://docs.kianda.com/images/windows-authentication.jpg" alt="Windows authentication selected with the User and Password fields empty.">&lt;/p>
+&lt;p>For an authenticated connection, the service account determines what the remote service permits. Kianda connection security determines who can use that connection. Review both before letting others run the process.&lt;/p>
+&lt;h2 id="call-an-operation-from-a-form">Call an operation from a form&lt;/h2>
+&lt;p>A ready connection is the first check. The next check is whether the rule can call the intended operation and put its answer in the right field.&lt;/p>
+&lt;ol>
+&lt;li>In &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, open a test process. For a read-only lookup, select a separate button and choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>.&lt;/li>
+&lt;li>Choose &lt;strong>Select data source&lt;/strong>, select the connection, expand &lt;strong>Operations&lt;/strong> and select the operation. Check &lt;strong>selected item&lt;/strong> and confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>For a single result, leave &lt;strong>Map results to table&lt;/strong> at &lt;strong>No&lt;/strong>. In &lt;strong>Input mapping&lt;/strong>, pair the form value on the left with the request parameter on the right. In &lt;strong>Results mapping&lt;/strong>, pick the destination on the left and the returned value on the right. Expand any parent object to reach the individual value.&lt;/li>
+&lt;li>Under &lt;strong>On error mapping&lt;/strong>, add a row for a separate message field. Clear the previous result and message before each request. &lt;a href="https://docs.kianda.com/platform/connectors/soap/country-lookup/#map-the-request-and-response">See the three mappings together&lt;/a>.&lt;/li>
+&lt;li>Save the design and select &lt;strong>Run&lt;/strong>. Check a known input, an unsuccessful lookup and a corrected input in the same form. Check which values remain after each call.&lt;/li>
+&lt;/ol>
+&lt;h2 id="troubleshooting">Troubleshooting&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>What you see&lt;/th>
+&lt;th>What to check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>The connection test fails&lt;/td>
+&lt;td>Check both addresses, authentication and the network route. Verify that the WSDL address returns the service description. A sign-in page at that address can prevent discovery.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>The expected operation is missing&lt;/td>
+&lt;td>Check the selected connection and expand &lt;strong>Operations&lt;/strong>. Compare the names with the provider’s WSDL for this environment.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A request runs but the result is blank&lt;/td>
+&lt;td>Check the input against a known example. Expand the response object and select the field that contains the value. Check the error field separately.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An error appears&lt;/td>
+&lt;td>A SOAP &lt;strong>Fault&lt;/strong> is an error reply from the service. Network and authentication failures can also prevent a result. A generic message alone does not establish the cause. Check the provider’s diagnostics before retrying an operation that might change data.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A previous answer remains visible&lt;/td>
+&lt;td>Clear both outputs on input change and before the call. Check the &lt;a href="https://docs.kianda.com/platform/connectors/soap/country-lookup/#clear-the-old-answer">order of the button rules&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h3 id="whats-next--idea-iconimages18png">What&amp;rsquo;s next &lt;img src="https://docs.kianda.com/images/18.png" alt="Idea icon">&lt;/h3>
-&lt;p>Your &lt;strong>SOAP Service&lt;/strong> is now set up and ready to be used in your &lt;strong>processes&lt;/strong>. To find out more about how to design processes go to &lt;a href="https://docs.kianda.com/platform/application-designer/designer/">Designer&lt;/a>.&lt;/p></description></item><item><title>Platform: Kianda Cloud Connect</title><link>https://docs.kianda.com/platform/connectors/kianda-cloud-connect/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/kianda-cloud-connect/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/soap/country-lookup/">Build and test the country lookup&lt;/a> or &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">use Find items with a list&lt;/a> to compare an operation parameter with a list filter.&lt;/p></description></item><item><title>Platform: Kianda Cloud Connect</title><link>https://docs.kianda.com/platform/connectors/kianda-cloud-connect/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/kianda-cloud-connect/</guid><description>
 &lt;p>&lt;strong>Kianda Cloud Connect&lt;/strong> links a Windows machine to your workspace so supported connectors can use resources on a private network. A workspace can have several connected machines. Each data source needs a route to the system it uses.&lt;/p>
 &lt;p>This guide is for the person responsible for the Windows host and workspace connection. If another administrator has already installed Cloud Connect, start with &lt;a href="https://docs.kianda.com/platform/connectors/data-gateway/#connecting-your-pc-to-kianda-cloud-connect">selecting the right machine&lt;/a>.&lt;/p>
 &lt;h2 id="before-installation">Before installation&lt;/h2>

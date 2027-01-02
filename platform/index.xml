@@ -404,7 +404,263 @@ pick('[data-do="reset"]').hidden=false
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-json" data-lang="json">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">{&lt;/span> &lt;span style="color:#204a87;font-weight:bold">&amp;#34;message&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span> &lt;span style="color:#4e9a06">&amp;#34;Example deletion acknowledgement&amp;#34;&lt;/span> &lt;span style="color:#000;font-weight:bold">}&lt;/span>
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="check-the-connection-before-you-write">Check the connection before you write&lt;/h2>
 &lt;p>Reopen the saved connection. Compare all four verbs, names and paths to the table. On a test button in Designer, check that selecting &lt;strong>Request test&lt;/strong> exposes &lt;strong>requestBody &amp;gt; data &amp;gt; priority&lt;/strong> and &lt;strong>responseBody &amp;gt; id&lt;/strong> in the appropriate mapping panels. If a property is missing, check the JSON and the selected method. Save the connection and reopen the rule before trying to call it.&lt;/p>
-&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/">Next, create a request and prove which values the lab stored&lt;/a>.&lt;/p></description></item><item><title>Platform: Create a portal</title><link>https://docs.kianda.com/platform/portals/b2b-portals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/b2b-portals/</guid><description>
+&lt;p>&lt;a href="https://docs.kianda.com/platform/connectors/rest/laboratory-request/">Next, create a request and prove which values the lab stored&lt;/a>.&lt;/p></description></item><item><title>Platform: Check a supplier’s country with SOAP</title><link>https://docs.kianda.com/platform/connectors/soap/country-lookup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/soap/country-lookup/</guid><description>
+&lt;p>A supplier sheet for a new packaging film lists &lt;code>JP&lt;/code> as the country code. A buyer reviewing the film wants to see the country name on the form. If the buyer changes the code and the lookup fails, the previous country must disappear.&lt;/p>
+&lt;p>You’ll build a &lt;strong>Check country&lt;/strong> button that sends just the two-letter code to a SOAP operation. The service returns several details. You need only &lt;strong>Name&lt;/strong>. This exercise runs independently of the &lt;a href="https://docs.kianda.com/build-with-sql/">materials app&lt;/a> and leaves the supplier record unchanged.&lt;/p>
+&lt;h2 id="try-it-here">Try it here&lt;/h2>
+&lt;p>Check &lt;code>JP&lt;/code>, then &lt;code>ZZ&lt;/code>, then &lt;code>US&lt;/code>. Switch off &lt;strong>Clear old results&lt;/strong> and repeat the sequence. Watch what happens to the name after the failed request and to the error after the successful one.&lt;/p>
+&lt;style>
+.k-soap{--ks-ink:#13304e;--ks-blue:#145291;--ks-border:#d0dfed;color:var(--ks-ink);background:#fff;font:normal 1rem/1.48 system-ui,sans-serif;max-width:45rem;margin:1.2rem auto 1.65rem;overflow-wrap:anywhere;border:1px solid var(--ks-border);border-radius:14px}
+.k-soap *{box-sizing:border-box}
+.k-soap [hidden]{display:none!important}
+.k-soap .ks-head,.k-soap .ks-actions,.k-soap .ks-options,.k-soap .ks-toggle{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.k-soap .ks-head{padding:.75rem 1rem;background:#13304e;color:white;justify-content:space-between;border-radius:13px 13px 0 0}
+.k-soap .ks-head span{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.k-soap .ks-app,.k-soap .ks-static{padding:1rem}
+.k-soap label,.k-soap button,.k-soap select{margin:0;font:inherit;color:inherit}
+.k-soap label,.k-soap button{font-weight:650}
+.k-soap .ks-code{display:grid;gap:.32rem;min-width:6.7rem;flex:1}
+.k-soap .ks-actions{align-items:flex-end}
+.k-soap button,.k-soap select{border-radius:7px;padding:.56rem .8rem;min-height:44px;background:white;border:1px solid #7996b1;cursor:pointer}
+.k-soap button{color:var(--ks-blue)}
+.k-soap .ks-call{background:var(--ks-blue);border-color:var(--ks-blue);color:white;flex:2}
+.k-soap .ks-call:hover{background:#0e3764}
+.k-soap :focus-visible{outline:3px solid #914600;outline-offset:3px}
+.k-soap .ks-options{justify-content:space-between;margin-top:.7rem;font-size:.92rem}
+.k-soap .ks-toggle{cursor:pointer;min-height:40px}
+.k-soap .ks-toggle input{width:1.2rem;height:1.2rem;accent-color:var(--ks-blue);margin:0}
+.k-soap .ks-results{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));margin:.85rem 0}
+.k-soap .ks-box{background:#f1f6fc;border:1px solid var(--ks-border);border-radius:9px;padding:.8rem}
+.k-soap .ks-box small,.k-soap .ks-box b,.k-soap .ks-status strong{display:block}
+.k-soap .ks-box small{font-size:.86rem;color:#355577}
+.k-soap .ks-box b{font-size:1.12rem;margin:.28rem 0}
+.k-soap .ks-status{line-height:1.55;border-left:4px solid #196a61;padding:.55rem .85rem;background:#edf8f4;font-size:.94rem}
+.k-soap .ks-box.ks-stale,.k-soap .ks-status.ks-warning{background:#fff4e5;border-color:#aa530e;color:#763604}
+.k-soap .ks-stale small{color:inherit}
+@media(max-width:450px){.k-soap .ks-call{flex:1 1 100%}.k-soap .ks-app{padding:.75rem}.k-soap .ks-head{gap:.15rem}}
+&lt;/style>
+&lt;section class="k-soap" aria-label="Practise a SOAP lookup">
+&lt;div class="ks-head">&lt;b>Supplier country&lt;/b>&lt;span>Local simulation&lt;/span>&lt;/div>
+&lt;div class="ks-static">With the two reset rules, JP returns Japan. ZZ leaves Country name empty and shows an error. US returns United States with no error. Without resets the old name or error can remain.&lt;/div>
+&lt;div class="ks-app" hidden>
+&lt;div class="ks-actions">
+&lt;label class="ks-code">Country code
+&lt;select>&lt;option>JP&lt;/option>&lt;option>ZZ&lt;/option>&lt;option>US&lt;/option>&lt;/select>
+&lt;/label>
+&lt;button type="button" class="ks-call">Check country&lt;/button>
+&lt;/div>
+&lt;div class="ks-options">
+&lt;label class="ks-toggle">&lt;input type="checkbox" checked>Clear old results&lt;/label>
+&lt;button type="button" class="ks-reset">Start over&lt;/button>
+&lt;/div>
+&lt;div aria-live="polite" aria-atomic="true">
+&lt;div class="ks-results">
+&lt;div class="ks-box">&lt;span>Country name&lt;/span>&lt;b>Empty&lt;/b>&lt;small>From Name&lt;/small>&lt;/div>
+&lt;div class="ks-box">&lt;span>Lookup message&lt;/span>&lt;b>Empty&lt;/b>&lt;small>From Error message&lt;/small>&lt;/div>
+&lt;/div>
+&lt;div class="ks-status">&lt;strong>Try JP first&lt;/strong>&lt;span>Check the country, then change the code to ZZ.&lt;/span>&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;script>
+(function (root) {
+const get = selector => root.querySelector(selector);
+const code = get('select'), clear = get('input');
+const boxes = root.querySelectorAll('.ks-box');
+const names = { JP: 'Japan', US: 'United States' };
+let answer, failure;
+function empty() { answer = failure = null; }
+function render(title, tip) {
+let stale = false;
+[answer, failure].forEach((value, i) => {
+const old = Boolean(value &amp;&amp; value.old);
+const box = boxes[i];
+stale = stale || old;
+box.classList.toggle('ks-stale', old);
+box.querySelector('b').textContent = value ? value.text : 'Empty';
+box.querySelector('small').textContent = value ?
+(old ? 'Previous lookup · ' : 'This lookup · ') + value.code :
+(i ? 'From Error message' : 'From Name');
+});
+const status = get('.ks-status');
+status.classList.toggle('ks-warning', stale || Boolean(failure));
+status.querySelector('strong').textContent = title;
+status.querySelector('span').textContent = stale ?
+'An earlier value is still visible. Turn on Clear old results and check again.' : tip;
+}
+function prepare() {
+if (clear.checked) empty();
+else [answer, failure].forEach(v => { if (v) v.old = true; });
+}
+code.addEventListener('change', () => {
+prepare();
+render('Code changed to ' + code.value, 'No call yet. Select Check country to send this code.');
+});
+clear.addEventListener('change', () => {
+if (clear.checked) empty();
+render(clear.checked ? 'Both resets are on' : 'Both resets are off',
+clear.checked ? 'Check the country to get a fresh result.' : 'Try JP, then ZZ, then US. Look for an earlier name or message.');
+});
+get('.ks-call').addEventListener('click', () => {
+prepare();
+const key = code.value;
+if (key === 'ZZ') {
+failure = { code: key, text: 'Lookup failed' };
+render('GetCountryInfo did not return a name', 'The error mapping ran. Change the code to US and try again.');
+} else {
+answer = { code: key, text: names[key] };
+render('GetCountryInfo returned ' + names[key], key === 'JP' ?
+'The rule read Name from GetCountryInfoResult. Now try ZZ.' :
+'The new answer is ready. Switch off the resets to compare the same sequence.');
+}
+});
+get('.ks-reset').addEventListener('click', () => {
+empty();
+code.value = 'JP';
+clear.checked = true;
+render('Try JP first', 'Check the country, then change the code to ZZ.');
+});
+get('.ks-static').hidden = true;
+get('.ks-app').hidden = false;
+})(document.currentScript.parentElement);
+&lt;/script>
+&lt;/section>
+&lt;p>The simulation uses three local examples and sends nothing. The steps below make real requests from Kianda to a public sample service. That service covers a limited set of countries. A failed lookup cannot establish that a supplier’s code is invalid.&lt;/p>
+&lt;h2 id="build-the-form">Build the form&lt;/h2>
+&lt;p>You need a practice workspace, permission to edit a process and access to the &lt;a href="https://docs.kianda.com/platform/connectors/soap/#example-connection">PLM Country Lookup example connection&lt;/a>. If someone else registered it, check the connection name and service with them. Use only example codes. You can practise without a SQL database or an account with the SOAP provider.&lt;/p>
+&lt;ol>
+&lt;li>In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, select &lt;strong>Add new process&lt;/strong>, enter &lt;code>PLM Country Check&lt;/code> and save it. Use the first form.&lt;/li>
+&lt;li>Select &lt;strong>Controls &amp;gt; Input &amp;gt; Text box&lt;/strong> three times. Edit each &lt;a href="https://docs.kianda.com/platform/controls/input/textbox/">Text box&lt;/a> using the settings below. Keep all three visible. For the two outputs, clear &lt;strong>Enabled&lt;/strong> in &lt;strong>Field properties&lt;/strong> so that only the rules supply the values.&lt;/li>
+&lt;li>Choose &lt;strong>Controls &amp;gt; Actions &amp;gt; Button&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;code>Check country&lt;/code> and &lt;strong>Name&lt;/strong> to &lt;code>checkCountry&lt;/code>. Leave &lt;strong>Show in form body&lt;/strong> at &lt;strong>No&lt;/strong> to place the &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">button&lt;/a> beside the other actions.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Title&lt;/th>
+&lt;th>Name&lt;/th>
+&lt;th>Further settings&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Country code&lt;/td>
+&lt;td>&lt;code>countryCode&lt;/code>&lt;/td>
+&lt;td>Keep &lt;strong>Enabled&lt;/strong> selected. Set &lt;strong>Max length&lt;/strong> to &lt;code>2&lt;/code> and &lt;strong>Placeholder&lt;/strong> to &lt;code>Try JP&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Country name&lt;/td>
+&lt;td>&lt;code>countryName&lt;/code>&lt;/td>
+&lt;td>Clear &lt;strong>Enabled&lt;/strong>. This field holds the latest successful answer.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Lookup message&lt;/td>
+&lt;td>&lt;code>lookupMessage&lt;/code>&lt;/td>
+&lt;td>Clear &lt;strong>Enabled&lt;/strong>. Use this field for a failed request.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="clear-the-old-answer">Clear the old answer&lt;/h2>
+&lt;p>There are two ways an old answer can mislead the buyer. Editing the code makes the previous answer out of date. Retrying the same code can also fail, even though no field has changed. Use the same two blank assignments in both places.&lt;/p>
+&lt;ol>
+&lt;li>Select &lt;strong>Country code&lt;/strong> and choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Set form field&lt;/strong>. Name it &lt;code>Clear the previous lookup&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>Field value mapping&lt;/strong>, select &lt;strong>Add mapping&lt;/strong> so you have two rows. On the left select &lt;strong>Country name&lt;/strong> and &lt;strong>Lookup message&lt;/strong>, one per row. Leave both &lt;strong>Value or expression&lt;/strong> cells empty. Keep the rule unconditional and select &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/soap-reset.jpg">&lt;img src="https://docs.kianda.com/images/soap-reset.jpg" alt="Set form field on Country code with Country name and Lookup message on the left and empty values on the right.">&lt;/a>&lt;/p>
+&lt;ol start="3">
+&lt;li>Select &lt;strong>Check country&lt;/strong>. Add another &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field&lt;/a> rule with those same two rows. Name it &lt;code>Clear old results&lt;/code>. This will be the first button rule.&lt;/li>
+&lt;/ol>
+&lt;p>Keep &lt;strong>Country code&lt;/strong> out of the list of fields to clear. The next rule needs it as input. If Kianda reports an incomplete mapping, check for extra rows. Select each destination from the field tree and let the picker close before moving to the next row.&lt;/p>
+&lt;h2 id="choose-the-operation">Choose the operation&lt;/h2>
+&lt;ol>
+&lt;li>With &lt;strong>Check country&lt;/strong> selected, choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>. Name the rule &lt;code>Look up the country&lt;/code>.&lt;/li>
+&lt;li>Choose &lt;strong>Select data source &amp;gt; PLM Country Lookup&lt;/strong>. Expand &lt;strong>Operations&lt;/strong> in the data source tree. Select &lt;strong>GetCountryInfo&lt;/strong>, check the selected item and choose &lt;strong>OK&lt;/strong>. &lt;strong>ListCountries&lt;/strong> returns the sample list and takes no country code.&lt;/li>
+&lt;li>Leave &lt;strong>Map results to table&lt;/strong> at &lt;strong>No&lt;/strong>. You want one country name in one field.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;img src="https://docs.kianda.com/images/soap-choose.jpg" alt="PLM Country Lookup with Operations expanded and GetCountryInfo selected above ListCountries.">&lt;/p>
+&lt;h2 id="map-the-request-and-response">Map the request and response&lt;/h2>
+&lt;p>The form field is always on the left. The arrow shows which way the value moves. Under &lt;strong>Input mapping&lt;/strong>, select the actual &lt;strong>Country code&lt;/strong> field so the buyer can change it. Typing &lt;code>JP&lt;/code> as fixed text would send the same code every time.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Panel&lt;/th>
+&lt;th>Left side in Kianda&lt;/th>
+&lt;th>Right side in Kianda&lt;/th>
+&lt;th>What moves&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Input mapping&lt;/strong>&lt;/td>
+&lt;td>Country code&lt;/td>
+&lt;td>&lt;code>countryCode&lt;/code>&lt;/td>
+&lt;td>The code goes to the service.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Results mapping&lt;/strong>&lt;/td>
+&lt;td>Country name&lt;/td>
+&lt;td>&lt;code>GetCountryInfoResult&lt;/code> &amp;gt; &lt;code>Name&lt;/code>&lt;/td>
+&lt;td>The name comes back to the form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>On error mapping&lt;/strong>&lt;/td>
+&lt;td>Lookup message&lt;/td>
+&lt;td>&lt;strong>Error message&lt;/strong>&lt;/td>
+&lt;td>A reported failure goes to its own field.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>For the result, expand &lt;strong>GetCountryInfoResult&lt;/strong> with the &lt;strong>+&lt;/strong> and select &lt;strong>Name&lt;/strong>. The parent contains several fields. &lt;strong>Code&lt;/strong> would give the buyer the two letters they already entered.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/soap-name.jpg" alt="Expanded GetCountryInfoResult with Name selected below Code. The request parameter countryCode sits above the response.">&lt;/p>
+&lt;p>Expand &lt;strong>On error mapping&lt;/strong> and select &lt;strong>Add mapping&lt;/strong> to create its first row. Use &lt;strong>Error message&lt;/strong> here to diagnose the practice call. For a buyer-facing form, map short text such as &lt;code>Country unavailable. Check the code or try again later.&lt;/code> Keep technical details for support.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/soap-mappings.jpg">&lt;img src="https://docs.kianda.com/images/soap-mappings.jpg" alt="Completed input, result and error rows. Country code supplies countryCode, Name fills Country name and Error message fills Lookup message.">&lt;/a>&lt;/p>
+&lt;p>Select &lt;strong>OK&lt;/strong>. With &lt;strong>Check country&lt;/strong> selected, open &lt;strong>Rules&lt;/strong> on the right. If needed, drag &lt;strong>Clear old results&lt;/strong> above &lt;strong>Look up the country&lt;/strong>. Reversing the order can erase a successful answer.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/soap-order.jpg" alt="The button runs Clear old results first and Look up the country second. Both rules are enabled.">&lt;/p>
+&lt;h2 id="test-without-submitting">Test without submitting&lt;/h2>
+&lt;p>Save the design and select &lt;strong>Run&lt;/strong>. Use &lt;strong>Check country&lt;/strong> for each request. Keep the same preview open so that you can spot a value left behind by a previous call. Leave the input after editing it and let the field rules finish.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>Country name&lt;/th>
+&lt;th>Lookup message&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Enter &lt;code>JP&lt;/code> and check it&lt;/td>
+&lt;td>Japan&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Check &lt;code>JP&lt;/code> again without editing&lt;/td>
+&lt;td>Clears during the request, then shows Japan again&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change &lt;code>JP&lt;/code> to &lt;code>ZZ&lt;/code> and leave the field&lt;/td>
+&lt;td>Empty before the next request&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Check &lt;code>ZZ&lt;/code>&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>The sample service produced an error in this test. The wording can vary.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the code to &lt;code>US&lt;/code> and leave the field&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>The previous error clears.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Check &lt;code>US&lt;/code>&lt;/td>
+&lt;td>United States&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/soap-us.jpg">&lt;img src="https://docs.kianda.com/images/soap-us.jpg" alt="The same preview after recovery. Country code is US, Country name is United States and Lookup message is empty.">&lt;/a>&lt;/p>
+&lt;p>If &lt;strong>Japan&lt;/strong> stays visible for &lt;code>ZZ&lt;/code>, check the two reset rules. If the code changes but the service always returns Japan, inspect &lt;strong>Input mapping&lt;/strong> for fixed text. If both outputs stay blank, check the &lt;a href="https://docs.kianda.com/platform/connectors/soap/#troubleshooting">connection and operation&lt;/a> and the response field. Pause the review until the buyer has confirmed the country.&lt;/p>
+&lt;h2 id="apply-it-to-a-supplier-review">Apply it to a supplier review&lt;/h2>
+&lt;p>Keep the supplier ID as the key for &lt;a href="https://docs.kianda.com/build-with-sql/revisions/">supplier records&lt;/a>. If a supplier system provides a country code, copy it into the input and repeat the lookup when the supplier changes. The example uses its own text box so you can try it without changing the pilot database. Country names are for display. Several suppliers can share one country.&lt;/p></description></item><item><title>Platform: Create a portal</title><link>https://docs.kianda.com/platform/portals/b2b-portals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/portals/b2b-portals/</guid><description>
 &lt;p>Use &lt;strong>Portals&lt;/strong> to create and manage a separate place for a partner organisation to work with your Kianda application. A new portal has a title and an address. Its management screen brings together the people, pages, processes and properties for that organisation.&lt;/p>
 &lt;p>The current entry is &lt;strong>Administration &amp;gt; Portals&lt;/strong>. If an older procedure starts at &lt;strong>Invite partners&lt;/strong>, use the portal list below for the current setup.&lt;/p>
 &lt;h2 id="how-to-get-started">How to get started&lt;/h2>

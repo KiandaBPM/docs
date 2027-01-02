@@ -16,15 +16,15 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>SOAP | Kianda low-code platform for business process automation</title><meta name=description content="One of the datasources available in Kianda is a connector to Simple Object Access Protocol (SOAP) messaging services. Kianda has the ability to …">
+<title>SOAP | Kianda low-code platform for business process automation</title><meta name=description content="Connect a Kianda form to a SOAP service, choose a WSDL operation and check its input, result and error mappings.">
 <meta property="og:title" content="SOAP">
-<meta property="og:description" content>
+<meta property="og:description" content="Connect a Kianda form to a SOAP service, choose a WSDL operation and check its input, result and error mappings.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.kianda.com/platform/connectors/soap/">
 <meta itemprop=name content="SOAP">
-<meta itemprop=description content><meta name=twitter:card content="summary">
+<meta itemprop=description content="Connect a Kianda form to a SOAP service, choose a WSDL operation and check its input, result and error mappings."><meta name=twitter:card content="summary">
 <meta name=twitter:title content="SOAP">
-<meta name=twitter:description content>
+<meta name=twitter:description content="Connect a Kianda form to a SOAP service, choose a WSDL operation and check its input, result and error mappings.">
 <link rel=preload href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css as=style>
 <link href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css rel=stylesheet integrity>
 <script src=https://code.jquery.com/jquery-3.5.1.min.js integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
@@ -43,14 +43,14 @@
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8d7fc72964dbed83c82c4bf7864842db.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8dedf915fc215702b8aeb496e78910a7.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8d7fc72964dbed83c82c4bf7864842db.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.8dedf915fc215702b8aeb496e78910a7.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -532,10 +532,14 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorsactive-directoryupdate-user-li>
 <input type=checkbox id=m-platformconnectorsactive-directoryupdate-user-check>
 <label for=m-platformconnectorsactive-directoryupdate-user-check><a href=/platform/connectors/active-directory/update-user/ title="Update a user in Active Directory" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorsactive-directoryupdate-user><span>4. Update a user</span></a></label>
-</li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id=m-platformconnectorssoap-li>
+</li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id=m-platformconnectorssoap-li>
 <input type=checkbox id=m-platformconnectorssoap-check checked>
 <label for=m-platformconnectorssoap-check><a href=/platform/connectors/soap/ class="align-left pl-0 active td-sidebar-link td-sidebar-link__section" id=m-platformconnectorssoap><span class=td-sidebar-nav-active-item>SOAP</span></a></label>
-</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorskianda-cloud-connect-li>
+<ul class="ul-4 foldable">
+<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorssoapcountry-lookup-li>
+<input type=checkbox id=m-platformconnectorssoapcountry-lookup-check>
+<label for=m-platformconnectorssoapcountry-lookup-check><a href=/platform/connectors/soap/country-lookup/ title="Check a supplier’s country with SOAP" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-platformconnectorssoapcountry-lookup><span>Check a country code</span></a></label>
+</li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformconnectorskianda-cloud-connect-li>
 <input type=checkbox id=m-platformconnectorskianda-cloud-connect-check>
 <label for=m-platformconnectorskianda-cloud-connect-check><a href=/platform/connectors/kianda-cloud-connect/ title="Kianda Cloud Connect" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformconnectorskianda-cloud-connect><span>Install Kianda Cloud Connect</span></a></label>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-platformconnectorsrest-li>
@@ -795,6 +799,8 @@
 <ul>
 <li><a href=#when-to-use>When to use</a></li><li><a href=#how-to-get-started>How to get started</a>
 <ul>
+<li><a href=#example-connection>Example connection</a></li><li><a href=#authentication-mode>Authentication mode</a></li></ul></li><li><a href=#call-an-operation-from-a-form>Call an operation from a form</a></li><li><a href=#troubleshooting>Troubleshooting</a>
+<ul>
 <li><a href=#whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></a></li></ul></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 pl-md-5" role=main>
 <nav aria-label=breadcrumb class=td-breadcrumbs>
 <ol class=breadcrumb>
@@ -805,28 +811,41 @@
 </li><li class="breadcrumb-item active" aria-current=page>
 <a href=https://docs.kianda.com/platform/connectors/soap/>SOAP</a>
 </li></ol></nav><div class=td-content>
-<h1>SOAP</h1><header class=article-meta>
-</header><p>One of the datasources available in Kianda is a connector to Simple Object Access Protocol (SOAP) messaging services. Kianda has the ability to execute a command within the service whatever the function may be.</p><h2 id=when-to-use>When to use</h2><p>You will want to create a SOAP Service datasource when you want Kianda to have access to your SOAP Service operations and execute them.</p><h2 id=how-to-get-started>How to get started</h2><p>A SOAP Service data connector can be configured by users with the role <strong>Administrator</strong> or <strong>Manage datasources</strong>. These users can access the datasource management function, found under <strong>Administration</strong> > <strong>Data sources</strong>.</p><ol>
-<li>
-<p>From the Kianda home page, click on <strong>Administration</strong> > <strong>Data sources</strong>.</p><p><img src=/images/open-data-sources.jpg alt="Opening data sources from Administration"></p></li><li>
-<p>In the main view you will see any existing data sources that have been created. From this view, you can click on the <strong>name</strong> of a data source to see details or <strong>delete</strong> a data source by clicking on the <strong>Bin/Trash</strong> button <img src=/images/binicon.png alt="Bin/trash button">.</p></li><li>
-<p>Click on <strong>+ Add new</strong> button <img src=/images/addnew.png alt="Add new data connector button"> and a range of data source connectors will appear.</p><p><img src=/images/datasource-range.jpg alt="Data source list"></p></li><li>
-<p>Click on <strong>SOAP Service</strong>.</p></li><li>
-<p>Fill out the details in the <strong>SOAP Service details</strong> page:</p><p><img src=/images/soap-detail.jpg alt="SOAP service detais"></p><p>Note: The <strong>status</strong> of the datasource will be <strong>incomplete</strong> until it has been fully configured. When set up it will be <strong>ready</strong>.</p><ul>
-<li>
-<p><strong>Display name</strong> - this is the name of the data source. Use an appropriate name, as this will be used within your process(es).</p></li><li>
-<p><strong>Service URL</strong> - this will be the URL of the service.</p></li><li>
-<p><strong>Service WSDL URL</strong> - this will be the URL of the service including the Web Services Description Language (WSDL). WSDL describes the structure, contents and limitations of the elements of XML passed between the web service and client.</p></li><li>
-<p><strong>Authentication Mode</strong> - there are three options available:</p><ul>
-<li>
-<p><strong>Anonymous</strong> - the message initiator is anonymous and the responder is authenticated, no credentials needed.</p></li><li>
-<p><strong>Basic</strong> - provides basic authentication and requires credentials to be entered.</p></li><li>
-<p><strong>Windows</strong> - provides authentication using Windows login and requires credentials to be entered.</p><p><img src=/images/windows-authentication.jpg alt="Windows authentication"></p></li></ul></li></ul></li><li>
-<p>When you have added SOAP service details, you are ready to test your connection and add security. At the bottom of the <strong>SOAP service details</strong> page, click on <strong>Test connection</strong> button <img src=/images/test-connection.jpg alt="Test connection for REST Service"> and if the service has been correctly configured, then you should receive a notification saying <strong>Connection test succeeded</strong>.</p></li><li>
-<p>Click on <strong>Save</strong> <img src=/images/save-connection.jpg alt="Save connection button">to save the connection and you will receive a notification saying <strong>Details saved successfully</strong>.</p></li><li>
-<p>Add Security settings by clicking on the <strong>Security</strong> button, go to <a href=/platform/connectors/#setting-security-for-data-sources>Setting security for data sources</a> for more details.</p></li><li>
-<p>Click on <strong>Close</strong> to close the details page and return to the datasource management main view.</p></li></ol><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p>Your <strong>SOAP Service</strong> is now set up and ready to be used in your <strong>processes</strong>. To find out more about how to design processes go to <a href=/platform/application-designer/designer/>Designer</a>.</p><div class=section-index>
-</div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
+<h1>SOAP</h1><div class=lead>Connect a Kianda form to a SOAP service, choose a WSDL operation and check its input, result and error mappings.</div><header class=article-meta>
+</header><p>A <strong>SOAP Service</strong> data source lets a Kianda process call a named operation in another system. For example, a buyer can enter a supplier code and check its status before placing an order. The supplier system owns the status. The form only needs to send the code and display the reply.</p><p>SOAP (Simple Object Access Protocol) carries the request and response as XML messages. The provider publishes a <strong>WSDL</strong> (Web Services Description Language) document that describes the operations and the data they exchange. Kianda uses that description to present the available operations and fields in the rule editor.</p><p><strong>Try a lookup.</strong> <a href=/platform/connectors/soap/country-lookup/>Check a supplier’s country</a> from a two-letter code. The exercise includes a local simulation and a public practice service.</p><h2 id=when-to-use>When to use</h2><ul>
+<li>Choose <strong>SOAP Service</strong> when the provider gives you a service address, a WSDL and an operation to call. Confirm what the operation does before running it. Some operations change data.</li><li>If the provider gives you HTTP methods and paths to configure, see <a href=/platform/connectors/rest/>REST Web Service</a>.</li><li>To read rows from a table or list directly, look for the appropriate <a href=/platform/connectors/#predefined-data-connectors>data connector</a>.</li></ul><p>Ask the provider for both addresses for the same environment, the authentication method and one safe test input with a known result. Prefer a read-only operation for the first check.</p><h2 id=how-to-get-started>How to get started</h2><ol>
+<li>Open <strong>Administration > Data sources</strong>. You need <strong>Administrator</strong> or <strong>Manage datasources</strong> access to configure a source. <a href=/platform/connectors/#viewing-existing-data-sources>Search for an existing connection</a> and open its name to check the details. Before editing a shared source or using its bin icon to delete it, check which processes depend on it.</li><li>To register a connection, choose <strong>Add new > SOAP Service</strong>. On <strong>SOAP service details</strong>, enter a <strong>Display name</strong> that designers can recognise. Include the environment if you have several connections to the same system.</li><li>Enter both URLs from the provider or use the <a href=#example-connection>example connection</a>. The <strong>Service Url</strong> receives the operation request. <strong>Service WSDL Url</strong> points to the description used to discover operations. Use the addresses supplied by the provider. Only add <code>?wsdl</code> when the provider specifies it.</li><li>Choose <strong>Authentication mode</strong>. For a service on a private network, check whether you need <strong>Use Kianda Cloud Connect?</strong> and which <a href=/platform/connectors/kianda-cloud-connect/>Cloud Connect machine</a> can reach the service and its WSDL.</li><li>The initial status is <strong>incomplete</strong>. Select <strong>Test connection</strong>. Look for <strong>Connection test succeeded</strong> and <strong>Status ready</strong>. Select <strong>Save</strong> and check for <strong>Details saved successfully</strong>.</li><li>Open <strong>Security</strong>. Review who can edit the source under <strong>Connection administrators</strong> and who can query it under <strong>Connection users</strong>. Follow <a href=/platform/connectors/#setting-security-for-data-sources>Setting security for data sources</a> and <a href=/platform/connectors/connection-security/>check access</a> with the intended user role. Select <strong>Close</strong> to return to the list.</li></ol><h3 id=example-connection>Example connection</h3><p>To follow the <a href=/platform/connectors/soap/country-lookup/#build-the-form>country lookup exercise</a>, use the public <a href=https://testingapis.com/docs/soap/countries-service/>Testing APIs countries service</a>. Follow the <a href=#how-to-get-started>registration steps</a> with these settings. Use only the example codes. Keep internal data and credentials out of public test services.</p><table>
+<thead>
+<tr>
+<th>Setting</th><th>Practice value</th></tr></thead><tbody>
+<tr>
+<td>Display name</td><td><code>PLM Country Lookup</code></td></tr><tr>
+<td>Service Url</td><td><code>https://api.testingapis.com/api/soap/countries</code></td></tr><tr>
+<td>Service WSDL Url</td><td><code>https://api.testingapis.com/api/soap/countries?wsdl</code></td></tr><tr>
+<td>Authentication mode</td><td><strong>Anonymous</strong></td></tr><tr>
+<td>Use Kianda Cloud Connect?</td><td>Leave unchecked</td></tr></tbody></table><p><a href=/images/soap-ready.jpg><img src=/images/soap-ready.jpg alt="SOAP service details with two different addresses, Anonymous selected, Cloud Connect off and Status ready."></a></p><p><em>Select the screenshot to enlarge it. Only the WSDL address in this example ends in <code>?wsdl</code>.</em></p><h3 id=authentication-mode>Authentication mode</h3><table>
+<thead>
+<tr>
+<th>Option</th><th>When to select it</th></tr></thead><tbody>
+<tr>
+<td><strong>Anonymous</strong></td><td>The service accepts a request without a user name or password. This is the initial selection on a new connection.</td></tr><tr>
+<td><strong>Basic authentication</strong></td><td>The provider requires HTTP Basic authentication. Enter the approved <strong>User</strong> and <strong>Password</strong> and use HTTPS.</td></tr><tr>
+<td><strong>Windows authentication</strong></td><td>The provider uses Windows authentication. Enter <strong>User</strong> in the format the provider requires and the corresponding <strong>Password</strong>.</td></tr></tbody></table><p><img src=/images/windows-authentication.jpg alt="Windows authentication selected with the User and Password fields empty."></p><p>For an authenticated connection, the service account determines what the remote service permits. Kianda connection security determines who can use that connection. Review both before letting others run the process.</p><h2 id=call-an-operation-from-a-form>Call an operation from a form</h2><p>A ready connection is the first check. The next check is whether the rule can call the intended operation and put its answer in the right field.</p><ol>
+<li>In <a href=/platform/designer/>Designer</a>, open a test process. For a read-only lookup, select a separate button and choose <strong>Add a rule > Data > Find items</strong>.</li><li>Choose <strong>Select data source</strong>, select the connection, expand <strong>Operations</strong> and select the operation. Check <strong>selected item</strong> and confirm with <strong>OK</strong>.</li><li>For a single result, leave <strong>Map results to table</strong> at <strong>No</strong>. In <strong>Input mapping</strong>, pair the form value on the left with the request parameter on the right. In <strong>Results mapping</strong>, pick the destination on the left and the returned value on the right. Expand any parent object to reach the individual value.</li><li>Under <strong>On error mapping</strong>, add a row for a separate message field. Clear the previous result and message before each request. <a href=/platform/connectors/soap/country-lookup/#map-the-request-and-response>See the three mappings together</a>.</li><li>Save the design and select <strong>Run</strong>. Check a known input, an unsuccessful lookup and a corrected input in the same form. Check which values remain after each call.</li></ol><h2 id=troubleshooting>Troubleshooting</h2><table>
+<thead>
+<tr>
+<th>What you see</th><th>What to check</th></tr></thead><tbody>
+<tr>
+<td>The connection test fails</td><td>Check both addresses, authentication and the network route. Verify that the WSDL address returns the service description. A sign-in page at that address can prevent discovery.</td></tr><tr>
+<td>The expected operation is missing</td><td>Check the selected connection and expand <strong>Operations</strong>. Compare the names with the provider’s WSDL for this environment.</td></tr><tr>
+<td>A request runs but the result is blank</td><td>Check the input against a known example. Expand the response object and select the field that contains the value. Check the error field separately.</td></tr><tr>
+<td>An error appears</td><td>A SOAP <strong>Fault</strong> is an error reply from the service. Network and authentication failures can also prevent a result. A generic message alone does not establish the cause. Check the provider’s diagnostics before retrying an operation that might change data.</td></tr><tr>
+<td>A previous answer remains visible</td><td>Clear both outputs on input change and before the call. Check the <a href=/platform/connectors/soap/country-lookup/#clear-the-old-answer>order of the button rules</a>.</td></tr></tbody></table><h3 id=whats-next--idea-iconimages18png>What&rsquo;s next <img src=/images/18.png alt="Idea icon"></h3><p><a href=/platform/connectors/soap/country-lookup/>Build and test the country lookup</a> or <a href=/platform/rules/data/find-items/>use Find items with a list</a> to compare an operation parameter with a list filter.</p><div class=section-index>
+<hr class=panel-line>
+<div class=entry>
+<h5>
+<a href=/platform/connectors/soap/country-lookup/>Check a supplier’s country with SOAP</a>
+</h5><p>Build a read-only SOAP lookup with Find items. Map a country code to a name and clear old results when a lookup fails or a user tries again.</p></div></div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 </li><li>
 </li></ul></main></div></div></div><script src=https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js integrity=sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN crossorigin=anonymous></script>
