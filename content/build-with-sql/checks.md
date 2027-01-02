@@ -6,7 +6,7 @@ typora-root-url: ..\..\static
 description: "Verify the SQL row count and key after each action. Diagnose blank links, duplicate inserts, missing approvals and incorrect revision or access results."
 ---
 
-An editor can display the right name even if a save reached the wrong row. Check the register in a second tab or use the read-only `03_Check_Pilot.sql` from the [pilot download](/build-with-sql/database/). Compare keys as well as labels. Run the tests on fictional data with notifications disabled.
+An editor can display the right name even if a save reached the wrong row. Check the register in a second tab or, for the SQL Server pilot, use the read-only `03_Check_Pilot.sql` from the [pilot download](/build-with-sql/database/). Compare keys as well as labels. Run the tests on fictional data with notifications disabled.
 
 ## A five-minute check of the editor
 
@@ -27,7 +27,9 @@ If your design also creates a Kianda record, inspect every button, form and proc
 
 ## Confirm the SQL result
 
-In a query window connected to the dedicated pilot, replace the example code with your test value. Run this after each save. The first result should keep the same ID. The second should contain one row for that code with the count `1`.
+The queries below use SQL Server syntax. With [MySQL or Oracle](/build-with-sql/database/#use-mysql-or-oracle), filter the register by your unique code and compare the key, name and number of matches after each save. If you have no register view, check the materials table directly.
+
+In a query window connected to the dedicated SQL Server pilot, replace the example code with your test value. Run this after each save. The first result should keep the same ID. The second should contain one row for that code with the count `1`.
 
 ```sql
 SELECT MaterialID, MaterialCode, MaterialName, CategoryName,

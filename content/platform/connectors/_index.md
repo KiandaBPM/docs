@@ -16,7 +16,7 @@ Decide what each person needs to do. A buyer who picks a task needs to read a li
 - **The files or database are on our network.** Check [where the gateway needs to run](/platform/connectors/data-gateway/).
 - **The connection works for me but a colleague sees the wrong data.** Check [connection users and server-side filters](/platform/connectors/connection-security/) before changing the form.
 
-**Want a working database example?** [Build a materials app with SQL Server](/build-with-sql/). Use the sample tables, then connect a List, open a row and save changes to the same database.
+**Want a working database example?** [Build a materials app](/build-with-sql/). Use the SQL Server pilot or [map your own MySQL or Oracle tables](/build-with-sql/database/#use-mysql-or-oracle). Open a row from a List and save changes directly to the database.
 
 ## Predefined data connectors
 
@@ -50,7 +50,7 @@ An **incomplete** entry can have missing settings or an unfinished registration.
 
 ## Registering a datasource
 
-> **Check for an existing entry before choosing a tile.** Selecting **File system** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
+> **Check for an existing entry before choosing a tile.** Selecting **File system**, **MySQL** or **Oracle** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
 
 1. Ask the system owner for the correct environment, authentication method, resource and minimum actions needed. Use a test resource with fictional data for your first check.
 2. Select **Add new**, then the connector. Set a meaningful **Display name**, such as **Training certificates**. Complete the connector's address, authentication and resource settings. Keep credentials out of names, screenshots and process fields.

@@ -6,7 +6,7 @@ typora-root-url: ..\..\static
 description: "Set up a reusable General form with a database-backed category list, two hidden keys and a button that validates without saving a Kianda record."
 ---
 
-A user needs to create a carton sleeve and later correct its name. Give them one editor for both tasks. Opening the editor starts a fresh form. The values last for that visit unless a rule sends them to SQL Server.
+A user needs to create a carton sleeve and later correct its name. Give them one editor for both tasks. Opening the editor starts a fresh form. The values last for that visit unless a rule sends them to the database.
 
 Use this pattern when the business already manages its records in a database. Choose a [Kianda workflow](/quick-start/) when you want to resume a saved form or use native process assignments and history.
 

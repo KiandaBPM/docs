@@ -6,7 +6,7 @@ typora-root-url: ..\..\static
 description: "Map four values to dbo.Materials, capture the identity from Create item and use a filtered Update item on the next click. Check for duplicate or missing writes."
 ---
 
-A user saves a new sleeve, spots a spelling mistake and saves again without closing the form. SQL Server should now contain one sleeve with the corrected name. The first click must return its generated key to the open form. [Try both clicks in the simulation](/build-with-sql/#try-it-here) before editing the design.
+A user saves a new sleeve, spots a spelling mistake and saves again without closing the form. The database should now contain one sleeve with the corrected name. To edit again in the same form, the first click must return its generated key. [Try both clicks in the simulation](/build-with-sql/#try-it-here) before editing the design.
 
 Start with the [two ID fields and the lookup](/build-with-sql/load-material/). Put the following rules on **General > Save material**. Keep **Perform validation** selected. Leave **Save form**, **Submit form** and automatic closing off this button.
 
@@ -51,6 +51,8 @@ Leave optional columns you do not edit, such as `Description`, out of the mappin
 
 [![Create item has two blank-ID conditions and maps the returned MaterialID to the form’s hidden Material ID on success.](/images/plm-create-output.jpg)](/images/plm-create-output.jpg)
 
+**Check the returned key on your connection.** In a private test, temporarily show **Material ID** as read-only and unhide the key in the register. Compare them after one insert. If your setup cannot return the key, add a blank **Created** field, map the text `Yes` to it on create success and add **Created Is blank** to the create conditions. This prevents a second insert in the same form. Reopen the confirmed row from the register to edit it. Never infer a key from the highest ID.
+
 **Why this order?** On the first click, Update sees an empty key and skips. Create supplies the key. If Update came later it could see that new key and run on the same click. The next click starts with the key already filled, so Update runs and Create skips. See [running multiple rules](/platform/rules/general/multiple-rules/).
 
 ## 3. Make the outcome visible
@@ -63,7 +65,7 @@ A timeout can leave the result uncertain. Look up the unique code before retryin
 
 1. Save and test the design. Note the register count. Choose **New material**. Try **Save material** with empty fields. Expect validation and no new row.
 2. Enter `MAT-TEST-01`, **Pilot carton sleeve**, **Paper and board**, **each**. If the code exists, choose another unused practice code. Select **Save material** once. Keep the form open.
-3. Refresh the register in a separate tab or run the last query in `03_Check_Pilot.sql` with your code. Note the generated ID. The count should increase by one. Empty revision columns are expected.
+3. Refresh the register in a separate tab or, for the SQL Server pilot, run the last query in `03_Check_Pilot.sql` with your code. The count should increase by one. Empty revision columns are expected. Continue in the open form only if its **Material ID** matches the generated key.
 4. In the still-open form, change the name to **Pilot carton sleeve - revised**. Save again. Refresh the register. Expect the **same ID**, a changed name and **no further increase** in the count.
 5. Close the editor. Choose **Open** on the new row. Check the name, category and unit. If another insert was attempted, check the [success mapping](/platform/rules/general/mappings/) and the conditions before retrying.
 

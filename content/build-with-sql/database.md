@@ -8,11 +8,11 @@ description: "Install ten SQL Server tables and six views or use a prepared data
 
 Use a SQL table when you need to change a specific row. Use a view to give readers the columns they need from several tables. For example, a material holds a category number. A register can show the category name and the released revision alongside it.
 
-**Already connected?** Skip the installation and go to [Inspect the source in Designer](#inspect-the-source-in-designer). Keep existing pilot edits. The initial counts apply to a fresh seed.
+**Already connected?** Keep existing pilot edits and [inspect the source in Designer](#inspect-the-source-in-designer). For **MySQL** or **Oracle**, skip the scripts and [match your objects to the example](#use-mysql-or-oracle).
 
 ## Set up an empty pilot
 
-[Download the four SQL scripts together (ZIP)](/downloads/kianda-plm-pilot.zip)
+[Download the SQL Server pilot scripts (ZIP)](/downloads/kianda-plm-pilot.zip)
 
 The scripts target SQL Server 2019 or later and Azure SQL Database. Extract the archive. Run each complete file separately with autocommit enabled. Use a **dedicated empty database**. The account used to install the schema can be different from the one Kianda uses.
 
@@ -24,6 +24,22 @@ The scripts target SQL Server 2019 or later and Azure SQL Database. Extract the 
 | `03_Check_Pilot.sql` | In the same pilot, whenever you need to check the data | Reports counts, the film example, inconsistent task/decision pairs and the practice material. Reads only. |
 
 If your database has a different name, set `@ExpectedDatabase` in files **01, 02 and 03** to match before running them. For example, if it is called `PLM`, use `N'PLM'`. Connect to the matching database too. Changing the variable does not change the active connection. The scripts do not create logins, grant permissions or send notifications.
+
+## Use MySQL or Oracle
+
+Connect a practice database using [MySQL](/platform/connectors/mysql/) or [Oracle Database](/platform/connectors/oracle-database/). The download uses SQL Server syntax. Use your own tables and test rows for the following lessons. Wherever the examples show **Kianda PLM Pilot** or `dbo`, choose your own connection and objects.
+
+You can build the editor in lessons 2–5 with just two tables. Check these against the [diagram](#read-the-diagram).
+
+| Pilot object | What to use in your database |
+| --- | --- |
+| `MaterialCategories` | A category key and name. Add a practice category such as **Paper and board**. |
+| `Materials` | A generated positive integer key, unique material code, name, category key and unit of measure. Include a practice row with a known key. |
+| `vwMaterialRegister` (optional) | A view that includes the material key, or use the materials table directly. Omit the category name and revision columns if your source lacks them. |
+
+Use the names and case returned by the picker. For example, if the key appears as `MATERIAL_ID`, use `row.properties.MATERIAL_ID` in **both** the condition and the link in the [Open template](/build-with-sql/materials-page/#add-open-to-each-row). Keep the URL parameter `materialId` so the [on-load rule](/build-with-sql/load-material/#1-read-the-address) can read it.
+
+[Check the key returned by Create item](/build-with-sql/save-material/#2-add-create-item-second) before trying a second save. Add the remaining tables and views when you reach [Safety and Actions](/build-with-sql/safety-actions/) and [approvals](/build-with-sql/approvals/). Use your own expected counts and sample codes throughout.
 
 ## Read the diagram
 
@@ -42,10 +58,16 @@ Use `MaterialCode` to recognise a material, for example `MAT-00124`. SQL generat
 
 ## Inspect the source in Designer
 
-1. Ask the administrator for the pilot’s [SQL Server data source](/platform/connectors/sql-server/) or register it as **Kianda PLM Pilot**. The display name in Kianda can differ from the database name. Allow the practice account to read the required data and to insert and update `dbo.Materials`. The first five lessons need no delete rights.
+Choose your own object names if you are following the [MySQL or Oracle setup](#use-mysql-or-oracle). The paths below show the SQL Server pilot.
+
+1. Ask the administrator for the practice source or register the [SQL Server pilot](/platform/connectors/sql-server/) as **Kianda PLM Pilot**. The display name in Kianda can differ from the database name. Allow the practice account to read the required data and to insert and update the materials table. The first five lessons need no delete rights.
 2. In [Designer](/platform/designer/), open a practice design. Select **Add a rule > Data > Find items**. Choose **Select data source > Kianda PLM Pilot** and expand the database. Its name may be **PLM** or **KiandaPLMPilot**.
-3. Expand **Tables > dbo.Materials**. Confirm that `MaterialID`, `MaterialCode`, `MaterialName`, `CategoryID` and `UnitOfMeasure` are available for mapping. Under **Views**, find `dbo.vwMaterialRegister`. Close the inspection rule without saving an unfiltered query.
-4. Run the check script or have the database owner confirm the baseline below. If a table is missing, verify the database, schema and the connected account’s access before changing any mappings.
+3. Expand **Tables > dbo.Materials**. Confirm that `MaterialID`, `MaterialCode`, `MaterialName`, `CategoryID` and `UnitOfMeasure` are available for mapping. If using the register view, find `dbo.vwMaterialRegister` under **Views**. Close the inspection rule without saving an unfiltered query.
+4. Ask the database owner for one material code and its key. In [lesson 4](/build-with-sql/load-material/#2-read-the-row), you will use **Find items** to check that this key returns the expected material. If a table is missing, verify the database, schema and the connected account’s access before changing any mappings.
+
+### Check the SQL Server sample data
+
+Run `03_Check_Pilot.sql` or have the database owner confirm the baseline below. These counts apply to a fresh seed.
 
 | View | Rows at first seed | What one row represents |
 | --- | ---: | --- |

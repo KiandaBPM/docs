@@ -1,18 +1,20 @@
 ---
-title: "Build a materials app with SQL Server"
+title: "Build a materials app with SQL"
 linkTitle: "Build with SQL"
 weight: 3
 typora-root-url: ..\..\static
-description: "Build a Kianda front end for a SQL Server database. Create and reopen materials, follow revision approvals and show Production the released specification."
+description: "Use Kianda with SQL Server, MySQL or Oracle Database. Create and reopen materials, follow revision approvals and show Production the released specification."
 ---
 
 A supplier offers a thinner packaging film for €1.62 per kg. The film in use costs €1.85. Purchasing wants to see the saving. Production needs to know which thickness it can use today. How do you show both teams the right answer when they look up the same material?
 
-Build a **product lifecycle management (PLM)** app. Start with one page and one form. A **New material** link above the register starts a blank form. **Open** on a row fills the same form from SQL Server. Later, add **Safety** and **Actions** tabs and follow the film through review.
+Build a **product lifecycle management (PLM)** app. Start with one page and one form. A **New material** link above the register starts a blank form. **Open** on a row fills the same form from the database. Later, add **Safety** and **Actions** tabs and follow the film through review.
 
 [![New material Link widget above the Material register. Each row has an Open button and separate columns for released and latest revision.](/images/plm-start.jpg)](/images/plm-start.jpg)
 
-[Get the database and sample data](/build-with-sql/database/) · [Start with an existing connection](/build-with-sql/material-form/)
+[Get the SQL Server pilot and sample data](/build-with-sql/database/) · [Start with an existing connection](/build-with-sql/material-form/)
+
+**Using MySQL or Oracle?** Configure the [MySQL](/platform/connectors/mysql/) or [Oracle Database](/platform/connectors/oracle-database/) connector. Then [match your tables and keys to the example](/build-with-sql/database/#use-mysql-or-oracle) and follow the same lessons.
 
 ## Try it here
 
@@ -22,7 +24,7 @@ Select **New material**, enter a name and save twice. Then try opening a row tha
 
 ## Where does the work go?
 
-In the [purchase request quick start](/quick-start/), the buyer returns to a saved Kianda record. Here, SQL Server already owns the material. Kianda provides pages, forms, validation and data rules. The **Save material** button writes to the database. Closing the form discards any edits you have yet to send.
+In the [purchase request quick start](/quick-start/), the buyer returns to a saved Kianda record. Here, the material stays in the external database. Kianda provides pages, forms, validation and data rules. The **Save material** button writes to the database. Closing the form discards any edits you have yet to send.
 
 | What you need | How this app does it |
 | --- | --- |
@@ -37,7 +39,7 @@ Saving the **design** in Designer is still necessary. The runtime buttons in thi
 
 ### Create a material and reopen it
 
-1. [Connect the pilot database](/build-with-sql/database/). Check the diagram, 50 starting materials and six views.
+1. [Connect the pilot database](/build-with-sql/database/). Use the diagram to identify the keys. The SQL Server pilot starts with 50 materials and six views.
 2. [Build the General form](/build-with-sql/material-form/). Show category names while storing category IDs. Remove default saving behaviour.
 3. [Create the Materials page](/build-with-sql/materials-page/). Put the Link widget first and add an **Open** column to the List.
 4. [Load one material](/build-with-sql/load-material/). Distinguish a new form from a link to a missing row.
@@ -57,4 +59,4 @@ Saving the **design** in Designer is still necessary. The runtime buttons in thi
 
 ## Before you start
 
-Use a practice workspace where you can design processes, edit pages and limit access to testers. For the hands-on build you also need a dedicated SQL Server database and a Kianda connection to it. An administrator can prepare these. **Preview can write real rows.** Keep notifications off and use fictional records throughout. The approval exercise starts with read-only views. The scripts provide example states. You decide how to implement approval routing.
+Use a practice workspace where you can design processes, edit pages and limit access to testers. For the hands-on build, ask an administrator for a Kianda connection to a dedicated test database. Use the supplied SQL Server scripts or prepare equivalent practice data in your own system. **Preview can write real rows.** Keep notifications off and use fictional records throughout. The approval exercise starts with read-only views. The scripts provide example states. You decide how to implement approval routing.
