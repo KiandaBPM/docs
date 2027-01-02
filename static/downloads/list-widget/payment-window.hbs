@@ -1,0 +1,10 @@
+<strong>{{row.properties.supplierCode}}</strong><br>
+{{#if (eq row.properties.paymentTerms "14 days")}}
+  <span class="label label-primary">
+    <span class="fa fa-clock-o" aria-hidden="true"></span> 14 days
+  </span>
+{{else if row.properties.paymentTerms}}
+  {{row.properties.paymentTerms}}
+{{else}}
+  <span>Check payment terms</span>
+{{/if}}

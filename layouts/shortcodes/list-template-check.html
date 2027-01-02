@@ -1,0 +1,38 @@
+<style>
+.k-list-check { margin:1.2rem 0; min-width:0; border:1px solid #bdcfe1; border-radius:.6rem; padding:1rem; background:#f6f9fd; color:#183552; font-size:1rem; line-height:1.55; }
+.k-list-check legend { float:none; width:auto; color:#163858; font-size:1rem; font-weight:700; margin:0; padding:0 .4rem; }
+.k-list-check input { accent-color:#164997; margin:0 .55rem .6rem 0; width:1rem; height:1rem; vertical-align:middle; }
+.k-list-check label { color:#173b62; cursor:pointer; padding:.2rem .2rem .2rem 0; display:inline-block; font-weight:500; margin:0 .75rem .6rem 0; vertical-align:middle; }
+.k-list-check input:focus-visible { outline:3px solid #0a6fbc; outline-offset:3px; }
+.k-list-check input:checked + label { font-weight:700; color:#114599; }
+.k-list-check .kl-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:1px; border:1px solid #d5e0ed; border-radius:.35rem; background:#d5e0ed; overflow:hidden; }
+.k-list-check .kl-row > div { background:#fff; padding:.65rem .8rem; overflow-wrap:anywhere; }
+.k-list-check small { display:block; font-size:.84rem; color:#365371; font-weight:600; margin-bottom:.3rem; }
+.k-list-check .kl-tag { display:inline-block; border-radius:.3rem; background:#174c95; color:white; padding:0 .4rem; font-size:.9rem; }
+.k-list-check .kl-note { margin-top:.75rem; }
+.k-list-check .kl-note > span, .k-list-check .kl-missing { display:none; }
+.k-list-check .kl-hide:checked ~ div .kl-source, .k-list-check .kl-remove:checked ~ div .kl-source, .k-list-check .kl-remove:checked ~ div .kl-tag { display:none; }
+.k-list-check .kl-remove:checked ~ div .kl-missing, .k-list-check .kl-show:checked ~ div .kl-note > .kl-compare, .k-list-check .kl-hide:checked ~ div .kl-note > .kl-keep, .k-list-check .kl-remove:checked ~ div .kl-note > .kl-restore { display:inline; }
+.k-list-check .kl-break { display:none; }
+@media (max-width:480px) { .k-list-check .kl-break { display:block; } }
+</style>
+<fieldset class="k-list-check">
+  <legend>Payment terms in List fields</legend>
+  <input class="kl-show" type="radio" name="kl-source" id="kl-visible" checked><label for="kl-visible">Visible</label>
+  <span class="kl-break"></span><input class="kl-hide" type="radio" name="kl-source" id="kl-hidden"><label for="kl-hidden">Hidden</label>
+  <span class="kl-break"></span><input class="kl-remove" type="radio" name="kl-source" id="kl-removed"><label for="kl-removed">Removed</label>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="kl-row">
+      <div><small>Supplier name</small>Birch AV Demo</div>
+      <div class="kl-source"><small>Payment terms</small>14 days</div>
+      <div><small>Payment window</small><strong>SUP-002</strong><br>
+        <span class="kl-tag"><span aria-hidden="true">◷</span> 14 days</span><span class="kl-missing">Check payment terms</span>
+      </div>
+    </div>
+    <div class="kl-note">
+      <span class="kl-compare">Compare the two columns. Both show the same 14-day term.</span>
+      <span class="kl-keep">The template still receives the value. The buyer sees the terms once.</span>
+      <span class="kl-restore">The template receives no payment terms. Restore the source field, then hide its column.</span>
+    </div>
+  </div>
+</fieldset>

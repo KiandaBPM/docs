@@ -1,0 +1,15 @@
+{{#if (eq row.properties.InternalStatus "PO Request")}}
+  <span class="fa fa-question-circle" aria-hidden="true"></span> PO Request
+{{else if (eq row.properties.InternalStatus "Approval")}}
+  <span class="fa fa-thumbs-up" aria-hidden="true"></span> Approval
+{{else if (eq row.properties.InternalStatus "Supplier Invoice")}}
+  <span class="fa fa-newspaper-o" aria-hidden="true"></span> Supplier Invoice
+{{else if (eq row.properties.InternalStatus "Payment")}}
+  <span class="fa fa-money" aria-hidden="true"></span> Payment
+{{else if (eq row.properties.InternalStatus "completed")}}
+  <span class="fa fa-check-circle" aria-hidden="true"></span> Completed
+{{else if row.properties.InternalStatus}}
+  {{row.properties.InternalStatus}}
+{{else}}
+  <span>Check purchase stage</span>
+{{/if}}
