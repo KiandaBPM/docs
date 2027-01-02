@@ -11,6 +11,8 @@ A colleague wants conference microphones. Should a missing supplier block the or
 
 [Start building in Designer](/quick-start/form-controls-layout/) or try the simulation without an account.
 
+**Already have a SQL database?** [Build a materials app](/build-with-sql/) that reads and writes SQL rows directly. Try the create and update exercise without connecting a server.
+
 ## Try it here
 
 {{< quick-start-purchase >}}

@@ -43,6 +43,8 @@ Select **New Process**. Search **Target process** by name and select the process
 
 Opening a process can run its on-load rules. Check these rules before testing, especially if they create records or call another system.
 
+For a SQL register, put a **New material** Link widget above the List and leave its query parameters empty. The [Open button in each row](/build-with-sql/materials-page/) uses the same starting form with a material ID.
+
 ### Open a dashboard
 
 Select **Dashboard**, then choose the page under **Target dashboard**. Check the target's audience and whether readers should arrive with a particular filter already selected. A dashboard link can lead someone to a table of records even if the destination is hidden from the side menu.
