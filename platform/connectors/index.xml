@@ -192,92 +192,90 @@
 &lt;li>Reset lookup results before a fresh search. Use &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">error mappings&lt;/a> for reported failures. Check the destination before retrying a write whose result is unclear.&lt;/li>
 &lt;/ul></description></item><item><title>Platform: SQL Server connector</title><link>https://docs.kianda.com/platform/connectors/sql-server/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/sql-server/</guid><description>
 &lt;h2 id="overview">Overview&lt;/h2>
-&lt;p>The &lt;strong>SQL Server connector&lt;/strong> enables reliable interaction with SQL Server databases within Kianda. It supports full CRUD (Create, Read, Update, Delete) operations on tables using Kianda’s &lt;strong>Data Rules&lt;/strong>, making it possible to integrate SQL Server-driven data flows into Kianda-powered forms, dashboards, and processes. Note: table-level operations are supported; however, creating or deleting tables is &lt;strong>not&lt;/strong> permitted.&lt;/p>
-&lt;hr>
+&lt;p>The &lt;strong>SQL Server connector&lt;/strong> lets a Kianda application read and change rows in an existing database. A List field can show names from a table. A dashboard can read a view that combines several tables. Data rules can create, find, update and delete individual records when the connected account has permission. Create or change the database schema with database administration tools.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/">Build a materials app with SQL Server&lt;/a> includes a practice database, a relationship diagram and two exercises you can try without connecting a server.&lt;/p>
 &lt;h2 id="when-to-use">When to Use&lt;/h2>
-&lt;p>Ideal for applications requiring dynamic access, modification, or display of data residing in SQL Server tables. You can bind table data directly to input components such as list controls.&lt;/p>
-&lt;hr>
+&lt;p>Use a SQL connection when the current data already lives in SQL Server. You can look up a category while saving a request in Kianda, or use Kianda as the editor and &lt;a href="https://docs.kianda.com/build-with-sql/save-material/">write the material directly to SQL&lt;/a>. Decide which system owns each record and which key you will use to reopen it.&lt;/p>
 &lt;h2 id="prerequisites">Prerequisites&lt;/h2>
-&lt;ol>
-&lt;li>Ensure there’s at least one &lt;strong>existing database&lt;/strong> on the SQL Server you can connect to.&lt;/li>
-&lt;li>Use a login that has the appropriate permissions to establish a functioning connection to the target database.&lt;/li>
-&lt;/ol>
-&lt;hr>
+&lt;ul>
+&lt;li>Check &lt;a href="https://docs.kianda.com/platform/connectors/">existing data sources&lt;/a> before adding one. To register a connection you need &lt;strong>Administrator&lt;/strong> or &lt;strong>Manage datasources&lt;/strong> access.&lt;/li>
+&lt;li>Ask the database owner for the server and database names, the authentication method and an account with the access needed for the planned operations. Identify one test row and its primary key.&lt;/li>
+&lt;li>Confirm where the server can be reached from. For a private network, identify a suitable &lt;a href="https://docs.kianda.com/platform/connectors/kianda-cloud-connect/">Kianda Cloud Connect&lt;/a> host.&lt;/li>
+&lt;/ul>
 &lt;h2 id="configuration-steps">Configuration Steps&lt;/h2>
 &lt;h3 id="1-access-the-connector-setup">1. Access the Connector Setup&lt;/h3>
-&lt;ul>
-&lt;li>Navigate to &lt;strong>Administration → Data sources&lt;/strong> in Kianda.&lt;/li>
-&lt;li>Click &lt;strong>Add new&lt;/strong>, then select &lt;strong>SQL Server&lt;/strong>.&lt;/li>
-&lt;/ul>
+&lt;p>Open &lt;strong>Administration &amp;gt; Data sources &amp;gt; Add new&lt;/strong> and select &lt;strong>SQL Server&lt;/strong>. Select an existing connection by name if you only need to inspect it.&lt;/p>
 &lt;h3 id="2-fill-in-connection-details">2. Fill in Connection Details&lt;/h3>
-&lt;p>Provide the following information on the configuration screen:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Display name&lt;/strong>: A friendly identifier for the connector (e.g., &lt;code>EmployeeDB Connector&lt;/code>).&lt;/li>
-&lt;li>&lt;strong>Server&lt;/strong>: Hostname or IP of the SQL Server (e.g., &lt;code>localhost&lt;/code>, &lt;code>192.168.1.5&lt;/code>).&lt;/li>
-&lt;li>&lt;strong>Database&lt;/strong>: Name of the target database (e.g., &lt;code>HR_Records&lt;/code>).&lt;/li>
-&lt;/ul>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>What to enter&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Display name&lt;/strong>&lt;/td>
+&lt;td>The name designers select, for example &lt;code>Kianda PLM Pilot&lt;/code>. Include the environment if several connections look similar.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Server&lt;/strong>&lt;/td>
+&lt;td>The SQL Server host name or address reachable from the connection host.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Database&lt;/strong>&lt;/td>
+&lt;td>The actual database name, for example &lt;code>KiandaPLMPilot&lt;/code> or &lt;code>PLM&lt;/code>. The display name can be different.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h4 id="optional-authentication-settings">Optional Authentication Settings&lt;/h4>
-&lt;ul>
-&lt;li>&lt;strong>Trusted connection&lt;/strong>: Use Windows authentication. When enabled, Kianda Cloud Connect is automatically used.&lt;/li>
-&lt;li>&lt;strong>User / Password&lt;/strong>: SQL authentication if Trusted Connection is not used (requires SQL authenticatication).&lt;/li>
-&lt;/ul>
+&lt;p>For Windows authentication choose &lt;strong>Trusted connection&lt;/strong>. This uses Kianda Cloud Connect. Verify which Windows identity reaches the database from that host. For SQL authentication leave &lt;strong>Trusted connection&lt;/strong> off and supply the authorised SQL &lt;strong>User&lt;/strong> and &lt;strong>Password&lt;/strong> in the connection settings. The server must accept that authentication method.&lt;/p>
 &lt;h4 id="using-local-sql-server-with-kianda-cloud-connect">Using Local SQL Server with Kianda Cloud Connect&lt;/h4>
-&lt;p>If your SQL Server is running locally:&lt;/p>
-&lt;ul>
-&lt;li>Enable &lt;strong>Use Kianda Cloud Connect&lt;/strong> to bridge your local PC and Kianda.&lt;/li>
-&lt;li>Choose your machine from the &lt;strong>Connectors&lt;/strong> list to complete the setup.&lt;/li>
-&lt;/ul>
+&lt;p>If the database is on a private network, use &lt;strong>Use Kianda Cloud Connect&lt;/strong> and choose the registered machine under &lt;strong>Connectors&lt;/strong>. Confirm that this machine can reach the server and database. See &lt;a href="https://docs.kianda.com/platform/connectors/data-gateway/">Data gateway&lt;/a> for the network path.&lt;/p>
 &lt;h3 id="3-validate-and-save">3. Validate and Save&lt;/h3>
-&lt;ul>
-&lt;li>Click &lt;strong>Test connection&lt;/strong>. A successful response should display “Connection test succeeded.”&lt;/li>
-&lt;li>Click &lt;strong>Save&lt;/strong> to commit your configuration (notification: “Details saved successfully”).&lt;/li>
-&lt;/ul>
+&lt;p>Select &lt;strong>Test connection&lt;/strong>. After a successful test, select &lt;strong>Save&lt;/strong> and check the confirmation. A successful connection alone does not demonstrate that the account can read a particular view or update a table.&lt;/p>
 &lt;h3 id="4-secure-connection-access">4. Secure Connection Access&lt;/h3>
-&lt;ul>
-&lt;li>Click &lt;strong>Security&lt;/strong> and define Admins and Users who can manage or interact with this data source.&lt;/li>
-&lt;/ul>
+&lt;p>Open &lt;strong>Security&lt;/strong>. Check &lt;strong>Connection administrators&lt;/strong> and &lt;strong>Connection users&lt;/strong> separately. Where row restrictions are needed, check the available &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">server-side filters and operation coverage&lt;/a> with the database owner. Confirm the settings, save the connection and check it again with a test user.&lt;/p>
 &lt;h3 id="5-exit-setup">5. Exit Setup&lt;/h3>
-&lt;p>Click &lt;strong>Close&lt;/strong> to return to the Data Sources management view.&lt;/p>
-&lt;hr>
+&lt;p>Select &lt;strong>Close&lt;/strong>. Open the source picker in a &lt;strong>Find items&lt;/strong> rule. Expand the database, then &lt;strong>Tables&lt;/strong> or &lt;strong>Views&lt;/strong>. Choose the object you intend to query. If it is absent, recheck the selected database and the account’s access.&lt;/p>
 &lt;h2 id="local-server-connection-walkthrough">Local Server Connection Walkthrough&lt;/h2>
-&lt;p>&lt;em>(Optional: Use when working with SQL Server on your development machine)&lt;/em>&lt;/p>
-&lt;ol>
-&lt;li>Follow the connector setup steps above.&lt;/li>
-&lt;li>Enter &lt;code>localhost&lt;/code> as the &lt;strong>Server&lt;/strong> and the target &lt;strong>Database&lt;/strong> name (e.g., &lt;code>GreenITR&lt;/code>).&lt;/li>
-&lt;li>Enable &lt;strong>Trusted connection&lt;/strong> and &lt;strong>Use Kianda Cloud Connect&lt;/strong>.&lt;/li>
-&lt;li>Select the local PC as the connector target.&lt;/li>
-&lt;li>Test and save the connection.&lt;/li>
-&lt;/ol>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sql-server-example.jpg" alt="SQL Server connection example">&lt;/p>
-&lt;hr>
+&lt;p>Suppose SQL Server and Cloud Connect run on the same development PC. Set &lt;strong>Server&lt;/strong> to &lt;code>localhost&lt;/code> and &lt;strong>Database&lt;/strong> to the existing test database, for example &lt;code>GreenITR&lt;/code>. For Windows authentication select &lt;strong>Trusted connection&lt;/strong>, check &lt;strong>Use Kianda Cloud Connect&lt;/strong>, choose that PC, then test and save. If SQL Server is on another machine, use its name as seen from the Cloud Connect host.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sql-server-example.jpg" alt="Example SQL Server data source with connection and gateway settings.">&lt;/p>
 &lt;h2 id="table-level-parameters">Table-Level Parameters&lt;/h2>
-&lt;p>Unlike other connectors, SQL Server connections don’t expose built-in parameters. Instead, when you bind a table—say, &lt;code>Employee&lt;/code>—its &lt;strong>columns&lt;/strong> populate dynamically into Kianda form controls such as:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Display field&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Value field&lt;/strong>&lt;/li>
-&lt;li>&lt;strong>Sort by&lt;/strong>&lt;/li>
-&lt;/ul>
-&lt;p>These options adapt to whatever columns exist in the chosen table.
-&lt;img src="https://docs.kianda.com/images/sql-server-employee.jpg" alt="Connecting employee table to list field">&lt;/p>
-&lt;p>The list of parameters displayed in the the &lt;strong>Display field&lt;/strong>, &lt;strong>Value field&lt;/strong> and &lt;strong>Sort by&lt;/strong> field will match the columns that we have in the &lt;strong>Employee&lt;/strong> table, see image below:&lt;/p>
-&lt;p>&lt;img src="https://docs.kianda.com/images/sql-server-columns.jpg" alt="columns in a table">&lt;/p>
-&lt;hr>
+&lt;p>The selected table or view supplies the available columns. For example, on a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List field&lt;/a> set &lt;strong>List source&lt;/strong> to &lt;strong>Data source&lt;/strong>, choose the SQL connection and select the employee table. Use a readable name for &lt;strong>Display field&lt;/strong>, a stable key for &lt;strong>Value field&lt;/strong> and a suitable column for &lt;strong>Sort by&lt;/strong>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sql-server-employee.jpg" alt="The data source picker with dbo.Employee selected under Tables.">&lt;/p>
+&lt;p>Compare the available columns with the table in SQL Server. In the &lt;a href="https://docs.kianda.com/build-with-sql/material-form/">materials example&lt;/a>, the equivalent choices are &lt;code>CategoryName&lt;/code>, &lt;code>CategoryID&lt;/code> and &lt;code>CategoryName&lt;/code>.&lt;/p>
+&lt;p>&lt;img src="https://docs.kianda.com/images/sql-server-columns.jpg" alt="The employee List shows FirstName in both fields and PersonID in the available column list.">&lt;/p>
+&lt;p>&lt;em>The screenshot illustrates the available columns. For a lookup that reopens one employee, change &lt;strong>Value field&lt;/strong> to &lt;code>PersonID&lt;/code>. Two employees can have the same first name.&lt;/em>&lt;/p>
 &lt;h2 id="post-setup-next-steps">Post-Setup: Next Steps&lt;/h2>
-&lt;p>With your SQL Server connector configured and secured, you can now:&lt;/p>
-&lt;ul>
-&lt;li>Use Kianda’s &lt;strong>List control&lt;/strong> to bind SQL table data to form dropdowns, lists, or tables.&lt;/li>
-&lt;li>Leverage Data Rules like &lt;strong>Find item&lt;/strong>, &lt;strong>Create item&lt;/strong>, &lt;strong>Update item&lt;/strong>, and &lt;strong>Delete item&lt;/strong> to integrate CRUD operations into your form-driven logic. You can map form fields as query parameters directly to form fields.&lt;/li>
-&lt;/ul>
-&lt;hr>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Operation&lt;/th>
+&lt;th>How to check it with a practice row&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/build-with-sql/load-material/">Find items&lt;/a>&lt;/td>
+&lt;td>Filter by the known ID. Check the returned ID and name, then try a missing ID.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/build-with-sql/save-material/">Create item&lt;/a>&lt;/td>
+&lt;td>Map required values to a base table. Capture the SQL-generated key on success.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">Update item&lt;/a>&lt;/td>
+&lt;td>Filter by the returned key. Map only the intended changes and read the row back.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;a href="https://docs.kianda.com/build-with-sql/delete-material/">Delete item&lt;/a>&lt;/td>
+&lt;td>Use a separate confirmation and a disposable row. Verify removal independently.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="best-practices-for-developers">Best Practices for Developers&lt;/h2>
-&lt;ul>
-&lt;li>&lt;strong>Naming strategy&lt;/strong>: Use descriptive display names to easily distinguish between multiple connectors.&lt;/li>
-&lt;li>&lt;strong>Auth clarity&lt;/strong>: Understand the differences between Trusted Connection and SQL authentication—choose based on your deployment model.&lt;/li>
-&lt;li>&lt;strong>Leverage Cloud Connect&lt;/strong> for local development access without exposing servers directly.&lt;/li>
-&lt;li>&lt;strong>Secure access appropriately&lt;/strong>: Use role-based restrictions to uphold data integrity.&lt;/li>
-&lt;li>&lt;strong>Use dynamic binding&lt;/strong>: Rely on automatic column binding to reduce manual configuration.&lt;/li>
-&lt;li>&lt;strong>Test thoroughly&lt;/strong>: Especially when switching between local and remote SQL Servers or between authentication methods.&lt;/li>
-&lt;/ul></description></item><item><title>Platform: Office 365</title><link>https://docs.kianda.com/platform/connectors/office-365/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/office-365/</guid><description>
+&lt;p>Use distinct connection names for test and production. Keep the primary key available even when &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">hiding a List column&lt;/a>. After changing the database, gateway or authentication method, repeat both an allowed operation and one that should be denied. If a form needs to update multiple tables together, &lt;a href="https://docs.kianda.com/build-with-sql/release/">plan the transaction and recovery&lt;/a> with the database owner.&lt;/p></description></item><item><title>Platform: Office 365</title><link>https://docs.kianda.com/platform/connectors/office-365/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/platform/connectors/office-365/</guid><description>
 &lt;p>One of the datasources available in Kianda is a connector to Office 365. Kianda has the ability to read users’ profiles, extract data, update users and groups and enable Single Sign-On (SSO). The Office 365 datasource can be used for example to automatically import users using a scheduled task within Kianda or with individual Kianda processes to update the configuration of users and groups within Office 365.&lt;/p>
 &lt;h2 id="when-to-use">When to use&lt;/h2>
 &lt;p>If you have an Office 365 subscription, you can create an Office 365 data connector so that Kianda can access data and manipulate data at that data source.&lt;/p>

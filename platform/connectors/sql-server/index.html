@@ -16,16 +16,15 @@
 <link rel=icon type=image/png href=/favicons/android-96x96.png sizes=96x96>
 <link rel=icon type=image/png href=/favicons/android-144x144.png sizes=144x144>
 <link rel=icon type=image/png href=/favicons/android-192x192.png sizes=192x192>
-<title>SQL Server connector | Kianda low-code platform for business process automation</title><meta name=description content="Overview
-The SQL Server connector enables reliable interaction with SQL Server databases within Kianda. It supports full CRUD (Create, Read, Update, …">
+<title>SQL Server connector | Kianda low-code platform for business process automation</title><meta name=description content="Connect Kianda to a SQL Server database, select the right authentication and gateway, and test a lookup and row update using a known key.">
 <meta property="og:title" content="SQL Server connector">
-<meta property="og:description" content>
+<meta property="og:description" content="Connect Kianda to a SQL Server database, select the right authentication and gateway, and test a lookup and row update using a known key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.kianda.com/platform/connectors/sql-server/">
 <meta itemprop=name content="SQL Server connector">
-<meta itemprop=description content><meta name=twitter:card content="summary">
+<meta itemprop=description content="Connect Kianda to a SQL Server database, select the right authentication and gateway, and test a lookup and row update using a known key."><meta name=twitter:card content="summary">
 <meta name=twitter:title content="SQL Server connector">
-<meta name=twitter:description content>
+<meta name=twitter:description content="Connect Kianda to a SQL Server database, select the right authentication and gateway, and test a lookup and row update using a known key.">
 <link rel=preload href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css as=style>
 <link href=/scss/main.min.e03a1ebb0b2299856907fd9def884012773322c89173b89906d5321f161e383f.css rel=stylesheet integrity>
 <script src=https://code.jquery.com/jquery-3.5.1.min.js integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
@@ -44,14 +43,14 @@ The SQL Server connector enables reliable interaction with SQL Server databases 
 <a class="nav-link active" href=/><span class=active>Documentation</span></a>
 </li><li class="nav-item mr-4 mb-2 mb-lg-0">
 <a class=nav-link href="https://portal.kianda.com/public/signup?type=free-developer-account" target=_blank><span>Developer Sign-up</span></a>
-</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.636dfb2dd96204592241615b53cde3f3.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+</li></ul></div><div class="navbar-nav d-none d-lg-block"><input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.27138b5127a8f8bfbcfc8b312f7b0ccc.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 </div></nav></header><div class="container-fluid td-outer">
 <div class=td-main>
 <div class="row flex-xl-nowrap">
 <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
 <div id=td-sidebar-menu class=td-sidebar__inner>
 <form class="td-sidebar__search d-flex align-items-center">
-<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.636dfb2dd96204592241615b53cde3f3.json data-offline-search-base-href=/ data-offline-search-max-results=10>
+<input type=search class="form-control td-search-input" placeholder="&#xf002; Search this site…" aria-label="Search this site…" autocomplete=off data-offline-search-index-json-src=/offline-search-index.27138b5127a8f8bfbcfc8b312f7b0ccc.json data-offline-search-base-href=/ data-offline-search-max-results=10>
 <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type=button data-toggle=collapse data-target=#td-section-nav aria-controls=td-docs-nav aria-expanded=false aria-label="Toggle section navigation">
 </button>
 </form><nav class="collapse td-sidebar-nav foldable-nav" id=td-section-nav>
@@ -594,7 +593,44 @@ The SQL Server connector enables reliable interaction with SQL Server databases 
 <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-platformautomationscheduled-tasks-li>
 <input type=checkbox id=m-platformautomationscheduled-tasks-check>
 <label for=m-platformautomationscheduled-tasks-check><a href=/platform/automation/scheduled-tasks/ class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-platformautomationscheduled-tasks><span>Scheduled tasks</span></a></label>
-</li></ul></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-low-code-li>
+</li></ul></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-build-with-sql-li>
+<input type=checkbox id=m-build-with-sql-check>
+<label for=m-build-with-sql-check><a href=/build-with-sql/ title="Build a materials app with SQL Server" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-build-with-sql><span>Build with SQL</span></a></label>
+<ul class="ul-2 foldable">
+<li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqldatabase-li>
+<input type=checkbox id=m-build-with-sqldatabase-check>
+<label for=m-build-with-sqldatabase-check><a href=/build-with-sql/database/ title="Connect the PLM pilot database" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqldatabase><span>1. Connect the database</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlmaterial-form-li>
+<input type=checkbox id=m-build-with-sqlmaterial-form-check>
+<label for=m-build-with-sqlmaterial-form-check><a href=/build-with-sql/material-form/ title="Build a form that edits SQL data" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlmaterial-form><span>2. Build the General form</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlmaterials-page-li>
+<input type=checkbox id=m-build-with-sqlmaterials-page-check>
+<label for=m-build-with-sqlmaterials-page-check><a href=/build-with-sql/materials-page/ title="Put New material above the materials register" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlmaterials-page><span>3. Build the Materials page</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlload-material-li>
+<input type=checkbox id=m-build-with-sqlload-material-check>
+<label for=m-build-with-sqlload-material-check><a href=/build-with-sql/load-material/ title="Load one SQL row when the form opens" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlload-material><span>4. Load a material</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlsave-material-li>
+<input type=checkbox id=m-build-with-sqlsave-material-check>
+<label for=m-build-with-sqlsave-material-check><a href=/build-with-sql/save-material/ title="Create a material and update it on the next save" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlsave-material><span>5. Create and update</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlsafety-actions-li>
+<input type=checkbox id=m-build-with-sqlsafety-actions-check>
+<label for=m-build-with-sqlsafety-actions-check><a href=/build-with-sql/safety-actions/ title="Show Safety and Actions alongside General" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlsafety-actions><span>6. Add Safety and Actions</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlrevisions-li>
+<input type=checkbox id=m-build-with-sqlrevisions-check>
+<label for=m-build-with-sqlrevisions-check><a href=/build-with-sql/revisions/ title="Compare two revisions without changing the released film" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlrevisions><span>7. Compare revisions</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlapprovals-li>
+<input type=checkbox id=m-build-with-sqlapprovals-check>
+<label for=m-build-with-sqlapprovals-check><a href=/build-with-sql/approvals/ title="Build the approval inbox and trace a decision" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlapprovals><span>8. Build the approval inbox</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlrelease-li>
+<input type=checkbox id=m-build-with-sqlrelease-check>
+<label for=m-build-with-sqlrelease-check><a href=/build-with-sql/release/ title="Decide which revision Production can use" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlrelease><span>9. Review and release</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqldelete-material-li>
+<input type=checkbox id=m-build-with-sqldelete-material-check>
+<label for=m-build-with-sqldelete-material-check><a href=/build-with-sql/delete-material/ title="Delete one disposable material by ID" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqldelete-material><span>10. Delete a practice row</span></a></label>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-build-with-sqlchecks-li>
+<input type=checkbox id=m-build-with-sqlchecks-check>
+<label for=m-build-with-sqlchecks-check><a href=/build-with-sql/checks/ title="Test the app from link to database" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id=m-build-with-sqlchecks><span>11. Test and troubleshoot</span></a></label>
+</li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-low-code-li>
 <input type=checkbox id=m-low-code-check>
 <label for=m-low-code-check><a href=/low-code/ title="Building Apps with Kianda’s Low-Code Platform" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id=m-low-code><span>Low-code development</span></a></label>
 <ul class="ul-2 foldable">
@@ -757,27 +793,24 @@ The SQL Server connector enables reliable interaction with SQL Server databases 
 </li><li class="breadcrumb-item active" aria-current=page>
 <a href=https://docs.kianda.com/platform/connectors/sql-server/>SQL Server connector</a>
 </li></ol></nav><div class=td-content>
-<h1>SQL Server connector</h1><header class=article-meta>
-</header><h2 id=overview>Overview</h2><p>The <strong>SQL Server connector</strong> enables reliable interaction with SQL Server databases within Kianda. It supports full CRUD (Create, Read, Update, Delete) operations on tables using Kianda’s <strong>Data Rules</strong>, making it possible to integrate SQL Server-driven data flows into Kianda-powered forms, dashboards, and processes. Note: table-level operations are supported; however, creating or deleting tables is <strong>not</strong> permitted.</p><hr>
-<h2 id=when-to-use>When to Use</h2><p>Ideal for applications requiring dynamic access, modification, or display of data residing in SQL Server tables. You can bind table data directly to input components such as list controls.</p><hr>
-<h2 id=prerequisites>Prerequisites</h2><ol>
-<li>Ensure there’s at least one <strong>existing database</strong> on the SQL Server you can connect to.</li><li>Use a login that has the appropriate permissions to establish a functioning connection to the target database.</li></ol><hr>
-<h2 id=configuration-steps>Configuration Steps</h2><h3 id=1-access-the-connector-setup>1. Access the Connector Setup</h3><ul>
-<li>Navigate to <strong>Administration → Data sources</strong> in Kianda.</li><li>Click <strong>Add new</strong>, then select <strong>SQL Server</strong>.</li></ul><h3 id=2-fill-in-connection-details>2. Fill in Connection Details</h3><p>Provide the following information on the configuration screen:</p><ul>
-<li><strong>Display name</strong>: A friendly identifier for the connector (e.g., <code>EmployeeDB Connector</code>).</li><li><strong>Server</strong>: Hostname or IP of the SQL Server (e.g., <code>localhost</code>, <code>192.168.1.5</code>).</li><li><strong>Database</strong>: Name of the target database (e.g., <code>HR_Records</code>).</li></ul><h4 id=optional-authentication-settings>Optional Authentication Settings</h4><ul>
-<li><strong>Trusted connection</strong>: Use Windows authentication. When enabled, Kianda Cloud Connect is automatically used.</li><li><strong>User / Password</strong>: SQL authentication if Trusted Connection is not used (requires SQL authenticatication).</li></ul><h4 id=using-local-sql-server-with-kianda-cloud-connect>Using Local SQL Server with Kianda Cloud Connect</h4><p>If your SQL Server is running locally:</p><ul>
-<li>Enable <strong>Use Kianda Cloud Connect</strong> to bridge your local PC and Kianda.</li><li>Choose your machine from the <strong>Connectors</strong> list to complete the setup.</li></ul><h3 id=3-validate-and-save>3. Validate and Save</h3><ul>
-<li>Click <strong>Test connection</strong>. A successful response should display “Connection test succeeded.”</li><li>Click <strong>Save</strong> to commit your configuration (notification: “Details saved successfully”).</li></ul><h3 id=4-secure-connection-access>4. Secure Connection Access</h3><ul>
-<li>Click <strong>Security</strong> and define Admins and Users who can manage or interact with this data source.</li></ul><h3 id=5-exit-setup>5. Exit Setup</h3><p>Click <strong>Close</strong> to return to the Data Sources management view.</p><hr>
-<h2 id=local-server-connection-walkthrough>Local Server Connection Walkthrough</h2><p><em>(Optional: Use when working with SQL Server on your development machine)</em></p><ol>
-<li>Follow the connector setup steps above.</li><li>Enter <code>localhost</code> as the <strong>Server</strong> and the target <strong>Database</strong> name (e.g., <code>GreenITR</code>).</li><li>Enable <strong>Trusted connection</strong> and <strong>Use Kianda Cloud Connect</strong>.</li><li>Select the local PC as the connector target.</li><li>Test and save the connection.</li></ol><p><img src=/images/sql-server-example.jpg alt="SQL Server connection example"></p><hr>
-<h2 id=table-level-parameters>Table-Level Parameters</h2><p>Unlike other connectors, SQL Server connections don’t expose built-in parameters. Instead, when you bind a table—say, <code>Employee</code>—its <strong>columns</strong> populate dynamically into Kianda form controls such as:</p><ul>
-<li><strong>Display field</strong></li><li><strong>Value field</strong></li><li><strong>Sort by</strong></li></ul><p>These options adapt to whatever columns exist in the chosen table.
-<img src=/images/sql-server-employee.jpg alt="Connecting employee table to list field"></p><p>The list of parameters displayed in the the <strong>Display field</strong>, <strong>Value field</strong> and <strong>Sort by</strong> field will match the columns that we have in the <strong>Employee</strong> table, see image below:</p><p><img src=/images/sql-server-columns.jpg alt="columns in a table"></p><hr>
-<h2 id=post-setup-next-steps>Post-Setup: Next Steps</h2><p>With your SQL Server connector configured and secured, you can now:</p><ul>
-<li>Use Kianda’s <strong>List control</strong> to bind SQL table data to form dropdowns, lists, or tables.</li><li>Leverage Data Rules like <strong>Find item</strong>, <strong>Create item</strong>, <strong>Update item</strong>, and <strong>Delete item</strong> to integrate CRUD operations into your form-driven logic. You can map form fields as query parameters directly to form fields.</li></ul><hr>
-<h2 id=best-practices-for-developers>Best Practices for Developers</h2><ul>
-<li><strong>Naming strategy</strong>: Use descriptive display names to easily distinguish between multiple connectors.</li><li><strong>Auth clarity</strong>: Understand the differences between Trusted Connection and SQL authentication—choose based on your deployment model.</li><li><strong>Leverage Cloud Connect</strong> for local development access without exposing servers directly.</li><li><strong>Secure access appropriately</strong>: Use role-based restrictions to uphold data integrity.</li><li><strong>Use dynamic binding</strong>: Rely on automatic column binding to reduce manual configuration.</li><li><strong>Test thoroughly</strong>: Especially when switching between local and remote SQL Servers or between authentication methods.</li></ul><div class=section-index>
+<h1>SQL Server connector</h1><div class=lead>Connect Kianda to a SQL Server database, select the right authentication and gateway, and test a lookup and row update using a known key.</div><header class=article-meta>
+</header><h2 id=overview>Overview</h2><p>The <strong>SQL Server connector</strong> lets a Kianda application read and change rows in an existing database. A List field can show names from a table. A dashboard can read a view that combines several tables. Data rules can create, find, update and delete individual records when the connected account has permission. Create or change the database schema with database administration tools.</p><p><a href=/build-with-sql/>Build a materials app with SQL Server</a> includes a practice database, a relationship diagram and two exercises you can try without connecting a server.</p><h2 id=when-to-use>When to Use</h2><p>Use a SQL connection when the current data already lives in SQL Server. You can look up a category while saving a request in Kianda, or use Kianda as the editor and <a href=/build-with-sql/save-material/>write the material directly to SQL</a>. Decide which system owns each record and which key you will use to reopen it.</p><h2 id=prerequisites>Prerequisites</h2><ul>
+<li>Check <a href=/platform/connectors/>existing data sources</a> before adding one. To register a connection you need <strong>Administrator</strong> or <strong>Manage datasources</strong> access.</li><li>Ask the database owner for the server and database names, the authentication method and an account with the access needed for the planned operations. Identify one test row and its primary key.</li><li>Confirm where the server can be reached from. For a private network, identify a suitable <a href=/platform/connectors/kianda-cloud-connect/>Kianda Cloud Connect</a> host.</li></ul><h2 id=configuration-steps>Configuration Steps</h2><h3 id=1-access-the-connector-setup>1. Access the Connector Setup</h3><p>Open <strong>Administration > Data sources > Add new</strong> and select <strong>SQL Server</strong>. Select an existing connection by name if you only need to inspect it.</p><h3 id=2-fill-in-connection-details>2. Fill in Connection Details</h3><table>
+<thead>
+<tr>
+<th>Setting</th><th>What to enter</th></tr></thead><tbody>
+<tr>
+<td><strong>Display name</strong></td><td>The name designers select, for example <code>Kianda PLM Pilot</code>. Include the environment if several connections look similar.</td></tr><tr>
+<td><strong>Server</strong></td><td>The SQL Server host name or address reachable from the connection host.</td></tr><tr>
+<td><strong>Database</strong></td><td>The actual database name, for example <code>KiandaPLMPilot</code> or <code>PLM</code>. The display name can be different.</td></tr></tbody></table><h4 id=optional-authentication-settings>Optional Authentication Settings</h4><p>For Windows authentication choose <strong>Trusted connection</strong>. This uses Kianda Cloud Connect. Verify which Windows identity reaches the database from that host. For SQL authentication leave <strong>Trusted connection</strong> off and supply the authorised SQL <strong>User</strong> and <strong>Password</strong> in the connection settings. The server must accept that authentication method.</p><h4 id=using-local-sql-server-with-kianda-cloud-connect>Using Local SQL Server with Kianda Cloud Connect</h4><p>If the database is on a private network, use <strong>Use Kianda Cloud Connect</strong> and choose the registered machine under <strong>Connectors</strong>. Confirm that this machine can reach the server and database. See <a href=/platform/connectors/data-gateway/>Data gateway</a> for the network path.</p><h3 id=3-validate-and-save>3. Validate and Save</h3><p>Select <strong>Test connection</strong>. After a successful test, select <strong>Save</strong> and check the confirmation. A successful connection alone does not demonstrate that the account can read a particular view or update a table.</p><h3 id=4-secure-connection-access>4. Secure Connection Access</h3><p>Open <strong>Security</strong>. Check <strong>Connection administrators</strong> and <strong>Connection users</strong> separately. Where row restrictions are needed, check the available <a href=/platform/connectors/connection-security/>server-side filters and operation coverage</a> with the database owner. Confirm the settings, save the connection and check it again with a test user.</p><h3 id=5-exit-setup>5. Exit Setup</h3><p>Select <strong>Close</strong>. Open the source picker in a <strong>Find items</strong> rule. Expand the database, then <strong>Tables</strong> or <strong>Views</strong>. Choose the object you intend to query. If it is absent, recheck the selected database and the account’s access.</p><h2 id=local-server-connection-walkthrough>Local Server Connection Walkthrough</h2><p>Suppose SQL Server and Cloud Connect run on the same development PC. Set <strong>Server</strong> to <code>localhost</code> and <strong>Database</strong> to the existing test database, for example <code>GreenITR</code>. For Windows authentication select <strong>Trusted connection</strong>, check <strong>Use Kianda Cloud Connect</strong>, choose that PC, then test and save. If SQL Server is on another machine, use its name as seen from the Cloud Connect host.</p><p><img src=/images/sql-server-example.jpg alt="Example SQL Server data source with connection and gateway settings."></p><h2 id=table-level-parameters>Table-Level Parameters</h2><p>The selected table or view supplies the available columns. For example, on a <a href=/platform/controls/input/list/>List field</a> set <strong>List source</strong> to <strong>Data source</strong>, choose the SQL connection and select the employee table. Use a readable name for <strong>Display field</strong>, a stable key for <strong>Value field</strong> and a suitable column for <strong>Sort by</strong>.</p><p><img src=/images/sql-server-employee.jpg alt="The data source picker with dbo.Employee selected under Tables."></p><p>Compare the available columns with the table in SQL Server. In the <a href=/build-with-sql/material-form/>materials example</a>, the equivalent choices are <code>CategoryName</code>, <code>CategoryID</code> and <code>CategoryName</code>.</p><p><img src=/images/sql-server-columns.jpg alt="The employee List shows FirstName in both fields and PersonID in the available column list."></p><p><em>The screenshot illustrates the available columns. For a lookup that reopens one employee, change <strong>Value field</strong> to <code>PersonID</code>. Two employees can have the same first name.</em></p><h2 id=post-setup-next-steps>Post-Setup: Next Steps</h2><table>
+<thead>
+<tr>
+<th>Operation</th><th>How to check it with a practice row</th></tr></thead><tbody>
+<tr>
+<td><a href=/build-with-sql/load-material/>Find items</a></td><td>Filter by the known ID. Check the returned ID and name, then try a missing ID.</td></tr><tr>
+<td><a href=/build-with-sql/save-material/>Create item</a></td><td>Map required values to a base table. Capture the SQL-generated key on success.</td></tr><tr>
+<td><a href=/platform/rules/data/update-item/>Update item</a></td><td>Filter by the returned key. Map only the intended changes and read the row back.</td></tr><tr>
+<td><a href=/build-with-sql/delete-material/>Delete item</a></td><td>Use a separate confirmation and a disposable row. Verify removal independently.</td></tr></tbody></table><h2 id=best-practices-for-developers>Best Practices for Developers</h2><p>Use distinct connection names for test and production. Keep the primary key available even when <a href=/build-with-sql/materials-page/>hiding a List column</a>. After changing the database, gateway or authentication method, repeat both an allowed operation and one that should be denied. If a form needs to update multiple tables together, <a href=/build-with-sql/release/>plan the transaction and recovery</a> with the database owner.</p><div class=section-index>
 </div></div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
 <li>
 </li><li>

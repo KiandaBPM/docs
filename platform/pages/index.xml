@@ -53,6 +53,7 @@
 &lt;p>&lt;em>The partner selection appears in workspaces that offer this source.&lt;/em>&lt;/p>
 &lt;h3 id="choosing-data-from-a-data-source">Choosing data from a Data source&lt;/h3>
 &lt;p>Choose &lt;strong>Data source&lt;/strong> &amp;gt; &lt;strong>Select data source&lt;/strong>. Search or expand the source tree to select the required list or collection. Use &lt;strong>Data source filter&lt;/strong> to limit the returned rows. Check the &lt;a href="https://docs.kianda.com/platform/connectors/">connector&lt;/a> and the returned fields. A row from an external system may have its own identifier and actions. Do not assume it opens a Kianda form.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">Build a SQL materials register&lt;/a> to see how to include a hidden key in &lt;strong>List fields&lt;/strong>, pass it to a new form from a custom column and use a separate &lt;strong>Link&lt;/strong> widget above the List for new items.&lt;/p>
 &lt;h3 id="filter-options">Filter options&lt;/h3>
 &lt;p>A designer sets the initial view. A reader can then narrow it using the tools you enable. Several controls can be active at once.&lt;/p>
 &lt;table>
@@ -869,6 +870,7 @@ hide_summary: true -->
 &lt;p>Select &lt;strong>New Process&lt;/strong>. Search &lt;strong>Target process&lt;/strong> by name and select the process the user should start. Leave &lt;strong>Show in dialog?&lt;/strong> clear for normal navigation. Select it to open the form in a dialog over the dashboard. Choose a dialog when the task fits comfortably in the available space. Check longer forms on a phone.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-process.jpg" alt="New Process selected with a target process, Show in dialog, QueryString parameters and Append query.">&lt;/p>
 &lt;p>Opening a process can run its on-load rules. Check these rules before testing, especially if they create records or call another system.&lt;/p>
+&lt;p>For a SQL register, put a &lt;strong>New material&lt;/strong> Link widget above the List and leave its query parameters empty. The &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">Open button in each row&lt;/a> uses the same starting form with a material ID.&lt;/p>
 &lt;h3 id="open-a-dashboard">Open a dashboard&lt;/h3>
 &lt;p>Select &lt;strong>Dashboard&lt;/strong>, then choose the page under &lt;strong>Target dashboard&lt;/strong>. Check the target&amp;rsquo;s audience and whether readers should arrive with a particular filter already selected. A dashboard link can lead someone to a table of records even if the destination is hidden from the side menu.&lt;/p>
 &lt;p>&lt;img src="https://docs.kianda.com/images/page-guide-destination.jpg" alt="A link labelled Purchase register uses the Dashboard option and targets the Purchases page.">&lt;/p>

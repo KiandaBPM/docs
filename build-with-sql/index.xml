@@ -1,0 +1,1009 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kianda low-code platform for business process automation – Build a materials app with SQL Server</title><link>https://docs.kianda.com/build-with-sql/</link><description>Recent content in Build a materials app with SQL Server on Kianda low-code platform for business process automation</description><generator>Hugo -- gohugo.io</generator><atom:link href="https://docs.kianda.com/build-with-sql/index.xml" rel="self" type="application/rss+xml"/><item><title>Build-With-Sql: Connect the PLM pilot database</title><link>https://docs.kianda.com/build-with-sql/database/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/database/</guid><description>
+&lt;p>Use a SQL table when you need to change a specific row. Use a view to give readers the columns they need from several tables. For example, a material holds a category number. A register can show the category name and the released revision alongside it.&lt;/p>
+&lt;p>&lt;strong>Already connected?&lt;/strong> Skip the installation and go to &lt;a href="#inspect-the-source-in-designer">Inspect the source in Designer&lt;/a>. Keep existing pilot edits. The initial counts apply to a fresh seed.&lt;/p>
+&lt;h2 id="set-up-an-empty-pilot">Set up an empty pilot&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/downloads/kianda-plm-pilot.zip">Download the four SQL scripts together (ZIP)&lt;/a>&lt;/p>
+&lt;p>The scripts target SQL Server 2019 or later and Azure SQL Database. Extract the archive. Run each complete file separately with autocommit enabled. Use a &lt;strong>dedicated empty database&lt;/strong>. The account used to install the schema can be different from the one Kianda uses.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>File&lt;/th>
+&lt;th>Where to run it&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>00_Create_Database.sql&lt;/code>&lt;/td>
+&lt;td>SQL Server, in &lt;code>master&lt;/code>, once. Skip for an existing empty database. For Azure SQL Database, provision the database first.&lt;/td>
+&lt;td>Creates &lt;code>KiandaPLMPilot&lt;/code>. Open a fresh connection directly to that database.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>01_Create_Schema.sql&lt;/code>&lt;/td>
+&lt;td>In the empty pilot&lt;/td>
+&lt;td>Creates 10 tables and 6 views. Stops if it finds existing user tables other than &lt;code>sysdiagrams&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>02_Seed_Pilot.sql&lt;/code>&lt;/td>
+&lt;td>In the same pilot&lt;/td>
+&lt;td>Adds fictional examples. A subsequent run leaves the seeded database and later edits intact.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>03_Check_Pilot.sql&lt;/code>&lt;/td>
+&lt;td>In the same pilot, whenever you need to check the data&lt;/td>
+&lt;td>Reports counts, the film example, inconsistent task/decision pairs and the practice material. Reads only.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If your database has a different name, set &lt;code>@ExpectedDatabase&lt;/code> in files &lt;strong>01, 02 and 03&lt;/strong> to match before running them. For example, if it is called &lt;code>PLM&lt;/code>, use &lt;code>N'PLM'&lt;/code>. Connect to the matching database too. Changing the variable does not change the active connection. The scripts do not create logins, grant permissions or send notifications.&lt;/p>
+&lt;h2 id="read-the-diagram">Read the diagram&lt;/h2>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-schema.svg">&lt;img src="https://docs.kianda.com/images/plm-schema.svg" alt="Ten pilot tables. Materials link to categories, suppliers, revisions and actions. Each revision has its own specifications, safety assessment and approval tasks. Each decision belongs to a task.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Select the diagram to enlarge it. Arrows run from a parent to a dependent table. PK means primary key, FK foreign key and UQ unique. The dashed line is optional.&lt;/em>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Keep this key&lt;/th>
+&lt;th>What it identifies&lt;/th>
+&lt;th>Where to use it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>MaterialID&lt;/code>&lt;/td>
+&lt;td>One material, even if its name changes&lt;/td>
+&lt;td>Register link, General form, supplier links and actions&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>RevisionID&lt;/code>&lt;/td>
+&lt;td>One version of that material&lt;/td>
+&lt;td>Specification, safety assessment and approval tasks&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>TaskID&lt;/code>&lt;/td>
+&lt;td>One department’s assignment in one review round&lt;/td>
+&lt;td>Review link and decision&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>ActionID&lt;/code>&lt;/td>
+&lt;td>A particular follow-up action&lt;/td>
+&lt;td>Update that action alone&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;code>MaterialCode&lt;/code> to recognise a material, for example &lt;code>MAT-00124&lt;/code>. SQL generates &lt;code>MaterialID&lt;/code>. The number in the code and the primary key can be different. Even &lt;strong>revision 2&lt;/strong> only has meaning within a particular material.&lt;/p>
+&lt;h2 id="inspect-the-source-in-designer">Inspect the source in Designer&lt;/h2>
+&lt;ol>
+&lt;li>Ask the administrator for the pilot’s &lt;a href="https://docs.kianda.com/platform/connectors/sql-server/">SQL Server data source&lt;/a> or register it as &lt;strong>Kianda PLM Pilot&lt;/strong>. The display name in Kianda can differ from the database name. Allow the practice account to read the required data and to insert and update &lt;code>dbo.Materials&lt;/code>. The first five lessons need no delete rights.&lt;/li>
+&lt;li>In &lt;a href="https://docs.kianda.com/platform/designer/">Designer&lt;/a>, open a practice design. Select &lt;strong>Add a rule &amp;gt; Data &amp;gt; Find items&lt;/strong>. Choose &lt;strong>Select data source &amp;gt; Kianda PLM Pilot&lt;/strong> and expand the database. Its name may be &lt;strong>PLM&lt;/strong> or &lt;strong>KiandaPLMPilot&lt;/strong>.&lt;/li>
+&lt;li>Expand &lt;strong>Tables &amp;gt; dbo.Materials&lt;/strong>. Confirm that &lt;code>MaterialID&lt;/code>, &lt;code>MaterialCode&lt;/code>, &lt;code>MaterialName&lt;/code>, &lt;code>CategoryID&lt;/code> and &lt;code>UnitOfMeasure&lt;/code> are available for mapping. Under &lt;strong>Views&lt;/strong>, find &lt;code>dbo.vwMaterialRegister&lt;/code>. Close the inspection rule without saving an unfiltered query.&lt;/li>
+&lt;li>Run the check script or have the database owner confirm the baseline below. If a table is missing, verify the database, schema and the connected account’s access before changing any mappings.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>View&lt;/th>
+&lt;th style="text-align:right">Rows at first seed&lt;/th>
+&lt;th>What one row represents&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>vwMaterialRegister&lt;/code>&lt;/td>
+&lt;td style="text-align:right">50&lt;/td>
+&lt;td>A material, including those with no revision&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>vwMaterialRevisions&lt;/code>&lt;/td>
+&lt;td style="text-align:right">61&lt;/td>
+&lt;td>A revision with its safety review, if present&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>vwMaterialActions&lt;/code>&lt;/td>
+&lt;td style="text-align:right">19&lt;/td>
+&lt;td>A follow-up for a material or one revision&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>vwApprovalInbox&lt;/code>&lt;/td>
+&lt;td style="text-align:right">12&lt;/td>
+&lt;td>An outstanding task on a revision under review&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>vwApprovalHistory&lt;/code>&lt;/td>
+&lt;td style="text-align:right">143&lt;/td>
+&lt;td>A recorded decision&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>vwReleasedMaterials&lt;/code>&lt;/td>
+&lt;td style="text-align:right">37&lt;/td>
+&lt;td>A material with a released revision&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Check your starting point.&lt;/strong> Look up &lt;code>MAT-00124&lt;/code>. You should see &lt;strong>Packaging film&lt;/strong>, released revision &lt;strong>1&lt;/strong> and latest revision &lt;strong>2&lt;/strong> with status &lt;strong>Under review&lt;/strong>. Write down the returned &lt;code>MaterialID&lt;/code> for your own database. You will use it to check the links.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/material-form/">Next, build the General form&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Build a form that edits SQL data</title><link>https://docs.kianda.com/build-with-sql/material-form/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/material-form/</guid><description>
+&lt;p>A user needs to create a carton sleeve and later correct its name. Give them one editor for both tasks. Opening the editor starts a fresh form. The values last for that visit unless a rule sends them to SQL Server.&lt;/p>
+&lt;p>Use this pattern when the business already manages its records in a database. Choose a &lt;a href="https://docs.kianda.com/quick-start/">Kianda workflow&lt;/a> when you want to resume a saved form or use native process assignments and history.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-general.jpg">&lt;img src="https://docs.kianda.com/images/plm-general.jpg" alt="General shows Packaging film, Flexible films and kg, with Save material and Close below. Safety and Actions appear as tabs.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The finished editor with a material loaded. Start with General. You will add Safety and Actions after the first successful write.&lt;/em>&lt;/p>
+&lt;h2 id="create-the-design">Create the design&lt;/h2>
+&lt;ol>
+&lt;li>Check that you can use the &lt;a href="https://docs.kianda.com/build-with-sql/database/">pilot connection&lt;/a>. In &lt;strong>Administration &amp;gt; Designer&lt;/strong>, choose &lt;strong>Add new process&lt;/strong>. Enter &lt;strong>PLM Material&lt;/strong> and check the suggested ID. The examples use &lt;code>plm-material&lt;/code>. Use your actual ID in links.&lt;/li>
+&lt;li>Edit the first &lt;a href="https://docs.kianda.com/platform/designer/forms/">form&lt;/a> with its pencil. Set &lt;strong>Title&lt;/strong> to &lt;strong>General&lt;/strong>. Leave &lt;strong>Activate with&lt;/strong> blank on this form.&lt;/li>
+&lt;li>Add the controls below from &lt;strong>Input&lt;/strong>. Select each control to set its title and &lt;a href="https://docs.kianda.com/platform/controls/">properties&lt;/a>. Use distinct field names throughout the design. The names below are examples. Keep the two ID fields separate.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Title&lt;/th>
+&lt;th>Control and suggested name&lt;/th>
+&lt;th>Settings&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Requested ID&lt;/td>
+&lt;td>Text box, &lt;code>requestedId&lt;/code>&lt;/td>
+&lt;td>Blank, optional. Clear &lt;strong>Visible&lt;/strong>. Holds the value supplied in the address.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material ID&lt;/td>
+&lt;td>Text box, &lt;code>materialId&lt;/code>&lt;/td>
+&lt;td>Blank, optional. Clear &lt;strong>Visible&lt;/strong>. Only a successful SQL read or insert fills it.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material code&lt;/td>
+&lt;td>Text box, &lt;code>materialCode&lt;/code>&lt;/td>
+&lt;td>Required. Up to 32 characters. Use a unique code.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material name&lt;/td>
+&lt;td>Text box, &lt;code>materialName&lt;/code>&lt;/td>
+&lt;td>Required. Up to 160 characters.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Category&lt;/td>
+&lt;td>List, &lt;code>category&lt;/code>&lt;/td>
+&lt;td>Required. Show a name, return the category key.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Unit of measure&lt;/td>
+&lt;td>Text box, &lt;code>unitOfMeasure&lt;/code>&lt;/td>
+&lt;td>Required. Up to 24 characters, for example &lt;code>each&lt;/code> or &lt;code>kg&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The lengths come from the pilot schema. Enforce them in the editor as well. If you need to watch the keys during testing, show them &lt;strong>read-only&lt;/strong> in your private design. Hide them again afterwards. A hidden field is still part of the form. It cannot grant or enforce access to a row.&lt;/p>
+&lt;h2 id="give-the-user-a-choice-of-categories">Give the user a choice of categories&lt;/h2>
+&lt;ol>
+&lt;li>Select &lt;strong>Category&lt;/strong>. In the &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List field&lt;/a>, choose &lt;strong>Dropdown&lt;/strong> and set &lt;strong>List source&lt;/strong> to &lt;strong>Data source&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Datasource&lt;/strong>, select &lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Tables &amp;gt; dbo.MaterialCategories&lt;/strong>. Confirm the selection.&lt;/li>
+&lt;li>Set &lt;strong>Display field&lt;/strong> to &lt;code>CategoryName&lt;/code>, &lt;strong>Value field&lt;/strong> to &lt;code>CategoryID&lt;/code> and &lt;strong>Sort by&lt;/strong> to &lt;code>CategoryName&lt;/code>. Keep the initial selection empty.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Check it.&lt;/strong> In &lt;strong>Run&lt;/strong>, open the list. The pilot has six categories. Choose &lt;strong>Paper and board&lt;/strong>. The user sees the label. The value to send to &lt;code>dbo.Materials.CategoryID&lt;/code> is the numeric key. When you reopen the record you will map that same number back to this List.&lt;/p>
+&lt;h2 id="decide-what-the-buttons-do">Decide what the buttons do&lt;/h2>
+&lt;p>A button’s rules determine what gets saved. Renaming a button leaves its existing rules in place. In this practice design only, select each &lt;a href="https://docs.kianda.com/platform/controls/actions/button/">Button&lt;/a> by its handle and expand &lt;strong>Rules&lt;/strong>.&lt;/p>
+&lt;ol>
+&lt;li>Remove the default &lt;strong>Save&lt;/strong> button if present. It would offer a second path that saves a Kianda record.&lt;/li>
+&lt;li>Select &lt;strong>Submit&lt;/strong>. Remove the default &lt;strong>Submit process&lt;/strong>, &lt;strong>Save process&lt;/strong> and &lt;strong>Close&lt;/strong> rules. Rename the button &lt;strong>Save material&lt;/strong> and keep &lt;strong>Perform validation&lt;/strong> selected. Leave its SQL actions empty until &lt;a href="https://docs.kianda.com/build-with-sql/save-material/">lesson 5&lt;/a>.&lt;/li>
+&lt;li>Keep a separate &lt;strong>Close&lt;/strong> button with &lt;strong>Close&lt;/strong> alone. Allow users to leave an incomplete form without validation. Check for other saving or submitting actions, including any &lt;a href="https://docs.kianda.com/platform/designer/forms/quick-actions/">quick actions&lt;/a> you have enabled.&lt;/li>
+&lt;li>Save the &lt;strong>design&lt;/strong> in Designer. Use &lt;strong>Run&lt;/strong> and try the empty &lt;strong>Save material&lt;/strong> button. Expect the four required fields to flag missing values. &lt;strong>Close&lt;/strong> should let you leave.&lt;/li>
+&lt;/ol>
+&lt;p>There is no draft to come back to if you close now. Later, Close will discard only the unsent edits. It cannot undo a write that SQL has already accepted.&lt;/p>
+&lt;p>Check &lt;a href="https://docs.kianda.com/security/process-level-security/">process access&lt;/a>, page audience and &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">connection access&lt;/a> separately. Use an isolated test audience. Make the design available to those testers through your normal &lt;a href="https://docs.kianda.com/quick-start/publish-your-process/">publication steps&lt;/a>. After changing rules, save and test the version the page actually opens.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">Next, put New material above the register&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Put New material above the materials register</title><link>https://docs.kianda.com/build-with-sql/materials-page/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/materials-page/</guid><description>
+&lt;p>Give people two ways into the same &lt;a href="https://docs.kianda.com/build-with-sql/material-form/">General form&lt;/a>. &lt;strong>New material&lt;/strong> belongs at the top because there is no row to select yet. &lt;strong>Open&lt;/strong> belongs on each row because that row supplies the key.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-start.jpg">&lt;img src="https://docs.kianda.com/images/plm-start.jpg" alt="A separate New material tile sits above a SQL register with an Open button at the right of each row.">&lt;/a>&lt;/p>
+&lt;h2 id="start-with-the-link-widget">Start with the Link widget&lt;/h2>
+&lt;ol>
+&lt;li>From a dashboard, select &lt;strong>Create a new page&lt;/strong>. Enter &lt;strong>Materials&lt;/strong>, check the generated name and set &lt;strong>Group&lt;/strong> to &lt;strong>PLM&lt;/strong>. Use &lt;strong>Visible to&lt;/strong> to limit the &lt;a href="https://docs.kianda.com/platform/pages/">page&lt;/a> to the pilot team.&lt;/li>
+&lt;li>In &lt;strong>Edit current page&lt;/strong>, choose &lt;strong>Link&lt;/strong>. In &lt;strong>Add widget&lt;/strong>, enter &lt;strong>New material&lt;/strong>. Give the widget a full row. You can hide the widget header so the label appears just once.&lt;/li>
+&lt;li>In &lt;strong>Edit button links&lt;/strong>, edit the first entry. Set &lt;strong>Link text&lt;/strong> to &lt;strong>New material&lt;/strong> and &lt;strong>Link description&lt;/strong> to &lt;code>Add a material to the SQL register&lt;/code>. Choose the plus icon if you want to match the example.&lt;/li>
+&lt;li>Select &lt;strong>New Process&lt;/strong>. Set &lt;strong>Target process&lt;/strong> to &lt;strong>PLM Material&lt;/strong>. Leave &lt;strong>Show in dialog?&lt;/strong> clear to open the form as a page. Leave &lt;strong>QueryString parameters&lt;/strong> empty and &lt;strong>Append query?&lt;/strong> off. Carrying a previous page’s &lt;code>materialId&lt;/code> into this link could reopen an existing material.&lt;/li>
+&lt;li>Confirm the link and widget with &lt;strong>OK&lt;/strong>, then save the page. Select &lt;strong>New material&lt;/strong>. Copy the path and query from the address bar. In this example they are &lt;code>/forms/plm-material?isNew=1&lt;/code>. Return to the page.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>List already on the page?&lt;/strong> In edit mode select &lt;strong>Move Widget&lt;/strong> on the Link, choose &lt;strong>Move Before&lt;/strong>, select &lt;strong>Material register&lt;/strong> and choose &lt;strong>Move&lt;/strong>. Save the page. See &lt;a href="https://docs.kianda.com/platform/pages/link/">Link widget settings&lt;/a> for display and audience options.&lt;/p>
+&lt;h2 id="read-the-register-from-sql">Read the register from SQL&lt;/h2>
+&lt;ol>
+&lt;li>Choose &lt;strong>Edit current page &amp;gt; List&lt;/strong>. Call the widget &lt;strong>Material register&lt;/strong>. Use &lt;strong>Update configuration&lt;/strong> (pencil) to reopen its data settings.&lt;/li>
+&lt;li>Set &lt;strong>Data from&lt;/strong> to &lt;strong>Data source&lt;/strong>. Select &lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Views &amp;gt; dbo.vwMaterialRegister&lt;/strong>. For a register of basic material fields alone, you can select &lt;strong>Tables &amp;gt; dbo.Materials&lt;/strong> instead. The view adds category names and the two revision numbers.&lt;/li>
+&lt;li>Turn off &lt;strong>Show &amp;lsquo;Add process&amp;rsquo; button?&lt;/strong> and &lt;strong>Show delete button?&lt;/strong> in this example. The Link above handles creation. Keep deletion out of the everyday register.&lt;/li>
+&lt;li>Under &lt;strong>List view fields&lt;/strong>, use &lt;strong>Design fields&lt;/strong> to add the SQL columns below. In &lt;strong>List fields&lt;/strong>, remove any unused default process columns. Edit the labels with the pencil.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-register-source.jpg">&lt;img src="https://docs.kianda.com/images/plm-register-source.jpg" alt="The data source picker shows Kianda PLM Pilot and six pilot views, with dbo.vwMaterialRegister selected.">&lt;/a>&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Field from the view&lt;/th>
+&lt;th>Column title&lt;/th>
+&lt;th>Why include it&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>MaterialCode&lt;/code>, &lt;code>MaterialName&lt;/code>&lt;/td>
+&lt;td>Code, Material&lt;/td>
+&lt;td>Recognise the item&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>CategoryName&lt;/code>, &lt;code>UnitOfMeasure&lt;/code>&lt;/td>
+&lt;td>Category, Unit&lt;/td>
+&lt;td>Check which item and unit the price refers to&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>ReleasedRevisionNumber&lt;/code>&lt;/td>
+&lt;td>Released revision&lt;/td>
+&lt;td>Which version Production can use&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>LatestRevisionNumber&lt;/code>, &lt;code>LatestStatus&lt;/code>&lt;/td>
+&lt;td>Latest revision, Latest status&lt;/td>
+&lt;td>What is being proposed or reviewed&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>MaterialID&lt;/code>&lt;/td>
+&lt;td>MaterialID&lt;/td>
+&lt;td>Use the pencil and select &lt;strong>Hide column&lt;/strong>. Keep the field in the List for the template.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="add-open-to-each-row">Add Open to each row&lt;/h2>
+&lt;p>In &lt;strong>List fields&lt;/strong>, select &lt;strong>Add column&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Editor&lt;/strong>. Leave &lt;strong>Link to form&lt;/strong> clear. Paste this HTML into the template editor, replacing the process path with the one you checked above.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-html" data-lang="html">&lt;span style="display:flex;">&lt;span>{{#if row.properties.MaterialID}}
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000;font-weight:bold">&amp;lt;&lt;/span>&lt;span style="color:#204a87;font-weight:bold">a&lt;/span> &lt;span style="color:#c4a000">class&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;btn btn-xs btn-primary&amp;#34;&lt;/span> &lt;span style="color:#c4a000">target&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;_blank&amp;#34;&lt;/span> &lt;span style="color:#c4a000">rel&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;noopener&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#c4a000">href&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;/forms/plm-material?isNew=1&amp;amp;amp;materialId={{row.properties.MaterialID}}&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">&amp;gt;&lt;/span>Open&lt;span style="color:#000;font-weight:bold">&amp;lt;/&lt;/span>&lt;span style="color:#204a87;font-weight:bold">a&lt;/span>&lt;span style="color:#000;font-weight:bold">&amp;gt;&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>{{/if}}
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The &lt;code>#if&lt;/code> check leaves the cell empty if there is no key. This prevents a broken row link from opening a blank form. The &lt;a href="https://docs.kianda.com/platform/pages/list/">List widget&lt;/a> renders the Handlebars expression once for each row. &lt;code>row.properties.MaterialID&lt;/code> reads the selected SQL field. Keep its spelling and case. The HTML &lt;code>&amp;amp;amp;&lt;/code> becomes &lt;code>&amp;amp;&lt;/code> in the address because &lt;code>isNew=1&lt;/code> is already the first query parameter. If your copied address has no query, start with &lt;code>?materialId=&lt;/code> instead. Pass only the key. Read the other values from SQL after the form opens.&lt;/p>
+&lt;p>Choose &lt;strong>OK&lt;/strong>, confirm the List and &lt;strong>Save&lt;/strong> the page. Reload it so you are testing the saved template. The sample opens a new tab to keep the register available. Remove &lt;code>target=&amp;quot;_blank&amp;quot;&lt;/code> if you prefer the same tab.&lt;/p>
+&lt;h2 id="check-the-two-addresses">Check the two addresses&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Select&lt;/th>
+&lt;th>Example ending&lt;/th>
+&lt;th>What to check now&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>New material&lt;/strong>&lt;/td>
+&lt;td>&lt;code>?isNew=1&lt;/code>&lt;/td>
+&lt;td>No &lt;code>materialId&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Open&lt;/strong> on Packaging film&lt;/td>
+&lt;td>&lt;code>?isNew=1&amp;amp;materialId=24&lt;/code>&lt;/td>
+&lt;td>Substitute the actual numeric key for &lt;code>MAT-00124&lt;/code> in your database&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Open&lt;/strong> on another row&lt;/td>
+&lt;td>&lt;code>?isNew=1&amp;amp;materialId=25&lt;/code>&lt;/td>
+&lt;td>A different key for a different material&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Both open a new Kianda form. At this stage both forms can still look blank. If &lt;strong>Open&lt;/strong> is missing or the &lt;strong>address&lt;/strong> ends in &lt;code>materialId=&lt;/code>, fix the template before adding any write rules. Select &lt;code>MaterialID&lt;/code> as a List field even when hidden. Using &lt;code>{{row.MaterialID}}&lt;/code> produced an empty value for this SQL List.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/load-material/">Next, read the address and load the selected material&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Load one SQL row when the form opens</title><link>https://docs.kianda.com/build-with-sql/load-material/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/load-material/</guid><description>
+&lt;p>The &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">Materials page&lt;/a> always opens a fresh form. It can ask for an existing material by putting &lt;code>materialId&lt;/code> in the address. A request to load a material and confirmation that the material was found are two different pieces of information. Keep both.&lt;/p>
+&lt;h2 id="1-read-the-address">1. Read the address&lt;/h2>
+&lt;ol>
+&lt;li>Open &lt;strong>PLM Material&lt;/strong> in &lt;strong>Administration &amp;gt; Designer&lt;/strong>. Select the process title. Under &lt;strong>On load rules&lt;/strong>, choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Set form field&lt;/strong>. Name it &lt;strong>Read the material link&lt;/strong>. Use process-level rules so this happens when the form opens, before someone selects a button.&lt;/li>
+&lt;li>In &lt;strong>Field value mapping&lt;/strong>, choose &lt;strong>General &amp;gt; Requested ID&lt;/strong> on the left. On the right, open the &lt;a href="https://docs.kianda.com/platform/rules/general/expression-builder/">Expression builder&lt;/a> with &lt;strong>…&lt;/strong>. Enter the expression below and confirm it. Use the same parameter name and case as the row link.&lt;/li>
+&lt;li>Save the &lt;a href="https://docs.kianda.com/platform/rules/data/set-form-field/">Set form field rule&lt;/a>. Keep it first. Check that the &lt;strong>On load rules execution mode&lt;/strong> includes new forms. Both entry points start a new form.&lt;/li>
+&lt;/ol>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>QueryString(&amp;#39;materialId&amp;#39;)
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;a href="https://docs.kianda.com/images/plm-read-link.jpg">&lt;img src="https://docs.kianda.com/images/plm-read-link.jpg" alt="Set form field maps the expression QueryString(&amp;amp;lsquo;materialId&amp;amp;rsquo;) to General, Requested ID.">&lt;/a>&lt;/p>
+&lt;p>An absent parameter gives an empty string. A link ending in &lt;code>materialId=&lt;/code> can look just like a new request. The &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/#add-open-to-each-row">Open template&lt;/a> checks &lt;code>{{#if row.properties.MaterialID}}&lt;/code> so it offers no &lt;strong>Open&lt;/strong> button for a row without a key. Test the link before allowing writes.&lt;/p>
+&lt;h2 id="2-read-the-row">2. Read the row&lt;/h2>
+&lt;p>Add a second process rule, &lt;strong>Data &amp;gt; Find items&lt;/strong>. Name it &lt;strong>Load the material&lt;/strong>. Leave &lt;strong>Material ID&lt;/strong> blank until the query returns a row.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Choose&lt;/th>
+&lt;th>Purpose&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Edit conditions&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Requested ID Matches pattern&lt;/strong> &lt;code>^[1-9][0-9]{0,8}$&lt;/code>&lt;/td>
+&lt;td>Only attempt the lookup for a positive key of one to nine digits. This is a pilot limit. Adapt it to your key type and range.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Select data source&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Tables &amp;gt; dbo.Materials&lt;/strong>&lt;/td>
+&lt;td>Read the editable material, even if it has no revision.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Data source filter&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Add a conditions group&lt;/strong>. Select SQL &lt;code>MaterialID&lt;/code>, &lt;strong>Equals&lt;/strong>, then &lt;strong>General &amp;gt; Requested ID&lt;/strong>.&lt;/td>
+&lt;td>Identify the row. Select the form field as the value, rather than typing its label.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Max rows&lt;/strong>&lt;/td>
+&lt;td>&lt;code>1&lt;/code>&lt;/td>
+&lt;td>Return one row. The primary key guarantees uniqueness.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Map results to table&lt;/strong> and &lt;strong>Enable offline cache&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>No&lt;/strong> for both&lt;/td>
+&lt;td>Populate individual controls from an online query.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>In &lt;strong>Results mapping&lt;/strong>, set the form field on the left and the returned column on the right. Use &lt;strong>Add mapping&lt;/strong> for each pair.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>General field&lt;/th>
+&lt;th>Data source field&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Material ID&lt;/td>
+&lt;td>&lt;code>MaterialID&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material code&lt;/td>
+&lt;td>&lt;code>MaterialCode&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Material name&lt;/td>
+&lt;td>&lt;code>MaterialName&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Category&lt;/td>
+&lt;td>&lt;code>CategoryID&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Unit of measure&lt;/td>
+&lt;td>&lt;code>UnitOfMeasure&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Confirm the rule. &lt;strong>Requested ID&lt;/strong> stays unchanged. Returning &lt;code>CategoryID&lt;/code> lets the List show the corresponding name. Returning &lt;code>MaterialID&lt;/code> gives subsequent rules a key to work with.&lt;/p>
+&lt;h2 id="3-handle-a-missing-record">3. Handle a missing record&lt;/h2>
+&lt;p>A &lt;a href="https://docs.kianda.com/platform/rules/data/find-items/">Find items&lt;/a> query can return no rows without clearing old field values. This design starts each visit with empty controls. If you add an in-place search, clear the previous &lt;strong>Material ID&lt;/strong>, displayed fields and related rows &lt;em>before&lt;/em> each search. Keep the newly requested key. Clear stale messages too.&lt;/p>
+&lt;p>For a more helpful form, add a read-only &lt;strong>Load message&lt;/strong> field. After &lt;strong>Find items&lt;/strong>, use &lt;strong>Set form field&lt;/strong> when &lt;strong>Requested ID Not blank&lt;/strong> &lt;strong>And&lt;/strong> &lt;strong>Material ID Is blank&lt;/strong>. Display &lt;code>This material could not be opened. Return to Materials and refresh the list.&lt;/code> Use the same recovery advice for a connection error. Keep the write conditions in the next lesson even if you hide the button.&lt;/p>
+&lt;h2 id="check-three-visits">Check three visits&lt;/h2>
+&lt;p>Save the design and test the version available to your pilot users. Open each visit afresh.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Start from&lt;/th>
+&lt;th>Requested ID&lt;/th>
+&lt;th>Material ID&lt;/th>
+&lt;th>Expected result&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>New material&lt;/strong>&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>Blank General form&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Open&lt;/strong> on &lt;code>MAT-00124&lt;/code>&lt;/td>
+&lt;td>Key from the link&lt;/td>
+&lt;td>Same key returned by SQL&lt;/td>
+&lt;td>Packaging film, Flexible films, kg&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A non-empty key you confirmed is absent, such as &lt;code>999999999&lt;/code> in the fresh pilot&lt;/td>
+&lt;td>Supplied value&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>No row to edit. Neither write should run.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If every link loads the first material, stop before enabling any writes. Check the &lt;strong>Data source filter&lt;/strong>. &lt;strong>Edit conditions&lt;/strong> determines when a rule runs. It cannot narrow the result set.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/save-material/">Next, make Save material choose one write&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Create a material and update it on the next save</title><link>https://docs.kianda.com/build-with-sql/save-material/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/save-material/</guid><description>
+&lt;p>A user saves a new sleeve, spots a spelling mistake and saves again without closing the form. SQL Server should now contain one sleeve with the corrected name. The first click must return its generated key to the open form. &lt;a href="https://docs.kianda.com/build-with-sql/#try-it-here">Try both clicks in the simulation&lt;/a> before editing the design.&lt;/p>
+&lt;p>Start with the &lt;a href="https://docs.kianda.com/build-with-sql/load-material/">two ID fields and the lookup&lt;/a>. Put the following rules on &lt;strong>General &amp;gt; Save material&lt;/strong>. Keep &lt;strong>Perform validation&lt;/strong> selected. Leave &lt;strong>Save form&lt;/strong>, &lt;strong>Submit form&lt;/strong> and automatic closing off this button.&lt;/p>
+&lt;h2 id="choose-the-branch">Choose the branch&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Requested ID&lt;/th>
+&lt;th>Material ID&lt;/th>
+&lt;th>What the button should do&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Empty&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>&lt;strong>Create item&lt;/strong> after validation&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Empty&lt;/td>
+&lt;td>Returned by a successful create&lt;/td>
+&lt;td>&lt;strong>Update item&lt;/strong> for that new row&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>From the link&lt;/td>
+&lt;td>Returned by a successful lookup&lt;/td>
+&lt;td>&lt;strong>Update item&lt;/strong> for that loaded row&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>From the link&lt;/td>
+&lt;td>Empty&lt;/td>
+&lt;td>Stop. The requested row could not be loaded.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Add &lt;strong>Form actions &amp;gt; Validate input&lt;/strong> with the last condition, &lt;strong>Requested ID Not blank&lt;/strong> &lt;strong>And&lt;/strong> &lt;strong>Material ID Is blank&lt;/strong>. Use a message such as &lt;code>Return to Materials and reopen the row before saving.&lt;/code> &lt;a href="https://docs.kianda.com/platform/rules/form-actions/validate-input/">Validation&lt;/a> can stop normal rules before they run. Keep the two write conditions as well.&lt;/p>
+&lt;h2 id="1-add-update-item-first">1. Add Update item first&lt;/h2>
+&lt;p>Select the button and choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Update item&lt;/strong>. Name it &lt;strong>Update the loaded material&lt;/strong>.&lt;/p>
+&lt;ol>
+&lt;li>In &lt;strong>Edit conditions&lt;/strong>, select &lt;strong>General &amp;gt; Material ID&lt;/strong> and &lt;strong>Not blank&lt;/strong>. This rule must skip a brand new material.&lt;/li>
+&lt;li>Select &lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Tables &amp;gt; dbo.Materials&lt;/strong>.&lt;/li>
+&lt;li>In &lt;strong>Data source filter&lt;/strong>, choose &lt;strong>Add a conditions group&lt;/strong>. Set SQL &lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>General &amp;gt; Material ID&lt;/strong>. Confirm and read the filter summary. &lt;strong>Never test an update without this row filter.&lt;/strong>&lt;/li>
+&lt;li>In &lt;strong>Input mapping&lt;/strong>, add the four pairs below. Leave &lt;code>MaterialID&lt;/code> out of the input. It selects the row and SQL owns its value.&lt;/li>
+&lt;/ol>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Form field or text&lt;/th>
+&lt;th>Data source field&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>General &amp;gt; Material code&lt;/td>
+&lt;td>&lt;code>MaterialCode&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>General &amp;gt; Material name&lt;/td>
+&lt;td>&lt;code>MaterialName&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>General &amp;gt; Category&lt;/td>
+&lt;td>&lt;code>CategoryID&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>General &amp;gt; Unit of measure&lt;/td>
+&lt;td>&lt;code>UnitOfMeasure&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-update-mappings.jpg">&lt;img src="https://docs.kianda.com/images/plm-update-mappings.jpg" alt="Update item with Material ID Not blank, a MaterialID equality filter and the four form-to-SQL input mappings.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>Check the two summaries above Input mapping. One permits the rule to run. The other selects the database row.&lt;/em>&lt;/p>
+&lt;p>Leave optional columns you do not edit, such as &lt;code>Description&lt;/code>, out of the mapping. If you later add optional inputs, decide whether an empty input should clear a value or &lt;a href="https://docs.kianda.com/platform/rules/data/update-item/">skip that mapping&lt;/a>.&lt;/p>
+&lt;h2 id="2-add-create-item-second">2. Add Create item second&lt;/h2>
+&lt;ol>
+&lt;li>Choose &lt;strong>Add a rule &amp;gt; Data &amp;gt; Create item&lt;/strong>. Name it &lt;strong>Create a new material&lt;/strong>. Under &lt;strong>Edit conditions&lt;/strong>, use &lt;strong>Material ID Is blank&lt;/strong> &lt;strong>And&lt;/strong> &lt;strong>Requested ID Is blank&lt;/strong>.&lt;/li>
+&lt;li>Select the same &lt;strong>dbo.Materials&lt;/strong> table and the same four &lt;strong>Input mapping&lt;/strong> pairs. See &lt;a href="https://docs.kianda.com/platform/rules/data/create-item/">Create item&lt;/a> for a second example using SharePoint. Omit identity columns and let SQL set &lt;code>CreatedDate&lt;/code>.&lt;/li>
+&lt;li>Under &lt;strong>On success mapping&lt;/strong>, choose &lt;strong>General &amp;gt; Material ID&lt;/strong> on the left. Select the returned data source field &lt;code>MaterialID&lt;/code> on the right. Select the column from the picker so you get its value. Leave &lt;strong>Requested ID&lt;/strong> alone.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-create-output.jpg">&lt;img src="https://docs.kianda.com/images/plm-create-output.jpg" alt="Create item has two blank-ID conditions and maps the returned MaterialID to the form’s hidden Material ID on success.">&lt;/a>&lt;/p>
+&lt;p>&lt;strong>Why this order?&lt;/strong> On the first click, Update sees an empty key and skips. Create supplies the key. If Update came later it could see that new key and run on the same click. The next click starts with the key already filled, so Update runs and Create skips. See &lt;a href="https://docs.kianda.com/platform/rules/general/multiple-rules/">running multiple rules&lt;/a>.&lt;/p>
+&lt;h2 id="3-make-the-outcome-visible">3. Make the outcome visible&lt;/h2>
+&lt;p>For a working editor, add a read-only &lt;strong>Save message&lt;/strong> field. Reset it before each write attempt with &lt;strong>Set form field&lt;/strong>. Add a text mapping under &lt;strong>On success mapping&lt;/strong> on each rule, such as &lt;code>Material created&lt;/code> or &lt;code>Update sent. Refresh the register to check it.&lt;/code> Map a recovery message under &lt;strong>On error mapping&lt;/strong>. Leave the entered values on screen.&lt;/p>
+&lt;p>A timeout can leave the result uncertain. Look up the unique code before retrying an insert. For updates, read the row back by ID before treating it as changed. A response alone may not tell you whether the row still existed. If a separate &lt;strong>Submit for review&lt;/strong> button sends notifications, require a confirmed write and a current review task first. Keep email off during the pilot.&lt;/p>
+&lt;h2 id="4-prove-it-with-a-carton-sleeve">4. Prove it with a carton sleeve&lt;/h2>
+&lt;ol>
+&lt;li>Save and test the design. Note the register count. Choose &lt;strong>New material&lt;/strong>. Try &lt;strong>Save material&lt;/strong> with empty fields. Expect validation and no new row.&lt;/li>
+&lt;li>Enter &lt;code>MAT-TEST-01&lt;/code>, &lt;strong>Pilot carton sleeve&lt;/strong>, &lt;strong>Paper and board&lt;/strong>, &lt;strong>each&lt;/strong>. If the code exists, choose another unused practice code. Select &lt;strong>Save material&lt;/strong> once. Keep the form open.&lt;/li>
+&lt;li>Refresh the register in a separate tab or run the last query in &lt;code>03_Check_Pilot.sql&lt;/code> with your code. Note the generated ID. The count should increase by one. Empty revision columns are expected.&lt;/li>
+&lt;li>In the still-open form, change the name to &lt;strong>Pilot carton sleeve - revised&lt;/strong>. Save again. Refresh the register. Expect the &lt;strong>same ID&lt;/strong>, a changed name and &lt;strong>no further increase&lt;/strong> in the count.&lt;/li>
+&lt;li>Close the editor. Choose &lt;strong>Open&lt;/strong> on the new row. Check the name, category and unit. If another insert was attempted, check the &lt;a href="https://docs.kianda.com/platform/rules/general/mappings/">success mapping&lt;/a> and the conditions before retrying.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/safety-actions/">Next, use the returned key to display Safety and Actions&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Show Safety and Actions alongside General</title><link>https://docs.kianda.com/build-with-sql/safety-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/safety-actions/</guid><description>
+&lt;p>The buyer checking a material needs to know whether a review is outstanding and what someone still has to do. Use &lt;strong>Activate with&lt;/strong> when the same person needs to switch between those details during one visit. A separate approval stage would have a different trigger and owner.&lt;/p>
+&lt;p>Start with &lt;a href="https://docs.kianda.com/build-with-sql/load-material/">General and its returned Material ID&lt;/a>. Each tab will read SQL with the same material key. &lt;strong>Activate with&lt;/strong> makes the forms available together. The data rules load their rows.&lt;/p>
+&lt;h2 id="put-three-forms-in-one-group">Put three forms in one group&lt;/h2>
+&lt;ol>
+&lt;li>Open &lt;strong>PLM Material&lt;/strong> in Designer. Select &lt;strong>Add form&lt;/strong>. Set &lt;strong>Title&lt;/strong> to &lt;strong>Safety&lt;/strong> and &lt;strong>Activate with&lt;/strong> to &lt;strong>General&lt;/strong>. Confirm with &lt;strong>OK&lt;/strong>.&lt;/li>
+&lt;li>Repeat for &lt;strong>Actions&lt;/strong>, also activating it with &lt;strong>General&lt;/strong>. Check &lt;a href="https://docs.kianda.com/platform/designer/forms/">owners and display modes&lt;/a> so the test user can see both tabs as soon as the editor opens.&lt;/li>
+&lt;li>On the two new forms remove any default Save and Submit buttons and their rules. Leave only &lt;strong>Close&lt;/strong> with the close action. Keep the material write button on &lt;strong>General&lt;/strong>.&lt;/li>
+&lt;li>On &lt;strong>Safety&lt;/strong>, choose &lt;strong>Input &amp;gt; Table&lt;/strong>. Name it &lt;strong>Revision safety reviews&lt;/strong>. On &lt;strong>Actions&lt;/strong>, add &lt;strong>Material actions&lt;/strong>. For both, set &lt;strong>Enable adding rows&lt;/strong>, &lt;strong>Enable removing rows&lt;/strong> and &lt;strong>Add first row onload&lt;/strong> to &lt;strong>No&lt;/strong>. Clear &lt;strong>Enabled&lt;/strong> to make the tables read-only.&lt;/li>
+&lt;li>Rename the two initial text columns in each &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a>. Select the table and add a &lt;strong>Text box&lt;/strong> for each further column. Use the headings below.&lt;/li>
+&lt;/ol>
+&lt;h2 id="fill-the-tables-after-the-parent-lookup">Fill the tables after the parent lookup&lt;/h2>
+&lt;p>Return to the &lt;strong>process title &amp;gt; On load rules&lt;/strong>. Add two &lt;strong>Data &amp;gt; Find items&lt;/strong> rules after &lt;strong>Read the material link&lt;/strong> and &lt;strong>Load the material&lt;/strong>. Configure these shared settings for each rule.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Value&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Edit conditions&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>General &amp;gt; Material ID Not blank&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Select data source&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Views&lt;/strong>, then the view for the tab&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Data source filter&lt;/strong>&lt;/td>
+&lt;td>&lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>General &amp;gt; Material ID&lt;/strong>. Use the key returned by SQL.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Map results to table&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Yes&lt;/strong>. Under &lt;strong>Select a table&lt;/strong>, choose the matching table on the form.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Existing rows behaviour&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Override&lt;/strong> for a fresh result set. &lt;strong>Append&lt;/strong> can repeat rows on a second load.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Max rows&lt;/strong>&lt;/td>
+&lt;td>Allow multiple results. Use &lt;code>50&lt;/code> for these small pilot queries. Leave server paging and offline cache off here.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="safety">Safety&lt;/h3>
+&lt;p>Choose &lt;strong>dbo.vwMaterialRevisions&lt;/strong> and &lt;strong>Safety &amp;gt; Revision safety reviews&lt;/strong>. Map the following pairs in &lt;strong>Results mapping&lt;/strong>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Table column&lt;/th>
+&lt;th>Returned column&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Revision&lt;/td>
+&lt;td>&lt;code>RevisionNumber&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Safety review&lt;/td>
+&lt;td>&lt;code>SafetyReviewStatus&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Document reference&lt;/td>
+&lt;td>&lt;code>DocumentRef&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Revision status&lt;/td>
+&lt;td>&lt;code>Status&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-safety.jpg">&lt;img src="https://docs.kianda.com/images/plm-safety.jpg" alt="Safety shows revision 1 Reviewed and Released and revision 2 Pending and Under review, with different document references.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>For Packaging film, the first review belongs to revision 1. Its document cannot stand in for the pending review of revision 2.&lt;/em>&lt;/p>
+&lt;h3 id="actions">Actions&lt;/h3>
+&lt;p>Choose &lt;strong>dbo.vwMaterialActions&lt;/strong> and &lt;strong>Actions &amp;gt; Material actions&lt;/strong>. Map &lt;strong>Action&lt;/strong> from &lt;code>Title&lt;/code>, &lt;strong>Action status&lt;/strong> from &lt;code>Status&lt;/code> and &lt;strong>Due date&lt;/strong> from &lt;code>DueDate&lt;/code>. The sample text column displays the returned date and time. For a shorter display, use a date control and check its date format.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/images/plm-actions.jpg">&lt;img src="https://docs.kianda.com/images/plm-actions.jpg" alt="Actions shows the document check in progress and the check of both supplier references completed.">&lt;/a>&lt;/p>
+&lt;p>&lt;em>The completed supplier check applies to the whole material. The document check applies to one revision. Filtering only by revision would drop the supplier check.&lt;/em>&lt;/p>
+&lt;h2 id="check-the-group">Check the group&lt;/h2>
+&lt;p>Save and open &lt;code>MAT-00124&lt;/code> from &lt;strong>Materials&lt;/strong>. Switch tabs without submitting General. Expect two revisions and two actions in the fresh pilot. Then open the carton sleeve in a new form. Its tables should be empty until you add related records.&lt;/p>
+&lt;p>If either table has one row, check &lt;strong>Max rows&lt;/strong> and &lt;strong>Map results to table&lt;/strong>. If it has an extra empty row, check &lt;strong>Add first row onload&lt;/strong>. On a new insert, the on-load queries have already run. Reopen the row from the register or add a refresh action that repeats the filtered reads. Clear old results before reusing a table for another material.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/revisions/">Next, follow each revision to its specification and suppliers&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Compare two revisions without changing the released film</title><link>https://docs.kianda.com/build-with-sql/revisions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/revisions/</guid><description>
+&lt;p>The proposed film would save €0.23 per kg at the pilot prices. If you overwrite the thickness in a single material record, Production loses the specification it still needs. Keep the identity of the material stable and put proposed changes in a new revision.&lt;/p>
+&lt;h2 id="follow-two-keys">Follow two keys&lt;/h2>
+&lt;p>Open &lt;code>MAT-00124&lt;/code> from the &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">Materials page&lt;/a>. Use the &lt;a href="https://docs.kianda.com/build-with-sql/safety-actions/">Safety table&lt;/a> to identify both revision numbers. In &lt;code>03_Check_Pilot.sql&lt;/code>, compare the rows for the &lt;strong>Thickness&lt;/strong> property.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Revision&lt;/th>
+&lt;th>Thickness&lt;/th>
+&lt;th style="text-align:right">Unit cost&lt;/th>
+&lt;th>Safety&lt;/th>
+&lt;th>Status&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>1&lt;/td>
+&lt;td>60 µm&lt;/td>
+&lt;td style="text-align:right">€1.85/kg&lt;/td>
+&lt;td>Reviewed&lt;/td>
+&lt;td>Released&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>2&lt;/td>
+&lt;td>55 µm&lt;/td>
+&lt;td style="text-align:right">€1.62/kg&lt;/td>
+&lt;td>Pending&lt;/td>
+&lt;td>Under review&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;code>MaterialID&lt;/code> to find both revisions. To inspect just &lt;strong>one&lt;/strong>, take its &lt;code>RevisionID&lt;/code>. The number &lt;code>2&lt;/code> is a label within this material. Other materials can also have a revision 2.&lt;/p>
+&lt;h2 id="show-the-selected-specification">Show the selected specification&lt;/h2>
+&lt;p>Try this extension on &lt;strong>Safety&lt;/strong>, leaving the review table read-only.&lt;/p>
+&lt;ol>
+&lt;li>Add a &lt;strong>List&lt;/strong> called &lt;strong>Revision&lt;/strong>. Use &lt;strong>Data source &amp;gt; Kianda PLM Pilot &amp;gt; Views &amp;gt; dbo.vwMaterialRevisions&lt;/strong>. Filter &lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>General &amp;gt; Material ID&lt;/strong>. Display &lt;code>RevisionNumber&lt;/code>, use &lt;code>RevisionID&lt;/code> as the value and sort by &lt;code>RevisionNumber&lt;/code>. Check the choices after the parent loads.&lt;/li>
+&lt;li>Add a read-only &lt;a href="https://docs.kianda.com/platform/controls/input/table/">Table&lt;/a> called &lt;strong>Specification&lt;/strong> with &lt;strong>Property&lt;/strong>, &lt;strong>Value&lt;/strong> and &lt;strong>Unit&lt;/strong>. Add a button &lt;strong>Show specification&lt;/strong> with no save or submit rule. Clear any previous table results before a fresh lookup.&lt;/li>
+&lt;li>On the button add &lt;strong>Find items&lt;/strong> for &lt;strong>Tables &amp;gt; dbo.Specifications&lt;/strong>. Require both the loaded material and the revision selection. Filter &lt;code>RevisionID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>Safety &amp;gt; Revision&lt;/strong>. Choose &lt;strong>Map results to table &amp;gt; Yes&lt;/strong>, &lt;strong>Specification&lt;/strong> and &lt;strong>Override&lt;/strong>. Allow multiple rows.&lt;/li>
+&lt;li>Map &lt;strong>Property&lt;/strong> from &lt;code>PropertyName&lt;/code>, &lt;strong>Value&lt;/strong> from &lt;code>PropertyValue&lt;/code> and &lt;strong>Unit&lt;/strong> from &lt;code>Unit&lt;/code>. Test each revision in turn. Expect two properties each time. &lt;strong>Thickness&lt;/strong> changes from &lt;strong>60&lt;/strong> to &lt;strong>55&lt;/strong> and retains its unit.&lt;/li>
+&lt;/ol>
+&lt;p>A revision can have several properties but only one safety assessment in this schema. For a single assessment read &lt;strong>dbo.MaterialSafety&lt;/strong> by &lt;code>RevisionID&lt;/code>. Use the returned &lt;code>SafetyID&lt;/code> to target an edit. A missing review and an existing review marked &lt;strong>Pending&lt;/strong> are different states.&lt;/p>
+&lt;h2 id="find-the-two-suppliers">Find the two suppliers&lt;/h2>
+&lt;p>To practise a different relationship, use &lt;strong>Find items&lt;/strong> on &lt;strong>dbo.MaterialSuppliers&lt;/strong>. Filter by the loaded &lt;code>MaterialID&lt;/code> and map &lt;code>MaterialSupplierID&lt;/code>, &lt;code>SupplierID&lt;/code> and &lt;code>SupplierReference&lt;/code> to a table. To show names, use a &lt;a href="https://docs.kianda.com/platform/controls/input/list/">List column&lt;/a> bound to &lt;strong>dbo.Suppliers&lt;/strong> with &lt;strong>SupplierName&lt;/strong> as display and &lt;strong>SupplierID&lt;/strong> as value.&lt;/p>
+&lt;p>The film links to supplier codes &lt;code>SUP-05&lt;/code> and &lt;code>SUP-06&lt;/code>. A supplier can supply other materials. To change one supplier reference, filter &lt;strong>Update item&lt;/strong> on the link’s &lt;code>MaterialSupplierID&lt;/code> and its &lt;code>MaterialID&lt;/code>. Editing the shared supplier name would affect other materials too. The pair of material and supplier must be unique.&lt;/p>
+&lt;h2 id="optional-exercise--give-the-sleeve-a-first-draft">Optional exercise — give the sleeve a first draft&lt;/h2>
+&lt;p>Use only the &lt;a href="https://docs.kianda.com/build-with-sql/save-material/">practice sleeve&lt;/a> you created, with permission to add child records. Leave the film untouched. Start by confirming that your sleeve has no revisions. Use separate buttons and verify each return before continuing.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>&lt;strong>Create item&lt;/strong> target and input mappings&lt;/th>
+&lt;th>Capture on success&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Create first draft&lt;/strong>&lt;/td>
+&lt;td>&lt;code>dbo.MaterialRevisions&lt;/code>. Map the loaded &lt;code>MaterialID&lt;/code>, revision number &lt;code>1&lt;/code>, cost &lt;code>0.12&lt;/code> and currency &lt;code>EUR&lt;/code>. The default status is &lt;strong>Draft&lt;/strong>.&lt;/td>
+&lt;td>&lt;code>RevisionID&lt;/code> into &lt;strong>Draft revision ID&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Add thickness&lt;/strong>&lt;/td>
+&lt;td>&lt;code>dbo.Specifications&lt;/code>. Map &lt;strong>Draft revision ID&lt;/strong> to &lt;code>RevisionID&lt;/code>, &lt;code>Thickness&lt;/code> to &lt;code>PropertyName&lt;/code>, &lt;code>0.5&lt;/code> to &lt;code>PropertyValue&lt;/code> and &lt;code>mm&lt;/code> to &lt;code>Unit&lt;/code>.&lt;/td>
+&lt;td>&lt;code>SpecificationID&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Start safety review&lt;/strong>&lt;/td>
+&lt;td>&lt;code>dbo.MaterialSafety&lt;/code>. Map &lt;strong>Draft revision ID&lt;/strong> to &lt;code>RevisionID&lt;/code>. The default review state is &lt;strong>Pending&lt;/strong>.&lt;/td>
+&lt;td>&lt;code>SafetyID&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Require a confirmed parent key at each step. Disable a repeated create once its key is known. After reopening, look up existing rows before enabling the buttons. If a later insert fails, reload its parent and repair just the missing child. Successful earlier rules can already have committed.&lt;/p>
+&lt;p>&lt;strong>Check it.&lt;/strong> Refresh the register. The sleeve now has latest revision &lt;strong>1&lt;/strong>, status &lt;strong>Draft&lt;/strong> and no released revision. A second attempt to create revision 1 would conflict with the unique material/revision pair. In a shared app, allocate revision numbers under database control to handle two people starting a change together.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/approvals/">Next, show who still needs to act on Packaging film&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Build the approval inbox and trace a decision</title><link>https://docs.kianda.com/build-with-sql/approvals/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/approvals/</guid><description>
+&lt;p>When someone returns to work tomorrow, the app needs to know what is waiting for them. In this example &lt;strong>SQL holds the assignments&lt;/strong>. One material can have several revisions, several reviewers and several rounds. The key that identifies a reviewer’s work is &lt;strong>TaskID&lt;/strong>.&lt;/p>
+&lt;p>Start with read-only pages. You can learn the review pattern from the seeded records without sending a message or approving anything.&lt;/p>
+&lt;h2 id="create-plm--material-approvals">Create PLM &amp;gt; Material approvals&lt;/h2>
+&lt;ol>
+&lt;li>&lt;a href="https://docs.kianda.com/platform/pages/">Create a page&lt;/a> called &lt;strong>Material approvals&lt;/strong>. Choose &lt;strong>PLM&lt;/strong> under &lt;strong>Group&lt;/strong> and restrict &lt;strong>Visible to&lt;/strong> to your pilot team.&lt;/li>
+&lt;li>Add a &lt;strong>List&lt;/strong> widget. Give it the title &lt;strong>Pending material reviews&lt;/strong>. Set &lt;strong>Data from &amp;gt; Data source&lt;/strong> and select &lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Views &amp;gt; dbo.vwApprovalInbox&lt;/strong>.&lt;/li>
+&lt;li>Under &lt;strong>Design fields&lt;/strong>, choose &lt;code>MaterialCode&lt;/code>, &lt;code>MaterialName&lt;/code>, &lt;code>RevisionNumber&lt;/code>, &lt;code>Department&lt;/code>, &lt;code>ReviewRound&lt;/code> and &lt;code>TaskID&lt;/code>. Add &lt;code>AssignedTo&lt;/code> and &lt;code>DueDate&lt;/code> if you want to compare assignments. Include &lt;code>RevisionID&lt;/code> for a later drill-down. Hide technical columns once you have checked them.&lt;/li>
+&lt;li>Turn off add and delete actions. Save the page and check the fresh pilot. The unfiltered view has &lt;strong>12 pending tasks&lt;/strong>. Find &lt;code>MAT-00124&lt;/code>. Expect &lt;strong>one&lt;/strong> row for revision &lt;strong>2&lt;/strong>, &lt;strong>Quality Assurance&lt;/strong>. Note its &lt;code>TaskID&lt;/code>.&lt;/li>
+&lt;/ol>
+&lt;p>The view includes pending tasks for revisions &lt;strong>Under review&lt;/strong> that have no decision yet. Two reviewers on one revision can legitimately create two rows. Grouping by material alone would hide someone’s assignment.&lt;/p>
+&lt;h2 id="explain-how-the-film-got-here">Explain how the film got here&lt;/h2>
+&lt;p>Add a second &lt;a href="https://docs.kianda.com/platform/pages/list/">List&lt;/a> called &lt;strong>Review history&lt;/strong> on your practice page. Select &lt;strong>dbo.vwApprovalHistory&lt;/strong>. For this exercise, set &lt;strong>Data source filter&lt;/strong> to &lt;code>MaterialCode&lt;/code> &lt;strong>Equals&lt;/strong> &lt;code>MAT-00124&lt;/code>. Show &lt;code>RevisionNumber&lt;/code>, &lt;code>ReviewRound&lt;/code>, &lt;code>Department&lt;/code>, &lt;code>Decision&lt;/code>, &lt;code>Comments&lt;/code>, &lt;code>DecidedBy&lt;/code>, &lt;code>DecisionDate&lt;/code> and &lt;code>TaskID&lt;/code>. Sort by decision date. Compare it with the pending task.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Film revision&lt;/th>
+&lt;th>Decisions already recorded&lt;/th>
+&lt;th>Outstanding&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>1&lt;/td>
+&lt;td>Commercial, R&amp;amp;D and Quality Assurance approved&lt;/td>
+&lt;td>None&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>2&lt;/td>
+&lt;td>Commercial and R&amp;amp;D approved&lt;/td>
+&lt;td>Quality Assurance&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>That explains all five decisions. The &lt;strong>Commercial&lt;/strong> and &lt;strong>R&amp;amp;D&lt;/strong> reviewers can work in parallel. In this example, &lt;strong>Quality Assurance&lt;/strong> follows both. The earlier Quality decision cannot approve the new specification. In a reusable history view, replace the fixed example filter with a selected material or revision key and retest it.&lt;/p>
+&lt;h2 id="open-the-right-task">Open the right task&lt;/h2>
+&lt;p>For a read-only review form, repeat the &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">custom column pattern&lt;/a>. Create a separate design, for example &lt;strong>PLM Review&lt;/strong>, with the default save and submit actions removed. Confirm its new-form address using a Link widget in your practice area. If the ID is &lt;code>plm-review&lt;/code>, a custom column could contain this template.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-html" data-lang="html">&lt;span style="display:flex;">&lt;span>{{#if row.properties.TaskID}}
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#000;font-weight:bold">&amp;lt;&lt;/span>&lt;span style="color:#204a87;font-weight:bold">a&lt;/span> &lt;span style="color:#c4a000">href&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;/forms/plm-review?isNew=1&amp;amp;amp;taskId={{row.properties.TaskID}}&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">&amp;gt;&lt;/span>Review&lt;span style="color:#000;font-weight:bold">&amp;lt;/&lt;/span>&lt;span style="color:#204a87;font-weight:bold">a&lt;/span>&lt;span style="color:#000;font-weight:bold">&amp;gt;&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>{{/if}}
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;ol>
+&lt;li>Capture &lt;code>QueryString('taskId')&lt;/code> in a hidden &lt;strong>Requested task ID&lt;/strong> field on load. Apply the same &lt;a href="https://docs.kianda.com/build-with-sql/load-material/">numeric check&lt;/a> as for a material.&lt;/li>
+&lt;li>Use &lt;strong>Find items&lt;/strong> on the authorised inbox, filtered by &lt;code>TaskID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>Requested task ID&lt;/strong>. Map the returned &lt;code>TaskID&lt;/code>, &lt;code>RevisionID&lt;/code>, &lt;code>MaterialID&lt;/code>, &lt;code>Department&lt;/code> and &lt;code>ReviewRound&lt;/code> into separate read-only fields. If the task is absent, show &lt;strong>This review is no longer available&lt;/strong> and stop.&lt;/li>
+&lt;li>Read &lt;strong>dbo.vwMaterialRevisions&lt;/strong> and &lt;strong>dbo.Specifications&lt;/strong> using the &lt;strong>returned RevisionID&lt;/strong>. Compare the proposal with &lt;strong>dbo.vwReleasedMaterials&lt;/strong> filtered by the &lt;strong>returned MaterialID&lt;/strong>. For this task the proposal is &lt;strong>55 µm&lt;/strong> and the current film is &lt;strong>60 µm&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;h2 id="before-calling-it-my-approvals">Before calling it My approvals&lt;/h2>
+&lt;p>The example assignments use &lt;code>example.invalid&lt;/code> addresses. Keep email disabled. Map assignments to real test identities in a separate test dataset. Match &lt;code>AssignedTo&lt;/code> to a trusted value for the signed-in person. Check &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">connection users and server-side filtering&lt;/a> for the chosen resource and operation.&lt;/p>
+&lt;p>A page filter can make a short list convenient. The service that reads and acts on a task must also enforce the assignment. Test the direct link as another reviewer and after the task has been completed. Neither visit should allow a decision. If the connector cannot enforce the required restrictions, keep the page restricted to the test team and use an authorised service before wider rollout.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/release/">Next, decide when the new revision can reach Production&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Decide which revision Production can use</title><link>https://docs.kianda.com/build-with-sql/release/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/release/</guid><description>
+&lt;p>Imagine a Quality reviewer approves the 55 µm film. The supporting document check is still in progress. Should the production line switch? In this example it must wait. A department’s decision, a safety assessment and a release are different events.&lt;/p>
+&lt;h2 id="try-the-release-decision">Try the release decision&lt;/h2>
+&lt;p>Try approving before you finish the safety work. Then complete the checks and try releasing again. Choose &lt;strong>Request changes&lt;/strong> to see a different outcome. This exercise runs in your browser and leaves the database alone.&lt;/p>
+&lt;style>
+.plm-try{--navy:#152c4b;--green:#006757;--blue:#23449b;--line:#cbd9e8;background:#fff;color:var(--navy);font:normal 1rem/1.48 system-ui,sans-serif;border:1px solid var(--line);border-radius:14px;max-width:45rem;margin:1.2rem 0 1.65rem;overflow-wrap:anywhere;box-shadow:0 6px 24px #163c6f0a}
+.plm-try *{box-sizing:border-box}
+.plm-try [hidden]{display:none!important}
+.plm-try .pt-top,.plm-try .pt-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.plm-try .pt-top{justify-content:space-between;background:#eff5fc;padding:.8rem 1rem;border-radius:14px 14px 0 0}
+.plm-try .pt-tag{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:720;color:var(--blue)}
+.plm-try .pt-main{padding:1rem}
+.plm-try button,.plm-try input[type=text]{min-height:44px;max-width:100%;margin:0;border:1px solid #91aac7;background:white;color:var(--blue);font:600 .94rem/1.3 system-ui,sans-serif;border-radius:7px;padding:.58rem .82rem}
+.plm-try button{white-space:normal;cursor:pointer}
+.plm-try button:hover{background:#e6eeff}
+.plm-try button.pt-go{background:var(--blue);border-color:var(--blue);color:white}
+.plm-try button.pt-go:hover{background:var(--navy)}
+.plm-try button.pt-reset{background:transparent;min-height:40px;border-color:transparent;text-decoration:underline}
+.plm-try :focus-visible{outline:3px solid #aa5700;outline-offset:2px}
+.plm-try label{display:block;color:var(--navy);font-size:.95rem;font-weight:600;margin:.9rem 0 .4rem}
+.plm-try input[type=text]{display:block;width:100%;color:var(--navy);font-weight:400;margin:.35rem 0 .7rem}
+.plm-try .pt-state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.2rem,100%),1fr));gap:.5rem;margin:.9rem 0}
+.plm-try .pt-state>div{border:1px solid var(--line);padding:.7rem;border-radius:8px}
+.plm-try .pt-state span{display:block;color:#3d5571;font-size:.86rem}
+.plm-try .pt-state strong{display:block;font-size:1.05rem}
+.plm-try .pt-note{background:#edf8f5;border-left:4px solid var(--green);padding:.82rem 1rem;color:#084b44;margin:.9rem 0 0}
+.plm-try .pt-line{margin:.8rem 0 0;font-size:.9rem;color:#415876}
+@media (max-width:520px){.plm-try .pt-state>div:last-child{grid-column:1/-1}}
+@media print{.plm-try .pt-actions,.plm-try button{display:none}}
+&lt;/style>
+&lt;div id="plm-review" class="plm-try" role="group" aria-label="Practise a release decision for Packaging film">
+&lt;div class="pt-top">&lt;span class="pt-tag">MAT-00124 · Packaging film&lt;/span>&lt;button type="button" class="pt-reset">Reset&lt;/button>&lt;/div>
+&lt;div class="pt-main">
+&lt;strong>Revision 2 · 55 µm at €1.62/kg&lt;/strong>
+&lt;div class="pt-line">Commercial and R&amp;amp;D have approved. Quality has the last review.&lt;/div>
+&lt;div class="pt-state">
+&lt;div>&lt;span>Quality decision&lt;/span>&lt;strong>Pending&lt;/strong>&lt;/div>
+&lt;div>&lt;span>Revision 2&lt;/span>&lt;strong>Under review&lt;/strong>&lt;/div>
+&lt;div>&lt;span>Production&lt;/span>&lt;strong>60 µm · Rev 1&lt;/strong>&lt;/div>
+&lt;/div>
+&lt;div class="pt-ui" hidden>
+&lt;div class="pt-actions">&lt;button type="button" data-action="approve">Approve as Quality&lt;/button>&lt;button type="button" data-action="changes">Request changes&lt;/button>&lt;/div>
+&lt;label>&lt;input type="checkbox"> Safety review recorded as Reviewed&lt;/label>
+&lt;label>&lt;input type="checkbox"> Supporting document check completed&lt;/label>
+&lt;div class="pt-actions">&lt;button type="button" data-action="release" class="pt-go">Release revision 2&lt;/button>&lt;/div>
+&lt;/div>
+&lt;div class="pt-note" role="status" aria-live="polite" aria-atomic="true">Quality approval alone leaves revision 1 in use. Releasing revision 2 requires both checks as well.&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;script>
+(function(){
+const root=document.getElementById('plm-review')
+const [qa,stage,production]=root.querySelectorAll('.pt-state strong')
+const [safety,documents]=root.querySelectorAll('input')
+const tell=text=>{root.querySelector('.pt-note').textContent=text}
+let choice,live
+function reset(){
+choice=''
+live=false
+qa.textContent='Pending'
+stage.textContent='Under review'
+production.textContent='60 µm · Rev 1'
+for(const c of [safety,documents]){c.checked=false;c.disabled=false}
+tell('Try to release the thinner film. Which checks are still missing?')
+}
+function check(commit){
+if(live){tell('Revision 2 is already released. A repeated click makes no further change.');return}
+if(choice==='changes'){tell('Return the proposal for correction. Keep revision 1 in use. A resubmission needs a new review round.');return}
+const need=[]
+if(!choice)need.push('Quality approval')
+if(!safety.checked)need.push('safety review')
+if(!documents.checked)need.push('document check')
+if(need.length){tell('Revision 1 remains in use. Still required — '+need.join(', ')+'.');return}
+if(!commit){tell('All three checks passed. Production still uses revision 1 until you release revision 2.');return}
+live=true
+stage.textContent='Released'
+production.textContent='55 µm · Rev 2'
+safety.disabled=documents.disabled=true
+tell('Revision 1 is superseded. Production now sees revision 2 at €1.62/kg, a saving of €0.23/kg.')
+}
+function decide(value){
+if(choice){tell('This task already has a decision. Reset to try a different outcome.');return}
+choice=value
+qa.textContent=value==='changes'?'Changes requested':'Approved'
+if(value==='changes'){stage.textContent='Changes requested';safety.disabled=documents.disabled=true}
+check(false)
+}
+root.querySelector('.pt-reset').onclick=reset
+root.querySelector('[data-action="approve"]').onclick=()=>decide('approve')
+root.querySelector('[data-action="changes"]').onclick=()=>decide('changes')
+root.querySelector('[data-action="release"]').onclick=()=>check(true)
+safety.onchange=documents.onchange=()=>check(false)
+reset()
+root.querySelector('.pt-ui').hidden=false
+})()
+&lt;/script>
+&lt;p>The release conditions here are an &lt;strong>example policy&lt;/strong>. Agree on the actual checks with the team that owns the product. The pilot scripts seed records and define views and constraints. They do not automatically route a review, decide whether an action is blocking or release a revision.&lt;/p>
+&lt;h2 id="give-production-a-separate-page">Give Production a separate page&lt;/h2>
+&lt;ol>
+&lt;li>Add &lt;strong>Released materials&lt;/strong> to the &lt;strong>PLM&lt;/strong> &lt;a href="https://docs.kianda.com/platform/pages/">page group&lt;/a>. Choose a read-only &lt;strong>List &amp;gt; Data from &amp;gt; Data source&lt;/strong> and select &lt;strong>dbo.vwReleasedMaterials&lt;/strong>.&lt;/li>
+&lt;li>Include &lt;code>MaterialCode&lt;/code>, &lt;code>MaterialName&lt;/code>, &lt;code>RevisionNumber&lt;/code>, &lt;code>RevisionID&lt;/code>, &lt;code>UnitOfMeasure&lt;/code> and &lt;code>DocumentRef&lt;/code>. Omit internal cost fields if the audience does not need them. Turn off add and delete actions.&lt;/li>
+&lt;li>Save and find &lt;strong>Packaging film&lt;/strong>. Of the 50 starting materials only &lt;strong>37&lt;/strong> have releases. The film should appear once, at &lt;strong>revision 1&lt;/strong>, even though the &lt;a href="https://docs.kianda.com/build-with-sql/revisions/">editor&lt;/a> also shows revision 2.&lt;/li>
+&lt;li>For a specification detail, use the &lt;code>RevisionID&lt;/code> returned by this released view to look up &lt;code>dbo.Specifications&lt;/code>. Confirm &lt;strong>Thickness = 60 µm&lt;/strong>. Do not select the largest revision number. If there is no released row, show &lt;strong>No released specification&lt;/strong>.&lt;/li>
+&lt;/ol>
+&lt;p>A change to the shared material name or unit affects both versions. If your organisation also approves changes to those values, store them with the revision before relying on this model for historical reporting.&lt;/p>
+&lt;h2 id="plan-the-decision-write">Plan the decision write&lt;/h2>
+&lt;p>The &lt;a href="https://docs.kianda.com/build-with-sql/approvals/">approval inbox&lt;/a> and released page work with the supplied views. The following is a design for extending the pilot. Establish a trusted operation for multi-table changes before enabling a real &lt;strong>Approve&lt;/strong> button.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Event&lt;/th>
+&lt;th>Database changes to perform together&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Submit a draft&lt;/td>
+&lt;td>Check the revision and its required data. Change &lt;code>MaterialRevisions.Status&lt;/code> to &lt;strong>Under review&lt;/strong>. Create a pending &lt;code>ApprovalTasks&lt;/code> row for each of Commercial and R&amp;amp;D with the same &lt;code>RevisionID&lt;/code> and &lt;code>ReviewRound&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Record a decision&lt;/td>
+&lt;td>Recheck the authenticated actor, assignment, pending task, current round and revision status. Insert one &lt;code>ApprovalDecisions&lt;/code> row with &lt;code>TaskID&lt;/code>, &lt;code>Decision&lt;/code>, &lt;code>Comments&lt;/code> and trusted &lt;code>DecidedBy&lt;/code>. Set that task to &lt;strong>Completed&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Both first reviews approve&lt;/td>
+&lt;td>Create one pending Quality Assurance task for that revision and round. Recheck both decisions under the same concurrency controls.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Request changes&lt;/td>
+&lt;td>Mark the revision &lt;strong>Changes requested&lt;/strong>. Cancel remaining pending tasks for that round. Keep decisions. When resubmitted, allocate a new &lt;code>ReviewRound&lt;/code> with new tasks.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Reject the proposal&lt;/td>
+&lt;td>Set the revision to &lt;strong>Rejected&lt;/strong> and cancel remaining pending tasks. Keep the existing release in use.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Release an approved proposal&lt;/td>
+&lt;td>Recheck all required approvals in the current round, the safety review and any blocking actions. Mark the old release &lt;strong>Superseded&lt;/strong> before marking the selected revision &lt;strong>Released&lt;/strong>. Commit both changes together.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Use &lt;strong>Create item&lt;/strong> and &lt;strong>Update item&lt;/strong> for individual writes such as adding a practice action or updating a reference. A sequence of separate rules can leave one successful write behind if the next fails. For the grouped changes above, use a server-side operation that can authorise the caller, check the current state and commit or roll back the whole change in one transaction. If a button calls that operation, refresh from the views after confirmation. Send notifications only for committed work.&lt;/p>
+&lt;h2 id="test-a-repeated-decision">Test a repeated decision&lt;/h2>
+&lt;p>The schema allows one decision per task, one task per department per revision and round, and at most one released revision per material. Those constraints alone cannot decide who may approve or whether all checks passed.&lt;/p>
+&lt;p>In an isolated test of your extension, open a pending task twice. Complete it in the first tab. The second tab should report that the task is no longer pending. Expect one history row for that task, no duplicate next-stage task and no second notification. Run check 6 in &lt;code>03_Check_Pilot.sql&lt;/code>. An empty result means the task/decision pairs passed that check. Verify the release and the safety status separately.&lt;/p>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/delete-material/">Next, practise a controlled deletion&lt;/a> or &lt;a href="https://docs.kianda.com/build-with-sql/checks/">run the acceptance checks&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Delete one disposable material by ID</title><link>https://docs.kianda.com/build-with-sql/delete-material/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/delete-material/</guid><description>
+&lt;p>Removing a row from a form table, deleting a Kianda process record and deleting a SQL row are three different operations. Use &lt;a href="https://docs.kianda.com/platform/rules/data/delete-item/">Delete item&lt;/a> only for the last one. For a material with approvals or production history, preserve the record and manage its lifecycle instead.&lt;/p>
+&lt;p>This lesson is optional. Use a dedicated test database, an authorised test operator and a row you are prepared to lose. Leave the normal &lt;strong>Materials&lt;/strong> register and its delete option alone.&lt;/p>
+&lt;h2 id="make-your-own-disposable-row">Make your own disposable row&lt;/h2>
+&lt;ol>
+&lt;li>Use &lt;a href="https://docs.kianda.com/build-with-sql/save-material/">New material&lt;/a> to create a row with an unused code such as &lt;code>MAT-DELETE-01&lt;/code>. Give it a recognisable name. Leave it without suppliers, revisions or actions. Record the generated &lt;strong>Material ID&lt;/strong> and count the rows.&lt;/li>
+&lt;li>Close and reopen it from the register. Compare the ID, stored code and name. Confirm that there are no dependent records. A blank released revision alone cannot prove this.&lt;/li>
+&lt;li>In a separate practice design, add a &lt;strong>Target ID&lt;/strong> field, read-only &lt;strong>Matched ID&lt;/strong>, &lt;strong>Stored code&lt;/strong>, &lt;strong>Stored name&lt;/strong> and &lt;strong>Result&lt;/strong> fields, and a blank text field called &lt;strong>Confirm code&lt;/strong>. Keep the default process save and submit actions off this design.&lt;/li>
+&lt;/ol>
+&lt;p>The seed includes an initially unlinked example, &lt;code>MAT-00150&lt;/code>. It may have acquired dependencies since installation. Creating your own row keeps the shared sample intact.&lt;/p>
+&lt;h2 id="separate-lookup-from-confirmation">Separate lookup from confirmation&lt;/h2>
+&lt;p>On a &lt;strong>Check material&lt;/strong> button clear the previous match, result and confirmation first. Use &lt;a href="https://docs.kianda.com/build-with-sql/load-material/">Find items&lt;/a> on &lt;strong>dbo.Materials&lt;/strong> with the positive ID check and &lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>Target ID&lt;/strong>. Map the returned &lt;code>MaterialID&lt;/code>, &lt;code>MaterialCode&lt;/code> and &lt;code>MaterialName&lt;/code> into the three read-only fields. Reset the confirmation if the target changes.&lt;/p>
+&lt;p>On a separate &lt;strong>Delete practice material&lt;/strong> button, select &lt;strong>Add a rule &amp;gt; Data &amp;gt; Delete item&lt;/strong>. Use only this one write. Substitute your actual disposable code wherever the example uses &lt;code>MAT-DELETE-01&lt;/code>.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Setting&lt;/th>
+&lt;th>Required check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Edit conditions&lt;/strong>, joined by &lt;strong>And&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Target ID Not blank&lt;/strong>, &lt;strong>Matched ID Equals Target ID&lt;/strong>, &lt;strong>Stored code Equals&lt;/strong> &lt;code>MAT-DELETE-01&lt;/code> and &lt;strong>Confirm code Equals Stored code&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Select data source&lt;/strong>&lt;/td>
+&lt;td>&lt;strong>Kianda PLM Pilot &amp;gt; your database &amp;gt; Tables &amp;gt; dbo.Materials&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Data source filter&lt;/strong>, joined by &lt;strong>And&lt;/strong>&lt;/td>
+&lt;td>SQL &lt;code>MaterialID&lt;/code> &lt;strong>Equals&lt;/strong> &lt;strong>Matched ID&lt;/strong> and SQL &lt;code>MaterialCode&lt;/code> &lt;strong>Equals&lt;/strong> the fixed practice code &lt;code>MAT-DELETE-01&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>On success mapping&lt;/strong>&lt;/td>
+&lt;td>Set &lt;strong>Result&lt;/strong> to &lt;code>Refresh Materials and verify removal.&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>On error mapping&lt;/strong>&lt;/td>
+&lt;td>Set &lt;strong>Result&lt;/strong> to &lt;code>Removal not confirmed. Check the row and its dependencies.&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;strong>Stop if either filter is missing or the row differs from the one you created.&lt;/strong> The rule conditions decide whether the action runs. They cannot replace the SQL filter. A foreign key can prevent removal when a revision, action or supplier link depends on the material. Preserve that protection. Never delete related history just to complete this exercise.&lt;/p>
+&lt;h2 id="check-the-result">Check the result&lt;/h2>
+&lt;ol>
+&lt;li>With the confirmation blank, try the button. The row should remain. Check again with an incorrect code.&lt;/li>
+&lt;li>If authorised to complete the exercise, compare the matched values once more, type the exact disposable code and select &lt;strong>Delete practice material&lt;/strong> once.&lt;/li>
+&lt;li>Refresh the register independently. Expect the count to fall by one and the neighbouring records to remain. Start a fresh lookup by ID. Expect no match. Close the old editor to discard stale values.&lt;/li>
+&lt;li>If the result is uncertain, check the database before retrying. Re-running the seed script will not restore a deleted row. Remove the practice action and any temporary delete access through your normal administration process.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/checks/">Next, check the app end to end&lt;/a>.&lt;/p></description></item><item><title>Build-With-Sql: Test the app from link to database</title><link>https://docs.kianda.com/build-with-sql/checks/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.kianda.com/build-with-sql/checks/</guid><description>
+&lt;p>An editor can display the right name even if a save reached the wrong row. Check the register in a second tab or use the read-only &lt;code>03_Check_Pilot.sql&lt;/code> from the &lt;a href="https://docs.kianda.com/build-with-sql/database/">pilot download&lt;/a>. Compare keys as well as labels. Run the tests on fictional data with notifications disabled.&lt;/p>
+&lt;h2 id="a-five-minute-check-of-the-editor">A five-minute check of the editor&lt;/h2>
+&lt;p>Record the starting count and pick an unused code. Use the same code throughout. If your team has already edited the pilot, expect a change relative to your starting count.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Action&lt;/th>
+&lt;th>Expected evidence&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Use &lt;strong>New material&lt;/strong> above the List&lt;/td>
+&lt;td>The address has no &lt;code>materialId&lt;/code>. All four visible inputs start empty.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Try an empty save&lt;/td>
+&lt;td>Required fields are highlighted. No SQL row appears.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Create a sleeve&lt;/td>
+&lt;td>Exactly one extra row with a new &lt;code>MaterialID&lt;/code>. The revision columns can be blank.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change its name without closing and save again&lt;/td>
+&lt;td>Same ID, revised name, no extra row.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Refresh &lt;strong>Materials&lt;/strong> and use &lt;strong>Open&lt;/strong> on the sleeve&lt;/td>
+&lt;td>The address contains the key and General shows the corrected name.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Change the name and close without saving&lt;/td>
+&lt;td>A fresh visit still shows the last SQL value.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Open a non-empty, missing key and try a save with populated fields&lt;/td>
+&lt;td>No insert and no update. Return to the register.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Open the film, then a different material&lt;/td>
+&lt;td>General, Safety and Actions all match the selected key. No rows carry over.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>If your design also creates a Kianda record, inspect every button, form and process rule, including the other tabs. Check the design version opened by each link. A &lt;strong>Save process&lt;/strong> or &lt;strong>Submit process&lt;/strong> rule left on an old button can change the behaviour. Compare the process records before and after the test with an account that can see them.&lt;/p>
+&lt;h2 id="confirm-the-sql-result">Confirm the SQL result&lt;/h2>
+&lt;p>In a query window connected to the dedicated pilot, replace the example code with your test value. Run this after each save. The first result should keep the same ID. The second should contain one row for that code with the count &lt;code>1&lt;/code>.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-sql" data-lang="sql">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">SELECT&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialID&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialCode&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialName&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">CategoryName&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">UnitOfMeasure&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">ReleasedRevisionNumber&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">LatestRevisionNumber&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">FROM&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">dbo&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">vwMaterialRegister&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">WHERE&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialCode&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">N&lt;/span>&lt;span style="color:#4e9a06">&amp;#39;MAT-TEST-01&amp;#39;&lt;/span>&lt;span style="color:#000;font-weight:bold">;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">SELECT&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialCode&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">COUNT&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">*&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">AS&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MatchingRows&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">FROM&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">dbo&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Materials&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">WHERE&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialCode&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">N&lt;/span>&lt;span style="color:#4e9a06">&amp;#39;MAT-TEST-01&amp;#39;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline">&lt;/span>&lt;span style="color:#204a87;font-weight:bold">GROUP&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">BY&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#000">MaterialCode&lt;/span>&lt;span style="color:#000;font-weight:bold">;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>On a fresh pilot, the film has two revisions, two actions, five decisions and one pending Quality review. Compare those rows with checks 2–5 in the script. Production should see revision 1. If your team has exercised a release, compare with the recorded decisions and the actual released revision instead.&lt;/p>
+&lt;h2 id="trace-a-symptom-to-its-cause">Trace a symptom to its cause&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Symptom&lt;/th>
+&lt;th>First check&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>New material&lt;/strong> opens an old item&lt;/td>
+&lt;td>Clear the Link widget’s query parameters and turn off &lt;strong>Append query?&lt;/strong>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Open&lt;/strong> has an empty ID&lt;/td>
+&lt;td>Include &lt;code>MaterialID&lt;/code> in &lt;a href="https://docs.kianda.com/build-with-sql/materials-page/">List fields&lt;/a>. Use &lt;code>row.properties.MaterialID&lt;/code> and reload the saved page.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Address is right but the form is empty&lt;/td>
+&lt;td>Check parameter case, on-load order, numeric condition, SQL filter, read access and result mappings in &lt;a href="https://docs.kianda.com/build-with-sql/load-material/">Load a material&lt;/a>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Category is empty or the write fails&lt;/td>
+&lt;td>Check the List value and the returned column. Both must use &lt;code>CategoryID&lt;/code>.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Second save attempts an insert&lt;/td>
+&lt;td>Inspect &lt;strong>On success mapping&lt;/strong> and &lt;a href="https://docs.kianda.com/build-with-sql/save-material/">rule order&lt;/a>. Confirm the generated ID reached the form. Look up the code before retrying.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>New row cannot be found in Production&lt;/td>
+&lt;td>Check the register first. The released view excludes materials without a released revision.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>More than one row changes&lt;/td>
+&lt;td>Stop write testing. Have the database owner assess the affected rows and recovery. Inspect the row filter before any further use.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>A tab shows stale or duplicate rows&lt;/td>
+&lt;td>Clear previous results before a repeated search. Check &lt;strong>Override&lt;/strong>, the material filter and whether on-load rules ran again.&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>An approval appears twice&lt;/td>
+&lt;td>Compare &lt;code>TaskID&lt;/code>, department and round. Two parallel tasks are expected. Check 6 flags inconsistent task and decision pairs.&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="before-a-wider-trial">Before a wider trial&lt;/h2>
+&lt;ul>
+&lt;li>Test as an editor, a reviewer and someone outside the audience. Check the page, direct form URL, SQL query and operation independently. A hidden column and a valid key give no permission to read or change the row.&lt;/li>
+&lt;li>Try a duplicate code in a disposable new form. The unique constraint should protect the first row. Keep the failed input available for correction. Confirm no notification went out.&lt;/li>
+&lt;li>Open the same practice material twice. The sample filters updates by ID alone. It does not detect another editor changing that row. For shared editing, add a version check at the data boundary and handle a conflict by reloading and comparing.&lt;/li>
+&lt;li>Test interrupted writes, simultaneous reviews and a repeated decision before enabling &lt;a href="https://docs.kianda.com/build-with-sql/release/">approval automation&lt;/a>. Keep a recovery procedure for partial work.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;a href="https://docs.kianda.com/build-with-sql/">Return to Build with SQL&lt;/a> · &lt;a href="https://docs.kianda.com/platform/rules/data/">Data rules&lt;/a> · &lt;a href="https://docs.kianda.com/platform/connectors/connection-security/">Data source security&lt;/a> · &lt;a href="https://docs.kianda.com/platform/pages/">Page widgets&lt;/a>.&lt;/p></description></item></channel></rss>
