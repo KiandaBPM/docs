@@ -30,9 +30,9 @@ Use these guides to build applications in the visual designer, develop custom co
   <div class="col-lg-6 mb-4">
     <div class="card h-100">
       <div class="card-body d-flex flex-column">
-        <h3 class="h4 mt-0">Build an app with SQL Server</h3>
+        <h3 class="h4 mt-0">Build a materials app with SQL</h3>
         <p>Use Kianda to manage materials in an existing database. Create a material, reopen the same row and see which revision Production can use.</p>
-        <p class="mt-auto mb-0"><a href="/build-with-sql/">Try the materials app</a> &middot; <a href="/build-with-sql/database/">Get the SQL pilot</a></p>
+        <p class="mt-auto mb-0"><a href="/build-with-sql/">Try the materials app</a> &middot; <a href="/build-with-sql/database/">Get the SQL Server pilot</a></p>
       </div>
     </div>
   </div>
