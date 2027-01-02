@@ -57,6 +57,10 @@ Saving the **design** in Designer is still necessary. The runtime buttons in thi
 10. [Delete a practice row](/build-with-sql/delete-material/). Keep a confirmed deletion separate from normal editing.
 11. [Test and troubleshoot](/build-with-sql/checks/). Check missing IDs, duplicate codes, stale tabs, permissions and failed writes.
 
+## Extend the app with REST
+
+[Try the laboratory exercise](/platform/connectors/rest/laboratory-tests/) to order a tensile test for the proposed 55 µm film. Read it back, change its priority and remove your practice request. Then [add a Laboratory tab](/platform/connectors/rest/laboratory-revision/) that keeps the test tied to the selected revision. You can practise the REST calls without installing the pilot.
+
 ## Before you start
 
 Use a practice workspace where you can design processes, edit pages and limit access to testers. For the hands-on build, ask an administrator for a Kianda connection to a dedicated test database. Use the supplied SQL Server scripts or prepare equivalent practice data in your own system. **Preview can write real rows.** Keep notifications off and use fictional records throughout. The approval exercise starts with read-only views. The scripts provide example states. You decide how to implement approval routing.

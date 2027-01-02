@@ -1,0 +1,155 @@
+<style>
+.k-lab{--kl-ink:#122f50;--kl-blue:#1a4d95;--kl-line:#c9d9eb;--kl-teal:#006751;border:1px solid var(--kl-line);border-radius:14px;color:var(--kl-ink);background:#fff;font:normal 1rem/1.48 system-ui,sans-serif;max-width:48rem;margin:1.15rem auto 1.65rem;overflow-wrap:anywhere}
+.k-lab *{box-sizing:border-box}
+.k-lab [hidden]{display:none!important}
+.k-lab .kl-top,.k-lab .kl-bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.k-lab .kl-top{justify-content:space-between;background:#132f52;color:#fff;padding:.72rem 1rem;border-radius:13px 13px 0 0}
+.k-lab .kl-label{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:720}
+.k-lab .kl-main,.k-lab .kl-static{padding:1rem}
+.k-lab .kl-product{font-size:1.08rem;font-weight:670;margin-bottom:.85rem}
+.k-lab .kl-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.66rem}
+.k-lab .kl-card{background:#f1f6fc;border:1px solid var(--kl-line);border-radius:9px;padding:.85rem}
+.k-lab .kl-lab{border-color:#b9dcd4;background:#edf8f6}
+.k-lab .kl-card span,.k-lab label,.k-lab .kl-detail{display:block;color:#385372;font-size:.87rem;font-weight:560}
+.k-lab .kl-lab span,.k-lab .kl-lab strong{color:#045a4b}
+.k-lab select,.k-lab button{background:#fff;border:1px solid #8da7c4;border-radius:7px;min-height:44px;max-width:100%;margin:0;color:var(--kl-blue);padding:.55rem .72rem;font:630 .94rem/1.34 system-ui,sans-serif;cursor:pointer;white-space:normal}
+.k-lab button:hover{background:#edf5ff;border-color:#4879ae}
+.k-lab select{margin-top:.35rem;width:100%;color:var(--kl-ink)}
+.k-lab .kl-card strong{display:flex;align-items:center;min-height:44px;font-size:1.18rem;margin-top:.35rem}
+.k-lab .kl-bar{margin-top:.9rem}
+.k-lab button.kl-primary{background:var(--kl-blue);border-color:var(--kl-blue);color:#fff}
+.k-lab button.kl-primary:hover{background:#102e52}
+.k-lab button.kl-remove{color:#8f2d2a;border-color:#bf8484}
+.k-lab button.kl-remove:hover{background:#fff3f1}
+.k-lab .kl-top button{color:#fff;background:transparent;text-decoration:underline;text-underline-offset:.2em;border:0;padding:0 .2rem;min-height:36px;font-weight:560}
+.k-lab .kl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.5rem;margin:.9rem 0 0}
+.k-lab .kl-facts b{display:block;font-weight:640}
+.k-lab .kl-log{border-top:1px solid var(--kl-line);padding:.7rem 0 0;margin-top:.95rem;font-size:.9rem}
+.k-lab .kl-path{font:650 .91rem/1.48 ui-monospace,monospace;color:#173c6b;margin:0 0 .4rem}
+.k-lab .kl-tip{margin:.65rem 0 0;background:#eaf5f3;border-left:4px solid var(--kl-teal);color:#064d41;padding:.7rem .85rem}
+.k-lab .kl-tip.kl-warn{background:#fff2db;color:#754112;border-color:#a05614}
+.k-lab :focus-visible{outline:3px solid #b46508;outline-offset:3px}
+.k-lab .kl-top :focus-visible{outline-color:#ffbf62}
+@media(max-width:500px){.k-lab .kl-main{padding:.75rem}.k-lab .kl-bar>button{flex:1 1 43%}.k-lab .kl-card{padding:.6rem}.k-lab .kl-card strong{min-height:0}}
+@media print{.k-lab .kl-main,.k-lab .kl-top button{display:none!important}.k-lab .kl-static[hidden]{display:block!important}}
+</style>
+<div class="k-lab" role="group" aria-label="Practise a laboratory request">
+  <div class="kl-top"><span class="kl-label">Lab simulation · offline</span><button hidden type="button" data-do="reset">Reset</button></div>
+  <div class="kl-static">
+    <strong>Follow one request through six calls</strong>
+    <ol>
+      <li>POST creates a Normal request. Keep the returned ID.</li>
+      <li>Change the local priority to High. GET restores Normal and returns the same ID.</li>
+      <li>Choose High again. PUT sends the full request and returns an update time.</li>
+      <li>Change the local value to Normal. GET restores High and confirms the ID.</li>
+      <li>DELETE removes that practice request once you confirm it.</li>
+      <li>GET on the original path reports that the request is missing.</li>
+    </ol>
+  </div>
+  <div class="kl-main" hidden>
+    <div class="kl-product">MAT-00124 · Revision 2 · Tensile strength</div>
+    <div class="kl-compare">
+      <div class="kl-card"><label>Priority on this form
+        <select><option>Normal</option><option>High</option></select>
+      </label></div>
+      <div class="kl-card kl-lab"><span>Priority at the lab</span><strong data-out="stored">No request</strong></div>
+    </div>
+    <div class="kl-facts">
+      <div><span class="kl-detail">Lab request ID</span><b data-out="id">Empty</b></div>
+      <div><span class="kl-detail">Service reply</span><b data-out="reply">Empty</b></div>
+    </div>
+    <div class="kl-bar">
+      <button type="button" data-do="create" class="kl-primary">Request test</button>
+      <button type="button" data-do="read">Read test</button>
+      <button type="button" data-do="amend">Amend test</button>
+      <button type="button" data-do="delete" class="kl-remove">Delete practice test</button>
+    </div>
+    <div class="kl-log" role="status" aria-live="polite" aria-atomic="true">
+      <div class="kl-path" data-out="call"></div>
+      <div data-out="result"></div>
+      <div class="kl-tip" data-out="hint"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    const root=document.currentScript.closest('.k-lab')
+    const pick=s=>root.querySelector(s)
+    const form=pick('select'),del=pick('[data-do="delete"]')
+    const output=key=>pick('[data-out="'+key+'"]')
+    let id,reply,stored,confirming
+    function cancel(){
+      confirming=false
+      del.textContent='Delete practice test'
+    }
+    function render(call,result,hint,warning){
+      output('stored').textContent=stored||(id?'Removed':'No request')
+      output('id').textContent=id||'Empty'
+      output('reply').textContent=reply||'Empty'
+      output('call').textContent=call
+      output('result').textContent=result
+      output('hint').textContent=hint
+      output('hint').classList.toggle('kl-warn',!!warning)
+    }
+    function reset(){
+      id=reply=stored=''
+      form.value='Normal'
+      cancel()
+      render('Ready to create','No request has been sent.','Select Request test to create one Normal priority request.')
+    }
+    function change(){
+      cancel()
+      if(!id)return render('Local change','Only the form has changed.','Select Request test to send the chosen priority.')
+      if(!stored)return render('Local change','The practice request has been removed.','Read the original ID once more, then reset.')
+      const same=form.value===stored
+      render('Local change',same?'The two priorities agree.':'The lab still has '+stored+'.',reply!==id?'Choose Read test to retrieve the stored value and confirm the ID.':same?'Choose another priority to prepare an amendment.':'Choose Amend test to send the change, or Read test to discard it.')
+    }
+    function operate(action){
+      if(action!=='delete')cancel()
+      if(action==='reset')return reset()
+      if(action==='create'){
+        if(id)return render('No call made','This form already has a lab ID.','Use Read test for the existing ID or Reset to start the exercise again.',true)
+        id='LAB-17'
+        stored=form.value
+        return render('POST /objects','Create item put '+id+' in Lab request ID.','Change the form priority to '+(stored==='Normal'?'High':'Normal')+', then select Read test. Which value will come back?')
+      }
+      if(!id)return render('No call made','The form has no lab request ID.','Choose Request test first. A material code cannot identify a lab request.',true)
+      const path='/objects/'+id
+      if(action==='read'){
+        if(!stored){
+          reply='NotFound Not Found'
+          form.selectedIndex=-1
+          return render('GET '+path,'The missing object triggered On error mapping.','The same ID now returns no request. Select Reset to try again.')
+        }
+        const edited=stored!==form.value
+        reply=id
+        form.value=stored
+        return render('GET '+path,'Find items '+(edited?'restored ':'confirmed ')+stored+' and returned the matching ID.',stored==='Normal'?'Choose High, then select Amend test to change the value at the lab.':'High is stored at the lab. You can now delete this practice request.')
+      }
+      if(reply!==id||!stored)return render('No call made','The ID must match a fresh service reply.','Select Read test first. A timestamp or an error cannot confirm the ID.',true)
+      if(action==='amend'){
+        if(stored===form.value)return render('No call made','The priority is unchanged.','Choose a different priority before amending this practice test.',true)
+        stored=form.value
+        reply='10:15 UTC'
+        return render('PUT '+path,'Update item sent the complete body. The reply is now an update time.','Choose '+(stored==='High'?'Normal':'High')+' locally and read again to check the saved priority.')
+      }
+      if(action==='delete'&&!confirming){
+        confirming=true
+        del.textContent='Confirm deletion'
+        return render('Check '+path,'This will remove only the simulated test '+id+'.','Select Confirm deletion to continue. Read test cancels this step.',true)
+      }
+      if(action==='delete'){
+        cancel()
+        stored=''
+        reply='Deleted '+id
+        return render('DELETE '+path,'The method returned a deletion message. The material and its release stay unchanged.','Select Read test again to check the original path.')
+      }
+    }
+    root.querySelectorAll('button[data-do]').forEach(button=>button.addEventListener('click',()=>operate(button.dataset.do)))
+    form.addEventListener('change',change)
+    reset()
+    pick('.kl-static').hidden=true
+    pick('.kl-main').hidden=false
+    pick('[data-do="reset"]').hidden=false
+  })()
+  </script>
+</div>

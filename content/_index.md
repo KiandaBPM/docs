@@ -49,7 +49,7 @@ Use these guides to build applications in the visual designer, develop custom co
     <div class="card h-100">
       <div class="card-body d-flex flex-column">
         <h3 class="h4 mt-0">Integrate through REST APIs</h3>
-        <p>Use the Instances API to create, retrieve, update and delete process records. Use the Summaries API to search indexed instance data, retrieve paged results and calculate aggregates.</p>
+        <p>Call an external service from a Kianda form. <a href="/platform/connectors/rest/laboratory-tests/">Try a laboratory request</a> and change its priority. To work with Kianda from another system, use Instances for individual records and Summaries for searches, pages of results and aggregates.</p>
         <p class="mt-auto mb-0"><a href="/apis/authentication/">Authentication</a> &middot; <a href="/apis/instances/">Instances</a> &middot; <a href="/apis/summaries/">Summaries</a></p>
       </div>
     </div>
