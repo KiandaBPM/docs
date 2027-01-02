@@ -13,6 +13,8 @@ Use **Find items** to read records from a connected source into form fields or a
 
 This is the **read** operation in create, read, update and delete (CRUD). Use ordinary fields for a single task and a table to show several. Attach the rule to a field, form or process according to when the query should run. A process rule runs on load.
 
+For a service operation, check what the operation does before running it. A [SOAP lookup](/platform/connectors/soap/country-lookup/#map-the-request-and-response) can use **Input mapping** to send a parameter such as a country code. The SharePoint example below uses **Data source filter** to select a list item by ID.
+
 For this exercise, use a separate **Find task** [Button](/platform/controls/actions/button/). Start with a [SharePoint connection](/platform/connectors/sharepoint/) that can read **Tasks**. Use **Task ID** from [Create item](/platform/rules/data/create-item/) or the ID of an existing test task. Add **Matched ID**, **Current title** and **Lookup message** as read-only output fields.
 
 ## How to get started

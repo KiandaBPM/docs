@@ -21,6 +21,8 @@ Decide what each person needs to do. A buyer who picks a task needs to read a li
 
 **Calling an external API?** [Set up a REST Service](/platform/connectors/rest/) and [try the laboratory exercise](/platform/connectors/rest/laboratory-tests/). Pass a material code and revision to the service, then use its response to find the test again.
 
+**Have a WSDL?** [Connect to a SOAP service](/platform/connectors/soap/) and [check a supplier’s country](/platform/connectors/soap/country-lookup/). See how a form sends a code and reads one value from a structured reply.
+
 ## Predefined data connectors
 
 Open **Administration > Data sources > Add new** to see available types. In **Register a new datasource**, choose the type only when you are ready to create an entry.
