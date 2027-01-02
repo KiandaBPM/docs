@@ -12,6 +12,7 @@ Decide what each person needs to do. A buyer who picks a task needs to read a li
 ## Choose a starting point
 
 - **I need choices on a form.** For a short list that rarely changes, enter the choices in a [List field](/platform/controls/input/list/). For records already in Kianda, select the existing process as the data source. For an external list, look for a suitable connection first.
+- **I need to check an employee’s group.** Use [Active Directory](/platform/connectors/active-directory/) to check a directory group or [Users & Groups](/platform/users-groups/#groups) to check a Kianda group.
 - **I need to use another system.** [Find an existing connection](#viewing-existing-data-sources) or [register one](#registering-a-datasource) with your administrator.
 - **The files or database are on our network.** Check [where the gateway needs to run](/platform/connectors/data-gateway/).
 - **The connection works for me but a colleague sees the wrong data.** Check [connection users and server-side filters](/platform/connectors/connection-security/) before changing the form.
@@ -50,7 +51,7 @@ An **incomplete** entry can have missing settings or an unfinished registration.
 
 ## Registering a datasource
 
-> **Check for an existing entry before choosing a tile.** Selecting **File system**, **MySQL** or **Oracle** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
+> **Check for an existing entry before choosing a tile.** Selecting **Active Directory**, **File system**, **MySQL** or **Oracle** creates an incomplete entry immediately. Closing the details can leave the entry in the list and discard unsaved fields. Reopen the entry by name to finish it.
 
 1. Ask the system owner for the correct environment, authentication method, resource and minimum actions needed. Use a test resource with fictional data for your first check.
 2. Select **Add new**, then the connector. Set a meaningful **Display name**, such as **Training certificates**. Complete the connector's address, authentication and resource settings. Keep credentials out of names, screenshots and process fields.
@@ -60,7 +61,7 @@ An **incomplete** entry can have missing settings or an unfinished registration.
 
 ### Kianda Cloud Connect
 
-Use [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/) when a supported connection needs a machine with local access. **File system** requires it. Other connectors, including SQL Server, MySQL, Oracle, SharePoint, Active Directory, Email, FTP, PowerShell, SAP, REST and SOAP, can offer it depending on configuration. Check the actual details page before installing anything.
+Use [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/) when a supported connection needs a machine with local access. **File system** and **Active Directory** require it. Other connectors, including SQL Server, MySQL, Oracle, SharePoint, Email, FTP, PowerShell, SAP, REST and SOAP, can offer it depending on configuration. Check the actual details page before installing anything.
 
 ### Setting security for data sources
 

@@ -8,6 +8,8 @@ typora-root-url: ..\..\..\..\..\static
 
 **User rules** connect form data with people and organisations. Use a lookup to find an account, read a profile property to copy a value into the form, or update a property when the change should apply to the person's profile.
 
+These rules work with Kianda accounts. If the information belongs to an external directory, use a [Data rule with the Active Directory connector](/platform/connectors/active-directory/#active-directory-remote-procedures). For example, **Update user property** changes a Kianda profile and **UpdateUser** changes an AD account.
+
 For [subcontractor onboarding](/platform/portals/automate-onboarding/), use **Update user property** to store the organisation’s identifiers on the portal account returned by the portal rule.
 
 Decide whether the next step needs the user selection itself or a value such as a name or email address.

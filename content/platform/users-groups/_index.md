@@ -114,6 +114,8 @@ Under **Edit properties**, check **Group name**, **Group role** and **Group admi
 
 Under **Group sync**, check **Group member sync**. With **No**, maintain the team manually. For a synchronised team, check the connected [data source](/platform/connectors/), source group and import schedule under [Scheduled tasks](/platform/automation/scheduled-tasks/). Check the actual schedule even if the task was initially set to run hourly.
 
+If Active Directory supplies the membership, [configure the source group and check the LDAP filter](/platform/connectors/active-directory/#ad-use-case-example---user-synchronisation). To check one person’s AD membership during a process, use [IsMemberOf](/platform/connectors/active-directory/is-member-of/).
+
 **Before enabling synchronisation**, compare a complete source list with the current members. A filter that returns only one department can make everyone else appear to have left. Review these options where available.
 
 | Option | Effect to check on import |

@@ -1,86 +1,66 @@
 ---
-title: "Active Directory Connector - Update user"
-weight: 1
+title: "Update a user in Active Directory"
+linkTitle: "4. Update a user"
+weight: 4
 typora-root-url: ..\..\..\..\static
-description: "Kianda Active Directory Connector - update users"
+description: "Pass a verified account name, distinguished name and approved attribute to UpdateUser. Read the user back and check that other attributes stayed the same."
 ---
 
-One of the data connectors within Kianda that you can connect to is **Active Directory** (**AD**) also known as **Active Directory Domain Services** (**AD DS**). AD is a logical and hierarchical structured data store of objects which are mostly accounts. Accounts such as **Users, Computers, Groups** and other objects such as **Printers** or **Group Policy Objects** (GPO). For example, you can store information about user accounts within an AD such as **Name, Password, Job title** and **Permissions**. 
+**UpdateUser** changes attributes on an existing directory account. Suppose Alex Murphy moves from Quality Analyst to Senior Quality Analyst. The approved request changes one job title. The email address, group memberships and directory location should stay as they are.
 
 ## When to use
 
-Having an AD connector will allow you to access information that is stored there within your Kianda subscription. You will be able to use **User** related AD functions which will allow you to use the connector when manipulating users within your AD. For example creating users, updating their permissions, moving them between groups or removing them from the directory. To use the AD functions, you can use the [Data](/platform/rules/data/) rules that are predefined within Kianda.
+Use this procedure when Active Directory owns the value. To change only the person’s Kianda profile, see [Update user property](/platform/rules/users/update-user-property/). To change team membership, first [check the group](/platform/connectors/active-directory/is-member-of/). Use **MoveUser** for a change of directory location.
 
 ## Before you get started
 
-Before you can create a connection with your Active Directory and your Kianda subscription, you need to download Kianda Cloud Connect. **Kianda Cloud Connect** is a piece of software that **establishes a connection** between your **local machine** and your **Kianda subscription**. This lightweight app will sit on your PC or server where files reside that you need to use in Kianda processes. It allows the data to **travel** from your local machine to the Kianda Cloud Connect service, and then the Kianda Cloud Connect service sends data to your Kianda subscription. This data transfer works both ways depending on what operation you are performing for example **Deleting** a file or **Creating** one. 
+Use a [restricted training connection](/platform/connectors/active-directory/#user-account-for-the-connection) with access to the intended account and permission to change just the agreed attribute. Choose an attribute the directory owner can confirm and restore. The example uses `title` if your connection exposes it.
 
-To learn more about how to download and create a connection between your Kianda subscription and Kianda Cloud Connect go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/).
+[Find the account](/platform/connectors/active-directory/find-users/) with its current logon. Keep the requested value separate from the returned value. Obtain both identifiers from the same directory object.
+
+| Identifier | Example | Why keep it |
+| --- | --- | --- |
+| [`sAMAccountName`](https://learn.microsoft.com/en-us/windows/win32/ad/naming-properties) | `amurphy` | The account’s logon name within its domain |
+| `distinguishedName` (DN) | `CN=Alex Murphy,OU=Training,DC=example,DC=invalid` | The object’s current name and location |
+
+Refresh the identifiers after an approval delay, move or rename. Stop if the values no longer identify the approved person. If the lookup omits a required identifier, ask the directory owner to check the scope and available attributes.
 
 ## How to get started
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+1. Add read-only **Verified account**, **Verified DN**, **Current title** and **Update message** fields. Keep the **Approved title** from the request separate. If the current title has changed since approval, reconcile it before continuing.
+2. On an authorised **Apply title change** button, choose **Add a rule > Data > Update item**. Under **Select data source**, choose the Active Directory connection and select **UpdateUser**.
+3. Kianda recognises a remote function. Supply the user identifiers as parameters, using the values from the same verified row. Under **Edit conditions**, check the approval, current match and populated identifiers. Require an approved new value that differs from the current title.
+4. In **Input mapping**, choose the form values on the left and the procedure parameters on the right. Expand the available properties to select the attribute.
 
-2. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and choose **Active Directory** from the list of data sources provided.
+| Form value | UpdateUser input | Example sent |
+| --- | --- | --- |
+| Verified account | `sAMAccountName` | `amurphy` |
+| Verified DN | `distinguishedName` | The full DN returned for Alex |
+| Approved title | Job title property, such as `title` | `Senior Quality Analyst` |
 
-3. You will be automatically brought to the **Active Directory details** page, where you can start setting up the connection. 
+Leave unrelated properties out of the mapping. An empty value can have a different effect from an omitted property. If you intend to clear an attribute, test that operation separately with the directory owner.
 
-   ![File system detail page](/images/ad-details.jpg)
+### Confirm the change
 
-   Choose from the edit options:
-
-   - **Display name** - type in the name for your PowerShell connector. The display name is used to identify your connector.
-   - **Directory path** - enter in the path to the directory. The path must be LDAP or GC.
-   - **AD User** - enter in the domain and user that you want to connect to. To specify the domain and user correctly use the following format: `<domain>/<username>`
-   - **Password** - enter in the password used to login for the desired user.
-   - **Use Kianda Cloud Connect** - by default this option is enabled, the cloud connect is used to **create a connection** between the **Active Directory connector** and **Kianda** itself. To learn more about **Kianda Cloud Connect** and how to create a connection between Kianda and your PC, go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/). 
-     - **Connectors** - displays all available connector PC's that have a **connection established** with your **Kianda** subscription. This option is used to select the PC **connection** that is running the Active Directory server.
-   - **Status** - represents the current status of the connection.
-     - **incomplete** - means that the details of the connector were not fully completed.
-     - **test failed** - means that the details of the connector are incorrect and the connection has failed.
-     - **ready** - means that the connector has successfully connected and its ready to be used.
-
-4. When you have added PowerShell details, you are ready to test your connection and add security. At the bottom of the **PowerShell Connector** page, click on **Test connection** button ![Test connection for REST Service](/images/test-connection.jpg) and if the service has been correctly configured, then you should receive a notification saying **Connection test succeeded**.
-
-5. Click on **Save** ![Save connection button](/images/save-connection.jpg) to save the connection and you will receive a notification saying **Details saved successfully**.
-
-6. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
-
-7. Click on **Close** to close the details page and return to the data source management main view.
+1. Under [On success mapping](/platform/rules/general/mappings/#on-success-mapping), set **Update message** to `Update sent. Check the directory.` Under **On error mapping**, flag the request for review. Keep later actions conditional on verification.
+2. Save the design. Run the change once on the approved training account. Use a fresh **FindUsers** read to check the result, or ask the directory owner to confirm attributes the connection does not return.
 
 ## Active Directory functions
 
-Active Directory functions are **Users** related and to use them you have to use the [Data](/platform/rules/data/) rules that are predefined within Kianda. The functions that are available are:
+### Check the outcome
 
-![Active Directory list of functions](/images/ad-functions.jpg)
+| Check | Expected result |
+| --- | --- |
+| Read Alex’s account again | Both identifiers still match. The title now reads **Senior Quality Analyst**. |
+| Compare the email and a second Alex Murphy | The email is unchanged. The other person’s record is untouched. |
+| Repeat with a missing or ambiguous identity | The update is skipped and the operator can correct the lookup. |
+| The function times out | Check whether the title changed before deciding to retry. |
+| Read works but writing fails | Check the writable LDAP target, property permissions, current DN and input mapping. |
 
-- **FindUsers** - allows you to look for a user within your directory by defining a user attribute as a means of searching for them.
-- **IsMemberOf** - allows you to see if a user is a member of a group. You need to specify both a user and a group.
-- **CreateUser** - allows you to create a user within your directory. You need to specify a **username**, **first name, last name, email and password** to create a user successfully.
-- **UpdateUser** - allows you to update user attributes. You need to specify what user to update by providing their **sAMAccountName** and **distinguishedName** (DN).
-- **AddUserToGroup** - allows you to add a user to a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **RemoveUserFromGroup** - allows you to remove a user from a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **Enable User** - allows you to enable or disable a user by providing the enable parameter and both the **distinguishedName** and **sAMAccountName** of the user. The enable parameter is either **true** or **false**.
-- **MoveUser** - allows you to move a user to a specific path in your directory by providing the destination path and both the **distinguishedName** and **sAMAccountName** of the user.
+If a later step needs a group change, check membership separately. The title alone cannot tell you whether the person belongs to **Quality Reviewers**.
 
-Lets take the **CreateUser** function as an example to show how these functions work. As mentioned earlier, we need to use the Data rules to use these functions and for this example we use the **Create item** rule which is available from the Data rules. 
+<a id="whats-next-idea-iconimages18png"></a>
 
-1. When creating a user in Active Directory, there are some required properties that we need to provide. Those properties are a **username**, **givenName** (first name), **surname** (last name), **email** and **password**. There are also extra properties that can be provided by expanding a properties tab within the function:
+### What’s next
 
-   ![Active Directory list of functions](/images/ad-create-user.jpg)
-
-2. We need to create at least five fields that will be used to provide a value as the required properties. We will use a [text box field](/platform/controls/input/textbox/) for each one:
-
-   ![Required fields for the required properties](/images/ad-fields.jpg)
-
-3. Use the [create item](/platform/rules/data/create-item/) rule to use the function. We need to map the text box fields to the appropriate properties as follow:
-
-   ![Mapping the required fields to create item rule](/images/ad-create-user-rule.jpg)
-
-You can apply the create item rule to a button, for example, the submit button. This will result in a user being created in your AD whenever the submit button will be clicked.
-
-
-
-### What’s next ![Idea icon](/images/18.png)
-
-Your **Active Directory connector** is now set up and ready to be used in your **processes**. To find out more about how to design processes go to [Designer](/platform/application-designer/designer/).
+[Check membership](/platform/connectors/active-directory/is-member-of/), [review the other directory functions](/platform/connectors/active-directory/#active-directory-remote-procedures) or [secure the connection](/platform/connectors/connection-security/).

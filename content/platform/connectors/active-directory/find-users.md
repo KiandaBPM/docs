@@ -1,84 +1,67 @@
 ---
-title: "Active Directory Connector - Find users"
+title: "Find a user in Active Directory"
+linkTitle: "1. Find users"
 weight: 1
-typora-root-url: ..\..\..\..\..\static
-description: "Kianda Active Directory Connector - find users"
+typora-root-url: ..\..\..\..\static
+description: "Call FindUsers from a Kianda Find items rule. Map the directory result, clear stale values and check that one account matches the request."
 ---
 
-The **Find Users** remote procedure allows you to look for a user within your directory by defining a user attribute as a means of searching for them.
+**FindUsers** searches Active Directory by an attribute such as a logon name or email address. Use **Find items** to put the results on a form. For example, before checking who can review a material, identify the account that belongs to the intended reviewer.
 
 ## When to use
 
-Having an AD connector will allow you to access information that is stored  within your Kianda subscription. You will be able to use **User** related AD functions which will allow you to use the connector when manipulating users within your AD. For example creating users, updating their permissions, moving them between groups or removing them from the directory. To use the AD functions, you can use the [Data](/platform/rules/data/) rules that are predefined within Kianda.
+Two employees can share the display name **Alex Murphy**. A request for `amurphy` gives you a better starting point. Search within the intended domain and compare the returned account and directory location before you act. If you need a Kianda account for an assignment, use [Lookup user by property](/platform/rules/users/lookup-user-by-property/).
 
 ## Before you get started
 
-Create a data connector to your AD database by following the steps detailed in the [Active Directory data connector page](/platform/connectors/active-directory/#how-to-get-started) .
+Use a [training connection](/platform/connectors/active-directory/#how-to-get-started) with read access. Ask the directory owner for a known logon, its email and its **distinguished name** (DN). A DN identifies the object at its current location, for example `CN=Alex Murphy,OU=Training,DC=example,DC=invalid`. A move or rename can change it.
+
+In [Designer](/platform/designer/), add a **Requested logon** text box, a **Find account** button, a read-only **Lookup message** and a [Table](/platform/controls/input/table/) called **Matches**. Give the table read-only columns for **Account**, **Email** and **Directory name**. Keep the search input separate from the results.
 
 ## Remote procedure inputs
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+1. On **Find account**, clear the previous message, candidate rows and any earlier selection or membership result. Clear them when the request changes too. Use [Set form field](/platform/rules/data/set-form-field/) for individual values. Use [Clear table rows](/platform/rules/tables/clear-table-rows/) on **Matches** with no row criteria so the search starts with an empty results table.
+2. On the same button choose **Add a rule > Data > Find items**. Under **Edit conditions**, require **Requested logon** to be populated. Leave the reset first and unconditional.
+3. Choose **Select data source**, select your Active Directory connection and expand **FindUsers**. Select the procedure and confirm with **OK**.
 
-2. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and choose **Active Directory** from the list of data sources provided.
+[![FindUsers expanded in the picker with mail, distinguishedName, samaccountname, memberOf, givenname and surname inputs. The underlying rule maps email and account name into a table.](/images/find-users-ad.png)](/images/find-users-ad.png)
 
-3. You will be automatically brought to the **Active Directory details** page, where you can start setting up the connection. 
+*Select the image to enlarge it. The arrows beside the procedure inputs point into the operation. The mappings below the picker return values to the form.*
 
-   ![File system detail page](/images/ad-details.jpg)
+### Map the search and results
 
-   Choose from the edit options:
+1. Supply **Requested logon** to the `samaccountname` input. Select the form field so each search uses the current value. For a separate search by email, use `mail`. Avoid sending empty values for unrelated inputs.
+2. Set **Map results to table** to **Yes**, select **Matches** and use **Override** for a fresh set. In **Results mapping**, select a destination on the left and the returned field on the right. Check the names available under the procedure’s results.
 
-   - **Display name** - type in the name for your PowerShell connector. The display name is used to identify your connector.
-   - **Directory path** - enter in the path to the directory. The path must be LDAP or GC.
-   - **AD User** - enter in the domain and user that you want to connect to. To specify the domain and user correctly use the following format: `<domain>/<username>`
-   - **Password** - enter in the password used to login for the desired user.
-   - **Use Kianda Cloud Connect** - by default this option is enabled, the cloud connect is used to **create a connection** between the **Active Directory connector** and **Kianda** itself. To learn more about **Kianda Cloud Connect** and how to create a connection between Kianda and your PC, go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/). 
-     - **Connectors** - displays all available connector PC's that have a **connection established** with your **Kianda** subscription. This option is used to select the PC **connection** that is running the Active Directory server.
-   - **Status** - represents the current status of the connection.
-     - **incomplete** - means that the details of the connector were not fully completed.
-     - **test failed** - means that the details of the connector are incorrect and the connection has failed.
-     - **ready** - means that the connector has successfully connected and its ready to be used.
+| Column in Matches | Returned directory value | Example |
+| --- | --- | --- |
+| Account | `samaccountname` | `amurphy` |
+| Email | `mail` | `alex.murphy@example.invalid` |
+| Directory name | `distinguishedName`, when returned | `CN=Alex Murphy,OU=Training,DC=example,DC=invalid` |
 
-4. When you have added PowerShell details, you are ready to test your connection and add security. At the bottom of the **PowerShell Connector** page, click on **Test connection** button ![Test connection for REST Service](/images/test-connection.jpg) and if the service has been correctly configured, then you should receive a notification saying **Connection test succeeded**.
-
-5. Click on **Save** ![Save connection button](/images/save-connection.jpg) to save the connection and you will receive a notification saying **Details saved successfully**.
-
-6. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
-
-7. Click on **Close** to close the details page and return to the data source management main view.
+Set **Max rows** to at least `2` to detect a second candidate. A **Max rows** setting of `1` can hide a second match. Turn off offline caching for this live check. Under **On error mapping**, put `Directory lookup unavailable` in **Lookup message**. Save the design.
 
 ## Active Directory functions
 
-Active Directory functions are **Users** related and to use them you have to use the [Data](/platform/rules/data/) rules that are predefined within Kianda. The functions that are available are:
+### Carry one identity into the next rule
 
-![Active Directory list of functions](/images/ad-functions.jpg)
+Add a **Match count** number field and read-only **Verified account** and **Verified DN** text boxes. Reset these with the other outputs. After the search, use [Aggregate table](/platform/rules/tables/aggregate-table/) with **Count** on **Matches**. If the count is one and the query completed without an error, use [Lookup value from table](/platform/rules/tables/lookup-value-from-table/) with **Account Equals Requested logon**. Copy **Account** and **Directory name** into the two verified fields. Check that both are present before using them in a change request.
 
-- **FindUsers** - allows you to look for a user within your directory by defining a user attribute as a means of searching for them.
-- **IsMemberOf** - allows you to see if a user is a member of a group. You need to specify both a user and a group.
-- **CreateUser** - allows you to create a user within your directory. You need to specify a **username**, **first name, last name, email and password** to create a user successfully.
-- **UpdateUser** - allows you to update user attributes. You need to specify what user to update by providing their **sAMAccountName** and **distinguishedName** (DN).
-- **AddUserToGroup** - allows you to add a user to a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **RemoveUserFromGroup** - allows you to remove a user from a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **Enable User** - allows you to enable or disable a user by providing the enable parameter and both the **distinguishedName** and **sAMAccountName** of the user. The enable parameter is either **true** or **false**.
-- **MoveUser** - allows you to move a user to a specific path in your directory by providing the destination path and both the **distinguishedName** and **sAMAccountName** of the user.
+### Check the result before continuing
 
-Lets take the **CreateUser** function as an example to show how these functions work. As mentioned earlier, we need to use the Data rules to use these functions and for this example we use the **Create item** rule which is available from the Data rules. 
+Run the following checks on the same form. [Find items](/platform/rules/data/find-items/#read-several-tasks-into-a-table) can finish with no result to map. An earlier row or a blank error field cannot establish that the account was found.
 
-1. When creating a user in Active Directory, there are some required properties that we need to provide. Those properties are a **username**, **givenName** (first name), **surname** (last name), **email** and **password**. There are also extra properties that can be provided by expanding a properties tab within the function:
+| Test | Expected outcome |
+| --- | --- |
+| Search for the known logon | One current row matches the expected domain, account and email. Compare its DN with the directory owner’s example. |
+| Replace it with a logon known to be absent | The previous result and selection disappear. Confirm the search completed before reporting no match. |
+| Try a shared surname in a separate test using `surname` | Show the candidates. Refine the lookup until exactly one verified account remains. |
+| The lookup reports an error | Display the error message and stop. A failed search leaves the account’s existence unknown. |
 
-   ![Active Directory list of functions](/images/ad-create-user.jpg)
+If a required identifier is missing, check the selected procedure, search scope, account permissions and [Global Catalog limitations](/platform/connectors/active-directory/#how-to-get-started). Retrieve the missing identifier from the directory before proceeding. Never construct a DN from a display name.
 
-2. We need to create at least five fields that will be used to provide a value as the required properties. We will use a [text box field](/platform/controls/input/textbox/) for each one:
+<a id="whats-next-idea-iconimages18png"></a>
 
-   ![Required fields for the required properties](/images/ad-fields.jpg)
+### What’s next
 
-3. Use the [create item](/platform/rules/data/create-item/) rule to use the function. We need to map the text box fields to the appropriate properties as follow:
-
-   ![Mapping the required fields to create item rule](/images/ad-create-user-rule.jpg)
-
-You can apply the create item rule to a button, for example, the submit button. This will result in a user being created in your AD whenever the submit button will be clicked.
-
-
-
-### What’s next ![Idea icon](/images/18.png)
-
-Your **Active Directory connector** is now set up and ready to be used in your **processes**. To find out more about how to design processes go to [Designer](/platform/application-designer/designer/).
+Use the verified row to [check group membership](/platform/connectors/active-directory/is-member-of/) or [update an approved attribute](/platform/connectors/active-directory/update-user/). To practise the decision first, [try the review request](/platform/connectors/active-directory/#try-a-review-request).

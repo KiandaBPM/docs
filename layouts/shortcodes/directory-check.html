@@ -1,0 +1,93 @@
+<div class="directory-practice" role="group" aria-label="Practise checking a reviewer">
+  <style>
+    .directory-practice{--ink:#172e4b;--blue:#234a9d;border:1px solid #c8d6e5;border-radius:12px;background:white;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;max-width:45rem;margin:1.35rem 0 2rem;overflow-wrap:anywhere}
+    .directory-practice *{box-sizing:border-box}
+    .directory-practice [hidden]{display:none!important}
+    .directory-practice .dc-head,.directory-practice .dc-choices{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+    .directory-practice .dc-head{background:#eaf1fa;border-radius:12px 12px 0 0;padding:.75rem 1rem;justify-content:space-between;color:#224478}
+    .directory-practice .dc-tag{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750}
+    .directory-practice .dc-case{padding:1rem}
+    .directory-practice .dc-question{font-weight:690;font-size:1.12rem;line-height:1.4;margin:0 0 .85rem;color:var(--ink)}
+    .directory-practice .dc-row{border-top:1px solid #d5e0eb;padding:.65rem 0;display:grid;grid-template-columns:9rem 1fr;gap:.4rem}
+    .directory-practice .dc-row span{color:#455e77;font-size:.94rem}
+    .directory-practice .dc-row b{font-weight:620}
+    .directory-practice .dc-choices{margin-top:.65rem}
+    .directory-practice button{font:640 .91rem/1.4 system-ui,sans-serif;cursor:pointer;background:white;color:var(--blue);border:1px solid #96adcf;border-radius:7px;min-height:44px;padding:.55rem .8rem;text-align:left;white-space:normal;max-width:100%}
+    .directory-practice button:hover{background:#ebf3ff}
+    .directory-practice button[aria-pressed=true],.directory-practice button.dc-next{color:white;background:var(--blue);border-color:var(--blue)}
+    .directory-practice button:focus-visible,.directory-practice .dc-question:focus-visible{outline:3px solid #ad5800;outline-offset:3px}
+    .directory-practice .dc-note{padding:.8rem 1rem;background:#e8f6f1;border-left:4px solid #097560;color:#094d40}
+    .directory-practice .dc-note[data-retry]{background:#fff3dd;border-color:#94551a;color:#663c17}
+    .directory-practice .dc-note:not(:empty){margin-top:1rem}
+    .directory-practice .dc-note:empty{border:0;padding:0}
+    .directory-practice .dc-next{margin-top:.85rem}
+    .directory-practice .dc-fallback{margin:0;padding:1rem}
+    @media(max-width:510px){.directory-practice .dc-row{grid-template-columns:1fr;gap:.1rem}.directory-practice .dc-choices button{width:100%}}
+    @media print{.directory-practice .dc-live{display:none!important}.directory-practice .dc-fallback[hidden]{display:block!important}}
+  </style>
+  <div class="dc-fallback">Two people share the name Alex Murphy. Ask for the intended logon and verify a single match. Check that account against Quality Reviewers. A confirmed non-member can request approval. If the check fails, pause the request and retry the read.</div>
+  <div class="dc-live" hidden>
+    <div class="dc-head"><span class="dc-tag">Quality Reviewers</span><strong class="dc-index"></strong></div>
+    <div class="dc-case">
+      <p class="dc-question" tabindex="-1"></p>
+      <div class="dc-row"><span>FindUsers</span><b class="dc-identity"></b></div>
+      <div class="dc-row"><span>IsMemberOf</span><b class="dc-member"></b></div>
+      <div class="dc-choices">
+        <button type="button" aria-pressed="false">Check the identity</button>
+        <button type="button" aria-pressed="false">Skip the access request</button>
+        <button type="button" aria-pressed="false">Request approval</button>
+        <button type="button" aria-pressed="false">Retry the read</button>
+      </div>
+      <div class="dc-note" role="status" aria-live="polite"></div>
+      <button type="button" class="dc-next" hidden>Next case</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const root=document.currentScript.parentElement;
+      const find=function(name){return root.querySelector('.dc-'+name)};
+      const cases=[
+        ['Which Alex Murphy needs access?', 'Two matches · amurphy and amurphy2', 'Skipped', 0,
+          'Ask for the approved logon. A shared name cannot identify the account.'],
+        ['Does Alex need a request to join this group?', 'One verified match · amurphy', 'Member', 1,
+          'Membership is already confirmed. Skip adding the person again and check the separate Kianda permissions.'],
+        ['What can Sam do next?', 'One verified match · slee.training', 'Non-member', 2,
+          'The group check completed. Sam can request approval. The check itself cannot grant access.'],
+        ['Can you tell whether Sam belongs to this group?', 'One verified match · slee.training', 'Connection unavailable', 3,
+          'The call failed. Restore the connection and repeat the check before making a decision.'],
+        ['Can you reuse Alex’s earlier membership result?', 'The requested logon changed. No match for the new value.', 'Previous result cleared', 0,
+          'Verify the new logon and search scope. The previous answer belonged to Alex. An empty search alone cannot justify creating an account.']
+      ];
+      const options=Array.from(root.querySelectorAll('.dc-choices button'));
+      let current=0;
+      function display(){
+        const c=cases[current];
+        find('index').textContent='Case '+(current+1)+' of '+cases.length;
+        find('question').textContent=c[0];
+        find('identity').textContent=c[1];
+        find('member').textContent=c[2];
+        find('note').textContent='';
+        find('next').hidden=true;
+        find('next').textContent=current===cases.length-1?'Start again':'Next case';
+        options.forEach(function(el){el.setAttribute('aria-pressed','false')});
+      }
+      options.forEach(function(el,index){
+        el.addEventListener('click',function(){
+          const c=cases[current],correct=index===c[3];
+          options.forEach(function(choice){choice.setAttribute('aria-pressed',String(choice===el))});
+          find('note').toggleAttribute('data-retry',!correct);
+          find('note').textContent=(correct?'Correct. ':'Try again. ')+c[4];
+          find('next').hidden=!correct;
+        });
+      });
+      find('next').addEventListener('click',function(){
+        current=(current+1)%cases.length;
+        display();
+        find('question').focus();
+      });
+      display();
+      find('fallback').hidden=true;
+      find('live').hidden=false;
+    })();
+  </script>
+</div>
