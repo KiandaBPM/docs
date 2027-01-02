@@ -1,79 +1,65 @@
 ---
-title: "Create user"
-weight: 1
-typora-root-url: ..\..\..\..\static
+title: "Create a user in Active Directory"
+linkTitle: "3. Create a user"
+weight: 3
+typora-root-url: ..\..\..\..\..\static
+description: "Use Create item with CreateUser after an approved request. Map five required parameters, check for an existing account and verify the result before retrying."
 ---
 
-One of the data connectors within Kianda that you can connect to is **Active Directory** (**AD**) also known as **Active Directory Domain Services** (**AD DS**). AD is a logical and hierarchical structured data store of objects which are mostly accounts. Accounts such as **Users, Computers, Groups** and other objects such as **Printers** or **Group Policy Objects** (GPO). For example, you can store information about user accounts within an AD such as **Name, Password, Job title** and **Permissions**. 
+**CreateUser** creates an account in Active Directory. A common use is an approved new starter request. HR supplies the person’s details, a manager approves the request and an authorised operator provisions the account.
 
-Having an AD connector will allow you to access information that is stored there within your Kianda subscription. You will be able to use **User** related AD functions which will allow you to use the connector when manipulating users within your AD. For example creating users, updating their permissions, moving them between groups or removing them from the directory. To use the AD functions, you can use the [Data](/platform/rules/data/) rules that are predefined within Kianda.
+For this example, the quality team has approved a training account for **Sam Lee**. You will map five inputs and confirm that exactly one account exists for the proposed logon. Creating a Kianda workspace user is a [separate administration task](/platform/users-groups/#create-a-new-user).
 
 ## Before you get started
 
-Before you can create a connection with your Active Directory and your Kianda subscription, you need to download Kianda Cloud Connect. **Kianda Cloud Connect** is a piece of software that **establishes a connection** between your **local machine** and your **Kianda subscription**. This lightweight app will sit on your PC or server where files reside that you need to use in Kianda processes. It allows the data to **travel** from your local machine to the Kianda Cloud Connect service, and then the Kianda Cloud Connect service sends data to your Kianda subscription. This data transfer works both ways depending on what operation you are performing for example **Deleting** a file or **Creating** one. 
-
-To learn more about how to download and create a connection between your Kianda subscription and Kianda Cloud Connect go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/).
+- Use a [training connection](/platform/connectors/active-directory/#user-account-for-the-connection) with permission to create users in an agreed test location. Confirm that location and the initial account state with the directory owner. **Preview can make real changes.**
+- Use [FindUsers](/platform/connectors/active-directory/find-users/) to check the proposed logon in the intended domain. A match needs investigation. If the read fails or the scope is uncertain, stop. A search confined to one OU can miss another account elsewhere in the domain.
+- Agree how IT will supply the initial password. **Password** on a [Text box](/platform/controls/input/textbox/#choose-the-other-text-settings) masks the display only. Keep the password out of saved requests, drafts, notifications, logs and rule text. Check automatic saving and any other rules on the button before testing. If your process cannot handle it securely, keep provisioning with IT and record only the outcome in Kianda.
 
 ## How to get started
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+### Choose the approved action
 
-2. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and choose **Active Directory** from the list of data sources provided.
+1. In [Designer](/platform/designer/), place a separate **Create directory account** button on the authorised provisioning step. Keep the initial request and approval steps free of account creation rules.
+2. Choose **Add a rule > Data > Create item**, then **Select data source**. Select the restricted connection and expand **CreateUser**. Kianda recognises the remote function and exposes its parameters.
+3. Under **Edit conditions**, require an approved request, a completed availability check for the current logon and no previous successful creation. Restrict the process and [connection users](/platform/connectors/connection-security/) as well.
 
-3. You will be automatically brought to the **Active Directory details** page, where you can start setting up the connection. 
+![CreateUser expanded with a properties branch, five required inputs and a results branch.](/images/ad-create-user.jpg)
 
-   ![File system detail page](/images/ad-details.jpg)
+*Expand properties for additional attributes. Supply only those required for the approved account.*
 
-   Choose from the edit options:
+### Map the five required inputs
 
-   - **Display name** - type in the name for your PowerShell connector. The display name is used to identify your connector.
-   - **Directory path** - enter in the path to the directory. The path must be LDAP or GC.
-   - **AD User** - enter in the domain and user that you want to connect to. To specify the domain and user correctly use the following format: `<domain>/<username>`
-   - **Password** - enter in the password used to login for the desired user.
-   - **Use Kianda Cloud Connect** - by default this option is enabled, the cloud connect is used to **create a connection** between the **Active Directory connector** and **Kianda** itself. To learn more about **Kianda Cloud Connect** and how to create a connection between Kianda and your PC, go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/). 
-     - **Connectors** - displays all available connector PC's that have a **connection established** with your **Kianda** subscription. This option is used to select the PC **connection** that is running the Active Directory server.
-   - **Status** - represents the current status of the connection.
-     - **incomplete** - means that the details of the connector were not fully completed.
-     - **test failed** - means that the details of the connector are incorrect and the connection has failed.
-     - **ready** - means that the connector has successfully connected and its ready to be used.
+In **Input mapping**, select a form field on the left and the procedure parameter on the right. Use **Add mapping** for each pair.
 
-4. When you have added PowerShell details, you are ready to test your connection and add security. At the bottom of the **PowerShell Connector** page, click on **Test connection** button ![Test connection for REST Service](/images/test-connection.jpg) and if the service has been correctly configured, then you should receive a notification saying **Connection test succeeded**.
+| Source in the provisioning step | CreateUser input | Training example |
+| --- | --- | --- |
+| Username | `username` | `slee.training` |
+| First name | `givenName` | `Sam` |
+| Last name | `surname` | `Lee` |
+| Email | `email` | `sam.lee@example.invalid` |
+| Initial password | `userPassword` | Supplied through the approved provisioning step |
 
-5. Click on **Save** ![Save connection button](/images/save-connection.jpg) to save the connection and you will receive a notification saying **Details saved successfully**.
+[![Create item targeting Active Directory and CreateUser. The five input mappings end with Password mapped to userPassword. The success and error panels follow.](/images/ad-create-user-rule.jpg)](/images/ad-create-user-rule.jpg)
 
-6. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
+*The last row shows a field reference. Never use the connection account’s password for a new user.*
 
-7. Click on **Close** to close the details page and return to the data source management main view.
+### Record the outcome
+
+1. In [On success mapping](/platform/rules/general/mappings/#on-success-mapping), capture the returned account identifier if available. Set a status such as **Creation reported** to prevent another click. Under **On error mapping**, flag the request for review. Avoid including private inputs in the message.
+2. Save the design. In an isolated test, confirm that a pending request and a known duplicate cannot call the function. Then run one approved creation for a logon the directory owner has reserved for testing.
 
 ## Active Directory functions
 
-Active Directory functions are **Users** related and to use them you have to use the [Data](/platform/rules/data/) rules that are predefined within Kianda. The functions that are available are:
+### Verify before another attempt
 
-![Active Directory list of functions](/images/ad-functions.jpg)
+Use **FindUsers** against the approved directory to read the logon back. Compare the account name, email and location with the request. Have the directory owner confirm the account state. Record only the identifiers and outcome needed for the request.
 
-- **FindUsers** - allows you to look for a user within your directory by defining a user attribute as a means of searching for them.
-- **IsMemberOf** - allows you to see if a user is a member of a group. You need to specify both a user and a group.
-- **CreateUser** - allows you to create a user within your directory. You need to specify a **username**, **first name, last name, email and password** to create a user successfully.
-- **UpdateUser** - allows you to update user attributes. You need to specify what user to update by providing their **sAMAccountName** and **distinguishedName** (DN).
-- **AddUserToGroup** - allows you to add a user to a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **RemoveUserFromGroup** - allows you to remove a user from a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **Enable User** - allows you to enable or disable a user by providing the enable parameter and both the **distinguishedName** and **sAMAccountName** of the user. The enable parameter is either **true** or **false**.
-- **MoveUser** - allows you to move a user to a specific path in your directory by providing the destination path and both the **distinguishedName** and **sAMAccountName** of the user.
+| What happened | What to do |
+| --- | --- |
+| One new account matches | Mark the request verified. Check any group requirement separately. |
+| The function reports a duplicate | Check the existing identity with the directory owner. Keep its attributes unchanged. |
+| A timeout occurs or the result is unclear | Pause retries. Reconcile the request with the directory owner before attempting another create. |
+| The account exists but another action failed | Resume at the failed step after checking its outcome. Skip account creation. |
 
-Lets take the **CreateUser** function as an example to show how these functions work. As mentioned earlier, we need to use the Data rules to use these functions and for this example we use the **Create item** rule which is available from the Data rules. 
-
-1. When creating a user in Active Directory, there are some required properties that we need to provide. Those properties are a **username**, **givenName** (first name), **surname** (last name), **email** and **password**. There are also extra properties that can be provided by expanding a properties tab within the function:
-
-   ![Active Directory list of functions](/images/ad-create-user.jpg)
-
-2. We need to create at least five fields that will be used to provide a value as the required properties. We will use a [text box field](/platform/controls/input/textbox/) for each one:
-
-   ![Required fields for the required properties](/images/ad-fields.jpg)
-
-3. Use the [create item](/platform/rules/data/create-item/) rule to use the function. We need to map the text box fields to the appropriate properties as follow:
-
-   ![Mapping the required fields to create item rule](/images/ad-create-user-rule.jpg)
-
-You can apply the create item rule to a button, for example, the submit button. This will result in a user being created in your AD whenever the submit button will be clicked.
-
-
+[Check the new account’s group membership](/platform/connectors/active-directory/is-member-of/) or [change an attribute later](/platform/connectors/active-directory/update-user/).

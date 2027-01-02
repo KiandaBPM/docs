@@ -8,6 +8,8 @@ typora-root-url: ..\..\..\..\..\static
 
 For connected data, choose the operation deliberately. **Create item** adds a record, **Find items** reads matches, **Update item** changes an existing record and **Delete item** removes one. Reading a value into the form leaves the source unchanged.
 
+**Calling a remote function?** Use the same Data rules. When you select a function, Kianda recognises its parameters and lets you map form values to them. For example, [Find items with FindUsers](/platform/connectors/active-directory/find-users/) sends a logon name to Active Directory. [Create item with CreateUser](/platform/connectors/active-directory/create-user/) sends the inputs for a new account.
+
 **Try all four operations.** [Build a SQL materials app](/build-with-sql/) with a practice database. Capture the key returned by Create item, use it for the next update and practise deletion on a separate test row.
 
 **Example — read or change supplier details**

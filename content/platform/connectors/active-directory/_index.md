@@ -1,129 +1,117 @@
 ---
-title: "Active Directory Connector"
+title: "Active Directory connector"
+linkTitle: "Active Directory"
 weight: 18
-typora-root-url: ..\..\..\..\..\static
-description: "Kianda Active Directory Connector"
+typora-root-url: ..\..\..\..\static
+description: "Connect Kianda to Active Directory through Cloud Connect. Find a user, check group membership, plan approved account changes and configure group synchronisation."
 ---
 
-One of the data connectors within Kianda that you can connect to is **Active Directory** (**AD**) also known as **Active Directory Domain Services** (**AD DS**). AD is a logical and hierarchical structured data store of objects which are mostly accounts. Accounts such as **Users, Computers, Groups** and other objects such as **Printers** or **Group Policy Objects** (GPO). For example, you can store information about user accounts within an AD such as **Name, Email, Manager name, Password, Job title** and **Permissions**. 
+A quality manager asks for Alex Murphy to join a review team. There are two people with that name. Which account belongs to the reviewer, and does it already belong to the right group?
 
-The Kianda AD connector uses Lightweight Directory Access Protocol (**LDAP**) allowing users to query Active Directory libraries for example to retrieve properties for users. For more information on LDAP go to https://ldap.com/ or https://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol.
+**Active Directory Domain Services (AD DS)** stores users, groups and other objects in a directory. Kianda connects through **Kianda Cloud Connect**. A process can use a **Data** rule to call a named operation on that directory. Start with a read before giving a process permission to make changes.
 
 ## When to use
 
-Having an AD connector will allow you to access and update information that is stored in your AD database from your Kianda subscription. You will be able to use **User-related** AD functions which will allow you to use the connector when manipulating users within your AD. For example creating users, updating their permissions, moving them between groups or removing them from the directory. To use the AD functions, you can use the [Data](/platform/rules/data/) rules that are predefined within Kianda.
+| I want to… | Start here |
+| --- | --- |
+| Identify a directory account from a logon name or email | [Find users](/platform/connectors/active-directory/find-users/) |
+| Check whether one person belongs to one AD group | [Check group membership](/platform/connectors/active-directory/is-member-of/) |
+| Provision an account after approval | [Create a user](/platform/connectors/active-directory/create-user/) |
+| Change an attribute on an existing account | [Update a user](/platform/connectors/active-directory/update-user/) |
+| Keep a Kianda group in step with an external team | [Synchronise a group](#ad-use-case-example---user-synchronisation) |
 
+If the reviewer already has a Kianda account and you just need to assign a form, use [Lookup user by property](/platform/rules/users/lookup-user-by-property/) and a [User picker](/platform/controls/input/user-picker/). A directory result on its own does not assign work or grant access to Kianda.
 
+## Try a review request
+
+Choose the next step for each fictional request. The exercise runs on this page without a connection. It makes no changes to accounts or groups.
+
+{{< directory-check >}}
 
 ## Before you get started
 
-Before you can create a connection with your Active Directory and your Kianda subscription, you need to 
+### Kianda Cloud Connect
 
-a) download **Kianda Cloud Connect**
+Ask a workspace administrator to [install Cloud Connect](/platform/connectors/kianda-cloud-connect/) on a Windows machine that can reach the intended directory. Check its **Machine Identity**, workspace and connection status. It can reach a domain controller on another machine.
 
-b) create a **specific user for the connector**, defined in your Active directory database
+### User account for the connection
 
-#### Kianda Cloud Connect
-**Kianda Cloud Connect** is a piece of software that **establishes a connection** between your **local machine** and your **Kianda subscription**. This lightweight app will **sit on your PC or server** where files reside that you need to use in Kianda processes, and therefore is an **on premise** function . 
+Keep these responsibilities separate.
 
-Kianda Cloud Connect allows data to **travel** from your local machine to the Kianda Cloud Connect service, and then the Kianda Cloud Connect service sends data to your Kianda subscription. This data transfer works both ways depending on what operation you are performing for example **Deleting** a file or **Creating** one. 
+| Who or what | Access to check |
+| --- | --- |
+| Workspace administrator | **Administrator** or **Manage datasources** to register a source. [Connection administrators](/platform/connectors/connection-security/) maintain that source. |
+| Cloud Connect operator | Registers the gateway with the intended Kianda workspace. Check the [client sign-in requirements](/platform/connectors/kianda-cloud-connect/#before-installation) if the account is used across workspaces. |
+| **AD User** in the connection | A dedicated directory account with permission for the operation and objects in scope. Ask the directory owner to [delegate only the tasks required](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegation-control-wizard). |
+| Person running the process | Needs access to the process and permission to use the connection. Test both. |
 
-#### User account for the connection
-
-You must create an **account in your AD service** which will serve as the connector administration account for the data connector, and this account must be a global administrator in order to allow access to functions. 
-
-this account must correspond. Note that this account can only be used to manage the connector for one subscription and **cannot** be used in **more than one Kianda subscriptions** as Kianda Cloud Connect will not be able to tell which subscription you want to connect to.
-
-
-To learn more about how to download and create a connection between your Kianda subscription and Kianda Cloud Connect go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/).
-
-
+For a lookup, start with read access to a training organisational unit (OU). If a different team can create or change accounts, use a separate restricted connection for those actions. An OU groups directory objects for administration. A group has members. Moving a user to an OU and adding them to a group have different effects.
 
 ## How to get started
 
-1. From the Kianda home page, click on **Administration** > **Data sources**.
+1. Open **Administration > Data sources**. Look for an existing connection. For a new one, select **Add new > Active Directory**. Choosing the tile creates an **incomplete** entry. If you close it without saving, refresh the list and reopen that entry.
+2. Complete **Active Directory Details** using the directory owner’s settings.
 
-2. Click on **+ Add new** button ![Add new data connector button](/images/addnew.png) and choose **Active Directory** from the list of data sources provided.
+[![Active Directory Details with an example Training OU, the Domain\username hint, and Cloud Connect selected.](/images/ad-directory-training.jpg)](/images/ad-directory-training.jpg)
 
-3. You will be automatically brought to the **Active Directory details** page, where you can start setting up the connection. 
+*The training path is fictional. Select the image to enlarge it.*
 
-   ![File system detail page](/images/ad-details.jpg)
+| Setting | What to enter or check |
+| --- | --- |
+| **Display name** | The name designers select, for example `Directory training`. |
+| **Directory path** | The approved LDAP or Global Catalog (GC) path. In `LDAP://OU=Training,DC=example,DC=invalid` the search starts at the Training OU in the example domain. |
+| **AD User** | The connection account in `Domain\username` format. Use a backslash. |
+| **Password** | The password for the connection account. Keep it in the connection settings and out of the process design. |
+| **Use Kianda Cloud Connect?** | Selected and locked for Active Directory. |
+| **Connectors** | Choose the registered machine. Keep **Use any available** selected only when all eligible machines can reach the same intended directory with the necessary access. |
 
-   Choose from the edit options:
+**Which path?** A [Lightweight Directory Access Protocol (LDAP) path](https://learn.microsoft.com/en-us/windows/win32/adsi/ldap-adspath) can identify a particular container. The [Global Catalog](https://learn.microsoft.com/en-us/windows/win32/ad/searching-global-catalog-contents) supports searches across the forest, exposes a subset of attributes and is read-only. For a write, ask for a writable LDAP target and confirm the account’s rights there.
 
-   - **Display name** - type in the name for your PowerShell connector. The display name is used to identify your connector.
-   - **Directory path** - enter in the path to the directory. The path must be **LDAP or GC** (Global Connector).
-   - **AD User** - enter in the domain and user that you want to connect to. To specify the domain and user correctly use the following format: `<domain>/<username>`
-   - **Password** - enter in the password used to login for the desired user.
-   - **Use Kianda Cloud Connect** - by default this option is enabled, the cloud connect is used to **create a connection** between the **Active Directory connector** and **Kianda** itself. To learn more about **Kianda Cloud Connect** and how to create a connection between Kianda and your PC, go to [Kianda Cloud Connect](/platform/connectors/kianda-cloud-connect/). 
-     - **Connectors** - displays all available connector PC's that have a **connection established** with your **Kianda** subscription. This option is used to select the PC **connection** that is running the Active Directory server.
-   - **Status** - represents the current status of the connection.
-     - **incomplete** - means that the details of the connector were not fully completed.
-     - **test failed** - means that the details of the connector are incorrect and the connection has failed.
-     - **ready** - means that the connector has successfully connected and its ready to be used.
+### Test and restrict the connection
 
-   Here is an example of a completed AD connector page, where the directory path is LDAP and this connector is connecting to  LAB2 where the AD database resides.
-
-   ![LDAP AD connector examples](/images/ldap-ad-connector.png)
-
-4. When you have added the necessary details, you are ready to test your connection and add security. At the bottom of the **PowerShell Connector** page, click on **Test connection** button ![Test connection for REST Service](/images/test-connection.jpg) and if the service has been correctly configured, then you should receive a notification saying **Connection test succeeded**.
-
-5. Click on **Save** ![Save connection button](/images/save-connection.jpg) to save the connection and you will receive a notification saying **Details saved successfully**.
-
-6. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
-
-7. Click on **Close** to close the details page and return to the data source management main view.
-
-   
+1. Open **Security**. Restrict **Connection administrators** and **Connection users**. An empty users list allows any user through that check. Review external access and any exceptions. See [Secure a data source](/platform/connectors/connection-security/).
+2. Select **Test connection**. If **Status** shows **test failed**, check the selected gateway, path and credentials. After **Connection test succeeded**, select **Save**, check for **Details saved successfully** and select **Close**. Reopen to check the saved settings.
+3. With the source **ready**, [look up a known training account](/platform/connectors/active-directory/find-users/). Test as an intended reader and as someone outside the audience. A successful connection test alone cannot establish who can read or change an account.
 
 ## Active Directory Remote Procedures
 
-Active Directory functions are **User-related** **remote procedures** and to use them you have to use the [Data](/platform/rules/data/) rules that are predefined within Kianda. The remote procedures that are available are listed below. To give you an idea of how they work, some of these procedures are detailed on other pages, click on the links below to find out more.
+A **remote procedure** is a named function that the data source can run. In [Designer](/platform/designer/), start with the same [Data rules](/platform/rules/data/) you use to create, read, update or delete records (CRUD). Select the Active Directory connection, then the function. Kianda recognises the remote function and presents its parameters for mapping.
 
-![Active Directory list of functions](/images/ad-functions.jpg)
+For example, choose **Find items** and select **FindUsers**. Map **Requested logon** from the form to `samaccountname`. Map the returned `mail` value back to **Email**. For **Create item** with **CreateUser**, the new account’s email goes in the other direction, from the form to the `email` parameter. Expand the selected function to check the exact names.
 
-- [**FindUsers**](/platform/connectors/active-directory/find-users) - allows you to look for a user within your directory by defining a user attribute as a means of searching for them.
-- **IsMemberOf** - allows you to see if a user is a member of a group. You need to specify both a user and a group.
-- **CreateUser** - allows you to create a user within your directory. You need to specify a **username**, **first name, last name, email and password** to create a user successfully.
-- **UpdateUser** - allows you to update user attributes. You need to specify what user to update by providing their **sAMAccountName** and **distinguishedName** (DN).
-- **AddUserToGroup** - allows you to add a user to a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **RemoveUserFromGroup** - allows you to remove a user from a group by providing the group name and both the **distinguishedName** and **sAMAccountName** of the user.
-- **Enable User** - allows you to enable or disable a user by providing the enable parameter and both the **distinguishedName** and **sAMAccountName** of the user. The enable parameter is either **true** or **false**.
-- **MoveUser** - allows you to move a user to a specific path in your directory by providing the destination path and both the **distinguishedName** and **sAMAccountName** of the user.
+[![Active Directory in Select datasource with user, membership and group operations. CreateUser is selected.](/images/ad-functions.jpg)](/images/ad-functions.jpg)
 
-### Create User Function example
-Lets take the **CreateUser** function as an example to show how these functions work. As mentioned earlier, we need to use the Data rules to use these functions and for this example we use the **Create item** rule which is available from the Data rules. 
+| Operation | Purpose and inputs |
+| --- | --- |
+| **FindUsers** | Search by a user attribute. Compare the returned identity with the request. |
+| **IsMemberOf** | Check a user against a particular group. |
+| **CreateUser** | Supply a new username, given name, surname, email and initial password. |
+| **UpdateUser** | Identify the existing user by `sAMAccountName` and `distinguishedName` and supply the intended changes. |
+| **AddUserToGroup** or **RemoveUserFromGroup** | Change membership using the group name and the user’s account name and distinguished name. |
+| **EnableUser** | Supply the two user identifiers and set the enable input to `true` or `false`. |
+| **MoveUser** | Supply the two identifiers and the destination path. Refresh the distinguished name after a move. |
 
-1. When creating a user in Active Directory, there are some required properties that we need to provide. Those properties are a **username**, **givenName** (first name), **surname** (last name), **email** and **password**. There are also extra properties that can be provided by expanding a properties tab within the function:
+### Create a user after approval {#create-user-function-example}
 
-   ![Active Directory list of functions](/images/ad-create-user.jpg)
+A new starter has an approved account request. First check whether the proposed logon already exists. If it does, resolve the conflict before provisioning. If the lookup fails, retry the read. Only an authorised provisioning step should run [Create item with CreateUser](/platform/connectors/active-directory/create-user/). Verify the new account before requesting any group change.
 
-2. We need to create at least five fields that will be used to provide a value as the required properties. We will use a [text box field](/platform/controls/input/textbox/) for each one:
+### Synchronise a Kianda group from AD {#ad-use-case-example---user-synchronisation}
 
-   ![Required fields for the required properties](/images/ad-fields.jpg)
+Use **Group sync** when the team in Kianda should follow a directory source over time. For a single decision in a form, use [IsMemberOf](/platform/connectors/active-directory/is-member-of/) instead.
 
-3. Use the [create item](/platform/rules/data/create-item/) rule to use the function. We need to map the text box fields to the appropriate properties as follow:
+1. Open [Users & Groups](/platform/users-groups/#groups), select a separate training group and open **Group sync**. Set **Group member sync** to **Yes**, select the AD source and specify the source group.
+2. Where available, use **Filter** to narrow the source. Ask the directory owner to check the resulting list against the intended membership before an import.
+3. Review [account creation, override, disable and removal settings](/platform/users-groups/#viewing-and-editing-group-details). Leave these off for the first comparison. A narrower filter can make existing users appear to be missing.
+4. Check the import schedule under [Scheduled tasks](/platform/automation/scheduled-tasks/). After a controlled import, compare **Members** with the expected list. Investigate unexpected additions or omissions before applying the settings to a live group.
 
-   ![Mapping the required fields to create item rule](/images/ad-create-user-rule.jpg)
+[![Manage group tabs for Members, Group sync and Edit properties.](/images/access-manage.jpg)](/images/access-manage.jpg)
 
-You can apply the create item rule to a button, for example, the submit button. This will result in a user being created in your AD whenever the submit button will be clicked.
+**Example filter.** To match user accounts in departments starting with `IT` and exclude disabled accounts, the following is a complete LDAP filter. Confirm whether the filter editor expects a full filter or an additional condition for your source.
 
-### AD Use case example - User synchronisation
+```text
+(&(objectCategory=person)(objectClass=user)(department=IT*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))
+```
 
-Using AD you can perform user synchronisation for user groups in Kianda. For example by creating a specific group in Kianda, we can allow Group member synchronisation for that group, by choosing the option shown in the image below with, using the AD data connector. See [Groups](/platform/administration/users/#groups) for more details on group creation. 
+The [bitwise test](https://learn.microsoft.com/en-us/windows/win32/adsi/search-filter-syntax) checks the [disabled flag](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties) even when other flags are set. The `!` excludes those accounts. Compare an enabled IT user, a disabled IT user and a user in another department. Only the first should match.
 
-![Group member sync](/images/group-member-sync.jpg)
-
-In the example above, the Kianda environment is synchronised with AD, so that any users added to or deleted from the AD database will be added to or removed from the users of the group 'Company Users'. This kind of **user synchronisation** is also possible with [Office 365](/platform/connectors/office-365/), [SharePoint](/platform/connectors/sharepoint/) as well as AD.
-
-By clicking on the Filter button <img src="/images/filter-button.jpg" alt="Filter button" style="zoom:80%;" />within Groups, an **LDAP Filter** can be applied. The LDAP filter is an open format that allows you to perform queries with AD. For example the query below is used to query for users in the IT department with an account that is not disabled (=2). 
-
-![LDAP filter example](/images/ldap-filter.jpg) 
-
-LDAP queries and more information on LDAP can be found in many pages such as: 
-
-https://ldap.com/ldap-filters/
-
-https://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol
-
-https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ldap/ldap-reference
+[Start with a directory lookup](/platform/connectors/active-directory/find-users/).
