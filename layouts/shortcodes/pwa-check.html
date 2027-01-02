@@ -1,0 +1,48 @@
+<style>
+.k-pwa-check{max-width:43rem;margin:1.2rem auto 1.8rem;border:1px solid #cadaeb;border-radius:12px;background:#fff;color:#152f4c;overflow-wrap:anywhere;line-height:1.5}
+.k-pwa-check *{box-sizing:border-box}
+.k-pwa-check .kp-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem 1rem;padding:.8rem 1.05rem;background:#173654;color:#fff;border-radius:11px 11px 0 0}
+.k-pwa-check .kp-heading small{font-size:.87rem;color:#d9ecff}
+.k-pwa-check .kp-body{padding:1rem}
+.k-pwa-check .kp-hint{margin:0 0 .95rem;font-size:.95rem;color:#42617b}
+.k-pwa-check details{padding:0;margin:0}
+.k-pwa-check details+details{margin-top:.55rem}
+.k-pwa-check summary{cursor:pointer;line-height:1.45;display:list-item;padding:.68rem .85rem;color:#164e8a;background:#f3f7fd;border:1px solid #c9daef;border-radius:.45rem;font-weight:600}
+.k-pwa-check summary:hover{background:#e5f0ff}
+.k-pwa-check summary:focus-visible{outline:3px solid #1265ae;outline-offset:2px}
+.k-pwa-check details[open] summary{color:#112e4c;background:#e6f0fb}
+.k-pwa-check details p{margin:.65rem .3rem .85rem;padding:.4rem 0 .4rem .8rem;border-left:4px solid #c97b18}
+.k-pwa-check details.kp-safe p{border-color:#008273}
+.k-pwa-check details.kp-safe p strong{color:#006052}
+.k-pwa-check .kp-case+ .kp-case{margin-top:1.1rem;border-top:1px solid #d5e0ec;padding-top:1rem}
+.k-pwa-check .kp-question{margin:0 0 .8rem;font-weight:650}
+@media print{.k-pwa-check details>p{display:block}.k-pwa-check .kp-case{break-inside:avoid}}
+</style>
+<section class="k-pwa-check" aria-label="Practise checking an offline inspection">
+  <div class="kp-heading"><strong>Warehouse inspection</strong><small>Practice only · Works offline</small></div>
+  <div class="kp-body">
+    <p class="kp-hint">Choose an action to see what happens. Nothing here changes a record.</p>
+    <div class="kp-case">
+      <p class="kp-question">1. Your picture has a filename and a warning triangle. What do you do?</p>
+      <details>
+        <summary>Submit and rely on the filename</summary>
+        <p><strong>The picture could be missing.</strong> The field can show a name even when it could not store the file. If evidence is required, stop and check the warning first.</p>
+      </details>
+      <details class="kp-safe">
+        <summary>Keep the original and check the warning</summary>
+        <p><strong>You still have the evidence.</strong> Keep it securely. Resolve the upload problem on the original inspection. Once online, open the saved picture to verify it.</p>
+      </details>
+    </div>
+    <div class="kp-case">
+      <p class="kp-question">2. You submitted a note once. You are online again, but the List is empty. What comes first?</p>
+      <details class="kp-safe">
+        <summary>Refresh the List and check its filters</summary>
+        <p><strong>Check the existing record.</strong> Select <b>Refresh results</b>. Look for your inspection, clear restrictive filters and open the matching row to verify the note.</p>
+      </details>
+      <details>
+        <summary>Start another inspection with the same note</summary>
+        <p><strong>You risk a duplicate.</strong> The first record could already be saved or waiting in the Outbox. Check its status before repeating work.</p>
+      </details>
+    </div>
+  </div>
+</section>

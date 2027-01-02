@@ -31,10 +31,10 @@ Open **Administration > Data sources > Add new** to see available types. In **Re
 
 *Select the image to enlarge it. Open an existing data source by name if you only need to use one.*
 
-- **Sites, documents and signing** — [SharePoint](/platform/connectors/sharepoint/), [Office 365](/platform/connectors/office-365/), [File system](/platform/connectors/file-system/), [Google Drive](/platform/connectors/google-drive/), [Dropbox](/platform/connectors/dropbox/), [FTP](/platform/connectors/ftp/) and [DocuSign](/platform/connectors/docusign/).
+- **Sites, documents and signing** — [SharePoint](/platform/connectors/sharepoint/), [File system](/platform/connectors/file-system/), [Google Drive](/platform/connectors/google-drive/), [Dropbox](/platform/connectors/dropbox/), [FTP](/platform/connectors/ftp/) and [DocuSign](/platform/connectors/docusign/).
 - **Databases** — [SQL Server](/platform/connectors/sql-server/), [MySQL](/platform/connectors/mysql/) and [Oracle](/platform/connectors/oracle-database/).
-- **Business applications** — [Salesforce](/platform/connectors/salesforce/), [SAP](/platform/connectors/sap/) and [Procore](/platform/connectors/procore/).
-- **Accounts, communications and administration** — [Active Directory](/platform/connectors/active-directory/), [Email](/platform/connectors/email/) and [PowerShell](/platform/connectors/powershell/).
+- **Business applications** — [SAP](/platform/connectors/sap/) and [Procore](/platform/connectors/procore/).
+- **Accounts, communications and administration** — [Office 365](/platform/connectors/office-365/) for [Microsoft 365 single sign-on](/security/sso/#microsoft-365), [Active Directory](/platform/connectors/active-directory/), [Email](/platform/connectors/email/) and [PowerShell](/platform/connectors/powershell/).
 - **Other services** — check the provider's interface before choosing [REST Service](/platform/connectors/rest/) or [SOAP Service](/platform/connectors/soap/). For a [custom connector](/low-code/connector/), a developer first [registers the definition](/low-code/connector/steps-to-create/). You then configure a named connection.
 
 **SharePoint** and **SharePoint Online** can appear as separate tiles. They have different setup screens. Check the [SharePoint guide](/platform/connectors/sharepoint/) for the option that matches your site's authentication method. Your workspace may also show options such as **ACC / BIM360** and **Stripe**.

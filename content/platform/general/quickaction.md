@@ -51,7 +51,9 @@ Use **Online session** (circular arrows) while connected to prepare this device 
 
 1. Save any work in progress. On the device you will use, select **Online session**. Wait for synchronisation to finish and look for **Ready for offline use**.
 2. In your profile, switch on **Work offline**. Open the page and form you need. Check a known record and a lookup you expect to use. A visible widget alone cannot tell you whether its data is available.
-3. Switch **Work offline** off to return online. After reconnecting, check that any changes have synchronised before repeating a submission.
+3. Switch **Work offline** off to return online. In the relevant List, select **Refresh results** and open the record to check your changes. If the list still looks empty, [check for a pending submission](/low-code/pwa/#if-a-submission-is-missing) before trying again.
+
+[Install Kianda and practise an offline inspection](/low-code/pwa/). Check the last value you entered and open any required attachment after reconnecting.
 
 **For process developers.** Test the [offline setup](/platform/pages/#offline-availability) without a connection on the intended device before relying on it. If a shared supplier lookup is empty, check access online first. If one process prepares shared data for offline use, refreshing the session runs its local cache rules. Enable caching on that central process only. Check that the lookup on the purchase form reads the right fields from the cache.
 

@@ -1,116 +1,169 @@
 ---
 title: "Kianda as a Progressive Web Application (PWA)"
 linkTitle: "PWA"
-description: "Learn about the benefits of PWA for enterprise mobile solutions deployment"
+description: "Install Kianda, prepare a device for offline work and check that an inspection, its final values and its photos reached the right record."
 weight: 7
 typora-root-url: ..\..\..\static
 ---
 
 ## What is a PWA?
 
-A **Progressive Web Application (PWA)** is a web-based application that delivers a native app-like experience on any device—mobile, tablet, or desktop—without requiring an app store download. PWAs leverage modern web technologies to offer features such as offline availability, push notifications, and fast load times, all while maintaining the convenience and accessibility of a standard website.
+A **Progressive Web Application (PWA)** is a website you can install and open from an app icon. Kianda uses your usual workspace, sign-in and permissions. You can also keep using Kianda in a browser.
 
-By running Kianda as a PWA, you gain a flexible, secure, and user-friendly solution for enterprise mobility without the overhead of traditional mobile app distribution. Accessing Kianda through a PWA feels like using a native app, but with the continuous updates and centralized maintenance of a cloud-based web application.
+Imagine walking into a warehouse with poor reception. You need to record which exit you checked, add a photo and let a colleague see the result. Three things matter at different times. **Install** the app for easy access, **prepare** the forms and data while connected, then **verify** the saved record and its files when you return online.
+
+- [Install on Android, iPhone, iPad or desktop](#how-to-install-the-kianda-pwa)
+- [Try an offline inspection](#try-an-offline-inspection) or [check a missing submission](#if-a-submission-is-missing)
+- [Prepare a shared lookup as a designer](#prepare-a-shared-lookup)
 
 ## Why Choose a PWA for Enterprise Applications?
 
-- **No App Store Submission:**  
-  Distribute and update your enterprise application directly. Users can “install” Kianda from their browser without going through an app store.
-  
-- **Offline Capability:**  
-  Work seamlessly—even without network access. Tasks, forms, and process instances can be completed offline and automatically synced when connectivity returns.
+A team can use the same process on a phone in the warehouse and a computer in the office. Administrators distribute the workspace address and manage the application centrally. Each person still needs access to the page, the process and the data it uses.
 
-- **Fast and Responsive:**  
-  Thanks to caching and efficient resource handling, PWAs load quickly. Users benefit from smoother interactions and better performance on all devices.
+### What can I do without a connection?
 
-- **Engaging User Experience:**  
-  Receive timely push notifications and view content in a user-friendly interface that adapts to any screen size. Add your brand’s icon and color scheme for a polished, consistent experience.
+A form can use data already stored on that device. For example, a supplier list can show the last set of names prepared for offline use. A live stock check against another system needs a connection. If a decision depends on today's stock, check it online before making the decision.
 
-- **Enhanced Security:**  
-  PWAs use secure HTTPS connections, leveraging browser-level security features like SSL encryption to protect data in transit.
-
-## Key Benefits of Using Kianda as a PWA
-
-### Offline Use  
-If users are in areas with limited or no connectivity—such as remote worksites or underground facilities—the PWA ensures they can still fill out forms, submit inspections, or log tasks. Changes made offline sync automatically when the device reconnects, eliminating data loss and downtime.
-
-### Improved Performance  
-PWAs cache essential resources locally, reducing load times and improving reliability. Users enjoy instant access to Kianda processes and forms, contributing to better productivity and user satisfaction.
-
-### Easy Installation and Maintenance  
-Installing Kianda as a PWA is as simple as adding it to your home screen. Since updates happen behind the scenes over the web, there’s no need for users to download updates manually. Your IT team can roll out new features or fixes instantly, ensuring everyone is always on the latest version.
-
-### Brand Consistency and Engagement  
-Customize the PWA’s splash screen, icons, and theme colors to match your company’s identity. With push notifications enabled, you can engage your workforce, sending timely updates or alerts that improve communication and responsiveness.
-
-### Cross-Platform and Responsive  
-Kianda’s interface adapts to various screen sizes and devices. Whether users access it from a smartphone, tablet, or desktop browser, they enjoy a consistent, intuitive experience. This adaptability also reduces development costs and complexity.
+Kianda uses an **Outbox** for changes waiting to be sent. Think of a submitted inspection as pending until you can open the saved record online. Your local copy of a supplier list and the Outbox serve different purposes. One provides information to read, the other holds work to send.
 
 ## How to Install the Kianda PWA
 
-### General Requirements  
-- Ensure you have the latest version of your device’s operating system.
-- Obtain your unique Kianda workspace URL, typically `https://<businessName>.kianda.com`.
+### General Requirements
+
+Use a supported, up-to-date browser on the device you will take with you. Open the HTTPS address your administrator supplied, for example `https://your-workspace.kianda.com`. Sign in while connected and check that you can open the right workspace and page. Browser menus vary by version and device policy.
 
 ### Android Installation
 
-1. **Navigate to the Kianda Workspace:**  
-   Open your preferred browser (e.g., Chrome) and go to `https://<businessName>.kianda.com`.
+1. Open the workspace in **Chrome**. If Chrome offers to install the app, check the workspace name and tap **Install**.
+2. If there is no prompt, open **More** ![Chrome’s three-dot menu](/images/android-nav.png) and choose **Install and create shortcut > Install**. Some versions show **Add to Home screen** first.
+3. Launch Kianda from the new icon and sign in if prompted. Check you can reach the expected form.
 
-2. **Prompt to Add to Home Screen:**  
-   On Android devices, you may be automatically prompted to add Kianda to your home screen. Tap **Add [Business Name] to Home screen**, then confirm by tapping **Install**.
-
-   ![Android PWA Add to Home screen](/images/pwa-android1.jpg)
-
-3. **Confirmation and Access:**  
-   Once installed, a notification confirms the addition. An app-like icon with your brand’s image appears among your installed applications. Tapping the icon opens a loading screen with your chosen branding, then prompts for login credentials.
-
-   ![PWA android notification](/images/pwa-android2.jpg)
-   ![PWA android access](/images/pwa-android3.jpg)
-
-**Manual Installation (Android)**  
-If the automatic prompt doesn’t appear, follow these steps:  
-- Navigate to `https://<businessName>.kianda.com` in your browser.  
-- Tap the menu icon ![android-nav](/images/android-nav.png) and select **Add to Home screen**.  
-- Confirm by tapping **Add**.
+See [Chrome’s installation instructions for Android](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid) if you only see a shortcut.
 
 ### iOS Installation
 
-1. **Open Kianda in Safari:**  
-   Navigate to `https://<businessName>.kianda.com` using Safari on your iPhone or iPad.
+1. In **Safari** on your iPhone or iPad, open the workspace. Tap **Share** ![The Share icon, an arrow leaving a square](/images/ios-action.png). If necessary, open **More** to find it.
+2. Select **Add to Home Screen**. If it is missing, scroll to **Edit Actions** and add it.
+3. Check the name, turn on **Open as Web App** if offered and tap **Add**. Launch the icon and sign in.
 
-   ![iOS PWA Navigate to business domain](/images/pwa-ios1.jpg)
+See Apple's instructions for [iPhone](https://support.apple.com/guide/iphone/iphea86e5236/ios) or [iPad](https://support.apple.com/guide/ipad/ipad8f1f7a29/ipados).
 
-2. **Add to Home Screen:**  
-   Tap the Share/Action button ![ios-action](/images/ios-action.png), then select **Add to Home Screen**.
+### Desktop installation
 
-   ![iOS PWA Add to Home screen](/images/pwa-ios2.jpg)
+Open the workspace and use the option for your browser. Confirm the name, open the app and check which account is signed in.
 
-3. **Confirm Installation:**  
-   Tap **Add**. The Kianda icon now appears on your home screen. Launching it opens your branded splash screen and then the login prompt. After logging in, you can access your processes as you would on any native app.
+- **[Chrome](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DDesktop)** — open **More > Cast, save and share > Install page as app**.
+- **[Microsoft Edge](https://support.microsoft.com/en-us/edge/install-manage-or-uninstall-apps-in-microsoft-edge)** — open **Settings and more > More tools > Apps** and choose the option to install the site as an app.
+- **[Safari on Mac](https://support.apple.com/en-ie/104996)** — choose **File > Add to Dock** or use **Share > Add to Dock**.
 
-   ![PWA iOS logging in using app](/images/pwa-ios3.jpg)
+## Try an offline inspection
+
+Use a training process where you can create a record and find it again. A designer can set up **Offline Site Check** with an **Inspection note** text box, an optional [File field](/platform/controls/input/file-upload/) called **Site photo** and a [List widget](/platform/pages/list/) showing that process. Make sure a test submission cannot start a real approval or send a notification.
+
+### Before leaving coverage
+
+1. Open the installed app or the browser you plan to use. Check your account and open the dashboard. Finish any work in progress.
+2. On the [workspace toolbar](/platform/general/quickaction/#online-session-refresh), select **Online session** (circular arrows). Wait for **Ready for offline use**.
+3. In your profile, under **Preferences**, turn on **Work offline**. Look for the aeroplane icon. Its label is **Session is offline**.
+4. Open a **new** form from the dashboard. Check a value you know, such as a supplier name and its payment terms. If an essential choice is missing, resolve it while you still have coverage.
+
+![Preferences with Work offline switched on.](/images/pwa-switch.jpg)
+
+![The aeroplane at the right of the dashboard controls indicates an offline session.](/images/pwa-plane.jpg)
+
+**Work offline** lets you rehearse with a connection still available. Before deploying to a site, also test opening the app, using the form and reconnecting on the intended device with Wi-Fi and mobile data switched off for the offline part.
+
+### Submit one inspection
+
+1. First try a note without a photo on the practice form. Enter `Bay 4 – Walkway clear` or another distinctive note you can recognise later.
+2. Leave the field. Check the last value you entered and let any lookups or calculations finish. Submitting too quickly can miss the latest change.
+3. Select **Submit** once and wait for the form to finish. Keep the same device, account and app available for synchronisation.
+
+![The practice form has the note Bay 4 – Walkway clear with both optional File fields empty.](/images/pwa-note.jpg)
+
+### Reconnect and verify
+
+1. Restore the connection. If you enabled **Work offline**, switch it off under **Preferences**. Check that the session is online and allow time for pending changes to transfer.
+2. Open the inspection dashboard. In the **List** header, select **Refresh results**. This updates the rows you see. The workspace refresh you used before leaving prepares the device for offline work.
+3. Find the inspection by its reference, time or another column you recognise. Open it. Check the final note, the expected status and any files. If a colleague needs to act, check that the record reached the correct stage.
+
+![The List header has Refresh results on the right, beside the plus for a new process.](/images/pwa-refresh.jpg)
+
+**Expected result** — one record with the note you entered. In the practice run the List showed no records offline and still looked empty just after reconnecting. **Refresh results** showed the saved inspection. Opening it confirmed the last value.
+
+![The inspection reopened online with the original note Bay 4 – Walkway clear.](/images/pwa-received.jpg)
+
+## Check a photo separately
+
+Repeat the exercise with a different note and a harmless test picture. A successful text submission tells you the note arrived. Check the picture independently.
+
+1. **Check the destination online.** In Designer, open the File field and check **Save location > Destination**. Test the actual storage your team uses, such as **Kianda > Files** or a [SharePoint library](/platform/connectors/sharepoint/). Save a test record online, reopen it and open the file.
+2. **Try the same file offline.** Prepare the device again. Start a fresh inspection and select **Browse**. To test taking a new photo, use a phone and a field configured for [media capture and images](/platform/controls/input/file-upload/#choose-file-types-and-upload-methods). Check that the device permits camera access.
+3. **Look beside the filename.** Wait for the activity indicator to finish. If there is a warning triangle or an error, keep the original picture securely and stop. A filename can remain visible after an upload fails.
+4. **Verify the picture online.** If the field reported no error, submit once. Reconnect, refresh the List, reopen the record and open the picture. Check that it is the right image and readable. Repeat for each destination your team uses.
+
+![Site photo shows training-card.jpg with a warning triangle beside the remove button after a failed upload.](/images/pwa-warning.jpg)
+
+**If you see `QuotaExceededError`**, the app could not store the file during that attempt. Keep the form and original file available. Check available device storage and ask your administrator to check browser storage limits. Avoid clearing site data while work is pending. In a browser test, even a small image showed this warning offline with both destinations. The same image opened correctly from both destinations online. This result alone cannot identify the cause or predict how another device will behave.
+
+## If a submission is missing
+
+**Keep the original session available.** While a change may still be in the Outbox, avoid signing out, clearing browser data, removing the app or starting a replacement record.
+
+| What you see | What to check next |
+| --- | --- |
+| The aeroplane is still visible | Check connectivity and switch off **Work offline**. Keep the app open while it reconnects. |
+| A change is pending or an error appears | Note the message, process, time and reference. Check for an existing online record before retrying. If the original still cannot be sent, ask your administrator to investigate it. |
+| The List is empty | Select **Refresh results**. Check the process, search text, filters and account. A List may exclude completed records. Ask someone with the right access to check before you submit again. |
+| The record is there but the last value is wrong | Compare the value with your note. Check which rules ran when you left the field. Follow the process for correcting the existing record. |
+| The picture is missing or will not open | Keep the original file. Check for an upload warning, the configured folder and access to the destination. If permitted, attach the file to the existing record online, then reopen it to check. |
+
+### What would you do next?
+
+{{< pwa-check >}}
+
+## Prepare a shared lookup
+
+**For process designers.** A cache is a local copy of data prepared while connected. Use a central process to prepare shared reference data, such as a supplier directory. Keep the selection small and include only fields each user needs and is allowed to see.
+
+1. Create a process such as `offline-cache`. Add a process-level **onload** [Find items](/platform/rules/data/find-items/) rule. Select **Kianda > Processes > Supplier Directory**. Start with two permitted test records.
+2. For this example, choose **Default**, turn on **Map results to table**, select a preview table and use **Override**. Map the process ID, supplier name, supplier code and payment terms to separate columns. Leave server paging off and set **Max rows** to `100` for this small example.
+3. Set **Enable offline cache** to **Yes** on the central rule. Leave **Offline first?** at **No** for this comparison. Check the rows online and publish the tested process to your training workspace.
+4. On the purchase form, use a [List field](/platform/controls/input/list/) for the supplier and a lookup to fill the code and terms. Leave caching **off** on the rules that read the shared data. Clear previous results before a new lookup so an unmatched supplier cannot inherit another supplier's details.
+5. Refresh the online session. Kianda refreshes the process definition and runs its local cache rules. Check one supplier online. Switch to **Work offline**, open a fresh purchase and choose a different supplier.
+
+![The Supplier list in a fresh offline form offers Alder Office Demo and Birch AV Demo.](/images/pwa-suppliers.jpg)
+
+**Check the lookup as well as the list.** If Alder showed `SUP-001` and `30 days` online, choosing Birch offline should replace both values with `SUP-002` and `14 days`.
+
+![Birch AV Demo is selected and Supplier details shows SUP-002 and 14 days.](/images/pwa-terms.jpg)
+
+If the list is empty, check the same account online, then the central query, its row limit, field mappings and the most recent refresh. If the names appear but the details do not change, check the selected key and the consuming rule. Review [data access](/platform/connectors/connection-security/) before changing permissions.
+
+## Key Benefits of Using Kianda as a PWA
+
+### Offline Use
+
+An inspector can work with prepared data away from coverage. Choose the [widgets available offline](/platform/pages/#offline-availability) and test the form each one opens.
+
+### Improved Performance
+
+Reusing a local copy reduces repeated requests for reference data. Refresh before a shift if names, locations or other choices have changed.
+
+### Easy Installation and Maintenance
+
+Teams can open a shared workspace address without an app store rollout. After a process update, reconnect and check the new version on a field device.
+
+### Brand Consistency and Engagement
+
+An administrator can set the [home screen name, icon and launch colours](/platform/settings/#mobile-settings). Where supported, users can manage **Push notifications** under [Preferences](/platform/general/quickaction/#user-profile).
+
+### Cross-Platform and Responsive
+
+People can use the same process on different screen sizes. Check the smallest supported screen with the keyboard open, especially the last input, file controls and **Submit**.
 
 ## Tips and Best Practices
 
-- **Encourage Users to Install the PWA:**  
-  Provide instructions or internal communications explaining how easy it is to install Kianda as a PWA, ensuring widespread adoption.
-
-- **Manage Push Notifications:**  
-  If your organization uses push notifications, remind users that they can disable them if desired. For users who opt-in, timely and relevant notifications can improve engagement and responsiveness.
-
-- **Regular Updates:**  
-  Keep refining and updating your Kianda processes. Since PWAs update automatically, users always have access to the latest forms and features without manual intervention.
-
-- **Offline Testing:**  
-  Periodically test offline scenarios to ensure forms and tasks behave as expected without connectivity. This helps maintain user trust and productivity.
-
----
-
-**In Summary:**  
-Turning Kianda into a Progressive Web Application provides a smooth, offline-capable, and engaging experience that feels just like a native mobile app—without the overhead of app store submissions or complex installations. By following the steps above and leveraging Kianda’s responsive, secure design, you can deliver a seamless, modern, and enterprise-ready application experience to your users.
-
-
-
-
-
+- **Before a shift**, check a familiar lookup from a fresh form under the account you will use.
+- **Before relying on a photo**, test the phone, camera, file size and destination together. Agree how to keep evidence securely if the upload fails.
+- **At handover**, open the online record and check its values and attachments. Resolve any pending work before signing out or handing over the device.

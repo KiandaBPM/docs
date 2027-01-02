@@ -126,7 +126,7 @@ Configure export on the relevant **List**. Use its pencil, set **Enable data exp
 
 ### Offline availability
 
-Kianda can support work offline. Showing a widget while offline does not ensure that its data or linked process is available on the device. While online, prepare the required processes and data. Test the actual page, lookups and records on the intended device without a connection. After reconnecting, check that changes have synchronised before repeating an action.
+Kianda can support work offline. Showing a widget while offline does not ensure that its data or linked process is available on the device. While online, prepare the required processes and data. Test the actual page, lookups and records on the intended device without a connection. After reconnecting, select **Refresh results** in the List and open the record before repeating an action. [Try an offline inspection](/low-code/pwa/#try-an-offline-inspection) and [prepare shared lookup data](/low-code/pwa/#prepare-a-shared-lookup).
 
 ### Saving changes
 

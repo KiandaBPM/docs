@@ -20,7 +20,7 @@ Select the **cog** in the top-right toolbar beside your profile. The **Administr
 ### Build and connect applications
 
 - **[Designer](/platform/designer/)** — create a process, add forms and rules, preview a draft and publish a version. Look here to change what buyers enter.
-- **[Data sources](/platform/connectors/)** — set up and manage connections such as SharePoint or Salesforce. Check which processes use a connection before changing it. A rule can read or update data through it.
+- **[Data sources](/platform/connectors/)** — set up and manage connections such as SharePoint or SQL Server. Check which processes use a connection before changing it. A rule can read or update data through it.
 - **[Scheduled tasks](/platform/automation/scheduled-tasks/)** — review schedules for processes and rules, such as a recurring reminder. Check the target and timing before running one on demand. A run can send a real message.
 - **[Developer](/low-code/)** — write custom field, rule or dashboard widgets for designers to reuse. To place an existing field on a form, use Designer.
 
