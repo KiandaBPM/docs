@@ -1,0 +1,115 @@
+<style>
+.k-soap{--ks-ink:#13304e;--ks-blue:#145291;--ks-border:#d0dfed;color:var(--ks-ink);background:#fff;font:normal 1rem/1.48 system-ui,sans-serif;max-width:45rem;margin:1.2rem auto 1.65rem;overflow-wrap:anywhere;border:1px solid var(--ks-border);border-radius:14px}
+.k-soap *{box-sizing:border-box}
+.k-soap [hidden]{display:none!important}
+.k-soap .ks-head,.k-soap .ks-actions,.k-soap .ks-options,.k-soap .ks-toggle{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.k-soap .ks-head{padding:.75rem 1rem;background:#13304e;color:white;justify-content:space-between;border-radius:13px 13px 0 0}
+.k-soap .ks-head span{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.k-soap .ks-app,.k-soap .ks-static{padding:1rem}
+.k-soap label,.k-soap button,.k-soap select{margin:0;font:inherit;color:inherit}
+.k-soap label,.k-soap button{font-weight:650}
+.k-soap .ks-code{display:grid;gap:.32rem;min-width:6.7rem;flex:1}
+.k-soap .ks-actions{align-items:flex-end}
+.k-soap button,.k-soap select{border-radius:7px;padding:.56rem .8rem;min-height:44px;background:white;border:1px solid #7996b1;cursor:pointer}
+.k-soap button{color:var(--ks-blue)}
+.k-soap .ks-call{background:var(--ks-blue);border-color:var(--ks-blue);color:white;flex:2}
+.k-soap .ks-call:hover{background:#0e3764}
+.k-soap :focus-visible{outline:3px solid #914600;outline-offset:3px}
+.k-soap .ks-options{justify-content:space-between;margin-top:.7rem;font-size:.92rem}
+.k-soap .ks-toggle{cursor:pointer;min-height:40px}
+.k-soap .ks-toggle input{width:1.2rem;height:1.2rem;accent-color:var(--ks-blue);margin:0}
+.k-soap .ks-results{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));margin:.85rem 0}
+.k-soap .ks-box{background:#f1f6fc;border:1px solid var(--ks-border);border-radius:9px;padding:.8rem}
+.k-soap .ks-box small,.k-soap .ks-box b,.k-soap .ks-status strong{display:block}
+.k-soap .ks-box small{font-size:.86rem;color:#355577}
+.k-soap .ks-box b{font-size:1.12rem;margin:.28rem 0}
+.k-soap .ks-status{line-height:1.55;border-left:4px solid #196a61;padding:.55rem .85rem;background:#edf8f4;font-size:.94rem}
+.k-soap .ks-box.ks-stale,.k-soap .ks-status.ks-warning{background:#fff4e5;border-color:#aa530e;color:#763604}
+.k-soap .ks-stale small{color:inherit}
+@media(max-width:450px){.k-soap .ks-call{flex:1 1 100%}.k-soap .ks-app{padding:.75rem}.k-soap .ks-head{gap:.15rem}}
+</style>
+<section class="k-soap" aria-label="Practise a SOAP lookup">
+  <div class="ks-head"><b>Supplier country</b><span>Local simulation</span></div>
+  <div class="ks-static">With the two reset rules, JP returns Japan. ZZ leaves Country name empty and shows an error. US returns United States with no error. Without resets the old name or error can remain.</div>
+  <div class="ks-app" hidden>
+    <div class="ks-actions">
+      <label class="ks-code">Country code
+        <select><option>JP</option><option>ZZ</option><option>US</option></select>
+      </label>
+      <button type="button" class="ks-call">Check country</button>
+    </div>
+    <div class="ks-options">
+      <label class="ks-toggle"><input type="checkbox" checked>Clear old results</label>
+      <button type="button" class="ks-reset">Start over</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="ks-results">
+        <div class="ks-box"><span>Country name</span><b>Empty</b><small>From Name</small></div>
+        <div class="ks-box"><span>Lookup message</span><b>Empty</b><small>From Error message</small></div>
+      </div>
+      <div class="ks-status"><strong>Try JP first</strong><span>Check the country, then change the code to ZZ.</span></div>
+    </div>
+  </div>
+  <script>
+  (function (root) {
+    const get = selector => root.querySelector(selector);
+    const code = get('select'), clear = get('input');
+    const boxes = root.querySelectorAll('.ks-box');
+    const names = { JP: 'Japan', US: 'United States' };
+    let answer, failure;
+    function empty() { answer = failure = null; }
+    function render(title, tip) {
+      let stale = false;
+      [answer, failure].forEach((value, i) => {
+        const old = Boolean(value && value.old);
+        const box = boxes[i];
+        stale = stale || old;
+        box.classList.toggle('ks-stale', old);
+        box.querySelector('b').textContent = value ? value.text : 'Empty';
+        box.querySelector('small').textContent = value ?
+          (old ? 'Previous lookup · ' : 'This lookup · ') + value.code :
+          (i ? 'From Error message' : 'From Name');
+      });
+      const status = get('.ks-status');
+      status.classList.toggle('ks-warning', stale || Boolean(failure));
+      status.querySelector('strong').textContent = title;
+      status.querySelector('span').textContent = stale ?
+        'An earlier value is still visible. Turn on Clear old results and check again.' : tip;
+    }
+    function prepare() {
+      if (clear.checked) empty();
+      else [answer, failure].forEach(v => { if (v) v.old = true; });
+    }
+    code.addEventListener('change', () => {
+      prepare();
+      render('Code changed to ' + code.value, 'No call yet. Select Check country to send this code.');
+    });
+    clear.addEventListener('change', () => {
+      if (clear.checked) empty();
+      render(clear.checked ? 'Both resets are on' : 'Both resets are off',
+        clear.checked ? 'Check the country to get a fresh result.' : 'Try JP, then ZZ, then US. Look for an earlier name or message.');
+    });
+    get('.ks-call').addEventListener('click', () => {
+      prepare();
+      const key = code.value;
+      if (key === 'ZZ') {
+        failure = { code: key, text: 'Lookup failed' };
+        render('GetCountryInfo did not return a name', 'The error mapping ran. Change the code to US and try again.');
+      } else {
+        answer = { code: key, text: names[key] };
+        render('GetCountryInfo returned ' + names[key], key === 'JP' ?
+          'The rule read Name from GetCountryInfoResult. Now try ZZ.' :
+          'The new answer is ready. Switch off the resets to compare the same sequence.');
+      }
+    });
+    get('.ks-reset').addEventListener('click', () => {
+      empty();
+      code.value = 'JP';
+      clear.checked = true;
+      render('Try JP first', 'Check the country, then change the code to ZZ.');
+    });
+    get('.ks-static').hidden = true;
+    get('.ks-app').hidden = false;
+  })(document.currentScript.parentElement);
+  </script>
+</section>
