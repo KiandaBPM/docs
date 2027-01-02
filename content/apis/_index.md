@@ -4,12 +4,10 @@ weight: 8
 typora-root-url: ..\..\..\..\static
 ---
 
+Use Kianda’s REST APIs to work with process records in a workspace. A [process design](/platform/designer/) defines the forms, fields and rules. Each saved or submitted record is a [process instance](/platform/designer/#process-instances).
 
+- [Authentication](/apis/authentication/) explains how to obtain a bearer token. Requests use the permissions of the authenticated user.
+- [Instances](/apis/instances/) lets you create, retrieve, update or delete records. Use the instance name for routes containing `{name}`.
+- [Summaries](/apis/summaries/) lets you search indexed fields, page through matching records and calculate totals or chart series.
 
-Kianda's REST Application Programming Interface (API) can be used to perform operations or methods such as create, update and get/retrieve items on a number of key areas that include:
-
-- **Processes** - namely process designs created by **administrators** or **designers** in [Kianda Designer](/platform/application-designer/designer/)
-- **Instances** - namely instances of processes or records created by **form users** who have **saved** or **submitted** details in a [process instance](/platform/application-designer/process/process-instance/)
-- **Tasks** - namely scheduled tasks created by **administrators** or instigated by processes, as seen in the [Scheduled tasks](/platform/administration/scheduledtasks/) function within **Administration**
-
-The following pages introduce APIs for the above. In all cases [Authentication](/apis/authentication/) is required for requests.
+For example, use Summaries to find open inspections, then pass the selected result’s `name` to Instances to retrieve the full record. If a change triggers a [scheduled task](/platform/automation/scheduled-tasks/), the task can still be running when the API request returns.

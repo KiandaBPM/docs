@@ -28,7 +28,7 @@ Send these parameters in the form-encoded request body:
 | `password` | The Kianda user's password. |
 | `scope` | The target workspace's subscription ID. |
 
-For this request, `scope` identifies the Kianda subscription. Find it under **Administration > Subscription > Subscription Details > Subscription Id**.
+For this request, `scope` identifies the Kianda subscription. Open **Administration > Settings > General Settings**. Under **Company details**, find **Subscription ID**.
 
 The following example reads credentials and the subscription ID from environment variables. Set `KIANDA_USERNAME`, `KIANDA_PASSWORD`, and `KIANDA_SUBSCRIPTION_ID`, and replace the workspace URL before running it.
 
