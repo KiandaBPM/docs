@@ -2,202 +2,88 @@
 title: "REST Web Service"
 linkTitle: "REST Web Service"
 typora-root-url: ..\..\..\..\..\static
+description: "Connect a Kianda form to another system. Define REST methods, send form values and map a response back to the right fields."
 ---
 
-One of the datasources available in Kianda is a connector to a **REST API**. Kianda has the ability to perform **GET, POST, PUT** and **DELETE** operations if they are supported by the webservice. The REST API datasource can support multiple REST methods, all of which can be called independently. Data from the webservice can be pulled into your Kianda workspace and manipulated, or data from Kianda can be pushed to the webservice to be used by other systems.
+A **REST Service** data source lets a Kianda process call another system over HTTP. A form can look up an order, send a laboratory request or change its priority. You can define several **REST Methods** on one connection and call each one separately.
 
-## When to use 
+Three settings work together. The **data source** identifies the server. A **method** describes one operation, including the path and the shape of the data. A **Data rule** decides when to call that method and which form fields supply or receive values.
 
-You can create a REST API datasource when you want your Kianda processes and forms to have access to a REST API. 
+**Try it first.** [Send a practice test to a laboratory](/platform/connectors/rest/laboratory-tests/). Change a value on the form, read the saved value back and see why the next call needs the ID from the first one. The simulation runs in your browser without an account.
+
+## When to use
+
+| Who starts the request? | Where to start |
+| --- | --- |
+| A person selects **Check stock** on a Kianda form | Use **REST Service** and a **Find items** rule to call the stock service. |
+| Another system needs to create or read a Kianda record | Use the [Kianda APIs](/apis/), including [Instances](/apis/instances/) and [Summaries](/apis/summaries/). |
+| Another system needs to trigger a prepared action in Kianda | Consider an [on-demand scheduled task](/platform/automation/scheduled-tasks/#run-a-task-on-demand). |
+| A form needs rows in an existing database | Check the [database connectors](/platform/connectors/#predefined-data-connectors) and the [materials app](/build-with-sql/). |
+
+For an outbound call, get the provider's test address, supported operations, authentication requirements and sample requests and responses. Decide what to do if a call fails or returns no data. A provider can accept a change before a user closes the form.
 
 ## How to get started
 
-A REST API data connector can be configured by users with the role **Administrator** or **Manage datasources**. These users can access the datasource management function, found under **Administration** > **Data sources**.
+1. Open **Administration > Data sources** with **Administrator** or **Manage datasources** access. [Check for an existing connection](/platform/connectors/#viewing-existing-data-sources) by name. Check where its methods are used before editing or removing them.
+2. For a new connection, select **Add new > REST Service**. Enter a **Display name** that distinguishes the service and environment. Designers select this name in their rules.
+3. In **REST server base URL**, enter the common address, for example `https://api.restful-api.dev`. End it before the leading slash of the method path. Using `/objects/7` as the path gives `https://api.restful-api.dev/objects/7`.
+4. Leave **Enable Certificate Authentication** at **No** for the public exercise. If your provider requires a client certificate, choose **Yes** and use the approved [Certificate (.pfx) and Certificate password fields](/images/rest-cert-authentication.jpg). Handle both through your organisation's credential procedures.
+5. [Define the methods](#how-to-add-a-new-rest-method). Use **Kianda Cloud Connect** if the service requires a route through your network. Follow the [gateway setup](/platform/connectors/kianda-cloud-connect/) for the machine that can reach it. The public example uses a direct connection.
+6. Select **Test connection**, review any error and select **Save**. Open **Security**, review **Connection administrators** and **Connection users**, and [check access](/platform/connectors/connection-security/) with the intended user. Reopen the source to check the saved methods.
 
-1. In the left-hand side menu, go to **Administration** > **Data sources.** 
+[![REST Service details showing the base URL, four methods and the Test connection, Save and Security controls.](/images/rest-lab-source.jpg)](/images/rest-lab-source.jpg)
 
-2. In the main view you will see any existing data sources that have been created. From this view, you can click on the **name** of a data source to see details or **delete** a data source by clicking on the **Bin/Trash** button ![Bin/trash button](/images/binicon.png).
+*All four methods share one server. In this example the process supplies the path to one object when it needs an existing request.*
 
-   ![Data sources main view](/images/datasource-main-view.jpg)
-
-3. To create a new data source, click on the **Add new** in the main view. A range of data source connectors will appear.
-
-   ![Data source list](/images/datasource-range.jpg)
-
-4. To add a REST Service data source click on **REST Service**.
-
-5. The **REST Service details** screen opens. 
-
-![REST Service details](/images/rest-service-details.jpg)
-
-6. Fill in the first set of fields:
-
-   - **Display name –** This is the name of the data source. Use an appropriate name, as this will be used within your process(es). 
-
-   - **Rest server base URL –** This is the base URL of the REST API. Ensure there are no trailing characters, for example "(https:)//api.mywebsite.com"   
-
-   - **Enable Certificate Authentication –** By default this option is set to **No**. By Selecting **Yes** this will display two new fields:
-     
-     - **Certificate (.pfx) –** This is a file field which you can use to upload your authentication certificate.
-     
-     - **Certificate password –** Enter the password of the certificate here so the Kianda platform will be able to use it.
-     
-
-![Enable Certificate Authentication](/images/rest-cert-authentication.jpg)
-
-
-7. Under the Service details section, is a the **REST Methods** section. If there are any existing methods created, for example to find and retrieve particular information using HTTP GET, the method will be listed here. Go to [REST Methods](#rest-methods) to find out more about how to add a method. To find out more about Kianda REST APIs, go to [APIs](/apis/).
-
-8. Under the REST Methods on the REST Service details page, there is a check box to **Use Kianda Cloud Connect?** If you check this checkbox it gives you an option to Download Kianda Cloud Connect. Click on **Download Kianda Cloud Connect** to download a zip file.
-
-   ![Kianda Cloud Connect](/images/kianda-cloud-connect.jpg)
-
-9. When you have added REST Service details, you are ready to test your connection and add security. At the bottom of the **REST Service details** page, click on **Test connection** button ![Test connection for REST Service](/images/test-connection.jpg) and if the service has been correctly configured, then you should receive a notification saying **Connection test succeeded**.
-
-   ![Connection test succeeded message](/images/connection-test-succeeded.jpg)
-
-   In the event of an error, you will receive a message that relates to the error, for example a null or incorrect URL as shown in the example below:
-
-   ![REST test connection error](/images/rest-connection-error.jpg)
-
-   
-
-10. Click on **Save** ![Save connection button](/images/save-connection.jpg)to save the connection and you will receive a notification saying **Details saved successfully**.
-
-11. Add Security settings by clicking on the **Security** button, go to [Setting security for data sources](/platform/connectors/#setting-security-for-data-sources) for more details.
-
-Here is an example of a data connector for a REST Service called 'Cat facts'. We will use this example to create a [REST method](#rest-methods), see section below.
-
-![REST Service example](/images/rest-service-example-catfacts.jpg)
-
-
-
-
+A successful connection test is a starting point. Run a read with a known result from a test form. Check each write separately against a disposable record. If the connection fails, check the address, network route, certificate requirements and service access before changing a rule.
 
 ## REST Methods
 
-A list of current REST Methods that have been created in Kianda will appear, listed by **Name**, **Path** and **HTTP Method**, where:
+The list shows **Name**, **Path** and **HTTP Method**. Use the pencil to inspect a method. The bin beside it removes its definition. A call to an HTTP `DELETE` method can remove data at the provider. Check the target carefully before either action.
 
-- **Name** - is the name of the method, for example to get a list of course attendees, which could be called 'Course Attendees'
-
-- **Path** - is the address that allows you to access the API, also called **endpoints**, for example **/instances** or **/processes** are endpoints for Kianda REST APIs that allow you to perform methods on process instances and process designs respectively.
-
-- **HTTP Method** - is the type of operation that can be performed on the data, namely **POST** (create), **GET** (read). **PUT** (update). **PATCH** (partial update) and **DELETE** (delete).
-
-  These details are shown in the example below, a data connector called 'REST Service for HR'.
-  
-  ![Existing REST Methods](/images/rest-method-example.jpg)
-
-You can edit details of the existing REST Methods by clicking on the **Edit/Pen** button ![Edit REST Methods](/images/edit-method.jpg) or delete a method by clicking on the **Bin/Trash** button ![Delete REST Method](/images/delete-method.jpg).
-
-
-
-
+| HTTP method | Typical use | Check with the provider |
+| --- | --- | --- |
+| `GET` | Read one item or a collection | Does the response contain an object, an array or a page of results? |
+| `POST` | Create a request or start an operation | Which value identifies the new request? Can a retry create a duplicate? |
+| `PUT` | Replace the representation at a known address | Which properties must you send again to preserve them? |
+| `PATCH` | Change part of a resource | Does the endpoint support it, and which patch format does it expect? |
+| `DELETE` | Remove one resource | How do you identify the target and confirm removal? |
 
 ### How to add a new REST Method
 
-1. Click on the **+Add REST Method** button. The **REST Method editor** dialog box appears.
+1. Select **Add REST Method**. In the **REST Method editor**, enter a **Display Name** such as **Read test**. Choose the **HTTP Method** and enter the **Url Path** relative to the base URL.
+2. Under **Request headers**, use **Add header** for any header the provider expects. A method can supply a fixed value or expose an input for the rule. Keep credentials out of examples, screenshots and ordinary form fields.
+3. If the method sends a **Request body**, select the correct **Content type**. Check **JSON** or **Form Data** against the provider's requirements. Enter representative fields, including any nested objects. For a read that takes only a path, leave the body empty.
+4. Add any **Response headers** you want to capture. Under **Response body**, describe the returned fields the rule needs. Use the spelling, nesting and value types in the provider's response. A sample here makes fields available to map. Running the method supplies their values.
+5. Select **OK** to return to the methods list, then **Save** the data source. Use **Close** to leave the editor without confirming an edit. If you change a field name, check the existing mappings in every rule that uses the method.
 
-![REST Method editor](/images/rest-method-editor.jpg)
+[![REST Method editor with separate request and response sections and a content type selector.](/images/rest-method-editor.jpg)](/images/rest-method-editor.jpg)
 
-2. Fill out the fields: 
-
-   - **Display Name –** this is the name you want to attribute to the REST Method.
-
-   - **HTTP Method –** this is the HTTP Method of the REST Method. 
-
-   - **Url Path –** this is the rest of the URL that will be concatenated with the **Rest server base URL**. For example /rest/GetUserDetails.
-
-   - **Request headers –** Request headers can be manually added here that need to be sent as part of the request, for example, Authorization. These values can be hard coded or passed into the **Request header** from the **process.** Click on **Add header** to add a request header.
-
-   - **Request body –** This section is for the **Request body** that will be used during the request. These values can be hard coded or passed into the **Request body** from the **process.**
-
-   - **Content type –** Here you can define the **Content type** of the body. The options are **JSON** and **Form Data**.
-
-   - **Response headers –** Here you can define any response headers you wish to capture in the response that you want to use in Kianda. Click on **Add header** to add a response header.
-
-   - **Response body –** Here you can define the response body that the request will receive. Include or remove fields as needed.
-
-
-3. When you are finished editing the dialog box click on **OK** to save your changes, or click on **Close** at any time to exit.
-
-See [Example of REST Method use in Kianda](#example-of-rest-method-use-in-kianda) below which can be used as a service with the connection.
-
-
+*The two bodies can differ. A create request can send a name and receive a new ID.*
 
 ### Example of REST Method use in Kianda
 
-Take an example of https://catfact.ninja/fact a well-known API that provides an endpoint to retrieve random facts about cats.
+Try a **read-only lookup** before adding write operations. In [RESTful-API.dev](https://restful-api.dev/), choose **Public** and inspect the example for one object. Use the base URL above. Add **Read sample**, choose **GET** and set **Url Path** to `/objects/7`. Leave request inputs empty. Include these two fields in **Response body**.
 
-If a simple **GET** method is used to retrieve facts using an API client, then parameters are returned showing the 'fact' and the 'length' of the fact as shown below.
+```json
+{
+  "id": "7",
+  "name": "Apple MacBook Pro 16"
+}
+```
 
-![Catninja GET example](/images/catfact-ninja-send.jpg)
-
-Knowing what parameters are available we can use the steps in [How to add a new REST Method](#how-to-add-a-new-rest-method),:
-
-1. Click on **+Add REST Method** ![Add REST Method](/images/add-rest-method.jpg) from the **REST Service details** page, and add in details using the **REST Method editor** where:
-
-   - **Display Name** - this is the name of your method that will be called upon in a process, for example 'Cat fact'
-
-   - **HTTP Method** - **GET** is used to retrieve values
-
-   - **Url Path** - the path that is attached to the base URL, for example **/fact**
-
-   - Click on **Add Header** ![Add Header button](/images/add-header.jpg) to add request headers, for example for authentication. 
-
-   - **Request body** - this is the part of the request that is sent to a function where a function processes the request and sends back the **Response body**. For our 'catfact ninja' example we will use the parameters 'fact' and 'length' for **mapping values to form fields** in Kianda processes:
-
-     ![Catfact ninja response body](/images/catfact-ninja-response-body.jpg)
-
-   - Click on **OK** to save the details and then click on **Save** ![Save button](/images/save-button.jpg) in the **REST Service details** screen to save the connection.
-
-The method will appear under **REST Methods** in the details screen.
-
-![REST Method example](/images/rest-method-get-catfact.jpg)
-
-The next section shows how data at the data source can be used in a Kianda process.
-
-
+Save the method and the source. The provider may also return a `data` object. You can omit it from this mapping exercise. Keep the provider's sample read-only.
 
 ### Using a REST Method in a Kianda process
 
-To see how 'catfacts' are mapped into Kianda processes, create a new process, add fields and a rule that uses the REST Method created above.
+1. With process design access, open **Administration > Designer** and create a test process. Add two [Text boxes](/platform/controls/input/textbox/) called **Returned ID** and **Product name**. Clear **Enabled** on both so the user can read the results.
+2. Add **Controls > Actions > Button** called **Read sample**. Set **Show in form body** to **No** to put it in the footer. Select the button and choose **Add a rule > Data > Find items**.
+3. Under **Select data source**, choose your connection and **Read sample**. Set **Map results to table** to **No**. This method has a fixed path and needs no **Input mapping**. Remove any unused empty input row.
+4. Under **Results mapping**, select **Returned ID** on the left and **responseBody > id** on the right. Add **Product name** from **responseBody > name**. Use [On error mapping](/platform/rules/general/mappings/) to show a suitable message in a separate field.
+5. Select **OK**, save the design and choose **Run**. Select **Read sample**. Expect `7` and the name for object 7. Compare with the provider's current example. If a picker is missing a value, check the selected method and its saved **Response body**.
 
-1. To create a new process by going to the left-hand side menu > **Administration** > **Designer** and click on **Add new** ![Add new button](/images/addnew.png) and fill out details for the process, such as a **Title** and **Description**. Click on **OK** when complete.
-
-2. Kianda Designer opens and in the first form, **form1**, add in a new text box by going to the left-hand pane and click on **Controls** > **Input** > **Text box**. This field will hold the value of the 'fact' from catfacts. To read more about Input controls go to [Input controls](/platform/controls/input/).
-
-3. Add a button to initiate the call from catfacts by going to the left-hand pane **Controls** > **Actions** > **Button**. Give the button a **title** for example 'Get Cat Fact', and choose **No** for **Show in form body** so the button appears at the bottom of the form. To read more about Action controls go to [Actions](/platform/controls/actions/).
-
-   ![Get cat fact button](/images/get-cat-fact-button.jpg)
-
-4. To dynamically populate the textbox with a fact, we need a rule. Click on 'Get cat fact' button to add a rule. Then go to **Rules** > **Data** > **Find items**.
-
-5. Give the rule a title, and under **Action**, click on **Select data source** to select the data source created using the steps in [How to get started](how-to-get-started). Select the method 'Cat fact' created using the steps above in [Example of REST Method use in Kianda](#example-of-rest-method-use-in-kianda).
-
-   ![Selecting datasource example catfact](/images/select-datasource-catfacts.jpg)
-
-6. Click on **OK** to close the dialog box.
-
-7. If you want to add headers to the request use the **Input mapping** for example requests headers for authentication, otherwise click on the **Bin/Trash** button to delete the input mapping fields. 
-
-8. Under **Results mapping** select the textbox from your form for the **Form field** and under **Data source field or text** navigate to 'fact' from the **responseBody** as shown below.
-
-   ![Results mapping example for 'facts'](/images/results-mapping-example.jpg)
-
-9. Add Error mapping if desired. Click on the links to read more about [Error mapping](/platform/rules/general/success-error-mapping/) and [Find items rule](/platform/rules/data/find-items/).
-
-10. Save the process by clicking on the **Save** button ![Save button](/images/save-button.jpg) and preview the process by clicking on **Preview** ![Preview button](/images/preview.png). In the previewed instance, click on the 'Get Cat Fact' button to populate the textbox.
-
-    
-
- 
+When the identifier varies, [calculate the path on the form](/platform/connectors/rest/laboratory-request/#calculate-the-path) and map it to `urlPath`. Keep a request ID separate from the ID returned by a read. Reset old outputs before a new search.
 
 ### What's next  ![Idea icon](/images/18.png)
 
-Your **REST Service** is now set up and ready to be used in your **processes**. Check out the following article on how to implement a **REST Service** in order to [refresh an Access token](/platform/connectors/rest/rest-access-token/).
-
-To read more about APIs, go to [APIs](/apis/).
-
-To read more about processes and forms, go to [Application designer](/platform/application-designer/designer/).
-
+[Build the four laboratory methods](/platform/connectors/rest/laboratory-tests/#set-up-the-connection) or [plan token refresh](/platform/connectors/rest/rest-access-token/) for a protected service. See [Data rules](/platform/rules/data/) for other operations on connected records.

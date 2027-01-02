@@ -12,6 +12,8 @@ For connected data, choose the operation deliberately. **Create item** adds a re
 
 **Try all four operations.** [Build a SQL materials app](/build-with-sql/) with a practice database. Capture the key returned by Create item, use it for the next update and practise deletion on a separate test row.
 
+**Working with a REST API?** [Order a lab test and change its priority](/platform/connectors/rest/laboratory-tests/). Check the HTTP method as well as the rule. In this example, both PUT and DELETE use **Update item** to pass the [path of the verified request](/platform/connectors/rest/laboratory-amend/#remove-only-the-practice-request).
+
 **Example — read or change supplier details**
 
 A buyer selects a supplier and sees its payment terms. Use **Find items** to read the terms into the purchase request. If the buyer needs to change the supplier's terms in the directory, that is a separate **Update item** action.

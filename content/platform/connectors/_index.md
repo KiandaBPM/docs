@@ -19,6 +19,8 @@ Decide what each person needs to do. A buyer who picks a task needs to read a li
 
 **Want a working database example?** [Build a materials app](/build-with-sql/). Use the SQL Server pilot or [map your own MySQL or Oracle tables](/build-with-sql/database/#use-mysql-or-oracle). Open a row from a List and save changes directly to the database.
 
+**Calling an external API?** [Set up a REST Service](/platform/connectors/rest/) and [try the laboratory exercise](/platform/connectors/rest/laboratory-tests/). Pass a material code and revision to the service, then use its response to find the test again.
+
 ## Predefined data connectors
 
 Open **Administration > Data sources > Add new** to see available types. In **Register a new datasource**, choose the type only when you are ready to create an entry.

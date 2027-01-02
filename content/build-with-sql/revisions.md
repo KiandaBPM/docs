@@ -19,6 +19,8 @@ Open `MAT-00124` from the [Materials page](/build-with-sql/materials-page/). Use
 
 Use `MaterialID` to find both revisions. To inspect just **one**, take its `RevisionID`. The number `2` is a label within this material. Other materials can also have a revision 2.
 
+**What if Quality orders a test?** [Link a lab request to revision 2](/platform/connectors/rest/laboratory-revision/). The lab returns its own ID for each test. Keep it separate from the SQL revision key so that two tests on the same film can be tracked independently.
+
 ## Show the selected specification
 
 Try this extension on **Safety**, leaving the review table read-only.
